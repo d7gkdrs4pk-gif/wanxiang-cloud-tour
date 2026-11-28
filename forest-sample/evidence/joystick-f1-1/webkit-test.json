@@ -1,0 +1,121 @@
+{
+  "url": "http://127.0.0.1:3000/forest-sample/?v=f1-1",
+  "environment": "Cloud Linux WebKit26.5/WPE 390x844 DPR2",
+  "physicalIPhone": false,
+  "nativeTapStartEnd": [
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "ids": [
+        0
+      ]
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "ids": [
+        0
+      ]
+    }
+  ],
+  "nativeContinuousTouchClaimed": false,
+  "cases": [
+    {
+      "method": "TouchEvent-compatible synthetic DOM fields (not native touch injection)",
+      "direction": "up",
+      "delta": {
+        "x": 0,
+        "y": -47.375999999999976
+      }
+    },
+    {
+      "method": "TouchEvent-compatible synthetic DOM fields (not native touch injection)",
+      "direction": "down",
+      "delta": {
+        "x": 0,
+        "y": 47.563999999999965
+      }
+    },
+    {
+      "method": "TouchEvent-compatible synthetic DOM fields (not native touch injection)",
+      "direction": "left",
+      "delta": {
+        "x": -50.75999999999999,
+        "y": 0
+      }
+    },
+    {
+      "method": "TouchEvent-compatible synthetic DOM fields (not native touch injection)",
+      "direction": "right",
+      "delta": {
+        "x": 50.007999999999925,
+        "y": 0
+      }
+    },
+    {
+      "method": "TouchEvent-compatible synthetic DOM fields (not native touch injection)",
+      "direction": "up-left",
+      "delta": {
+        "x": -34.230199024711055,
+        "y": -34.230199024711055
+      }
+    },
+    {
+      "method": "TouchEvent-compatible synthetic DOM fields (not native touch injection)",
+      "direction": "up-right",
+      "delta": {
+        "x": 33.96484864467459,
+        "y": -33.96484864467459
+      }
+    },
+    {
+      "method": "TouchEvent-compatible synthetic DOM fields (not native touch injection)",
+      "direction": "down-left",
+      "delta": {
+        "x": -30.647968894218025,
+        "y": 30.647968894218025
+      }
+    },
+    {
+      "method": "TouchEvent-compatible synthetic DOM fields (not native touch injection)",
+      "direction": "down-right",
+      "delta": {
+        "x": 32.107395984418986,
+        "y": 32.107395984418986
+      }
+    },
+    {
+      "method": "native mouse pointer fallback",
+      "direction": "mouse-up",
+      "delta": {
+        "x": 0,
+        "y": -39.10399999999993
+      }
+    },
+    {
+      "method": "native mouse pointer fallback",
+      "direction": "mouse-down",
+      "delta": {
+        "x": 0,
+        "y": 40.795999999999935
+      }
+    },
+    {
+      "method": "native mouse pointer fallback",
+      "direction": "mouse-left",
+      "delta": {
+        "x": -42.11199999999985,
+        "y": 0
+      }
+    },
+    {
+      "method": "native mouse pointer fallback",
+      "direction": "mouse-right",
+      "delta": {
+        "x": 49.40639999999996,
+        "y": 0
+      }
+    }
+  ],
+  "errors": []
+}

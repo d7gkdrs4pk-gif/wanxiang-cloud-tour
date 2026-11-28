@@ -1,3 +1,13 @@
+# 雾林试炼 F.1.1 · 摇杆修订
+
+当前入口：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f1-1 。保持F.1美术与战斗规则，修正八方向触控、偏心起点、第二指抢占、释放/取消/旋转后残留输入，以及人物/剑光将0方向误当缺省值的问题。
+
+按住摇杆，再向任意方向拖动；松手停。只有第一根控制手指能改变摇杆，另一指可同时使用技能。触控原点取实际按下位置，iPhone触控事件直接跟踪触点，不依赖移动端指针捕获。鼠标/触笔仍走Pointer Events回退。
+
+验证记录见evidence/joystick-f1-1/；云端Chromium原生触屏16项通过，WebKit的八向事件兼容及原生鼠标四向12项通过，非iPhone真机。
+
+以下F.1说明及整局录像保留，作为美术/战斗原版记录。
+
 # 雾林试炼 F.1
 
 独立森林幸存者样关。入口：`index.html`，公开试玩 https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f1 。竖屏优先；按手机实际CSS尺寸绘制，画布DPR最高2，不缩放桌面整页。
