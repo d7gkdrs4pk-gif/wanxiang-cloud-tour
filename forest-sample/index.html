@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#142c2a">
 <title>雾林试炼 · 森林样关</title>
-<link rel="stylesheet" href="style.css?v=f1-2">
+<link rel="stylesheet" href="style.css?v=f1-3">
 </head>
 <body>
 <canvas id="scene" aria-label="雾林试炼可操作游戏场景"></canvas>
 <header id="hud" aria-label="玩家状态">
- <div class="head-row"><div class="crest" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 21 11 29 15 21 18 16 29 11 18 3 15 11 11Z"/><path d="M16 9V22M10 15H22"/></svg></div><div class="identity"><span class="chapter">林海初境</span><h1>雾林试炼<span id="level">壹阶</span></h1></div><div class="timer"><span id="clock">00:00</span><small id="kills">斩妖 0</small></div><button id="pause" class="icon-button" aria-label="暂停游戏"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg></button></div>
- <div class="vitals"><div class="hp-track"><i id="hp-fill"></i><span id="hp-text">100 / 100</span></div><div class="xp-track"><i id="xp-fill"></i></div><span class="xp-label">修为</span></div>
+ <div class="player-status">
+  <div class="player-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 16 10-13 3 1-1 3-10 11Z"/><path d="m5 14 7 7m-4-4-5 5"/></svg></div>
+  <div class="player-vitals"><div class="player-meta"><span class="player-name">林砚</span><span id="level">1阶</span><span id="hp-text">100 / 100</span></div><div class="hp-track" aria-label="生命"><i id="hp-fill"></i></div><div class="xp-track" aria-label="修为进度"><i id="xp-fill"></i></div></div>
+ </div>
+ <div class="session-status"><div class="timer"><span id="clock">00:00</span><small id="kills">斩妖 0</small></div><button id="pause" class="icon-button" aria-label="暂停游戏"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg></button></div>
 </header>
 <div id="boss" hidden><div><b>古木灵鹿</b><small>林海守护者</small></div><div class="boss-track"><i id="boss-fill"></i></div></div>
 <div id="objective"><span class="ornament">◆</span><span id="objective-text">循着古径，破除林间封印</span><span class="ornament">◆</span></div>
@@ -29,5 +32,5 @@
 // Recovery is available even if the entry module or one of its imports fails.
 (()=>{const recover=()=>{if(window.__FOREST?.snapshot().ready)return;document.getElementById('load-status').textContent='林间画卷载入较慢，请重试';document.getElementById('retry').hidden=false;};window.addEventListener('error',recover,true);setTimeout(recover,18000);})();
 </script>
-<script type="module" src="main.js?v=f1-2"></script>
+<script type="module" src="main.js?v=f1-3"></script>
 </body></html>

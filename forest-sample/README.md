@@ -1,3 +1,9 @@
+# 雾林试炼 F.1.3 · 紧凑血条
+
+当前试玩：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f1-3 。顶部改为左侧小血条、右侧计时/暂停，减弱底框、边线与装饰；保留血量/修为信息、44px暂停触控区域和全部玩法。390×844正常整屏前后对照与兼容检查见evidence/hud-f1-3/及QA.md。F.1.2技能动态效果完整保留。
+
+以下旧版本说明及录像为历史。
+
 # 雾林试炼 F.1.2 · 技能视觉升级
 
 当前试玩：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f1-2 。沿用用户已认可的F.1森林美术和已确认修好的F.1.1摇杆，增量加强主角技能。
