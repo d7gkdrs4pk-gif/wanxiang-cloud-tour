@@ -10,7 +10,7 @@
 
 WebKit26.5/WPE，390×844 DPR2：原生触控按下/松开事件链已观察；八方向移动使用TouchEvent兼容字段的合成DOM事件，四方向鼠标回退使用原生输入，共12项通过，错误0。不是连续原生WebKit触摸注入，不是物理iPhone/微信真机；方法边界见webkit-test.json。
 
-公开版本随后重新打开，最终公网记录将保存在同目录public-test.json。以下F.1整局/性能为历史，不作为F.1.1新FPS结论。
+公开版本1d4b4ac已重新打开：原生触屏16项再次通过，运行错误0、失败请求0；14个实际运行文件SHA全部一致。见同目录public-test.json和public-runtime-hashes.json。以下F.1整局/性能为历史，不作为F.1.1新FPS结论。
 
 # 雾林试炼 F.1 · 最终公开验证
 

@@ -1,6 +1,6 @@
 # 凤鸣山门｜项目状态 V1.41
 
-当前独立森林样关 F.1.1（2026-11-28）：用户认可画面精细度，反馈“摇杆只能向上”。保留全部森林美术及模拟规则，仅修首指触点归属/偏心起算/释放清零和零方向朝向判断；加入Touch Events移动端跟踪与Pointer Events回退。当前入口 https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f1-1 。本地云端原生触屏16项、WebKit兼容12项通过；尚非iPhone/微信真机。来源及验证 forest-sample/QA.md、evidence/joystick-f1-1/。旧F.1整局录像保留为历史记录。
+当前独立森林样关 F.1.1（2026-11-28）：用户认可画面精细度，反馈“摇杆只能向上”。保留全部森林美术及模拟规则，仅修首指触点归属/偏心起算/释放清零和零方向朝向判断；加入Touch Events移动端跟踪与Pointer Events回退。当前入口 https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f1-1 。本地云端原生触屏16项、WebKit兼容12项通过；公开版本1d4b4ac再次原生触屏16项通过、错误0/失败0，14运行文件SHA一致；尚非iPhone/微信真机。来源及验证 forest-sample/QA.md、evidence/joystick-f1-1/。旧F.1整局录像保留为历史记录。
 
 以下V1.40及更早状态保留。
 
