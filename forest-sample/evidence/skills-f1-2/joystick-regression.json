@@ -1,0 +1,853 @@
+{
+  "url": "http://127.0.0.1:3000/forest-sample/?v=f1-2",
+  "version": "雾林试炼 F.1.2",
+  "environment": "Cloud Linux Chromium CPU Canvas2D,390x844 and844x390 DPR1, native CDP touchscreen input",
+  "physicalIPhone": false,
+  "cases": [
+    {
+      "name": "up",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.14999999999999997,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2000000000000004,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": 0,
+        "y": -50.13959999999997
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": 0,
+        "y": -1
+      },
+      "direction": [
+        0,
+        -1
+      ],
+      "expectedFacing": "back",
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "down",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.1665999999999999,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2166000000000003,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": 0,
+        "y": 50.120800000000145
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": 0,
+        "y": 1
+      },
+      "direction": [
+        0,
+        1
+      ],
+      "expectedFacing": "front",
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "left",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.1665999999999999,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2166000000000003,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": -50.120800000000145,
+        "y": 0
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": -1,
+        "y": 0
+      },
+      "direction": [
+        -1,
+        0
+      ],
+      "expectedFacing": "left",
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "right",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.1666999999999998,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2167000000000001,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": 53.26040000000057,
+        "y": 0
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": 1,
+        "y": 0
+      },
+      "direction": [
+        1,
+        0
+      ],
+      "expectedFacing": "right",
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "up-left",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.16670000000000074,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.216700000000001,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": -35.38447317787018,
+        "y": -35.38447317787018
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": -0.7057190958417937,
+        "y": -0.7057190958417937
+      },
+      "direction": [
+        -0.7057190958417937,
+        -0.7057190958417937
+      ],
+      "expectedFacing": null,
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "up-right",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.15,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2000000000000004,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": 35.37120565886801,
+        "y": -35.37120565886801
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": 0.7057190958417937,
+        "y": -0.7057190958417937
+      },
+      "direction": [
+        0.7057190958417937,
+        -0.7057190958417937
+      ],
+      "expectedFacing": null,
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "down-left",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.16660000000000036,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2166000000000008,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": -35.397740696871324,
+        "y": 35.397740696871324
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": -0.7057190958417937,
+        "y": 0.7057190958417937
+      },
+      "direction": [
+        -0.7057190958417937,
+        0.7057190958417937
+      ],
+      "expectedFacing": null,
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "down-right",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.16669999999999982,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2167000000000001,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": 35.37120565886778,
+        "y": 35.37120565886778
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": 0.7057190958417937,
+        "y": 0.7057190958417937
+      },
+      "direction": [
+        0.7057190958417937,
+        0.7057190958417937
+      ],
+      "expectedFacing": null,
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "off-center-down",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.16660000000000036,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2166000000000008,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": 0,
+        "y": 31.754453333333345
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": 0,
+        "y": 0.5333333333333333
+      },
+      "direction": [
+        0,
+        0.5333333333333333
+      ],
+      "expectedFacing": "front",
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "off-center-left",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.15000000000000002,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2000000000000002,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": -30.07247999999936,
+        "y": 0
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": -0.6,
+        "y": 0
+      },
+      "direction": [
+        -0.6,
+        0
+      ],
+      "expectedFacing": "left",
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "outside-pad",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.1666000000000004,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2166000000000008,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": 43.4139145212248,
+        "y": 25.04648914686095
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": 0.8661855860486006,
+        "y": 0.4997224534895773
+      },
+      "direction": [
+        0.8661855860486004,
+        0.49972245348957717
+      ],
+      "expectedFacing": null,
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "second-finger-cannot-steal-and-move-plus-pulse",
+      "passed": true
+    },
+    {
+      "name": "zero-identifier-owner-release-does-not-transfer",
+      "passed": true
+    },
+    {
+      "name": "touchcancel-releases",
+      "passed": true
+    },
+    {
+      "name": "landscape-down",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.1668000000000011,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.2168000000000012,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": 0,
+        "y": 50.12079999999935
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": 0,
+        "y": 1
+      },
+      "direction": [
+        0,
+        1
+      ],
+      "expectedFacing": "front",
+      "releasedDrift": 0.0
+    },
+    {
+      "name": "landscape-left",
+      "start": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.16670000000000074,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.216700000000001,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "delta": {
+        "x": -50.139599999999405,
+        "y": 0
+      },
+      "input": {
+        "active": true,
+        "backend": "touch",
+        "id": 1,
+        "x": -1,
+        "y": 0
+      },
+      "direction": [
+        -1,
+        0
+      ],
+      "expectedFacing": "left",
+      "releasedDrift": 0.0
+    }
+  ],
+  "passed": 16,
+  "errors": [],
+  "failedRequests": [],
+  "video": {
+    "path": "/workspace/qa-forest/vfx/joystick/raw/page@c7d036839b8013adfa275a556a5dd10b.webm",
+    "clipStart": 0.5099815319990739
+  },
+  "end": {
+    "version": "雾林试炼 F.1.2",
+    "ready": true,
+    "paused": false,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 1,
+    "zoom": 1,
+    "joystick": {
+      "active": false,
+      "backend": null,
+      "id": null,
+      "x": 0,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 0,
+        "pulse": 0,
+        "impact": 0
+      },
+      "phases": {},
+      "maxParticlesPerEvent": 24,
+      "cachedStamps": 2,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.1.2"
+    },
+    "camera": {
+      "x": 768,
+      "y": 940
+    },
+    "phase": "play",
+    "time": 0.06669999999999891,
+    "kills": 0,
+    "level": 1,
+    "player": {
+      "x": 768,
+      "y": 940,
+      "r": 15,
+      "hp": 100,
+      "maxHp": 100,
+      "level": 1,
+      "xp": 0,
+      "nextXp": 8,
+      "dirX": 0,
+      "dirY": 1,
+      "moving": false,
+      "attackT": -1,
+      "attackPhase": "idle",
+      "attackDirX": 0,
+      "attackDirY": -1,
+      "attackCooldown": 0.1833000000000011,
+      "pulseT": 0,
+      "pulseCooldown": 0,
+      "invuln": 1.2333000000000012,
+      "hurtT": 0,
+      "speed": 188,
+      "walkT": 0
+    },
+    "bossSpawned": false,
+    "boss": null,
+    "levelChoices": [],
+    "upgradeTitle": "",
+    "upgradeSource": null,
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0.1833000000000011,
+      "pulse": 0,
+      "pulseMax": 8
+    },
+    "notice": {
+      "text": "左侧拖动走位，靠近敌人自动出剑",
+      "t": 0.06669999999999891,
+      "duration": 6
+    },
+    "result": null,
+    "seed": 15734582,
+    "rngState": 15734582,
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "damage": 2,
+      "interval": 1.05,
+      "range": 106,
+      "pulseDamage": 3,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "armor": 0,
+      "regen": 0,
+      "magnet": 124
+    },
+    "chestSpawned": false,
+    "enemies": [],
+    "projectiles": [],
+    "drops": [],
+    "effects": [],
+    "numbers": [],
+    "obstacles": [
+      {
+        "x": 430,
+        "y": 480,
+        "r": 23
+      },
+      {
+        "x": 800,
+        "y": 470,
+        "r": 23
+      },
+      {
+        "x": 1240,
+        "y": 460,
+        "r": 23
+      },
+      {
+        "x": 1120,
+        "y": 680,
+        "r": 23
+      },
+      {
+        "x": 465,
+        "y": 800,
+        "r": 23
+      },
+      {
+        "x": 1055,
+        "y": 1000,
+        "r": 23
+      },
+      {
+        "x": 520,
+        "y": 1195,
+        "r": 23
+      },
+      {
+        "x": 1130,
+        "y": 1380,
+        "r": 23
+      },
+      {
+        "x": 265,
+        "y": 1355,
+        "r": 23
+      },
+      {
+        "x": 275,
+        "y": 390,
+        "r": 23
+      },
+      {
+        "x": 1395,
+        "y": 1080,
+        "r": 23
+      },
+      {
+        "x": 1385,
+        "y": 740,
+        "r": 23
+      },
+      {
+        "x": 631,
+        "y": 778,
+        "r": 20
+      },
+      {
+        "x": 950,
+        "y": 500,
+        "r": 18
+      },
+      {
+        "x": 357,
+        "y": 1030,
+        "r": 21
+      },
+      {
+        "x": 1095,
+        "y": 1210,
+        "r": 17
+      },
+      {
+        "x": 865,
+        "y": 1190,
+        "r": 17
+      },
+      {
+        "x": 1245,
+        "y": 560,
+        "r": 17
+      },
+      {
+        "x": 1050,
+        "y": 275,
+        "r": 21
+      },
+      {
+        "x": 1480,
+        "y": 80,
+        "r": 200
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.1.2",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 18,
+      "assets": {
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 0,
+      "heroFrames": {
+        "idle-front": 362,
+        "idle-back": 97,
+        "walk-back": 21,
+        "walk-front": 38,
+        "idle-left": 87,
+        "walk-left": 21,
+        "idle-right": 95,
+        "walk-right": 18,
+        "walk-opposite-front": 6
+      },
+      "started": 87.60000000149012,
+      "language": "zh-CN",
+      "runStarted": 13033.30000000447,
+      "loadedAt": 499.20000000298023
+    }
+  }
+}
