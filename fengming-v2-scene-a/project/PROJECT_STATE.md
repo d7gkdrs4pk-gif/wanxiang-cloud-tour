@@ -1,3 +1,9 @@
+# 凤鸣山门｜项目状态 V1.42
+
+当前独立森林样关 F.1.2（2026-11-28）：用户确认摇杆修复，要求主角技能动态、绚丽夸张。本轮保留全部已认可的场景/人物图片与F.1.1摇杆，新增原创Canvas2D金色剑气与冰青霜翼剑阵、实际命中爆光、技能按钮点亮和短风切音。正式试玩 https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f1-2 。模拟数值/地图/碰撞/8秒CD未变，.22秒近战命中与即时范围命中保持。最终本地云Chromium原生触屏专项通过，技能58.837FPS、0错误/0失败；WebKit软件DPR2兼容通过、会话11.464FPS，均非iPhone/微信真机。记录forest-sample/QA.md与evidence/skills-f1-2/；公开入口继续复测归档。凤鸣H36/H31/H29及Cinderwatch未覆盖。
+
+以下V1.41及更早状态保留。
+
 # 凤鸣山门｜项目状态 V1.41
 
 当前独立森林样关 F.1.1（2026-11-28）：用户认可画面精细度，反馈“摇杆只能向上”。保留全部森林美术及模拟规则，仅修首指触点归属/偏心起算/释放清零和零方向朝向判断；加入Touch Events移动端跟踪与Pointer Events回退。当前入口 https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f1-1 。本地云端原生触屏16项、WebKit兼容12项通过；公开版本1d4b4ac再次原生触屏16项通过、错误0/失败0，14运行文件SHA一致；尚非iPhone/微信真机。来源及验证 forest-sample/QA.md、evidence/joystick-f1-1/。旧F.1整局录像保留为历史记录。

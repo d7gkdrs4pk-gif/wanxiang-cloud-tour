@@ -2,3 +2,8 @@
 
 /* All joystick artwork shares the pad hit target on touch browsers. */
 #joystick>*{pointer-events:none}
+
+/* Combat feedback follows simulation time; controls keep their original hit targets. */
+.skill.casting{border-color:#ffefc2;box-shadow:inset 0 0 18px #c3f7ef88,0 0 19px #9de9e65c,0 0 34px #d8ca7a33}
+.pulse.available{border-color:#a8e9da;box-shadow:inset 0 0 18px #c2edcf20,0 0 12px #8cdecd33,0 4px 15px #08251a6b}
+.pulse.available:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #c0e5d147;pointer-events:none}

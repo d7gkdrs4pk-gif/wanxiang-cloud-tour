@@ -1,0 +1,280 @@
+{
+  "environment": "Cloud Linux WebKit26.5/WPE software,390x844 DPR2 plus landscape",
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "nativeSkillTaps": true,
+  "version": "雾林试炼 F.1.2",
+  "tests": {
+    "slashAndPulseDraw": true,
+    "resize": true,
+    "restartResetsFX": true
+  },
+  "observedActiveFPS": 11.463698288752285,
+  "errors": [],
+  "failedRequests": [],
+  "stateAtPulse": {
+    "version": "雾林试炼 F.1.2",
+    "ready": true,
+    "paused": true,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 2,
+    "zoom": 1,
+    "joystick": {
+      "active": false,
+      "backend": null,
+      "id": null,
+      "x": 0,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 6,
+        "pulse": 2,
+        "impact": 0
+      },
+      "phases": {
+        "slash:gather": 1,
+        "slash:sweep": 2,
+        "slash:recover": 3,
+        "pulse:burst": 1,
+        "pulse:unfurl": 1
+      },
+      "maxParticlesPerEvent": 24,
+      "cachedStamps": 2,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.1.2"
+    },
+    "camera": {
+      "x": 768,
+      "y": 940
+    },
+    "phase": "play",
+    "time": 1.6819999999999993,
+    "kills": 0,
+    "level": 1,
+    "player": {
+      "x": 768,
+      "y": 940,
+      "r": 15,
+      "hp": 100,
+      "maxHp": 100,
+      "level": 1,
+      "xp": 0,
+      "nextXp": 8,
+      "dirX": 0,
+      "dirY": 1,
+      "moving": false,
+      "attackT": -1,
+      "attackPhase": "idle",
+      "attackDirX": 0,
+      "attackDirY": 1,
+      "attackCooldown": 0.22799999999999876,
+      "pulseT": 0.33999999999999997,
+      "pulseCooldown": 7.790000000000001,
+      "invuln": 0,
+      "hurtT": 0,
+      "speed": 188,
+      "walkT": 0
+    },
+    "bossSpawned": false,
+    "boss": null,
+    "levelChoices": [],
+    "upgradeTitle": "",
+    "upgradeSource": null,
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0.22799999999999876,
+      "pulse": 7.790000000000001,
+      "pulseMax": 8
+    },
+    "notice": {
+      "text": "左侧拖动走位，靠近敌人自动出剑",
+      "t": 1.6819999999999993,
+      "duration": 6
+    },
+    "result": null,
+    "seed": 15734582,
+    "rngState": 15734582,
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "damage": 2,
+      "interval": 1.05,
+      "range": 106,
+      "pulseDamage": 3,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "armor": 0,
+      "regen": 0,
+      "magnet": 124
+    },
+    "chestSpawned": false,
+    "enemies": [],
+    "projectiles": [],
+    "drops": [],
+    "effects": [
+      {
+        "id": 2,
+        "type": "pulse",
+        "x": 768,
+        "y": 940,
+        "r": 188,
+        "t": 0.21,
+        "duration": 0.55,
+        "sounded": true
+      }
+    ],
+    "numbers": [],
+    "obstacles": [
+      {
+        "x": 430,
+        "y": 480,
+        "r": 23
+      },
+      {
+        "x": 800,
+        "y": 470,
+        "r": 23
+      },
+      {
+        "x": 1240,
+        "y": 460,
+        "r": 23
+      },
+      {
+        "x": 1120,
+        "y": 680,
+        "r": 23
+      },
+      {
+        "x": 465,
+        "y": 800,
+        "r": 23
+      },
+      {
+        "x": 1055,
+        "y": 1000,
+        "r": 23
+      },
+      {
+        "x": 520,
+        "y": 1195,
+        "r": 23
+      },
+      {
+        "x": 1130,
+        "y": 1380,
+        "r": 23
+      },
+      {
+        "x": 265,
+        "y": 1355,
+        "r": 23
+      },
+      {
+        "x": 275,
+        "y": 390,
+        "r": 23
+      },
+      {
+        "x": 1395,
+        "y": 1080,
+        "r": 23
+      },
+      {
+        "x": 1385,
+        "y": 740,
+        "r": 23
+      },
+      {
+        "x": 631,
+        "y": 778,
+        "r": 20
+      },
+      {
+        "x": 950,
+        "y": 500,
+        "r": 18
+      },
+      {
+        "x": 357,
+        "y": 1030,
+        "r": 21
+      },
+      {
+        "x": 1095,
+        "y": 1210,
+        "r": 17
+      },
+      {
+        "x": 865,
+        "y": 1190,
+        "r": 17
+      },
+      {
+        "x": 1245,
+        "y": 560,
+        "r": 17
+      },
+      {
+        "x": 1050,
+        "y": 275,
+        "r": 21
+      },
+      {
+        "x": 1480,
+        "y": 80,
+        "r": 200
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.1.2",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 2,
+      "assets": {
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 0,
+      "heroFrames": {
+        "idle-front": 19,
+        "windup-front": 1,
+        "attack-front": 5
+      },
+      "started": 198,
+      "language": "zh-CN",
+      "runStarted": 634,
+      "loadedAt": 635
+    }
+  }
+}
