@@ -5,7 +5,7 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = x => 1 - (1 - clamp(x)) ** 3;
 const out = x => (1 - clamp(x)) ** 2;
 const rgba = (rgb, a) => `rgba(${rgb},${clamp(a)})`;
-const GOLD = '255,198,80', IVORY = '255,247,201', AQUA = '99,237,238';
+const GOLD = '255,198,80', IVORY = '255,247,201', AQUA = '99,237,238', FROST_WHITE = '224,255,255';
 
 function glowStamp(rgb) {
   const c = document.createElement('canvas');
@@ -71,68 +71,39 @@ function artStamp(width, height, paint) {
   const c = document.createElement('canvas'); c.width = width * 2; c.height = height * 2;
   const g = c.getContext('2d'); g.scale(2, 2); paint(g); return c;
 }
-function iceSwordStamp() {
-  return artStamp(100, 304, g => {
-    const body = g.createLinearGradient(30, 0, 70, 0);
-    body.addColorStop(0, '#256b96'); body.addColorStop(.35, '#5de4eb');
-    body.addColorStop(.49, '#eefff3'); body.addColorStop(.52, '#8becee'); body.addColorStop(1, '#347da4');
-    g.fillStyle = '#21647899'; g.beginPath(); g.moveTo(50, 0); g.lineTo(76, 52);
-    g.lineTo(67, 224); g.lineTo(33, 224); g.lineTo(24, 52); g.closePath(); g.fill();
-    g.fillStyle = body; g.beginPath(); g.moveTo(50, 7); g.lineTo(68, 48);
-    g.lineTo(61, 216); g.lineTo(50, 234); g.lineTo(39, 216); g.lineTo(32, 48); g.closePath(); g.fill();
-    g.fillStyle = '#b5fff1cc'; g.beginPath(); g.moveTo(50, 7); g.lineTo(42, 55);
-    g.lineTo(45, 210); g.lineTo(50, 234); g.closePath(); g.fill();
-    g.fillStyle = '#277c9d9c'; g.beginPath(); g.moveTo(68, 48); g.lineTo(51, 78);
-    g.lineTo(50, 234); g.lineTo(61, 216); g.closePath(); g.fill();
-    g.strokeStyle = '#e5fff7'; g.lineWidth = 1.6; g.beginPath();
-    g.moveTo(50, 9); g.lineTo(32, 48); g.lineTo(39, 216); g.stroke();
-    g.strokeStyle = '#d8edc0bb'; g.lineWidth = 1; g.beginPath();
-    g.moveTo(50, 60); g.lineTo(50, 196); g.moveTo(44, 90); g.lineTo(56, 102);
-    g.lineTo(44, 114); g.lineTo(56, 126); g.lineTo(44, 138); g.stroke();
-    // A hooked gold guard and a dark jade hilt keep this a sword, not a beam.
-    g.fillStyle = '#c3bc79'; g.beginPath(); g.moveTo(14, 214); g.lineTo(37, 224);
-    g.lineTo(50, 220); g.lineTo(63, 224); g.lineTo(86, 214); g.lineTo(77, 233);
-    g.lineTo(58, 234); g.lineTo(55, 274); g.lineTo(45, 274); g.lineTo(42, 234);
-    g.lineTo(23, 233); g.closePath(); g.fill();
-    g.fillStyle = '#1d6572'; g.fillRect(46, 235, 8, 37);
-    g.strokeStyle = '#f2e5a7'; g.lineWidth = 1.2; g.beginPath();
-    g.moveTo(18, 217); g.lineTo(37, 229); g.lineTo(50, 225); g.lineTo(63, 229); g.lineTo(82, 217);
-    for (let y = 239; y < 269; y += 8) { g.moveTo(46, y); g.lineTo(54, y + 4); } g.stroke();
-    star(g, 50, 281, 11, '#c3f5d9', 0, .53);
-    star(g, 50, 226, 8, '#efffdf', 0, .4);
-  });
-}
-function frostWingStamp() {
-  return artStamp(258, 176, g => {
-    const back = g.createLinearGradient(0, 160, 190, 10);
-    back.addColorStop(0, '#22637c22'); back.addColorStop(.45, '#236a8788'); back.addColorStop(1, '#96f9f239');
-    g.fillStyle = back; g.beginPath(); g.moveTo(5, 163);
-    g.bezierCurveTo(45, 49, 156, -5, 254, 34);
-    g.bezierCurveTo(213, 103, 89, 176, 5, 163); g.fill();
-    for (let i = 5; i >= 0; i--) {
-      const q = i / 5, tx = 77 + i * 34, ty = 116 - Math.sin(q * 2.05) * 103;
-      const rootX = 8 + i * 2, rootY = 157 - i * 2;
-      const fill = g.createLinearGradient(rootX, rootY, tx, ty);
-      fill.addColorStop(0, '#2a7892a8'); fill.addColorStop(.48, i % 2 ? '#52cbdfcf' : '#6be9dfd6');
-      fill.addColorStop(1, '#cbfff1ea'); g.fillStyle = fill;
-      g.beginPath(); g.moveTo(rootX, rootY);
-      g.bezierCurveTo(55, 72 - i * 5, tx - 42, ty - 6, tx, ty);
-      g.bezierCurveTo(tx - 8, ty + 31, 98, 154 + i * 2, rootX + 5, rootY + 3);
-      g.closePath(); g.fill();
-      g.fillStyle = '#e0fff45e'; g.beginPath(); g.moveTo(rootX, rootY);
-      g.quadraticCurveTo(67, 78, tx, ty); g.quadraticCurveTo(tx - 40, ty + 18, rootX + 10, rootY); g.fill();
-      g.strokeStyle = '#e0fff5dc'; g.lineWidth = 1.35; g.beginPath(); g.moveTo(rootX, rootY);
-      g.bezierCurveTo(55, 72 - i * 5, tx - 42, ty - 6, tx, ty); g.stroke();
-      g.strokeStyle = '#d9d69b87'; g.lineWidth = .9; g.beginPath();
-      g.moveTo(rootX + 5, rootY); g.quadraticCurveTo(100, 146 - i * 5, tx - 25, ty + 24); g.stroke();
-    }
+function iceShardStamp(variant = 0) {
+  return artStamp(80, 160, g => {
+    // Unequal polygonal faces give each chunk a thick, broken base and a sharp tip.
+    const tip = variant ? [46, 4] : [35, 3], left = variant ? [10, 104] : [7, 111];
+    const right = variant ? [72, 107] : [67, 115], ridge = variant ? [44, 95] : [37, 99];
+    const lowerLeft = variant ? [24, 146] : [19, 143], lowerRight = variant ? [61, 140] : [56, 151];
+    const facet = (points, color) => { g.fillStyle = color; g.beginPath();
+      points.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fill(); };
+    const bright = g.createLinearGradient(10, 25, 60, 145);
+    bright.addColorStop(0, '#e6fff8'); bright.addColorStop(.34, '#b1f3f1'); bright.addColorStop(1, '#4eb5d5');
+    facet([tip, left, lowerLeft, lowerRight, right], '#235e83ed');
+    facet([tip, left, ridge], bright);
+    facet([tip, ridge, right], '#5bc3dd');
+    facet([left, lowerLeft, ridge], '#4b9ebb');
+    facet([ridge, lowerLeft, lowerRight], '#267a9e');
+    facet([ridge, lowerRight, right], '#205c85');
+    facet([tip, [tip[0] - 3, 48], [ridge[0] - 2, ridge[1]], [ridge[0] + 3, ridge[1] - 5]], '#f0fff5d9');
+    g.strokeStyle = '#e6fff3e8'; g.lineWidth = 1.2; g.beginPath();
+    g.moveTo(...left); g.lineTo(...tip); g.lineTo(...right); g.stroke();
+    g.strokeStyle = '#a9f3efaa'; g.lineWidth = .9; g.beginPath();
+    g.moveTo(...tip); g.lineTo(...ridge); g.lineTo(...lowerLeft);
+    g.moveTo(...ridge); g.lineTo(...lowerRight); g.stroke();
+    // A little internal fracture is straight and angular, never a feather vein.
+    g.strokeStyle = '#eafffa70'; g.lineWidth = .7; g.beginPath();
+    g.moveTo(variant ? 43 : 34, 66); g.lineTo(variant ? 34 : 24, 91);
+    g.lineTo(variant ? 39 : 33, 98); g.lineTo(variant ? 29 : 25, 119); g.stroke();
   });
 }
 
 export function createSkillVFX() {
-  const goldGlow = glowStamp(GOLD), aquaGlow = glowStamp(AQUA), bladeArt = iceSwordStamp(), wingArt = frostWingStamp();
-  const stats = { draws: { slash: 0, pulse: 0, impact: 0 }, phases: {}, maxParticlesPerEvent: 28,
-    cachedStamps: 4, orbitingSwords: 8, dynamicPlayerCutout: true, fullscreenFlash: false, cameraShake: false, effectVersion: 'F.2.1' };
+  const goldGlow = glowStamp(GOLD), aquaGlow = glowStamp(AQUA), shardArt = [iceShardStamp(0), iceShardStamp(1)];
+  const stats = { draws: { slash: 0, pulse: 0, impact: 0 }, phases: {}, maxParticlesPerEvent: 26,
+    cachedStamps: 4, primaryIceChunks: 14, secondaryFragments: 12, orbitingSwords: 0, dynamicPlayerCutout: true, fullscreenFlash: false, cameraShake: false, effectVersion: 'F.2.2' };
   function glow(g, x, y, radius, alpha, cyan = false, sy = 1) {
     if (alpha <= 0 || radius <= 0) return;
     g.save(); g.globalAlpha *= clamp(alpha);
@@ -203,103 +174,75 @@ export function createSkillVFX() {
 
   function pulse(g, e, front, player) {
     const t = Math.max(0, e.t || 0), duration = e.duration || 1.35, k = clamp(t / duration);
-    const reach = e.r || 188;
-    const phase = t < .16 ? 'burst' : t < .57 ? 'ascend' : t < .98 ? 'whirl' : 'dissolve';
+    const reach = e.r || 188, phase = t < .18 ? 'burst' : t < .48 ? 'shatter' : t < .92 ? 'drift' : 'dissolve';
     if (front) mark('pulse', phase);
-    const fade = 1 - clamp((t - .74) / Math.max(.2, duration - .74)) ** 1.5;
-    const bloom = ease(t / .22), turn = t * 1.75, spread = reach * (.5 + .38 * ease(t / .54));
+    const tail = out(k), seal = out(t / .65), pop = out((t - .06) / .3);
     g.save();
     if (front && player && Number.isFinite(player.x) && Number.isFinite(player.y)) {
-      // The hole follows the real actor, even after walking out of the cast origin.
       g.beginPath(); g.rect(-4096, -4096, 8192, 8192);
-      g.ellipse(player.x, player.y - 29, 24, 39, 0, 0, TAU);
-      g.clip('evenodd');
+      g.ellipse(player.x, player.y - 29, 24, 39, 0, 0, TAU); g.clip('evenodd');
     }
     g.translate(e.x, e.y);
     if (!front) {
-      // True world-XY boundary precedes the decorative foreshortened seal.
+      // Exact uncompressed damage radius, visible at t=0. Everything after is debris.
       g.save(); g.globalCompositeOperation = 'lighter';
-      arc(g, reach, 0, TAU, rgba(AQUA, .33 * fade), 1.1); g.restore();
-      g.save(); g.scale(1, .72); g.globalCompositeOperation = 'lighter';
-      glow(g, 0, 0, reach * 1.1, .21 * fade, true);
-      // A full seal and immediate shock express the real t=0 damage, never a delayed hit.
-      arc(g, reach, 0, TAU, rgba(AQUA, .63 * fade), 1.5);
-      arc(g, reach * .91, 0, TAU, rgba(GOLD, .7 * fade), 1.1);
-      arc(g, reach * .72, 0, TAU, rgba(AQUA, .32 * fade), 1.2);
-      const shock = out(t / .28);
-      arc(g, reach * (.92 + .14 * ease(t / .25)), 0, TAU, rgba(IVORY, shock * .92), 8 * shock + .4);
-      for (let i = 0; i < 16; i++) {
-        const a = i * TAU / 16 - t * .34, ca = Math.cos(a), sa = Math.sin(a);
-        g.strokeStyle = rgba(i % 2 ? GOLD : AQUA, fade * .62); g.lineWidth = i % 4 ? 1 : 2;
-        g.beginPath(); g.moveTo(ca * reach * .78, sa * reach * .78);
-        g.lineTo(ca * reach * .86, sa * reach * .86); g.stroke();
-        if (i % 2 === 0) {
-          star(g, ca * reach * .94, sa * reach * .94, 5, rgba(GOLD, fade * .72), a, .45);
-          g.strokeStyle = rgba(AQUA, shock * .55); g.lineWidth = 2;
-          g.beginPath(); g.moveTo(ca * 34, sa * 34); g.lineTo(ca * 71, sa * 71);
-          g.lineTo(Math.cos(a + .08) * 95, Math.sin(a + .08) * 95);
-          g.lineTo(ca * reach * .75, sa * reach * .75); g.stroke();
-        }
+      arc(g, reach, 0, TAU, rgba(AQUA, .28 * tail), 1);
+      glow(g, 0, -5, reach * .92, pop * .25, true, .76);
+      arc(g, reach * (.89 + .14 * ease(t / .19)), 0, TAU, rgba(FROST_WHITE, .9 * pop), 16 * pop + .3);
+      g.save(); g.scale(1, .75);
+      arc(g, reach * .88, 0, TAU, rgba(AQUA, .62 * seal), 2.1);
+      arc(g, reach * .82, 0, TAU, rgba(GOLD, .32 * seal), .9);
+      for (let i = 0; i < 7; i++) {
+        const a = i * TAU / 7 + ease(t / .2) * .17;
+        arc(g, reach * (.73 + .27 * ease(t / .17)), a, a + .49, rgba(AQUA, pop * .78), 11 * pop + .2);
       }
-      for (let i = 0; i < 3; i++) {
-        const a = i * TAU / 3 + turn;
-        crescent(g, reach * .86, a, a + 1.65, 4 * fade, rgba(AQUA, .37 * fade));
-      }
-      g.restore();
-    } else {
-      // Large, sculpted wing masses: two cached brush stamps with changing sweep.
-      const wingIn = ease(t / .12), fold = ease((t - .76) / .59), wingWidth = 156 + 66 * bloom - 32 * fold;
-      const wingHeight = 130 + 25 * bloom + 30 * fold;
-      for (const side of [-1, 1]) {
-        g.save(); g.scale(side, 1); g.translate(20, -27 - 26 * fold);
-        g.rotate(-.08 + .11 * Math.sin(clamp(t / .85) * Math.PI) - .18 * fold);
-        g.globalAlpha *= wingIn * fade * .92;
-        g.drawImage(wingArt, 0, -wingHeight, wingWidth, wingHeight); g.restore();
-      }
-      // A faceted sword spirit, three times actor height, rises above the shoulders.
-      const swordIn = ease(t / .14), swordAlpha = swordIn * (1 - ease((t - .65) / .58));
-      const bladeHeight = 181 + 28 * bloom, bladeWidth = 69 + 6 * bloom;
-      const baseY = -66 - 11 * ease(t / .6);
-      g.save(); g.globalCompositeOperation = 'lighter';
-      glow(g, 0, baseY - bladeHeight * .48, 68, swordAlpha * .37, true, 1.5);
-      glow(g, 0, baseY - 12, 33, out(t / .25) * .65);
-      g.restore();
-      g.save(); g.globalAlpha *= swordAlpha * .92;
-      g.drawImage(bladeArt, -bladeWidth / 2, baseY - bladeHeight, bladeWidth, bladeHeight); g.restore();
-      g.save(); g.globalCompositeOperation = 'lighter';
-      star(g, 0, baseY - bladeHeight + 8, 12 * swordAlpha, rgba(IVORY, .8 * swordAlpha), t * .6);
-      // Broad opposing sword ribbons turn as the wing silhouette continues to open.
-      g.save(); g.translate(0, -12); g.scale(1, .72);
-      const ribbonIn = ease(t / .1);
-      for (let i = 0; i < 2; i++) {
-        const start = i * Math.PI + .13 + t * 4.8, r = reach * (.78 + .16 * bloom);
-        crescent(g, r, start, start + 2.05, (11 - k * 5) * fade, rgba(i ? GOLD : AQUA, .78 * fade * ribbonIn));
-        arc(g, r + 3, start + .45, start + 2.05, rgba(IVORY, .76 * fade), 1.6);
+      for (let i = 0; i < 14; i++) {
+        const a = i * TAU / 14 + .1, ca = Math.cos(a), sa = Math.sin(a);
+        g.strokeStyle = rgba(FROST_WHITE, .76 * pop); g.lineWidth = 3.1 * pop + .4;
+        g.beginPath(); g.moveTo(ca * 24, sa * 24); g.lineTo(ca * 55, sa * 55);
+        g.lineTo(Math.cos(a + .065) * 76, Math.sin(a + .065) * 76);
+        g.lineTo(ca * reach * .79, sa * reach * .79); g.stroke();
       }
       g.restore(); g.restore();
     }
-    // Upright, orbiting swords have front/back depth instead of flat radial needles.
-    for (let i = 0; i < 8; i++) {
-      const a = i * TAU / 8 + turn + .15, sy = Math.sin(a);
+    // Fourteen different solid shards burst in every direction, not two fans.
+    // The first 150ms carries almost all acceleration, followed by a short drift.
+    for (let i = 0; i < 14; i++) {
+      const angle = i * TAU / 14 + .09 + Math.sin(i * 4.17) * .026;
+      const sy = Math.sin(angle), q = (i * 7 % 11) / 10;
       if ((sy >= 0) !== front) continue;
-      const x = Math.cos(a) * spread, y = sy * spread * .55 - 13 - Math.sin(k * Math.PI) * 13;
-      const h = 49 + (sy + 1) * 9 + 14 * bloom, w = h * .29;
-      g.save(); g.translate(x, y); g.rotate(Math.sin(a) * .18);
-      g.globalAlpha *= fade * (.62 + .3 * (sy + 1) / 2) * ease(t / .08);
-      g.drawImage(bladeArt, -w / 2, -h, w, h); g.restore();
+      const release = ease(t / (.12 + q * .035));
+      const drift = ease((t - .15) / .52);
+      const radius = reach * (.08 + .36 * release + .23 * drift);
+      const fly = Math.max(0, t - .17), opacity = 1 - clamp((t - .22) / (.46 + q * .09)) ** 1.25;
+      if (opacity <= 0) continue;
+      const length = (80 + q * 32) * (.38 + .62 * release) * (1 - .26 * drift);
+      const width = (36 + q * 18) * (.5 + .5 * release);
+      const x = Math.cos(angle) * radius, y = sy * radius * .75 - 10 - Math.sin(clamp(fly / .5) * Math.PI) * (10 + q * 13);
+      g.save(); g.translate(x, y); g.scale(1, .82);
+      g.rotate(angle + Math.PI / 2 + fly * (i % 2 ? -.22 : .22));
+      g.globalAlpha *= opacity * .98;
+      g.drawImage(shardArt[i % 2], -width / 2, -length, width, length); g.restore();
+      // Brief straight wakes emphasise an explosive push, not an orbit.
+      if (t < .36) {
+        g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = rgba(FROST_WHITE, pop * .72); g.lineWidth = (5 + q * 3) * pop + .3;
+        g.beginPath(); g.moveTo(x * .3, y * .3); g.lineTo(x * .96, y * .96); g.stroke(); g.restore();
+      }
     }
     if (front) {
-      g.save(); g.globalCompositeOperation = 'lighter';
-      // Exactly 28 deterministic crystal flecks; their final lift dissolves the sword.
-      for (let i = 0; i < 28; i++) {
-        const a = i * 2.399963 + (e.id || 0) * .31, q = i % 7 / 6;
-        const rr = reach * (.21 + ease(t / .85) * (.35 + q * .46));
-        let x = Math.cos(a) * rr, y = Math.sin(a) * rr * .68 - 22 - t * (9 + q * 15);
-        let born = 1;
-        if (i < 8) { const age = t - (.66 + q * .12); if (age < 0) continue; born = ease(age / .1); x = Math.cos(a) * (12 + age * 50); y = -92 - q * 153 - age * 35; }
-        const life = fade * born * (i % 4 === 0 ? .95 : .65), size = (i % 4 === 0 ? 7 : 3.5) * (1 - k * .5);
-        star(g, x, y, size, rgba(i % 5 === 0 ? GOLD : AQUA, life), a + t * .8, .45);
-        if (i % 4 === 0) star(g, x, y, size * .5, rgba(IVORY, life), a + t * .8);
+      // Twelve small angular fragments coast outward/upward after the main impact.
+      g.save();
+      for (let i = 0; i < 12; i++) {
+        const angle = i * 2.399963 + (e.id || 0) * .19, q = i % 4 / 3;
+        const age = t - .045 - q * .035; if (age < 0) continue;
+        const radius = reach * (.22 + .67 * ease(age / .6));
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius * .77 - 16 - Math.sin(clamp(age / duration) * Math.PI) * (18 + q * 28);
+        const a = out(age / (duration - .07)) * .85;
+        const size = (9 + q * 11) * (1 - k * .35);
+        g.save(); g.translate(x, y); g.rotate(angle + age * (i % 2 ? 2.3 : -2.7));
+        g.globalAlpha *= a; g.drawImage(shardArt[i % 2], -size * .22, -size, size * .44, size); g.restore();
+        if (i % 3 === 0) { g.save(); g.globalCompositeOperation = 'lighter'; star(g, x, y, 3 * a, rgba(FROST_WHITE, a), angle, .4); g.restore(); }
       }
       g.restore();
     }

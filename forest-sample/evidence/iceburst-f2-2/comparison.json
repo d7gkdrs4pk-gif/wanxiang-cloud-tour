@@ -1,0 +1,88 @@
+{
+  "method": "Actual native touch normal gameplay screenshot; same camera and spawn. Existing pause API used solely to hold real animation time. No crop, enlargement or model closeup. Before image is unchanged F2.1 historical capture.",
+  "viewport": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "before": {
+    "file": "before-pulse.png",
+    "version": "雾林试炼 F.2.1",
+    "sourceCommit": "5ce3c40",
+    "capture": {
+      "name": "ascend",
+      "target": 0.28,
+      "actualT": 0.2833,
+      "duration": 1.35,
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "playerXY": [
+        768,
+        940
+      ],
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 32,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:burst": 5,
+          "pulse:ascend": 27
+        },
+        "maxParticlesPerEvent": 28,
+        "cachedStamps": 4,
+        "orbitingSwords": 8,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.1"
+      }
+    }
+  },
+  "after": {
+    "file": "after-pulse.png",
+    "version": "雾林试炼 F.2.2",
+    "capture": {
+      "name": "eruption",
+      "target": 0.28,
+      "actualT": 0.2833999999999999,
+      "duration": 1.35,
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "playerXY": [
+        768,
+        940
+      ],
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 31,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:burst": 5,
+          "pulse:shatter": 26
+        },
+        "maxParticlesPerEvent": 26,
+        "cachedStamps": 4,
+        "primaryIceChunks": 14,
+        "secondaryFragments": 12,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.2"
+      }
+    }
+  },
+  "sameCamera": true,
+  "samePlayerXY": true,
+  "sameZoom": true
+}

@@ -1,0 +1,131 @@
+{
+  "loadedRuntimeSources": [
+    {
+      "file": "main.js",
+      "url": "http://127.0.0.1:3000/forest-sample/main.js?v=f2-2",
+      "status": 200,
+      "bytes": 29141,
+      "SHA256": "bde7aea6bca6f16c14a763cf0b83b9d6e15e95d6561e02b877cf50e9079a23f8"
+    },
+    {
+      "file": "interface.css",
+      "url": "http://127.0.0.1:3000/forest-sample/interface.css?v=f2-1",
+      "status": 200,
+      "bytes": 12469,
+      "SHA256": "388ba24dd97e0aa385953988b5d2f161b1e67f6884e9d3aeccc7886dac112cf9"
+    },
+    {
+      "file": "simulation.js",
+      "url": "http://127.0.0.1:3000/forest-sample/simulation.js?v=f2-1",
+      "status": 200,
+      "bytes": 25585,
+      "SHA256": "f3256035b257e690857a9d488a19b2e5f7a6f3b310281ee8a7b0aa5759aa5bfd"
+    },
+    {
+      "file": "skill-vfx.js",
+      "url": "http://127.0.0.1:3000/forest-sample/skill-vfx.js?v=f2-2",
+      "status": 200,
+      "bytes": 15248,
+      "SHA256": "ef410d4254dc274d07751b1acfe677469106bf97711d6167718dc80d6cbfcb13"
+    }
+  ],
+  "url": "http://127.0.0.1:3000/forest-sample/?v=iceburst-qa&seed=15734582",
+  "version": "雾林试炼 F.2.2",
+  "environment": "Cloud Linux WebKit26.5/WPE software390x844 DPR2 +landscape",
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "nativeSkillPauseRestartTaps": true,
+  "effectAtCapture": {
+    "id": 1,
+    "type": "pulse",
+    "x": 768,
+    "y": 940,
+    "r": 188,
+    "t": 0.249,
+    "duration": 1.35,
+    "sounded": true
+  },
+  "renderStatsAtCapture": {
+    "draws": {
+      "slash": 0,
+      "pulse": 2,
+      "impact": 0
+    },
+    "phases": {
+      "pulse:burst": 1,
+      "pulse:shatter": 1
+    },
+    "maxParticlesPerEvent": 26,
+    "cachedStamps": 4,
+    "primaryIceChunks": 14,
+    "secondaryFragments": 12,
+    "orbitingSwords": 0,
+    "dynamicPlayerCutout": true,
+    "fullscreenFlash": false,
+    "cameraShake": false,
+    "effectVersion": "F.2.2"
+  },
+  "titleLayouts": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "notice": {
+        "x": 142,
+        "y": 132,
+        "width": 106,
+        "height": 38.796875
+      },
+      "hero": {
+        "x": 195,
+        "y": 447.32000000000005,
+        "head": 385.32000000000005,
+        "zoom": 1
+      },
+      "overlapsHero": false
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "notice": {
+        "x": 386,
+        "y": 273.609375,
+        "width": 72,
+        "height": 30.390625
+      },
+      "hero": {
+        "x": 422,
+        "y": 206.70000000000002,
+        "head": 154.00000000000003,
+        "zoom": 0.85
+      },
+      "overlapsHero": false
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "notice": {
+        "x": 248,
+        "y": 203.609375,
+        "width": 72,
+        "height": 30.390625
+      },
+      "hero": {
+        "x": 284,
+        "y": 169.60000000000002,
+        "head": 116.90000000000003,
+        "zoom": 0.85
+      },
+      "overlapsHero": false
+    }
+  ],
+  "restartClearsFX": true,
+  "errors": [],
+  "failedRequests": [],
+  "sourceCommit": "working-tree-f2-2"
+}
