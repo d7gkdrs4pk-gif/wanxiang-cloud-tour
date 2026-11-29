@@ -3,7 +3,7 @@
   "physicalIPhone": false,
   "source": {
     "simulationSHA256": "085882b108f9b9a8832c0f311635dee48fd98767f5b761bc21d476f635e77018",
-    "mainSHA256": "51d71749f8c7410b8a6ddc5748f2368ef21bb205c8c66afc786db64dd14f5671"
+    "mainSHA256": "3b9733a12da511a62e9535a6e0fd7e24019ed62e78de16c506a253e88fff036f"
   },
   "obstacles": [
     {
@@ -111,7 +111,7 @@
     {
       "name": "normal inputs complete the ordered first level and real reward loop",
       "passed": true,
-      "wallMs": 279.040438,
+      "wallMs": 283.697545,
       "stateCheats": false,
       "runs": [
         {
@@ -419,7 +419,7 @@
     {
       "name": "same seed and actions are deterministic through the complete level",
       "passed": true,
-      "wallMs": 108.49617599999999,
+      "wallMs": 114.333148,
       "seed": 36,
       "time": 184.3166666667055,
       "phase": "won",
@@ -428,7 +428,7 @@
     {
       "name": "upgrade freezes combat, chapter progress, cooldowns and rejects invalid choices",
       "passed": true,
-      "wallMs": 1.8958030000000008,
+      "wallMs": 1.6401200000000244,
       "time": 9.416666666666714,
       "offered": [
         "flow",
@@ -441,21 +441,21 @@
     {
       "name": "natural melee retains windup and only hits after .22s",
       "passed": true,
-      "wallMs": 1.8787379999999985,
+      "wallMs": 1.5990979999999695,
       "preAttackT": 0.219,
       "postAttackT": 0.221
     },
     {
       "name": "manual pulse repeat cannot bypass 8-second cooldown",
       "passed": true,
-      "wallMs": 1.1302650000000085,
+      "wallMs": 1.0353430000000117,
       "interval": 8,
       "beforeEightRejected": true
     },
     {
       "name": "elite and guardian ground tells use the same fixed circle for actual damage",
       "passed": true,
-      "wallMs": 3.578326000000004,
+      "wallMs": 3.293721000000005,
       "fixtureOnly": true,
       "cases": [
         {
@@ -499,7 +499,7 @@
     {
       "name": "a no-movement run can genuinely lose",
       "passed": true,
-      "wallMs": 41.300996,
+      "wallMs": 48.857680000000016,
       "stateCheats": false,
       "time": 71.5166666666639,
       "kills": 37,
@@ -552,7 +552,7 @@
     {
       "name": "encounter timers never award victory while a guardian is alive",
       "passed": true,
-      "wallMs": 0.38190300000002253,
+      "wallMs": 0.41470199999997703,
       "fixtureOnly": true,
       "time": 205.10000000000008,
       "liveGuardianHP": 130,
@@ -561,7 +561,7 @@
     {
       "name": "required spawn fallback survives deliberately unusable random samples and preserves cap",
       "passed": true,
-      "wallMs": 0.39742599999999584,
+      "wallMs": 0.3600209999999606,
       "fixtureOnly": true,
       "fallbackPosition": {
         "x": 1330,
@@ -574,7 +574,7 @@
     {
       "name": "elite and guardian have no hidden body-contact damage during cooldown",
       "passed": true,
-      "wallMs": 0.42960399999998344,
+      "wallMs": 0.4476810000000455,
       "fixtureOnly": true,
       "cases": [
         {
@@ -592,7 +592,7 @@
     {
       "name": "killing a winding-up major cancels that enemy warning immediately",
       "passed": true,
-      "wallMs": 1.136064000000033,
+      "wallMs": 1.185508000000027,
       "fixtureOnly": true,
       "cases": [
         {
@@ -610,7 +610,7 @@
     {
       "name": "a late elite still gates the guardian, then unlocks it on real defeat",
       "passed": true,
-      "wallMs": 0.5290130000000204,
+      "wallMs": 0.7454290000000015,
       "fixtureOnly": true,
       "delayedTime": 205,
       "guardianAbsentWhileEliteAlive": true,
@@ -620,7 +620,7 @@
     {
       "name": "restart clears encounters and progress while retaining the actual map",
       "passed": true,
-      "wallMs": 0.1820730000000026,
+      "wallMs": 0.18729099999995924,
       "obstaclesRetained": 20,
       "fullSnapshotMatchesFresh": true
     }
@@ -8278,13 +8278,13 @@
     }
   ],
   "sourceUnchangedDuringChecks": true,
-  "wallMs": 441.513519,
+  "wallMs": 458.89628600000003,
   "passed": true,
   "knownLimits": [
     {
       "id": "inherited-flow-cap-copy",
       "sourceInspection": true,
-      "note": "Inherited speed cap270: after cap, 轻步 retains +10% speed copy while magnet+28 still applies. F.2 preserves existing upgrade rules; queued for later item/build round."
+      "note": "Inherited movement speed caps270; aftercap轻步stilladvertises+10% butmagnet+28 applies. Preservedexistingrules; lateritem/buildround."
     }
   ]
 }

@@ -1,0 +1,70 @@
+{
+  "version": "雾林试炼 F.2",
+  "sourceCommit": "13d388d",
+  "sourceURL": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-clear&seed=15734582",
+  "seed": 15734582,
+  "environment": "Cloud Linux Chromium / CPU Canvas2D,390x844 DPR1 native CDP touchscreen",
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "nativeTouch": true,
+  "measuredActiveFPS": 59.71237464984143,
+  "encodingFPS": 25,
+  "videos": [
+    {
+      "file": "first-level-full.mp4",
+      "sourceStartOffset": 1.9820728320000853,
+      "timeScale": 1,
+      "originalSpeed": true,
+      "audioTrack": false,
+      "SHA256": "2c429c4365f4715d6d275349eaaf2ea8c0ba22e470d43b0e9947ef1653b1dd43",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 390,
+            "height": 844,
+            "r_frame_rate": "25/1",
+            "nb_frames": "4395"
+          }
+        ],
+        "format": {
+          "duration": "175.800000",
+          "size": "17637576"
+        }
+      }
+    },
+    {
+      "file": "elite-play-24s.mp4",
+      "sourceStartOffset": 67.48378071900015,
+      "timeScale": 1,
+      "originalSpeed": true,
+      "audioTrack": false,
+      "SHA256": "c3b193869f021e24a708593a9e6f1832086b92ff2cdfda6e846079f0e0eec0ca",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 390,
+            "height": 844,
+            "r_frame_rate": "25/1",
+            "nb_frames": "599"
+          }
+        ],
+        "format": {
+          "duration": "23.960000",
+          "size": "4073708"
+        }
+      }
+    }
+  ],
+  "coverFrame": {
+    "file": "elite-cover.png",
+    "rawVideoOffset": 83.22184835799997,
+    "method": "Unmodified frame from original-speed raw recording",
+    "SHA256": "4559c0a36c60eb31f01472c39dba6a22387989935f846351320da243f188b82c"
+  }
+}
