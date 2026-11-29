@@ -1,6 +1,6 @@
 /* Original forest UI. Both bundled Noto-derived subsets use the SIL OFL. */
-@font-face{font-family:"Forest UI Serif";src:url("assets/fonts/ui-serif.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Forest UI Sans";src:url("assets/fonts/ui-sans.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Forest UI Serif";src:url("assets/fonts/ui-serif.woff2?v=f2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Forest UI Sans";src:url("assets/fonts/ui-sans.woff2?v=f2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 :root{--ui-serif:"Forest UI Serif","Songti SC",serif;--ui-sans:"Forest UI Sans","PingFang SC",system-ui,sans-serif;--ui-ink:#29483b;--ui-paper:#eeeedd;--ui-soft:#bbcaaf}
 body{font-family:var(--ui-sans);font-synthesis:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{font-family:var(--ui-sans);font-weight:400}
@@ -59,3 +59,13 @@ button{font-family:var(--ui-sans);font-weight:400}
 @media(min-width:700px),(min-width:480px) and (max-height:550px){.choice-wrap{max-width:820px}#choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.choice{flex-direction:column;justify-content:flex-start;gap:10px;min-height:212px;padding:20px 16px;text-align:center}.choice-icon{width:49px;height:49px}.choice-copy{flex:1}.choice-category{margin-bottom:4px}.choice small{margin-top:7px;font-size:12px}.choice .choose-mark{display:none}.panel-head>p{max-width:none}.choice-wrap>.panel-foot{margin-top:16px}}
 @media(min-width:480px) and (max-height:360px){.modal{padding-top:calc(12px + var(--safe-top));padding-bottom:calc(12px + var(--safe-bottom))}.choice-wrap h2{font-size:24px;margin:3px 0 4px}.eyebrow{font-size:9px}.panel-head>p{margin-bottom:12px;font-size:10px}.choice{min-height:172px;padding:13px 11px;gap:7px}.choice-icon{width:37px;height:37px;border-radius:9px}.choice-icon svg{width:28px;height:28px}.choice-category{font-size:8px}.choice b{font-size:17px}.choice small{font-size:10px;line-height:1.6;margin-top:4px}.choice-wrap>.panel-foot{margin-top:10px;font-size:9px}.paper{padding:16px 24px 12px;max-width:420px}.paper h2{font-size:24px}.paper .panel-head>p{font-size:10px;margin-bottom:9px}.pause-guide{padding:3px 0;margin-bottom:9px}.pause-guide>div{padding:3px 0}.pause-guide p{font-size:10px}.primary{min-height:43px;margin-top:7px;padding:9px 18px}.secondary{min-height:36px;padding:7px 16px;margin-top:3px}#result-stats{padding:11px 0;margin-bottom:13px}}
 @media(prefers-reduced-motion:reduce){.choice,.primary,.secondary{transition:none}}
+
+/* First chapter progress stays below the compact player HUD. */
+#objective{left:50%;right:auto;transform:translateX(-50%);width:232px;text-align:left;padding:6px 10px 7px;border-radius:6px;background:linear-gradient(90deg,#0d2a2100,#0d2a216b 15%,#0d2a216b 85%,#0d2a2100);line-height:1.5;letter-spacing:.3px}
+.stage-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:3px}#stage-label{font:11px/1.5 var(--ui-serif);color:#e7e7ca}#stage-count{font-size:8px;color:#bdcaa8;font-variant-numeric:tabular-nums}#objective-text{display:block;font-size:9px;color:#c1cfb0;line-height:1.6}
+.stage-track{height:2px;margin-top:6px;background:#c3d29c20;overflow:hidden;border-radius:3px}.stage-track i{display:block;width:0;height:100%;background:#c4c391b3;transition:width .2s linear}
+#boss{width:280px;left:calc(50% - 140px)}#boss.elite{border-color:#d1ab675c;background:#2d3326cf}#boss.elite .boss-track i{background:linear-gradient(90deg,#9a804e,#d0b36f)}#boss small{font-size:8px}
+#result-stats span{font-size:24px;white-space:nowrap;letter-spacing:-.3px}
+@media(max-height:550px){#objective{top:calc(var(--safe-top) + 65px);width:216px;padding-top:3px;padding-bottom:4px}#boss{top:calc(var(--safe-top) + 67px)}#objective-text{font-size:8px}.stage-track{margin-top:4px}}
+
+@media(max-width:350px){#result-stats span{font-size:20px;letter-spacing:0}}

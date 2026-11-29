@@ -7,8 +7,26 @@ const ENEMY = {
   seed: { name: '苔芽', hp: 2, r: 13, speed: 61, damage: 10, xp: 2 },
   moth: { name: '月蛾', hp: 2, r: 11, speed: 94, damage: 8, xp: 3 },
   shroom: { name: '伞灵', hp: 4, r: 18, speed: 44, damage: 14, xp: 4 },
-  stag: { name: '古木灵鹿', hp: 90, r: 32, speed: 69, damage: 23, xp: 0 }
+  stag: { name: '古木灵鹿', hp: 130, r: 32, speed: 69, damage: 23, xp: 0 }
 };
+
+
+// Five authored beats share the same traversable forest. Timers open encounters,
+// but victory still requires defeating the guardian; no timer grants a free win.
+export const LEVEL_RULES = Object.freeze({
+  id: 'forest-1', title: '雾林初试', targetDuration: 180,
+  eliteAt: 65, guardianAt: 150, finalWaveEndsAt: 144, enemyCap: 28,
+  elite: Object.freeze({ name: '苔甲伞将', hp: 44, r: 25, speed: 56, damage: 18,
+    scale: 1.35, xp: 12, windup: .82, attackRadius: 118, recover: .8, cooldown: 3 }),
+  guardian: Object.freeze({ windup: .9, attackRadius: 155, recover: .72, cooldown: 2.5 })
+});
+const STAGES = [
+  { id: 'trail', title: '入林试锋', objective: '沿古径前行 · 斩妖凝聚灵光' },
+  { id: 'gathering', title: '群妖渐起', objective: '留意疾行月蛾 · 借清霜破突围' },
+  { id: 'elite', title: '苔甲拦路', objective: '留意孢息蓄力 · 击败苔甲伞将' },
+  { id: 'surge', title: '林海围攻', objective: '借升级稳住阵脚 · 迎接古木守关' },
+  { id: 'guardian', title: '古木守关', objective: '避开红圈蓄势 · 回身击败灵鹿' }
+];
 
 export class ForestRun {
   constructor(options = {}) {
@@ -29,6 +47,9 @@ export class ForestRun {
     if (Number.isFinite(seed)) this.seed = seed >>> 0;
     this._rng = this.seed; this._id = 0; this.time = 0; this.kills = 0;
     this.phase = 'play'; this.bossSpawned = false; this.chestSpawned = false;
+    this.eliteSpawned = false; this.eliteDefeated = false; this._stageIndex = 0;
+    this.encounters = { eliteSpawnedAt: null, eliteDefeatedAt: null, guardianSpawnedAt: null, guardianDefeatedAt: null };
+    this.stageHistory = [{ id: STAGES[0].id, time: 0 }];
     this.chestOpened = false; this.levelChoices = []; this.upgradeTitle = '';
     this.upgradeSource = null; this.result = null; this._spawnIn = 1.7;
     this.stats = { damage: 2, interval: 1.05, range: 106, pulseDamage: 3,
@@ -46,6 +67,36 @@ export class ForestRun {
   }
 
   get level() { return this.player.level; }
+
+  _chapterIndex() {
+    if (this.bossSpawned) return 4;
+    if (this.eliteDefeated) return 3;
+    if (this.time >= LEVEL_RULES.eliteAt) return 2;
+    return this.time >= 30 ? 1 : 0;
+  }
+
+  get chapter() {
+    const index = this._chapterIndex(), stage = STAGES[index];
+    const major = this.enemies.find(e => !e.dead && (index === 2 ? e.elite : e.type === 'stag'));
+    const start = index === 0 ? 0 : index === 1 ? 30 : this.encounters.eliteDefeatedAt ?? 90;
+    const end = index === 0 ? 30 : index === 1 ? LEVEL_RULES.eliteAt : LEVEL_RULES.guardianAt;
+    const progress = index === 2 || index === 4 ? major ? 1 - major.hp / major.maxHp : this.phase === 'won' ? 1 : 0
+      : (this.time - start) / Math.max(1, end - start);
+    return { id: LEVEL_RULES.id, title: LEVEL_RULES.title, stageId: stage.id, stageTitle: stage.title,
+      stageIndex: index, totalStages: STAGES.length, stageProgress: clamp(progress, 0, 1),
+      objective: index === 3 && !this.chestOpened ? '拾取精英宝箱 · 备战古木灵鹿' : stage.objective,
+      eliteSpawned: this.eliteSpawned, eliteDefeated: this.eliteDefeated, bossSpawned: this.bossSpawned,
+      elapsed: this.time, targetDuration: LEVEL_RULES.targetDuration };
+  }
+
+  _updateChapter() {
+    const index = this._chapterIndex();
+    if (index === this._stageIndex) return;
+    this._stageIndex = index;
+    this.stageHistory.push({ id: STAGES[index].id, time: this.time });
+    if (this.stageHistory.length > STAGES.length) this.stageHistory.shift();
+    this.notice = { text: STAGES[index].title + ' · ' + STAGES[index].objective, t: 0, duration: 4 };
+  }
 
   setObstacles(obstacles = []) {
     this.obstacles = obstacles.filter(o => o && Number.isFinite(o.x) &&
@@ -171,12 +222,23 @@ export class ForestRun {
     e.hp = Math.max(0, e.hp - damage); e.hurtT = .16;
     this._number(e.x, e.y - 22, damage);
     this._effect('impact', e.x, e.y, e.r + 8, .2, { enemyType: e.type });
-    if (e.type !== 'stag') this._move(e, dx * 15, dy * 15);
+    if (e.type !== 'stag' && !e.elite) this._move(e, dx * 15, dy * 15);
     if (e.hp > 0) return;
     e.dead = true; this.kills++;
-    this._effect('death', e.x, e.y, e.r * 1.6, .45, { enemyType: e.type });
-    if (e.type === 'stag') { this._finish('won'); return; }
-    this._drop('xp', e.x, e.y, ENEMY[e.type].xp);
+    this.effects = this.effects.filter(fx => fx.type !== 'warning' || fx.enemyId !== e.id);
+    this._effect('death', e.x, e.y, e.r * 1.6, .45, { enemyType: e.type, elite: e.elite, scale: e.scale });
+    if (e.type === 'stag') { this.encounters.guardianDefeatedAt = this.time; this._finish('won'); return; }
+    if (e.elite) {
+      this.eliteDefeated = true; this.encounters.eliteDefeatedAt = this.time;
+      this._spawnIn = Math.max(this._spawnIn, 6);
+      this.chestSpawned = true; this._drop('chest', e.x + 30, e.y + 16, 1);
+      this._drop('xp', e.x, e.y, LEVEL_RULES.elite.xp); this._heal(24);
+      this._effect('chest', e.x, e.y, 64, .7, { elite: true });
+      this._updateChapter();
+      this.notice = { text: '苔甲伞将已破 · 宝箱与灵光落在身旁', t: 0, duration: 4 };
+      return;
+    }
+    this._drop('xp', e.x, e.y, e.xp ?? ENEMY[e.type].xp);
     const healthChance = this.player.hp < this.player.maxHp * .6 ? .23 : .08;
     if (this._random() < healthChance) this._drop('health', e.x + 13, e.y + 5, 18);
   }
@@ -193,34 +255,38 @@ export class ForestRun {
     return true;
   }
 
-  _spawn(type) {
-    if (this.enemies.filter(e => !e.dead).length >= 42) return false;
-    const p = this.player, spec = ENEMY[type];
+  _spawn(type, options = {}) {
+    const elite = options.elite === true, required = elite || type === 'stag';
+    const cap = LEVEL_RULES.enemyCap - (required ? 0 : 2);
+    if (this.enemies.filter(e => !e.dead).length >= cap) return false;
+    const p = this.player, spec = elite ? LEVEL_RULES.elite : ENEMY[type];
+    if (!spec) return false;
     let position = null;
     for (let attempt = 0; attempt < 50; attempt++) {
-      const angle = this._random() * Math.PI * 2, distance = (type === 'stag' ? 450 : 330) + this._random() * 170;
+      const angle = this._random() * Math.PI * 2, distance = (required ? 395 : 330) + this._random() * 135;
       const x = clamp(p.x + Math.cos(angle) * distance, spec.r + 20, WORLD - spec.r - 20);
       const y = clamp(p.y + Math.sin(angle) * distance, spec.r + 20, WORLD - spec.r - 20);
       if (Math.hypot(x - p.x, y - p.y) >= 290 && this._legal(x, y, spec.r)) { position = { x, y }; break; }
     }
-    if (!position && type === 'stag') {
-      // A dense but traversable forest must not defer the guardian forever
-      // merely because the random ring samples happened to land on roots.
+    if (!position && required) {
+      // Required encounters get a deterministic legal fallback near a world edge
+      // or dense roots. They cannot be skipped by unlucky random ring samples.
       let best = Infinity;
-      for (let y = 80; y < WORLD - 80; y += 80) for (let x = 80; x < WORLD - 80; x += 80) {
-        const d = Math.hypot(x - p.x, y - p.y);
-        if (d >= 290 && Math.abs(d - 450) < best && this._legal(x, y, spec.r)) {
-          position = { x, y }; best = Math.abs(d - 450);
-        }
+      for (let y = 70; y < WORLD - 70; y += 60) for (let x = 70; x < WORLD - 70; x += 60) {
+        const d = Math.hypot(x - p.x, y - p.y), error = Math.abs(d - 395);
+        if (d >= 240 && error < best && this._legal(x, y, spec.r)) { position = { x, y }; best = error; }
       }
     }
     if (!position) return false;
+    const tier = required ? 0 : this.time >= 100 ? 2 : this.time >= 30 ? 1 : 0;
+    const hp = spec.hp + tier;
     const e = { id: ++this._id, type, name: spec.name, ...position, r: spec.r,
-      hp: spec.hp, maxHp: spec.hp, speed: spec.speed, dirX: 0, dirY: 1,
-      moving: false, mode: 'chase', attackT: 0, attackCooldown: type === 'stag' ? 2 : 0,
+      hp, maxHp: hp, speed: spec.speed + tier * 3, damage: spec.damage, xp: spec.xp + Math.floor(tier / 2),
+      elite, scale: elite ? spec.scale : 1, tier, dirX: 0, dirY: 1,
+      moving: false, mode: 'chase', attackT: 0, attackCooldown: required ? 2 : 0,
       hurtT: 0, spawnT: .65, animT: this._random() * 5, dead: false };
     this.enemies.push(e);
-    this._effect('spawn', e.x, e.y, e.r + 12, .5, { enemyType: type });
+    this._effect('spawn', e.x, e.y, e.r + 12, .5, { enemyType: type, elite });
     return true;
   }
 
@@ -245,28 +311,33 @@ export class ForestRun {
   _updateEnemy(e, dt) {
     e.animT += dt; e.hurtT = Math.max(0, e.hurtT - dt); e.spawnT = Math.max(0, e.spawnT - dt);
     e.attackCooldown = Math.max(0, e.attackCooldown - dt);
-    if (e.type !== 'stag') {
+    const major = e.type === 'stag' || e.elite;
+    if (!major) {
       this._chase(e, dt);
       if (e.spawnT <= 0 && Math.hypot(e.x - this.player.x, e.y - this.player.y) < e.r + this.player.r + 3)
-        this._damagePlayer(ENEMY[e.type].damage, e.x, e.y);
+        this._damagePlayer(e.damage ?? ENEMY[e.type].damage, e.x, e.y);
       return;
     }
-    // The guardian never inflicts passive body-contact damage. Its only damage
-    // follows this fixed visible circle; position stays still during the tell.
+    // Neither major enemy inflicts passive body-contact damage. During a tell,
+    // its real damaging centre stays exactly where the visible warning began.
+    const rule = e.elite ? LEVEL_RULES.elite : LEVEL_RULES.guardian;
+    if (e.spawnT > 0) { e.moving = false; return; }
     if (e.mode === 'windup') {
       e.moving = false; e.attackT += dt;
-      if (e.attackT >= .9) {
-        this._effect('impact', e.x, e.y, 155, .48, { boss: true });
-        if (Math.hypot(this.player.x - e.x, this.player.y - e.y) <= 155 + this.player.r)
-          this._damagePlayer(ENEMY.stag.damage, e.x, e.y);
-        e.mode = 'recover'; e.attackT = 0; e.attackCooldown = 2.5;
+      if (e.attackT >= rule.windup) {
+        const x = e.warnX ?? e.x, y = e.warnY ?? e.y;
+        this._effect('impact', x, y, rule.attackRadius, .48, { boss: !e.elite, elite: e.elite, enemyId: e.id });
+        if (Math.hypot(this.player.x - x, this.player.y - y) <= rule.attackRadius + this.player.r)
+          this._damagePlayer(e.damage, x, y);
+        e.mode = 'recover'; e.attackT = 0; e.attackCooldown = rule.cooldown;
       }
     } else if (e.mode === 'recover') {
       e.moving = false; e.attackT += dt;
-      if (e.attackT >= .72) { e.mode = 'chase'; e.attackT = 0; }
-    } else if (e.attackCooldown <= 0 && Math.hypot(e.x - this.player.x, e.y - this.player.y) < 205) {
-      e.mode = 'windup'; e.attackT = 0; e.moving = false;
-      this._effect('warning', e.x, e.y, 155, .9, { boss: true, enemyId: e.id });
+      if (e.attackT >= rule.recover) { e.mode = 'chase'; e.attackT = 0; }
+    } else if (e.attackCooldown <= 0 && Math.hypot(e.x - this.player.x, e.y - this.player.y) < rule.attackRadius + 50) {
+      e.mode = 'windup'; e.attackT = 0; e.moving = false; e.warnX = e.x; e.warnY = e.y;
+      this._effect('warning', e.warnX, e.warnY, rule.attackRadius, rule.windup,
+        { boss: !e.elite, elite: e.elite, enemyId: e.id });
     } else this._chase(e, dt);
   }
 
@@ -278,8 +349,8 @@ export class ForestRun {
       if (d >= min || d < .001) continue;
       const amount = Math.min(1.1, (min - d) * .12), ux = dx / d * amount, uy = dy / d * amount;
       // Preserve the guardian's telegraphed center instead of moving its circle.
-      if (a.type !== 'stag') this._move(a, -ux, -uy);
-      if (b.type !== 'stag') this._move(b, ux, uy);
+      if (a.type !== 'stag' && !a.elite) this._move(a, -ux, -uy);
+      if (b.type !== 'stag' && !b.elite) this._move(b, ux, uy);
     }
   }
 
@@ -355,7 +426,7 @@ export class ForestRun {
   _finish(phase) {
     this.phase = phase; this.player.moving = false;
     this.levelChoices = []; this.upgradeTitle = ''; this.upgradeSource = null;
-    this.result = { time: this.time, kills: this.kills, level: this.player.level, chestOpened: this.chestOpened };
+    this.result = { time: this.time, kills: this.kills, level: this.player.level, chestOpened: this.chestOpened, chapterId: LEVEL_RULES.id, chapterTitle: LEVEL_RULES.title, eliteDefeated: this.eliteDefeated };
     this.enemies = this.enemies.filter(e => !e.dead);
   }
 
@@ -383,24 +454,26 @@ export class ForestRun {
       if (p.attackT >= ATTACK_END) { p.attackT = -1; p.attackPhase = 'idle'; }
       if (this.phase !== 'play') return;
     }
-    if (!this.bossSpawned && this.time >= 54) {
-      if (this._spawn('stag')) { this.bossSpawned = true; this.notice = { text: '古木灵鹿现身 · 躲开红圈后反击', t: 0, duration: 5 }; }
+    if (!this.eliteSpawned && this.time >= LEVEL_RULES.eliteAt && this._spawn('shroom', { elite: true })) {
+      this.eliteSpawned = true; this.encounters.eliteSpawnedAt = this.time;
     }
-    if (!this.bossSpawned) {
+    if (!this.bossSpawned && this.eliteDefeated && this.time >= LEVEL_RULES.guardianAt && this._spawn('stag')) {
+      this.bossSpawned = true; this.encounters.guardianSpawnedAt = this.time;
+    }
+    this._updateChapter();
+    if (!this.bossSpawned && this.time < LEVEL_RULES.finalWaveEndsAt) {
       this._spawnIn -= dt;
       if (this._spawnIn <= 0) {
-        this._spawnIn = this.time < 12 ? 2.1 : this.time < 30 ? 1.45 : 1.05;
-        if (this.enemies.length < 32) {
-          const r = this._random(); this._spawn(r < .52 ? 'seed' : r < .80 ? 'moth' : 'shroom');
-          if (this.time > 26 && this._random() < .30) this._spawn(this._random() < .5 ? 'seed' : 'moth');
-        }
+        const eliteActive = this.eliteSpawned && !this.eliteDefeated;
+        this._spawnIn = eliteActive ? 3.6 : this.time < 30 ? 2.1 : this.time < 65 ? 1.65 : this.time < 120 ? 1.2 : .95;
+        const r = this._random();
+        this._spawn(eliteActive ? r < .72 ? 'seed' : 'moth' : this.time < 15 ? 'seed'
+          : r < (this.time < 30 ? .62 : .43) ? 'seed' : r < .76 ? 'moth' : 'shroom');
+        if (!eliteActive && this.time > 45 && this._random() < (this.time > 120 ? .4 : .22))
+          this._spawn(this._random() < .55 ? 'seed' : 'moth');
       }
     }
-    if (!this.chestSpawned && this.time >= 28 && this.kills >= 8) {
-      this.chestSpawned = true;
-      this._drop('chest', p.x + 72, p.y - 45, 1);
-      this.notice = { text: '发现林间宝箱', t: 0, duration: 3 };
-    }
+
     for (const e of this.enemies) { if (!e.dead) this._updateEnemy(e, dt); if (this.phase !== 'play') break; }
     this.enemies = this.enemies.filter(e => !e.dead);
     if (this.phase !== 'play') return;
@@ -422,10 +495,10 @@ export class ForestRun {
   }
 
   _ui() {
-    const boss = this.enemies.find(e => e.type === 'stag' && !e.dead);
-    return { phase: this.phase, time: this.time, kills: this.kills, level: this.player.level,
+    const boss = this.enemies.find(e => !e.dead && (e.type === 'stag' || e.elite));
+    return { chapter: this.chapter, encounters: { ...this.encounters }, stageHistory: this.stageHistory.map(s => ({ ...s })), phase: this.phase, time: this.time, kills: this.kills, level: this.player.level,
       player: { ...this.player }, bossSpawned: this.bossSpawned,
-      boss: boss ? { hp: boss.hp, maxHp: boss.maxHp, name: boss.name, mode: boss.mode } : null,
+      boss: boss ? { hp: boss.hp, maxHp: boss.maxHp, name: boss.name, mode: boss.mode, type: boss.type, isElite: boss.elite, x: boss.x, y: boss.y } : null,
       levelChoices: this.levelChoices.map(c => ({ ...c })), upgradeTitle: this.upgradeTitle,
       upgradeSource: this.upgradeSource, chestOpened: this.chestOpened,
       cooldowns: { attack: this.player.attackCooldown, pulse: this.player.pulseCooldown, pulseMax: this.stats.pulseInterval },
