@@ -1,5 +1,5 @@
-// Original Canvas2D combat art. No image downloads, filters, screen flashes or
-// random simulation state: every ribbon is derived from the real effect time.
+// Canvas2D combat art with original, locally cached painted ice clusters.
+// No runtime filters, screen flashes, or random simulation state.
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = x => 1 - (1 - clamp(x)) ** 3;
@@ -71,47 +71,21 @@ function artStamp(width, height, paint) {
   const c = document.createElement('canvas'); c.width = width * 2; c.height = height * 2;
   const g = c.getContext('2d'); g.scale(2, 2); paint(g); return c;
 }
-function iceShardStamp(variant = 0) {
-  return artStamp(80, 160, g => {
-    // The real, opaque base edge is y=150. Renderers anchor that edge to ground,
-    // not to the bottom of the 160px canvas (which includes transparent padding).
-    const tip = [40, 5], left = variant ? [9, 104] : [7, 111];
-    const right = variant ? [71, 108] : [67, 115], ridge = variant ? [43, 92] : [36, 99];
-    const lowerLeft = [23, 150], lowerRight = [57, 150];
-    const facet = (points, color) => { g.fillStyle = color; g.beginPath();
-      points.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fill(); };
-    const shell = g.createLinearGradient(8, 22, 67, 149);
-    shell.addColorStop(0, '#e5fff57c'); shell.addColorStop(.4, '#9de5eb63'); shell.addColorStop(1, '#4c91ab83');
-    facet([tip, left, lowerLeft, lowerRight, right], '#86d8e65c');
-    facet([tip, left, ridge], shell);
-    facet([tip, ridge, right], '#b3f3f46e');
-    facet([left, lowerLeft, ridge], '#74bfc77d');
-    facet([ridge, lowerLeft, lowerRight], '#33708b9e');
-    facet([ridge, lowerRight, right], '#2e658790');
-    // Mottled milky refraction lives inside the transparent shell.
-    facet([[39, 22], [26, 102], [31, 134], [43, 144], [48, 100]], '#edfff56e');
-    facet([[41, 33], [45, 105], [53, 129], [55, 99]], '#e2ffff48');
-    facet([[37, 14], [35, 58], [34, 101], [39, 121], [42, 71]], '#f3fffc96');
-    g.strokeStyle = '#effff5dc'; g.lineWidth = 1.25; g.beginPath();
-    g.moveTo(...left); g.lineTo(...tip); g.lineTo(...right); g.stroke();
-    g.strokeStyle = '#c8ffff9e'; g.lineWidth = .85; g.beginPath();
-    g.moveTo(...tip); g.lineTo(...ridge); g.lineTo(...lowerLeft);
-    g.moveTo(...ridge); g.lineTo(...lowerRight); g.stroke();
-    // Uneven, branching internal fissures and trapped pale grain, baked once.
-    g.strokeStyle = '#f1fff9a0'; g.lineWidth = .65; g.beginPath();
-    g.moveTo(39, 54); g.lineTo(31, 76); g.lineTo(36, 84); g.lineTo(26, 110);
-    g.moveTo(34, 82); g.lineTo(45, 91); g.lineTo(46, 113);
-    g.moveTo(42, 104); g.lineTo(50, 119); g.lineTo(46, 133); g.stroke();
-    for (let i = 0; i < 13; i++) {
-      const x = 27 + (i * 17 % 26), y = 89 + (i * 13 % 53);
-      g.fillStyle = i % 3 ? '#e7fffa54' : '#f4fff88c';
-      g.fillRect(x, y, i % 3 ? .8 : 1.2, i % 4 ? 1 : 1.5);
-    }
-    // Frost is part of the actual touching base, without floating lower padding.
-    facet([[20, 139], [29, 135], [34, 141], [42, 136], [49, 141], [59, 138], lowerRight, lowerLeft], '#e4fff2b8');
-    g.strokeStyle = '#f2fff5d9'; g.lineWidth = 1; g.beginPath();g.moveTo(23,150);g.lineTo(57,150);g.stroke();
+// Preserve continuous alpha: the scene atlas loader intentionally has a hard
+// cutout, which is unsuitable for refractive ice and painted edge light.
+function loadSkillImage(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    const timer = setTimeout(() => reject(Error('清霜素材载入超时：' + url.pathname)), 20000);
+    image.onload = async () => {
+      try { if (image.decode) await image.decode(); clearTimeout(timer); resolve(image); }
+      catch (error) { clearTimeout(timer); reject(error); }
+    };
+    image.onerror = () => { clearTimeout(timer); reject(Error('清霜素材读取失败：' + url.pathname)); };
+    image.src = url.href;
   });
 }
+const smooth = x => { const k = clamp(x); return k * k * (3 - 2 * k); };
 function coldMistStamp() {
   return artStamp(160, 72, g => {
     // A single reusable, soft low cloud. No per-frame blur or full-screen fog.
@@ -124,11 +98,67 @@ function coldMistStamp() {
   });
 }
 
+function coldGroundAuraStamp() {
+  return artStamp(256, 160, g => {
+    // One connected, irregular blue vapour bed, baked once. The empty centre
+    // preserves the caster; lobe overlaps tie the separate planted roots together.
+    for (let i = 0; i < 12; i++) {
+      const a = i * TAU / 12 + Math.sin(i * 2.7) * .07;
+      const x = 128 + Math.cos(a) * (79 + i % 3 * 3), y = 80 + Math.sin(a) * (32 + i % 2 * 4);
+      g.save(); g.translate(x, y); g.scale(44 + i % 3 * 5, 23 + i % 4 * 2);
+      const grad = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+      grad.addColorStop(0, 'rgba(79,188,255,.37)');
+      grad.addColorStop(.38, 'rgba(64,169,255,.29)');
+      grad.addColorStop(.74, 'rgba(64,169,255,.11)');
+      grad.addColorStop(1, 'rgba(64,169,255,0)');
+      g.fillStyle = grad; g.fillRect(-1, -1, 2, 2); g.restore();
+    }
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.translate(128, 80); g.scale(47, 32);
+    const hole = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+    hole.addColorStop(0, 'rgba(0,0,0,.95)'); hole.addColorStop(.55, 'rgba(0,0,0,.6)'); hole.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = hole; g.fillRect(-1, -1, 2, 2); g.restore();
+  });
+}
+
 export function createSkillVFX() {
-  const goldGlow = glowStamp(GOLD), aquaGlow = glowStamp(AQUA), shardArt = [iceShardStamp(0), iceShardStamp(1)], mistArt = coldMistStamp();
-  let lastLayoutKey = '', spikeLayout = [];
-  const stats = { draws: { slash: 0, pulse: 0, impact: 0 }, phases: {}, maxParticlesPerEvent: 12,
-    cachedStamps: 5, primaryIceChunks: 14, primarySpikes: 14, groundAnchored: true, rootChips: 28, mistPuffs: 10, secondaryFragments: 12, orbitingSwords: 0, dynamicPlayerCutout: true, fullscreenFlash: false, cameraShake: false, effectVersion: 'F.2.3', lastPulseGeometry: null };
+  const goldGlow = glowStamp(GOLD), aquaGlow = glowStamp(AQUA), mistArt = coldMistStamp(), blueGroundAura = coldGroundAuraStamp();
+  const metadataURL = new URL('assets/skills/frost-f2-4/atlas.json', import.meta.url);
+  let iceAtlas = null, frostGround = null, metadata = null, iceFrames = new Map();
+  let lastLayoutKey = '', clusterLayout = [];
+  const stats = { draws: { slash: 0, pulse: 0, impact: 0 }, phases: {}, maxParticlesPerEvent: 8,
+    cachedStamps: 4, externalAtlasImages: 2, cachedImages: 6, groundAuraStamps: 1, sourceFrameCount: 6,
+    primaryIceChunks: 0, primarySpikes: 0, clusterCount: 8, groundAnchored: true,
+    rootChips: 0, mistPuffs: 10, secondaryFragments: 8, orbitingSwords: 0,
+    dynamicPlayerCutout: true, fullscreenFlash: false, cameraShake: false,
+    effectVersion: 'F.2.4', atlasReady: false, sourcePaths: { metadata: metadataURL.href },
+    atlasDimensions: null, lastPulseGeometry: null };
+  const ready = (async () => {
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(metadataURL.href, { signal: controller.signal });
+      if (!response.ok) throw Error('清霜图集目录 HTTP ' + response.status);
+      metadata = await response.json();
+    } catch (error) {
+      throw Error(error.name === 'AbortError' ? '清霜图集目录载入超时' : error.message);
+    } finally { clearTimeout(timer); }
+    const imageURL = new URL(metadata.image, metadataURL), groundURL = new URL(metadata.ground.image, metadataURL);
+    stats.sourcePaths = { metadata: metadataURL.href, clusters: imageURL.href, ground: groundURL.href };
+    [iceAtlas, frostGround] = await Promise.all([loadSkillImage(imageURL), loadSkillImage(groundURL)]);
+    if (iceAtlas.naturalWidth !== metadata.width || iceAtlas.naturalHeight !== metadata.height ||
+        frostGround.naturalWidth !== metadata.ground.width || frostGround.naturalHeight !== metadata.ground.height) {
+      throw Error('清霜图集尺寸与目录不符');
+    }
+    for (const frame of metadata.frames) {
+      if (!frame.name || frame.rect?.length !== 4 || frame.anchor?.length !== 2) throw Error('清霜冰簇锚点缺失');
+      iceFrames.set(frame.name, frame);
+    }
+    for (const name of ['rear-left', 'rear-high', 'rear-right', 'front-left', 'front-low', 'front-right']) {
+      if (!iceFrames.has(name)) throw Error('清霜冰簇缺失：' + name);
+    }
+    stats.sourceFrameCount = iceFrames.size;
+    stats.atlasDimensions = { clusters: [iceAtlas.naturalWidth, iceAtlas.naturalHeight], ground: [frostGround.naturalWidth, frostGround.naturalHeight] };
+    stats.atlasReady = true;
+  })();
   function glow(g, x, y, radius, alpha, cyan = false, sy = 1) {
     if (alpha <= 0 || radius <= 0) return;
     g.save(); g.globalAlpha *= clamp(alpha);
@@ -199,96 +229,96 @@ export function createSkillVFX() {
 
   function pulse(g, e, front, player) {
     const t = Math.max(0, e.t || 0), duration = e.duration || 1.35, k = clamp(t / duration);
-    const reach = e.r || 188, phase = t < .06 ? 'frost' : t < .25 ? 'erupt' : t < .7 ? 'hold' : 'sublimate';
+    const reach = e.r || 188, unit = reach / 188;
+    const phase = t < .045 ? 'frost' : t < .29 ? 'erupt' : t < .78 ? 'hold' : 'dissolve';
     if (front) mark('pulse', phase);
     const layoutKey = [e.id ?? 0, e.x, e.y, reach].join('|');
     if (layoutKey !== lastLayoutKey) {
       lastLayoutKey = layoutKey;
-      spikeLayout = Array.from({length:14},(_,i)=>{
-        const angle = i * TAU / 14 + .09 + Math.sin(i * 4.17) * .026, q = (i * 7 % 11) / 10;
-        const sy=Math.sin(angle), frontness=(sy+1)/2, radius=reach*(.49+q*.045);
-        const lean=65+41*frontness+q*(18-frontness), rise=95-63*frontness+q*(15-frontness);
-        return {index:i,angle,q,sy,rootX:e.x+Math.cos(angle)*radius,rootY:e.y+sy*radius*.69,
-          fullX:Math.cos(angle)*lean,fullY:sy*lean*.58-rise,rise,lean,width:46+q*17,
-          tipX:0,tipY:0,growth:0,height:0};
-      });
+      // Deliberately uneven clumps, not fourteen identical spokes. Each source
+      // contains a connected root and several thick, differently broken pillars.
+      const layout = [
+        ['rear-left', -69, -37, 168, .94, false, .009],
+        ['rear-high', 8, -57, 194, 1, false, .0],
+        ['rear-right', 77, -30, 163, .9, false, .024],
+        ['front-left', -109, 5, 150, .8, false, .014],
+        ['front-right', 111, 15, 158, .77, false, .029],
+        ['front-left', -73, 49, 156, .65, true, .033],
+        ['front-low', 12, 68, 145, .65, true, .018],
+        ['front-right', 83, 51, 148, .63, true, .04]
+      ];
+      clusterLayout = layout.map(([sprite, x, y, size, aspect, isFront, delay], index) => ({
+        index, sprite, rootX: e.x + x * unit, rootY: e.y + y * unit,
+        size: size * unit, aspect, front: isFront, delay, growth: 0,
+        scaleX: 0, scaleY: 0, sourceRect: null, sourceAnchor: null
+      }));
     }
-    const iceFade=1-ease((t-.73)/.49), frostFade=1-ease((t-.95)/.4), pop=out(t/.24);
-    for(const r of spikeLayout){
-      const grow=clamp((t-.04-r.q*.01)/.22);r.growth=grow*grow*(3-2*grow);r.height=r.rise*r.growth;
-      r.tipX=r.rootX+r.fullX*r.growth;r.tipY=r.rootY+r.fullY*r.growth;
+    const iceFade = 1 - smooth((t - .79) / .46), frostFade = 1 - smooth((t - .94) / .41);
+    for (const c of clusterLayout) {
+      c.growth = smooth((t - .035 - c.delay) / .23);
+      const f = iceFrames.get(c.sprite);
+      c.sourceRect = f?.rect || null; c.sourceAnchor = f?.anchor || null;
+      c.scaleX = c.size / 512 * (.74 + .26 * c.growth);
+      c.scaleY = c.size / 512 * c.aspect * c.growth;
+      c.height = f ? f.anchor[1] * c.scaleY : 0;
     }
-    stats.lastPulseGeometry={id:e.id??0,age:t,phase,roots:spikeLayout};
+    stats.lastPulseGeometry = { id: e.id ?? 0, age: t, phase, roots: clusterLayout };
     g.save();
     if (front && player && Number.isFinite(player.x) && Number.isFinite(player.y)) {
-      g.beginPath();g.rect(-4096,-4096,8192,8192);
-      g.ellipse(player.x,player.y-29,24,39,0,0,TAU);g.clip('evenodd');
+      g.beginPath(); g.rect(-4096, -4096, 8192, 8192);
+      g.ellipse(player.x, player.y - 29, 24, 39, 0, 0, TAU); g.clip('evenodd');
     }
-    if(!front){
-      // The damaging impulse is still instantaneous. Growth is visual follow-through.
-      g.save();g.translate(e.x,e.y);g.globalCompositeOperation='lighter';
-      arc(g,reach,0,TAU,rgba(AQUA,.27*out(k)),1);
-      glow(g,0,0,reach,.12*pop,true,.76);
-      arc(g,reach*(.94+.07*ease(t/.18)),0,TAU,rgba(FROST_WHITE,.54*pop),5*pop+.3);
-      g.scale(1,.69);arc(g,reach*.79,0,TAU,rgba(AQUA,.26*pop),1.4);
-      for(let i=0;i<14;i++){
-        const a=i*TAU/14+.1,ca=Math.cos(a),sa=Math.sin(a);
-        g.strokeStyle=rgba(FROST_WHITE,.53*pop);g.lineWidth=1.8*pop+.4;
-        g.beginPath();g.moveTo(ca*27,sa*27);g.lineTo(ca*50,sa*50);
-        g.lineTo(Math.cos(a+.07)*68,Math.sin(a+.07)*68);g.lineTo(ca*reach*.56,sa*reach*.56);g.stroke();
-      }
+    if (!front) {
+      // This exact world-XY circle communicates the existing instantaneous hit;
+      // the later growth is visual follow-through, with no second damage beat.
+      const pop = out(t / .24);
+      g.save(); g.translate(e.x, e.y); g.globalCompositeOperation = 'lighter';
+      arc(g, reach, 0, TAU, rgba(AQUA, .27 * out(k)), 1);
+      glow(g, 0, 0, reach, .09 * pop, true, .76);
+      arc(g, reach * (.94 + .07 * ease(t / .18)), 0, TAU, rgba(FROST_WHITE, .46 * pop), 4 * pop + .3);
       g.restore();
-      // Each contact shadow, frost crust, and pair of short buds has a fixed root.
-      for(const r of spikeLayout){
-        const x=r.rootX,y=r.rootY,w=r.width;
-        g.save();g.fillStyle=rgba('16,59,63',.34*iceFade);
-        g.beginPath();g.ellipse(x+3,y+3,w*.4,w*.13,0,0,TAU);g.fill();
-        g.fillStyle=rgba('220,248,240',.31*frostFade);
-        g.beginPath();g.ellipse(x,y,w*.46,w*.16,-.12,0,TAU);g.fill();
-        g.strokeStyle=rgba('235,255,249',.49*frostFade);g.lineWidth=.8;
-        g.beginPath();g.moveTo(x-w*.47,y+1);g.lineTo(x-5,y-3);g.lineTo(x+1,y+2);g.lineTo(x+w*.43,y-1);g.stroke();
-        for(const side of [-1,1]){
-          const bx=x+side*w*.34,by=y+side*2,h=5+r.q*5;
-          g.fillStyle=rgba('178,228,233',.55*iceFade);g.beginPath();g.moveTo(bx-3,by);g.lineTo(bx+side*3,by-h);g.lineTo(bx+4,by+1);g.closePath();g.fill();
-        }
-        g.restore();
+      if (stats.atlasReady) {
+        const width = reach * 1.74 * (.87 + .13 * ease(t / .19)), height = width * .64;
+        const [ax, ay] = metadata.ground.anchor;
+        g.save(); g.globalAlpha *= (.31 + .33 * ease(t / .1)) * frostFade;
+        g.drawImage(frostGround, e.x - ax / metadata.ground.width * width,
+          e.y - ay / metadata.ground.height * height, width, height); g.restore();
+      }
+      // Low ice-blue light and vapour connect the roots without flattening the
+      // detailed ice faces above. No blur/filter or extra per-frame particles.
+      const auraWidth = reach * 1.91, auraHeight = reach * 1.1;
+      g.save(); g.globalAlpha *= ease(t / .13) * frostFade * .93;
+      g.drawImage(blueGroundAura, e.x - auraWidth / 2, e.y + 9 * unit - auraHeight / 2, auraWidth, auraHeight); g.restore();
+      for (const c of clusterLayout) {
+        g.fillStyle = rgba('12,48,62', .3 * iceFade);
+        g.beginPath(); g.ellipse(c.rootX + 2, c.rootY + 3, c.size * .22, c.size * .06, -.07, 0, TAU); g.fill();
       }
     }
-    // Root-to-tip affine projection includes real vertical rise as well as an
-    // outward lean; its screen-perpendicular width never collapses edge-on.
-    // No primary crystal translates, tumbles, or leaves the soil.
-    for(const r of spikeLayout){
-      if((r.sy>=0)!==front||r.growth<.003||iceFade<=0)continue;
-      const axisLength=Math.hypot(r.fullX,r.fullY)||1;
-      let tangentX=-r.fullY/axisLength,tangentY=r.fullX/axisLength;
-      if(tangentX<0){tangentX=-tangentX;tangentY=-tangentY;}
-      const width=r.width*(.24+.76*r.growth),vx=r.fullX*r.growth,vy=r.fullY*r.growth;
-      g.save();g.transform(tangentX*width,tangentY*width,-vx,-vy,r.rootX,r.rootY);
-      g.globalAlpha*=iceFade*.97;
-      // Source y=150 is the real base edge; y=5 is the point. Padding stays below.
-      g.drawImage(shardArt[r.index%2],-.5,-150/145,1,160/145);g.restore();
+    if (stats.atlasReady) for (const c of clusterLayout) {
+      if (c.front !== front || c.growth < .003 || iceFade <= 0) continue;
+      const [sx, sy, sw, sh] = c.sourceRect, [ax, ay] = c.sourceAnchor;
+      g.save(); g.translate(c.rootX, c.rootY); g.scale(c.scaleX, c.scaleY);
+      g.globalAlpha *= iceFade * Math.min(1, c.growth * 4);
+      // Source registration, not canvas bottom: the planted root never travels.
+      g.drawImage(iceAtlas, sx, sy, sw, sh, -ax, -ay, sw, sh); g.restore();
     }
-    // Only ten low, gently flowing puffs. Their centres stay near the frozen roots.
-    const mistAlpha=ease(t/.14)*(1-ease((t-.91)/.44));
-    for(let i=0;i<10;i++){
-      const a=i*TAU/10+.19,sy=Math.sin(a);if((sy>=0)!==front)continue;
-      const q=i%4/3,rr=reach*(.43+q*.12),drift=Math.sin(t*2.1+i)*7;
-      const x=e.x+Math.cos(a)*rr+drift,y=e.y+sy*rr*.69-2-Math.sin(t*1.8+i)*3;
-      const w=80+q*25+ease(t/.6)*10,h=25+q*5;
-      g.save();g.globalAlpha*=mistAlpha*(.6+q*.12);
-      g.drawImage(mistArt,x-w/2,y-h*.7,w,h);g.restore();
+    // Ten low puffs skim the shared ice floor; no screen-wide fog or snow.
+    const mistAlpha = ease(t / .14) * (1 - ease((t - .98) / .37));
+    for (let i = 0; i < 10; i++) {
+      const a = i * TAU / 10 + .19, sy = Math.sin(a); if ((sy >= 0) !== front) continue;
+      const q = i % 4 / 3, rr = reach * (.4 + q * .13), drift = Math.sin(t * 2.1 + i) * 7;
+      const x = e.x + Math.cos(a) * rr + drift, y = e.y + sy * rr * .69 - 2 - Math.sin(t * 1.8 + i) * 3;
+      const w = (80 + q * 25 + ease(t / .6) * 10) * unit, h = (25 + q * 5) * unit;
+      g.save(); g.globalAlpha *= mistAlpha * (.55 + q * .13);
+      g.drawImage(mistArt, x - w / 2, y - h * .7, w, h); g.restore();
     }
-    if(front){
-      // Late fragments come from crystal tips, not from drifting primary roots.
-      for(let i=0;i<12;i++){
-        const r=spikeLayout[(i*5)%14],birth=.68+r.q*.1,age=t-birth;if(age<0)continue;
-        const life=out(age/Math.max(.2,duration-birth));
-        const x=r.rootX+r.fullX*(.52+r.q*.32)+Math.cos(r.angle)*age*22;
-        const y=r.rootY+r.fullY*(.52+r.q*.32)-age*(15+r.q*15);
-        const size=(6+r.q*8)*(1-age*.25);
-        g.save();g.translate(x,y);g.rotate(r.angle+age*(i%2?1.5:-1.5));g.globalAlpha*=life*.5;
-        g.drawImage(shardArt[i%2],-size*.2,-size,size*.4,size);g.restore();
-      }
+    if (front && t > .79) for (let i = 0; i < 8; i++) {
+      const c = clusterLayout[i], age = t - .79 - c.delay, life = out(age / .53);
+      if (age < 0) continue;
+      const side = i % 2 ? 1 : -1, x = c.rootX + side * (12 + age * 23), y = c.rootY - c.height * .48 - age * 17;
+      const w = 2.2 + (i % 3), h = 6 + (i % 4) * 2;
+      g.fillStyle = rgba(i % 2 ? '192,246,255' : FROST_WHITE, life * .64);
+      g.beginPath(); g.moveTo(x, y - h); g.lineTo(x + w, y); g.lineTo(x - w, y + 3); g.closePath(); g.fill();
     }
     g.restore();
   }
@@ -322,7 +352,13 @@ export function createSkillVFX() {
       if ((event.type === 'impact' && !event.boss) || event.type === 'hit') { impact(ctx, event, front); return true; }
       return false;
     },
-    snapshot: () => ({ ...stats, draws: { ...stats.draws }, phases: { ...stats.phases }, lastPulseGeometry: stats.lastPulseGeometry ? { id:stats.lastPulseGeometry.id, age:stats.lastPulseGeometry.age, phase:stats.lastPulseGeometry.phase, roots:stats.lastPulseGeometry.roots.map(r=>({index:r.index,rootX:r.rootX,rootY:r.rootY,tipX:r.tipX,tipY:r.tipY,growth:r.growth,height:r.height,lean:r.lean})) } : null }),
-    reset: () => { for (const k of Object.keys(stats.draws)) stats.draws[k] = 0; stats.phases = {}; stats.lastPulseGeometry=null;lastLayoutKey='';spikeLayout=[]; }
+    ready,
+    snapshot: () => ({ ...stats, draws: { ...stats.draws }, phases: { ...stats.phases },
+      sourcePaths: { ...stats.sourcePaths }, atlasDimensions: stats.atlasDimensions ? { clusters: [...stats.atlasDimensions.clusters], ground: [...stats.atlasDimensions.ground] } : null,
+      lastPulseGeometry: stats.lastPulseGeometry ? { id: stats.lastPulseGeometry.id, age: stats.lastPulseGeometry.age, phase: stats.lastPulseGeometry.phase,
+        roots: stats.lastPulseGeometry.roots.map(c => ({ index: c.index, sprite: c.sprite, rootX: c.rootX, rootY: c.rootY,
+          front: c.front, growth: c.growth, height: c.height, scaleX: c.scaleX, scaleY: c.scaleY,
+          sourceRect: c.sourceRect ? [...c.sourceRect] : null, sourceAnchor: c.sourceAnchor ? [...c.sourceAnchor] : null })) } : null }),
+    reset: () => { for (const k of Object.keys(stats.draws)) stats.draws[k] = 0; stats.phases = {}; stats.lastPulseGeometry = null; lastLayoutKey = ''; clusterLayout = []; }
   };
 }

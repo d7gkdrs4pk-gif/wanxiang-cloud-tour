@@ -1,0 +1,30 @@
+{
+  "scope": "F2.3 to F2.4, new original layered sprite assets and required loading; gameplay unchanged",
+  "unchangedFunctions": {
+    "slash": {
+      "byteIdentical": true,
+      "SHA256": "d1e296f534ac17ea4469f23506804238f19c73a1bf4fe6575cbf7ba6a5c434f2"
+    },
+    "impact": {
+      "byteIdentical": true,
+      "SHA256": "714e7c2a29d58d21ac4d66f116d2ee7160f44c78c407531390dbe88653d6a307"
+    }
+  },
+  "beforeVfxSHA256": "b3e1300cda07c46476964fff00a8b128e0ef413a9ac535279158cd3e7c95ec53",
+  "afterVfxSHA256": "b6f56a6f0c354725bbb381a7c1ec0ce8709f21d52ad26fd80ada17731638f89c",
+  "simulationSHA256": "f3256035b257e690857a9d488a19b2e5f7a6f3b310281ee8a7b0aa5759aa5bfd",
+  "joystickSHA256": "3523dbe30adcbe24b313ab41dcf0ee9d4b98abaaf828aef6815b1a5987dd40da",
+  "runtimeFiles": 21,
+  "newArt": {
+    "clusterFrames": 6,
+    "placedClusters": 8,
+    "WebPBytes": 1303646,
+    "localCanvasStamps": 4,
+    "loadedImages": 2,
+    "mistPuffs": 10,
+    "lateFragments": 8,
+    "cameraShake": false,
+    "fullscreenFlash": false
+  },
+  "loadingChange": "boot awaits decoded skill assets as sixth progress task; timer cleared in finally; explicit failure and reload retry"
+}

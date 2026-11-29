@@ -1,0 +1,97 @@
+{
+  "version": "F.2.4",
+  "image": "clusters.webp",
+  "width": 1536,
+  "height": 1024,
+  "frames": [
+    {
+      "name": "rear-left",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        458
+      ]
+    },
+    {
+      "name": "rear-high",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        458
+      ]
+    },
+    {
+      "name": "rear-right",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        458
+      ]
+    },
+    {
+      "name": "front-left",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        438
+      ]
+    },
+    {
+      "name": "front-low",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        438
+      ]
+    },
+    {
+      "name": "front-right",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        438
+      ]
+    }
+  ],
+  "ground": {
+    "image": "frost-ground.webp",
+    "width": 1254,
+    "height": 1254,
+    "anchor": [
+      627.0,
+      627.0
+    ]
+  },
+  "source": "Original ImageGen art generated for this game on 2026-11-29, inspired by the supplied ice-effect material/layout reference. No extracted reference pixels, character, checkerboard or watermark.",
+  "alpha": "Continuous source alpha preserved; never apply the scene atlas hard alpha threshold."
+}

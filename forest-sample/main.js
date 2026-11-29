@@ -1,9 +1,9 @@
 import { ForestRun } from './simulation.js?v=f2-1';
 import { createJoystick } from './joystick.js?v=f1-1';
-import { createSkillVFX } from './skill-vfx.js?v=f2-3';
+import { createSkillVFX } from './skill-vfx.js?v=f2-4';
 
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
-const W=1536,VERSION='雾林试炼 F.2.3',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX();
+const W=1536,VERSION='雾林试炼 F.2.4',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX();
 let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0,heroBlocked=false,heroReveal=0;
 // A pinned seed reproduces a report; normal retries vary waves and upgrades.
 const seedText=new URL(location.href).searchParams.get('seed');
@@ -34,7 +34,22 @@ function normalizeFrame(f,name){const r=f.rect,a=f.anchor,b=f.alphaBounds||f.bou
 async function loadAtlas(kind,file='atlas.json'){const base='assets/'+kind+'/',meta=await getJSON(base+file);const img=await getImage(base+(meta.image||'atlas.webp'),true);const entries=Array.isArray(meta.frames)?meta.frames.map(f=>[f.name,f]):Object.entries(meta.frames);return {image:img,meta,frames:new Map(entries.map(([n,f])=>[n,normalizeFrame(f,n)]))};}
 let ground;
 let previousNotice='';
-async function boot(){try{const timeout=setTimeout(()=>{$('load-status').textContent='正在等待林间画卷，可重试载入';$('retry').hidden=false;},20000);let n=0;const progress=()=>{$('load-progress').style.width=(++n/5*100)+'%';};await Promise.all([getImage('assets/ground/forest-ground.webp').then(v=>{ground=v;progress();}),...['hero','enemies','props'].map(k=>loadAtlas(k).then(v=>{atlas[k]=v;progress();})),loadAtlas('hero','supplement.json').then(v=>{atlas.heroExtra=v;progress();})]);clearTimeout(timeout);for(const [k,a]of Object.entries(atlas))telemetry.assets[k]={width:a.image.width,height:a.image.height,frames:a.frames.size};telemetry.assets.ground={width:ground.width,height:ground.height};restart();ready=true;telemetry.ready=true;telemetry.loadedAt=performance.now();$('loading').hidden=true;last=performance.now();requestAnimationFrame(loop);}catch(e){fail(e.message)}}
+async function boot(){
+ let timeout;
+ try{
+  timeout=setTimeout(()=>{$('load-status').textContent='正在等待林间画卷，可重试载入';$('retry').hidden=false;},20000);
+  let n=0;const progress=()=>{$('load-progress').style.width=(++n/6*100)+'%';};
+  await Promise.all([
+   getImage('assets/ground/forest-ground.webp').then(v=>{ground=v;progress();}),
+   ...['hero','enemies','props'].map(k=>loadAtlas(k).then(v=>{atlas[k]=v;progress();})),
+   loadAtlas('hero','supplement.json').then(v=>{atlas.heroExtra=v;progress();}),
+   skillVFX.ready.then(progress)
+  ]);
+  for(const [k,a]of Object.entries(atlas))telemetry.assets[k]={width:a.image.width,height:a.image.height,frames:a.frames.size};
+  telemetry.assets.ground={width:ground.width,height:ground.height};
+  restart();ready=true;telemetry.ready=true;telemetry.loadedAt=performance.now();$('loading').hidden=true;last=performance.now();requestAnimationFrame(loop);
+ }catch(e){fail(e.message)}finally{clearTimeout(timeout)}
+}
 function restart(){joyEnd();keys.clear();skillVFX.reset();heroReveal=0;heroBlocked=false;run=new ForestRun({seed:nextRunSeed()});run.player.dirY=1;run.setObstacles(props.filter(p=>p.r).map(p=>({x:p.x,y:p.y,r:p.r})).concat([{x:1480,y:80,r:200}]));camera.x=run.player.x;camera.y=run.player.y;paused=false;shownPhase='';choiceKey='';previousHp=run.player.hp;previousNotice=run.notice?.text||'';telemetry.runStarted=performance.now();$('pause-panel').hidden=true;$('result-panel').hidden=true;$('choice-panel').hidden=true;$('hint').style.opacity=1;for(const p of props)p.fade=1;notice('第一关 · 雾林初试',2400);updateUI();}
 
 let audio=null,audioEnabled=true;
