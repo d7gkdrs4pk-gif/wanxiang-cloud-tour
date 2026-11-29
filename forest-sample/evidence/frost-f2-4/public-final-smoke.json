@@ -1,0 +1,521 @@
+{
+  "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-4",
+  "version": "雾林试炼 F.2.4",
+  "sourceCommit": "307b370f1f43af1cace0444c3384cbad27b6ab45",
+  "environment": "Cloud Linux Chromium native CDP touchscreen390x844DPR1",
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "nativeTouch": true,
+  "normalRandomSeed": true,
+  "noGameplayStateInjection": true,
+  "moveX": 222.46040000000028,
+  "burst": {
+    "version": "雾林试炼 F.2.4",
+    "ready": true,
+    "paused": false,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 1,
+    "zoom": 1,
+    "joystick": {
+      "active": true,
+      "backend": "touch",
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 0,
+        "pulse": 5,
+        "impact": 0
+      },
+      "phases": {
+        "pulse:frost": 2,
+        "pulse:erupt": 3
+      },
+      "maxParticlesPerEvent": 8,
+      "cachedStamps": 4,
+      "externalAtlasImages": 2,
+      "cachedImages": 6,
+      "groundAuraStamps": 1,
+      "sourceFrameCount": 6,
+      "primaryIceChunks": 0,
+      "primarySpikes": 0,
+      "clusterCount": 8,
+      "groundAnchored": true,
+      "rootChips": 0,
+      "mistPuffs": 10,
+      "secondaryFragments": 8,
+      "orbitingSwords": 0,
+      "dynamicPlayerCutout": true,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.2.4",
+      "atlasReady": true,
+      "sourcePaths": {
+        "metadata": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/atlas.json",
+        "clusters": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+        "ground": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+      },
+      "atlasDimensions": {
+        "clusters": [
+          1536,
+          1024
+        ],
+        "ground": [
+          1254,
+          1254
+        ]
+      },
+      "lastPulseGeometry": {
+        "id": 1,
+        "age": 0.21670000000000006,
+        "phase": "erupt",
+        "roots": [
+          {
+            "index": 0,
+            "sprite": "rear-left",
+            "rootX": 727.1812000000001,
+            "rootY": 903,
+            "front": false,
+            "growth": 0.8447271253390319,
+            "height": 119.32984940656499,
+            "scaleX": 0.3148782828804862,
+            "scaleY": 0.2605455227217576,
+            "sourceRect": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              458
+            ]
+          },
+          {
+            "index": 1,
+            "sprite": "rear-high",
+            "rootX": 804.1812000000001,
+            "rootY": 883,
+            "front": false,
+            "growth": 0.8862220000000003,
+            "height": 153.79413504687506,
+            "scaleX": 0.36769733921875003,
+            "scaleY": 0.3357950546875001,
+            "sourceRect": [
+              512,
+              0,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              458
+            ]
+          },
+          {
+            "index": 2,
+            "sprite": "rear-right",
+            "rootX": 873.1812000000001,
+            "rootY": 910,
+            "front": false,
+            "growth": 0.7656806142845404,
+            "height": 100.47853226741852,
+            "scaleX": 0.29896395397144304,
+            "scaleY": 0.21938544163191814,
+            "sourceRect": [
+              1024,
+              0,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              458
+            ]
+          },
+          {
+            "index": 3,
+            "sprite": "front-left",
+            "rootX": 687.1812000000001,
+            "rootY": 945,
+            "front": false,
+            "growth": 0.8196366100106848,
+            "height": 84.14082074640936,
+            "scaleX": 0.27923013240315764,
+            "scaleY": 0.19210233047125425,
+            "sourceRect": [
+              0,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 4,
+            "sprite": "front-right",
+            "rootX": 907.1812000000001,
+            "rootY": 955,
+            "front": false,
+            "growth": 0.7370617024739051,
+            "height": 76.71067559504527,
+            "scaleX": 0.2874970600344297,
+            "scaleY": 0.17513852875581112,
+            "sourceRect": [
+              1024,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 5,
+            "sprite": "front-left",
+            "rootX": 723.1812000000001,
+            "rootY": 989,
+            "front": true,
+            "growth": 0.7134913696063124,
+            "height": 61.89147440742007,
+            "scaleX": 0.2819906444360001,
+            "scaleY": 0.14130473609000016,
+            "sourceRect": [
+              0,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 6,
+            "sprite": "front-low",
+            "rootX": 808.1812000000001,
+            "rootY": 1008,
+            "front": true,
+            "growth": 0.7986227002547879,
+            "height": 64.39129492298443,
+            "scaleX": 0.2683751480461045,
+            "scaleY": 0.14701208886526124,
+            "sourceRect": [
+              512,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 7,
+            "sprite": "front-right",
+            "rootX": 879.1812000000001,
+            "rootY": 991,
+            "front": true,
+            "growth": 0.6710016169967948,
+            "height": 53.521710071730745,
+            "scaleX": 0.26433621527741535,
+            "scaleY": 0.12219568509527567,
+            "sourceRect": [
+              1024,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          }
+        ]
+      }
+    },
+    "camera": {
+      "x": 813.8696972575688,
+      "y": 940
+    },
+    "chapter": {
+      "id": "forest-1",
+      "title": "雾林初试",
+      "stageId": "trail",
+      "stageTitle": "入林试锋",
+      "stageIndex": 0,
+      "totalStages": 5,
+      "stageProgress": 0.023883666666666685,
+      "objective": "沿古径前行 · 斩妖凝聚灵光",
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "bossSpawned": false,
+      "elapsed": 0.7165100000000005,
+      "targetDuration": 180
+    },
+    "encounters": {
+      "eliteSpawnedAt": null,
+      "eliteDefeatedAt": null,
+      "guardianSpawnedAt": null,
+      "guardianDefeatedAt": null
+    },
+    "stageHistory": [
+      {
+        "id": "trail",
+        "time": 0
+      }
+    ],
+    "phase": "play",
+    "time": 0.7165100000000005,
+    "kills": 0,
+    "level": 1,
+    "player": {
+      "x": 836.9208000000001,
+      "y": 940,
+      "r": 15,
+      "hp": 100,
+      "maxHp": 100,
+      "level": 1,
+      "xp": 0,
+      "nextXp": 8,
+      "dirX": 1,
+      "dirY": 0,
+      "moving": true,
+      "attackT": -1,
+      "attackPhase": "idle",
+      "attackDirX": 0,
+      "attackDirY": -1,
+      "attackCooldown": 0,
+      "pulseT": 0.33329999999999993,
+      "pulseCooldown": 7.7833000000000006,
+      "invuln": 0.5834900000000001,
+      "hurtT": 0,
+      "speed": 188,
+      "walkT": 0.36660000000000004
+    },
+    "bossSpawned": false,
+    "boss": null,
+    "levelChoices": [],
+    "upgradeTitle": "",
+    "upgradeSource": null,
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0,
+      "pulse": 7.7833000000000006,
+      "pulseMax": 8
+    },
+    "notice": {
+      "text": "左侧拖动走位，靠近敌人自动出剑",
+      "t": 0.7165100000000005,
+      "duration": 6
+    },
+    "result": null,
+    "seed": 3925570119,
+    "rngState": 3925570119,
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "damage": 2,
+      "interval": 1.05,
+      "range": 106,
+      "pulseDamage": 3,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "armor": 0,
+      "regen": 0,
+      "magnet": 124
+    },
+    "chestSpawned": false,
+    "enemies": [],
+    "projectiles": [],
+    "drops": [],
+    "effects": [
+      {
+        "id": 1,
+        "type": "pulse",
+        "x": 796.1812000000001,
+        "y": 940,
+        "r": 188,
+        "t": 0.21670000000000006,
+        "duration": 1.35,
+        "sounded": true
+      }
+    ],
+    "numbers": [],
+    "obstacles": [
+      {
+        "x": 430,
+        "y": 480,
+        "r": 23
+      },
+      {
+        "x": 800,
+        "y": 470,
+        "r": 23
+      },
+      {
+        "x": 1240,
+        "y": 460,
+        "r": 23
+      },
+      {
+        "x": 1120,
+        "y": 680,
+        "r": 23
+      },
+      {
+        "x": 465,
+        "y": 800,
+        "r": 23
+      },
+      {
+        "x": 1055,
+        "y": 1000,
+        "r": 23
+      },
+      {
+        "x": 520,
+        "y": 1195,
+        "r": 23
+      },
+      {
+        "x": 1130,
+        "y": 1380,
+        "r": 23
+      },
+      {
+        "x": 265,
+        "y": 1355,
+        "r": 23
+      },
+      {
+        "x": 275,
+        "y": 390,
+        "r": 23
+      },
+      {
+        "x": 1395,
+        "y": 1080,
+        "r": 23
+      },
+      {
+        "x": 1385,
+        "y": 740,
+        "r": 23
+      },
+      {
+        "x": 631,
+        "y": 778,
+        "r": 20
+      },
+      {
+        "x": 950,
+        "y": 500,
+        "r": 18
+      },
+      {
+        "x": 357,
+        "y": 1030,
+        "r": 21
+      },
+      {
+        "x": 1095,
+        "y": 1210,
+        "r": 17
+      },
+      {
+        "x": 865,
+        "y": 1190,
+        "r": 17
+      },
+      {
+        "x": 1245,
+        "y": 560,
+        "r": 17
+      },
+      {
+        "x": 1050,
+        "y": 275,
+        "r": 21
+      },
+      {
+        "x": 1480,
+        "y": 80,
+        "r": 200
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.2.4",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 2,
+      "assets": {
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 0,
+      "solidOcclusionFrames": 0,
+      "heroRevealFrames": 0,
+      "heroFrames": {
+        "idle-front": 13,
+        "idle-right": 8,
+        "walk-right": 5,
+        "walk-opposite-right": 1
+      },
+      "started": 300.6000000014901,
+      "language": "zh-CN",
+      "runStarted": 687.1000000014901,
+      "loadedAt": 687.6999999992549
+    }
+  },
+  "lateEffect": {
+    "id": 1,
+    "type": "pulse",
+    "x": 796.1812000000001,
+    "y": 940,
+    "r": 188,
+    "t": 1.0334000000000003,
+    "duration": 1.35,
+    "sounded": true
+  },
+  "stopped": true,
+  "errors": [],
+  "failedRequests": []
+}

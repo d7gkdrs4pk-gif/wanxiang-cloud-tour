@@ -1,0 +1,791 @@
+{
+  "url": "http://127.0.0.1:3000/forest-sample/?v=f2-4&seed=15734582",
+  "sourceCommit": "working-tree-f2-4",
+  "version": "雾林试炼 F.2.4",
+  "effectVersion": "F.2.4",
+  "method": "One native CDP touch cast; existing pause/resume at actual simulation timestamps; no effect/player/time edits",
+  "viewport": [
+    390,
+    844
+  ],
+  "DPR": 1,
+  "nativeTouch": true,
+  "physicalIPhone": false,
+  "noGameplayStateInjection": true,
+  "performanceMeasurement": false,
+  "castOriginFixed": true,
+  "sameCameraPlayerRatio": true,
+  "rootVerification": {
+    "method": "Read actual sourceAnchor/sourceRect and world-root fields from module lastPulseGeometry for the same native-cast event, with three same-camera real-time stills; this report does not independently raster-validate the registered root",
+    "clusterCount": 8,
+    "hasRearAndFrontPass": true,
+    "maxRootDisplacementWorldPx": 0.0,
+    "heightTotals": [
+      537.5538730707796,
+      899.9001171875,
+      899.9001171875
+    ],
+    "fixedRoots": true,
+    "growthObserved": true
+  },
+  "captures": [
+    {
+      "file": "root-015.png",
+      "targetT": 0.15,
+      "actualT": 0.18339999999999987,
+      "effect": {
+        "id": 1,
+        "type": "pulse",
+        "x": 768,
+        "y": 940,
+        "r": 188,
+        "t": 0.18339999999999987,
+        "duration": 1.35,
+        "sounded": true
+      },
+      "playerXY": [
+        768,
+        940
+      ],
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 11,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:frost": 1,
+          "pulse:erupt": 10
+        },
+        "maxParticlesPerEvent": 8,
+        "cachedStamps": 4,
+        "externalAtlasImages": 2,
+        "cachedImages": 6,
+        "groundAuraStamps": 1,
+        "sourceFrameCount": 6,
+        "primaryIceChunks": 0,
+        "primarySpikes": 0,
+        "clusterCount": 8,
+        "groundAnchored": true,
+        "rootChips": 0,
+        "mistPuffs": 10,
+        "secondaryFragments": 8,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.4",
+        "atlasReady": true,
+        "sourcePaths": {
+          "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+          "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+          "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+        },
+        "atlasDimensions": {
+          "clusters": [
+            1536,
+            1024
+          ],
+          "ground": [
+            1254,
+            1254
+          ]
+        },
+        "lastPulseGeometry": {
+          "id": 1,
+          "age": 0.18339999999999987,
+          "phase": "erupt",
+          "roots": [
+            {
+              "index": 0,
+              "sprite": "rear-left",
+              "rootX": 699,
+              "rootY": 903,
+              "front": false,
+              "growth": 0.6567425357113494,
+              "height": 92.77432384317895,
+              "scaleX": 0.2988408475778745,
+              "scaleY": 0.20256402585846933,
+              "sourceRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                458
+              ]
+            },
+            {
+              "index": 1,
+              "sprite": "rear-high",
+              "rootX": 776,
+              "rootY": 883,
+              "front": false,
+              "growth": 0.7117013719076181,
+              "height": 123.50798886081188,
+              "scaleX": 0.35050433046683643,
+              "scaleY": 0.2696680979493709,
+              "sourceRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                458
+              ]
+            },
+            {
+              "index": 2,
+              "sprite": "rear-right",
+              "rootX": 845,
+              "rootY": 910,
+              "front": false,
+              "growth": 0.5611678172104865,
+              "height": 73.64078125669629,
+              "scaleX": 0.28203572674488364,
+              "scaleY": 0.16078773200152027,
+              "sourceRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                458
+              ]
+            },
+            {
+              "index": 3,
+              "sprite": "front-left",
+              "rootX": 659,
+              "rootY": 945,
+              "front": false,
+              "growth": 0.625321544505629,
+              "height": 64.19316480315598,
+              "scaleX": 0.26442878952288973,
+              "scaleY": 0.1465597369935068,
+              "sourceRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 4,
+              "sprite": "front-right",
+              "rootX": 879,
+              "rootY": 955,
+              "front": false,
+              "growth": 0.5286816497082264,
+              "height": 55.02324484869968,
+              "scaleX": 0.2707778167383085,
+              "scaleY": 0.12562384668652896,
+              "sourceRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 5,
+              "sprite": "front-left",
+              "rootX": 695,
+              "rootY": 989,
+              "front": true,
+              "growth": 0.5026086851319133,
+              "height": 43.59855479394666,
+              "scaleX": 0.26528478177529374,
+              "scaleY": 0.09954007943823438,
+              "sourceRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 6,
+              "sprite": "front-low",
+              "rootX": 780,
+              "rootY": 1008,
+              "front": true,
+              "growth": 0.5998344268924132,
+              "height": 48.36340799562335,
+              "scaleX": 0.253737808386414,
+              "scaleY": 0.11041873971603504,
+              "sourceRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 7,
+              "sprite": "front-right",
+              "rootX": 851,
+              "rootY": 991,
+              "front": true,
+              "growth": 0.4570037800608193,
+              "height": 36.452406668666804,
+              "scaleX": 0.24825294034519593,
+              "scaleY": 0.08322467275951326,
+              "sourceRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "root-035.png",
+      "targetT": 0.35,
+      "actualT": 0.3518999999985097,
+      "effect": {
+        "id": 1,
+        "type": "pulse",
+        "x": 768,
+        "y": 940,
+        "r": 188,
+        "t": 0.3518999999985097,
+        "duration": 1.35,
+        "sounded": true
+      },
+      "playerXY": [
+        768,
+        940
+      ],
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 34,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:frost": 1,
+          "pulse:erupt": 29,
+          "pulse:hold": 4
+        },
+        "maxParticlesPerEvent": 8,
+        "cachedStamps": 4,
+        "externalAtlasImages": 2,
+        "cachedImages": 6,
+        "groundAuraStamps": 1,
+        "sourceFrameCount": 6,
+        "primaryIceChunks": 0,
+        "primarySpikes": 0,
+        "clusterCount": 8,
+        "groundAnchored": true,
+        "rootChips": 0,
+        "mistPuffs": 10,
+        "secondaryFragments": 8,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.4",
+        "atlasReady": true,
+        "sourcePaths": {
+          "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+          "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+          "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+        },
+        "atlasDimensions": {
+          "clusters": [
+            1536,
+            1024
+          ],
+          "ground": [
+            1254,
+            1254
+          ]
+        },
+        "lastPulseGeometry": {
+          "id": 1,
+          "age": 0.3518999999985097,
+          "phase": "hold",
+          "roots": [
+            {
+              "index": 0,
+              "sprite": "rear-left",
+              "rootX": 699,
+              "rootY": 903,
+              "front": false,
+              "growth": 1,
+              "height": 141.264375,
+              "scaleX": 0.328125,
+              "scaleY": 0.3084375,
+              "sourceRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                458
+              ]
+            },
+            {
+              "index": 1,
+              "sprite": "rear-high",
+              "rootX": 776,
+              "rootY": 883,
+              "front": false,
+              "growth": 1,
+              "height": 173.5390625,
+              "scaleX": 0.37890625,
+              "scaleY": 0.37890625,
+              "sourceRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                458
+              ]
+            },
+            {
+              "index": 2,
+              "sprite": "rear-right",
+              "rootX": 845,
+              "rootY": 910,
+              "front": false,
+              "growth": 1,
+              "height": 131.227734375,
+              "scaleX": 0.318359375,
+              "scaleY": 0.28652343750000003,
+              "sourceRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                458
+              ]
+            },
+            {
+              "index": 3,
+              "sprite": "front-left",
+              "rootX": 659,
+              "rootY": 945,
+              "front": false,
+              "growth": 1,
+              "height": 102.65625,
+              "scaleX": 0.29296875,
+              "scaleY": 0.234375,
+              "sourceRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 4,
+              "sprite": "front-right",
+              "rootX": 879,
+              "rootY": 955,
+              "front": false,
+              "growth": 1,
+              "height": 104.076328125,
+              "scaleX": 0.30859375,
+              "scaleY": 0.2376171875,
+              "sourceRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 5,
+              "sprite": "front-left",
+              "rootX": 695,
+              "rootY": 989,
+              "front": true,
+              "growth": 1,
+              "height": 86.74453125000001,
+              "scaleX": 0.3046875,
+              "scaleY": 0.198046875,
+              "sourceRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 6,
+              "sprite": "front-low",
+              "rootX": 780,
+              "rootY": 1008,
+              "front": true,
+              "growth": 1,
+              "height": 80.6279296875,
+              "scaleX": 0.283203125,
+              "scaleY": 0.18408203125,
+              "sourceRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 7,
+              "sprite": "front-right",
+              "rootX": 851,
+              "rootY": 991,
+              "front": true,
+              "growth": 1,
+              "height": 79.76390624999999,
+              "scaleX": 0.2890625,
+              "scaleY": 0.182109375,
+              "sourceRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "root-060.png",
+      "targetT": 0.6,
+      "actualT": 0.6080999999955297,
+      "effect": {
+        "id": 1,
+        "type": "pulse",
+        "x": 768,
+        "y": 940,
+        "r": 188,
+        "t": 0.6080999999955297,
+        "duration": 1.35,
+        "sounded": true
+      },
+      "playerXY": [
+        768,
+        940
+      ],
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 62,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:frost": 1,
+          "pulse:erupt": 29,
+          "pulse:hold": 32
+        },
+        "maxParticlesPerEvent": 8,
+        "cachedStamps": 4,
+        "externalAtlasImages": 2,
+        "cachedImages": 6,
+        "groundAuraStamps": 1,
+        "sourceFrameCount": 6,
+        "primaryIceChunks": 0,
+        "primarySpikes": 0,
+        "clusterCount": 8,
+        "groundAnchored": true,
+        "rootChips": 0,
+        "mistPuffs": 10,
+        "secondaryFragments": 8,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.4",
+        "atlasReady": true,
+        "sourcePaths": {
+          "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+          "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+          "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+        },
+        "atlasDimensions": {
+          "clusters": [
+            1536,
+            1024
+          ],
+          "ground": [
+            1254,
+            1254
+          ]
+        },
+        "lastPulseGeometry": {
+          "id": 1,
+          "age": 0.6080999999955297,
+          "phase": "hold",
+          "roots": [
+            {
+              "index": 0,
+              "sprite": "rear-left",
+              "rootX": 699,
+              "rootY": 903,
+              "front": false,
+              "growth": 1,
+              "height": 141.264375,
+              "scaleX": 0.328125,
+              "scaleY": 0.3084375,
+              "sourceRect": [
+                0,
+                0,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                458
+              ]
+            },
+            {
+              "index": 1,
+              "sprite": "rear-high",
+              "rootX": 776,
+              "rootY": 883,
+              "front": false,
+              "growth": 1,
+              "height": 173.5390625,
+              "scaleX": 0.37890625,
+              "scaleY": 0.37890625,
+              "sourceRect": [
+                512,
+                0,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                458
+              ]
+            },
+            {
+              "index": 2,
+              "sprite": "rear-right",
+              "rootX": 845,
+              "rootY": 910,
+              "front": false,
+              "growth": 1,
+              "height": 131.227734375,
+              "scaleX": 0.318359375,
+              "scaleY": 0.28652343750000003,
+              "sourceRect": [
+                1024,
+                0,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                458
+              ]
+            },
+            {
+              "index": 3,
+              "sprite": "front-left",
+              "rootX": 659,
+              "rootY": 945,
+              "front": false,
+              "growth": 1,
+              "height": 102.65625,
+              "scaleX": 0.29296875,
+              "scaleY": 0.234375,
+              "sourceRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 4,
+              "sprite": "front-right",
+              "rootX": 879,
+              "rootY": 955,
+              "front": false,
+              "growth": 1,
+              "height": 104.076328125,
+              "scaleX": 0.30859375,
+              "scaleY": 0.2376171875,
+              "sourceRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 5,
+              "sprite": "front-left",
+              "rootX": 695,
+              "rootY": 989,
+              "front": true,
+              "growth": 1,
+              "height": 86.74453125000001,
+              "scaleX": 0.3046875,
+              "scaleY": 0.198046875,
+              "sourceRect": [
+                0,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 6,
+              "sprite": "front-low",
+              "rootX": 780,
+              "rootY": 1008,
+              "front": true,
+              "growth": 1,
+              "height": 80.6279296875,
+              "scaleX": 0.283203125,
+              "scaleY": 0.18408203125,
+              "sourceRect": [
+                512,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            },
+            {
+              "index": 7,
+              "sprite": "front-right",
+              "rootX": 851,
+              "rootY": 991,
+              "front": true,
+              "growth": 1,
+              "height": 79.76390624999999,
+              "scaleX": 0.2890625,
+              "scaleY": 0.182109375,
+              "sourceRect": [
+                1024,
+                512,
+                512,
+                512
+              ],
+              "sourceAnchor": [
+                256,
+                438
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "loadedRuntimeSources": [
+    {
+      "file": "main.js",
+      "url": "http://127.0.0.1:3000/forest-sample/main.js?v=f2-4",
+      "SHA256": "8b698b5fcf8c04baa5b5aaf8a0bf2369b88d7f95901d8fe38da518cd5b2f1594",
+      "bytes": 29229,
+      "status": 200
+    },
+    {
+      "file": "simulation.js",
+      "url": "http://127.0.0.1:3000/forest-sample/simulation.js?v=f2-1",
+      "SHA256": "f3256035b257e690857a9d488a19b2e5f7a6f3b310281ee8a7b0aa5759aa5bfd",
+      "bytes": 25585,
+      "status": 200
+    },
+    {
+      "file": "skill-vfx.js",
+      "url": "http://127.0.0.1:3000/forest-sample/skill-vfx.js?v=f2-4",
+      "SHA256": "b6f56a6f0c354725bbb381a7c1ec0ce8709f21d52ad26fd80ada17731638f89c",
+      "bytes": 20146,
+      "status": 200
+    }
+  ],
+  "errors": []
+}
