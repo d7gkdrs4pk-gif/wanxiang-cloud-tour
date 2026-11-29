@@ -1,0 +1,2272 @@
+{
+  "url": "http://127.0.0.1:3000/forest-sample/?v=f2-clear&seed=15734582",
+  "environment": "Cloud Chromium CPU Canvas2D390x844DPR1 native CDP touch",
+  "physicalIPhone": false,
+  "noGameplayStateInjection": true,
+  "target": [
+    607.7,
+    740.4
+  ],
+  "before": {
+    "snapshot": {
+      "version": "雾林试炼 F.2",
+      "ready": true,
+      "paused": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "DPR": 1,
+      "zoom": 1,
+      "joystick": {
+        "active": false,
+        "backend": null,
+        "id": null,
+        "x": 0,
+        "y": 0
+      },
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 0,
+          "impact": 0
+        },
+        "phases": {},
+        "maxParticlesPerEvent": 24,
+        "cachedStamps": 2,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.1.2"
+      },
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "chapter": {
+        "id": "forest-1",
+        "title": "雾林初试",
+        "stageId": "trail",
+        "stageTitle": "入林试锋",
+        "stageIndex": 0,
+        "totalStages": 5,
+        "stageProgress": 0.007218133333333334,
+        "objective": "沿古径前行 · 斩妖凝聚灵光",
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "bossSpawned": false,
+        "elapsed": 0.21654400000000001,
+        "targetDuration": 180
+      },
+      "encounters": {
+        "eliteSpawnedAt": null,
+        "eliteDefeatedAt": null,
+        "guardianSpawnedAt": null,
+        "guardianDefeatedAt": null
+      },
+      "stageHistory": [
+        {
+          "id": "trail",
+          "time": 0
+        }
+      ],
+      "phase": "play",
+      "time": 0.21654400000000001,
+      "kills": 0,
+      "level": 1,
+      "player": {
+        "x": 768,
+        "y": 940,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0,
+        "dirY": 1,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0.033456000000000055,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 1.0834560000000006,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 0
+      },
+      "bossSpawned": false,
+      "boss": null,
+      "levelChoices": [],
+      "upgradeTitle": "",
+      "upgradeSource": null,
+      "chestOpened": false,
+      "cooldowns": {
+        "attack": 0.033456000000000055,
+        "pulse": 0,
+        "pulseMax": 8
+      },
+      "notice": {
+        "text": "左侧拖动走位，靠近敌人自动出剑",
+        "t": 0.21654400000000001,
+        "duration": 6
+      },
+      "result": null,
+      "seed": 15734582,
+      "rngState": 15734582,
+      "world": {
+        "width": 1536,
+        "height": 1536
+      },
+      "stats": {
+        "damage": 2,
+        "interval": 1.05,
+        "range": 106,
+        "pulseDamage": 3,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 124
+      },
+      "chestSpawned": false,
+      "enemies": [],
+      "projectiles": [],
+      "drops": [],
+      "effects": [],
+      "numbers": [],
+      "obstacles": [
+        {
+          "x": 430,
+          "y": 480,
+          "r": 23
+        },
+        {
+          "x": 800,
+          "y": 470,
+          "r": 23
+        },
+        {
+          "x": 1240,
+          "y": 460,
+          "r": 23
+        },
+        {
+          "x": 1120,
+          "y": 680,
+          "r": 23
+        },
+        {
+          "x": 465,
+          "y": 800,
+          "r": 23
+        },
+        {
+          "x": 1055,
+          "y": 1000,
+          "r": 23
+        },
+        {
+          "x": 520,
+          "y": 1195,
+          "r": 23
+        },
+        {
+          "x": 1130,
+          "y": 1380,
+          "r": 23
+        },
+        {
+          "x": 265,
+          "y": 1355,
+          "r": 23
+        },
+        {
+          "x": 275,
+          "y": 390,
+          "r": 23
+        },
+        {
+          "x": 1395,
+          "y": 1080,
+          "r": 23
+        },
+        {
+          "x": 1385,
+          "y": 740,
+          "r": 23
+        },
+        {
+          "x": 631,
+          "y": 778,
+          "r": 20
+        },
+        {
+          "x": 950,
+          "y": 500,
+          "r": 18
+        },
+        {
+          "x": 357,
+          "y": 1030,
+          "r": 21
+        },
+        {
+          "x": 1095,
+          "y": 1210,
+          "r": 17
+        },
+        {
+          "x": 865,
+          "y": 1190,
+          "r": 17
+        },
+        {
+          "x": 1245,
+          "y": 560,
+          "r": 17
+        },
+        {
+          "x": 1050,
+          "y": 275,
+          "r": 21
+        },
+        {
+          "x": 1480,
+          "y": 80,
+          "r": 200
+        }
+      ],
+      "telemetry": {
+        "version": "雾林试炼 F.2",
+        "ready": true,
+        "errors": [],
+        "inputEvents": 0,
+        "assets": {
+          "enemies": {
+            "width": 1024,
+            "height": 512,
+            "frames": 8
+          },
+          "heroExtra": {
+            "width": 1776,
+            "height": 888,
+            "frames": 8
+          },
+          "props": {
+            "width": 1774,
+            "height": 887,
+            "frames": 8
+          },
+          "hero": {
+            "width": 1448,
+            "height": 1086,
+            "frames": 12
+          },
+          "ground": {
+            "width": 1254,
+            "height": 1254
+          }
+        },
+        "frames": null,
+        "occlusionFrames": 0,
+        "solidOcclusionFrames": 0,
+        "heroRevealFrames": 0,
+        "heroFrames": {
+          "idle-front": 7
+        },
+        "started": 43.39999999990687,
+        "language": "zh-CN",
+        "runStarted": 419.89999999990687,
+        "loadedAt": 420.29999999981374
+      }
+    },
+    "props": [
+      {
+        "id": 0,
+        "type": "pine",
+        "x": 430,
+        "y": 480,
+        "h": 285,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 1,
+        "type": "broadleaf",
+        "x": 800,
+        "y": 470,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 2,
+        "type": "pine",
+        "x": 1240,
+        "y": 460,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 3,
+        "type": "broadleaf",
+        "x": 1120,
+        "y": 680,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 4,
+        "type": "broadleaf",
+        "x": 465,
+        "y": 800,
+        "h": 315,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 5,
+        "type": "pine",
+        "x": 1055,
+        "y": 1000,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 6,
+        "type": "broadleaf",
+        "x": 520,
+        "y": 1195,
+        "h": 310,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 7,
+        "type": "pine",
+        "x": 1130,
+        "y": 1380,
+        "h": 325,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 8,
+        "type": "pine",
+        "x": 265,
+        "y": 1355,
+        "h": 340,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 9,
+        "type": "broadleaf",
+        "x": 275,
+        "y": 390,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 10,
+        "type": "broadleaf",
+        "x": 1395,
+        "y": 1080,
+        "h": 340,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 11,
+        "type": "pine",
+        "x": 1385,
+        "y": 740,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 12,
+        "type": "stele",
+        "x": 631,
+        "y": 778,
+        "h": 114,
+        "fade": 1,
+        "r": 20
+      },
+      {
+        "id": 13,
+        "type": "arch",
+        "x": 950,
+        "y": 500,
+        "h": 170,
+        "fade": 1,
+        "r": 18
+      },
+      {
+        "id": 14,
+        "type": "roots",
+        "x": 357,
+        "y": 1030,
+        "h": 115,
+        "fade": 1,
+        "r": 21
+      },
+      {
+        "id": 15,
+        "type": "rock",
+        "x": 1095,
+        "y": 1210,
+        "h": 75,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 16,
+        "type": "rock",
+        "x": 865,
+        "y": 1190,
+        "h": 52,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 17,
+        "type": "fern",
+        "x": 1000,
+        "y": 1225,
+        "h": 105,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 18,
+        "type": "fern",
+        "x": 586,
+        "y": 602,
+        "h": 85,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 19,
+        "type": "fern",
+        "x": 995,
+        "y": 768,
+        "h": 94,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 20,
+        "type": "fern",
+        "x": 350,
+        "y": 660,
+        "h": 110,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 21,
+        "type": "fern",
+        "x": 1300,
+        "y": 930,
+        "h": 120,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 22,
+        "type": "flowers",
+        "x": 658,
+        "y": 1150,
+        "h": 65,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 23,
+        "type": "flowers",
+        "x": 975,
+        "y": 1092,
+        "h": 63,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 24,
+        "type": "flowers",
+        "x": 842,
+        "y": 665,
+        "h": 60,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 25,
+        "type": "rock",
+        "x": 1245,
+        "y": 560,
+        "h": 72,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 26,
+        "type": "roots",
+        "x": 1050,
+        "y": 275,
+        "h": 105,
+        "fade": 1,
+        "r": 21
+      }
+    ]
+  },
+  "under": {
+    "snapshot": {
+      "version": "雾林试炼 F.2",
+      "ready": true,
+      "paused": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "DPR": 1,
+      "zoom": 1,
+      "joystick": {
+        "active": false,
+        "backend": null,
+        "id": null,
+        "x": 0,
+        "y": 0
+      },
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 0,
+          "impact": 0
+        },
+        "phases": {},
+        "maxParticlesPerEvent": 24,
+        "cachedStamps": 2,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.1.2"
+      },
+      "camera": {
+        "x": 609.022413810923,
+        "y": 740.2373384059017
+      },
+      "chapter": {
+        "id": "forest-1",
+        "title": "雾林初试",
+        "stageId": "trail",
+        "stageTitle": "入林试锋",
+        "stageIndex": 0,
+        "totalStages": 5,
+        "stageProgress": 0.08832813333333318,
+        "objective": "沿古径前行 · 斩妖凝聚灵光",
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "bossSpawned": false,
+        "elapsed": 2.6498439999999954,
+        "targetDuration": 180
+      },
+      "encounters": {
+        "eliteSpawnedAt": null,
+        "eliteDefeatedAt": null,
+        "guardianSpawnedAt": null,
+        "guardianDefeatedAt": null
+      },
+      "stageHistory": [
+        {
+          "id": "trail",
+          "time": 0
+        }
+      ],
+      "phase": "play",
+      "time": 2.6498439999999954,
+      "kills": 0,
+      "level": 1,
+      "player": {
+        "x": 609.1476483189269,
+        "y": 740.1724188872225,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0.9878649939924395,
+        "dirY": -0.15531472516771197,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 0,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 2.0166999999999975
+      },
+      "bossSpawned": false,
+      "boss": null,
+      "levelChoices": [],
+      "upgradeTitle": "",
+      "upgradeSource": null,
+      "chestOpened": false,
+      "cooldowns": {
+        "attack": 0,
+        "pulse": 0,
+        "pulseMax": 8
+      },
+      "notice": {
+        "text": "左侧拖动走位，靠近敌人自动出剑",
+        "t": 2.6498439999999954,
+        "duration": 6
+      },
+      "result": null,
+      "seed": 15734582,
+      "rngState": 3047030538,
+      "world": {
+        "width": 1536,
+        "height": 1536
+      },
+      "stats": {
+        "damage": 2,
+        "interval": 1.05,
+        "range": 106,
+        "pulseDamage": 3,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 124
+      },
+      "chestSpawned": false,
+      "enemies": [
+        {
+          "id": 1,
+          "type": "seed",
+          "name": "苔芽",
+          "x": 638.7893643265921,
+          "y": 328.43637033119757,
+          "r": 13,
+          "hp": 2,
+          "maxHp": 2,
+          "speed": 61,
+          "damage": 10,
+          "xp": 2,
+          "elite": false,
+          "scale": 1,
+          "tier": 0,
+          "dirX": -0.0718061949779557,
+          "dirY": 0.9974186033771318,
+          "moving": true,
+          "mode": "chase",
+          "attackT": 0,
+          "attackCooldown": 0,
+          "hurtT": 0,
+          "spawnT": 0,
+          "animT": 4.704032041940464,
+          "dead": false
+        }
+      ],
+      "projectiles": [],
+      "drops": [],
+      "effects": [],
+      "numbers": [],
+      "obstacles": [
+        {
+          "x": 430,
+          "y": 480,
+          "r": 23
+        },
+        {
+          "x": 800,
+          "y": 470,
+          "r": 23
+        },
+        {
+          "x": 1240,
+          "y": 460,
+          "r": 23
+        },
+        {
+          "x": 1120,
+          "y": 680,
+          "r": 23
+        },
+        {
+          "x": 465,
+          "y": 800,
+          "r": 23
+        },
+        {
+          "x": 1055,
+          "y": 1000,
+          "r": 23
+        },
+        {
+          "x": 520,
+          "y": 1195,
+          "r": 23
+        },
+        {
+          "x": 1130,
+          "y": 1380,
+          "r": 23
+        },
+        {
+          "x": 265,
+          "y": 1355,
+          "r": 23
+        },
+        {
+          "x": 275,
+          "y": 390,
+          "r": 23
+        },
+        {
+          "x": 1395,
+          "y": 1080,
+          "r": 23
+        },
+        {
+          "x": 1385,
+          "y": 740,
+          "r": 23
+        },
+        {
+          "x": 631,
+          "y": 778,
+          "r": 20
+        },
+        {
+          "x": 950,
+          "y": 500,
+          "r": 18
+        },
+        {
+          "x": 357,
+          "y": 1030,
+          "r": 21
+        },
+        {
+          "x": 1095,
+          "y": 1210,
+          "r": 17
+        },
+        {
+          "x": 865,
+          "y": 1190,
+          "r": 17
+        },
+        {
+          "x": 1245,
+          "y": 560,
+          "r": 17
+        },
+        {
+          "x": 1050,
+          "y": 275,
+          "r": 21
+        },
+        {
+          "x": 1480,
+          "y": 80,
+          "r": 200
+        }
+      ],
+      "telemetry": {
+        "version": "雾林试炼 F.2",
+        "ready": true,
+        "errors": [],
+        "inputEvents": 2,
+        "assets": {
+          "enemies": {
+            "width": 1024,
+            "height": 512,
+            "frames": 8
+          },
+          "heroExtra": {
+            "width": 1776,
+            "height": 888,
+            "frames": 8
+          },
+          "props": {
+            "width": 1774,
+            "height": 887,
+            "frames": 8
+          },
+          "hero": {
+            "width": 1448,
+            "height": 1086,
+            "frames": 12
+          },
+          "ground": {
+            "width": 1254,
+            "height": 1254
+          }
+        },
+        "frames": null,
+        "occlusionFrames": 35,
+        "solidOcclusionFrames": 49,
+        "heroRevealFrames": 49,
+        "heroFrames": {
+          "idle-front": 14,
+          "idle-back": 41,
+          "walk-back": 20,
+          "walk-opposite-back": 14,
+          "idle-left": 22,
+          "walk-opposite-left": 13,
+          "walk-left": 8,
+          "walk-right": 6,
+          "idle-right": 12
+        },
+        "started": 43.39999999990687,
+        "language": "zh-CN",
+        "runStarted": 419.89999999990687,
+        "loadedAt": 420.29999999981374
+      }
+    },
+    "props": [
+      {
+        "id": 0,
+        "type": "pine",
+        "x": 430,
+        "y": 480,
+        "h": 285,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 1,
+        "type": "broadleaf",
+        "x": 800,
+        "y": 470,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 2,
+        "type": "pine",
+        "x": 1240,
+        "y": 460,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 3,
+        "type": "broadleaf",
+        "x": 1120,
+        "y": 680,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 4,
+        "type": "broadleaf",
+        "x": 465,
+        "y": 800,
+        "h": 315,
+        "fade": 0.3621676728311137,
+        "r": 23
+      },
+      {
+        "id": 5,
+        "type": "pine",
+        "x": 1055,
+        "y": 1000,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 6,
+        "type": "broadleaf",
+        "x": 520,
+        "y": 1195,
+        "h": 310,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 7,
+        "type": "pine",
+        "x": 1130,
+        "y": 1380,
+        "h": 325,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 8,
+        "type": "pine",
+        "x": 265,
+        "y": 1355,
+        "h": 340,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 9,
+        "type": "broadleaf",
+        "x": 275,
+        "y": 390,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 10,
+        "type": "broadleaf",
+        "x": 1395,
+        "y": 1080,
+        "h": 340,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 11,
+        "type": "pine",
+        "x": 1385,
+        "y": 740,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 12,
+        "type": "stele",
+        "x": 631,
+        "y": 778,
+        "h": 114,
+        "fade": 0.4002086996555654,
+        "r": 20
+      },
+      {
+        "id": 13,
+        "type": "arch",
+        "x": 950,
+        "y": 500,
+        "h": 170,
+        "fade": 1,
+        "r": 18
+      },
+      {
+        "id": 14,
+        "type": "roots",
+        "x": 357,
+        "y": 1030,
+        "h": 115,
+        "fade": 1,
+        "r": 21
+      },
+      {
+        "id": 15,
+        "type": "rock",
+        "x": 1095,
+        "y": 1210,
+        "h": 75,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 16,
+        "type": "rock",
+        "x": 865,
+        "y": 1190,
+        "h": 52,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 17,
+        "type": "fern",
+        "x": 1000,
+        "y": 1225,
+        "h": 105,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 18,
+        "type": "fern",
+        "x": 586,
+        "y": 602,
+        "h": 85,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 19,
+        "type": "fern",
+        "x": 995,
+        "y": 768,
+        "h": 94,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 20,
+        "type": "fern",
+        "x": 350,
+        "y": 660,
+        "h": 110,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 21,
+        "type": "fern",
+        "x": 1300,
+        "y": 930,
+        "h": 120,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 22,
+        "type": "flowers",
+        "x": 658,
+        "y": 1150,
+        "h": 65,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 23,
+        "type": "flowers",
+        "x": 975,
+        "y": 1092,
+        "h": 63,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 24,
+        "type": "flowers",
+        "x": 842,
+        "y": 665,
+        "h": 60,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 25,
+        "type": "rock",
+        "x": 1245,
+        "y": 560,
+        "h": 72,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 26,
+        "type": "roots",
+        "x": 1050,
+        "y": 275,
+        "h": 105,
+        "fade": 1,
+        "r": 21
+      }
+    ]
+  },
+  "clear": {
+    "snapshot": {
+      "version": "雾林试炼 F.2",
+      "ready": true,
+      "paused": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "DPR": 1,
+      "zoom": 1,
+      "joystick": {
+        "active": false,
+        "backend": null,
+        "id": null,
+        "x": 0,
+        "y": 0
+      },
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 0,
+          "impact": 0
+        },
+        "phases": {},
+        "maxParticlesPerEvent": 24,
+        "cachedStamps": 2,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.1.2"
+      },
+      "camera": {
+        "x": 748.8540626340911,
+        "y": 700.3268361598105
+      },
+      "chapter": {
+        "id": "forest-1",
+        "title": "雾林初试",
+        "stageId": "trail",
+        "stageTitle": "入林试锋",
+        "stageIndex": 0,
+        "totalStages": 5,
+        "stageProgress": 0.1383281333333331,
+        "objective": "沿古径前行 · 斩妖凝聚灵光",
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "bossSpawned": false,
+        "elapsed": 4.149843999999993,
+        "targetDuration": 180
+      },
+      "encounters": {
+        "eliteSpawnedAt": null,
+        "eliteDefeatedAt": null,
+        "guardianSpawnedAt": null,
+        "guardianDefeatedAt": null
+      },
+      "stageHistory": [
+        {
+          "id": "trail",
+          "time": 0
+        }
+      ],
+      "phase": "play",
+      "time": 4.149843999999993,
+      "kills": 0,
+      "level": 1,
+      "player": {
+        "x": 750.7609121845682,
+        "y": 699.7829810533086,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0.9616519560462834,
+        "dirY": -0.2742722414373344,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 0,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 2.799999999999995
+      },
+      "bossSpawned": false,
+      "boss": null,
+      "levelChoices": [],
+      "upgradeTitle": "",
+      "upgradeSource": null,
+      "chestOpened": false,
+      "cooldowns": {
+        "attack": 0,
+        "pulse": 0,
+        "pulseMax": 8
+      },
+      "notice": {
+        "text": "左侧拖动走位，靠近敌人自动出剑",
+        "t": 4.149843999999993,
+        "duration": 6
+      },
+      "result": null,
+      "seed": 15734582,
+      "rngState": 1783359198,
+      "world": {
+        "width": 1536,
+        "height": 1536
+      },
+      "stats": {
+        "damage": 2,
+        "interval": 1.05,
+        "range": 106,
+        "pulseDamage": 3,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 124
+      },
+      "chestSpawned": false,
+      "enemies": [
+        {
+          "id": 1,
+          "type": "seed",
+          "name": "苔芽",
+          "x": 652.6483966443213,
+          "y": 417.65633383479985,
+          "r": 13,
+          "hp": 2,
+          "maxHp": 2,
+          "speed": 61,
+          "damage": 10,
+          "xp": 2,
+          "elite": false,
+          "scale": 1,
+          "tier": 0,
+          "dirX": 0.32846539699330135,
+          "dirY": 0.944516004617197,
+          "moving": true,
+          "mode": "chase",
+          "attackT": 0,
+          "attackCooldown": 0,
+          "hurtT": 0,
+          "spawnT": 0,
+          "animT": 6.204032041940464,
+          "dead": false
+        },
+        {
+          "id": 3,
+          "type": "seed",
+          "name": "苔芽",
+          "x": 402.4035025770924,
+          "y": 787.9114934737563,
+          "r": 13,
+          "hp": 2,
+          "maxHp": 2,
+          "speed": 61,
+          "damage": 10,
+          "xp": 2,
+          "elite": false,
+          "scale": 1,
+          "tier": 0,
+          "dirX": 0.5302003051783692,
+          "dirY": -0.8478724175185579,
+          "moving": true,
+          "mode": "chase",
+          "attackT": 0,
+          "attackCooldown": 0,
+          "hurtT": 0,
+          "spawnT": 0.31659999999999916,
+          "animT": 1.377919013958051,
+          "dead": false
+        }
+      ],
+      "projectiles": [],
+      "drops": [],
+      "effects": [
+        {
+          "id": 4,
+          "type": "spawn",
+          "x": 386.88033615699834,
+          "y": 800.3239154463022,
+          "r": 25,
+          "t": 0.31673333333333387,
+          "duration": 0.5,
+          "enemyType": "seed",
+          "elite": false
+        }
+      ],
+      "numbers": [],
+      "obstacles": [
+        {
+          "x": 430,
+          "y": 480,
+          "r": 23
+        },
+        {
+          "x": 800,
+          "y": 470,
+          "r": 23
+        },
+        {
+          "x": 1240,
+          "y": 460,
+          "r": 23
+        },
+        {
+          "x": 1120,
+          "y": 680,
+          "r": 23
+        },
+        {
+          "x": 465,
+          "y": 800,
+          "r": 23
+        },
+        {
+          "x": 1055,
+          "y": 1000,
+          "r": 23
+        },
+        {
+          "x": 520,
+          "y": 1195,
+          "r": 23
+        },
+        {
+          "x": 1130,
+          "y": 1380,
+          "r": 23
+        },
+        {
+          "x": 265,
+          "y": 1355,
+          "r": 23
+        },
+        {
+          "x": 275,
+          "y": 390,
+          "r": 23
+        },
+        {
+          "x": 1395,
+          "y": 1080,
+          "r": 23
+        },
+        {
+          "x": 1385,
+          "y": 740,
+          "r": 23
+        },
+        {
+          "x": 631,
+          "y": 778,
+          "r": 20
+        },
+        {
+          "x": 950,
+          "y": 500,
+          "r": 18
+        },
+        {
+          "x": 357,
+          "y": 1030,
+          "r": 21
+        },
+        {
+          "x": 1095,
+          "y": 1210,
+          "r": 17
+        },
+        {
+          "x": 865,
+          "y": 1190,
+          "r": 17
+        },
+        {
+          "x": 1245,
+          "y": 560,
+          "r": 17
+        },
+        {
+          "x": 1050,
+          "y": 275,
+          "r": 21
+        },
+        {
+          "x": 1480,
+          "y": 80,
+          "r": 200
+        }
+      ],
+      "telemetry": {
+        "version": "雾林试炼 F.2",
+        "ready": true,
+        "errors": [],
+        "inputEvents": 3,
+        "assets": {
+          "enemies": {
+            "width": 1024,
+            "height": 512,
+            "frames": 8
+          },
+          "heroExtra": {
+            "width": 1776,
+            "height": 888,
+            "frames": 8
+          },
+          "props": {
+            "width": 1774,
+            "height": 887,
+            "frames": 8
+          },
+          "hero": {
+            "width": 1448,
+            "height": 1086,
+            "frames": 12
+          },
+          "ground": {
+            "width": 1254,
+            "height": 1254
+          }
+        },
+        "frames": null,
+        "occlusionFrames": 61,
+        "solidOcclusionFrames": 89,
+        "heroRevealFrames": 104,
+        "heroFrames": {
+          "idle-front": 14,
+          "idle-back": 41,
+          "walk-back": 20,
+          "walk-opposite-back": 14,
+          "idle-left": 22,
+          "walk-opposite-left": 13,
+          "walk-left": 8,
+          "walk-right": 15,
+          "idle-right": 80,
+          "walk-opposite-right": 13
+        },
+        "started": 43.39999999990687,
+        "language": "zh-CN",
+        "runStarted": 419.89999999990687,
+        "loadedAt": 420.29999999981374
+      }
+    },
+    "props": [
+      {
+        "id": 0,
+        "type": "pine",
+        "x": 430,
+        "y": 480,
+        "h": 285,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 1,
+        "type": "broadleaf",
+        "x": 800,
+        "y": 470,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 2,
+        "type": "pine",
+        "x": 1240,
+        "y": 460,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 3,
+        "type": "broadleaf",
+        "x": 1120,
+        "y": 680,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 4,
+        "type": "broadleaf",
+        "x": 465,
+        "y": 800,
+        "h": 315,
+        "fade": 0.9999805548176686,
+        "r": 23
+      },
+      {
+        "id": 5,
+        "type": "pine",
+        "x": 1055,
+        "y": 1000,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 6,
+        "type": "broadleaf",
+        "x": 520,
+        "y": 1195,
+        "h": 310,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 7,
+        "type": "pine",
+        "x": 1130,
+        "y": 1380,
+        "h": 325,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 8,
+        "type": "pine",
+        "x": 265,
+        "y": 1355,
+        "h": 340,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 9,
+        "type": "broadleaf",
+        "x": 275,
+        "y": 390,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 10,
+        "type": "broadleaf",
+        "x": 1395,
+        "y": 1080,
+        "h": 340,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 11,
+        "type": "pine",
+        "x": 1385,
+        "y": 740,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 12,
+        "type": "stele",
+        "x": 631,
+        "y": 778,
+        "h": 114,
+        "fade": 0.9998224801657057,
+        "r": 20
+      },
+      {
+        "id": 13,
+        "type": "arch",
+        "x": 950,
+        "y": 500,
+        "h": 170,
+        "fade": 1,
+        "r": 18
+      },
+      {
+        "id": 14,
+        "type": "roots",
+        "x": 357,
+        "y": 1030,
+        "h": 115,
+        "fade": 1,
+        "r": 21
+      },
+      {
+        "id": 15,
+        "type": "rock",
+        "x": 1095,
+        "y": 1210,
+        "h": 75,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 16,
+        "type": "rock",
+        "x": 865,
+        "y": 1190,
+        "h": 52,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 17,
+        "type": "fern",
+        "x": 1000,
+        "y": 1225,
+        "h": 105,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 18,
+        "type": "fern",
+        "x": 586,
+        "y": 602,
+        "h": 85,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 19,
+        "type": "fern",
+        "x": 995,
+        "y": 768,
+        "h": 94,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 20,
+        "type": "fern",
+        "x": 350,
+        "y": 660,
+        "h": 110,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 21,
+        "type": "fern",
+        "x": 1300,
+        "y": 930,
+        "h": 120,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 22,
+        "type": "flowers",
+        "x": 658,
+        "y": 1150,
+        "h": 65,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 23,
+        "type": "flowers",
+        "x": 975,
+        "y": 1092,
+        "h": 63,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 24,
+        "type": "flowers",
+        "x": 842,
+        "y": 665,
+        "h": 60,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 25,
+        "type": "rock",
+        "x": 1245,
+        "y": 560,
+        "h": 72,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 26,
+        "type": "roots",
+        "x": 1050,
+        "y": 275,
+        "h": 105,
+        "fade": 1,
+        "r": 21
+      }
+    ]
+  },
+  "afterClear": {
+    "snapshot": {
+      "version": "雾林试炼 F.2",
+      "ready": true,
+      "paused": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "DPR": 1,
+      "zoom": 1,
+      "joystick": {
+        "active": false,
+        "backend": null,
+        "id": null,
+        "x": 0,
+        "y": 0
+      },
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 0,
+          "impact": 0
+        },
+        "phases": {},
+        "maxParticlesPerEvent": 24,
+        "cachedStamps": 2,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.1.2"
+      },
+      "camera": {
+        "x": 750.6043258198206,
+        "y": 699.8276412594876
+      },
+      "chapter": {
+        "id": "forest-1",
+        "title": "雾林初试",
+        "stageId": "trail",
+        "stageTitle": "入林试锋",
+        "stageIndex": 0,
+        "totalStages": 5,
+        "stageProgress": 0.1522147999999999,
+        "objective": "沿古径前行 · 斩妖凝聚灵光",
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "bossSpawned": false,
+        "elapsed": 4.566443999999997,
+        "targetDuration": 180
+      },
+      "encounters": {
+        "eliteSpawnedAt": null,
+        "eliteDefeatedAt": null,
+        "guardianSpawnedAt": null,
+        "guardianDefeatedAt": null
+      },
+      "stageHistory": [
+        {
+          "id": "trail",
+          "time": 0
+        }
+      ],
+      "phase": "play",
+      "time": 4.566443999999997,
+      "kills": 0,
+      "level": 1,
+      "player": {
+        "x": 750.7609121845682,
+        "y": 699.7829810533086,
+        "r": 15,
+        "hp": 100,
+        "maxHp": 100,
+        "level": 1,
+        "xp": 0,
+        "nextXp": 8,
+        "dirX": 0.9616519560462834,
+        "dirY": -0.2742722414373344,
+        "moving": false,
+        "attackT": -1,
+        "attackPhase": "idle",
+        "attackDirX": 0,
+        "attackDirY": -1,
+        "attackCooldown": 0,
+        "pulseT": 0,
+        "pulseCooldown": 0,
+        "invuln": 0,
+        "hurtT": 0,
+        "speed": 188,
+        "walkT": 2.799999999999995
+      },
+      "bossSpawned": false,
+      "boss": null,
+      "levelChoices": [],
+      "upgradeTitle": "",
+      "upgradeSource": null,
+      "chestOpened": false,
+      "cooldowns": {
+        "attack": 0,
+        "pulse": 0,
+        "pulseMax": 8
+      },
+      "notice": {
+        "text": "左侧拖动走位，靠近敌人自动出剑",
+        "t": 4.566443999999997,
+        "duration": 6
+      },
+      "result": null,
+      "seed": 15734582,
+      "rngState": 1783359198,
+      "world": {
+        "width": 1536,
+        "height": 1536
+      },
+      "stats": {
+        "damage": 2,
+        "interval": 1.05,
+        "range": 106,
+        "pulseDamage": 3,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "armor": 0,
+        "regen": 0,
+        "magnet": 124
+      },
+      "chestSpawned": false,
+      "enemies": [
+        {
+          "id": 1,
+          "type": "seed",
+          "name": "苔芽",
+          "x": 660.9955563919541,
+          "y": 441.6589412537355,
+          "r": 13,
+          "hp": 2,
+          "maxHp": 2,
+          "speed": 61,
+          "damage": 10,
+          "xp": 2,
+          "elite": false,
+          "scale": 1,
+          "tier": 0,
+          "dirX": 0.32846539699329963,
+          "dirY": 0.9445160046171976,
+          "moving": true,
+          "mode": "chase",
+          "attackT": 0,
+          "attackCooldown": 0,
+          "hurtT": 0,
+          "spawnT": 0,
+          "animT": 6.6206320419404685,
+          "dead": false
+        },
+        {
+          "id": 3,
+          "type": "seed",
+          "name": "苔芽",
+          "x": 414.7729625400536,
+          "y": 765.7208637750264,
+          "r": 13,
+          "hp": 2,
+          "maxHp": 2,
+          "speed": 61,
+          "damage": 10,
+          "xp": 2,
+          "elite": false,
+          "scale": 1,
+          "tier": 0,
+          "dirX": 0.532588415727905,
+          "dirY": -0.8463743730952871,
+          "moving": true,
+          "mode": "chase",
+          "attackT": 0,
+          "attackCooldown": 0,
+          "hurtT": 0,
+          "spawnT": 0,
+          "animT": 1.7945190139580494,
+          "dead": false
+        }
+      ],
+      "projectiles": [],
+      "drops": [],
+      "effects": [],
+      "numbers": [],
+      "obstacles": [
+        {
+          "x": 430,
+          "y": 480,
+          "r": 23
+        },
+        {
+          "x": 800,
+          "y": 470,
+          "r": 23
+        },
+        {
+          "x": 1240,
+          "y": 460,
+          "r": 23
+        },
+        {
+          "x": 1120,
+          "y": 680,
+          "r": 23
+        },
+        {
+          "x": 465,
+          "y": 800,
+          "r": 23
+        },
+        {
+          "x": 1055,
+          "y": 1000,
+          "r": 23
+        },
+        {
+          "x": 520,
+          "y": 1195,
+          "r": 23
+        },
+        {
+          "x": 1130,
+          "y": 1380,
+          "r": 23
+        },
+        {
+          "x": 265,
+          "y": 1355,
+          "r": 23
+        },
+        {
+          "x": 275,
+          "y": 390,
+          "r": 23
+        },
+        {
+          "x": 1395,
+          "y": 1080,
+          "r": 23
+        },
+        {
+          "x": 1385,
+          "y": 740,
+          "r": 23
+        },
+        {
+          "x": 631,
+          "y": 778,
+          "r": 20
+        },
+        {
+          "x": 950,
+          "y": 500,
+          "r": 18
+        },
+        {
+          "x": 357,
+          "y": 1030,
+          "r": 21
+        },
+        {
+          "x": 1095,
+          "y": 1210,
+          "r": 17
+        },
+        {
+          "x": 865,
+          "y": 1190,
+          "r": 17
+        },
+        {
+          "x": 1245,
+          "y": 560,
+          "r": 17
+        },
+        {
+          "x": 1050,
+          "y": 275,
+          "r": 21
+        },
+        {
+          "x": 1480,
+          "y": 80,
+          "r": 200
+        }
+      ],
+      "telemetry": {
+        "version": "雾林试炼 F.2",
+        "ready": true,
+        "errors": [],
+        "inputEvents": 3,
+        "assets": {
+          "enemies": {
+            "width": 1024,
+            "height": 512,
+            "frames": 8
+          },
+          "heroExtra": {
+            "width": 1776,
+            "height": 888,
+            "frames": 8
+          },
+          "props": {
+            "width": 1774,
+            "height": 887,
+            "frames": 8
+          },
+          "hero": {
+            "width": 1448,
+            "height": 1086,
+            "frames": 12
+          },
+          "ground": {
+            "width": 1254,
+            "height": 1254
+          }
+        },
+        "frames": null,
+        "occlusionFrames": 61,
+        "solidOcclusionFrames": 89,
+        "heroRevealFrames": 104,
+        "heroFrames": {
+          "idle-front": 14,
+          "idle-back": 41,
+          "walk-back": 20,
+          "walk-opposite-back": 14,
+          "idle-left": 22,
+          "walk-opposite-left": 13,
+          "walk-left": 8,
+          "walk-right": 15,
+          "idle-right": 105,
+          "walk-opposite-right": 13
+        },
+        "started": 43.39999999990687,
+        "language": "zh-CN",
+        "runStarted": 419.89999999990687,
+        "loadedAt": 420.29999999981374
+      }
+    },
+    "props": [
+      {
+        "id": 0,
+        "type": "pine",
+        "x": 430,
+        "y": 480,
+        "h": 285,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 1,
+        "type": "broadleaf",
+        "x": 800,
+        "y": 470,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 2,
+        "type": "pine",
+        "x": 1240,
+        "y": 460,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 3,
+        "type": "broadleaf",
+        "x": 1120,
+        "y": 680,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 4,
+        "type": "broadleaf",
+        "x": 465,
+        "y": 800,
+        "h": 315,
+        "fade": 0.99999966535077,
+        "r": 23
+      },
+      {
+        "id": 5,
+        "type": "pine",
+        "x": 1055,
+        "y": 1000,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 6,
+        "type": "broadleaf",
+        "x": 520,
+        "y": 1195,
+        "h": 310,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 7,
+        "type": "pine",
+        "x": 1130,
+        "y": 1380,
+        "h": 325,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 8,
+        "type": "pine",
+        "x": 265,
+        "y": 1355,
+        "h": 340,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 9,
+        "type": "broadleaf",
+        "x": 275,
+        "y": 390,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 10,
+        "type": "broadleaf",
+        "x": 1395,
+        "y": 1080,
+        "h": 340,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 11,
+        "type": "pine",
+        "x": 1385,
+        "y": 740,
+        "h": 300,
+        "fade": 1,
+        "r": 23
+      },
+      {
+        "id": 12,
+        "type": "stele",
+        "x": 631,
+        "y": 778,
+        "h": 114,
+        "fade": 0.9999969449051787,
+        "r": 20
+      },
+      {
+        "id": 13,
+        "type": "arch",
+        "x": 950,
+        "y": 500,
+        "h": 170,
+        "fade": 1,
+        "r": 18
+      },
+      {
+        "id": 14,
+        "type": "roots",
+        "x": 357,
+        "y": 1030,
+        "h": 115,
+        "fade": 1,
+        "r": 21
+      },
+      {
+        "id": 15,
+        "type": "rock",
+        "x": 1095,
+        "y": 1210,
+        "h": 75,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 16,
+        "type": "rock",
+        "x": 865,
+        "y": 1190,
+        "h": 52,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 17,
+        "type": "fern",
+        "x": 1000,
+        "y": 1225,
+        "h": 105,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 18,
+        "type": "fern",
+        "x": 586,
+        "y": 602,
+        "h": 85,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 19,
+        "type": "fern",
+        "x": 995,
+        "y": 768,
+        "h": 94,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 20,
+        "type": "fern",
+        "x": 350,
+        "y": 660,
+        "h": 110,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 21,
+        "type": "fern",
+        "x": 1300,
+        "y": 930,
+        "h": 120,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 22,
+        "type": "flowers",
+        "x": 658,
+        "y": 1150,
+        "h": 65,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 23,
+        "type": "flowers",
+        "x": 975,
+        "y": 1092,
+        "h": 63,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 24,
+        "type": "flowers",
+        "x": 842,
+        "y": 665,
+        "h": 60,
+        "fade": 1,
+        "r": 0
+      },
+      {
+        "id": 25,
+        "type": "rock",
+        "x": 1245,
+        "y": 560,
+        "h": 72,
+        "fade": 1,
+        "r": 17
+      },
+      {
+        "id": 26,
+        "type": "roots",
+        "x": 1050,
+        "y": 275,
+        "h": 105,
+        "fade": 1,
+        "r": 21
+      }
+    ]
+  },
+  "underRevealFrames": 49,
+  "revealFramesStopAfterEmerging": true,
+  "errors": []
+}

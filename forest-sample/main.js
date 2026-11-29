@@ -4,13 +4,13 @@ import { createSkillVFX } from './skill-vfx.js?v=f1-2';
 
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
 const W=1536,VERSION='雾林试炼 F.2',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX();
-let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0;
+let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0,heroBlocked=false,heroReveal=0;
 // A pinned seed reproduces a report; normal retries vary waves and upgrades.
 const seedText=new URL(location.href).searchParams.get('seed');
 const fixedSeed=/^\d{1,10}$/.test(seedText??'')&&Number(seedText)<=0xffffffff?Number(seedText):null;
 function nextRunSeed(){if(fixedSeed!==null)return fixedSeed;return window.crypto?.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*0x100000000);}
 function majorEnemy(){return run?.enemies.find(e=>(e.type==='stag'||e.elite)&&e.hp>0);}
-const camera={x:768,y:940},telemetry={version:VERSION,ready:false,errors:[],inputEvents:0,assets:{},frames:[],occlusionFrames:0,solidOcclusionFrames:0,heroFrames:{},started:performance.now(),language:'zh-CN'};
+const camera={x:768,y:940},telemetry={version:VERSION,ready:false,errors:[],inputEvents:0,assets:{},frames:[],occlusionFrames:0,solidOcclusionFrames:0,heroRevealFrames:0,heroFrames:{},started:performance.now(),language:'zh-CN'};
 const props=[
  ['pine',430,480,285],['broadleaf',800,470,300],['pine',1240,460,300],['broadleaf',1120,680,300],
  ['broadleaf',465,800,315],['pine',1055,1000,300],['broadleaf',520,1195,310],['pine',1130,1380,325],
@@ -35,7 +35,7 @@ async function loadAtlas(kind,file='atlas.json'){const base='assets/'+kind+'/',m
 let ground;
 let previousNotice='';
 async function boot(){try{const timeout=setTimeout(()=>{$('load-status').textContent='正在等待林间画卷，可重试载入';$('retry').hidden=false;},20000);let n=0;const progress=()=>{$('load-progress').style.width=(++n/5*100)+'%';};await Promise.all([getImage('assets/ground/forest-ground.webp').then(v=>{ground=v;progress();}),...['hero','enemies','props'].map(k=>loadAtlas(k).then(v=>{atlas[k]=v;progress();})),loadAtlas('hero','supplement.json').then(v=>{atlas.heroExtra=v;progress();})]);clearTimeout(timeout);for(const [k,a]of Object.entries(atlas))telemetry.assets[k]={width:a.image.width,height:a.image.height,frames:a.frames.size};telemetry.assets.ground={width:ground.width,height:ground.height};restart();ready=true;telemetry.ready=true;telemetry.loadedAt=performance.now();$('loading').hidden=true;last=performance.now();requestAnimationFrame(loop);}catch(e){fail(e.message)}}
-function restart(){joyEnd();keys.clear();skillVFX.reset();run=new ForestRun({seed:nextRunSeed()});run.player.dirY=1;run.setObstacles(props.filter(p=>p.r).map(p=>({x:p.x,y:p.y,r:p.r})).concat([{x:1480,y:80,r:200}]));camera.x=run.player.x;camera.y=run.player.y;paused=false;shownPhase='';choiceKey='';previousHp=run.player.hp;previousNotice=run.notice?.text||'';telemetry.runStarted=performance.now();$('pause-panel').hidden=true;$('result-panel').hidden=true;$('choice-panel').hidden=true;$('hint').style.opacity=1;for(const p of props)p.fade=1;notice('第一关 · 雾林初试',2400);updateUI();}
+function restart(){joyEnd();keys.clear();skillVFX.reset();heroReveal=0;heroBlocked=false;run=new ForestRun({seed:nextRunSeed()});run.player.dirY=1;run.setObstacles(props.filter(p=>p.r).map(p=>({x:p.x,y:p.y,r:p.r})).concat([{x:1480,y:80,r:200}]));camera.x=run.player.x;camera.y=run.player.y;paused=false;shownPhase='';choiceKey='';previousHp=run.player.hp;previousNotice=run.notice?.text||'';telemetry.runStarted=performance.now();$('pause-panel').hidden=true;$('result-panel').hidden=true;$('choice-panel').hidden=true;$('hint').style.opacity=1;for(const p of props)p.fade=1;notice('第一关 · 雾林初试',2400);updateUI();}
 
 let audio=null,audioEnabled=true;
 function unlockAudio(){if(!audioEnabled)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();}catch{}}
@@ -94,19 +94,31 @@ function softShadow(x,y,rx,ry,alpha=.25){ctx.save();ctx.globalAlpha*=alpha;ctx.d
 function visible(x,y,margin=400){const [sx,sy]=project(x,y);return sx>-margin&&sx<vw+margin&&sy>-100&&sy<vh+margin;}
 function sprite(a,f,x,y,s,alpha=1,flip=false,rotate=0){if(!f)return;const [rx,ry,rw,rh]=f.rect,[ax,ay]=f.anchor;ctx.save();ctx.translate(x,y);if(rotate)ctx.rotate(rotate);if(flip)ctx.scale(-1,1);ctx.globalAlpha*=alpha;const key=f.rect.join(',')+'|'+s.toFixed(5)+'|'+dpr+'|'+zoom.toFixed(4);a.cache ||= new Map();let cached=a.cache.get(key);if(!cached){cached=document.createElement('canvas');cached.width=Math.max(1,Math.round(rw*s*dpr*zoom));cached.height=Math.max(1,Math.round(rh*s*dpr*zoom));const g=cached.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(a.image,rx,ry,rw,rh,0,0,cached.width,cached.height);a.cache.set(key,cached);if(a.cache.size>120)a.cache.delete(a.cache.keys().next().value);}ctx.drawImage(cached,-ax*s,-ay*s,rw*s,rh*s);ctx.restore();}
 function facing(x,y){return Math.abs(x)>Math.abs(y)?x>0?'right':'left':y>0?'front':'back';}
-function heroFrame(){const p=run.player,dir=facing(p.dirX??0,p.dirY??1);let state='idle';if(p.attackT>=0&&p.attackT<.56)state=p.attackT<.15?'windup':'attack';else if(p.moving)state=['idle','walk','idle','walk-opposite'][Math.floor(p.walkT*9)%4];const key=state+'-'+dir;telemetry.heroFrames[key]=(telemetry.heroFrames[key]||0)+1;const a=state==='windup'||state==='walk-opposite'?atlas.heroExtra:atlas.hero;return {a,f:a.frames.get(key)||atlas.hero.frames.get('idle-'+dir),state,dir};}
-function drawPlayer(){const p=run.player,move=p.moving?Math.sin(p.walkT*14):0;ctx.save();const inv=p.hurtT>0&&p.invuln>0&&Math.floor(run.time*18)%2===0;ctx.globalAlpha=inv?.55:1;ellipse(p.x,p.y+1,17,6,'rgba(206,228,169,.13)');ctx.strokeStyle='rgba(224,232,178,.34)';ctx.lineWidth=.7;ctx.beginPath();ctx.ellipse(p.x,p.y+1,17,6,0,Math.PI*.2,Math.PI*1.2);ctx.stroke();const h=heroFrame(),s=62/h.a.meta.referenceHeight,recover=p.attackT>.34?Math.min(1,(p.attackT-.34)/.22):0;sprite(h.a,h.f,p.x,p.y-Math.abs(move)*1.2,s,1-recover,false,move*.012);if(recover>0)sprite(atlas.hero,atlas.hero.frames.get('idle-'+h.dir),p.x,p.y,62/atlas.hero.meta.referenceHeight,recover);ctx.restore();}
+function heroFrame(track=true){const p=run.player,dir=facing(p.dirX??0,p.dirY??1);let state='idle';if(p.attackT>=0&&p.attackT<.56)state=p.attackT<.15?'windup':'attack';else if(p.moving)state=['idle','walk','idle','walk-opposite'][Math.floor(p.walkT*9)%4];const key=state+'-'+dir;if(track)telemetry.heroFrames[key]=(telemetry.heroFrames[key]||0)+1;const a=state==='windup'||state==='walk-opposite'?atlas.heroExtra:atlas.hero;return {a,f:a.frames.get(key)||atlas.hero.frames.get('idle-'+dir),state,dir};}
+function drawPlayer(reveal=0){
+ const p=run.player,move=p.moving?Math.sin(p.walkT*14):0;ctx.save();
+ const inv=p.hurtT>0&&p.invuln>0&&Math.floor(run.time*18)%2===0;ctx.globalAlpha=(inv?.55:1)*(reveal||1);
+ if(!reveal){ellipse(p.x,p.y+1,17,6,'rgba(206,228,169,.13)');ctx.strokeStyle='rgba(224,232,178,.34)';ctx.lineWidth=.7;ctx.beginPath();ctx.ellipse(p.x,p.y+1,17,6,0,Math.PI*.2,Math.PI*1.2);ctx.stroke();}
+ const h=heroFrame(!reveal),s=62/h.a.meta.referenceHeight,recover=p.attackT>.34?Math.min(1,(p.attackT-.34)/.22):0;
+ sprite(h.a,h.f,p.x,p.y-Math.abs(move)*1.2,s,1-recover,false,move*.012);if(recover>0)sprite(atlas.hero,atlas.hero.frames.get('idle-'+h.dir),p.x,p.y,62/atlas.hero.meta.referenceHeight,recover);
+ ctx.restore();
+}
+function markHeroOcclusion(f,x,y,s){
+ const p=run.player,b=f.alphaBounds||[0,0,f.rect[2],f.rect[3]],left=x-f.anchor[0]*s+b[0]*s,top=y-f.anchor[1]*s+b[1]*s,right=left+b[2]*s;
+ if(p.y<y&&p.y>top&&p.x+12>left&&p.x-12<right)heroBlocked=true;
+}
 
 function enemyFrame(e){const type=e.type==='stag'?'boss':e.type,a=atlas.enemies;const active=e.mode==='windup'||e.mode==='attack'||Math.floor(run.time*5+e.id)%2===1;return a.frames.get(type+'-'+(active?'attack':'idle'))||a.frames.get(type+'-walk')||a.frames.get(type+'-idle')||a.frames.values().next().value;}
 function drawEnemy(e){
  if(e.hp<=0)return;
  const f=enemyFrame(e),species=atlas.enemies.meta.species[e.type==='stag'?'boss':e.type],size=e.scale||1,h=species.recommendedVisibleHeightCSS*size,s=species.recommendedCellDrawHeightCSS*size/f.rect[3];
  const fly=e.type==='moth'?Math.sin(run.time*7+e.id)*3-9:Math.sin(run.time*9+e.id)*.7,hit=e.hurtT||0,rot=hit>0?Math.sin(run.time*70)*.045:0;
+ if(e.elite||e.type==='stag')markHeroOcclusion(f,e.x,e.y,s);
  sprite(atlas.enemies,f,e.x,e.y+fly,s,Math.min(1,1-(e.spawnT||0)/.65),(e.dirX||0)>0,rot);
  if(e.elite){ctx.save();ctx.translate(e.x,e.y-h-12);ctx.fillStyle='#ddc079';ctx.strokeStyle='#f6e6b4';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(4,0);ctx.lineTo(0,7);ctx.lineTo(-4,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle='#d2b778bb';ctx.beginPath();ctx.moveTo(-7,4);ctx.quadraticCurveTo(-13,1,-12,-4);ctx.moveTo(7,4);ctx.quadraticCurveTo(13,1,12,-4);ctx.stroke();ctx.restore();}
  if(e.hp<e.maxHp&&e.type!=='stag'&&!e.elite){ctx.fillStyle='#1a3024cc';ctx.fillRect(e.x-13,e.y-h-6,26,3);ctx.fillStyle=e.type==='moth'?'#9ab6c5':'#c7b378';ctx.fillRect(e.x-12,e.y-h-5,24*e.hp/e.maxHp,1.5);}
 }
-function drawProp(p,dt){const f=atlas.props.frames.get(p.type);if(!f)return;const ab=f.alphaBounds,s=p.h/(ab?.[3]||f.rect[3]*.8);if(f.layers?.length){const hero=run.player;const [rx,ry,rw,rh]=f.rect;const left=p.x-f.anchor[0]*s,right=left+rw*s,top=p.y-f.anchor[1]*s;const overlaps=hero.y<p.y+8&&hero.y>top&&hero.x>left+20&&hero.x<right-20&&hero.y-25<p.y-40;const target=overlaps?.36:1;p.fade+=(target-p.fade)*Math.min(1,dt*9);if(overlaps)telemetry.occlusionFrames++;for(const l of f.layers){const lf=normalizeFrame(l,l.name);sprite(atlas.props,lf,p.x,p.y,s,l.fadeEligible?p.fade:1);}}else{
+function drawProp(p,dt){const f=atlas.props.frames.get(p.type);if(!f)return;const ab=f.alphaBounds,s=p.h/(ab?.[3]||f.rect[3]*.8);markHeroOcclusion(f,p.x,p.y,s);if(f.layers?.length){const hero=run.player;const [rx,ry,rw,rh]=f.rect;const left=p.x-f.anchor[0]*s,right=left+rw*s,top=p.y-f.anchor[1]*s;const overlaps=hero.y<p.y+8&&hero.y>top&&hero.x>left+20&&hero.x<right-20&&hero.y-25<p.y-40;const target=overlaps?.36:1;p.fade+=(target-p.fade)*Math.min(1,dt*9);if(overlaps)telemetry.occlusionFrames++;for(const l of f.layers){const lf=normalizeFrame(l,l.name);sprite(atlas.props,lf,p.x,p.y,s,l.fadeEligible?p.fade:1);}}else{
  // Keep the actor readable behind solid scenery as well as layered crowns.
  const hero=run.player,left=p.x-f.anchor[0]*s+(ab?.[0]||0)*s,top=p.y-f.anchor[1]*s+(ab?.[1]||0)*s,right=left+(ab?.[2]||f.rect[2])*s;
  const overlaps=p.r>0&&hero.y<p.y+2&&hero.y>top&&hero.x+11>left&&hero.x-11<right;
@@ -135,7 +147,7 @@ function drawMajorGuide(){
  ctx.save();ctx.translate(px,py);ctx.fillStyle='#102d23dd';ctx.strokeStyle=foe.elite?'#d6b575':'#d0bf92';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.save();ctx.rotate(angle);ctx.fillStyle='#ebd7a2';ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-4,-4);ctx.lineTo(-2,0);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore();ctx.font='9px "Forest UI Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='top';ctx.lineWidth=3;ctx.strokeStyle='#102c24';const label=foe.elite?'精英':'灵鹿';ctx.strokeText(label,0,17);ctx.fillStyle='#e0d9b3';ctx.fillText(label,0,17);ctx.restore();
 }
 
-function draw(now,dt){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#314b34';ctx.fillRect(0,0,vw,vh);ctx.save();ctx.translate(vw/2-camera.x*zoom,vh*.53-camera.y*zoom);ctx.scale(zoom,zoom);ctx.drawImage(ground,0,0,W,W);
+function draw(now,dt){heroBlocked=false;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#314b34';ctx.fillRect(0,0,vw,vh);ctx.save();ctx.translate(vw/2-camera.x*zoom,vh*.53-camera.y*zoom);ctx.scale(zoom,zoom);ctx.drawImage(ground,0,0,W,W);
  for(const p of props)if(visible(p.x,p.y)){const tree=p.type==='pine'||p.type==='broadleaf';if(tree)softShadow(p.x+18,p.y+5,70,19,.13);else if(p.r)softShadow(p.x,p.y+3,28,9,.16);}
  for(const e of run.enemies)if(e.hp>0&&visible(e.x,e.y,100))softShadow(e.x,e.y,e.type==='stag'?43:e.elite?23:e.type==='moth'?13:16,e.type==='stag'?12:e.elite?8:5,e.type==='moth'?.16:.23);
  softShadow(run.player.x,run.player.y,16,5,.28);
@@ -143,6 +155,10 @@ function draw(now,dt){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#314b34';
  for(const d of run.drops)if(visible(d.x,d.y,20))drawDrop(d);
  const objects=props.filter(p=>visible(p.x,p.y)).map(p=>({y:p.y,type:'prop',o:p})).concat(run.enemies.filter(e=>e.hp>0&&visible(e.x,e.y,100)).map(e=>({y:e.y,type:'enemy',o:e})),run.effects.filter(e=>e.type==='death').map(e=>({y:e.y,type:'death',o:e})),[{y:run.player.y,type:'hero'}]).sort((a,b)=>a.y-b.y);
  for(const o of objects){if(o.type==='hero')drawPlayer();else if(o.type==='prop')drawProp(o.o,dt);else if(o.type==='death')drawDeath(o.o);else drawEnemy(o.o);}
+ // A restrained see-through pass keeps the same real pose visible through
+ // overlapping trunks/stone/enemy silhouettes; no camera or collision changes.
+ heroReveal=heroBlocked?.74:heroReveal*Math.exp(-dt*14);
+ if(heroReveal>.02){drawPlayer(heroReveal);telemetry.heroRevealFrames++;}
  for(const e of run.effects)drawEffect(e,true);
  // The guardian's red boundary remains readable over the hero's wide frost burst.
  for(const e of run.effects)if(e.type==='warning'){ctx.save();ctx.strokeStyle=e.elite?'rgba(255,206,119,.95)':'rgba(255,146,107,.92)';ctx.lineWidth=1.7;ctx.setLineDash([7,4]);ctx.beginPath();ctx.arc(e.x,e.y,e.r||155,0,Math.PI*2);ctx.stroke();ctx.restore();}
