@@ -3,7 +3,7 @@ import { createJoystick } from './joystick.js?v=f1-1';
 import { createSkillVFX } from './skill-vfx.js?v=f1-2';
 
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
-const W=1536,VERSION='雾林试炼 F.1.3',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX();
+const W=1536,VERSION='雾林试炼 F.1.4',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX();
 let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0;
 const camera={x:768,y:940},telemetry={version:VERSION,ready:false,errors:[],inputEvents:0,assets:{},frames:[],occlusionFrames:0,heroFrames:{},started:performance.now(),language:'zh-CN'};
 const props=[
@@ -52,8 +52,27 @@ $('pulse').addEventListener('pointerdown',e=>{e.preventDefault();telemetry.input
 $('pause').onclick=()=>{if(!ready||run.phase!=='play')return;paused=true;joyEnd();$('pause-panel').hidden=false;};$('resume').onclick=()=>{paused=false;$('pause-panel').hidden=true;last=performance.now();};$('restart').onclick=restart;$('restart-pause').onclick=restart;
 addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys.add(e.key.toLowerCase());unlockAudio();if(e.repeat)return;if(e.key===' '&&ready)run.attack();if(e.key.toLowerCase()==='q'&&ready)run.pulse();if(e.key==='Escape'&&ready){paused=!paused;$('pause-panel').hidden=!paused;}});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 addEventListener('blur',()=>{keys.clear();joyEnd()});document.addEventListener('visibilitychange',()=>{last=performance.now();keys.clear();joyEnd();});
-const symbols={power:'锋',damage:'锋',quick:'迅',attack_speed:'迅',recovery:'生',renew:'生',vitality:'元',health:'元',armor:'御',movement:'行'};
-function presentChoices(){const key=JSON.stringify(run.levelChoices);if(key===choiceKey)return;choiceKey=key;$('choice-title').textContent=run.upgradeTitle||'林间赐福';$('choices').replaceChildren();for(const item of run.levelChoices||[]){const button=document.createElement('button');button.className='choice';button.type='button';const icon=document.createElement('span');icon.className='choice-icon';icon.textContent=symbols[item.kind]||symbols[item.id]||'灵';const label=document.createElement('span'),title=document.createElement('b'),desc=document.createElement('small');title.textContent=item.title;desc.textContent=item.description;label.append(title,desc);const mark=document.createElement('span');mark.className='choose-mark';mark.textContent='›';button.append(icon,label,mark);button.onclick=()=>{unlockAudio();telemetry.inputEvents++;run.choose(item.id);choiceKey='';$('choice-panel').hidden=true;sound('pulse');notice('修为精进',1200)};$('choices').append(button)}}
+const choiceArt={
+ power:{label:'剑意',color:'#977339',path:'m12 27 16-23 5 1-1 5-18 19Zm-3-4 10 9m-5-4-7 7m11-11 11 7'},
+ quick:{label:'迅捷',color:'#527f80',path:'m19 7 9-3-8 12h9L15 33l4-13h-9ZM8 10H4m7 6H5m2 7H3'},
+ guard:{label:'护体',color:'#70805c',path:'M18 4 30 9v10c0 8-12 14-12 14S6 27 6 19V9Zm-5 14 4 4 8-10'},
+ renew:{label:'生息',color:'#5f896d',path:'M18 32V13m0 10C7 24 4 16 6 8c9 0 13 6 12 15Zm0-7C18 8 24 4 31 6c1 8-5 13-13 10Z'},
+ vitality:{label:'根骨',color:'#9b7854',path:'M18 32S4 24 4 14c0-9 11-10 14-3 3-7 14-6 14 3 0 10-14 18-14 18Zm-5-14h10m-5-5v10'},
+ flow:{label:'灵行',color:'#4f8177',path:'M5 13h17c9 0 9-10 2-10-4 0-5 4-3 6M3 19h25c9 0 9 13 0 13-5 0-6-5-3-7M8 25h9'}
+};
+function choiceIcon(art){const icon=document.createElement('span');icon.className='choice-icon';icon.setAttribute('aria-hidden','true');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');svg.setAttribute('viewBox','0 0 36 36');path.setAttribute('d',art.path);svg.append(path);icon.append(svg);return icon;}
+function presentChoices(){
+ const key=JSON.stringify(run.levelChoices);if(key===choiceKey)return;choiceKey=key;
+ $('choice-title').textContent=run.upgradeTitle||'林间赐福';$('choice-source').textContent=run.upgradeSource==='chest'?'宝箱馈赠':'修行精进';$('choices').replaceChildren();
+ for(const item of run.levelChoices||[]){
+  const art=choiceArt[item.id]||choiceArt.power,button=document.createElement('button');button.className='choice';button.type='button';button.style.setProperty('--choice-accent',art.color);button.setAttribute('aria-label',item.title+'，'+item.description);
+  const label=document.createElement('span');label.className='choice-copy';const category=document.createElement('span');category.className='choice-category';category.textContent=art.label;
+  const title=document.createElement('b'),desc=document.createElement('small');title.textContent=item.title;
+  for(const part of item.description.split(/(\d+(?:\.\d+)?%?)/g)){if(/^\d/.test(part)){const value=document.createElement('strong');value.textContent=part;desc.append(value);}else desc.append(document.createTextNode(part));}
+  label.append(category,title,desc);const mark=document.createElement('span');mark.className='choose-mark';mark.setAttribute('aria-hidden','true');mark.textContent='›';button.append(choiceIcon(art),label,mark);
+  button.onclick=()=>{unlockAudio();if(!run.choose(item.id))return;telemetry.inputEvents++;choiceKey='';$('choice-panel').hidden=true;sound('pulse');notice('修为精进 · '+item.title,1500)};$('choices').append(button);
+ }
+}
 function updateUI(){if(!run)return;const p=run.player;$('level').textContent=`${p.level}阶`;$('clock').textContent=String(Math.floor(run.time/60)).padStart(2,'0')+':'+String(Math.floor(run.time%60)).padStart(2,'0');$('kills').textContent='斩妖 '+run.kills;$('hp-fill').style.width=(p.hp/p.maxHp*100)+'%';$('hp-text').textContent=Math.ceil(p.hp)+' / '+p.maxHp;$('xp-fill').style.width=(p.xp/p.nextXp*100)+'%';const cd=run.pulseCooldown??p.pulseCooldown??0;$('pulse-cd').textContent=cd>.1?Math.ceil(cd):'';$('pulse').classList.toggle('casting',p.pulseT>0);$('pulse').classList.toggle('available',cd<=.1);$('attack').classList.toggle('casting',p.attackT>=.15&&p.attackT<.34);$('hint').style.opacity=run.time>8||Math.abs(input.x)+Math.abs(input.y)>.1?0:1;
 const boss=run.enemies.find(e=>e.type==='stag'&&e.hp>0);$('boss').hidden=!boss;$('boss-fill').style.width=boss?Math.max(0,boss.hp/boss.maxHp*100)+'%':'100%';$('objective').style.opacity=boss?0:run.time>12?.75:1;if(p.hp<previousHp){$('hud').classList.remove('hit-flash');void $('hud').offsetWidth;$('hud').classList.add('hit-flash');sound('hit')}previousHp=p.hp;
 if(run.phase==='upgrade'){presentChoices();$('choice-panel').hidden=false;}else $('choice-panel').hidden=true;
