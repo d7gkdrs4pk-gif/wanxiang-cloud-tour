@@ -1,0 +1,56 @@
+{
+  "purpose": "Synthetic render layering fixture only, not a real encounter, hit or gameplay recording",
+  "sourceURL": "http://127.0.0.1:3000/forest-sample/?v=f2-1&seed=15734582",
+  "viewport": [
+    390,
+    844
+  ],
+  "physicalIPhone": false,
+  "gameplayStateWasEdited": true,
+  "method": "Append two artificial warning effects to paused render; no enemies or damage operations",
+  "fixture": {
+    "effects": [
+      {
+        "id": -9001,
+        "type": "warning",
+        "x": 796,
+        "y": 915,
+        "r": 155,
+        "t": 0.5,
+        "duration": 0.9,
+        "boss": true,
+        "elite": false
+      },
+      {
+        "id": -9002,
+        "type": "warning",
+        "x": 716,
+        "y": 964,
+        "r": 118,
+        "t": 0.4,
+        "duration": 0.82,
+        "boss": false,
+        "elite": true
+      }
+    ],
+    "pulse": {
+      "id": 1,
+      "type": "pulse",
+      "x": 768,
+      "y": 940,
+      "r": 188,
+      "t": 0.3667,
+      "duration": 1.35,
+      "sounded": true
+    },
+    "playerXY": [
+      768,
+      940
+    ]
+  },
+  "boundaryColourSamples": {
+    "red": 40,
+    "amber": 40
+  },
+  "errors": []
+}

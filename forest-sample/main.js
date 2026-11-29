@@ -1,9 +1,9 @@
-import { ForestRun } from './simulation.js?v=f2';
+import { ForestRun } from './simulation.js?v=f2-1';
 import { createJoystick } from './joystick.js?v=f1-1';
-import { createSkillVFX } from './skill-vfx.js?v=f1-2';
+import { createSkillVFX } from './skill-vfx.js?v=f2-1';
 
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
-const W=1536,VERSION='雾林试炼 F.2',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX();
+const W=1536,VERSION='雾林试炼 F.2.1',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX();
 let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0,heroBlocked=false,heroReveal=0;
 // A pinned seed reproduces a report; normal retries vary waves and upgrades.
 const seedText=new URL(location.href).searchParams.get('seed');
@@ -24,7 +24,7 @@ function resize(){vw=innerWidth;vh=innerHeight;dpr=Math.min(2,Math.max(1,deviceP
 resize();addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);
 function project(x,y){return [vw/2+(x-camera.x)*zoom,vh*.53+(y-camera.y)*zoom];}
 function unproject(x,y){return [camera.x+(x-vw/2)/zoom,camera.y+(y-vh*.53)/zoom];}
-function notice(text,duration=1800){$('notice').textContent=text;$('notice').classList.add('show');noticeUntil=performance.now()+duration;}
+function notice(text,duration=1800,kind=''){const box=$('notice');box.classList.toggle('skill-notice',kind==='skill');box.textContent=text;$('notice').classList.add('show');noticeUntil=performance.now()+duration;}
 function fail(message){telemetry.errors.push(String(message));ready=false;telemetry.ready=false;$('loading').hidden=false;$('load-status').textContent='林间画卷未能展开，请重试';$('retry').hidden=false;console.error(message);}
 $('retry').onclick=()=>location.reload();
 addEventListener('error',e=>fail(e.message));addEventListener('unhandledrejection',e=>fail(e.reason?.message||String(e.reason)));
@@ -42,18 +42,23 @@ function unlockAudio(){if(!audioEnabled)return;try{audio ||= new (window.AudioCo
 function sound(type){
  if(!audio||!audioEnabled||audio.state!=='running')return;
  const now=audio.currentTime;if(now-lastSoundAt<.065)return;lastSoundAt=now;
- const pulse=type==='pulse',hit=type==='hit',duration=pulse?.48:hit?.14:.25;
- const bus=audio.createGain();bus.gain.setValueAtTime(0,now);bus.gain.linearRampToValueAtTime(pulse?.055:.032,now+.012);bus.gain.exponentialRampToValueAtTime(.001,now+duration);bus.connect(audio.destination);
- // A short filtered rush follows the painted blade; no downloaded audio needed.
- const length=Math.ceil(audio.sampleRate*duration),buffer=audio.createBuffer(1,length,audio.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
- const rush=audio.createBufferSource(),filter=audio.createBiquadFilter();rush.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(pulse?1900:hit?1100:2600,now);filter.frequency.exponentialRampToValueAtTime(pulse?220:500,now+duration);filter.Q.value=.7;rush.connect(filter);filter.connect(bus);rush.start(now);rush.stop(now+duration);
- const tone=audio.createOscillator(),toneGain=audio.createGain();tone.type='sine';tone.frequency.setValueAtTime(pulse?620:hit?180:880,now);tone.frequency.exponentialRampToValueAtTime(pulse?120:hit?70:340,now+duration);toneGain.gain.value=pulse?.7:.35;tone.connect(toneGain);toneGain.connect(bus);tone.start(now);tone.stop(now+duration);
- tone.onended=()=>{rush.disconnect();filter.disconnect();tone.disconnect();toneGain.disconnect();bus.disconnect()};
+ const pulse=type==='pulse',hit=type==='hit',upgrade=type==='upgrade',duration=pulse?.9:upgrade?.3:hit?.14:.25;
+ const bus=audio.createGain();bus.gain.setValueAtTime(0,now);bus.gain.linearRampToValueAtTime(pulse?.057:upgrade?.018:.032,now+.012);bus.gain.exponentialRampToValueAtTime(.001,now+duration);bus.connect(audio.destination);
+ const nodes=[];
+ if(!upgrade){
+  const length=Math.ceil(audio.sampleRate*duration),buffer=audio.createBuffer(1,length,audio.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
+  const rush=audio.createBufferSource(),filter=audio.createBiquadFilter();rush.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(pulse?3400:hit?1100:2600,now);filter.frequency.exponentialRampToValueAtTime(pulse?160:500,now+duration);filter.Q.value=.7;rush.connect(filter);filter.connect(bus);rush.start(now);rush.stop(now+duration);nodes.push(rush,filter);
+ }
+ const tone=audio.createOscillator(),toneGain=audio.createGain();tone.type='sine';tone.frequency.setValueAtTime(pulse?170:upgrade?740:hit?180:880,now);tone.frequency.exponentialRampToValueAtTime(pulse?65:upgrade?1060:hit?70:340,now+duration);toneGain.gain.value=pulse?.9:.35;tone.connect(toneGain);toneGain.connect(bus);tone.start(now);tone.stop(now+duration);nodes.push(tone,toneGain);
+ if(pulse)for(let i=0;i<3;i++){
+  const ice=audio.createOscillator(),gain=audio.createGain(),at=now+.04+i*.065;ice.type='sine';ice.frequency.setValueAtTime([1046,1568,2093][i],at);ice.frequency.exponentialRampToValueAtTime([880,1320,1760][i],at+.55);gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(.24-i*.035,at+.02);gain.gain.exponentialRampToValueAtTime(.001,now+duration);ice.connect(gain);gain.connect(bus);ice.start(at);ice.stop(now+duration);nodes.push(ice,gain);
+ }
+ tone.onended=()=>{for(const n of nodes)n.disconnect();bus.disconnect()};
 }
 const joystick=createJoystick({element:$('joystick'),knob:$('joy-knob'),input,canStart:()=>ready&&!paused&&run?.phase==='play',onStart:()=>{telemetry.inputEvents++;unlockAudio();}});
 const joyEnd=()=>joystick.release();
 $('attack').addEventListener('pointerdown',e=>{e.preventDefault();telemetry.inputEvents++;unlockAudio();if(ready&&!paused&&run.phase==='play')run.attack();});
-$('pulse').addEventListener('pointerdown',e=>{e.preventDefault();telemetry.inputEvents++;unlockAudio();if(ready&&!paused&&run.phase==='play'&&run.pulse())notice('清霜破',800);});
+$('pulse').addEventListener('pointerdown',e=>{e.preventDefault();telemetry.inputEvents++;unlockAudio();if(ready&&!paused&&run.phase==='play'&&run.pulse())notice('清霜破',1000,'skill');});
 $('pause').onclick=()=>{if(!ready||run.phase!=='play')return;paused=true;joyEnd();$('pause-panel').hidden=false;};$('resume').onclick=()=>{paused=false;$('pause-panel').hidden=true;last=performance.now();};$('restart').onclick=restart;$('restart-pause').onclick=restart;
 addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys.add(e.key.toLowerCase());unlockAudio();if(e.repeat)return;if(e.key===' '&&ready)run.attack();if(e.key.toLowerCase()==='q'&&ready)run.pulse();if(e.key==='Escape'&&ready){paused=!paused;$('pause-panel').hidden=!paused;}});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 addEventListener('blur',()=>{keys.clear();joyEnd()});document.addEventListener('visibilitychange',()=>{last=performance.now();keys.clear();joyEnd();});
@@ -75,10 +80,10 @@ function presentChoices(){
   const title=document.createElement('b'),desc=document.createElement('small');title.textContent=item.title;
   for(const part of item.description.split(/(\d+(?:\.\d+)?%?)/g)){if(/^\d/.test(part)){const value=document.createElement('strong');value.textContent=part;desc.append(value);}else desc.append(document.createTextNode(part));}
   label.append(category,title,desc);const mark=document.createElement('span');mark.className='choose-mark';mark.setAttribute('aria-hidden','true');mark.textContent='›';button.append(choiceIcon(art),label,mark);
-  button.onclick=()=>{unlockAudio();if(!run.choose(item.id))return;telemetry.inputEvents++;choiceKey='';$('choice-panel').hidden=true;sound('pulse');notice('修为精进 · '+item.title,1500)};$('choices').append(button);
+  button.onclick=()=>{unlockAudio();if(!run.choose(item.id))return;telemetry.inputEvents++;choiceKey='';$('choice-panel').hidden=true;sound('upgrade');notice('修为精进 · '+item.title,1500)};$('choices').append(button);
  }
 }
-function updateUI(){if(!run)return;const p=run.player;$('level').textContent=`${p.level}阶`;$('clock').textContent=String(Math.floor(run.time/60)).padStart(2,'0')+':'+String(Math.floor(run.time%60)).padStart(2,'0');$('kills').textContent='斩妖 '+run.kills;$('hp-fill').style.width=(p.hp/p.maxHp*100)+'%';$('hp-text').textContent=Math.ceil(p.hp)+' / '+p.maxHp;$('xp-fill').style.width=(p.xp/p.nextXp*100)+'%';const cd=run.pulseCooldown??p.pulseCooldown??0;$('pulse-cd').textContent=cd>.1?Math.ceil(cd):'';$('pulse').classList.toggle('casting',p.pulseT>0);$('pulse').classList.toggle('available',cd<=.1);$('attack').classList.toggle('casting',p.attackT>=.15&&p.attackT<.34);$('hint').style.opacity=run.time>8||Math.abs(input.x)+Math.abs(input.y)>.1?0:1;
+function updateUI(){if(!run)return;const p=run.player;$('level').textContent=`${p.level}阶`;$('clock').textContent=String(Math.floor(run.time/60)).padStart(2,'0')+':'+String(Math.floor(run.time%60)).padStart(2,'0');$('kills').textContent='斩妖 '+run.kills;$('hp-fill').style.width=(p.hp/p.maxHp*100)+'%';$('hp-text').textContent=Math.ceil(p.hp)+' / '+p.maxHp;$('xp-fill').style.width=(p.xp/p.nextXp*100)+'%';const cd=run.pulseCooldown??p.pulseCooldown??0;$('pulse-cd').textContent=cd>.1?Math.ceil(cd):'';$('pulse').classList.toggle('casting',run.effects.some(e=>e.type==='pulse'&&e.t<e.duration));$('pulse').classList.toggle('available',cd<=.1);$('attack').classList.toggle('casting',p.attackT>=.15&&p.attackT<.34);$('hint').style.opacity=run.time>8||Math.abs(input.x)+Math.abs(input.y)>.1?0:1;
 const boss=majorEnemy(),chapter=run.chapter;
 $('boss').hidden=!boss;$('boss-fill').style.width=boss?Math.max(0,boss.hp/boss.maxHp*100)+'%':'100%';
 if(boss){$('boss-name').textContent=boss.name||'古木灵鹿';$('boss-role').textContent=boss.elite?'林间精英 · 留意蓄力':'林海守护者 · 躲开红圈';$('boss').classList.toggle('elite',!!boss.elite);}

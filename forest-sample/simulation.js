@@ -194,7 +194,7 @@ export class ForestRun {
     const p = this.player;
     if (this.phase !== 'play' || p.pulseCooldown > .00001) return false;
     p.pulseCooldown = this.stats.pulseInterval; p.pulseT = .55;
-    this._effect('pulse', p.x, p.y, this.stats.pulseRadius, .55);
+    this._effect('pulse', p.x, p.y, this.stats.pulseRadius, 1.35);
     for (const e of this.enemies) {
       if (e.dead) continue;
       const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy);

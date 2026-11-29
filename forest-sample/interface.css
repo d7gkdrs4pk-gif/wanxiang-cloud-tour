@@ -69,3 +69,7 @@ button{font-family:var(--ui-sans);font-weight:400}
 @media(max-height:550px){#objective{top:calc(var(--safe-top) + 65px);width:216px;padding-top:3px;padding-bottom:4px}#boss{top:calc(var(--safe-top) + 67px)}#objective-text{font-size:8px}.stage-track{margin-top:4px}}
 
 @media(max-width:350px){#result-stats span{font-size:20px;letter-spacing:0}}
+
+/* Ultimate title floats above the sword spirit, clear of the player's face. */
+#notice.skill-notice{top:calc(var(--safe-top) + 132px);font-size:18px;letter-spacing:4px;padding:5px 20px;color:#f1f9e7;background:linear-gradient(90deg,#153f3a00,#153f3aa6 22%,#153f3aa6 78%,#153f3a00);text-shadow:0 1px 4px #052e29,0 0 12px #aeefdf55}
+@media(max-height:550px){#notice.skill-notice{top:auto;bottom:86px;font-size:14px;letter-spacing:2px;max-width:calc(100% - 240px);padding:4px 12px}}
