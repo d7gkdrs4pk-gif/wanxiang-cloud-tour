@@ -73,37 +73,62 @@ function artStamp(width, height, paint) {
 }
 function iceShardStamp(variant = 0) {
   return artStamp(80, 160, g => {
-    // Unequal polygonal faces give each chunk a thick, broken base and a sharp tip.
-    const tip = variant ? [46, 4] : [35, 3], left = variant ? [10, 104] : [7, 111];
-    const right = variant ? [72, 107] : [67, 115], ridge = variant ? [44, 95] : [37, 99];
-    const lowerLeft = variant ? [24, 146] : [19, 143], lowerRight = variant ? [61, 140] : [56, 151];
+    // The real, opaque base edge is y=150. Renderers anchor that edge to ground,
+    // not to the bottom of the 160px canvas (which includes transparent padding).
+    const tip = [40, 5], left = variant ? [9, 104] : [7, 111];
+    const right = variant ? [71, 108] : [67, 115], ridge = variant ? [43, 92] : [36, 99];
+    const lowerLeft = [23, 150], lowerRight = [57, 150];
     const facet = (points, color) => { g.fillStyle = color; g.beginPath();
       points.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fill(); };
-    const bright = g.createLinearGradient(10, 25, 60, 145);
-    bright.addColorStop(0, '#e6fff8'); bright.addColorStop(.34, '#b1f3f1'); bright.addColorStop(1, '#4eb5d5');
-    facet([tip, left, lowerLeft, lowerRight, right], '#235e83ed');
-    facet([tip, left, ridge], bright);
-    facet([tip, ridge, right], '#5bc3dd');
-    facet([left, lowerLeft, ridge], '#4b9ebb');
-    facet([ridge, lowerLeft, lowerRight], '#267a9e');
-    facet([ridge, lowerRight, right], '#205c85');
-    facet([tip, [tip[0] - 3, 48], [ridge[0] - 2, ridge[1]], [ridge[0] + 3, ridge[1] - 5]], '#f0fff5d9');
-    g.strokeStyle = '#e6fff3e8'; g.lineWidth = 1.2; g.beginPath();
+    const shell = g.createLinearGradient(8, 22, 67, 149);
+    shell.addColorStop(0, '#e5fff57c'); shell.addColorStop(.4, '#9de5eb63'); shell.addColorStop(1, '#4c91ab83');
+    facet([tip, left, lowerLeft, lowerRight, right], '#86d8e65c');
+    facet([tip, left, ridge], shell);
+    facet([tip, ridge, right], '#b3f3f46e');
+    facet([left, lowerLeft, ridge], '#74bfc77d');
+    facet([ridge, lowerLeft, lowerRight], '#33708b9e');
+    facet([ridge, lowerRight, right], '#2e658790');
+    // Mottled milky refraction lives inside the transparent shell.
+    facet([[39, 22], [26, 102], [31, 134], [43, 144], [48, 100]], '#edfff56e');
+    facet([[41, 33], [45, 105], [53, 129], [55, 99]], '#e2ffff48');
+    facet([[37, 14], [35, 58], [34, 101], [39, 121], [42, 71]], '#f3fffc96');
+    g.strokeStyle = '#effff5dc'; g.lineWidth = 1.25; g.beginPath();
     g.moveTo(...left); g.lineTo(...tip); g.lineTo(...right); g.stroke();
-    g.strokeStyle = '#a9f3efaa'; g.lineWidth = .9; g.beginPath();
+    g.strokeStyle = '#c8ffff9e'; g.lineWidth = .85; g.beginPath();
     g.moveTo(...tip); g.lineTo(...ridge); g.lineTo(...lowerLeft);
     g.moveTo(...ridge); g.lineTo(...lowerRight); g.stroke();
-    // A little internal fracture is straight and angular, never a feather vein.
-    g.strokeStyle = '#eafffa70'; g.lineWidth = .7; g.beginPath();
-    g.moveTo(variant ? 43 : 34, 66); g.lineTo(variant ? 34 : 24, 91);
-    g.lineTo(variant ? 39 : 33, 98); g.lineTo(variant ? 29 : 25, 119); g.stroke();
+    // Uneven, branching internal fissures and trapped pale grain, baked once.
+    g.strokeStyle = '#f1fff9a0'; g.lineWidth = .65; g.beginPath();
+    g.moveTo(39, 54); g.lineTo(31, 76); g.lineTo(36, 84); g.lineTo(26, 110);
+    g.moveTo(34, 82); g.lineTo(45, 91); g.lineTo(46, 113);
+    g.moveTo(42, 104); g.lineTo(50, 119); g.lineTo(46, 133); g.stroke();
+    for (let i = 0; i < 13; i++) {
+      const x = 27 + (i * 17 % 26), y = 89 + (i * 13 % 53);
+      g.fillStyle = i % 3 ? '#e7fffa54' : '#f4fff88c';
+      g.fillRect(x, y, i % 3 ? .8 : 1.2, i % 4 ? 1 : 1.5);
+    }
+    // Frost is part of the actual touching base, without floating lower padding.
+    facet([[20, 139], [29, 135], [34, 141], [42, 136], [49, 141], [59, 138], lowerRight, lowerLeft], '#e4fff2b8');
+    g.strokeStyle = '#f2fff5d9'; g.lineWidth = 1; g.beginPath();g.moveTo(23,150);g.lineTo(57,150);g.stroke();
+  });
+}
+function coldMistStamp() {
+  return artStamp(160, 72, g => {
+    // A single reusable, soft low cloud. No per-frame blur or full-screen fog.
+    for (const [x,y,rx,ry,a] of [[42,39,39,22,.32],[77,34,47,24,.3],[115,42,35,20,.31],[67,47,52,16,.22]]) {
+      g.save();g.translate(x,y);g.scale(rx,ry);
+      const grad=g.createRadialGradient(0,0,0,0,0,1);
+      grad.addColorStop(0,rgba('221,247,242',a));grad.addColorStop(.5,rgba('200,233,234',a*.55));grad.addColorStop(1,'rgba(185,224,230,0)');
+      g.fillStyle=grad;g.fillRect(-1,-1,2,2);g.restore();
+    }
   });
 }
 
 export function createSkillVFX() {
-  const goldGlow = glowStamp(GOLD), aquaGlow = glowStamp(AQUA), shardArt = [iceShardStamp(0), iceShardStamp(1)];
-  const stats = { draws: { slash: 0, pulse: 0, impact: 0 }, phases: {}, maxParticlesPerEvent: 26,
-    cachedStamps: 4, primaryIceChunks: 14, secondaryFragments: 12, orbitingSwords: 0, dynamicPlayerCutout: true, fullscreenFlash: false, cameraShake: false, effectVersion: 'F.2.2' };
+  const goldGlow = glowStamp(GOLD), aquaGlow = glowStamp(AQUA), shardArt = [iceShardStamp(0), iceShardStamp(1)], mistArt = coldMistStamp();
+  let lastLayoutKey = '', spikeLayout = [];
+  const stats = { draws: { slash: 0, pulse: 0, impact: 0 }, phases: {}, maxParticlesPerEvent: 12,
+    cachedStamps: 5, primaryIceChunks: 14, primarySpikes: 14, groundAnchored: true, rootChips: 28, mistPuffs: 10, secondaryFragments: 12, orbitingSwords: 0, dynamicPlayerCutout: true, fullscreenFlash: false, cameraShake: false, effectVersion: 'F.2.3', lastPulseGeometry: null };
   function glow(g, x, y, radius, alpha, cyan = false, sy = 1) {
     if (alpha <= 0 || radius <= 0) return;
     g.save(); g.globalAlpha *= clamp(alpha);
@@ -174,77 +199,96 @@ export function createSkillVFX() {
 
   function pulse(g, e, front, player) {
     const t = Math.max(0, e.t || 0), duration = e.duration || 1.35, k = clamp(t / duration);
-    const reach = e.r || 188, phase = t < .18 ? 'burst' : t < .48 ? 'shatter' : t < .92 ? 'drift' : 'dissolve';
+    const reach = e.r || 188, phase = t < .06 ? 'frost' : t < .25 ? 'erupt' : t < .7 ? 'hold' : 'sublimate';
     if (front) mark('pulse', phase);
-    const tail = out(k), seal = out(t / .65), pop = out((t - .06) / .3);
+    const layoutKey = [e.id ?? 0, e.x, e.y, reach].join('|');
+    if (layoutKey !== lastLayoutKey) {
+      lastLayoutKey = layoutKey;
+      spikeLayout = Array.from({length:14},(_,i)=>{
+        const angle = i * TAU / 14 + .09 + Math.sin(i * 4.17) * .026, q = (i * 7 % 11) / 10;
+        const sy=Math.sin(angle), frontness=(sy+1)/2, radius=reach*(.49+q*.045);
+        const lean=65+41*frontness+q*(18-frontness), rise=95-63*frontness+q*(15-frontness);
+        return {index:i,angle,q,sy,rootX:e.x+Math.cos(angle)*radius,rootY:e.y+sy*radius*.69,
+          fullX:Math.cos(angle)*lean,fullY:sy*lean*.58-rise,rise,lean,width:46+q*17,
+          tipX:0,tipY:0,growth:0,height:0};
+      });
+    }
+    const iceFade=1-ease((t-.73)/.49), frostFade=1-ease((t-.95)/.4), pop=out(t/.24);
+    for(const r of spikeLayout){
+      const grow=clamp((t-.04-r.q*.01)/.22);r.growth=grow*grow*(3-2*grow);r.height=r.rise*r.growth;
+      r.tipX=r.rootX+r.fullX*r.growth;r.tipY=r.rootY+r.fullY*r.growth;
+    }
+    stats.lastPulseGeometry={id:e.id??0,age:t,phase,roots:spikeLayout};
     g.save();
     if (front && player && Number.isFinite(player.x) && Number.isFinite(player.y)) {
-      g.beginPath(); g.rect(-4096, -4096, 8192, 8192);
-      g.ellipse(player.x, player.y - 29, 24, 39, 0, 0, TAU); g.clip('evenodd');
+      g.beginPath();g.rect(-4096,-4096,8192,8192);
+      g.ellipse(player.x,player.y-29,24,39,0,0,TAU);g.clip('evenodd');
     }
-    g.translate(e.x, e.y);
-    if (!front) {
-      // Exact uncompressed damage radius, visible at t=0. Everything after is debris.
-      g.save(); g.globalCompositeOperation = 'lighter';
-      arc(g, reach, 0, TAU, rgba(AQUA, .28 * tail), 1);
-      glow(g, 0, -5, reach * .92, pop * .25, true, .76);
-      arc(g, reach * (.89 + .14 * ease(t / .19)), 0, TAU, rgba(FROST_WHITE, .9 * pop), 16 * pop + .3);
-      g.save(); g.scale(1, .75);
-      arc(g, reach * .88, 0, TAU, rgba(AQUA, .62 * seal), 2.1);
-      arc(g, reach * .82, 0, TAU, rgba(GOLD, .32 * seal), .9);
-      for (let i = 0; i < 7; i++) {
-        const a = i * TAU / 7 + ease(t / .2) * .17;
-        arc(g, reach * (.73 + .27 * ease(t / .17)), a, a + .49, rgba(AQUA, pop * .78), 11 * pop + .2);
-      }
-      for (let i = 0; i < 14; i++) {
-        const a = i * TAU / 14 + .1, ca = Math.cos(a), sa = Math.sin(a);
-        g.strokeStyle = rgba(FROST_WHITE, .76 * pop); g.lineWidth = 3.1 * pop + .4;
-        g.beginPath(); g.moveTo(ca * 24, sa * 24); g.lineTo(ca * 55, sa * 55);
-        g.lineTo(Math.cos(a + .065) * 76, Math.sin(a + .065) * 76);
-        g.lineTo(ca * reach * .79, sa * reach * .79); g.stroke();
-      }
-      g.restore(); g.restore();
-    }
-    // Fourteen different solid shards burst in every direction, not two fans.
-    // The first 150ms carries almost all acceleration, followed by a short drift.
-    for (let i = 0; i < 14; i++) {
-      const angle = i * TAU / 14 + .09 + Math.sin(i * 4.17) * .026;
-      const sy = Math.sin(angle), q = (i * 7 % 11) / 10;
-      if ((sy >= 0) !== front) continue;
-      const release = ease(t / (.12 + q * .035));
-      const drift = ease((t - .15) / .52);
-      const radius = reach * (.08 + .36 * release + .23 * drift);
-      const fly = Math.max(0, t - .17), opacity = 1 - clamp((t - .22) / (.46 + q * .09)) ** 1.25;
-      if (opacity <= 0) continue;
-      const length = (80 + q * 32) * (.38 + .62 * release) * (1 - .26 * drift);
-      const width = (36 + q * 18) * (.5 + .5 * release);
-      const x = Math.cos(angle) * radius, y = sy * radius * .75 - 10 - Math.sin(clamp(fly / .5) * Math.PI) * (10 + q * 13);
-      g.save(); g.translate(x, y); g.scale(1, .82);
-      g.rotate(angle + Math.PI / 2 + fly * (i % 2 ? -.22 : .22));
-      g.globalAlpha *= opacity * .98;
-      g.drawImage(shardArt[i % 2], -width / 2, -length, width, length); g.restore();
-      // Brief straight wakes emphasise an explosive push, not an orbit.
-      if (t < .36) {
-        g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = rgba(FROST_WHITE, pop * .72); g.lineWidth = (5 + q * 3) * pop + .3;
-        g.beginPath(); g.moveTo(x * .3, y * .3); g.lineTo(x * .96, y * .96); g.stroke(); g.restore();
-      }
-    }
-    if (front) {
-      // Twelve small angular fragments coast outward/upward after the main impact.
-      g.save();
-      for (let i = 0; i < 12; i++) {
-        const angle = i * 2.399963 + (e.id || 0) * .19, q = i % 4 / 3;
-        const age = t - .045 - q * .035; if (age < 0) continue;
-        const radius = reach * (.22 + .67 * ease(age / .6));
-        const x = Math.cos(angle) * radius;
-        const y = Math.sin(angle) * radius * .77 - 16 - Math.sin(clamp(age / duration) * Math.PI) * (18 + q * 28);
-        const a = out(age / (duration - .07)) * .85;
-        const size = (9 + q * 11) * (1 - k * .35);
-        g.save(); g.translate(x, y); g.rotate(angle + age * (i % 2 ? 2.3 : -2.7));
-        g.globalAlpha *= a; g.drawImage(shardArt[i % 2], -size * .22, -size, size * .44, size); g.restore();
-        if (i % 3 === 0) { g.save(); g.globalCompositeOperation = 'lighter'; star(g, x, y, 3 * a, rgba(FROST_WHITE, a), angle, .4); g.restore(); }
+    if(!front){
+      // The damaging impulse is still instantaneous. Growth is visual follow-through.
+      g.save();g.translate(e.x,e.y);g.globalCompositeOperation='lighter';
+      arc(g,reach,0,TAU,rgba(AQUA,.27*out(k)),1);
+      glow(g,0,0,reach,.12*pop,true,.76);
+      arc(g,reach*(.94+.07*ease(t/.18)),0,TAU,rgba(FROST_WHITE,.54*pop),5*pop+.3);
+      g.scale(1,.69);arc(g,reach*.79,0,TAU,rgba(AQUA,.26*pop),1.4);
+      for(let i=0;i<14;i++){
+        const a=i*TAU/14+.1,ca=Math.cos(a),sa=Math.sin(a);
+        g.strokeStyle=rgba(FROST_WHITE,.53*pop);g.lineWidth=1.8*pop+.4;
+        g.beginPath();g.moveTo(ca*27,sa*27);g.lineTo(ca*50,sa*50);
+        g.lineTo(Math.cos(a+.07)*68,Math.sin(a+.07)*68);g.lineTo(ca*reach*.56,sa*reach*.56);g.stroke();
       }
       g.restore();
+      // Each contact shadow, frost crust, and pair of short buds has a fixed root.
+      for(const r of spikeLayout){
+        const x=r.rootX,y=r.rootY,w=r.width;
+        g.save();g.fillStyle=rgba('16,59,63',.34*iceFade);
+        g.beginPath();g.ellipse(x+3,y+3,w*.4,w*.13,0,0,TAU);g.fill();
+        g.fillStyle=rgba('220,248,240',.31*frostFade);
+        g.beginPath();g.ellipse(x,y,w*.46,w*.16,-.12,0,TAU);g.fill();
+        g.strokeStyle=rgba('235,255,249',.49*frostFade);g.lineWidth=.8;
+        g.beginPath();g.moveTo(x-w*.47,y+1);g.lineTo(x-5,y-3);g.lineTo(x+1,y+2);g.lineTo(x+w*.43,y-1);g.stroke();
+        for(const side of [-1,1]){
+          const bx=x+side*w*.34,by=y+side*2,h=5+r.q*5;
+          g.fillStyle=rgba('178,228,233',.55*iceFade);g.beginPath();g.moveTo(bx-3,by);g.lineTo(bx+side*3,by-h);g.lineTo(bx+4,by+1);g.closePath();g.fill();
+        }
+        g.restore();
+      }
+    }
+    // Root-to-tip affine projection includes real vertical rise as well as an
+    // outward lean; its screen-perpendicular width never collapses edge-on.
+    // No primary crystal translates, tumbles, or leaves the soil.
+    for(const r of spikeLayout){
+      if((r.sy>=0)!==front||r.growth<.003||iceFade<=0)continue;
+      const axisLength=Math.hypot(r.fullX,r.fullY)||1;
+      let tangentX=-r.fullY/axisLength,tangentY=r.fullX/axisLength;
+      if(tangentX<0){tangentX=-tangentX;tangentY=-tangentY;}
+      const width=r.width*(.24+.76*r.growth),vx=r.fullX*r.growth,vy=r.fullY*r.growth;
+      g.save();g.transform(tangentX*width,tangentY*width,-vx,-vy,r.rootX,r.rootY);
+      g.globalAlpha*=iceFade*.97;
+      // Source y=150 is the real base edge; y=5 is the point. Padding stays below.
+      g.drawImage(shardArt[r.index%2],-.5,-150/145,1,160/145);g.restore();
+    }
+    // Only ten low, gently flowing puffs. Their centres stay near the frozen roots.
+    const mistAlpha=ease(t/.14)*(1-ease((t-.91)/.44));
+    for(let i=0;i<10;i++){
+      const a=i*TAU/10+.19,sy=Math.sin(a);if((sy>=0)!==front)continue;
+      const q=i%4/3,rr=reach*(.43+q*.12),drift=Math.sin(t*2.1+i)*7;
+      const x=e.x+Math.cos(a)*rr+drift,y=e.y+sy*rr*.69-2-Math.sin(t*1.8+i)*3;
+      const w=80+q*25+ease(t/.6)*10,h=25+q*5;
+      g.save();g.globalAlpha*=mistAlpha*(.6+q*.12);
+      g.drawImage(mistArt,x-w/2,y-h*.7,w,h);g.restore();
+    }
+    if(front){
+      // Late fragments come from crystal tips, not from drifting primary roots.
+      for(let i=0;i<12;i++){
+        const r=spikeLayout[(i*5)%14],birth=.68+r.q*.1,age=t-birth;if(age<0)continue;
+        const life=out(age/Math.max(.2,duration-birth));
+        const x=r.rootX+r.fullX*(.52+r.q*.32)+Math.cos(r.angle)*age*22;
+        const y=r.rootY+r.fullY*(.52+r.q*.32)-age*(15+r.q*15);
+        const size=(6+r.q*8)*(1-age*.25);
+        g.save();g.translate(x,y);g.rotate(r.angle+age*(i%2?1.5:-1.5));g.globalAlpha*=life*.5;
+        g.drawImage(shardArt[i%2],-size*.2,-size,size*.4,size);g.restore();
+      }
     }
     g.restore();
   }
@@ -278,7 +322,7 @@ export function createSkillVFX() {
       if ((event.type === 'impact' && !event.boss) || event.type === 'hit') { impact(ctx, event, front); return true; }
       return false;
     },
-    snapshot: () => ({ ...stats, draws: { ...stats.draws }, phases: { ...stats.phases } }),
-    reset: () => { for (const k of Object.keys(stats.draws)) stats.draws[k] = 0; stats.phases = {}; }
+    snapshot: () => ({ ...stats, draws: { ...stats.draws }, phases: { ...stats.phases }, lastPulseGeometry: stats.lastPulseGeometry ? { id:stats.lastPulseGeometry.id, age:stats.lastPulseGeometry.age, phase:stats.lastPulseGeometry.phase, roots:stats.lastPulseGeometry.roots.map(r=>({index:r.index,rootX:r.rootX,rootY:r.rootY,tipX:r.tipX,tipY:r.tipY,growth:r.growth,height:r.height,lean:r.lean})) } : null }),
+    reset: () => { for (const k of Object.keys(stats.draws)) stats.draws[k] = 0; stats.phases = {}; stats.lastPulseGeometry=null;lastLayoutKey='';spikeLayout=[]; }
   };
 }

@@ -1,9 +1,9 @@
 import { ForestRun } from './simulation.js?v=f2-1';
 import { createJoystick } from './joystick.js?v=f1-1';
-import { createSkillVFX } from './skill-vfx.js?v=f2-2';
+import { createSkillVFX } from './skill-vfx.js?v=f2-3';
 
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
-const W=1536,VERSION='雾林试炼 F.2.2',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX();
+const W=1536,VERSION='雾林试炼 F.2.3',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX();
 let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0,heroBlocked=false,heroReveal=0;
 // A pinned seed reproduces a report; normal retries vary waves and upgrades.
 const seedText=new URL(location.href).searchParams.get('seed');

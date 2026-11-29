@@ -34,5 +34,5 @@
 // Recovery is available even if the entry module or one of its imports fails.
 (()=>{const recover=()=>{if(window.__FOREST?.snapshot().ready)return;document.getElementById('load-status').textContent='林间画卷载入较慢，请重试';document.getElementById('retry').hidden=false;};window.addEventListener('error',recover,true);setTimeout(recover,18000);})();
 </script>
-<script type="module" src="main.js?v=f2-2"></script>
+<script type="module" src="main.js?v=f2-3"></script>
 </body></html>

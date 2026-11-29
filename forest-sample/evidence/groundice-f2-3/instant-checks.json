@@ -1,0 +1,188 @@
+{
+  "scope": "Targeted CPU checks for an extended cosmetic pulse event. Every enemy-position/HP fixture below is explicitly synthetic; no fixture is claimed as real play or a completed level.",
+  "physicalIPhone": false,
+  "source": {
+    "simulationSHA256": "f3256035b257e690857a9d488a19b2e5f7a6f3b310281ee8a7b0aa5759aa5bfd",
+    "baselineCommit": "4e55138",
+    "baselineSimulationSHA256": "085882b108f9b9a8832c0f311635dee48fd98767f5b761bc21d476f635e77018"
+  },
+  "expected": {
+    "damage": 3,
+    "radius": 188,
+    "cooldown": 8,
+    "visualDuration": 1.35
+  },
+  "checks": [
+    {
+      "name": "damage is synchronous while the visual event lasts 1.35 seconds",
+      "passed": true,
+      "fixture": true,
+      "hpBefore": 20,
+      "hpAfterCall": 17,
+      "effectTimeAtCall": 0,
+      "effectDuration": 1.35,
+      "cooldown": 8
+    },
+    {
+      "name": "the cosmetic tail survives .55s and never adds repeated damage",
+      "passed": true,
+      "fixture": true,
+      "afterOldEnd": {
+        "time": 0.56,
+        "fxTime": 0.56,
+        "hp": 17
+      },
+      "hpThroughTail": 17,
+      "removedAfter": 1.3599999999999994
+    },
+    {
+      "name": "pulse radius matches the original circle on axes and diagonals",
+      "passed": true,
+      "fixture": true,
+      "cases": [
+        {
+          "angle": 0,
+          "distance": 200.999,
+          "inside": true,
+          "hpAfterCall": 17
+        },
+        {
+          "angle": 0,
+          "distance": 201.001,
+          "inside": false,
+          "hpAfterCall": 20
+        },
+        {
+          "angle": 1.5707963267948966,
+          "distance": 200.999,
+          "inside": true,
+          "hpAfterCall": 17
+        },
+        {
+          "angle": 1.5707963267948966,
+          "distance": 201.001,
+          "inside": false,
+          "hpAfterCall": 20
+        },
+        {
+          "angle": 3.141592653589793,
+          "distance": 200.999,
+          "inside": true,
+          "hpAfterCall": 17
+        },
+        {
+          "angle": 3.141592653589793,
+          "distance": 201.001,
+          "inside": false,
+          "hpAfterCall": 20
+        },
+        {
+          "angle": 4.71238898038469,
+          "distance": 200.999,
+          "inside": true,
+          "hpAfterCall": 17
+        },
+        {
+          "angle": 4.71238898038469,
+          "distance": 201.001,
+          "inside": false,
+          "hpAfterCall": 20
+        },
+        {
+          "angle": 0.7853981633974483,
+          "distance": 200.999,
+          "inside": true,
+          "hpAfterCall": 17
+        },
+        {
+          "angle": 0.7853981633974483,
+          "distance": 201.001,
+          "inside": false,
+          "hpAfterCall": 20
+        }
+      ]
+    },
+    {
+      "name": "an enemy entering the visual remnant later is not damaged",
+      "passed": true,
+      "fixture": true,
+      "entryAt": 0.2,
+      "hpAfterLateEntry": 20,
+      "eventT": 1.2999999999999994
+    },
+    {
+      "name": "repeat presses cannot bypass the eight-second cooldown",
+      "passed": true,
+      "fixture": false,
+      "spamRejected": 20,
+      "reuseAt": 8.010000000000002,
+      "newCooldown": 8
+    },
+    {
+      "name": "upgrade freezes the long visual tail and every combat timer",
+      "passed": true,
+      "fixture": true,
+      "pausedAtEffectTime": 0.7,
+      "resumedAt": 0.8000000000000003,
+      "choice": "quick"
+    },
+    {
+      "name": "ordinary melee retains the .22-second hit gate and .56-second recovery",
+      "passed": true,
+      "fixture": true,
+      "hpBefore": 10,
+      "hpAfter": 8,
+      "hitObservedAt": 0.22100000000000003,
+      "recoveryEndedAt": 0.5610000000000002
+    },
+    {
+      "name": "elite and guardian warning delays and damaging circles are unchanged",
+      "passed": true,
+      "fixture": true,
+      "cases": [
+        {
+          "elite": true,
+          "inside": true,
+          "warningDuration": 0.82,
+          "radius": 118,
+          "hpAfter": 82
+        },
+        {
+          "elite": true,
+          "inside": false,
+          "warningDuration": 0.82,
+          "radius": 118,
+          "hpAfter": 100
+        },
+        {
+          "elite": false,
+          "inside": true,
+          "warningDuration": 0.9,
+          "radius": 155,
+          "hpAfter": 77
+        },
+        {
+          "elite": false,
+          "inside": false,
+          "warningDuration": 0.9,
+          "radius": 155,
+          "hpAfter": 100
+        }
+      ]
+    },
+    {
+      "name": "old and new versions have identical mechanical state under the same normal actions",
+      "passed": true,
+      "fixture": false,
+      "normalAPIActionsOnly": true,
+      "frames": 10800,
+      "time": 180.00000000003539,
+      "phase": "play",
+      "hp": 82,
+      "kills": 4,
+      "comparison": "All gameplay fields match; pulse cosmetic event fields excluded."
+    }
+  ],
+  "sourceUnchangedDuringChecks": true,
+  "passed": true
+}

@@ -1,0 +1,643 @@
+{
+  "url": "http://127.0.0.1:3000/forest-sample/?v=f2-3&seed=15734582",
+  "sourceCommit": "working-tree-f2-3",
+  "version": "雾林试炼 F.2.3",
+  "effectVersion": "F.2.3",
+  "method": "One native CDP touch cast; existing pause/resume at actual simulation timestamps; no effect/player/time edits",
+  "viewport": [
+    390,
+    844
+  ],
+  "DPR": 1,
+  "nativeTouch": true,
+  "physicalIPhone": false,
+  "noGameplayStateInjection": true,
+  "performanceMeasurement": false,
+  "castOriginFixed": true,
+  "sameCameraPlayerRatio": true,
+  "rootVerification": {
+    "method": "Read module lastPulseGeometry for the same actual native-cast event; separate Node Canvas-transform check validates the exposed roots against paint anchors",
+    "primarySpikes": 14,
+    "maxRootDisplacementWorldPx": 0.0,
+    "heightTotals": [
+      572.0472215008283,
+      983.5378597979355,
+      983.5378597979355
+    ],
+    "fixedRoots": true,
+    "growthObserved": true
+  },
+  "captures": [
+    {
+      "file": "root-015.png",
+      "targetT": 0.15,
+      "actualT": 0.16660000000000005,
+      "effect": {
+        "id": 1,
+        "type": "pulse",
+        "x": 768,
+        "y": 940,
+        "r": 188,
+        "t": 0.16660000000000005,
+        "duration": 1.35,
+        "sounded": true
+      },
+      "playerXY": [
+        768,
+        940
+      ],
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 9,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:frost": 1,
+          "pulse:erupt": 8
+        },
+        "maxParticlesPerEvent": 12,
+        "cachedStamps": 5,
+        "primaryIceChunks": 14,
+        "primarySpikes": 14,
+        "groundAnchored": true,
+        "rootChips": 28,
+        "mistPuffs": 10,
+        "secondaryFragments": 12,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.3",
+        "lastPulseGeometry": {
+          "id": 1,
+          "age": 0.16660000000000005,
+          "phase": "erupt",
+          "roots": [
+            {
+              "index": 0,
+              "rootX": 859.7471657650649,
+              "rootY": 945.7129322469633,
+              "tipX": 913.0125066091258,
+              "tipY": 911.3520194984274,
+              "growth": 0.6123226341096922,
+              "height": 37.14889516112662,
+              "lean": 87.34251025855923
+            },
+            {
+              "index": 1,
+              "rootX": 853.2512315815177,
+              "rootY": 973.4095497481928,
+              "tipX": 906.190741714775,
+              "tipY": 958.1071338292563,
+              "growth": 0.5652883666416231,
+              "height": 32.74170521743562,
+              "lean": 107.70140543768856
+            },
+            {
+              "index": 2,
+              "rootX": 818.2978024032359,
+              "rootY": 995.330376942585,
+              "tipX": 852.2823364070817,
+              "tipY": 1002.4504550928474,
+              "growth": 0.5922547978963189,
+              "height": 24.304889592516783,
+              "lean": 107.9893793978935
+            },
+            {
+              "index": 3,
+              "rootX": 781.6232322510485,
+              "rootY": 1008.7606514750877,
+              "tipX": 790.6884003157502,
+              "tipY": 1021.9929051673587,
+              "growth": 0.5449460000000004,
+              "height": 25.22821612960511,
+              "lean": 122.81569259889386
+            },
+            {
+              "index": 4,
+              "rootX": 739.9345071581438,
+              "rootY": 1004.2085339356348,
+              "tipX": 720.88271540871,
+              "tipY": 1016.9611416351854,
+              "growth": 0.5720490202854999,
+              "height": 23.88564969295464,
+              "lean": 115.33956227547716
+            },
+            {
+              "index": 5,
+              "rootX": 701.569631153146,
+              "rootY": 985.7053908269742,
+              "tipX": 657.712011230062,
+              "tipY": 984.6630723740778,
+              "growth": 0.5989609060856501,
+              "height": 26.406726166741056,
+              "lean": 103.4042320359231
+            },
+            {
+              "index": 6,
+              "rootX": 674.719975990004,
+              "rootY": 964.3532650807706,
+              "tipX": 618.8102771781171,
+              "tipY": 940.6259219574403,
+              "growth": 0.551735729526672,
+              "height": 35.99706171819435,
+              "lean": 108.34543857486203
+            },
+            {
+              "index": 7,
+              "rootX": 671.8818202347844,
+              "rootY": 935.3910262893139,
+              "tipX": 618.2719915731578,
+              "tipY": 891.0062366743806,
+              "growth": 0.5787977280240424,
+              "height": 42.22395257741396,
+              "lean": 92.84612497249022
+            },
+            {
+              "index": 8,
+              "rootX": 689.3830050799286,
+              "rootY": 905.7628892717623,
+              "tipX": 650.2863984336055,
+              "tipY": 841.9152283993939,
+              "growth": 0.6056505604808418,
+              "height": 49.53571662057828,
+              "lean": 76.33516477439842
+            },
+            {
+              "index": 9,
+              "rootX": 713.1820440347784,
+              "rootY": 883.2107437205309,
+              "tipX": 687.5552754641952,
+              "tipY": 804.1215265681376,
+              "growth": 0.5585168940646134,
+              "height": 56.773230488984375,
+              "lean": 82.77101643878
+            },
+            {
+              "index": 10,
+              "rootX": 753.3418212193344,
+              "rootY": 874.8830369478268,
+              "tipX": 746.8316606791669,
+              "tipY": 791.6541073218382,
+              "growth": 0.5855333628850492,
+              "height": 58.91894274637608,
+              "lean": 72.44052681063643
+            },
+            {
+              "index": 11,
+              "rootX": 798.6430717391409,
+              "rootY": 880.0569214208595,
+              "tipX": 812.1203707119721,
+              "tipY": 800.823720413222,
+              "growth": 0.6123226341096922,
+              "height": 57.07224399199143,
+              "lean": 66.16741693455322
+            },
+            {
+              "index": 12,
+              "rootX": 835.357203132078,
+              "rootY": 890.8438994996385,
+              "tipX": 867.6336990994672,
+              "tipY": 816.3280610083638,
+              "growth": 0.5652883666416231,
+              "height": 54.716136169612945,
+              "lean": 83.108309540184
+            },
+            {
+              "index": 13,
+              "rootX": 855.9929301880077,
+              "rootY": 915.925216724506,
+              "tipX": 901.8258958005373,
+              "tipY": 858.2906125893533,
+              "growth": 0.5922547978963189,
+              "height": 47.09385522729709,
+              "lean": 83.24897893811612
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "root-035.png",
+      "targetT": 0.35,
+      "actualT": 0.3551999999992551,
+      "effect": {
+        "id": 1,
+        "type": "pulse",
+        "x": 768,
+        "y": 940,
+        "r": 188,
+        "t": 0.3551999999992551,
+        "duration": 1.35,
+        "sounded": true
+      },
+      "playerXY": [
+        768,
+        940
+      ],
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 34,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:frost": 1,
+          "pulse:erupt": 26,
+          "pulse:hold": 7
+        },
+        "maxParticlesPerEvent": 12,
+        "cachedStamps": 5,
+        "primaryIceChunks": 14,
+        "primarySpikes": 14,
+        "groundAnchored": true,
+        "rootChips": 28,
+        "mistPuffs": 10,
+        "secondaryFragments": 12,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.3",
+        "lastPulseGeometry": {
+          "id": 1,
+          "age": 0.3551999999992551,
+          "phase": "hold",
+          "roots": [
+            {
+              "index": 0,
+              "rootX": 859.7471657650649,
+              "rootY": 945.7129322469633,
+              "tipX": 946.7361775652051,
+              "tipY": 889.5972330478046,
+              "growth": 1,
+              "height": 60.66882570026265,
+              "lean": 87.34251025855923
+            },
+            {
+              "index": 1,
+              "rootX": 853.2512315815177,
+              "rootY": 973.4095497481928,
+              "tipX": 946.9016819662846,
+              "tipY": 946.3394439014228,
+              "growth": 1,
+              "height": 57.92035914687935,
+              "lean": 107.70140543768856
+            },
+            {
+              "index": 2,
+              "rootX": 818.2978024032359,
+              "rootY": 995.330376942585,
+              "tipX": 875.6794126908326,
+              "tipY": 1007.3523616956893,
+              "growth": 1,
+              "height": 41.03789395855876,
+              "lean": 107.9893793978935
+            },
+            {
+              "index": 3,
+              "rootX": 781.6232322510485,
+              "rootY": 1008.7606514750877,
+              "tipX": 798.2582163865438,
+              "tipY": 1033.0424219482557,
+              "growth": 1,
+              "height": 46.29489184176981,
+              "lean": 122.81569259889386
+            },
+            {
+              "index": 4,
+              "rootX": 739.9345071581438,
+              "rootY": 1004.2085339356348,
+              "tipX": 706.6300331116271,
+              "tipY": 1026.5013921476566,
+              "growth": 1,
+              "height": 41.754550477219105,
+              "lean": 115.33956227547716
+            },
+            {
+              "index": 5,
+              "rootX": 701.569631153146,
+              "rootY": 985.7053908269742,
+              "tipX": 628.3467889317667,
+              "tipY": 983.9651796674376,
+              "growth": 1,
+              "height": 44.08756214043284,
+              "lean": 103.4042320359231
+            },
+            {
+              "index": 6,
+              "rootX": 674.719975990004,
+              "rootY": 964.3532650807706,
+              "tipX": 573.3857759014014,
+              "tipY": 921.3483591927908,
+              "growth": 1,
+              "height": 65.24330361761388,
+              "lean": 108.34543857486203
+            },
+            {
+              "index": 7,
+              "rootX": 671.8818202347844,
+              "rootY": 935.3910262893139,
+              "tipX": 579.2590850961286,
+              "tipY": 858.7065690671709,
+              "growth": 1,
+              "height": 72.95113738881166,
+              "lean": 92.84612497249022
+            },
+            {
+              "index": 8,
+              "rootX": 689.3830050799286,
+              "rootY": 905.7628892717623,
+              "tipX": 624.8299291027789,
+              "tipY": 800.3429242977712,
+              "growth": 1,
+              "height": 81.78926901553692,
+              "lean": 76.33516477439842
+            },
+            {
+              "index": 9,
+              "rootX": 713.1820440347784,
+              "rootY": 883.2107437205309,
+              "tipX": 667.2984390034534,
+              "tipY": 741.6049695839232,
+              "growth": 1,
+              "height": 101.64997888571733,
+              "lean": 82.77101643878
+            },
+            {
+              "index": 10,
+              "rootX": 753.3418212193344,
+              "rootY": 874.8830369478268,
+              "tipX": 742.2234786058742,
+              "tipY": 732.7409577742308,
+              "growth": 1,
+              "height": 100.62439901984362,
+              "lean": 72.44052681063643
+            },
+            {
+              "index": 11,
+              "rootX": 798.6430717391409,
+              "rootY": 880.0569214208595,
+              "tipX": 820.653198789935,
+              "tipY": 750.6591226234308,
+              "growth": 1,
+              "height": 93.2061642225158,
+              "lean": 66.16741693455322
+            },
+            {
+              "index": 12,
+              "rootX": 835.357203132078,
+              "rootY": 890.8438994996385,
+              "tipX": 892.4546031000691,
+              "tipY": 759.024738008711,
+              "growth": 1,
+              "height": 96.79331717841885,
+              "lean": 83.108309540184
+            },
+            {
+              "index": 13,
+              "rootX": 855.9929301880077,
+              "rootY": 915.925216724506,
+              "tipX": 933.3801725967273,
+              "tipY": 818.6113505644173,
+              "growth": 1,
+              "height": 79.51620720435501,
+              "lean": 83.24897893811612
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "root-060.png",
+      "targetT": 0.6,
+      "actualT": 0.6080000000000003,
+      "effect": {
+        "id": 1,
+        "type": "pulse",
+        "x": 768,
+        "y": 940,
+        "r": 188,
+        "t": 0.6080000000000003,
+        "duration": 1.35,
+        "sounded": true
+      },
+      "playerXY": [
+        768,
+        940
+      ],
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 62,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:frost": 1,
+          "pulse:erupt": 26,
+          "pulse:hold": 35
+        },
+        "maxParticlesPerEvent": 12,
+        "cachedStamps": 5,
+        "primaryIceChunks": 14,
+        "primarySpikes": 14,
+        "groundAnchored": true,
+        "rootChips": 28,
+        "mistPuffs": 10,
+        "secondaryFragments": 12,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.3",
+        "lastPulseGeometry": {
+          "id": 1,
+          "age": 0.6080000000000003,
+          "phase": "hold",
+          "roots": [
+            {
+              "index": 0,
+              "rootX": 859.7471657650649,
+              "rootY": 945.7129322469633,
+              "tipX": 946.7361775652051,
+              "tipY": 889.5972330478046,
+              "growth": 1,
+              "height": 60.66882570026265,
+              "lean": 87.34251025855923
+            },
+            {
+              "index": 1,
+              "rootX": 853.2512315815177,
+              "rootY": 973.4095497481928,
+              "tipX": 946.9016819662846,
+              "tipY": 946.3394439014228,
+              "growth": 1,
+              "height": 57.92035914687935,
+              "lean": 107.70140543768856
+            },
+            {
+              "index": 2,
+              "rootX": 818.2978024032359,
+              "rootY": 995.330376942585,
+              "tipX": 875.6794126908326,
+              "tipY": 1007.3523616956893,
+              "growth": 1,
+              "height": 41.03789395855876,
+              "lean": 107.9893793978935
+            },
+            {
+              "index": 3,
+              "rootX": 781.6232322510485,
+              "rootY": 1008.7606514750877,
+              "tipX": 798.2582163865438,
+              "tipY": 1033.0424219482557,
+              "growth": 1,
+              "height": 46.29489184176981,
+              "lean": 122.81569259889386
+            },
+            {
+              "index": 4,
+              "rootX": 739.9345071581438,
+              "rootY": 1004.2085339356348,
+              "tipX": 706.6300331116271,
+              "tipY": 1026.5013921476566,
+              "growth": 1,
+              "height": 41.754550477219105,
+              "lean": 115.33956227547716
+            },
+            {
+              "index": 5,
+              "rootX": 701.569631153146,
+              "rootY": 985.7053908269742,
+              "tipX": 628.3467889317667,
+              "tipY": 983.9651796674376,
+              "growth": 1,
+              "height": 44.08756214043284,
+              "lean": 103.4042320359231
+            },
+            {
+              "index": 6,
+              "rootX": 674.719975990004,
+              "rootY": 964.3532650807706,
+              "tipX": 573.3857759014014,
+              "tipY": 921.3483591927908,
+              "growth": 1,
+              "height": 65.24330361761388,
+              "lean": 108.34543857486203
+            },
+            {
+              "index": 7,
+              "rootX": 671.8818202347844,
+              "rootY": 935.3910262893139,
+              "tipX": 579.2590850961286,
+              "tipY": 858.7065690671709,
+              "growth": 1,
+              "height": 72.95113738881166,
+              "lean": 92.84612497249022
+            },
+            {
+              "index": 8,
+              "rootX": 689.3830050799286,
+              "rootY": 905.7628892717623,
+              "tipX": 624.8299291027789,
+              "tipY": 800.3429242977712,
+              "growth": 1,
+              "height": 81.78926901553692,
+              "lean": 76.33516477439842
+            },
+            {
+              "index": 9,
+              "rootX": 713.1820440347784,
+              "rootY": 883.2107437205309,
+              "tipX": 667.2984390034534,
+              "tipY": 741.6049695839232,
+              "growth": 1,
+              "height": 101.64997888571733,
+              "lean": 82.77101643878
+            },
+            {
+              "index": 10,
+              "rootX": 753.3418212193344,
+              "rootY": 874.8830369478268,
+              "tipX": 742.2234786058742,
+              "tipY": 732.7409577742308,
+              "growth": 1,
+              "height": 100.62439901984362,
+              "lean": 72.44052681063643
+            },
+            {
+              "index": 11,
+              "rootX": 798.6430717391409,
+              "rootY": 880.0569214208595,
+              "tipX": 820.653198789935,
+              "tipY": 750.6591226234308,
+              "growth": 1,
+              "height": 93.2061642225158,
+              "lean": 66.16741693455322
+            },
+            {
+              "index": 12,
+              "rootX": 835.357203132078,
+              "rootY": 890.8438994996385,
+              "tipX": 892.4546031000691,
+              "tipY": 759.024738008711,
+              "growth": 1,
+              "height": 96.79331717841885,
+              "lean": 83.108309540184
+            },
+            {
+              "index": 13,
+              "rootX": 855.9929301880077,
+              "rootY": 915.925216724506,
+              "tipX": 933.3801725967273,
+              "tipY": 818.6113505644173,
+              "growth": 1,
+              "height": 79.51620720435501,
+              "lean": 83.24897893811612
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "loadedRuntimeSources": [
+    {
+      "file": "main.js",
+      "url": "http://127.0.0.1:3000/forest-sample/main.js?v=f2-3",
+      "SHA256": "6cf7b6da5c27d9b08eea6ebfd06c2dd0c8bdd7bcf709fffa7f6d61ab8d8d0155",
+      "bytes": 29141,
+      "status": 200
+    },
+    {
+      "file": "skill-vfx.js",
+      "url": "http://127.0.0.1:3000/forest-sample/skill-vfx.js?v=f2-3",
+      "SHA256": "b3e1300cda07c46476964fff00a8b128e0ef413a9ac535279158cd3e7c95ec53",
+      "bytes": 18126,
+      "status": 200
+    },
+    {
+      "file": "simulation.js",
+      "url": "http://127.0.0.1:3000/forest-sample/simulation.js?v=f2-1",
+      "SHA256": "f3256035b257e690857a9d488a19b2e5f7a6f3b310281ee8a7b0aa5759aa5bfd",
+      "bytes": 25585,
+      "status": 200
+    }
+  ],
+  "errors": []
+}
