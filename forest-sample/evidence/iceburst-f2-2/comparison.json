@@ -48,8 +48,7 @@
     "version": "雾林试炼 F.2.2",
     "capture": {
       "name": "eruption",
-      "target": 0.28,
-      "actualT": 0.2833999999999999,
+      "actualT": 0.28510000000074515,
       "duration": 1.35,
       "camera": {
         "x": 768,
@@ -63,12 +62,12 @@
       "vfx": {
         "draws": {
           "slash": 0,
-          "pulse": 31,
+          "pulse": 35,
           "impact": 0
         },
         "phases": {
-          "pulse:burst": 5,
-          "pulse:shatter": 26
+          "pulse:burst": 28,
+          "pulse:shatter": 7
         },
         "maxParticlesPerEvent": 26,
         "cachedStamps": 4,
@@ -80,7 +79,9 @@
         "cameraShake": false,
         "effectVersion": "F.2.2"
       }
-    }
+    },
+    "sourceCommit": "ad763b5",
+    "stillCaptureRecord": "phase-captures.json"
   },
   "sameCamera": true,
   "samePlayerXY": true,

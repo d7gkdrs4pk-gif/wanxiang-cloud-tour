@@ -1,0 +1,153 @@
+{
+  "method": "Native CDP touch with requestAnimationFrame pause armed before input; existing pause/resume freezes real event t, no time edits",
+  "purpose": "Retake phase stills because locator.tap return latency missed initial burst",
+  "version": "雾林试炼 F.2.2",
+  "effectVersion": "F.2.2",
+  "viewport": [
+    390,
+    844
+  ],
+  "nativeTouch": true,
+  "noGameplayStateInjection": true,
+  "performanceMeasurement": false,
+  "frames": [
+    {
+      "name": "impact",
+      "actualT": 0.09989999999999999,
+      "duration": 1.35,
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "playerXY": [
+        768,
+        940
+      ],
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 9,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:burst": 9
+        },
+        "maxParticlesPerEvent": 26,
+        "cachedStamps": 4,
+        "primaryIceChunks": 14,
+        "secondaryFragments": 12,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.2"
+      }
+    },
+    {
+      "name": "eruption",
+      "actualT": 0.28510000000074515,
+      "duration": 1.35,
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "playerXY": [
+        768,
+        940
+      ],
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 35,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:burst": 28,
+          "pulse:shatter": 7
+        },
+        "maxParticlesPerEvent": 26,
+        "cachedStamps": 4,
+        "primaryIceChunks": 14,
+        "secondaryFragments": 12,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.2"
+      }
+    },
+    {
+      "name": "shards",
+      "actualT": 0.7242000000014903,
+      "duration": 1.35,
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "playerXY": [
+        768,
+        940
+      ],
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 74,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:burst": 28,
+          "pulse:shatter": 31,
+          "pulse:drift": 15
+        },
+        "maxParticlesPerEvent": 26,
+        "cachedStamps": 4,
+        "primaryIceChunks": 14,
+        "secondaryFragments": 12,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.2"
+      }
+    },
+    {
+      "name": "dissolve",
+      "actualT": 1.1657000000007456,
+      "duration": 1.35,
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "playerXY": [
+        768,
+        940
+      ],
+      "vfx": {
+        "draws": {
+          "slash": 0,
+          "pulse": 110,
+          "impact": 0
+        },
+        "phases": {
+          "pulse:burst": 28,
+          "pulse:shatter": 31,
+          "pulse:drift": 36,
+          "pulse:dissolve": 15
+        },
+        "maxParticlesPerEvent": 26,
+        "cachedStamps": 4,
+        "primaryIceChunks": 14,
+        "secondaryFragments": 12,
+        "orbitingSwords": 0,
+        "dynamicPlayerCutout": true,
+        "fullscreenFlash": false,
+        "cameraShake": false,
+        "effectVersion": "F.2.2"
+      }
+    }
+  ]
+}

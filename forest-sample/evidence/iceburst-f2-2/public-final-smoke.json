@@ -1,0 +1,319 @@
+{
+  "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-2",
+  "version": "雾林试炼 F.2.2",
+  "sourceCommit": "ad763b5c2eaeab581c22d985486624f23bdaa5c8",
+  "environment": "Cloud Linux Chromium native CDP touchscreen390x844DPR1",
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "nativeTouch": true,
+  "normalRandomSeed": true,
+  "noGameplayStateInjection": true,
+  "moveX": 203.66039999999987,
+  "burst": {
+    "version": "雾林试炼 F.2.2",
+    "ready": true,
+    "paused": false,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 1,
+    "zoom": 1,
+    "joystick": {
+      "active": true,
+      "backend": "touch",
+      "id": 1,
+      "x": 1,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 0,
+        "pulse": 8,
+        "impact": 0
+      },
+      "phases": {
+        "pulse:burst": 8
+      },
+      "maxParticlesPerEvent": 26,
+      "cachedStamps": 4,
+      "primaryIceChunks": 14,
+      "secondaryFragments": 12,
+      "orbitingSwords": 0,
+      "dynamicPlayerCutout": true,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.2.2"
+    },
+    "camera": {
+      "x": 796.9112669518595,
+      "y": 940
+    },
+    "chapter": {
+      "id": "forest-1",
+      "title": "雾林初试",
+      "stageId": "trail",
+      "stageTitle": "入林试锋",
+      "stageIndex": 0,
+      "totalStages": 5,
+      "stageProgress": 0.020552466666666665,
+      "objective": "沿古径前行 · 斩妖凝聚灵光",
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "bossSpawned": false,
+      "elapsed": 0.616574,
+      "targetDuration": 180
+    },
+    "encounters": {
+      "eliteSpawnedAt": null,
+      "eliteDefeatedAt": null,
+      "guardianSpawnedAt": null,
+      "guardianDefeatedAt": null
+    },
+    "stageHistory": [
+      {
+        "id": "trail",
+        "time": 0
+      }
+    ],
+    "phase": "play",
+    "time": 0.616574,
+    "kills": 0,
+    "level": 1,
+    "player": {
+      "x": 821.2604,
+      "y": 940,
+      "r": 15,
+      "hp": 100,
+      "maxHp": 100,
+      "level": 1,
+      "xp": 0,
+      "nextXp": 8,
+      "dirX": 1,
+      "dirY": 0,
+      "moving": true,
+      "attackT": -1,
+      "attackPhase": "idle",
+      "attackDirX": 0,
+      "attackDirY": -1,
+      "attackCooldown": 0,
+      "pulseT": 0.4167,
+      "pulseCooldown": 7.866699999999999,
+      "invuln": 0.6834260000000005,
+      "hurtT": 0,
+      "speed": 188,
+      "walkT": 0.2833
+    },
+    "bossSpawned": false,
+    "boss": null,
+    "levelChoices": [],
+    "upgradeTitle": "",
+    "upgradeSource": null,
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0,
+      "pulse": 7.866699999999999,
+      "pulseMax": 8
+    },
+    "notice": {
+      "text": "左侧拖动走位，靠近敌人自动出剑",
+      "t": 0.616574,
+      "duration": 6
+    },
+    "result": null,
+    "seed": 330398647,
+    "rngState": 330398647,
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "damage": 2,
+      "interval": 1.05,
+      "range": 106,
+      "pulseDamage": 3,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "armor": 0,
+      "regen": 0,
+      "magnet": 124
+    },
+    "chestSpawned": false,
+    "enemies": [],
+    "projectiles": [],
+    "drops": [],
+    "effects": [
+      {
+        "id": 1,
+        "type": "pulse",
+        "x": 796.2,
+        "y": 940,
+        "r": 188,
+        "t": 0.13329999999999995,
+        "duration": 1.35,
+        "sounded": true
+      }
+    ],
+    "numbers": [],
+    "obstacles": [
+      {
+        "x": 430,
+        "y": 480,
+        "r": 23
+      },
+      {
+        "x": 800,
+        "y": 470,
+        "r": 23
+      },
+      {
+        "x": 1240,
+        "y": 460,
+        "r": 23
+      },
+      {
+        "x": 1120,
+        "y": 680,
+        "r": 23
+      },
+      {
+        "x": 465,
+        "y": 800,
+        "r": 23
+      },
+      {
+        "x": 1055,
+        "y": 1000,
+        "r": 23
+      },
+      {
+        "x": 520,
+        "y": 1195,
+        "r": 23
+      },
+      {
+        "x": 1130,
+        "y": 1380,
+        "r": 23
+      },
+      {
+        "x": 265,
+        "y": 1355,
+        "r": 23
+      },
+      {
+        "x": 275,
+        "y": 390,
+        "r": 23
+      },
+      {
+        "x": 1395,
+        "y": 1080,
+        "r": 23
+      },
+      {
+        "x": 1385,
+        "y": 740,
+        "r": 23
+      },
+      {
+        "x": 631,
+        "y": 778,
+        "r": 20
+      },
+      {
+        "x": 950,
+        "y": 500,
+        "r": 18
+      },
+      {
+        "x": 357,
+        "y": 1030,
+        "r": 21
+      },
+      {
+        "x": 1095,
+        "y": 1210,
+        "r": 17
+      },
+      {
+        "x": 865,
+        "y": 1190,
+        "r": 17
+      },
+      {
+        "x": 1245,
+        "y": 560,
+        "r": 17
+      },
+      {
+        "x": 1050,
+        "y": 275,
+        "r": 21
+      },
+      {
+        "x": 1480,
+        "y": 80,
+        "r": 200
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.2.2",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 2,
+      "assets": {
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 0,
+      "solidOcclusionFrames": 0,
+      "heroRevealFrames": 0,
+      "heroFrames": {
+        "idle-front": 11,
+        "idle-right": 10,
+        "walk-right": 7
+      },
+      "started": 279.19999999925494,
+      "language": "zh-CN",
+      "runStarted": 640.6999999992549,
+      "loadedAt": 641.1999999992549
+    }
+  },
+  "lateEffect": {
+    "id": 1,
+    "type": "pulse",
+    "x": 796.2,
+    "y": 940,
+    "r": 188,
+    "t": 0.9333000000000002,
+    "duration": 1.35,
+    "sounded": true
+  },
+  "stopped": true,
+  "errors": [],
+  "failedRequests": []
+}
