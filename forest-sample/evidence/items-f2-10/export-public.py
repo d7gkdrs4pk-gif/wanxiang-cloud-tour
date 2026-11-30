@@ -1,6 +1,6 @@
 """Export actual native public play; no offline SFX, speed or game-state changes."""
 from pathlib import Path
-import json,subprocess,hashlib,shutil
+import json,subprocess,hashlib,shutil,gzip
 Q=Path('/workspace/qa-forest/items-f2-10');P=Q/'public';R=Path('/workspace/wanxiang-cloud-tour');out=R/'forest-sample/evidence/items-f2-10';out.mkdir(exist_ok=True)
 r=json.loads((P/'test.json').read_text());s=json.loads((P/'av-sync.json').read_text());assert r['status']=='passed'and r['sourceFrozenDuringRun']and all(r['checks'].values());assert not r['errors']and not r['failedRequests'];assert r['noGameplayStateInjection']and r['noStorageOwnershipInjection']and r['profileInitiallyNew']
 def export(name,vs,au,seconds):
@@ -17,7 +17,7 @@ for e in r['events']:
 for name,t in shots.items():subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',str(out/movie['file']),'-frames:v','1','-threads','1',str(out/(name+'.png'))],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',str(out/prelude['file']),'-frames:v','1','-threads','1',str(out/'prelude-first-frame.png')],check=True)
 (out/'film-frame-times.json').write_text(json.dumps({'mainShotSeconds':shots,'preludeIsSeparateContinuousWindow':True,'actualPageMarkerCalibration':True},indent=2)+'\n')
-(out/'public-native-session.json').write_text(json.dumps(r,ensure_ascii=False,separators=(',',':'))+'\n')
+(out/'public-native-session.json.gz').write_bytes(gzip.compress((json.dumps(r,ensure_ascii=False,separators=(',',':'))+'\n').encode(),compresslevel=9,mtime=0))
 for name in ['summary.json','validation.json','av-sync.json','picked-up-potion.png','actual-potion-heal.png','armor-comparison.png','earned-armor.png','selected-next-armor.png','reopened-bamboo.png']:
  if (P/name).exists():shutil.copy2(P/name,out/({'summary.json':'public-test.json','validation.json':'public-validation.json'}.get(name,name)))
 for src,dst in [('sim/contracts.json','simulation-contracts.json'),('sim/contracts.mjs','simulation-contracts.mjs'),('storage/checks.json','storage-contracts.json'),('storage/checks.mjs','storage-contracts.mjs'),('art/contracts.json','render-contracts.json'),('art/contracts.mjs','render-contracts.mjs'),('art/actual-canvas.json','diagnostic-canvas.json'),('art/normal62-contact.png','diagnostic-normal62-poses.png'),('art/icons.png','original-icons.png'),('integration-checks.json','integration-contracts.json'),('integration-checks.mjs','integration-contracts.mjs'),('story-items.json','story-contracts.json'),('story-items.mjs','story-contracts.mjs'),('armor-visual/test.json','normal-camera-comparison.json'),('root/baseline-regression.json','baseline-regression.json')]:
@@ -26,6 +26,6 @@ for p in (Q/'armor-visual').glob('*.png'):shutil.copy2(p,out/p.name)
 for name in ['items-flow.py','native_session.py','native_pan.py','controller.py','actual_audio.py','av-sync.py','export-public.py']:
  shutil.copy2(Q/name,out/name)
 if (P/'summary.json').exists():
- summary=json.loads((P/'summary.json').read_text());summary['evidenceFiles']={'fullReport':'public-native-session.json','validation':'public-validation.json','movie':movie['file'],'pickupMovie':prelude['file'],'videoMetadata':'video-info.json','AVSync':'av-sync.json','browserReopen':'reopened-bamboo.png','lastDirectOpen':'public-final-open.json'};summary['publishedMainDurationSeconds']=movie['actualDurationSeconds'];summary['publishedPreludeDurationSeconds']=prelude['actualDurationSeconds'];(out/'public-test.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+ summary=json.loads((P/'summary.json').read_text());summary['evidenceFiles']={'fullReport':'public-native-session.json.gz','validation':'public-validation.json','movie':movie['file'],'pickupMovie':prelude['file'],'videoMetadata':'video-info.json','AVSync':'av-sync.json','browserReopen':'reopened-bamboo.png','lastDirectOpen':'public-final-open.json'};summary['publishedMainDurationSeconds']=movie['actualDurationSeconds'];summary['publishedPreludeDurationSeconds']=prelude['actualDurationSeconds'];(out/'public-test.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
 assert max(p.stat().st_size for p in out.iterdir()if p.is_file())<25*1024*1024
 print(json.dumps({'mainDuration':movie['actualDurationSeconds'],'preludeDuration':prelude['actualDurationSeconds'],'movieBytes':movie['bytes'],'FPS':r['performance']},ensure_ascii=False))

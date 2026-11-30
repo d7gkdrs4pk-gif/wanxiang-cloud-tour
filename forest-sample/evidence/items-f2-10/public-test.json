@@ -1213,14 +1213,15 @@
   },
   "persistence": "Same-browser localStorage equipment only. Consumables reset every run; no account or cross-device save.",
   "evidenceFiles": {
-    "fullReport": "public-native-session.json",
+    "fullReport": "public-native-session.json.gz",
     "validation": "public-validation.json",
     "movie": "items-touch-30s.mp4",
     "pickupMovie": "pickup-touch.mp4",
     "videoMetadata": "video-info.json",
     "AVSync": "av-sync.json",
     "browserReopen": "reopened-bamboo.png",
-    "lastDirectOpen": "public-final-open.json"
+    "lastDirectOpen": "public-final-open.json",
+    "fullReportMetadata": "compressed-session-info.json"
   },
   "publishedMainDurationSeconds": 30.0,
   "publishedPreludeDurationSeconds": 2.737,

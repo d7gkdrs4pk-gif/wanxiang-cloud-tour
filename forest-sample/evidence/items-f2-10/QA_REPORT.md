@@ -23,7 +23,9 @@ WebKit8项一次通过、0错误/失败：新存档锁定，schema1玄铁迁移�
 
 `public/test.json` 保留原始视频和现场实际游戏音轨位置。主片为独立连续30秒，片前2.7372秒原生拾药/受击/暂停窗口另留为 `pickup-touch.mp4`，不剪进主片。现场实际音轨与DOM校准条来自capture-only标记，只用于对齐真实编码流。AV已用实际编码marker完成校准：video marker2.04s/audio0.03375s，主片video trim22.283s/audio20.27675s，host估计校正−0.100881s，量化≤40ms，按PTS还原时间轴后的正式游戏音轨RMS0.00621915。正式片由root导出并去除校准条/音，不离线添加游戏声音或变速。离线复核发现原Opus包有PTS间隔，414帧拼接仅24.84秒不能当作walltime；按原PTS补静音后58.760秒与末包终点58.758秒相符。主片现恰30.000秒、拾药段2.737秒；先前-shortest的29.7518秒媒体导出已废弃，未重录或改游戏。≤40ms只指marker帧量化，不是每个音效声波的同步上界；63个cue的AudioContext/RAF调度差稳定在−22至−34ms，属于调度证据，原捕获间隔仍按其PTS保留。独立说明见audio-timeline-review.json。
 
-优先发布 `public/summary.json`、`public/validation.json`、压紧且保留全部字段的 `public/public-native-session.json`、WebKit summary/test、normal62 metadata及正常截图。禁止发布浏览器profile或`earned-storage-state.json`。root最后直接复开无固定seed公网入口，请求DPR3并确认游戏封顶2：满血药不耗/提示、原生拾药2→3、暂停E与时间冻结、甲tab竹甲锁定和关闭、双指清霜破/移动199.48及松手停止全部通过，0错误/失败；该独立复开未用已获得甲夹具。所有测试为云端模拟；未做实体iPhone/微信真机测试。
+优先发布 `public/summary.json`、`public/validation.json`、压紧且保留全部字段的 `public/public-native-session.json.gz`、WebKit summary/test、normal62 metadata及正常截图。禁止发布浏览器profile或`earned-storage-state.json`。root最后直接复开无固定seed公网入口，请求DPR3并确认游戏封顶2：满血药不耗/提示、原生拾药2→3、暂停E与时间冻结、甲tab竹甲锁定和关闭、双指清霜破/移动199.48及松手停止全部通过，0错误/失败；该独立复开未用已获得甲夹具。所有测试为云端模拟；未做实体iPhone/微信真机测试。
 
 
 Published delivery: [30s main film](items-touch-30s.mp4), [2.737s original pickup prelude](pickup-touch.mp4), [video metadata](video-info.json), [timestamp review](audio-timeline-review.json), [direct public open](public-final-open.json). Browser profile and exported storage-state files are excluded.
+
+Full native session is losslessly gzip compressed; [transport integrity](compressed-session-info.json) records original and compressed SHA256. All fields/samples retained.
