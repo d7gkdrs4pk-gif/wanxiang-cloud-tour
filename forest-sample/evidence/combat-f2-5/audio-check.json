@@ -1,0 +1,46 @@
+{
+  "scope": "Audio-only mock scheduling contract; not a rendered audio or physical-device claim",
+  "checks": [
+    {
+      "name": "swing and actual hit are independent even only 50ms apart",
+      "passed": true,
+      "cueGap": 0.050000000000000044,
+      "cachedBuffers": 1
+    },
+    {
+      "name": "one attack group cannot stack multi-enemy impacts",
+      "passed": true,
+      "group": 1,
+      "playedHits": 1
+    },
+    {
+      "name": "kill is distinct, bounded below .2sec and below pulse master peak",
+      "passed": true,
+      "duration": 0.185,
+      "peak": 0.036
+    },
+    {
+      "name": "muted and suspended events are consumed instead of replayed later",
+      "passed": true,
+      "unavailable": 2
+    },
+    {
+      "name": "pulse and other impacts do not enter the melee channel",
+      "passed": true,
+      "ignored": 3
+    },
+    {
+      "name": "every source stop and gain schedule stays finite and sub-.2sec",
+      "passed": true,
+      "nodes": 36,
+      "cues": 5
+    },
+    {
+      "name": "ended voices disconnect all owned nodes and reset cancels live voices",
+      "passed": true,
+      "allOwnedNodesReleased": true,
+      "bufferReused": true
+    }
+  ],
+  "passed": true
+}

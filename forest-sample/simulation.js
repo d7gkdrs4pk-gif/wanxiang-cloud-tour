@@ -1,6 +1,7 @@
 // Original, dependency-free forest sample simulation. All x/y positions are
 // ground/foot coordinates. Call step with real elapsed seconds; menus pause it.
 const WORLD = 1536, PLAYER_R = 15, ATTACK_HIT = .22, ATTACK_END = .56;
+const MELEE_STAGGER = .14, MELEE_KNOCK_TIME = .05, HIT_REACTION = .16;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const finite = (v, fallback = 0) => Number.isFinite(v) ? v : fallback;
 const ENEMY = {
@@ -45,7 +46,7 @@ export class ForestRun {
 
   restart(seed) {
     if (Number.isFinite(seed)) this.seed = seed >>> 0;
-    this._rng = this.seed; this._id = 0; this.time = 0; this.kills = 0;
+    this._rng = this.seed; this._id = 0; this._attackSerial = 0; this.time = 0; this.kills = 0;
     this.phase = 'play'; this.bossSpawned = false; this.chestSpawned = false;
     this.eliteSpawned = false; this.eliteDefeated = false; this._stageIndex = 0;
     this.encounters = { eliteSpawnedAt: null, eliteDefeatedAt: null, guardianSpawnedAt: null, guardianDefeatedAt: null };
@@ -56,7 +57,7 @@ export class ForestRun {
       pulseRadius: 188, pulseInterval: 8, armor: 0, regen: 0, magnet: 124 };
     this.player = { x: 768, y: 940, r: PLAYER_R, hp: 100, maxHp: 100,
       level: 1, xp: 0, nextXp: 8, dirX: 0, dirY: -1, moving: false,
-      attackT: -1, attackPhase: 'idle', attackDirX: 0, attackDirY: -1,
+      attackT: -1, attackPhase: 'idle', attackDirX: 0, attackDirY: -1, attackId: 0,
       attackCooldown: .25, pulseT: 0, pulseCooldown: 0, invuln: 1.3,
       hurtT: 0, speed: 188, walkT: 0 };
     this.enemies = []; this.projectiles = []; this.drops = [];
@@ -172,9 +173,11 @@ export class ForestRun {
     if (Math.abs(dx) + Math.abs(dy) < .01) dy = -1;
     p.dirX = p.attackDirX = dx; p.dirY = p.attackDirY = dy;
     p.attackT = 0; p.attackPhase = 'windup'; p.attackCooldown = this.stats.interval;
+    // Independent from effect/spawn IDs and the deterministic enemy RNG.
+    p.attackId = ++this._attackSerial;
     this._meleeHit = false;
     this._effect('slash', p.x, p.y, this.stats.range, ATTACK_END,
-      { dirX: dx, dirY: dy, angle: Math.atan2(dy, dx), followPlayer: true });
+      { dirX: dx, dirY: dy, angle: Math.atan2(dy, dx), followPlayer: true, attackId: p.attackId });
     return true;
   }
 
@@ -185,7 +188,7 @@ export class ForestRun {
       const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy);
       if (d > this.stats.range + e.r) continue;
       if (d > e.r + p.r && (dx * p.attackDirX + dy * p.attackDirY) / d < Math.cos(.98)) continue;
-      this._damageEnemy(e, this.stats.damage, p.attackDirX, p.attackDirY);
+      this._damageEnemy(e, this.stats.damage, p.attackDirX, p.attackDirY, 'melee', p.attackId);
       if (this.phase !== 'play') break;
     }
   }
@@ -194,11 +197,11 @@ export class ForestRun {
     const p = this.player;
     if (this.phase !== 'play' || p.pulseCooldown > .00001) return false;
     p.pulseCooldown = this.stats.pulseInterval; p.pulseT = .55;
-    this._effect('pulse', p.x, p.y, this.stats.pulseRadius, 1.35);
+    const cast = this._effect('pulse', p.x, p.y, this.stats.pulseRadius, 1.35);
     for (const e of this.enemies) {
       if (e.dead) continue;
       const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy);
-      if (d <= this.stats.pulseRadius + e.r) this._damageEnemy(e, this.stats.pulseDamage, dx / (d || 1), dy / (d || 1));
+      if (d <= this.stats.pulseRadius + e.r) this._damageEnemy(e, this.stats.pulseDamage, dx / (d || 1), dy / (d || 1), 'pulse', cast.id);
       if (this.phase !== 'play') break;
     }
     this.enemies = this.enemies.filter(e => !e.dead);
@@ -217,16 +220,29 @@ export class ForestRun {
     }
   }
 
-  _damageEnemy(e, damage, dx = 0, dy = 0) {
+  _damageEnemy(e, damage, dx = 0, dy = 0, source = 'melee', sourceId = null) {
     if (e.dead) return;
-    e.hp = Math.max(0, e.hp - damage); e.hurtT = .16;
+    const length = Math.hypot(dx, dy) || 1, ux = dx / length, uy = dy / length;
+    e.hp = Math.max(0, e.hp - damage); e.hurtT = HIT_REACTION;
+    e.hurtAge = 0; e.hurtDuration = HIT_REACTION; e.hurtSource = source;
+    e.hurtDX = ux; e.hurtDY = uy;
+    const hit = { source, enemyId: e.id, attackId: source === 'melee' ? sourceId : null,
+      castId: source === 'pulse' ? sourceId : null, hitAt: this.time, damage,
+      dirX: ux, dirY: uy, dx: ux, dy: uy };
     this._number(e.x, e.y - 22, damage);
-    this._effect('impact', e.x, e.y, e.r + 8, .2, { enemyType: e.type });
-    if (e.type !== 'stag' && !e.elite) this._move(e, dx * 15, dy * 15);
+    this._effect('impact', e.x, e.y, e.r + 8, .2, { enemyType: e.type, ...hit });
+    if (e.type !== 'stag' && !e.elite) {
+      if (source === 'melee') {
+        e.staggerT = MELEE_STAGGER;
+        e.knockT = MELEE_KNOCK_TIME; e.knockDX = ux * 15; e.knockDY = uy * 15;
+      } else this._move(e, dx * 15, dy * 15);
+    }
     if (e.hp > 0) return;
     e.dead = true; this.kills++;
     this.effects = this.effects.filter(fx => fx.type !== 'warning' || fx.enemyId !== e.id);
-    this._effect('death', e.x, e.y, e.r * 1.6, .45, { enemyType: e.type, elite: e.elite, scale: e.scale });
+    this._effect('death', e.x, e.y, e.r * 1.6, .45,
+      { enemyType: e.type, elite: e.elite, scale: e.scale,
+        facingX: e.dirX || 0, facingY: e.dirY ?? 1, wasMoving: e.moving === true, ...hit });
     if (e.type === 'stag') { this.encounters.guardianDefeatedAt = this.time; this._finish('won'); return; }
     if (e.elite) {
       this.eliteDefeated = true; this.encounters.eliteDefeatedAt = this.time;
@@ -284,7 +300,9 @@ export class ForestRun {
       hp, maxHp: hp, speed: spec.speed + tier * 3, damage: spec.damage, xp: spec.xp + Math.floor(tier / 2),
       elite, scale: elite ? spec.scale : 1, tier, dirX: 0, dirY: 1,
       moving: false, mode: 'chase', attackT: 0, attackCooldown: required ? 2 : 0,
-      hurtT: 0, spawnT: .65, animT: this._random() * 5, dead: false };
+      hurtT: 0, hurtAge: HIT_REACTION, hurtDuration: HIT_REACTION, hurtSource: null,
+      hurtDX: 0, hurtDY: 0, staggerT: 0, knockT: 0, knockDX: 0, knockDY: 0,
+      spawnT: .65, animT: this._random() * 5, dead: false };
     this.enemies.push(e);
     this._effect('spawn', e.x, e.y, e.r + 12, .5, { enemyType: type, elite });
     return true;
@@ -309,10 +327,21 @@ export class ForestRun {
   }
 
   _updateEnemy(e, dt) {
-    e.animT += dt; e.hurtT = Math.max(0, e.hurtT - dt); e.spawnT = Math.max(0, e.spawnT - dt);
+    e.animT += dt; e.hurtT = Math.max(0, e.hurtT - dt);
+    e.hurtAge = Math.min(e.hurtDuration || HIT_REACTION, (e.hurtAge ?? HIT_REACTION) + dt);
+    e.spawnT = Math.max(0, e.spawnT - dt);
     e.attackCooldown = Math.max(0, e.attackCooldown - dt);
     const major = e.type === 'stag' || e.elite;
     if (!major) {
+      const staggered = (e.staggerT || 0) > 0;
+      e.staggerT = Math.max(0, (e.staggerT || 0) - dt);
+      if ((e.knockT || 0) > 0) {
+        const amount = Math.min(dt, e.knockT) / MELEE_KNOCK_TIME;
+        this._move(e, (e.knockDX || 0) * amount, (e.knockDY || 0) * amount);
+        e.knockT = Math.max(0, e.knockT - dt);
+        if (e.knockT < .000001) e.knockT = 0;
+      }
+      if (staggered) { e.moving = false; return; }
       this._chase(e, dt);
       if (e.spawnT <= 0 && Math.hypot(e.x - this.player.x, e.y - this.player.y) < e.r + this.player.r + 3)
         this._damagePlayer(e.damage ?? ENEMY[e.type].damage, e.x, e.y);

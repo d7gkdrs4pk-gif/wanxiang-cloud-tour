@@ -130,7 +130,7 @@ export function createSkillVFX() {
     primaryIceChunks: 0, primarySpikes: 0, clusterCount: 8, groundAnchored: true,
     rootChips: 0, mistPuffs: 10, secondaryFragments: 8, orbitingSwords: 0,
     dynamicPlayerCutout: true, fullscreenFlash: false, cameraShake: false,
-    effectVersion: 'F.2.4', atlasReady: false, sourcePaths: { metadata: metadataURL.href },
+    effectVersion: 'F.2.5', pulseVersion: 'F.2.4', lastMeleeSlash: null, lastMeleeImpact: null, meleeImpactFragments: 6, atlasReady: false, sourcePaths: { metadata: metadataURL.href },
     atlasDimensions: null, lastPulseGeometry: null };
   const ready = (async () => {
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20000);
@@ -172,57 +172,73 @@ export function createSkillVFX() {
   }
 
   function slash(g, e, front) {
+    if (!front) return;
     const t = Math.max(0, e.t || 0), dir = Math.atan2(e.dirY ?? 0, e.dirX ?? 1);
-    const radius = Math.max(48, e.r || 106), r = radius * .82;
+    const radius = Math.max(48, e.r || 106), r = radius * .94;
     const windup = t < .15, recovery = t >= .34;
     const phase = windup ? 'gather' : recovery ? 'recover' : 'sweep';
-    if (front) mark('slash', phase);
-    g.save(); g.translate(e.x, e.y);
-    if (!front) {
-      const alpha = windup ? .12 + t * .8 : .3 * out((t - .15) / .35);
-      g.scale(1, .44); g.globalCompositeOperation = 'lighter';
-      arc(g, 28 + radius * .14, dir - 1.4, dir + 1.4, rgba(GOLD, alpha), 1.7);
-      if (!windup) arc(g, radius * .72, dir - 1.38, dir + 1.38, rgba(AQUA, alpha * .5), 1.1);
-      g.restore(); return;
-    }
-    g.translate(0, -27); g.scale(1, .72);
+    mark('slash', phase);
+    const sweep = clamp((t - .15) / .14), head = dir - 1.2 + 2.4 * sweep;
+    stats.lastMeleeSlash = { attackId: e.attackId ?? null, age: t, phase, aimAngle: dir,
+      headAngle: head, contactTime: .22, originX: e.x, originY: e.y - 27, radius: r };
+    g.save(); g.translate(e.x, e.y - 27); g.scale(1, .9);
     g.globalCompositeOperation = 'lighter';
     if (windup) {
-      const k = t / .15, wx = Math.cos(dir - 1.15) * 30, wy = Math.sin(dir - 1.15) * 30;
-      glow(g, wx, wy, 20 + 16 * k, .65 * k);
-      for (let i = 0; i < 5; i++) {
-        const a = i * TAU / 5 + dir + k * .8, rr = 9 + (1 - k) * 24;
-        const x = wx + Math.cos(a) * rr, y = wy + Math.sin(a) * rr;
-        g.strokeStyle = rgba(i % 2 ? AQUA : GOLD, .3 + .4 * k); g.lineWidth = 1;
-        g.beginPath(); g.moveTo(x + Math.cos(a) * 7, y + Math.sin(a) * 7); g.lineTo(x, y); g.stroke();
-      }
-      star(g, wx, wy, 3 + 9 * k, rgba(IVORY, k), dir + k);
-      arc(g, r * .73, dir - 1.38, dir - 1.18 + .6 * k, rgba(GOLD, .5 * k), 1.1);
+      // Read the raised hand and blade, rather than a ring of floating magic.
+      const gather = smooth((t - .035) / .115), angle = dir - 1.2;
+      const hx = Math.cos(angle) * 27, hy = Math.sin(angle) * 27;
+      glow(g, hx, hy, 10 + gather * 5, gather * .52);
+      g.strokeStyle = rgba(IVORY, gather * .8); g.lineWidth = 1.1;
+      g.beginPath(); g.moveTo(Math.cos(angle) * 17, Math.sin(angle) * 17);
+      g.lineTo(Math.cos(angle) * 36, Math.sin(angle) * 36); g.stroke();
+      star(g, hx, hy, 2.5 + gather * 2, rgba(IVORY, gather), angle, .17);
     } else {
-      // The leading edge crosses the actual aim at .22 s, exactly at melee damage.
-      const sweep = clamp((t - .15) / .14);
-      const head = dir - 1.35 + 2.7 * sweep;
-      const tail = Math.max(dir - 1.55, head - 1.8 - .4 * sweep);
-      const alpha = recovery ? out((t - .34) / .22) : 1;
-      crescent(g, r, tail, head, (11 + 12 * Math.sin(Math.PI * sweep)) * alpha, rgba(GOLD, .32 * alpha));
-      crescent(g, r + 1, tail + .15, head, (7 + 11 * Math.sin(Math.PI * sweep)) * alpha, rgba(GOLD, .9 * alpha));
-      crescent(g, r + 3, tail + .3, head, 2.5 * alpha, rgba(IVORY, .96 * alpha));
-      arc(g, r + 12, tail + .25, head - .04, rgba(AQUA, .68 * alpha), 1.6 * alpha);
-      arc(g, r - 13, tail - .2, head - .15, rgba(GOLD, .36 * alpha), 1.3 * alpha);
-      // A second curved ribbon gives the stroke thickness without filling its centre.
-      crescent(g, r * .72, tail + .3, head - .1, 3.8 * alpha, rgba(AQUA, .32 * alpha));
-      const hx = Math.cos(head) * (r + 4), hy = Math.sin(head) * (r + 4);
-      glow(g, hx, hy, 24, .8 * alpha);
-      star(g, hx, hy, 7 * alpha, rgba(IVORY, alpha), head);
-      for (let i = 0; i < 10; i++) {
-        const a = dir - 1.2 + i * .25, birth = .16 + i * .009;
-        const age = t - birth;
-        if (age < 0 || age > .28) continue;
-        const life = out(age / .28), rr = r * (.69 + age * 1.65) + (i % 3) * 6;
-        const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
-        g.strokeStyle = rgba(i % 3 === 0 ? AQUA : GOLD, life * .8); g.lineWidth = i % 3 === 0 ? 1.8 : 1;
-        g.beginPath(); g.moveTo(x, y); g.lineTo(x - Math.cos(a) * (5 + 17 * age), y - Math.sin(a) * (5 + 17 * age)); g.stroke();
+      // One leading edge crosses the aim exactly at .22 s, the real damage step.
+      const fade = 1 - smooth((t - .29) / .14), alpha = ease((t - .15) / .025) * fade;
+      const tailLength = (.28 + .92 * smooth(sweep / .65)) * (1 - .7 * smooth((t - .29) / .13));
+      const tail = head - tailLength, width = (7 + 7 * Math.sin(Math.PI * sweep)) * fade;
+      if (t > .16 && t < .29) {
+        // A faint hand-side afterimage, never a long tether to the outer slash.
+        const link = alpha * ease((t - .16) / .016) * (1 - smooth((t - .265) / .025));
+        crescent(g, 35, head - .74, head, 8.5, rgba(GOLD, link * .15));
       }
+      crescent(g, r, tail, head, width + 4, rgba(GOLD, alpha * .22));
+      crescent(g, r, tail + .04, head, width, rgba(GOLD, alpha * .84));
+      crescent(g, r + .4, tail + .14, head, 2.6 * fade, rgba(IVORY, alpha * .98));
+      const hx = Math.cos(head) * (r + 1), hy = Math.sin(head) * (r + 1);
+      glow(g, hx, hy, 12, alpha * .62);
+      star(g, hx, hy, 5.7 * alpha, rgba(IVORY, alpha), head + Math.PI / 2, .2);
+    }
+    g.restore();
+  }
+
+  function meleeImpact(g, e) {
+    const t = Math.max(0, e.t || 0), k = clamp(t / (e.duration || .2));
+    const dir = Math.atan2(e.dirY ?? e.dy ?? 0, e.dirX ?? e.dx ?? 1), axis = dir + 1.03;
+    const contact = out(t / .105), life = 1 - smooth(k);
+    mark('impact', t < .055 ? 'melee-contact' : 'melee-scatter');
+    stats.lastMeleeImpact = { attackId: e.attackId ?? null, enemyId: e.enemyId ?? null,
+      source: 'melee', age: t, rootX: e.x, rootY: e.y, axisAngle: axis };
+    g.save(); g.translate(e.x, e.y - 22); g.globalCompositeOperation = 'lighter';
+    glow(g, 0, 0, 17, contact * .7);
+    g.save(); g.rotate(axis);
+    const length = 15 + ease(t / .035) * 3, width = .7 + contact * 2;
+    g.fillStyle = rgba(GOLD, contact * .88); g.beginPath();
+    g.moveTo(0, -length - 3); g.lineTo(width + 1.3, -2);
+    g.lineTo(0, length + 2); g.lineTo(-width - 1.3, 2); g.closePath(); g.fill();
+    g.fillStyle = rgba(IVORY, contact); g.beginPath();
+    g.moveTo(0, -length); g.lineTo(width * .55, -2);
+    g.lineTo(0, length); g.lineTo(-width * .55, 2); g.closePath(); g.fill();
+    g.restore();
+    // Six short directional fragments; no expanding halo or arena-size burst.
+    g.rotate(dir);
+    for (let i = 0; i < 6; i++) {
+      const a = -1.16 + i * .46, speed = 17 + i % 3 * 5;
+      const distance = 3 + ease(k) * speed, length = (3 + i % 2 * 3) * life;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      g.strokeStyle = rgba(i % 2 ? GOLD : IVORY, life * .88); g.lineWidth = i % 2 ? 1.1 : 1.6;
+      g.beginPath(); g.moveTo(ca * (distance - length), sa * (distance - length));
+      g.lineTo(ca * distance, sa * distance); g.stroke();
     }
     g.restore();
   }
@@ -325,6 +341,7 @@ export function createSkillVFX() {
 
   function impact(g, e, front) {
     if (!front) return;
+    if (e.source === 'melee') { meleeImpact(g, e); return; }
     const k = clamp((e.t || 0) / (e.duration || .2)), a = out(k), r = Math.min(38, e.r || 24);
     mark('impact', k < .3 ? 'contact' : 'sparks');
     g.save(); g.translate(e.x, e.y - 24); g.globalCompositeOperation = 'lighter';
@@ -354,11 +371,13 @@ export function createSkillVFX() {
     },
     ready,
     snapshot: () => ({ ...stats, draws: { ...stats.draws }, phases: { ...stats.phases },
+      lastMeleeSlash: stats.lastMeleeSlash ? { ...stats.lastMeleeSlash } : null,
+      lastMeleeImpact: stats.lastMeleeImpact ? { ...stats.lastMeleeImpact } : null,
       sourcePaths: { ...stats.sourcePaths }, atlasDimensions: stats.atlasDimensions ? { clusters: [...stats.atlasDimensions.clusters], ground: [...stats.atlasDimensions.ground] } : null,
       lastPulseGeometry: stats.lastPulseGeometry ? { id: stats.lastPulseGeometry.id, age: stats.lastPulseGeometry.age, phase: stats.lastPulseGeometry.phase,
         roots: stats.lastPulseGeometry.roots.map(c => ({ index: c.index, sprite: c.sprite, rootX: c.rootX, rootY: c.rootY,
           front: c.front, growth: c.growth, height: c.height, scaleX: c.scaleX, scaleY: c.scaleY,
           sourceRect: c.sourceRect ? [...c.sourceRect] : null, sourceAnchor: c.sourceAnchor ? [...c.sourceAnchor] : null })) } : null }),
-    reset: () => { for (const k of Object.keys(stats.draws)) stats.draws[k] = 0; stats.phases = {}; stats.lastPulseGeometry = null; lastLayoutKey = ''; clusterLayout = []; }
+    reset: () => { for (const k of Object.keys(stats.draws)) stats.draws[k] = 0; stats.phases = {}; stats.lastPulseGeometry = null; stats.lastMeleeSlash = null; stats.lastMeleeImpact = null; lastLayoutKey = ''; clusterLayout = []; }
   };
 }

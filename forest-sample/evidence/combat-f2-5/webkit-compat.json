@@ -1,0 +1,4473 @@
+{
+  "sourceCommit": "working-tree-f2-5",
+  "url": "http://127.0.0.1:3000/forest-sample/?v=f2-5&seed=15734582",
+  "environment": "Cloud Linux Playwright WebKit; mobile/touch context; 390x844 DPR2 plus 844x390 and 568x320",
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "nativeTouch": true,
+  "noGameplayStateInjection": true,
+  "performanceMeasurement": false,
+  "limits": "Compatibility and native-tap checks only. No natural enemy-hit claim; Chromium continuous play covers that separately. Canvas-pose still is sampled at an actual rAF timestamp without pausing or assigning simulation time.",
+  "tests": [
+    {
+      "name": "native_empty_swing_real_pose_and_foot_anchor",
+      "passed": true,
+      "attackId": 1,
+      "actualNearStrikeAttackT": 0.228,
+      "actualNearStrikePhase": "strike",
+      "frameNames": [
+        "attack-front"
+      ],
+      "activeSamples": 7,
+      "allFootPointsEqualPlayerExactly": true,
+      "observedRecoveryElapsed": 0.6040000000000014,
+      "falseHitEvents": 0,
+      "capture": "empty-swing-near-strike-canvas.png",
+      "strikeSnapshot": {
+        "version": "雾林试炼 F.2.5",
+        "ready": true,
+        "paused": false,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 2,
+        "zoom": 1,
+        "joystick": {
+          "active": false,
+          "backend": null,
+          "id": null,
+          "x": 0,
+          "y": 0
+        },
+        "vfx": {
+          "draws": {
+            "slash": 3,
+            "pulse": 0,
+            "impact": 0
+          },
+          "phases": {
+            "slash:gather": 1,
+            "slash:sweep": 2
+          },
+          "maxParticlesPerEvent": 8,
+          "cachedStamps": 4,
+          "externalAtlasImages": 2,
+          "cachedImages": 6,
+          "groundAuraStamps": 1,
+          "sourceFrameCount": 6,
+          "primaryIceChunks": 0,
+          "primarySpikes": 0,
+          "clusterCount": 8,
+          "groundAnchored": true,
+          "rootChips": 0,
+          "mistPuffs": 10,
+          "secondaryFragments": 8,
+          "orbitingSwords": 0,
+          "dynamicPlayerCutout": true,
+          "fullscreenFlash": false,
+          "cameraShake": false,
+          "effectVersion": "F.2.5",
+          "pulseVersion": "F.2.4",
+          "lastMeleeSlash": {
+            "attackId": 1,
+            "age": 0.228,
+            "phase": "sweep",
+            "aimAngle": 1.5707963267948966,
+            "headAngle": 1.7079391839377538,
+            "contactTime": 0.22,
+            "originX": 768,
+            "originY": 913,
+            "radius": 99.64
+          },
+          "lastMeleeImpact": null,
+          "meleeImpactFragments": 6,
+          "atlasReady": true,
+          "sourcePaths": {
+            "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+            "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+            "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+          },
+          "atlasDimensions": {
+            "clusters": [
+              1536,
+              1024
+            ],
+            "ground": [
+              1254,
+              1254
+            ]
+          },
+          "lastPulseGeometry": null
+        },
+        "combat": {
+          "version": "F.2.5",
+          "heroFrames": {
+            "idle-front": 6,
+            "windup-front": 1,
+            "release-front": 1,
+            "attack-front": 1
+          },
+          "heroPhases": {
+            "idle": 6,
+            "windup": 1,
+            "release": 1,
+            "strike": 1
+          },
+          "heroFallbackFrames": 0,
+          "enemyHitFrames": 0,
+          "meleeHitFrames": 0,
+          "pulseHitFrames": 0,
+          "deathFrames": 0,
+          "cachedMasks": 16,
+          "cachedSpriteCrops": 8,
+          "lastHero": {
+            "phase": "strike",
+            "dir": "front",
+            "frameNames": [
+              "attack-front"
+            ],
+            "attackT": 0.228,
+            "attackId": 1,
+            "footX": 768,
+            "footY": 940,
+            "layerOffsets": [
+              [
+                0,
+                0
+              ]
+            ],
+            "fallback": false
+          },
+          "lastEnemyReaction": null,
+          "globalHitstop": false,
+          "cameraShake": false,
+          "cameraZoom": false
+        },
+        "combatAudio": {
+          "counts": {
+            "swing": 1,
+            "hit": 0,
+            "kill": 0
+          },
+          "consumed": {
+            "swing": 1,
+            "impact": 0
+          },
+          "deduped": 0,
+          "ignoredSource": 0,
+          "unavailable": 0,
+          "buffersCreated": 1,
+          "maxDuration": 0.115,
+          "maxScheduledPeak": 0.021,
+          "cues": [
+            {
+              "type": "swing",
+              "attackId": 1,
+              "enemyId": null,
+              "eventId": 1,
+              "hitAt": null,
+              "simTime": 0.547,
+              "eventAge": 0.165,
+              "audioTime": 0.07546485260770976,
+              "duration": 0.115,
+              "peak": 0.021
+            }
+          ],
+          "errors": [],
+          "activeVoices": 1,
+          "cachedNoiseBuffers": 1,
+          "independentSwingImpactChannels": true,
+          "usesGameClockMutation": false
+        },
+        "camera": {
+          "x": 768,
+          "y": 940
+        },
+        "chapter": {
+          "id": "forest-1",
+          "title": "雾林初试",
+          "stageId": "trail",
+          "stageTitle": "入林试锋",
+          "stageIndex": 0,
+          "totalStages": 5,
+          "stageProgress": 0.02033333333333334,
+          "objective": "沿古径前行 · 斩妖凝聚灵光",
+          "eliteSpawned": false,
+          "eliteDefeated": false,
+          "bossSpawned": false,
+          "elapsed": 0.6100000000000002,
+          "targetDuration": 180
+        },
+        "encounters": {
+          "eliteSpawnedAt": null,
+          "eliteDefeatedAt": null,
+          "guardianSpawnedAt": null,
+          "guardianDefeatedAt": null
+        },
+        "stageHistory": [
+          {
+            "id": "trail",
+            "time": 0
+          }
+        ],
+        "phase": "play",
+        "time": 0.6100000000000002,
+        "kills": 0,
+        "level": 1,
+        "player": {
+          "x": 768,
+          "y": 940,
+          "r": 15,
+          "hp": 100,
+          "maxHp": 100,
+          "level": 1,
+          "xp": 0,
+          "nextXp": 8,
+          "dirX": 0,
+          "dirY": 1,
+          "moving": false,
+          "attackT": 0.228,
+          "attackPhase": "sweep",
+          "attackDirX": 0,
+          "attackDirY": 1,
+          "attackId": 1,
+          "attackCooldown": 0.8219999999999997,
+          "pulseT": 0,
+          "pulseCooldown": 0,
+          "invuln": 0.6900000000000003,
+          "hurtT": 0,
+          "speed": 188,
+          "walkT": 0
+        },
+        "bossSpawned": false,
+        "boss": null,
+        "levelChoices": [],
+        "upgradeTitle": "",
+        "upgradeSource": null,
+        "chestOpened": false,
+        "cooldowns": {
+          "attack": 0.8219999999999997,
+          "pulse": 0,
+          "pulseMax": 8
+        },
+        "notice": {
+          "text": "左侧拖动走位，靠近敌人自动出剑",
+          "t": 0.6100000000000002,
+          "duration": 6
+        },
+        "result": null,
+        "seed": 15734582,
+        "rngState": 15734582,
+        "world": {
+          "width": 1536,
+          "height": 1536
+        },
+        "stats": {
+          "damage": 2,
+          "interval": 1.05,
+          "range": 106,
+          "pulseDamage": 3,
+          "pulseRadius": 188,
+          "pulseInterval": 8,
+          "armor": 0,
+          "regen": 0,
+          "magnet": 124
+        },
+        "chestSpawned": false,
+        "enemies": [],
+        "projectiles": [],
+        "drops": [],
+        "effects": [
+          {
+            "id": 1,
+            "type": "slash",
+            "x": 768,
+            "y": 940,
+            "r": 106,
+            "t": 0.228,
+            "duration": 0.56,
+            "dirX": 0,
+            "dirY": 1,
+            "angle": 1.5707963267948966,
+            "followPlayer": true,
+            "attackId": 1,
+            "combatSounded": true,
+            "sounded": true
+          }
+        ],
+        "numbers": [],
+        "obstacles": [
+          {
+            "x": 430,
+            "y": 480,
+            "r": 23
+          },
+          {
+            "x": 800,
+            "y": 470,
+            "r": 23
+          },
+          {
+            "x": 1240,
+            "y": 460,
+            "r": 23
+          },
+          {
+            "x": 1120,
+            "y": 680,
+            "r": 23
+          },
+          {
+            "x": 465,
+            "y": 800,
+            "r": 23
+          },
+          {
+            "x": 1055,
+            "y": 1000,
+            "r": 23
+          },
+          {
+            "x": 520,
+            "y": 1195,
+            "r": 23
+          },
+          {
+            "x": 1130,
+            "y": 1380,
+            "r": 23
+          },
+          {
+            "x": 265,
+            "y": 1355,
+            "r": 23
+          },
+          {
+            "x": 275,
+            "y": 390,
+            "r": 23
+          },
+          {
+            "x": 1395,
+            "y": 1080,
+            "r": 23
+          },
+          {
+            "x": 1385,
+            "y": 740,
+            "r": 23
+          },
+          {
+            "x": 631,
+            "y": 778,
+            "r": 20
+          },
+          {
+            "x": 950,
+            "y": 500,
+            "r": 18
+          },
+          {
+            "x": 357,
+            "y": 1030,
+            "r": 21
+          },
+          {
+            "x": 1095,
+            "y": 1210,
+            "r": 17
+          },
+          {
+            "x": 865,
+            "y": 1190,
+            "r": 17
+          },
+          {
+            "x": 1245,
+            "y": 560,
+            "r": 17
+          },
+          {
+            "x": 1050,
+            "y": 275,
+            "r": 21
+          },
+          {
+            "x": 1480,
+            "y": 80,
+            "r": 200
+          }
+        ],
+        "telemetry": {
+          "version": "雾林试炼 F.2.5",
+          "ready": true,
+          "errors": [],
+          "inputEvents": 1,
+          "assets": {
+            "enemies": {
+              "width": 1024,
+              "height": 512,
+              "frames": 8
+            },
+            "hero": {
+              "width": 1448,
+              "height": 1086,
+              "frames": 12
+            },
+            "props": {
+              "width": 1774,
+              "height": 887,
+              "frames": 8
+            },
+            "heroCombat": {
+              "width": 1774,
+              "height": 887,
+              "frames": 8
+            },
+            "heroExtra": {
+              "width": 1776,
+              "height": 888,
+              "frames": 8
+            },
+            "ground": {
+              "width": 1254,
+              "height": 1254
+            }
+          },
+          "frames": null,
+          "occlusionFrames": 0,
+          "solidOcclusionFrames": 0,
+          "heroRevealFrames": 0,
+          "heroFrames": {
+            "idle-front": 14,
+            "windup-front": 1,
+            "release-front": 1,
+            "attack-front": 1
+          },
+          "started": 266,
+          "language": "zh-CN",
+          "runStarted": 2521,
+          "loadedAt": 1019
+        }
+      }
+    },
+    {
+      "name": "native_pause_freezes_active_attack_and_resume_advances",
+      "passed": true,
+      "time": 0.37899999999999995,
+      "attackT": 0.041,
+      "pausedMechanicalProjectionStable": true
+    },
+    {
+      "name": "native_restart_clears_attack_and_old_effects",
+      "passed": true,
+      "time": 0.10800000000000001,
+      "attackId": 0,
+      "combat": {
+        "version": "F.2.5",
+        "heroFrames": {
+          "idle-front": 1
+        },
+        "heroPhases": {
+          "idle": 1
+        },
+        "heroFallbackFrames": 0,
+        "enemyHitFrames": 0,
+        "meleeHitFrames": 0,
+        "pulseHitFrames": 0,
+        "deathFrames": 0,
+        "cachedMasks": 16,
+        "cachedSpriteCrops": 8,
+        "lastHero": {
+          "phase": "idle",
+          "dir": "front",
+          "frameNames": [
+            "idle-front"
+          ],
+          "attackT": -1,
+          "attackId": 0,
+          "footX": 768,
+          "footY": 940,
+          "layerOffsets": [
+            [
+              0,
+              0
+            ]
+          ],
+          "fallback": false
+        },
+        "lastEnemyReaction": null,
+        "globalHitstop": false,
+        "cameraShake": false,
+        "cameraZoom": false
+      }
+    },
+    {
+      "name": "native_skill_title_clear_at_portrait_and_two_landscapes",
+      "passed": true,
+      "layouts": [
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "DPR": 2,
+          "noticeText": "清霜破",
+          "notice": {
+            "x": 142,
+            "y": 132,
+            "width": 106,
+            "height": 38.796875
+          },
+          "objective": {
+            "x": 79,
+            "y": 74,
+            "width": 232,
+            "height": 54.890625
+          },
+          "heroAlphaBounds": {
+            "x": 168.2452229299363,
+            "y": 385.32000000000005,
+            "width": 39.29299363057325,
+            "height": 62.00000000000001,
+            "frame": "idle-front",
+            "metadata": "assets/hero/atlas.json",
+            "sourceAlphaBounds": [
+              79,
+              28,
+              199,
+              314
+            ],
+            "sourceAnchor": [
+              214.5,
+              342
+            ],
+            "bodyHeightCSS": 62
+          },
+          "projectedFoot": [
+            195,
+            447.32000000000005
+          ],
+          "noticeOverlapsHero": false,
+          "objectiveOverlapsHero": false,
+          "atlasReady": true,
+          "sourcePaths": {
+            "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+            "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+            "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+          }
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "DPR": 2,
+          "noticeText": "清霜破",
+          "notice": {
+            "x": 386,
+            "y": 273.609375,
+            "width": 72,
+            "height": 30.390625
+          },
+          "objective": {
+            "x": 314,
+            "y": 65,
+            "width": 216,
+            "height": 45.296875
+          },
+          "heroAlphaBounds": {
+            "x": 399.2584394904459,
+            "y": 154.0,
+            "width": 33.39904458598726,
+            "height": 52.7,
+            "frame": "idle-front",
+            "metadata": "assets/hero/atlas.json",
+            "sourceAlphaBounds": [
+              79,
+              28,
+              199,
+              314
+            ],
+            "sourceAnchor": [
+              214.5,
+              342
+            ],
+            "bodyHeightCSS": 62
+          },
+          "projectedFoot": [
+            422,
+            206.70000000000002
+          ],
+          "noticeOverlapsHero": false,
+          "objectiveOverlapsHero": false,
+          "atlasReady": true,
+          "sourcePaths": {
+            "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+            "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+            "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+          }
+        },
+        {
+          "viewport": [
+            568,
+            320
+          ],
+          "DPR": 2,
+          "noticeText": "清霜破",
+          "notice": {
+            "x": 248,
+            "y": 203.609375,
+            "width": 72,
+            "height": 30.390625
+          },
+          "objective": {
+            "x": 176,
+            "y": 65,
+            "width": 216,
+            "height": 45.296875
+          },
+          "heroAlphaBounds": {
+            "x": 261.2584394904459,
+            "y": 116.90000000000002,
+            "width": 33.39904458598726,
+            "height": 52.7,
+            "frame": "idle-front",
+            "metadata": "assets/hero/atlas.json",
+            "sourceAlphaBounds": [
+              79,
+              28,
+              199,
+              314
+            ],
+            "sourceAnchor": [
+              214.5,
+              342
+            ],
+            "bodyHeightCSS": 62
+          },
+          "projectedFoot": [
+            284,
+            169.60000000000002
+          ],
+          "noticeOverlapsHero": false,
+          "objectiveOverlapsHero": false,
+          "atlasReady": true,
+          "sourcePaths": {
+            "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+            "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+            "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+          }
+        }
+      ],
+      "geometry": "Actual loaded frame alphaBounds and source anchor, normal game projection; whole-frame screenshots retained"
+    },
+    {
+      "name": "final_native_pulse_uses_loaded_F24_atlas",
+      "passed": true,
+      "atlasReady": true,
+      "sourcePaths": {
+        "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+        "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+        "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+      },
+      "actualNetworkBodies": [
+        {
+          "file": "assets/skills/frost-f2-4/atlas.json",
+          "url": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+          "resourceType": "fetch",
+          "status": 200,
+          "bytes": 1550,
+          "SHA256": "85f59db7ff80825a6bb4c1c605ffc3c00308927cd924743d1b4105c1912e82a2"
+        },
+        {
+          "file": "assets/skills/frost-f2-4/clusters.webp",
+          "url": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+          "resourceType": "image",
+          "status": 200,
+          "bytes": 508270,
+          "SHA256": "2fb6c66f7c1695b1a78c4fe113664d392a08ebad3748a79be489cd21cf2a69f6"
+        },
+        {
+          "file": "assets/skills/frost-f2-4/frost-ground.webp",
+          "url": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp",
+          "resourceType": "image",
+          "status": 200,
+          "bytes": 795376,
+          "SHA256": "39c3ef1273f21ac14a7ad30a05fa4c45473440742c9a73b5e4e52dfd57a6c288"
+        }
+      ],
+      "pulseVersion": "F.2.4",
+      "draws": {
+        "slash": 0,
+        "pulse": 2,
+        "impact": 0
+      },
+      "effect": {
+        "id": 1,
+        "type": "pulse",
+        "x": 768,
+        "y": 940,
+        "r": 188,
+        "t": 0.162,
+        "duration": 1.35,
+        "sounded": true
+      }
+    }
+  ],
+  "nativeTaps": [
+    {
+      "selector": "#pause",
+      "x": 356.0,
+      "y": 34.0
+    },
+    {
+      "selector": "#restart-pause",
+      "x": 195.0,
+      "y": 613.03125
+    },
+    {
+      "selector": "#attack",
+      "x": 329.0,
+      "y": 768.0
+    },
+    {
+      "selector": "#pause",
+      "x": 356.0,
+      "y": 34.0
+    },
+    {
+      "selector": "#restart-pause",
+      "x": 195.0,
+      "y": 613.03125
+    },
+    {
+      "selector": "#attack",
+      "x": 329.0,
+      "y": 768.0
+    },
+    {
+      "selector": "#pause",
+      "x": 356.0,
+      "y": 34.0
+    },
+    {
+      "selector": "#resume",
+      "x": 195.0,
+      "y": 560.4375
+    },
+    {
+      "selector": "#pause",
+      "x": 356.0,
+      "y": 34.0
+    },
+    {
+      "selector": "#restart-pause",
+      "x": 195.0,
+      "y": 613.03125
+    },
+    {
+      "selector": "#pause",
+      "x": 356.0,
+      "y": 34.0
+    },
+    {
+      "selector": "#restart-pause",
+      "x": 195.0,
+      "y": 613.03125
+    },
+    {
+      "selector": "#pulse",
+      "x": 250.0,
+      "y": 738.0
+    },
+    {
+      "selector": "#pause",
+      "x": 810.0,
+      "y": 34.0
+    },
+    {
+      "selector": "#restart-pause",
+      "x": 422.0,
+      "y": 334.5
+    },
+    {
+      "selector": "#pulse",
+      "x": 500.0,
+      "y": 314.0
+    },
+    {
+      "selector": "#pause",
+      "x": 534.0,
+      "y": 34.0
+    },
+    {
+      "selector": "#restart-pause",
+      "x": 284.0,
+      "y": 273.1875
+    },
+    {
+      "selector": "#pulse",
+      "x": 441.0,
+      "y": 244.0
+    },
+    {
+      "selector": "#pause",
+      "x": 356.0,
+      "y": 34.0
+    },
+    {
+      "selector": "#restart-pause",
+      "x": 195.0,
+      "y": 613.03125
+    },
+    {
+      "selector": "#pulse",
+      "x": 250.0,
+      "y": 738.0
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "browserVersion": "26.5",
+  "version": "雾林试炼 F.2.5",
+  "end": {
+    "version": "雾林试炼 F.2.5",
+    "ready": true,
+    "paused": false,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 2,
+    "zoom": 1,
+    "joystick": {
+      "active": false,
+      "backend": null,
+      "id": null,
+      "x": 0,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 0,
+        "pulse": 2,
+        "impact": 0
+      },
+      "phases": {
+        "pulse:erupt": 2
+      },
+      "maxParticlesPerEvent": 8,
+      "cachedStamps": 4,
+      "externalAtlasImages": 2,
+      "cachedImages": 6,
+      "groundAuraStamps": 1,
+      "sourceFrameCount": 6,
+      "primaryIceChunks": 0,
+      "primarySpikes": 0,
+      "clusterCount": 8,
+      "groundAnchored": true,
+      "rootChips": 0,
+      "mistPuffs": 10,
+      "secondaryFragments": 8,
+      "orbitingSwords": 0,
+      "dynamicPlayerCutout": true,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.2.5",
+      "pulseVersion": "F.2.4",
+      "lastMeleeSlash": null,
+      "lastMeleeImpact": null,
+      "meleeImpactFragments": 6,
+      "atlasReady": true,
+      "sourcePaths": {
+        "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+        "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+        "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+      },
+      "atlasDimensions": {
+        "clusters": [
+          1536,
+          1024
+        ],
+        "ground": [
+          1254,
+          1254
+        ]
+      },
+      "lastPulseGeometry": {
+        "id": 1,
+        "age": 0.162,
+        "phase": "erupt",
+        "roots": [
+          {
+            "index": 0,
+            "sprite": "rear-left",
+            "rootX": 699,
+            "rootY": 903,
+            "front": false,
+            "growth": 0.5195607791567355,
+            "height": 73.39542874208925,
+            "scaleX": 0.287137528971809,
+            "scaleY": 0.16025202782115558,
+            "sourceRect": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              458
+            ]
+          },
+          {
+            "index": 1,
+            "sprite": "rear-high",
+            "rootX": 776,
+            "rootY": 883,
+            "front": false,
+            "growth": 0.5779768225528068,
+            "height": 100.30155593254295,
+            "scaleX": 0.33733037290930384,
+            "scaleY": 0.21899903042039945,
+            "sourceRect": [
+              512,
+              0,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              458
+            ]
+          },
+          {
+            "index": 2,
+            "sprite": "rear-right",
+            "rootX": 845,
+            "rootY": 910,
+            "front": false,
+            "growth": 0.4220231774471932,
+            "height": 55.38114543013377,
+            "scaleX": 0.27051824660197665,
+            "scaleY": 0.12091953150684229,
+            "sourceRect": [
+              1024,
+              0,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              458
+            ]
+          },
+          {
+            "index": 3,
+            "sprite": "front-left",
+            "rootX": 659,
+            "rootY": 945,
+            "front": false,
+            "growth": 0.48695783677159526,
+            "height": 49.98926543108408,
+            "scaleX": 0.2538893664728364,
+            "scaleY": 0.11413074299334264,
+            "sourceRect": [
+              0,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 4,
+            "sprite": "front-right",
+            "rootX": 879,
+            "rootY": 955,
+            "front": false,
+            "growth": 0.38993802909509323,
+            "height": 40.58331826451672,
+            "scaleX": 0.25964580905317663,
+            "scaleY": 0.09265597777286923,
+            "sourceRect": [
+              1024,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 5,
+            "sprite": "front-left",
+            "rootX": 695,
+            "rootY": 989,
+            "front": true,
+            "growth": 0.3645657927180077,
+            "height": 31.624088799108247,
+            "scaleX": 0.2543491963918797,
+            "scaleY": 0.07220111597969919,
+            "sourceRect": [
+              0,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 6,
+            "sprite": "front-low",
+            "rootX": 780,
+            "rootY": 1008,
+            "front": true,
+            "growth": 0.46090507109394263,
+            "height": 37.16182166477459,
+            "scaleX": 0.24350804918015945,
+            "scaleY": 0.08484434170039862,
+            "sourceRect": [
+              512,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 7,
+            "sprite": "front-right",
+            "rootX": 851,
+            "rootY": 991,
+            "front": true,
+            "growth": 0.32099975343141285,
+            "height": 25.60419423897633,
+            "scaleX": 0.23803138771882962,
+            "scaleY": 0.0584570644725487,
+            "sourceRect": [
+              1024,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          }
+        ]
+      }
+    },
+    "combat": {
+      "version": "F.2.5",
+      "heroFrames": {
+        "idle-front": 4
+      },
+      "heroPhases": {
+        "idle": 4
+      },
+      "heroFallbackFrames": 0,
+      "enemyHitFrames": 0,
+      "meleeHitFrames": 0,
+      "pulseHitFrames": 0,
+      "deathFrames": 0,
+      "cachedMasks": 16,
+      "cachedSpriteCrops": 8,
+      "lastHero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "lastEnemyReaction": null,
+      "globalHitstop": false,
+      "cameraShake": false,
+      "cameraZoom": false
+    },
+    "combatAudio": {
+      "counts": {
+        "swing": 0,
+        "hit": 0,
+        "kill": 0
+      },
+      "consumed": {
+        "swing": 0,
+        "impact": 0
+      },
+      "deduped": 0,
+      "ignoredSource": 0,
+      "unavailable": 0,
+      "buffersCreated": 0,
+      "maxDuration": 0,
+      "maxScheduledPeak": 0,
+      "cues": [],
+      "errors": [],
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 1,
+      "independentSwingImpactChannels": true,
+      "usesGameClockMutation": false
+    },
+    "camera": {
+      "x": 768,
+      "y": 940
+    },
+    "chapter": {
+      "id": "forest-1",
+      "title": "雾林初试",
+      "stageId": "trail",
+      "stageTitle": "入林试锋",
+      "stageIndex": 0,
+      "totalStages": 5,
+      "stageProgress": 0.010166666666666666,
+      "objective": "沿古径前行 · 斩妖凝聚灵光",
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "bossSpawned": false,
+      "elapsed": 0.305,
+      "targetDuration": 180
+    },
+    "encounters": {
+      "eliteSpawnedAt": null,
+      "eliteDefeatedAt": null,
+      "guardianSpawnedAt": null,
+      "guardianDefeatedAt": null
+    },
+    "stageHistory": [
+      {
+        "id": "trail",
+        "time": 0
+      }
+    ],
+    "phase": "play",
+    "time": 0.305,
+    "kills": 0,
+    "level": 1,
+    "player": {
+      "x": 768,
+      "y": 940,
+      "r": 15,
+      "hp": 100,
+      "maxHp": 100,
+      "level": 1,
+      "xp": 0,
+      "nextXp": 8,
+      "dirX": 0,
+      "dirY": 1,
+      "moving": false,
+      "attackT": -1,
+      "attackPhase": "idle",
+      "attackDirX": 0,
+      "attackDirY": -1,
+      "attackId": 0,
+      "attackCooldown": 0,
+      "pulseT": 0.3879999999999999,
+      "pulseCooldown": 7.838,
+      "invuln": 0.995000000000001,
+      "hurtT": 0,
+      "speed": 188,
+      "walkT": 0
+    },
+    "bossSpawned": false,
+    "boss": null,
+    "levelChoices": [],
+    "upgradeTitle": "",
+    "upgradeSource": null,
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0,
+      "pulse": 7.838,
+      "pulseMax": 8
+    },
+    "notice": {
+      "text": "左侧拖动走位，靠近敌人自动出剑",
+      "t": 0.305,
+      "duration": 6
+    },
+    "result": null,
+    "seed": 15734582,
+    "rngState": 15734582,
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "damage": 2,
+      "interval": 1.05,
+      "range": 106,
+      "pulseDamage": 3,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "armor": 0,
+      "regen": 0,
+      "magnet": 124
+    },
+    "chestSpawned": false,
+    "enemies": [],
+    "projectiles": [],
+    "drops": [],
+    "effects": [
+      {
+        "id": 1,
+        "type": "pulse",
+        "x": 768,
+        "y": 940,
+        "r": 188,
+        "t": 0.162,
+        "duration": 1.35,
+        "sounded": true
+      }
+    ],
+    "numbers": [],
+    "obstacles": [
+      {
+        "x": 430,
+        "y": 480,
+        "r": 23
+      },
+      {
+        "x": 800,
+        "y": 470,
+        "r": 23
+      },
+      {
+        "x": 1240,
+        "y": 460,
+        "r": 23
+      },
+      {
+        "x": 1120,
+        "y": 680,
+        "r": 23
+      },
+      {
+        "x": 465,
+        "y": 800,
+        "r": 23
+      },
+      {
+        "x": 1055,
+        "y": 1000,
+        "r": 23
+      },
+      {
+        "x": 520,
+        "y": 1195,
+        "r": 23
+      },
+      {
+        "x": 1130,
+        "y": 1380,
+        "r": 23
+      },
+      {
+        "x": 265,
+        "y": 1355,
+        "r": 23
+      },
+      {
+        "x": 275,
+        "y": 390,
+        "r": 23
+      },
+      {
+        "x": 1395,
+        "y": 1080,
+        "r": 23
+      },
+      {
+        "x": 1385,
+        "y": 740,
+        "r": 23
+      },
+      {
+        "x": 631,
+        "y": 778,
+        "r": 20
+      },
+      {
+        "x": 950,
+        "y": 500,
+        "r": 18
+      },
+      {
+        "x": 357,
+        "y": 1030,
+        "r": 21
+      },
+      {
+        "x": 1095,
+        "y": 1210,
+        "r": 17
+      },
+      {
+        "x": 865,
+        "y": 1190,
+        "r": 17
+      },
+      {
+        "x": 1245,
+        "y": 560,
+        "r": 17
+      },
+      {
+        "x": 1050,
+        "y": 275,
+        "r": 21
+      },
+      {
+        "x": 1480,
+        "y": 80,
+        "r": 200
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.2.5",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 6,
+      "assets": {
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "heroCombat": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 0,
+      "solidOcclusionFrames": 0,
+      "heroRevealFrames": 0,
+      "heroFrames": {
+        "idle-front": 71,
+        "windup-front": 9,
+        "release-front": 4,
+        "attack-front": 1,
+        "followthrough-front": 2
+      },
+      "started": 266,
+      "language": "zh-CN",
+      "runStarted": 11057,
+      "loadedAt": 1019
+    }
+  },
+  "frames": [
+    {
+      "now": 2245,
+      "time": 0.488,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2301,
+      "time": 0.5440000000000002,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2352,
+      "time": 0.5950000000000003,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2405,
+      "time": 0.5950000000000003,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2474,
+      "time": 0.5950000000000003,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2617,
+      "time": 0.14300000000000002,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2680,
+      "time": 0.20600000000000002,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2731,
+      "time": 0.257,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2787,
+      "time": 0.313,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2815,
+      "time": 0.34099999999999997,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2856,
+      "time": 0.38199999999999995,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 2964,
+      "time": 0.48999999999999994,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.10800000000000001,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "windup",
+        "dir": "front",
+        "frameNames": [
+          "windup-front"
+        ],
+        "attackT": 0.10800000000000001,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 3021,
+      "time": 0.547,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.165,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "release",
+        "dir": "front",
+        "frameNames": [
+          "release-front"
+        ],
+        "attackT": 0.165,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 3084,
+      "time": 0.6100000000000002,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.228,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "strike",
+        "dir": "front",
+        "frameNames": [
+          "attack-front"
+        ],
+        "attackT": 0.228,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 3719,
+      "time": 0.7600000000000007,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.378,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "followthrough",
+        "dir": "front",
+        "frameNames": [
+          "followthrough-front"
+        ],
+        "attackT": 0.378,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 3800,
+      "time": 0.8410000000000009,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.459,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "followthrough",
+        "dir": "front",
+        "frameNames": [
+          "followthrough-front"
+        ],
+        "attackT": 0.459,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 3835,
+      "time": 0.876000000000001,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.494,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "recover",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": 0.494,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 3877,
+      "time": 0.9180000000000011,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.5360000000000001,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "recover",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": 0.5360000000000001,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 3945,
+      "time": 0.9860000000000013,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 4009,
+      "time": 1.0500000000000012,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 4593,
+      "time": 1.2000000000000006,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 4691,
+      "time": 1.2980000000000003,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 4743,
+      "time": 1.35,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 4797,
+      "time": 1.35,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 4834,
+      "time": 1.35,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 4949,
+      "time": 0.11500000000000002,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5000,
+      "time": 0.166,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5051,
+      "time": 0.217,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5088,
+      "time": 0.254,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5130,
+      "time": 0.296,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5172,
+      "time": 0.33799999999999997,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5213,
+      "time": 0.37899999999999995,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.041,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "windup",
+        "dir": "front",
+        "frameNames": [
+          "windup-front"
+        ],
+        "attackT": 0.041,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5270,
+      "time": 0.37899999999999995,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.041,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "windup",
+        "dir": "front",
+        "frameNames": [
+          "windup-front"
+        ],
+        "attackT": 0.041,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5391,
+      "time": 0.37899999999999995,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.041,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "windup",
+        "dir": "front",
+        "frameNames": [
+          "windup-front"
+        ],
+        "attackT": 0.041,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5480,
+      "time": 0.37899999999999995,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.041,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "windup",
+        "dir": "front",
+        "frameNames": [
+          "windup-front"
+        ],
+        "attackT": 0.041,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5562,
+      "time": 0.37899999999999995,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.041,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "windup",
+        "dir": "front",
+        "frameNames": [
+          "windup-front"
+        ],
+        "attackT": 0.041,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5906,
+      "time": 0.37899999999999995,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.041,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "windup",
+        "dir": "front",
+        "frameNames": [
+          "windup-front"
+        ],
+        "attackT": 0.041,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 5978,
+      "time": 0.37899999999999995,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.041,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "windup",
+        "dir": "front",
+        "frameNames": [
+          "windup-front"
+        ],
+        "attackT": 0.041,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6123,
+      "time": 0.4689999999999999,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.131,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "windup",
+        "dir": "front",
+        "frameNames": [
+          "windup-front"
+        ],
+        "attackT": 0.131,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6178,
+      "time": 0.524,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.186,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "release",
+        "dir": "front",
+        "frameNames": [
+          "release-front"
+        ],
+        "attackT": 0.186,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6222,
+      "time": 0.524,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.186,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "release",
+        "dir": "front",
+        "frameNames": [
+          "release-front"
+        ],
+        "attackT": 0.186,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6270,
+      "time": 0.524,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": 0.186,
+        "attackId": 1
+      },
+      "hero": {
+        "phase": "release",
+        "dir": "front",
+        "frameNames": [
+          "release-front"
+        ],
+        "attackT": 0.186,
+        "attackId": 1,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6378,
+      "time": 0.10800000000000001,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6431,
+      "time": 0.161,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6491,
+      "time": 0.161,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6526,
+      "time": 0.161,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6660,
+      "time": 0.13400000000000004,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6699,
+      "time": 0.17300000000000004,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6751,
+      "time": 0.22500000000000003,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6854,
+      "time": 0.328,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6935,
+      "time": 0.40900000000000003,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 6993,
+      "time": 0.467,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 7056,
+      "time": 0.5300000000000001,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 7129,
+      "time": 0.6030000000000003,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 7755,
+      "time": 0.7530000000000008,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 7824,
+      "time": 0.822000000000001,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 7901,
+      "time": 0.8990000000000011,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 8103,
+      "time": 1.0490000000000013,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 8216,
+      "time": 1.162000000000001,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 8298,
+      "time": 1.162000000000001,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 8374,
+      "time": 0.07600000000000001,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 8428,
+      "time": 0.13,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 8504,
+      "time": 0.206,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 8586,
+      "time": 0.28800000000000003,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 8657,
+      "time": 0.35900000000000004,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 8719,
+      "time": 0.42100000000000004,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 9406,
+      "time": 0.5710000000000003,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 9526,
+      "time": 0.6910000000000006,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 9724,
+      "time": 0.8410000000000011,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 9794,
+      "time": 0.8410000000000011,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 9863,
+      "time": 0.069,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 9904,
+      "time": 0.11,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 9961,
+      "time": 0.167,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 10015,
+      "time": 0.221,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 10061,
+      "time": 0.267,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 10112,
+      "time": 0.318,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 10569,
+      "time": 0.46799999999999997,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 10659,
+      "time": 0.5580000000000002,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 10893,
+      "time": 0.7080000000000006,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 10986,
+      "time": 0.7080000000000006,
+      "paused": true,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 11077,
+      "time": 0.091,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 11129,
+      "time": 0.143,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 11208,
+      "time": 0.22199999999999998,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 11291,
+      "time": 0.305,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 11381,
+      "time": 0.39499999999999996,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    },
+    {
+      "now": 11982,
+      "time": 0.545,
+      "paused": false,
+      "phase": "play",
+      "player": {
+        "x": 768,
+        "y": 940,
+        "hp": 100,
+        "attackT": -1,
+        "attackId": 0
+      },
+      "hero": {
+        "phase": "idle",
+        "dir": "front",
+        "frameNames": [
+          "idle-front"
+        ],
+        "attackT": -1,
+        "attackId": 0,
+        "footX": 768,
+        "footY": 940,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "kills": 0,
+      "meleeEvents": []
+    }
+  ],
+  "status": "passed",
+  "passed": true,
+  "loadedRuntimeSources": [
+    {
+      "file": "index.html",
+      "url": "http://127.0.0.1:3000/forest-sample/?v=f2-5&seed=15734582",
+      "resourceType": "document",
+      "status": 200,
+      "bytes": 5933,
+      "SHA256": "4c64b4391b79ed3859948b62d5879d065c6b33e7820a0236b8963c7c3a74899a"
+    },
+    {
+      "file": "style.css",
+      "url": "http://127.0.0.1:3000/forest-sample/style.css?v=f1-3",
+      "resourceType": "stylesheet",
+      "status": 200,
+      "bytes": 11560,
+      "SHA256": "13d337ef9fbaecf5c39d36ca90d1cf0a6e20596b1730957915ce7197dc4d0e98"
+    },
+    {
+      "file": "interface.css",
+      "url": "http://127.0.0.1:3000/forest-sample/interface.css?v=f2-5",
+      "resourceType": "stylesheet",
+      "status": 200,
+      "bytes": 12686,
+      "SHA256": "da6c83916b90e577c1a1cd5894b943dfd1e161e9150725a6cf00752f8c659ba0"
+    },
+    {
+      "file": "assets/fonts/ui-serif.woff2",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/fonts/ui-serif.woff2?v=f2",
+      "resourceType": "font",
+      "status": 200,
+      "bytes": 113896,
+      "SHA256": "39acf9903fdc310ef020acea4415d1d0333e5c1e37d21ef91567b27c459e8ec1"
+    },
+    {
+      "file": "main.js",
+      "url": "http://127.0.0.1:3000/forest-sample/main.js?v=f2-5",
+      "resourceType": "script",
+      "status": 200,
+      "bytes": 30718,
+      "SHA256": "2a1852a9ab6059b65f031c5f6383563fa364b631abaac1297c4ea7d2904f4135"
+    },
+    {
+      "file": "assets/fonts/ui-sans.woff2",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/fonts/ui-sans.woff2?v=f2",
+      "resourceType": "font",
+      "status": 200,
+      "bytes": 79896,
+      "SHA256": "2284e7c0f0b6a0688425c4199bd9caf47ac942bf1e0609c795e88fc015d17885"
+    },
+    {
+      "file": "simulation.js",
+      "url": "http://127.0.0.1:3000/forest-sample/simulation.js?v=f2-5",
+      "resourceType": "script",
+      "status": 200,
+      "bytes": 27272,
+      "SHA256": "1551e44b85fd96087b510a831e341dd2cb051f80f1f9fbdc7677f8ee5ebe9c21"
+    },
+    {
+      "file": "joystick.js",
+      "url": "http://127.0.0.1:3000/forest-sample/joystick.js?v=f1-1",
+      "resourceType": "script",
+      "status": 200,
+      "bytes": 3382,
+      "SHA256": "3523dbe30adcbe24b313ab41dcf0ee9d4b98abaaf828aef6815b1a5987dd40da"
+    },
+    {
+      "file": "skill-vfx.js",
+      "url": "http://127.0.0.1:3000/forest-sample/skill-vfx.js?v=f2-5",
+      "resourceType": "script",
+      "status": 200,
+      "bytes": 21384,
+      "SHA256": "e0a0fdc673315c2c7ff3c5a4dabc4d36b3c574e082848f709ac108035abf1b02"
+    },
+    {
+      "file": "combat-render.js",
+      "url": "http://127.0.0.1:3000/forest-sample/combat-render.js?v=f2-5",
+      "resourceType": "script",
+      "status": 200,
+      "bytes": 9788,
+      "SHA256": "5298e84a7f278563befd92a81ed1e0f26b8dd08645e27f6323cf2dd4ce094196"
+    },
+    {
+      "file": "combat-audio.js",
+      "url": "http://127.0.0.1:3000/forest-sample/combat-audio.js?v=f2-5",
+      "resourceType": "script",
+      "status": 200,
+      "bytes": 7535,
+      "SHA256": "d97ad15c509c1424d071c7e056fb6b24c9e37e4ae73739416f58cb123b63db26"
+    },
+    {
+      "file": "assets/skills/frost-f2-4/atlas.json",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+      "resourceType": "fetch",
+      "status": 200,
+      "bytes": 1550,
+      "SHA256": "85f59db7ff80825a6bb4c1c605ffc3c00308927cd924743d1b4105c1912e82a2"
+    },
+    {
+      "file": "assets/props/atlas.json",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/props/atlas.json",
+      "resourceType": "fetch",
+      "status": 200,
+      "bytes": 11013,
+      "SHA256": "60790bc8463b1956a500148e4390c38b096a347f9a215bba3fa34efd1589251a"
+    },
+    {
+      "file": "assets/hero/atlas.json",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/hero/atlas.json",
+      "resourceType": "fetch",
+      "status": 200,
+      "bytes": 5872,
+      "SHA256": "700e5a39b3947157b636fa7bebb6c28a70dee72359f592a74dc8158f9d9b1ea8"
+    },
+    {
+      "file": "assets/enemies/atlas.json",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/enemies/atlas.json",
+      "resourceType": "fetch",
+      "status": 200,
+      "bytes": 7815,
+      "SHA256": "d153237cef8aaa773a8bb2ae85489d347fcd288b618f31af1ab324d615425739"
+    },
+    {
+      "file": "assets/hero/supplement.json",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/hero/supplement.json",
+      "resourceType": "fetch",
+      "status": 200,
+      "bytes": 5091,
+      "SHA256": "54f5cb225bdd025af58cd4db4d8f246d1c379e6f36618177785c84ccc361cb74"
+    },
+    {
+      "file": "assets/hero/combat-f2-5.json",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/hero/combat-f2-5.json",
+      "resourceType": "fetch",
+      "status": 200,
+      "bytes": 3134,
+      "SHA256": "28f138ce383e5772182d2160c898b6a453ffb366492a3be731a3ca213c1ed2e5"
+    },
+    {
+      "file": "assets/enemies/atlas.webp",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/enemies/atlas.webp",
+      "resourceType": "image",
+      "status": 200,
+      "bytes": 416072,
+      "SHA256": "36de754138f093bd3bb1fb1e2cc6d158ff14f5040f76dcd89e6dbeb779ed0272"
+    },
+    {
+      "file": "assets/skills/frost-f2-4/clusters.webp",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+      "resourceType": "image",
+      "status": 200,
+      "bytes": 508270,
+      "SHA256": "2fb6c66f7c1695b1a78c4fe113664d392a08ebad3748a79be489cd21cf2a69f6"
+    },
+    {
+      "file": "assets/skills/frost-f2-4/frost-ground.webp",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp",
+      "resourceType": "image",
+      "status": 200,
+      "bytes": 795376,
+      "SHA256": "39c3ef1273f21ac14a7ad30a05fa4c45473440742c9a73b5e4e52dfd57a6c288"
+    },
+    {
+      "file": "assets/hero/atlas.webp",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/hero/atlas.webp",
+      "resourceType": "image",
+      "status": 200,
+      "bytes": 848750,
+      "SHA256": "5d74d1558f2c56eea00b96aa285ca94229a4e2b6bf5ace40da717332af65b84f"
+    },
+    {
+      "file": "assets/ground/forest-ground.webp",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/ground/forest-ground.webp",
+      "resourceType": "image",
+      "status": 200,
+      "bytes": 1888350,
+      "SHA256": "80f53295610078d8b843402dbabd44d7927f9757522d276acb759d4bebc1bf96"
+    },
+    {
+      "file": "assets/props/atlas.webp",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/props/atlas.webp",
+      "resourceType": "image",
+      "status": 200,
+      "bytes": 1118036,
+      "SHA256": "2baeb1dd89882a8932e7dbd3693db7f00858c40b24d511a4c3d3ce5b3b71f7c1"
+    },
+    {
+      "file": "assets/hero/combat-f2-5.webp",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/hero/combat-f2-5.webp",
+      "resourceType": "image",
+      "status": 200,
+      "bytes": 418790,
+      "SHA256": "61fee9097ec3c2f6d77a70de9071aa922716927cd94c3447ec51916769ab460e"
+    },
+    {
+      "file": "assets/hero/supplement.webp",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/hero/supplement.webp",
+      "resourceType": "image",
+      "status": 200,
+      "bytes": 823162,
+      "SHA256": "592e22a72ac250a4e088bc87faa42d2a252252bde9b46fe1feabfaa9755cd761"
+    }
+  ],
+  "F24SkillNetworkAssets": [
+    {
+      "file": "assets/skills/frost-f2-4/atlas.json",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+      "resourceType": "fetch",
+      "status": 200,
+      "bytes": 1550,
+      "SHA256": "85f59db7ff80825a6bb4c1c605ffc3c00308927cd924743d1b4105c1912e82a2"
+    },
+    {
+      "file": "assets/skills/frost-f2-4/clusters.webp",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+      "resourceType": "image",
+      "status": 200,
+      "bytes": 508270,
+      "SHA256": "2fb6c66f7c1695b1a78c4fe113664d392a08ebad3748a79be489cd21cf2a69f6"
+    },
+    {
+      "file": "assets/skills/frost-f2-4/frost-ground.webp",
+      "url": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp",
+      "resourceType": "image",
+      "status": 200,
+      "bytes": 795376,
+      "SHA256": "39c3ef1273f21ac14a7ad30a05fa4c45473440742c9a73b5e4e52dfd57a6c288"
+    }
+  ],
+  "networkEvidencePolicy": "Actual response bodies are SHA256 hashed. Asset URL query strings and the number of loaded atlas files are recorded rather than asserted. Source commit is an explicit invocation label, not inferred from a cache version string."
+}

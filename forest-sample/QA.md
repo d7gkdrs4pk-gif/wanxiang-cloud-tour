@@ -1,3 +1,17 @@
+# F.2.5 普攻与受击反馈验证
+
+新增8张角色真实动作帧（4方向release/followthrough），配合原windup/attack/idle，统一62像素人物比例、固定脚点；新combat-render.js预缓存白闪蒙版，敌人受击短闪/定向倾斜压缩与倒地碎解。普通近战.14s硬直、15px/.05s分步碰撞推退，major不推/不打断warning；清霜破pulse函数与3项素材逐字保持，普通伤害/范围/CD/.22命中/.56收势和关卡规则保留。音效新combat-audio.js按attackId独立消费挥剑/命中/击杀，接实际masterGain，可录原生WebAudio；未全局停帧/运镜/缩放。仅把通用notice移出人物区域。
+
+独立CPU新契约11/11：时序/唯一命中、失败攻击ID不增、空挥、15px分步碰撞推退、.14硬直/接触伤害/冷却、升级冻结、major警戒中心与延迟、pulse对照、同次攻击多目标/奖励一次与RNG保持。全部明确synthetic边界，contracts.json/脚本。原关卡CPU13再次全过、三组正常输入完整胜利（168.967/182.333/170.5模拟秒、111/118/110击杀、L8/宝箱），sim-checks.json；不冒称浏览器整局。音频调度mock7/7通过，证明独立通道/ID去重/mute与suspend不补响/停止释放，不冒称实听，audio-check.json/脚本。
+
+本地云Chromium CPU Canvas2D390×844 DPR1，正常摇杆预玩≥15秒后连续20秒无pulse近战。存活HP3→1、击杀、运动中攻击、真实升级、空挥无hit及冷却拒绝连按均观察到，正常错误0/失败0；活跃60.002FPS，近战60.003FPS/584帧，P9516.8ms。12次采样到的HP变化逐个关联唯一attackId/enemyId和真实hit/kill音效；首空挥只有一次whoosh，0 hit/kill cue，native-validation.json。命中是.22门槛后的首固定子步（实际.23327–.2334），.56后首帧回idle约.56657–.56673。25项本地/兼容网络资源SHA一致。
+
+真实WebAudio masterGain通过MediaStream录制，不离线添加音效；片前capture-only校准音与DOM色条用于对齐两条实际编码流，校准段在正式20秒外，量化误差≤一视频帧40ms。音画校准纠正约203ms host估计偏差，实际游戏音轨RMS .00337，local-av-sync.json。影像原速，不改变游戏时钟/HP/位置；本地自然存活帧在树冠下，最终展示改用原生摇杆到开阔路面，不改相机。
+
+空挥6帧是正常入口真实按键，仅临时隐藏notice便于动作诊断，现有pause API冻结真实时刻，未赋值攻击时钟；新旧镜头/脚点/62px比例/390×844画幅一致。WebKit兼容5项通过，webkit-compat.json。独立受击时序夹具显式编辑固定HP6敌人和初始状态、遮血条，native按剑/真实时钟在.22门槛后子步HP6→4；synthetic-hit-fixture.json，不是自然实玩/FPS/真机。最初夹具把绝对simTime误要求恰.22，已修正测试为实际攻击起点+.22至一个固定子步上界，未修改runtime。
+
+以下F.2.4及更早数据和录像为历史，不作为本轮性能。
+
 # F.2.4 参考冰爆的素材重绘验证
 
 使用6种新原创ImageGen冰簇、独立霜裂地面，实时组成8簇前后错落的冰爆。新增冰蓝贴地冷光；保留固定地根生长、当前人物留空和危险圈最上层。新增atlas.json/2张WebP，21运行文件，连续alpha保留。main入场await特效ready并按6步更新进度，finally清除载入计时器。

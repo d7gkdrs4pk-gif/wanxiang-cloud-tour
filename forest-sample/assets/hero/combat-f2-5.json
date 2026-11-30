@@ -1,0 +1,190 @@
+{
+  "version": "F.2.5",
+  "image": "combat-f2-5.webp",
+  "size": [
+    1774,
+    887
+  ],
+  "referenceHeight": 396,
+  "recommendedBodyHeightCSS": 62,
+  "scaling": "One common scale=62/396; preserve pose silhouette height differences. Do not normalize each pose.",
+  "frames": [
+    {
+      "name": "release-front",
+      "action": "release",
+      "direction": "front",
+      "rect": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "anchor": [
+        222.0,
+        420
+      ],
+      "alphaBounds": [
+        49,
+        36,
+        319,
+        390
+      ],
+      "sourceHeight": 390
+    },
+    {
+      "name": "release-back",
+      "action": "release",
+      "direction": "back",
+      "rect": [
+        444,
+        0,
+        443,
+        444
+      ],
+      "anchor": [
+        221.5,
+        420
+      ],
+      "alphaBounds": [
+        79,
+        41,
+        322,
+        381
+      ],
+      "sourceHeight": 381
+    },
+    {
+      "name": "release-left",
+      "action": "release",
+      "direction": "left",
+      "rect": [
+        887,
+        0,
+        443,
+        444
+      ],
+      "anchor": [
+        221.5,
+        420
+      ],
+      "alphaBounds": [
+        29,
+        37,
+        344,
+        385
+      ],
+      "sourceHeight": 385
+    },
+    {
+      "name": "release-right",
+      "action": "release",
+      "direction": "right",
+      "rect": [
+        1330,
+        0,
+        444,
+        444
+      ],
+      "anchor": [
+        222.0,
+        420
+      ],
+      "alphaBounds": [
+        92,
+        40,
+        329,
+        385
+      ],
+      "sourceHeight": 385
+    },
+    {
+      "name": "followthrough-front",
+      "action": "followthrough",
+      "direction": "front",
+      "rect": [
+        0,
+        444,
+        444,
+        443
+      ],
+      "anchor": [
+        222.0,
+        420
+      ],
+      "alphaBounds": [
+        51,
+        39,
+        305,
+        386
+      ],
+      "sourceHeight": 386
+    },
+    {
+      "name": "followthrough-back",
+      "action": "followthrough",
+      "direction": "back",
+      "rect": [
+        444,
+        444,
+        443,
+        443
+      ],
+      "anchor": [
+        221.5,
+        420
+      ],
+      "alphaBounds": [
+        85,
+        40,
+        306,
+        381
+      ],
+      "sourceHeight": 381
+    },
+    {
+      "name": "followthrough-left",
+      "action": "followthrough",
+      "direction": "left",
+      "rect": [
+        887,
+        444,
+        443,
+        443
+      ],
+      "anchor": [
+        221.5,
+        420
+      ],
+      "alphaBounds": [
+        93,
+        38,
+        282,
+        384
+      ],
+      "sourceHeight": 384
+    },
+    {
+      "name": "followthrough-right",
+      "action": "followthrough",
+      "direction": "right",
+      "rect": [
+        1330,
+        444,
+        444,
+        443
+      ],
+      "anchor": [
+        222.0,
+        420
+      ],
+      "alphaBounds": [
+        65,
+        37,
+        271,
+        389
+      ],
+      "sourceHeight": 389
+    }
+  ],
+  "source": "Original ImageGen animation continuation using the approved hero atlas/supplement as identity references, 2026-11-30."
+}

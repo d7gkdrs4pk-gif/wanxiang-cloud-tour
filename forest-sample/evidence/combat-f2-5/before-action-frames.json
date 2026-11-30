@@ -1,0 +1,1999 @@
+{
+  "method": "One native empty sword-button tap from normal entry. Existing pause/resume freezes actual times for stills; no effect/player/HP/time injection",
+  "sourceCommit": "a3cc2f2",
+  "version": "雾林试炼 F.2.4",
+  "baselineSourceReplay": "/workspace/qa-forest/combat-f2-5/baseline/code",
+  "viewport": [
+    390,
+    844
+  ],
+  "DPR": 1,
+  "sameCameraPlayerRatio": true,
+  "nativeTouch": true,
+  "noGameplayStateInjection": true,
+  "performanceMeasurement": false,
+  "noticeHiddenForActionDiagnosis": true,
+  "emptySwingHasNoImpact": true,
+  "frames": [
+    {
+      "name": "windup",
+      "targetT": 0.03,
+      "actualAttackT": 0.049999999999999996,
+      "state": {
+        "version": "雾林试炼 F.2.4",
+        "ready": true,
+        "paused": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 1,
+        "zoom": 1,
+        "joystick": {
+          "active": false,
+          "backend": null,
+          "id": null,
+          "x": 0,
+          "y": 0
+        },
+        "vfx": {
+          "draws": {
+            "slash": 4,
+            "pulse": 0,
+            "impact": 0
+          },
+          "phases": {
+            "slash:gather": 4
+          },
+          "maxParticlesPerEvent": 8,
+          "cachedStamps": 4,
+          "externalAtlasImages": 2,
+          "cachedImages": 6,
+          "groundAuraStamps": 1,
+          "sourceFrameCount": 6,
+          "primaryIceChunks": 0,
+          "primarySpikes": 0,
+          "clusterCount": 8,
+          "groundAnchored": true,
+          "rootChips": 0,
+          "mistPuffs": 10,
+          "secondaryFragments": 8,
+          "orbitingSwords": 0,
+          "dynamicPlayerCutout": true,
+          "fullscreenFlash": false,
+          "cameraShake": false,
+          "effectVersion": "F.2.4",
+          "atlasReady": true,
+          "sourcePaths": {
+            "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+            "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+            "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+          },
+          "atlasDimensions": {
+            "clusters": [
+              1536,
+              1024
+            ],
+            "ground": [
+              1254,
+              1254
+            ]
+          },
+          "lastPulseGeometry": null
+        },
+        "camera": {
+          "x": 768,
+          "y": 940
+        },
+        "chapter": {
+          "id": "forest-1",
+          "title": "雾林初试",
+          "stageId": "trail",
+          "stageTitle": "入林试锋",
+          "stageIndex": 0,
+          "totalStages": 5,
+          "stageProgress": 0.025000000000000012,
+          "objective": "沿古径前行 · 斩妖凝聚灵光",
+          "eliteSpawned": false,
+          "eliteDefeated": false,
+          "bossSpawned": false,
+          "elapsed": 0.7500000000000003,
+          "targetDuration": 180
+        },
+        "encounters": {
+          "eliteSpawnedAt": null,
+          "eliteDefeatedAt": null,
+          "guardianSpawnedAt": null,
+          "guardianDefeatedAt": null
+        },
+        "stageHistory": [
+          {
+            "id": "trail",
+            "time": 0
+          }
+        ],
+        "phase": "play",
+        "time": 0.7500000000000003,
+        "kills": 0,
+        "level": 1,
+        "player": {
+          "x": 768,
+          "y": 940,
+          "r": 15,
+          "hp": 100,
+          "maxHp": 100,
+          "level": 1,
+          "xp": 0,
+          "nextXp": 8,
+          "dirX": 0,
+          "dirY": 1,
+          "moving": false,
+          "attackT": 0.049999999999999996,
+          "attackPhase": "windup",
+          "attackDirX": 0,
+          "attackDirY": 1,
+          "attackCooldown": 1.0000000000000002,
+          "pulseT": 0,
+          "pulseCooldown": 0,
+          "invuln": 0.5500000000000006,
+          "hurtT": 0,
+          "speed": 188,
+          "walkT": 0
+        },
+        "bossSpawned": false,
+        "boss": null,
+        "levelChoices": [],
+        "upgradeTitle": "",
+        "upgradeSource": null,
+        "chestOpened": false,
+        "cooldowns": {
+          "attack": 1.0000000000000002,
+          "pulse": 0,
+          "pulseMax": 8
+        },
+        "notice": {
+          "text": "左侧拖动走位，靠近敌人自动出剑",
+          "t": 0.7500000000000003,
+          "duration": 6
+        },
+        "result": null,
+        "seed": 15734582,
+        "rngState": 15734582,
+        "world": {
+          "width": 1536,
+          "height": 1536
+        },
+        "stats": {
+          "damage": 2,
+          "interval": 1.05,
+          "range": 106,
+          "pulseDamage": 3,
+          "pulseRadius": 188,
+          "pulseInterval": 8,
+          "armor": 0,
+          "regen": 0,
+          "magnet": 124
+        },
+        "chestSpawned": false,
+        "enemies": [],
+        "projectiles": [],
+        "drops": [],
+        "effects": [
+          {
+            "id": 1,
+            "type": "slash",
+            "x": 768,
+            "y": 940,
+            "r": 106,
+            "t": 0.049999999999999996,
+            "duration": 0.56,
+            "dirX": 0,
+            "dirY": 1,
+            "angle": 1.5707963267948966,
+            "followPlayer": true
+          }
+        ],
+        "numbers": [],
+        "obstacles": [
+          {
+            "x": 430,
+            "y": 480,
+            "r": 23
+          },
+          {
+            "x": 800,
+            "y": 470,
+            "r": 23
+          },
+          {
+            "x": 1240,
+            "y": 460,
+            "r": 23
+          },
+          {
+            "x": 1120,
+            "y": 680,
+            "r": 23
+          },
+          {
+            "x": 465,
+            "y": 800,
+            "r": 23
+          },
+          {
+            "x": 1055,
+            "y": 1000,
+            "r": 23
+          },
+          {
+            "x": 520,
+            "y": 1195,
+            "r": 23
+          },
+          {
+            "x": 1130,
+            "y": 1380,
+            "r": 23
+          },
+          {
+            "x": 265,
+            "y": 1355,
+            "r": 23
+          },
+          {
+            "x": 275,
+            "y": 390,
+            "r": 23
+          },
+          {
+            "x": 1395,
+            "y": 1080,
+            "r": 23
+          },
+          {
+            "x": 1385,
+            "y": 740,
+            "r": 23
+          },
+          {
+            "x": 631,
+            "y": 778,
+            "r": 20
+          },
+          {
+            "x": 950,
+            "y": 500,
+            "r": 18
+          },
+          {
+            "x": 357,
+            "y": 1030,
+            "r": 21
+          },
+          {
+            "x": 1095,
+            "y": 1210,
+            "r": 17
+          },
+          {
+            "x": 865,
+            "y": 1190,
+            "r": 17
+          },
+          {
+            "x": 1245,
+            "y": 560,
+            "r": 17
+          },
+          {
+            "x": 1050,
+            "y": 275,
+            "r": 21
+          },
+          {
+            "x": 1480,
+            "y": 80,
+            "r": 200
+          }
+        ],
+        "telemetry": {
+          "version": "雾林试炼 F.2.4",
+          "ready": true,
+          "errors": [],
+          "inputEvents": 1,
+          "assets": {
+            "hero": {
+              "width": 1448,
+              "height": 1086,
+              "frames": 12
+            },
+            "enemies": {
+              "width": 1024,
+              "height": 512,
+              "frames": 8
+            },
+            "heroExtra": {
+              "width": 1776,
+              "height": 888,
+              "frames": 8
+            },
+            "props": {
+              "width": 1774,
+              "height": 887,
+              "frames": 8
+            },
+            "ground": {
+              "width": 1254,
+              "height": 1254
+            }
+          },
+          "frames": null,
+          "occlusionFrames": 0,
+          "solidOcclusionFrames": 0,
+          "heroRevealFrames": 0,
+          "heroFrames": {
+            "idle-front": 38,
+            "windup-front": 4
+          },
+          "started": 159,
+          "language": "zh-CN",
+          "runStarted": 999.5,
+          "loadedAt": 1000.1999999999534
+        }
+      }
+    },
+    {
+      "name": "release",
+      "targetT": 0.145,
+      "actualAttackT": 0.1593000000000466,
+      "state": {
+        "version": "雾林试炼 F.2.4",
+        "ready": true,
+        "paused": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 1,
+        "zoom": 1,
+        "joystick": {
+          "active": false,
+          "backend": null,
+          "id": null,
+          "x": 0,
+          "y": 0
+        },
+        "vfx": {
+          "draws": {
+            "slash": 22,
+            "pulse": 0,
+            "impact": 0
+          },
+          "phases": {
+            "slash:gather": 21,
+            "slash:sweep": 1
+          },
+          "maxParticlesPerEvent": 8,
+          "cachedStamps": 4,
+          "externalAtlasImages": 2,
+          "cachedImages": 6,
+          "groundAuraStamps": 1,
+          "sourceFrameCount": 6,
+          "primaryIceChunks": 0,
+          "primarySpikes": 0,
+          "clusterCount": 8,
+          "groundAnchored": true,
+          "rootChips": 0,
+          "mistPuffs": 10,
+          "secondaryFragments": 8,
+          "orbitingSwords": 0,
+          "dynamicPlayerCutout": true,
+          "fullscreenFlash": false,
+          "cameraShake": false,
+          "effectVersion": "F.2.4",
+          "atlasReady": true,
+          "sourcePaths": {
+            "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+            "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+            "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+          },
+          "atlasDimensions": {
+            "clusters": [
+              1536,
+              1024
+            ],
+            "ground": [
+              1254,
+              1254
+            ]
+          },
+          "lastPulseGeometry": null
+        },
+        "camera": {
+          "x": 768,
+          "y": 940
+        },
+        "chapter": {
+          "id": "forest-1",
+          "title": "雾林初试",
+          "stageId": "trail",
+          "stageTitle": "入林试锋",
+          "stageIndex": 0,
+          "totalStages": 5,
+          "stageProgress": 0.028643333333334905,
+          "objective": "沿古径前行 · 斩妖凝聚灵光",
+          "eliteSpawned": false,
+          "eliteDefeated": false,
+          "bossSpawned": false,
+          "elapsed": 0.8593000000000471,
+          "targetDuration": 180
+        },
+        "encounters": {
+          "eliteSpawnedAt": null,
+          "eliteDefeatedAt": null,
+          "guardianSpawnedAt": null,
+          "guardianDefeatedAt": null
+        },
+        "stageHistory": [
+          {
+            "id": "trail",
+            "time": 0
+          }
+        ],
+        "phase": "play",
+        "time": 0.8593000000000471,
+        "kills": 0,
+        "level": 1,
+        "player": {
+          "x": 768,
+          "y": 940,
+          "r": 15,
+          "hp": 100,
+          "maxHp": 100,
+          "level": 1,
+          "xp": 0,
+          "nextXp": 8,
+          "dirX": 0,
+          "dirY": 1,
+          "moving": false,
+          "attackT": 0.1593000000000466,
+          "attackPhase": "sweep",
+          "attackDirX": 0,
+          "attackDirY": 1,
+          "attackCooldown": 0.8906999999999534,
+          "pulseT": 0,
+          "pulseCooldown": 0,
+          "invuln": 0.4406999999999541,
+          "hurtT": 0,
+          "speed": 188,
+          "walkT": 0
+        },
+        "bossSpawned": false,
+        "boss": null,
+        "levelChoices": [],
+        "upgradeTitle": "",
+        "upgradeSource": null,
+        "chestOpened": false,
+        "cooldowns": {
+          "attack": 0.8906999999999534,
+          "pulse": 0,
+          "pulseMax": 8
+        },
+        "notice": {
+          "text": "左侧拖动走位，靠近敌人自动出剑",
+          "t": 0.8593000000000471,
+          "duration": 6
+        },
+        "result": null,
+        "seed": 15734582,
+        "rngState": 15734582,
+        "world": {
+          "width": 1536,
+          "height": 1536
+        },
+        "stats": {
+          "damage": 2,
+          "interval": 1.05,
+          "range": 106,
+          "pulseDamage": 3,
+          "pulseRadius": 188,
+          "pulseInterval": 8,
+          "armor": 0,
+          "regen": 0,
+          "magnet": 124
+        },
+        "chestSpawned": false,
+        "enemies": [],
+        "projectiles": [],
+        "drops": [],
+        "effects": [
+          {
+            "id": 1,
+            "type": "slash",
+            "x": 768,
+            "y": 940,
+            "r": 106,
+            "t": 0.1593000000000466,
+            "duration": 0.56,
+            "dirX": 0,
+            "dirY": 1,
+            "angle": 1.5707963267948966,
+            "followPlayer": true,
+            "sounded": true
+          }
+        ],
+        "numbers": [],
+        "obstacles": [
+          {
+            "x": 430,
+            "y": 480,
+            "r": 23
+          },
+          {
+            "x": 800,
+            "y": 470,
+            "r": 23
+          },
+          {
+            "x": 1240,
+            "y": 460,
+            "r": 23
+          },
+          {
+            "x": 1120,
+            "y": 680,
+            "r": 23
+          },
+          {
+            "x": 465,
+            "y": 800,
+            "r": 23
+          },
+          {
+            "x": 1055,
+            "y": 1000,
+            "r": 23
+          },
+          {
+            "x": 520,
+            "y": 1195,
+            "r": 23
+          },
+          {
+            "x": 1130,
+            "y": 1380,
+            "r": 23
+          },
+          {
+            "x": 265,
+            "y": 1355,
+            "r": 23
+          },
+          {
+            "x": 275,
+            "y": 390,
+            "r": 23
+          },
+          {
+            "x": 1395,
+            "y": 1080,
+            "r": 23
+          },
+          {
+            "x": 1385,
+            "y": 740,
+            "r": 23
+          },
+          {
+            "x": 631,
+            "y": 778,
+            "r": 20
+          },
+          {
+            "x": 950,
+            "y": 500,
+            "r": 18
+          },
+          {
+            "x": 357,
+            "y": 1030,
+            "r": 21
+          },
+          {
+            "x": 1095,
+            "y": 1210,
+            "r": 17
+          },
+          {
+            "x": 865,
+            "y": 1190,
+            "r": 17
+          },
+          {
+            "x": 1245,
+            "y": 560,
+            "r": 17
+          },
+          {
+            "x": 1050,
+            "y": 275,
+            "r": 21
+          },
+          {
+            "x": 1480,
+            "y": 80,
+            "r": 200
+          }
+        ],
+        "telemetry": {
+          "version": "雾林试炼 F.2.4",
+          "ready": true,
+          "errors": [],
+          "inputEvents": 1,
+          "assets": {
+            "hero": {
+              "width": 1448,
+              "height": 1086,
+              "frames": 12
+            },
+            "enemies": {
+              "width": 1024,
+              "height": 512,
+              "frames": 8
+            },
+            "heroExtra": {
+              "width": 1776,
+              "height": 888,
+              "frames": 8
+            },
+            "props": {
+              "width": 1774,
+              "height": 887,
+              "frames": 8
+            },
+            "ground": {
+              "width": 1254,
+              "height": 1254
+            }
+          },
+          "frames": null,
+          "occlusionFrames": 0,
+          "solidOcclusionFrames": 0,
+          "heroRevealFrames": 0,
+          "heroFrames": {
+            "idle-front": 38,
+            "windup-front": 21,
+            "attack-front": 1
+          },
+          "started": 159,
+          "language": "zh-CN",
+          "runStarted": 999.5,
+          "loadedAt": 1000.1999999999534
+        }
+      }
+    },
+    {
+      "name": "before-hit",
+      "targetT": 0.19,
+      "actualAttackT": 0.19510000000013958,
+      "state": {
+        "version": "雾林试炼 F.2.4",
+        "ready": true,
+        "paused": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 1,
+        "zoom": 1,
+        "joystick": {
+          "active": false,
+          "backend": null,
+          "id": null,
+          "x": 0,
+          "y": 0
+        },
+        "vfx": {
+          "draws": {
+            "slash": 35,
+            "pulse": 0,
+            "impact": 0
+          },
+          "phases": {
+            "slash:gather": 21,
+            "slash:sweep": 14
+          },
+          "maxParticlesPerEvent": 8,
+          "cachedStamps": 4,
+          "externalAtlasImages": 2,
+          "cachedImages": 6,
+          "groundAuraStamps": 1,
+          "sourceFrameCount": 6,
+          "primaryIceChunks": 0,
+          "primarySpikes": 0,
+          "clusterCount": 8,
+          "groundAnchored": true,
+          "rootChips": 0,
+          "mistPuffs": 10,
+          "secondaryFragments": 8,
+          "orbitingSwords": 0,
+          "dynamicPlayerCutout": true,
+          "fullscreenFlash": false,
+          "cameraShake": false,
+          "effectVersion": "F.2.4",
+          "atlasReady": true,
+          "sourcePaths": {
+            "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+            "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+            "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+          },
+          "atlasDimensions": {
+            "clusters": [
+              1536,
+              1024
+            ],
+            "ground": [
+              1254,
+              1254
+            ]
+          },
+          "lastPulseGeometry": null
+        },
+        "camera": {
+          "x": 768,
+          "y": 940
+        },
+        "chapter": {
+          "id": "forest-1",
+          "title": "雾林初试",
+          "stageId": "trail",
+          "stageTitle": "入林试锋",
+          "stageIndex": 0,
+          "totalStages": 5,
+          "stageProgress": 0.029836666666671337,
+          "objective": "沿古径前行 · 斩妖凝聚灵光",
+          "eliteSpawned": false,
+          "eliteDefeated": false,
+          "bossSpawned": false,
+          "elapsed": 0.8951000000001401,
+          "targetDuration": 180
+        },
+        "encounters": {
+          "eliteSpawnedAt": null,
+          "eliteDefeatedAt": null,
+          "guardianSpawnedAt": null,
+          "guardianDefeatedAt": null
+        },
+        "stageHistory": [
+          {
+            "id": "trail",
+            "time": 0
+          }
+        ],
+        "phase": "play",
+        "time": 0.8951000000001401,
+        "kills": 0,
+        "level": 1,
+        "player": {
+          "x": 768,
+          "y": 940,
+          "r": 15,
+          "hp": 100,
+          "maxHp": 100,
+          "level": 1,
+          "xp": 0,
+          "nextXp": 8,
+          "dirX": 0,
+          "dirY": 1,
+          "moving": false,
+          "attackT": 0.19510000000013958,
+          "attackPhase": "sweep",
+          "attackDirX": 0,
+          "attackDirY": 1,
+          "attackCooldown": 0.8548999999998604,
+          "pulseT": 0,
+          "pulseCooldown": 0,
+          "invuln": 0.40489999999986115,
+          "hurtT": 0,
+          "speed": 188,
+          "walkT": 0
+        },
+        "bossSpawned": false,
+        "boss": null,
+        "levelChoices": [],
+        "upgradeTitle": "",
+        "upgradeSource": null,
+        "chestOpened": false,
+        "cooldowns": {
+          "attack": 0.8548999999998604,
+          "pulse": 0,
+          "pulseMax": 8
+        },
+        "notice": {
+          "text": "左侧拖动走位，靠近敌人自动出剑",
+          "t": 0.8951000000001401,
+          "duration": 6
+        },
+        "result": null,
+        "seed": 15734582,
+        "rngState": 15734582,
+        "world": {
+          "width": 1536,
+          "height": 1536
+        },
+        "stats": {
+          "damage": 2,
+          "interval": 1.05,
+          "range": 106,
+          "pulseDamage": 3,
+          "pulseRadius": 188,
+          "pulseInterval": 8,
+          "armor": 0,
+          "regen": 0,
+          "magnet": 124
+        },
+        "chestSpawned": false,
+        "enemies": [],
+        "projectiles": [],
+        "drops": [],
+        "effects": [
+          {
+            "id": 1,
+            "type": "slash",
+            "x": 768,
+            "y": 940,
+            "r": 106,
+            "t": 0.19510000000013958,
+            "duration": 0.56,
+            "dirX": 0,
+            "dirY": 1,
+            "angle": 1.5707963267948966,
+            "followPlayer": true,
+            "sounded": true
+          }
+        ],
+        "numbers": [],
+        "obstacles": [
+          {
+            "x": 430,
+            "y": 480,
+            "r": 23
+          },
+          {
+            "x": 800,
+            "y": 470,
+            "r": 23
+          },
+          {
+            "x": 1240,
+            "y": 460,
+            "r": 23
+          },
+          {
+            "x": 1120,
+            "y": 680,
+            "r": 23
+          },
+          {
+            "x": 465,
+            "y": 800,
+            "r": 23
+          },
+          {
+            "x": 1055,
+            "y": 1000,
+            "r": 23
+          },
+          {
+            "x": 520,
+            "y": 1195,
+            "r": 23
+          },
+          {
+            "x": 1130,
+            "y": 1380,
+            "r": 23
+          },
+          {
+            "x": 265,
+            "y": 1355,
+            "r": 23
+          },
+          {
+            "x": 275,
+            "y": 390,
+            "r": 23
+          },
+          {
+            "x": 1395,
+            "y": 1080,
+            "r": 23
+          },
+          {
+            "x": 1385,
+            "y": 740,
+            "r": 23
+          },
+          {
+            "x": 631,
+            "y": 778,
+            "r": 20
+          },
+          {
+            "x": 950,
+            "y": 500,
+            "r": 18
+          },
+          {
+            "x": 357,
+            "y": 1030,
+            "r": 21
+          },
+          {
+            "x": 1095,
+            "y": 1210,
+            "r": 17
+          },
+          {
+            "x": 865,
+            "y": 1190,
+            "r": 17
+          },
+          {
+            "x": 1245,
+            "y": 560,
+            "r": 17
+          },
+          {
+            "x": 1050,
+            "y": 275,
+            "r": 21
+          },
+          {
+            "x": 1480,
+            "y": 80,
+            "r": 200
+          }
+        ],
+        "telemetry": {
+          "version": "雾林试炼 F.2.4",
+          "ready": true,
+          "errors": [],
+          "inputEvents": 1,
+          "assets": {
+            "hero": {
+              "width": 1448,
+              "height": 1086,
+              "frames": 12
+            },
+            "enemies": {
+              "width": 1024,
+              "height": 512,
+              "frames": 8
+            },
+            "heroExtra": {
+              "width": 1776,
+              "height": 888,
+              "frames": 8
+            },
+            "props": {
+              "width": 1774,
+              "height": 887,
+              "frames": 8
+            },
+            "ground": {
+              "width": 1254,
+              "height": 1254
+            }
+          },
+          "frames": null,
+          "occlusionFrames": 0,
+          "solidOcclusionFrames": 0,
+          "heroRevealFrames": 0,
+          "heroFrames": {
+            "idle-front": 38,
+            "windup-front": 21,
+            "attack-front": 14
+          },
+          "started": 159,
+          "language": "zh-CN",
+          "runStarted": 999.5,
+          "loadedAt": 1000.1999999999534
+        }
+      }
+    },
+    {
+      "name": "after-hit",
+      "targetT": 0.245,
+      "actualAttackT": 0.2459000000002794,
+      "state": {
+        "version": "雾林试炼 F.2.4",
+        "ready": true,
+        "paused": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 1,
+        "zoom": 1,
+        "joystick": {
+          "active": false,
+          "backend": null,
+          "id": null,
+          "x": 0,
+          "y": 0
+        },
+        "vfx": {
+          "draws": {
+            "slash": 48,
+            "pulse": 0,
+            "impact": 0
+          },
+          "phases": {
+            "slash:gather": 21,
+            "slash:sweep": 27
+          },
+          "maxParticlesPerEvent": 8,
+          "cachedStamps": 4,
+          "externalAtlasImages": 2,
+          "cachedImages": 6,
+          "groundAuraStamps": 1,
+          "sourceFrameCount": 6,
+          "primaryIceChunks": 0,
+          "primarySpikes": 0,
+          "clusterCount": 8,
+          "groundAnchored": true,
+          "rootChips": 0,
+          "mistPuffs": 10,
+          "secondaryFragments": 8,
+          "orbitingSwords": 0,
+          "dynamicPlayerCutout": true,
+          "fullscreenFlash": false,
+          "cameraShake": false,
+          "effectVersion": "F.2.4",
+          "atlasReady": true,
+          "sourcePaths": {
+            "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+            "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+            "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+          },
+          "atlasDimensions": {
+            "clusters": [
+              1536,
+              1024
+            ],
+            "ground": [
+              1254,
+              1254
+            ]
+          },
+          "lastPulseGeometry": null
+        },
+        "camera": {
+          "x": 768,
+          "y": 940
+        },
+        "chapter": {
+          "id": "forest-1",
+          "title": "雾林初试",
+          "stageId": "trail",
+          "stageTitle": "入林试锋",
+          "stageIndex": 0,
+          "totalStages": 5,
+          "stageProgress": 0.031530000000009335,
+          "objective": "沿古径前行 · 斩妖凝聚灵光",
+          "eliteSpawned": false,
+          "eliteDefeated": false,
+          "bossSpawned": false,
+          "elapsed": 0.94590000000028,
+          "targetDuration": 180
+        },
+        "encounters": {
+          "eliteSpawnedAt": null,
+          "eliteDefeatedAt": null,
+          "guardianSpawnedAt": null,
+          "guardianDefeatedAt": null
+        },
+        "stageHistory": [
+          {
+            "id": "trail",
+            "time": 0
+          }
+        ],
+        "phase": "play",
+        "time": 0.94590000000028,
+        "kills": 0,
+        "level": 1,
+        "player": {
+          "x": 768,
+          "y": 940,
+          "r": 15,
+          "hp": 100,
+          "maxHp": 100,
+          "level": 1,
+          "xp": 0,
+          "nextXp": 8,
+          "dirX": 0,
+          "dirY": 1,
+          "moving": false,
+          "attackT": 0.2459000000002794,
+          "attackPhase": "sweep",
+          "attackDirX": 0,
+          "attackDirY": 1,
+          "attackCooldown": 0.8040999999997205,
+          "pulseT": 0,
+          "pulseCooldown": 0,
+          "invuln": 0.35409999999972136,
+          "hurtT": 0,
+          "speed": 188,
+          "walkT": 0
+        },
+        "bossSpawned": false,
+        "boss": null,
+        "levelChoices": [],
+        "upgradeTitle": "",
+        "upgradeSource": null,
+        "chestOpened": false,
+        "cooldowns": {
+          "attack": 0.8040999999997205,
+          "pulse": 0,
+          "pulseMax": 8
+        },
+        "notice": {
+          "text": "左侧拖动走位，靠近敌人自动出剑",
+          "t": 0.94590000000028,
+          "duration": 6
+        },
+        "result": null,
+        "seed": 15734582,
+        "rngState": 15734582,
+        "world": {
+          "width": 1536,
+          "height": 1536
+        },
+        "stats": {
+          "damage": 2,
+          "interval": 1.05,
+          "range": 106,
+          "pulseDamage": 3,
+          "pulseRadius": 188,
+          "pulseInterval": 8,
+          "armor": 0,
+          "regen": 0,
+          "magnet": 124
+        },
+        "chestSpawned": false,
+        "enemies": [],
+        "projectiles": [],
+        "drops": [],
+        "effects": [
+          {
+            "id": 1,
+            "type": "slash",
+            "x": 768,
+            "y": 940,
+            "r": 106,
+            "t": 0.2459000000002794,
+            "duration": 0.56,
+            "dirX": 0,
+            "dirY": 1,
+            "angle": 1.5707963267948966,
+            "followPlayer": true,
+            "sounded": true
+          }
+        ],
+        "numbers": [],
+        "obstacles": [
+          {
+            "x": 430,
+            "y": 480,
+            "r": 23
+          },
+          {
+            "x": 800,
+            "y": 470,
+            "r": 23
+          },
+          {
+            "x": 1240,
+            "y": 460,
+            "r": 23
+          },
+          {
+            "x": 1120,
+            "y": 680,
+            "r": 23
+          },
+          {
+            "x": 465,
+            "y": 800,
+            "r": 23
+          },
+          {
+            "x": 1055,
+            "y": 1000,
+            "r": 23
+          },
+          {
+            "x": 520,
+            "y": 1195,
+            "r": 23
+          },
+          {
+            "x": 1130,
+            "y": 1380,
+            "r": 23
+          },
+          {
+            "x": 265,
+            "y": 1355,
+            "r": 23
+          },
+          {
+            "x": 275,
+            "y": 390,
+            "r": 23
+          },
+          {
+            "x": 1395,
+            "y": 1080,
+            "r": 23
+          },
+          {
+            "x": 1385,
+            "y": 740,
+            "r": 23
+          },
+          {
+            "x": 631,
+            "y": 778,
+            "r": 20
+          },
+          {
+            "x": 950,
+            "y": 500,
+            "r": 18
+          },
+          {
+            "x": 357,
+            "y": 1030,
+            "r": 21
+          },
+          {
+            "x": 1095,
+            "y": 1210,
+            "r": 17
+          },
+          {
+            "x": 865,
+            "y": 1190,
+            "r": 17
+          },
+          {
+            "x": 1245,
+            "y": 560,
+            "r": 17
+          },
+          {
+            "x": 1050,
+            "y": 275,
+            "r": 21
+          },
+          {
+            "x": 1480,
+            "y": 80,
+            "r": 200
+          }
+        ],
+        "telemetry": {
+          "version": "雾林试炼 F.2.4",
+          "ready": true,
+          "errors": [],
+          "inputEvents": 1,
+          "assets": {
+            "hero": {
+              "width": 1448,
+              "height": 1086,
+              "frames": 12
+            },
+            "enemies": {
+              "width": 1024,
+              "height": 512,
+              "frames": 8
+            },
+            "heroExtra": {
+              "width": 1776,
+              "height": 888,
+              "frames": 8
+            },
+            "props": {
+              "width": 1774,
+              "height": 887,
+              "frames": 8
+            },
+            "ground": {
+              "width": 1254,
+              "height": 1254
+            }
+          },
+          "frames": null,
+          "occlusionFrames": 0,
+          "solidOcclusionFrames": 0,
+          "heroRevealFrames": 0,
+          "heroFrames": {
+            "idle-front": 38,
+            "windup-front": 21,
+            "attack-front": 27
+          },
+          "started": 159,
+          "language": "zh-CN",
+          "runStarted": 999.5,
+          "loadedAt": 1000.1999999999534
+        }
+      }
+    },
+    {
+      "name": "recover",
+      "targetT": 0.35,
+      "actualAttackT": 0.36430000000027946,
+      "state": {
+        "version": "雾林试炼 F.2.4",
+        "ready": true,
+        "paused": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 1,
+        "zoom": 1,
+        "joystick": {
+          "active": false,
+          "backend": null,
+          "id": null,
+          "x": 0,
+          "y": 0
+        },
+        "vfx": {
+          "draws": {
+            "slash": 66,
+            "pulse": 0,
+            "impact": 0
+          },
+          "phases": {
+            "slash:gather": 21,
+            "slash:sweep": 43,
+            "slash:recover": 2
+          },
+          "maxParticlesPerEvent": 8,
+          "cachedStamps": 4,
+          "externalAtlasImages": 2,
+          "cachedImages": 6,
+          "groundAuraStamps": 1,
+          "sourceFrameCount": 6,
+          "primaryIceChunks": 0,
+          "primarySpikes": 0,
+          "clusterCount": 8,
+          "groundAnchored": true,
+          "rootChips": 0,
+          "mistPuffs": 10,
+          "secondaryFragments": 8,
+          "orbitingSwords": 0,
+          "dynamicPlayerCutout": true,
+          "fullscreenFlash": false,
+          "cameraShake": false,
+          "effectVersion": "F.2.4",
+          "atlasReady": true,
+          "sourcePaths": {
+            "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+            "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+            "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+          },
+          "atlasDimensions": {
+            "clusters": [
+              1536,
+              1024
+            ],
+            "ground": [
+              1254,
+              1254
+            ]
+          },
+          "lastPulseGeometry": null
+        },
+        "camera": {
+          "x": 768,
+          "y": 940
+        },
+        "chapter": {
+          "id": "forest-1",
+          "title": "雾林初试",
+          "stageId": "trail",
+          "stageTitle": "入林试锋",
+          "stageIndex": 0,
+          "totalStages": 5,
+          "stageProgress": 0.035476666666676,
+          "objective": "沿古径前行 · 斩妖凝聚灵光",
+          "eliteSpawned": false,
+          "eliteDefeated": false,
+          "bossSpawned": false,
+          "elapsed": 1.06430000000028,
+          "targetDuration": 180
+        },
+        "encounters": {
+          "eliteSpawnedAt": null,
+          "eliteDefeatedAt": null,
+          "guardianSpawnedAt": null,
+          "guardianDefeatedAt": null
+        },
+        "stageHistory": [
+          {
+            "id": "trail",
+            "time": 0
+          }
+        ],
+        "phase": "play",
+        "time": 1.06430000000028,
+        "kills": 0,
+        "level": 1,
+        "player": {
+          "x": 768,
+          "y": 940,
+          "r": 15,
+          "hp": 100,
+          "maxHp": 100,
+          "level": 1,
+          "xp": 0,
+          "nextXp": 8,
+          "dirX": 0,
+          "dirY": 1,
+          "moving": false,
+          "attackT": 0.36430000000027946,
+          "attackPhase": "recover",
+          "attackDirX": 0,
+          "attackDirY": 1,
+          "attackCooldown": 0.6856999999997202,
+          "pulseT": 0,
+          "pulseCooldown": 0,
+          "invuln": 0.2356999999997213,
+          "hurtT": 0,
+          "speed": 188,
+          "walkT": 0
+        },
+        "bossSpawned": false,
+        "boss": null,
+        "levelChoices": [],
+        "upgradeTitle": "",
+        "upgradeSource": null,
+        "chestOpened": false,
+        "cooldowns": {
+          "attack": 0.6856999999997202,
+          "pulse": 0,
+          "pulseMax": 8
+        },
+        "notice": {
+          "text": "左侧拖动走位，靠近敌人自动出剑",
+          "t": 1.06430000000028,
+          "duration": 6
+        },
+        "result": null,
+        "seed": 15734582,
+        "rngState": 15734582,
+        "world": {
+          "width": 1536,
+          "height": 1536
+        },
+        "stats": {
+          "damage": 2,
+          "interval": 1.05,
+          "range": 106,
+          "pulseDamage": 3,
+          "pulseRadius": 188,
+          "pulseInterval": 8,
+          "armor": 0,
+          "regen": 0,
+          "magnet": 124
+        },
+        "chestSpawned": false,
+        "enemies": [],
+        "projectiles": [],
+        "drops": [],
+        "effects": [
+          {
+            "id": 1,
+            "type": "slash",
+            "x": 768,
+            "y": 940,
+            "r": 106,
+            "t": 0.36430000000027946,
+            "duration": 0.56,
+            "dirX": 0,
+            "dirY": 1,
+            "angle": 1.5707963267948966,
+            "followPlayer": true,
+            "sounded": true
+          }
+        ],
+        "numbers": [],
+        "obstacles": [
+          {
+            "x": 430,
+            "y": 480,
+            "r": 23
+          },
+          {
+            "x": 800,
+            "y": 470,
+            "r": 23
+          },
+          {
+            "x": 1240,
+            "y": 460,
+            "r": 23
+          },
+          {
+            "x": 1120,
+            "y": 680,
+            "r": 23
+          },
+          {
+            "x": 465,
+            "y": 800,
+            "r": 23
+          },
+          {
+            "x": 1055,
+            "y": 1000,
+            "r": 23
+          },
+          {
+            "x": 520,
+            "y": 1195,
+            "r": 23
+          },
+          {
+            "x": 1130,
+            "y": 1380,
+            "r": 23
+          },
+          {
+            "x": 265,
+            "y": 1355,
+            "r": 23
+          },
+          {
+            "x": 275,
+            "y": 390,
+            "r": 23
+          },
+          {
+            "x": 1395,
+            "y": 1080,
+            "r": 23
+          },
+          {
+            "x": 1385,
+            "y": 740,
+            "r": 23
+          },
+          {
+            "x": 631,
+            "y": 778,
+            "r": 20
+          },
+          {
+            "x": 950,
+            "y": 500,
+            "r": 18
+          },
+          {
+            "x": 357,
+            "y": 1030,
+            "r": 21
+          },
+          {
+            "x": 1095,
+            "y": 1210,
+            "r": 17
+          },
+          {
+            "x": 865,
+            "y": 1190,
+            "r": 17
+          },
+          {
+            "x": 1245,
+            "y": 560,
+            "r": 17
+          },
+          {
+            "x": 1050,
+            "y": 275,
+            "r": 21
+          },
+          {
+            "x": 1480,
+            "y": 80,
+            "r": 200
+          }
+        ],
+        "telemetry": {
+          "version": "雾林试炼 F.2.4",
+          "ready": true,
+          "errors": [],
+          "inputEvents": 1,
+          "assets": {
+            "hero": {
+              "width": 1448,
+              "height": 1086,
+              "frames": 12
+            },
+            "enemies": {
+              "width": 1024,
+              "height": 512,
+              "frames": 8
+            },
+            "heroExtra": {
+              "width": 1776,
+              "height": 888,
+              "frames": 8
+            },
+            "props": {
+              "width": 1774,
+              "height": 887,
+              "frames": 8
+            },
+            "ground": {
+              "width": 1254,
+              "height": 1254
+            }
+          },
+          "frames": null,
+          "occlusionFrames": 0,
+          "solidOcclusionFrames": 0,
+          "heroRevealFrames": 0,
+          "heroFrames": {
+            "idle-front": 38,
+            "windup-front": 21,
+            "attack-front": 45
+          },
+          "started": 159,
+          "language": "zh-CN",
+          "runStarted": 999.5,
+          "loadedAt": 1000.1999999999534
+        }
+      }
+    },
+    {
+      "name": "settle",
+      "targetT": 0.53,
+      "actualAttackT": 0.5397000000004192,
+      "state": {
+        "version": "雾林试炼 F.2.4",
+        "ready": true,
+        "paused": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 1,
+        "zoom": 1,
+        "joystick": {
+          "active": false,
+          "backend": null,
+          "id": null,
+          "x": 0,
+          "y": 0
+        },
+        "vfx": {
+          "draws": {
+            "slash": 88,
+            "pulse": 0,
+            "impact": 0
+          },
+          "phases": {
+            "slash:gather": 21,
+            "slash:sweep": 43,
+            "slash:recover": 24
+          },
+          "maxParticlesPerEvent": 8,
+          "cachedStamps": 4,
+          "externalAtlasImages": 2,
+          "cachedImages": 6,
+          "groundAuraStamps": 1,
+          "sourceFrameCount": 6,
+          "primaryIceChunks": 0,
+          "primarySpikes": 0,
+          "clusterCount": 8,
+          "groundAnchored": true,
+          "rootChips": 0,
+          "mistPuffs": 10,
+          "secondaryFragments": 8,
+          "orbitingSwords": 0,
+          "dynamicPlayerCutout": true,
+          "fullscreenFlash": false,
+          "cameraShake": false,
+          "effectVersion": "F.2.4",
+          "atlasReady": true,
+          "sourcePaths": {
+            "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+            "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+            "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+          },
+          "atlasDimensions": {
+            "clusters": [
+              1536,
+              1024
+            ],
+            "ground": [
+              1254,
+              1254
+            ]
+          },
+          "lastPulseGeometry": null
+        },
+        "camera": {
+          "x": 768,
+          "y": 940
+        },
+        "chapter": {
+          "id": "forest-1",
+          "title": "雾林初试",
+          "stageId": "trail",
+          "stageTitle": "入林试锋",
+          "stageIndex": 0,
+          "totalStages": 5,
+          "stageProgress": 0.041323333333347305,
+          "objective": "沿古径前行 · 斩妖凝聚灵光",
+          "eliteSpawned": false,
+          "eliteDefeated": false,
+          "bossSpawned": false,
+          "elapsed": 1.2397000000004192,
+          "targetDuration": 180
+        },
+        "encounters": {
+          "eliteSpawnedAt": null,
+          "eliteDefeatedAt": null,
+          "guardianSpawnedAt": null,
+          "guardianDefeatedAt": null
+        },
+        "stageHistory": [
+          {
+            "id": "trail",
+            "time": 0
+          }
+        ],
+        "phase": "play",
+        "time": 1.2397000000004192,
+        "kills": 0,
+        "level": 1,
+        "player": {
+          "x": 768,
+          "y": 940,
+          "r": 15,
+          "hp": 100,
+          "maxHp": 100,
+          "level": 1,
+          "xp": 0,
+          "nextXp": 8,
+          "dirX": 0,
+          "dirY": 1,
+          "moving": false,
+          "attackT": 0.5397000000004192,
+          "attackPhase": "recover",
+          "attackDirX": 0,
+          "attackDirY": 1,
+          "attackCooldown": 0.5102999999995802,
+          "pulseT": 0,
+          "pulseCooldown": 0,
+          "invuln": 0.06029999999958159,
+          "hurtT": 0,
+          "speed": 188,
+          "walkT": 0
+        },
+        "bossSpawned": false,
+        "boss": null,
+        "levelChoices": [],
+        "upgradeTitle": "",
+        "upgradeSource": null,
+        "chestOpened": false,
+        "cooldowns": {
+          "attack": 0.5102999999995802,
+          "pulse": 0,
+          "pulseMax": 8
+        },
+        "notice": {
+          "text": "左侧拖动走位，靠近敌人自动出剑",
+          "t": 1.2397000000004192,
+          "duration": 6
+        },
+        "result": null,
+        "seed": 15734582,
+        "rngState": 15734582,
+        "world": {
+          "width": 1536,
+          "height": 1536
+        },
+        "stats": {
+          "damage": 2,
+          "interval": 1.05,
+          "range": 106,
+          "pulseDamage": 3,
+          "pulseRadius": 188,
+          "pulseInterval": 8,
+          "armor": 0,
+          "regen": 0,
+          "magnet": 124
+        },
+        "chestSpawned": false,
+        "enemies": [],
+        "projectiles": [],
+        "drops": [],
+        "effects": [
+          {
+            "id": 1,
+            "type": "slash",
+            "x": 768,
+            "y": 940,
+            "r": 106,
+            "t": 0.5397000000004192,
+            "duration": 0.56,
+            "dirX": 0,
+            "dirY": 1,
+            "angle": 1.5707963267948966,
+            "followPlayer": true,
+            "sounded": true
+          }
+        ],
+        "numbers": [],
+        "obstacles": [
+          {
+            "x": 430,
+            "y": 480,
+            "r": 23
+          },
+          {
+            "x": 800,
+            "y": 470,
+            "r": 23
+          },
+          {
+            "x": 1240,
+            "y": 460,
+            "r": 23
+          },
+          {
+            "x": 1120,
+            "y": 680,
+            "r": 23
+          },
+          {
+            "x": 465,
+            "y": 800,
+            "r": 23
+          },
+          {
+            "x": 1055,
+            "y": 1000,
+            "r": 23
+          },
+          {
+            "x": 520,
+            "y": 1195,
+            "r": 23
+          },
+          {
+            "x": 1130,
+            "y": 1380,
+            "r": 23
+          },
+          {
+            "x": 265,
+            "y": 1355,
+            "r": 23
+          },
+          {
+            "x": 275,
+            "y": 390,
+            "r": 23
+          },
+          {
+            "x": 1395,
+            "y": 1080,
+            "r": 23
+          },
+          {
+            "x": 1385,
+            "y": 740,
+            "r": 23
+          },
+          {
+            "x": 631,
+            "y": 778,
+            "r": 20
+          },
+          {
+            "x": 950,
+            "y": 500,
+            "r": 18
+          },
+          {
+            "x": 357,
+            "y": 1030,
+            "r": 21
+          },
+          {
+            "x": 1095,
+            "y": 1210,
+            "r": 17
+          },
+          {
+            "x": 865,
+            "y": 1190,
+            "r": 17
+          },
+          {
+            "x": 1245,
+            "y": 560,
+            "r": 17
+          },
+          {
+            "x": 1050,
+            "y": 275,
+            "r": 21
+          },
+          {
+            "x": 1480,
+            "y": 80,
+            "r": 200
+          }
+        ],
+        "telemetry": {
+          "version": "雾林试炼 F.2.4",
+          "ready": true,
+          "errors": [],
+          "inputEvents": 1,
+          "assets": {
+            "hero": {
+              "width": 1448,
+              "height": 1086,
+              "frames": 12
+            },
+            "enemies": {
+              "width": 1024,
+              "height": 512,
+              "frames": 8
+            },
+            "heroExtra": {
+              "width": 1776,
+              "height": 888,
+              "frames": 8
+            },
+            "props": {
+              "width": 1774,
+              "height": 887,
+              "frames": 8
+            },
+            "ground": {
+              "width": 1254,
+              "height": 1254
+            }
+          },
+          "frames": null,
+          "occlusionFrames": 0,
+          "solidOcclusionFrames": 0,
+          "heroRevealFrames": 0,
+          "heroFrames": {
+            "idle-front": 38,
+            "windup-front": 21,
+            "attack-front": 67
+          },
+          "started": 159,
+          "language": "zh-CN",
+          "runStarted": 999.5,
+          "loadedAt": 1000.1999999999534
+        }
+      }
+    }
+  ],
+  "errors": []
+}

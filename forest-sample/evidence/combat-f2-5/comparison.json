@@ -1,0 +1,45 @@
+{
+  "method": "Actual native empty sword action; same camera/player/ratio. Only temporary notice visibility is suppressed for action diagnosis, never body/HP/clock/camera edits. Existing pause API holds real attack times for stills.",
+  "before": {
+    "version": "雾林试炼 F.2.4",
+    "sourceCommit": "a3cc2f2",
+    "attackT": 0.36430000000027946,
+    "composition": {
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "viewport": [
+        390,
+        844
+      ],
+      "DPR": 1,
+      "playerXY": [
+        768,
+        940
+      ]
+    }
+  },
+  "after": {
+    "version": "雾林试炼 F.2.5",
+    "attackT": 0.35360000000023284,
+    "composition": {
+      "camera": {
+        "x": 768,
+        "y": 940
+      },
+      "zoom": 1,
+      "viewport": [
+        390,
+        844
+      ],
+      "DPR": 1,
+      "playerXY": [
+        768,
+        940
+      ]
+    }
+  },
+  "sameComposition": true
+}
