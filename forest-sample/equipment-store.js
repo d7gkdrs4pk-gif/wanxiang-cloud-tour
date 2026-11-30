@@ -1,17 +1,21 @@
-// F.2.9 local equipment ownership. No combat state, damage, currencies or
-// permanent numeric bonuses are stored here. The game supplies real run loot.
+// F.2.10 local equipment ownership. No combat state, damage, consumables,
+// currencies or numeric bonuses are stored here. The game supplies real loot.
 import { WEAPONS, DEFAULT_WEAPON_ID, STARTER_WEAPON_IDS } from './weapon-data.js?v=f2-9';
+import { ARMORS, DEFAULT_ARMOR_ID } from './gear-data.js?v=f2-10';
 
 export const EQUIPMENT_STORAGE_KEY = 'fengming-forest-equipment-v1';
-const VERSION = 1, MAX_SEEN = 128, MAX_SAVE_CHARS = 96000;
+const VERSION = 2, MAX_SEEN = 128, MAX_SAVE_CHARS = 96000;
 const weaponIds = new Set(WEAPONS.map(w => w.id));
 const starterIds = new Set(STARTER_WEAPON_IDS.filter(id => weaponIds.has(id)));
+const armorIds = new Set(ARMORS.map(a => a.id));
+const starterArmorIds = new Set([DEFAULT_ARMOR_ID]);
 const sources = new Set(['elite', 'guardian']);
 const token = value => typeof value === 'string' && value.trim().length > 0 &&
   value.trim().length <= 160 && !/[\x00-\x1f\x7f]/.test(value) ? value.trim() : null;
 const plain = value => !!value && typeof value === 'object' && !Array.isArray(value);
 const pairKey = (runId, dropId) => runId + '\u0000' + dropId;
 const orderedOwned = values => WEAPONS.map(w => w.id).filter(id => values.has(id));
+const orderedArmor = values => ARMORS.map(a => a.id).filter(id => values.has(id));
 
 export function createEquipmentStore(options = {}) {
   if (!plain(options)) options = {};
@@ -20,6 +24,7 @@ export function createEquipmentStore(options = {}) {
   let storage = null, writeAllowed = true, saveStatus = 'memory-only';
   let saveReason = 'storage-unavailable', recovery = 'new', revision = 0;
   let owned = new Set(starterIds), equipped = DEFAULT_WEAPON_ID, seenLoot = [];
+  let ownedArmor = new Set(starterArmorIds), equippedArmor = DEFAULT_ARMOR_ID;
   if (!owned.has(equipped)) owned.add(equipped);
   const seen = new Set();
 
@@ -43,10 +48,19 @@ export function createEquipmentStore(options = {}) {
     equipped = typeof data.equipped === 'string' && owned.has(data.equipped)
       ? data.equipped : DEFAULT_WEAPON_ID;
     if (!owned.has(equipped)) { owned.add(DEFAULT_WEAPON_ID); equipped = DEFAULT_WEAPON_ID; }
+    // V1 had only a weapon slot. Its valid weapon collection/selection survives
+    // migration; newly introduced armor starts with cloth, never inferred stats.
+    ownedArmor = new Set(starterArmorIds);
+    if (data.schemaVersion === VERSION && Array.isArray(data.ownedArmor))
+      for (const id of data.ownedArmor)
+        if (typeof id === 'string' && armorIds.has(id)) ownedArmor.add(id);
+    equippedArmor = data.schemaVersion === VERSION && typeof data.equippedArmor === 'string' &&
+      ownedArmor.has(data.equippedArmor) ? data.equippedArmor : DEFAULT_ARMOR_ID;
     rebuildSeen(data.seenLoot);
   }
   function persisted() {
     return { schemaVersion: VERSION, owned: orderedOwned(owned), equipped,
+      ownedArmor: orderedArmor(ownedArmor), equippedArmor,
       seenLoot: seenLoot.map(row => ({ ...row })) };
   }
   function persist() {
@@ -80,7 +94,7 @@ export function createEquipmentStore(options = {}) {
         try {
           const data = JSON.parse(raw);
           if (!plain(data)) recovery = 'reset-invalid';
-          else if (data.schemaVersion === VERSION || data.schemaVersion === 0 || data.schemaVersion === undefined) {
+          else if (data.schemaVersion === VERSION || data.schemaVersion === 1 || data.schemaVersion === 0 || data.schemaVersion === undefined) {
             loadObject(data);
             recovery = data.schemaVersion === VERSION
               ? JSON.stringify(data) === JSON.stringify(persisted()) ? 'loaded' : 'repaired'
@@ -98,6 +112,7 @@ export function createEquipmentStore(options = {}) {
 
   function snapshot() {
     return { schemaVersion: VERSION, owned: orderedOwned(owned), equipped,
+      ownedArmor: orderedArmor(ownedArmor), equippedArmor,
       saveStatus, saveReason, recovery, revision, seenLootCount: seenLoot.length };
   }
   function remember(runId, dropId) {
@@ -113,7 +128,8 @@ export function createEquipmentStore(options = {}) {
     if (!runId || !Array.isArray(loot))
       return { ...result, reason: 'invalid-loot-envelope', saveStatus, saveReason };
     result.ok = true;
-    // Real simulation loot contains at most one item. Bound malformed callers
+    // Real simulation loot contains at most one reward per equipment slot.
+    // Bound malformed callers
     // as well so an accidental large list cannot stall a mobile frame.
     const limit = Math.min(loot.length, 128); result.ignored = loot.length - limit;
     for (let i = 0; i < limit; i++) {
@@ -121,26 +137,34 @@ export function createEquipmentStore(options = {}) {
       try { const row = loot[i]; if (!plain(row)) { result.ignored++; continue; }
         id = row.id; dropId = token(row.dropId); source = row.source;
       } catch { result.ignored++; continue; }
-      if (typeof id !== 'string' || !weaponIds.has(id) || starterIds.has(id) || !dropId || !sources.has(source)) {
+      const inventory = typeof id === 'string' && weaponIds.has(id) ? owned
+        : typeof id === 'string' && armorIds.has(id) ? ownedArmor : null;
+      if (!inventory || starterIds.has(id) || starterArmorIds.has(id) || !dropId || !sources.has(source)) {
         result.ignored++; continue;
       }
       if (seen.has(pairKey(runId, dropId))) { result.duplicates.push(dropId); continue; }
       remember(runId, dropId); result.changed = true;
-      if (owned.has(id)) result.alreadyOwned.push(id);
-      else { owned.add(id); result.granted.push(id); }
+      if (inventory.has(id)) result.alreadyOwned.push(id);
+      else { inventory.add(id); result.granted.push(id); }
     }
     if (result.changed) { revision++; persist(); }
     return { ...result, granted: [...new Set(result.granted)], alreadyOwned: [...new Set(result.alreadyOwned)],
       duplicates: [...new Set(result.duplicates)], saveStatus, saveReason };
   }
   function equip(id) {
-    if (typeof id !== 'string' || !weaponIds.has(id))
-      return { ok: false, changed: false, equipped, reason: 'unknown-weapon', saveStatus, saveReason };
-    if (!owned.has(id))
-      return { ok: false, changed: false, equipped, reason: 'not-owned', saveStatus, saveReason };
-    const changed = equipped !== id;
-    if (changed) { equipped = id; revision++; persist(); }
-    return { ok: true, changed, equipped, reason: null, saveStatus, saveReason };
+    const slot = typeof id === 'string' && weaponIds.has(id) ? 'weapon'
+      : typeof id === 'string' && armorIds.has(id) ? 'armor' : null;
+    const outcome = (ok, changed, reason) => ({ ok, changed, equipped, equippedArmor, slot,
+      reason, saveStatus, saveReason });
+    if (!slot) return outcome(false, false, 'unknown-equipment');
+    const inventory = slot === 'weapon' ? owned : ownedArmor;
+    if (!inventory.has(id)) return outcome(false, false, 'not-owned');
+    const changed = (slot === 'weapon' ? equipped : equippedArmor) !== id;
+    if (changed) {
+      if (slot === 'weapon') equipped = id; else equippedArmor = id;
+      revision++; persist();
+    }
+    return outcome(true, changed, null);
   }
   return { snapshot, grantLoot, equip };
 }

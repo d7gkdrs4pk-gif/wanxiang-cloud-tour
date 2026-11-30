@@ -62,13 +62,16 @@ export function createWeaponRenderer(){
   for(const [sheet,a]of Object.entries(atlas)){if(!a?.frames||!a.meta?.referenceHeight)continue;for(const f of a.frames.values()){const m=POSES[f.name];if(m&&m.sheet===sheet)buildFrame(a,f,m);}}
   stats.ready=stats.poseCount===28;return stats.ready;
  }
- function drawLayer(g,l,x,y,selected='qingfeng',{track=true}={}){
+ function drawLayer(g,l,x,y,selected='qingfeng',{track=true,bodyOverlay=null}={}){
   const f=l?.f,a=l?.a,m=f&&POSES[f.name];if(!a||!f||!m){if(track)stats.fallbacks++;return false;}
   const c=cache.get(a.image)?.get(f.name)||buildFrame(a,f,m),id=weaponId(selected),d=DESIGNS[id],s=l.s||62/a.meta.referenceHeight,ax=f.anchor[0],ay=f.anchor[1];
   const gx=(m.guard[0]-ax)*s,gy=(m.guard[1]-ay)*s,gripX=(m.grip[0]-ax)*s,gripY=(m.grip[1]-ay)*s;
   const angle=Math.atan2(m.axis[1],m.axis[0]);
   g.save();g.translate(x+(l.x||0),y+(l.y||0));if(l.rotate)g.rotate(l.rotate);g.globalAlpha*=l.alpha??1;
   g.drawImage(c.body,-ax*s,-ay*s,c.w*s,c.h*s);
+  // Optional torso-bound equipment layer shares this exact body transform.
+  // Sword and restored hand render afterward, preserving physical occlusion.
+  if(typeof bodyOverlay==='function')bodyOverlay(g,l);
   // The original wrapped grip is shared by the two swords and stays inside
   // the original hand. Only the removed metal blade/guard is rendered here.
   g.save();g.translate(gx,gy);g.rotate(angle+Math.PI/2);g.drawImage(makeSword(id),-16,-40,32,48);g.restore();
