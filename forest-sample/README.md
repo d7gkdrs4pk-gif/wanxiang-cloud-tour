@@ -1,3 +1,11 @@
+# 雾林试炼 F.2.8 · 持续包身护盾
+
+试玩：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-8&mode=guardian&relic=choose ，选择第三张“青木护符”。正常第一关：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-8 。
+
+青木护盾不再只有脚环：剩余护盾大于0时，人物头肩、躯干和衣摆外持续显示青玉色半透明护罩。按人物Y排序前后两层绘制，避免穿透树石；人物和剑保持原来的比例/动作，危险区最终描边仍在最上层。轻微呼吸与沿壳流动的光点跟随实际角色脚点；获得/补充时张开，部分吸收时亮起涟漪，归零当帧撤去常态壳并散出短碎片。若刚补充即破盾，未结束的获得外壳也会取消。
+
+本轮只改显示与入口版本：模拟、12点护盾/10秒补充、伤害/冷却、其他遗物、清霜破、角色和关卡均保持。两个128×168壳缓存与原32²光点共3张小Canvas，无新增媒体下载。实测和原机位前后图/连续原速录像见QA.md与evidence/shield-f2-8/。以下F.2.7及更早记录为历史。
+
 # 雾林试炼 F.2.7 · 宝箱遗物与局内修行
 
 快捷试玩：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-7&mode=guardian&relic=choose 。普通第一关：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-7 。快捷入口为明确的固定七阶遗物试炼：先选一件本局遗物，再按同一套规则迎战灵鹿；不带relic=choose的首领入口仍为无遗物对照。

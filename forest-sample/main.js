@@ -5,10 +5,10 @@ import { createCombatRenderer } from './combat-render.js?v=f2-5';
 import { createCombatAudio } from './combat-audio.js?v=f2-5';
 import { createGuardianRenderer } from './guardian-render.js?v=f2-6';
 import { createGuardianAudio } from './guardian-audio.js?v=f2-6';
-import { createRelicRenderer } from './relic-render.js?v=f2-7';
+import { createRelicRenderer } from './relic-render.js?v=f2-8';
 
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
-const W=1536,VERSION='雾林试炼 F.2.7',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX(),combatRenderer=createCombatRenderer(),guardianRenderer=createGuardianRenderer(),relicRenderer=createRelicRenderer();
+const W=1536,VERSION='雾林试炼 F.2.8',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX(),combatRenderer=createCombatRenderer(),guardianRenderer=createGuardianRenderer(),relicRenderer=createRelicRenderer();
 let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0,heroBlocked=false,heroReveal=0;
 // A pinned seed reproduces a report; normal retries vary waves and upgrades.
 const seedText=new URL(location.href).searchParams.get('seed');
@@ -17,7 +17,7 @@ const guardianTrial=new URL(location.href).searchParams.get('mode')==='guardian'
 const relicTrial=guardianTrial&&new URL(location.href).searchParams.get('relic')==='choose';
 if(guardianTrial){document.title='雾林试炼 · 古木灵鹿';document.querySelector('#loading .eyebrow').textContent='首领试炼 · 固定修行';document.querySelector('#loading h2').textContent='古木灵鹿';$('trial-guide').textContent='七阶预设 · 锋芒×2、疾刃、护身、壮心、轻步';$('result-eyebrow').textContent='首领试炼 · 固定修行';$('restart').firstChild.textContent='再战灵鹿';$('restart-pause').textContent='重战灵鹿';}
 if(relicTrial){document.title='雾林试炼 · 遗物试炼';document.querySelector('#loading .eyebrow').textContent='遗物试炼 · 固定七阶';$('result-eyebrow').textContent='遗物试炼 · 本局构筑';$('restart').firstChild.textContent='重选遗物再战';$('restart-pause').textContent='重选遗物再战';}
-for(const button of document.querySelectorAll('.mode-switch')){button.textContent=guardianTrial?'返回第一关':'遗物试炼';button.onclick=()=>{const url=new URL(location.href);url.searchParams.set('v','f2-7');if(guardianTrial){url.searchParams.delete('mode');url.searchParams.delete('relic');}else{url.searchParams.set('mode','guardian');url.searchParams.set('relic','choose');}location.href=url.href;};}
+for(const button of document.querySelectorAll('.mode-switch')){button.textContent=guardianTrial?'返回第一关':'遗物试炼';button.onclick=()=>{const url=new URL(location.href);url.searchParams.set('v','f2-8');if(guardianTrial){url.searchParams.delete('mode');url.searchParams.delete('relic');}else{url.searchParams.set('mode','guardian');url.searchParams.set('relic','choose');}location.href=url.href;};}
 function nextRunSeed(){if(fixedSeed!==null)return fixedSeed;return window.crypto?.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*0x100000000);}
 function majorEnemy(){return run?.enemies.find(e=>(e.type==='stag'||e.elite)&&e.hp>0);}
 const camera={x:768,y:940},telemetry={version:VERSION,ready:false,errors:[],inputEvents:0,assets:{},frames:[],occlusionFrames:0,solidOcclusionFrames:0,heroRevealFrames:0,heroFrames:{},started:performance.now(),language:'zh-CN'};
@@ -170,8 +170,11 @@ function drawPlayer(reveal=0){
  const p=run.player;ctx.save();
  const inv=p.hurtT>0&&p.invuln>0&&Math.floor(run.time*18)%2===0;ctx.globalAlpha=(inv?.55:1)*(reveal||1);
  if(!reveal){ellipse(p.x,p.y+1,17,6,'rgba(206,228,169,.13)');ctx.strokeStyle='rgba(224,232,178,.34)';ctx.lineWidth=.7;ctx.beginPath();ctx.ellipse(p.x,p.y+1,17,6,0,Math.PI*.2,Math.PI*1.2);ctx.stroke();}
+ const shieldBuild=!reveal?run._buildSnapshot():null;
+ if(!reveal)relicRenderer.drawPlayerShield(ctx,p,shieldBuild,run.time,{front:false});
  const pose=combatRenderer.heroPose(p,atlas,run.time,{track:!reveal});
  for(const l of pose.layers){sprite(l.a,l.f,p.x+l.x,p.y+l.y,l.s,l.alpha,false,l.rotate);if(!reveal&&l.alpha>.01)telemetry.heroFrames[l.name]=(telemetry.heroFrames[l.name]||0)+1;}
+ if(!reveal)relicRenderer.drawPlayerShield(ctx,p,shieldBuild,run.time,{front:true});
  ctx.restore();
 }
 function markHeroOcclusion(f,x,y,s){
@@ -199,7 +202,7 @@ function drawProp(p,dt){const f=atlas.props.frames.get(p.type);if(!f)return;cons
  sprite(atlas.props,f,p.x,p.y,s,p.fade);
 }}
 function drawDrop(d){const t=run.time,id=d.id||0;const pulse=.7+.3*Math.sin(t*3+id),y=d.y+Math.sin(t*3+id)*1.8;softShadow(d.x,d.y+2,6,2,.16);if(d.type==='chest'){ctx.save();ctx.translate(d.x,y);ctx.fillStyle='#755b35';ctx.strokeStyle='#bda068';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(-12,-16,24,17,3);ctx.fill();ctx.stroke();const wood=ctx.createLinearGradient(0,-23,0,-13);wood.addColorStop(0,'#b7a76b');wood.addColorStop(.55,'#80673e');wood.addColorStop(1,'#6a5031');ctx.fillStyle=wood;ctx.beginPath();ctx.moveTo(-12,-14);ctx.bezierCurveTo(-14,-28,14,-28,12,-14);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#d2b66e';ctx.fillRect(-8,-22,2,21);ctx.fillRect(6,-22,2,21);ctx.fillRect(-2,-13,4,7);ctx.fillStyle='#eff0bf';ctx.fillRect(-.5,-11,1,2);ctx.restore();return;}if(d.type==='health'){ctx.strokeStyle='#e8d8b1';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(d.x-3,y-7);ctx.lineTo(d.x+3,y-7);ctx.moveTo(d.x,y-10);ctx.lineTo(d.x,y-4);ctx.stroke();return;}const g=ctx.createRadialGradient(d.x,y-4,1,d.x,y-4,11);g.addColorStop(0,'rgba(191,236,186,.23)');g.addColorStop(1,'rgba(167,228,184,0)');ctx.fillStyle=g;ctx.fillRect(d.x-11,y-15,22,22);ctx.fillStyle='#a9dcb3';ctx.strokeStyle='#e1edbd';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(d.x,y-10);ctx.lineTo(d.x+3.5,y-5);ctx.lineTo(d.x,y);ctx.lineTo(d.x-3,y-5);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=`rgba(255,248,203,${pulse})`;ctx.fillRect(d.x-1,y-8,1,4);}
-function drawEffect(e,front){if(relicRenderer.drawEffect(ctx,e,{front,time:run.time}))return;if(guardianRenderer.drawEffect(ctx,e,{front,time:run.time}))return;const t=e.t||0,d=e.duration||.6,k=Math.min(1,t/d),a=1-k;
+function drawEffect(e,front){if(relicRenderer.drawEffect(ctx,e,{front,time:run.time,player:run.player,shieldCurrent:run.relicState.shield}))return;if(guardianRenderer.drawEffect(ctx,e,{front,time:run.time}))return;const t=e.t||0,d=e.duration||.6,k=Math.min(1,t/d),a=1-k;
  if(!e.elite&&skillVFX.draw(ctx,e,{front,player:run.player,time:run.time})){
   if(front&&!e.sounded&&e.type!=='slash'&&e.source!=='melee'){sound(e.type==='pulse'?'pulse':'hit');e.sounded=true;}
   return;
