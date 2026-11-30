@@ -1,0 +1,21 @@
+{
+  "scope": "Synthetic renderer-only boundary, not native gameplay or a physical device",
+  "passed": true,
+  "checks": [
+    "zero real shield cancels an unexpired gain shell without drawing",
+    "positive shield still draws gain",
+    "gain follows current player foot rather than old event foot",
+    "original immutable event untouched"
+  ],
+  "zeroDrawCalls": 0,
+  "sourceEvent": {
+    "id": 91,
+    "type": "relic-shield",
+    "x": 800,
+    "y": 1120,
+    "t": 0.35,
+    "duration": 0.5,
+    "gain": 12,
+    "shield": 12
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "First native compatibility harness attempt, not a runtime failure claim",
+  "browser": "Chromium DPR2",
+  "checksReachedBeforeTimeout": [
+    "shield body persists after acquisition event expires",
+    "trusted pointer movement follows logical shield anchor",
+    "native pause freezes shield and geometry",
+    "actual first hit absorbs12 and loses10HP",
+    "zero shield removes persistent body"
+  ],
+  "incompleteCheck": "Waiting for a naturally refreshed shield to be broken while its gain effect remained alive timed out after14s; the early pointer movement changed encounter positioning/timing. No state was edited to force the coincidence.",
+  "script": "visual-compat-first.py",
+  "screenshotsDirectory": "compat/chromium",
+  "browserClosedAfterException": true,
+  "laterPlan": "One bounded original-route attempt plus independent synthetic renderer-input boundary; short engine compatibility no longer requires this non-guaranteed encounter timing.",
+  "physicalIPhone": false
+}

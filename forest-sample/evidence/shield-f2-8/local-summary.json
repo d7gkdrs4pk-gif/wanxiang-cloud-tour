@@ -1,0 +1,79 @@
+{
+  "phase": "local-native-and-compat-ready-for-public",
+  "simulationSHA256": "d2973a91fc511043c7022a439a8553c7204ec9a4c2e5b76206cdc292cf3d5c56",
+  "simulationUnchangedFromF27": true,
+  "first15SecondNative": {
+    "report": "local/test.json",
+    "bodyValidation": {
+      "actualCurrentControlsPersistentBody": true,
+      "activeFrames": 187,
+      "zeroShieldFramesWithoutPersistentBody": 713,
+      "maxLogicalFootError": 0,
+      "maxBodyCenterError": 0,
+      "radius": [
+        28,
+        38
+      ],
+      "bothLayersDrawn": true,
+      "movementBeforeHitAndAfterRefresh": true,
+      "mismatches": []
+    },
+    "performance": {
+      "frames": 899,
+      "fps": 60.00253625848479,
+      "p95Ms": 16.700000000000728,
+      "maxMs": 16.80000000000109
+    },
+    "shieldAbsorbed": 24,
+    "shieldRefreshes": 2,
+    "errors": [],
+    "failedRequests": [],
+    "note": "Initial15s before root gain-cancel polish; first real refreshed-then-broken timing was observed and led to the cosmetic boundary fix."
+  },
+  "oneBoundedEdgeRetry": {
+    "report": "edge/test.json",
+    "bodyValidation": {
+      "actualCurrentControlsPersistentBody": true,
+      "activeFrames": 316,
+      "zeroShieldFramesWithoutPersistentBody": 403,
+      "maxLogicalFootError": 0,
+      "maxBodyCenterError": 0,
+      "radius": [
+        28,
+        38
+      ],
+      "bothLayersDrawn": true,
+      "movementBeforeHitAndAfterRefresh": true,
+      "mismatches": []
+    },
+    "shieldAtEnd": 12,
+    "suppressedGainFrames": 0,
+    "note": "Refreshed shield was successfully kept by real movement; overlap was not forced or claimed."
+  },
+  "shortCompatibility": {
+    "simulationUnchangedFromF27": true,
+    "reports": [
+      {
+        "engine": "chromium",
+        "passed": true,
+        "edgeObserved": false,
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "passed": true,
+        "edgeObserved": false,
+        "errors": []
+      }
+    ]
+  },
+  "syntheticRendererContract": {
+    "report": "renderer-contracts.json",
+    "passed": true,
+    "checks": 4
+  },
+  "firstCompatTargetTimeout": "compat-first-attempt.json",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "allBrowsersClosed": true
+}

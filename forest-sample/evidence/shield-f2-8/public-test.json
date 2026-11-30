@@ -1,0 +1,44 @@
+{
+  "sourceCommit": "413599495e21403bafc6b6a0aa83f8d26a13abd8",
+  "nativeRecording": "public-native-session.json",
+  "validation": "public-validation.json",
+  "mainNative": {
+    "performance": {
+      "frames": 899,
+      "fps": 60.00253625848479,
+      "p95Ms": 16.700000000000728,
+      "maxMs": 16.80000000000109
+    },
+    "activeBodyFrames": 405,
+    "zeroShieldFrames": 495,
+    "positiveFramesAfterGainExpired": 384,
+    "actualShieldAbsorbed": 24,
+    "actualRefreshCount": 2,
+    "logicalFootAndCenterError": 0,
+    "naturallyOverlappingGainCancelled": true,
+    "endHP": 98,
+    "endShield": 0
+  },
+  "networkRuntimeHashes": {
+    "count": 28,
+    "allMatch": true
+  },
+  "localCompat": "compat-summary.json",
+  "firstCompatTargetTimeoutRetained": "compat-first-attempt.json",
+  "syntheticRendererBoundary": "renderer-contracts.json",
+  "allBrowsersClosed": true,
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "actualAudioAvailable": true,
+  "rootHandlesAVSyncAndExport": true,
+  "workspaceReferences": {
+    "nativeRecording": "public/test.json",
+    "validation": "public/validation.json",
+    "localCompat": "compat-short/summary.json",
+    "firstCompatTargetTimeoutRetained": "compat-first-attempt.json",
+    "syntheticRendererBoundary": "renderer-contracts.json"
+  },
+  "video": "shield-touch-15s.mp4",
+  "videoInfo": "video-info.json",
+  "finalEntryReopen": "public-final-open.json"
+}

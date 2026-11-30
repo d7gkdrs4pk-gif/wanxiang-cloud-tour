@@ -1,0 +1,258 @@
+{
+  "sourceCommit": "413599495e21403bafc6b6a0aa83f8d26a13abd8",
+  "version": "雾林试炼 F.2.8",
+  "sourceFrozenDuringRun": true,
+  "simulationUnchangedFromF27": true,
+  "nativeTouch": true,
+  "noGameplayStateInjection": true,
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "allActualNetworkHashesMatch": true,
+  "runtimeFileCount": 28,
+  "mismatches": [],
+  "bodyValidation": {
+    "actualCurrentControlsPersistentBody": true,
+    "activeFrames": 405,
+    "zeroShieldFramesWithoutPersistentBody": 495,
+    "maxLogicalFootError": 0,
+    "maxBodyCenterError": 0,
+    "radius": [
+      28,
+      38
+    ],
+    "bothLayersDrawn": true,
+    "movementBeforeHitAndAfterRefresh": true,
+    "route": "Opening down movement; first visible charge side-step; deliberately stand through first stomp; after actual absorption use visible tells for movement, including before the10s refresh",
+    "mismatches": []
+  },
+  "positiveFramesAfterAcquisitionEventExpired": 384,
+  "zeroShieldFramesDoNotIncrementEitherBodyLayer": true,
+  "bodyLayerMismatches": [],
+  "actualShieldTransitions": [
+    {
+      "gameTime": 0.4833000000000002,
+      "shield": 12,
+      "refreshes": 1,
+      "absorbed": 0,
+      "hp": 118,
+      "moving": false
+    },
+    {
+      "gameTime": 6.916400000000027,
+      "shield": 0,
+      "refreshes": 1,
+      "absorbed": 12,
+      "hp": 108,
+      "moving": false
+    },
+    {
+      "gameTime": 10.016200000000135,
+      "shield": 12,
+      "refreshes": 2,
+      "absorbed": 12,
+      "hp": 108,
+      "moving": false
+    },
+    {
+      "gameTime": 10.332900000000146,
+      "shield": 0,
+      "refreshes": 2,
+      "absorbed": 24,
+      "hp": 98,
+      "moving": false
+    }
+  ],
+  "firstRealBreakHP": 108,
+  "actualGainCancellationOverlapObserved": true,
+  "gainCancellationSamples": [
+    {
+      "gameTime": 10.332900000000146,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.33329999999999915,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.33329999999999915
+      }
+    },
+    {
+      "gameTime": 10.349600000000148,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.34999999999999987,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.34999999999999987
+      }
+    },
+    {
+      "gameTime": 10.366200000000147,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.3665999999999984,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.3665999999999984
+      }
+    },
+    {
+      "gameTime": 10.382900000000149,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.38329999999999914,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.38329999999999914
+      }
+    },
+    {
+      "gameTime": 10.39960000000015,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.39999999999999986,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.39999999999999986
+      }
+    },
+    {
+      "gameTime": 10.41630000000015,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.41669999999999874,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.41669999999999874
+      }
+    },
+    {
+      "gameTime": 10.432900000000151,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.43329999999999913,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.43329999999999913
+      }
+    },
+    {
+      "gameTime": 10.449500000000151,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.4498999999999995,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.4498999999999995
+      }
+    },
+    {
+      "gameTime": 10.466200000000152,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.4665999999999984,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.4665999999999984
+      }
+    },
+    {
+      "gameTime": 10.482900000000154,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.4832999999999991,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.4832999999999991
+      }
+    },
+    {
+      "gameTime": 10.499600000000155,
+      "shield": 0,
+      "gainEvents": [
+        {
+          "id": 38,
+          "t": 0.49999999999999983,
+          "duration": 0.5
+        }
+      ],
+      "lastSuppressed": {
+        "eventId": 38,
+        "shield": 0,
+        "eventAge": 0.49999999999999983
+      }
+    }
+  ],
+  "finalGainSuppressedFrames": 11,
+  "performance": {
+    "frames": 899,
+    "fps": 60.00253625848479,
+    "p95Ms": 16.700000000000728,
+    "maxMs": 16.80000000000109
+  },
+  "endHP": 98,
+  "endShield": 0,
+  "bodyVisibleDurationEstimateSeconds": 6.75,
+  "inputRouteNote": "First charge dodged. First stomp intentionally taken. Later visible charge degraded to stomp near obstacles and hit after the10s refill; this was retained as actual play, not rerecorded to force a shielded ending.",
+  "errors": [],
+  "failedRequests": []
+}
