@@ -1,0 +1,71 @@
+{
+  "scope": "Guardian audio scheduling mock only; no rendered audio, gameplay victory or physical-device claim",
+  "checks": [
+    {
+      "name": "charge phases play one wood tell, one wind and one skid, never stomp",
+      "passed": true,
+      "counts": {
+        "windup": 1,
+        "charge": 1,
+        "stomp": 0,
+        "skid": 1
+      },
+      "noiseBuffers": 1
+    },
+    {
+      "name": "stomp thump occurs only when the same stomp windup enters recover",
+      "passed": true,
+      "cue": {
+        "type": "stomp",
+        "enemyId": 91,
+        "attackSerial": 3,
+        "attackKind": "stomp",
+        "mode": "recover",
+        "simTime": 5.9333,
+        "phaseTime": 0.0333,
+        "phaseEnteredAt": 5.9,
+        "played": true,
+        "reason": null,
+        "audioTime": 1,
+        "duration": 0.27,
+        "peak": 0.05
+      }
+    },
+    {
+      "name": "unlocking or unmuting does not replay a consumed phase",
+      "passed": true,
+      "unavailable": 2
+    },
+    {
+      "name": "late or initially attached recovery cannot create a fake impact",
+      "passed": true,
+      "late": 2,
+      "unwitnessed": 1
+    },
+    {
+      "name": "shortened charge wind never runs past the remaining .55s active path",
+      "passed": true,
+      "phaseAge": 0.15,
+      "duration": 0.4
+    },
+    {
+      "name": "a dead or removed guardian cancels ongoing motion voices",
+      "passed": true,
+      "cancelled": true
+    },
+    {
+      "name": "voice count and traces are bounded, ended/reset nodes are released",
+      "passed": true,
+      "maxActive": 3,
+      "traceCount": 64,
+      "evictions": 147,
+      "cacheReused": true
+    },
+    {
+      "name": "all AudioParam schedules are finite and original bosses are not mutated",
+      "passed": true,
+      "maxPeak": 0.05
+    }
+  ],
+  "passed": true
+}

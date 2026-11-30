@@ -1,0 +1,46 @@
+{
+  "review": "Read-only integration review of F.2.6 guardian mode and renderer contracts; no browser or physical-device claim; previously passed CPU tests were not repeated.",
+  "sourceSHA256": {
+    "simulation.js": "c1d9fbed9d454343a7aae0383254ce21823bbd6a86ed7b8acf463aaca39b13ab",
+    "main.js": "84b0f8a65df7c468884c6db640a65d7c6413eb359bb5cf32f88f943da914c508",
+    "index.html": "08f9e2daa8417a2d0e7b2a6e2ae39e799e755b43f1f9743ad2d3cfe1d197796e",
+    "guardian-render.js": "a9ee4a25cecd590bd2fbabb99b5205d020a70a933771206bf54521ad5713aa93"
+  },
+  "blockingFindings": [],
+  "checks": [
+    {
+      "name": "URL ?mode=guardian maps exactly to ForestRun mode guardian-trial; restart and switch preserve intended mode",
+      "passed": true
+    },
+    {
+      "name": "Trial presents fixed cultivation, tier7, preset names, 1/1 stage and independent result; story claims not reused",
+      "passed": true
+    },
+    {
+      "name": "Actual preset shared _applyChoice power twice/quick/guard/vitality/flow; level7 HP118 melee4 pulse5 interval0.8925 armor1 speed206.8",
+      "passed": true
+    },
+    {
+      "name": "Trial time0 no fake elapsed150s/elite victory/chest reward; full story retains elite65s plus real defeat plus guardian150s gate",
+      "passed": true
+    },
+    {
+      "name": "Warning/impact routed to guardian renderer before old circular warning and skillVFX; capsule drawn with exact locked start/end and r34; stomp fixed circle r155",
+      "passed": true
+    },
+    {
+      "name": "Boss pose/HUD use actual attackKind/mode/attackT/phaseDuration; floors/front trails follow actual boss position",
+      "passed": true
+    },
+    {
+      "name": "Charge swept relative player/boss paths use hazard r34 plus player body radius15, one successful hit maximum; danger boundary is hazard footprint, not center-point safe line",
+      "passed": true
+    },
+    {
+      "name": "Pause bypasses run.step; upgrade phase blocks step internally; death removes guardian warning/impact for that enemy",
+      "passed": true
+    }
+  ],
+  "clarification": "The rendered capsule radius34 and stomp radius155 represent the damaging area. Collision correctly tests intersection with the player foot disc radius15: a player centre up to15 outside the painted boundary may still overlap it. Full body/footprint must leave the boundary. This is body collision, not a mismatched larger hazard.",
+  "passed": true
+}

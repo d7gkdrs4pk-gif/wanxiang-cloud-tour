@@ -1,0 +1,2711 @@
+{
+  "scope": "CPU synthetic boundary and state-machine fixtures only. Not browser/native input, pixels, audio, a physical iPhone, or an unmodified full-level playthrough.",
+  "sourceCommit": "working-tree-f2-6",
+  "sourceSHA256": "c1d9fbed9d454343a7aae0383254ce21823bbd6a86ed7b8acf463aaca39b13ab",
+  "baselineF25SHA256": "1551e44b85fd96087b510a831e341dd2cb051f80f1f9fbdc7677f8ee5ebe9c21",
+  "gameplayFixtureEditsAreExplicit": true,
+  "tests": [
+    {
+      "name": "official_trial_is_a_labelled_six_choice_preset_not_a_timer_skip",
+      "passed": true,
+      "elapsedMs": 2.330917999999997,
+      "syntheticFixture": true,
+      "evidence": {
+        "mode": "guardian-trial",
+        "trialConfig": {
+          "title": "首领试炼 · 固定修行",
+          "preset": [
+            "power",
+            "power",
+            "quick",
+            "guard",
+            "vitality",
+            "flow"
+          ],
+          "startLevel": 7
+        },
+        "time": 0,
+        "level": 7,
+        "bossHP": 130,
+        "stats": {
+          "damage": 4,
+          "interval": 0.8925,
+          "range": 106,
+          "pulseDamage": 5,
+          "pulseRadius": 188,
+          "pulseInterval": 8,
+          "armor": 1,
+          "regen": 0,
+          "magnet": 152
+        },
+        "baselineSameRegularUpgradeStats": true,
+        "sourceOfChoiceAvailability": "Synthetic old-build choice cards used only to compare modifier paths"
+      }
+    },
+    {
+      "name": "restart_keeps_trial_mode_and_resets_boss_clock_serial_and_resources",
+      "passed": true,
+      "elapsedMs": 7.9844949999999955,
+      "syntheticFixture": true,
+      "evidence": {
+        "mode": "guardian-trial",
+        "time": 0,
+        "resetHP": 118,
+        "bossHP": 130,
+        "snapshotIsDetached": true
+      }
+    },
+    {
+      "name": "official_trial_placement_remains_legal_after_real_obstacles",
+      "passed": true,
+      "elapsedMs": 0.5093570000000085,
+      "syntheticFixture": true,
+      "evidence": {
+        "player": [
+          890,
+          1120
+        ],
+        "boss": [
+          1070,
+          1120
+        ],
+        "time": 0,
+        "mode": "guardian-trial",
+        "obstacles": [
+          {
+            "x": 800,
+            "y": 1120,
+            "r": 60
+          },
+          {
+            "x": 830,
+            "y": 980,
+            "r": 60
+          }
+        ]
+      }
+    },
+    {
+      "name": "charge_locks_direction_warning_and_endpoint_before_player_dodge",
+      "passed": true,
+      "elapsedMs": 15.793007000000003,
+      "syntheticFixture": true,
+      "evidence": {
+        "lock": {
+          "startX": 600,
+          "startY": 900,
+          "endX": 839.99,
+          "endY": 900,
+          "dirX": 1,
+          "dirY": 0,
+          "attackKind": "charge",
+          "attackRadius": 34,
+          "attackSerial": 1
+        },
+        "warning": {
+          "id": 5,
+          "type": "guardian-warning",
+          "x": 600,
+          "y": 900,
+          "r": 34,
+          "t": 0,
+          "duration": 0.9,
+          "enemyId": 3,
+          "boss": true,
+          "attackSerial": 1,
+          "attackKind": "charge",
+          "shape": "capsule",
+          "startX": 600,
+          "startY": 900,
+          "endX": 839.99,
+          "endY": 900,
+          "warnX": 600,
+          "warnY": 900,
+          "dirX": 1,
+          "dirY": 0,
+          "windup": 0.9,
+          "chargeDuration": 0.55,
+          "recoverDuration": 1.1
+        },
+        "playerDodgeY": 1024.0800000000263,
+        "damage": 0,
+        "actualEnd": [
+          839.99,
+          900
+        ],
+        "fixtureEdits": [
+          "custom legal clear-arena positions",
+          "player HP1000/invuln0/armor0",
+          "player automatic melee disabled with cooldown",
+          "boss initial cooldown/spawn delay0 and requested next attack kind"
+        ]
+      }
+    },
+    {
+      "name": "capsule_side_and_both_end_caps_match_plus_minus_epsilon",
+      "passed": true,
+      "elapsedMs": 39.75050000000002,
+      "syntheticFixture": true,
+      "evidence": {
+        "method": "Place independent known inside/outside points on the actual emitted axis-aligned capsule; call real simulation through the whole charge. No production distance predicate is copied.",
+        "cases": [
+          {
+            "part": "side",
+            "inside": true,
+            "epsilon": 0.001,
+            "playerR": 15,
+            "visibleRadius": 34,
+            "damage": 23,
+            "playerXY": [
+              719.995,
+              968.999
+            ],
+            "start": [
+              600,
+              900
+            ],
+            "end": [
+              839.99,
+              900
+            ]
+          },
+          {
+            "part": "side",
+            "inside": false,
+            "epsilon": 0.001,
+            "playerR": 15,
+            "visibleRadius": 34,
+            "damage": 0,
+            "playerXY": [
+              719.995,
+              949.001
+            ],
+            "start": [
+              600,
+              900
+            ],
+            "end": [
+              839.99,
+              900
+            ]
+          },
+          {
+            "part": "start-cap",
+            "inside": true,
+            "epsilon": 0.001,
+            "playerR": 15,
+            "visibleRadius": 34,
+            "damage": 23,
+            "playerXY": [
+              531.001,
+              900
+            ],
+            "start": [
+              600,
+              900
+            ],
+            "end": [
+              839.99,
+              900
+            ]
+          },
+          {
+            "part": "start-cap",
+            "inside": false,
+            "epsilon": 0.001,
+            "playerR": 15,
+            "visibleRadius": 34,
+            "damage": 0,
+            "playerXY": [
+              550.999,
+              900
+            ],
+            "start": [
+              600,
+              900
+            ],
+            "end": [
+              839.99,
+              900
+            ]
+          },
+          {
+            "part": "end-cap",
+            "inside": true,
+            "epsilon": 0.001,
+            "playerR": 15,
+            "visibleRadius": 34,
+            "damage": 23,
+            "playerXY": [
+              908.989,
+              900
+            ],
+            "start": [
+              600,
+              900
+            ],
+            "end": [
+              839.99,
+              900
+            ]
+          },
+          {
+            "part": "end-cap",
+            "inside": false,
+            "epsilon": 0.001,
+            "playerR": 15,
+            "visibleRadius": 34,
+            "damage": 0,
+            "playerXY": [
+              888.991,
+              900
+            ],
+            "start": [
+              600,
+              900
+            ],
+            "end": [
+              839.99,
+              900
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "charge_cannot_damage_twice_even_if_fixture_removes_invulnerability",
+      "passed": true,
+      "elapsedMs": 9.451122999999995,
+      "syntheticFixture": true,
+      "evidence": {
+        "invulnerabilitySuppressedForStressOnly": true,
+        "damage": 23,
+        "attackSerial": 1,
+        "attackHit": true
+      }
+    },
+    {
+      "name": "relative_sweep_catches_player_crossing_between_substep_endpoints",
+      "passed": true,
+      "elapsedMs": 5.091743000000008,
+      "syntheticFixture": true,
+      "evidence": {
+        "syntheticExtremeSpeedOnly": 12000,
+        "reason": "Both actor substep endpoints are outside the visible capsule while the actual relative trajectory crosses it. This is robustness stress, not a playable speed claim.",
+        "before": {
+          "hp": 1000,
+          "x": 665.4518181818182,
+          "y": 840,
+          "bossX": 665.4518181818182,
+          "bossY": 900
+        },
+        "after": {
+          "hp": 977,
+          "x": 664.414299297496,
+          "y": 1059.9730707344834,
+          "bossX": 672.7242424242424,
+          "bossY": 900
+        },
+        "damage": 23
+      }
+    },
+    {
+      "name": "solid_rock_clips_the_warning_and_actual_straight_dash_consistently",
+      "passed": true,
+      "elapsedMs": 1.731476000000015,
+      "syntheticFixture": true,
+      "evidence": {
+        "warning": {
+          "id": 5,
+          "type": "guardian-warning",
+          "x": 600,
+          "y": 900,
+          "r": 34,
+          "t": 0,
+          "duration": 0.9,
+          "enemyId": 3,
+          "boss": true,
+          "attackSerial": 1,
+          "attackKind": "charge",
+          "shape": "capsule",
+          "startX": 600,
+          "startY": 900,
+          "endX": 725.99,
+          "endY": 900,
+          "warnX": 600,
+          "warnY": 900,
+          "dirX": 1,
+          "dirY": 0,
+          "windup": 0.9,
+          "chargeDuration": 0.55,
+          "recoverDuration": 1.1
+        },
+        "actualEnd": [
+          725.99,
+          900
+        ],
+        "sampledPositions": [
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            600,
+            900
+          ],
+          [
+            602.2907272727273,
+            900
+          ],
+          [
+            604.5814545454546,
+            900
+          ],
+          [
+            606.8721818181818,
+            900
+          ],
+          [
+            609.1629090909091,
+            900
+          ],
+          [
+            611.4536363636364,
+            900
+          ],
+          [
+            613.7443636363637,
+            900
+          ],
+          [
+            616.035090909091,
+            900
+          ],
+          [
+            618.3258181818181,
+            900
+          ],
+          [
+            620.6165454545454,
+            900
+          ],
+          [
+            622.9072727272727,
+            900
+          ],
+          [
+            625.198,
+            900
+          ],
+          [
+            627.4887272727273,
+            900
+          ],
+          [
+            629.7794545454545,
+            900
+          ],
+          [
+            632.0701818181818,
+            900
+          ],
+          [
+            634.3609090909091,
+            900
+          ],
+          [
+            636.6516363636364,
+            900
+          ],
+          [
+            638.9423636363637,
+            900
+          ],
+          [
+            641.233090909091,
+            900
+          ],
+          [
+            643.5238181818182,
+            900
+          ],
+          [
+            645.8145454545455,
+            900
+          ],
+          [
+            648.1052727272728,
+            900
+          ],
+          [
+            650.396,
+            900
+          ],
+          [
+            652.6867272727272,
+            900
+          ],
+          [
+            654.9774545454545,
+            900
+          ],
+          [
+            657.2681818181818,
+            900
+          ],
+          [
+            659.5589090909091,
+            900
+          ],
+          [
+            661.8496363636364,
+            900
+          ],
+          [
+            664.1403636363636,
+            900
+          ],
+          [
+            666.4310909090909,
+            900
+          ],
+          [
+            668.7218181818182,
+            900
+          ],
+          [
+            671.0125454545455,
+            900
+          ],
+          [
+            673.3032727272728,
+            900
+          ],
+          [
+            675.594,
+            900
+          ],
+          [
+            677.8847272727273,
+            900
+          ],
+          [
+            680.1754545454546,
+            900
+          ],
+          [
+            682.4661818181819,
+            900
+          ],
+          [
+            684.7569090909092,
+            900
+          ],
+          [
+            687.0476363636365,
+            900
+          ],
+          [
+            689.3383636363636,
+            900
+          ],
+          [
+            691.6290909090909,
+            900
+          ],
+          [
+            693.9198181818182,
+            900
+          ],
+          [
+            696.2105454545455,
+            900
+          ],
+          [
+            698.5012727272727,
+            900
+          ],
+          [
+            700.792,
+            900
+          ],
+          [
+            703.0827272727273,
+            900
+          ],
+          [
+            705.3734545454546,
+            900
+          ],
+          [
+            707.6641818181819,
+            900
+          ],
+          [
+            709.9549090909092,
+            900
+          ],
+          [
+            712.2456363636364,
+            900
+          ],
+          [
+            714.5363636363637,
+            900
+          ],
+          [
+            716.827090909091,
+            900
+          ],
+          [
+            719.1178181818183,
+            900
+          ],
+          [
+            721.4085454545454,
+            900
+          ],
+          [
+            723.6992727272727,
+            900
+          ]
+        ],
+        "damage": 0,
+        "obstacle": {
+          "x": 780,
+          "y": 900,
+          "r": 20
+        }
+      }
+    },
+    {
+      "name": "world_edge_clips_dash_foot_position_without_sliding_or_tunnelling",
+      "passed": true,
+      "elapsedMs": 0.7792429999999797,
+      "syntheticFixture": true,
+      "evidence": {
+        "worldWidth": 1536,
+        "bossR": 32,
+        "warningEnd": [
+          1495.99,
+          900
+        ],
+        "actualEnd": [
+          1495.99,
+          900
+        ]
+      }
+    },
+    {
+      "name": "blocked_short_charge_becomes_one_readable_stomp_not_zero_length_dash",
+      "passed": true,
+      "elapsedMs": 4.842397000000005,
+      "syntheticFixture": true,
+      "evidence": {
+        "attackKind": "stomp",
+        "warning": {
+          "id": 5,
+          "type": "guardian-warning",
+          "x": 600,
+          "y": 900,
+          "r": 155,
+          "t": 0,
+          "duration": 0.9,
+          "enemyId": 3,
+          "boss": true,
+          "attackSerial": 1,
+          "attackKind": "stomp",
+          "shape": "circle",
+          "startX": 600,
+          "startY": 900,
+          "endX": 600,
+          "endY": 900,
+          "warnX": 600,
+          "warnY": 900,
+          "dirX": 1,
+          "dirY": 0,
+          "windup": 0.9,
+          "chargeDuration": 0.55,
+          "recoverDuration": 1.05
+        },
+        "damage": 0,
+        "recoverDuration": 1.05
+      }
+    },
+    {
+      "name": "stomp_circle_boundary_and_locked_center_match_actual_damage",
+      "passed": true,
+      "elapsedMs": 7.484713999999997,
+      "syntheticFixture": true,
+      "evidence": {
+        "cases": [
+          {
+            "inside": true,
+            "epsilon": 0.001,
+            "warning": {
+              "id": 5,
+              "type": "guardian-warning",
+              "x": 600,
+              "y": 900,
+              "r": 155,
+              "t": 0,
+              "duration": 0.9,
+              "enemyId": 3,
+              "boss": true,
+              "attackSerial": 1,
+              "attackKind": "stomp",
+              "shape": "circle",
+              "startX": 600,
+              "startY": 900,
+              "endX": 600,
+              "endY": 900,
+              "warnX": 600,
+              "warnY": 900,
+              "dirX": 1,
+              "dirY": 0,
+              "windup": 0.9,
+              "chargeDuration": 0.55,
+              "recoverDuration": 1.05
+            },
+            "playerXY": [
+              789.999,
+              900
+            ],
+            "damage": 23
+          },
+          {
+            "inside": false,
+            "epsilon": 0.001,
+            "warning": {
+              "id": 5,
+              "type": "guardian-warning",
+              "x": 600,
+              "y": 900,
+              "r": 155,
+              "t": 0,
+              "duration": 0.9,
+              "enemyId": 3,
+              "boss": true,
+              "attackSerial": 1,
+              "attackKind": "stomp",
+              "shape": "circle",
+              "startX": 600,
+              "startY": 900,
+              "endX": 600,
+              "endY": 900,
+              "warnX": 600,
+              "warnY": 900,
+              "dirX": 1,
+              "dirY": 0,
+              "windup": 0.9,
+              "chargeDuration": 0.55,
+              "recoverDuration": 1.05
+            },
+            "playerXY": [
+              770.001,
+              900
+            ],
+            "damage": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "real_attack_sequence_alternates_charge_stomp_with_unique_serials",
+      "passed": true,
+      "elapsedMs": 9.222928999999993,
+      "syntheticFixture": true,
+      "evidence": {
+        "sequence": [
+          {
+            "serial": 1,
+            "kind": "charge",
+            "windup": 0.9,
+            "radius": 34,
+            "start": [
+              600,
+              900
+            ],
+            "end": [
+              839.99,
+              900
+            ]
+          },
+          {
+            "serial": 2,
+            "kind": "stomp",
+            "windup": 0.9,
+            "radius": 155,
+            "start": [
+              859.3100000000015,
+              900
+            ],
+            "end": [
+              859.3100000000015,
+              900
+            ]
+          },
+          {
+            "serial": 3,
+            "kind": "charge",
+            "windup": 0.9,
+            "radius": 34,
+            "start": [
+              879.3200000000031,
+              900
+            ],
+            "end": [
+              1119.3100000000031,
+              900
+            ]
+          },
+          {
+            "serial": 4,
+            "kind": "stomp",
+            "windup": 0.9,
+            "radius": 155,
+            "start": [
+              1022.7099999999955,
+              900
+            ],
+            "end": [
+              1022.7099999999955,
+              900
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "recover_is_a_real_one_second_melee_counter_window_not_major_stagger",
+      "passed": true,
+      "elapsedMs": 12.506281000000001,
+      "syntheticFixture": true,
+      "evidence": {
+        "cases": [
+          {
+            "kind": "charge",
+            "entered": 1.450999999999951,
+            "duration": 1.1,
+            "meleeAttackId": 1,
+            "bossBeforeHP": 130,
+            "bossAfterHP": 126,
+            "stagger": 0,
+            "knock": 0,
+            "actualExitAge": 1.099999999999879
+          },
+          {
+            "kind": "stomp",
+            "entered": 0.9010000000000007,
+            "duration": 1.05,
+            "meleeAttackId": 1,
+            "bossBeforeHP": 130,
+            "bossAfterHP": 126,
+            "stagger": 0,
+            "knock": 0,
+            "actualExitAge": 1.0499999999998952
+          }
+        ]
+      }
+    },
+    {
+      "name": "hitting_major_during_windup_does_not_cancel_or_retarget_warning",
+      "passed": true,
+      "elapsedMs": 0.4771479999999997,
+      "syntheticFixture": true,
+      "evidence": {
+        "beforeHP": 130,
+        "afterHP": 126,
+        "warningStillActive": true,
+        "lock": {
+          "startX": 600,
+          "startY": 900,
+          "endX": 839.99,
+          "endY": 900,
+          "dirX": 1,
+          "dirY": 0,
+          "attackKind": "charge",
+          "attackRadius": 34,
+          "attackSerial": 1
+        },
+        "meleeAttackId": 1
+      }
+    },
+    {
+      "name": "trial_requires_actual_boss_kill_and_clears_its_warning_on_victory",
+      "passed": true,
+      "elapsedMs": 0.5832069999999874,
+      "syntheticFixture": true,
+      "evidence": {
+        "explicitFixtureBossHP": 4,
+        "phase": "won",
+        "result": {
+          "mode": "guardian-trial",
+          "trialPreset": [
+            "power",
+            "power",
+            "quick",
+            "guard",
+            "vitality",
+            "flow"
+          ],
+          "time": 0.22100000000000017,
+          "kills": 1,
+          "level": 7,
+          "chestOpened": false,
+          "chapterId": "forest-1",
+          "chapterTitle": "首领试炼",
+          "eliteDefeated": false
+        },
+        "guardianDefeatedAt": 0.22100000000000017
+      }
+    },
+    {
+      "name": "real_stomp_can_defeat_trial_and_official_restart_recovers_it",
+      "passed": true,
+      "elapsedMs": 7.252514999999988,
+      "syntheticFixture": true,
+      "evidence": {
+        "syntheticPlayerHPBeforeHit": 1,
+        "lostResult": {
+          "mode": "guardian-trial",
+          "trialPreset": [
+            "power",
+            "power",
+            "quick",
+            "guard",
+            "vitality",
+            "flow"
+          ],
+          "time": 0.9010000000000007,
+          "kills": 0,
+          "level": 7,
+          "chestOpened": false,
+          "chapterId": "forest-1",
+          "chapterTitle": "首领试炼",
+          "eliteDefeated": false
+        },
+        "restarted": {
+          "mode": "guardian-trial",
+          "time": 0,
+          "hp": 118,
+          "bossHP": 130,
+          "level": 7
+        }
+      }
+    },
+    {
+      "name": "trial_time_does_not_grant_victory_or_spawn_story_waves",
+      "passed": true,
+      "elapsedMs": 12.138486999999998,
+      "syntheticFixture": true,
+      "evidence": {
+        "explicitFixtureProtection": true,
+        "time": 180.00000000003539,
+        "phase": "play",
+        "bossHP": 130,
+        "enemyCount": 1,
+        "encounters": {
+          "eliteSpawnedAt": null,
+          "eliteDefeatedAt": null,
+          "guardianSpawnedAt": 0,
+          "guardianDefeatedAt": null
+        }
+      }
+    },
+    {
+      "name": "story_guardian_still_requires_both_150_seconds_and_elite_defeat",
+      "passed": true,
+      "elapsedMs": 279.283001,
+      "syntheticFixture": true,
+      "evidence": {
+        "fixtureEdits": [
+          "very long player invulnerability and disabled automatic melee preserve living enemies while clock advances",
+          "elite is defeated only through real damage API at the desired boundary"
+        ],
+        "earlyDefeatSpawnAt": 150.00000000001396,
+        "lateDefeatSpawnAt": 150.1010000000116,
+        "constants": {
+          "eliteAt": 65,
+          "guardianAt": 150
+        },
+        "numericAndInvalidModesRemainStory": true
+      }
+    },
+    {
+      "name": "nonplay_upgrade_gate_freezes_every_guardian_phase_and_then_resumes",
+      "passed": true,
+      "elapsedMs": 15.208497000000023,
+      "syntheticFixture": true,
+      "evidence": {
+        "purpose": "Explicit synthetic phase gate only; native pause button is validated separately by parent",
+        "cases": [
+          {
+            "phase": "windup",
+            "bossMode": "windup",
+            "attackKind": "charge",
+            "attackSerial": 1,
+            "frozenTime": 0.001,
+            "resumedTime": 0.002
+          },
+          {
+            "phase": "charge",
+            "bossMode": "charge",
+            "attackKind": "charge",
+            "attackSerial": 1,
+            "frozenTime": 0.9010000000000007,
+            "resumedTime": 0.9020000000000007
+          },
+          {
+            "phase": "recover",
+            "bossMode": "recover",
+            "attackKind": "charge",
+            "attackSerial": 1,
+            "frozenTime": 1.450999999999951,
+            "resumedTime": 1.4519999999999509
+          },
+          {
+            "phase": "stomp-windup",
+            "bossMode": "windup",
+            "attackKind": "stomp",
+            "attackSerial": 1,
+            "frozenTime": 0.001,
+            "resumedTime": 0.002
+          }
+        ]
+      }
+    },
+    {
+      "name": "approved_F25_ordinary_melee_timing_and_reaction_are_unchanged",
+      "passed": true,
+      "elapsedMs": 8.527702999999974,
+      "syntheticFixture": true,
+      "evidence": {
+        "baselineF25SHA256": "1551e44b85fd96087b510a831e341dd2cb051f80f1f9fbdc7677f8ee5ebe9c21",
+        "traces": [
+          {
+            "atHit": {
+              "hp": 18,
+              "attackId": 1,
+              "impact": [
+                {
+                  "source": "melee",
+                  "attackId": 1,
+                  "damage": 2,
+                  "enemyId": 1
+                }
+              ]
+            },
+            "knocked": 14.999999999997726,
+            "attackT": -1,
+            "stagger": 0,
+            "knockT": 0
+          },
+          {
+            "atHit": {
+              "hp": 18,
+              "attackId": 1,
+              "impact": [
+                {
+                  "source": "melee",
+                  "attackId": 1,
+                  "damage": 2,
+                  "enemyId": 1
+                }
+              ]
+            },
+            "knocked": 14.999999999997726,
+            "attackT": -1,
+            "stagger": 0,
+            "knockT": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "approved_F25_instant_pulse_radius_damage_tail_and_cooldown_are_unchanged",
+      "passed": true,
+      "elapsedMs": 15.161246000000006,
+      "syntheticFixture": true,
+      "evidence": {
+        "baselineF25SHA256": "1551e44b85fd96087b510a831e341dd2cb051f80f1f9fbdc7677f8ee5ebe9c21",
+        "traces": [
+          {
+            "enemyHP": 17,
+            "instantDistance": 15,
+            "pulseDuration": 1.35,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "pulseDamage": 3,
+            "pulseCooldown": 6.639999999999546
+          },
+          {
+            "enemyHP": 17,
+            "instantDistance": 15,
+            "pulseDuration": 1.35,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "pulseDamage": 3,
+            "pulseCooldown": 6.639999999999546
+          }
+        ]
+      }
+    }
+  ],
+  "previousRuns": [
+    {
+      "scope": "CPU synthetic boundary and state-machine fixtures only. Not browser/native input, pixels, audio, a physical iPhone, or an unmodified full-level playthrough.",
+      "sourceCommit": "working-tree-f2-6",
+      "sourceSHA256": "c1d9fbed9d454343a7aae0383254ce21823bbd6a86ed7b8acf463aaca39b13ab",
+      "baselineF25SHA256": "1551e44b85fd96087b510a831e341dd2cb051f80f1f9fbdc7677f8ee5ebe9c21",
+      "gameplayFixtureEditsAreExplicit": true,
+      "tests": [
+        {
+          "name": "official_trial_is_a_labelled_six_choice_preset_not_a_timer_skip",
+          "passed": true,
+          "elapsedMs": 4.419609999999999,
+          "syntheticFixture": true,
+          "evidence": {
+            "mode": "guardian-trial",
+            "trialConfig": {
+              "title": "首领试炼 · 固定修行",
+              "preset": [
+                "power",
+                "power",
+                "quick",
+                "guard",
+                "vitality",
+                "flow"
+              ],
+              "startLevel": 7
+            },
+            "time": 0,
+            "level": 7,
+            "bossHP": 130,
+            "stats": {
+              "damage": 4,
+              "interval": 0.8925,
+              "range": 106,
+              "pulseDamage": 5,
+              "pulseRadius": 188,
+              "pulseInterval": 8,
+              "armor": 1,
+              "regen": 0,
+              "magnet": 152
+            },
+            "baselineSameRegularUpgradeStats": true,
+            "sourceOfChoiceAvailability": "Synthetic old-build choice cards used only to compare modifier paths"
+          }
+        },
+        {
+          "name": "restart_keeps_trial_mode_and_resets_boss_clock_serial_and_resources",
+          "passed": true,
+          "elapsedMs": 8.323516999999995,
+          "syntheticFixture": true,
+          "evidence": {
+            "mode": "guardian-trial",
+            "time": 0,
+            "resetHP": 118,
+            "bossHP": 130,
+            "snapshotIsDetached": true
+          }
+        },
+        {
+          "name": "official_trial_placement_remains_legal_after_real_obstacles",
+          "passed": true,
+          "elapsedMs": 0.8056229999999971,
+          "syntheticFixture": true,
+          "evidence": {
+            "player": [
+              890,
+              1120
+            ],
+            "boss": [
+              1070,
+              1120
+            ],
+            "time": 0,
+            "mode": "guardian-trial",
+            "obstacles": [
+              {
+                "x": 800,
+                "y": 1120,
+                "r": 60
+              },
+              {
+                "x": 830,
+                "y": 980,
+                "r": 60
+              }
+            ]
+          }
+        },
+        {
+          "name": "charge_locks_direction_warning_and_endpoint_before_player_dodge",
+          "passed": true,
+          "elapsedMs": 15.801500000000004,
+          "syntheticFixture": true,
+          "evidence": {
+            "lock": {
+              "startX": 600,
+              "startY": 900,
+              "endX": 839.99,
+              "endY": 900,
+              "dirX": 1,
+              "dirY": 0,
+              "attackKind": "charge",
+              "attackRadius": 34,
+              "attackSerial": 1
+            },
+            "warning": {
+              "id": 5,
+              "type": "guardian-warning",
+              "x": 600,
+              "y": 900,
+              "r": 34,
+              "t": 0,
+              "duration": 0.9,
+              "enemyId": 3,
+              "boss": true,
+              "attackSerial": 1,
+              "attackKind": "charge",
+              "shape": "capsule",
+              "startX": 600,
+              "startY": 900,
+              "endX": 839.99,
+              "endY": 900,
+              "warnX": 600,
+              "warnY": 900,
+              "dirX": 1,
+              "dirY": 0,
+              "windup": 0.9,
+              "chargeDuration": 0.55,
+              "recoverDuration": 1.1
+            },
+            "playerDodgeY": 1024.080000000026,
+            "damage": 0,
+            "actualEnd": [
+              839.99,
+              900
+            ],
+            "fixtureEdits": [
+              "custom legal clear-arena positions",
+              "player HP1000/invuln0/armor0",
+              "player automatic melee disabled with cooldown",
+              "boss initial cooldown/spawn delay0 and requested next attack kind"
+            ]
+          }
+        },
+        {
+          "name": "capsule_side_and_both_end_caps_match_plus_minus_epsilon",
+          "passed": true,
+          "elapsedMs": 45.841722000000004,
+          "syntheticFixture": true,
+          "evidence": {
+            "method": "Place independent known inside/outside points on the actual emitted axis-aligned capsule; call real simulation through the whole charge. No production distance predicate is copied.",
+            "cases": [
+              {
+                "part": "side",
+                "inside": true,
+                "epsilon": 0.001,
+                "playerR": 15,
+                "visibleRadius": 34,
+                "damage": 23,
+                "playerXY": [
+                  719.995,
+                  968.999
+                ],
+                "start": [
+                  600,
+                  900
+                ],
+                "end": [
+                  839.99,
+                  900
+                ]
+              },
+              {
+                "part": "side",
+                "inside": false,
+                "epsilon": 0.001,
+                "playerR": 15,
+                "visibleRadius": 34,
+                "damage": 0,
+                "playerXY": [
+                  719.995,
+                  949.001
+                ],
+                "start": [
+                  600,
+                  900
+                ],
+                "end": [
+                  839.99,
+                  900
+                ]
+              },
+              {
+                "part": "start-cap",
+                "inside": true,
+                "epsilon": 0.001,
+                "playerR": 15,
+                "visibleRadius": 34,
+                "damage": 23,
+                "playerXY": [
+                  531.001,
+                  900
+                ],
+                "start": [
+                  600,
+                  900
+                ],
+                "end": [
+                  839.99,
+                  900
+                ]
+              },
+              {
+                "part": "start-cap",
+                "inside": false,
+                "epsilon": 0.001,
+                "playerR": 15,
+                "visibleRadius": 34,
+                "damage": 0,
+                "playerXY": [
+                  550.999,
+                  900
+                ],
+                "start": [
+                  600,
+                  900
+                ],
+                "end": [
+                  839.99,
+                  900
+                ]
+              },
+              {
+                "part": "end-cap",
+                "inside": true,
+                "epsilon": 0.001,
+                "playerR": 15,
+                "visibleRadius": 34,
+                "damage": 23,
+                "playerXY": [
+                  908.989,
+                  900
+                ],
+                "start": [
+                  600,
+                  900
+                ],
+                "end": [
+                  839.99,
+                  900
+                ]
+              },
+              {
+                "part": "end-cap",
+                "inside": false,
+                "epsilon": 0.001,
+                "playerR": 15,
+                "visibleRadius": 34,
+                "damage": 0,
+                "playerXY": [
+                  888.991,
+                  900
+                ],
+                "start": [
+                  600,
+                  900
+                ],
+                "end": [
+                  839.99,
+                  900
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "charge_cannot_damage_twice_even_if_fixture_removes_invulnerability",
+          "passed": true,
+          "elapsedMs": 8.777360000000016,
+          "syntheticFixture": true,
+          "evidence": {
+            "invulnerabilitySuppressedForStressOnly": true,
+            "damage": 23,
+            "attackSerial": 1,
+            "attackHit": true
+          }
+        },
+        {
+          "name": "relative_sweep_catches_player_crossing_between_substep_endpoints",
+          "passed": true,
+          "elapsedMs": 5.858976999999982,
+          "syntheticFixture": true,
+          "evidence": {
+            "syntheticExtremeSpeedOnly": 12000,
+            "reason": "Both actor substep endpoints are outside the visible capsule while the actual relative trajectory crosses it. This is robustness stress, not a playable speed claim.",
+            "before": {
+              "hp": 1000,
+              "x": 665.4518181818182,
+              "y": 840,
+              "bossX": 665.4518181818182,
+              "bossY": 900
+            },
+            "after": {
+              "hp": 977,
+              "x": 664.414299297496,
+              "y": 1059.9730707344834,
+              "bossX": 672.7242424242424,
+              "bossY": 900
+            },
+            "damage": 23
+          }
+        },
+        {
+          "name": "solid_rock_clips_the_warning_and_actual_straight_dash_consistently",
+          "passed": true,
+          "elapsedMs": 1.240495999999979,
+          "syntheticFixture": true,
+          "evidence": {
+            "warning": {
+              "id": 5,
+              "type": "guardian-warning",
+              "x": 600,
+              "y": 900,
+              "r": 34,
+              "t": 0,
+              "duration": 0.9,
+              "enemyId": 3,
+              "boss": true,
+              "attackSerial": 1,
+              "attackKind": "charge",
+              "shape": "capsule",
+              "startX": 600,
+              "startY": 900,
+              "endX": 725.99,
+              "endY": 900,
+              "warnX": 600,
+              "warnY": 900,
+              "dirX": 1,
+              "dirY": 0,
+              "windup": 0.9,
+              "chargeDuration": 0.55,
+              "recoverDuration": 1.1
+            },
+            "actualEnd": [
+              725.99,
+              900
+            ],
+            "sampledPositions": [
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                600,
+                900
+              ],
+              [
+                602.2907272727273,
+                900
+              ],
+              [
+                604.5814545454546,
+                900
+              ],
+              [
+                606.8721818181818,
+                900
+              ],
+              [
+                609.1629090909091,
+                900
+              ],
+              [
+                611.4536363636364,
+                900
+              ],
+              [
+                613.7443636363637,
+                900
+              ],
+              [
+                616.035090909091,
+                900
+              ],
+              [
+                618.3258181818181,
+                900
+              ],
+              [
+                620.6165454545454,
+                900
+              ],
+              [
+                622.9072727272727,
+                900
+              ],
+              [
+                625.198,
+                900
+              ],
+              [
+                627.4887272727273,
+                900
+              ],
+              [
+                629.7794545454545,
+                900
+              ],
+              [
+                632.0701818181818,
+                900
+              ],
+              [
+                634.3609090909091,
+                900
+              ],
+              [
+                636.6516363636364,
+                900
+              ],
+              [
+                638.9423636363637,
+                900
+              ],
+              [
+                641.233090909091,
+                900
+              ],
+              [
+                643.5238181818182,
+                900
+              ],
+              [
+                645.8145454545455,
+                900
+              ],
+              [
+                648.1052727272728,
+                900
+              ],
+              [
+                650.396,
+                900
+              ],
+              [
+                652.6867272727272,
+                900
+              ],
+              [
+                654.9774545454545,
+                900
+              ],
+              [
+                657.2681818181818,
+                900
+              ],
+              [
+                659.5589090909091,
+                900
+              ],
+              [
+                661.8496363636364,
+                900
+              ],
+              [
+                664.1403636363636,
+                900
+              ],
+              [
+                666.4310909090909,
+                900
+              ],
+              [
+                668.7218181818182,
+                900
+              ],
+              [
+                671.0125454545455,
+                900
+              ],
+              [
+                673.3032727272728,
+                900
+              ],
+              [
+                675.594,
+                900
+              ],
+              [
+                677.8847272727273,
+                900
+              ],
+              [
+                680.1754545454546,
+                900
+              ],
+              [
+                682.4661818181819,
+                900
+              ],
+              [
+                684.7569090909092,
+                900
+              ],
+              [
+                687.0476363636365,
+                900
+              ],
+              [
+                689.3383636363636,
+                900
+              ],
+              [
+                691.6290909090909,
+                900
+              ],
+              [
+                693.9198181818182,
+                900
+              ],
+              [
+                696.2105454545455,
+                900
+              ],
+              [
+                698.5012727272727,
+                900
+              ],
+              [
+                700.792,
+                900
+              ],
+              [
+                703.0827272727273,
+                900
+              ],
+              [
+                705.3734545454546,
+                900
+              ],
+              [
+                707.6641818181819,
+                900
+              ],
+              [
+                709.9549090909092,
+                900
+              ],
+              [
+                712.2456363636364,
+                900
+              ],
+              [
+                714.5363636363637,
+                900
+              ],
+              [
+                716.827090909091,
+                900
+              ],
+              [
+                719.1178181818183,
+                900
+              ],
+              [
+                721.4085454545454,
+                900
+              ],
+              [
+                723.6992727272727,
+                900
+              ]
+            ],
+            "damage": 0,
+            "obstacle": {
+              "x": 780,
+              "y": 900,
+              "r": 20
+            }
+          }
+        },
+        {
+          "name": "world_edge_clips_dash_foot_position_without_sliding_or_tunnelling",
+          "passed": true,
+          "elapsedMs": 2.3135320000000092,
+          "syntheticFixture": true,
+          "evidence": {
+            "worldWidth": 1536,
+            "bossR": 32,
+            "warningEnd": [
+              1495.99,
+              900
+            ],
+            "actualEnd": [
+              1495.99,
+              900
+            ]
+          }
+        },
+        {
+          "name": "blocked_short_charge_becomes_one_readable_stomp_not_zero_length_dash",
+          "passed": true,
+          "elapsedMs": 4.43663699999999,
+          "syntheticFixture": true,
+          "evidence": {
+            "attackKind": "stomp",
+            "warning": {
+              "id": 5,
+              "type": "guardian-warning",
+              "x": 600,
+              "y": 900,
+              "r": 155,
+              "t": 0,
+              "duration": 0.9,
+              "enemyId": 3,
+              "boss": true,
+              "attackSerial": 1,
+              "attackKind": "stomp",
+              "shape": "circle",
+              "startX": 600,
+              "startY": 900,
+              "endX": 600,
+              "endY": 900,
+              "warnX": 600,
+              "warnY": 900,
+              "dirX": 1,
+              "dirY": 0,
+              "windup": 0.9,
+              "chargeDuration": 0.55,
+              "recoverDuration": 1.05
+            },
+            "damage": 0,
+            "recoverDuration": 1.05
+          }
+        },
+        {
+          "name": "stomp_circle_boundary_and_locked_center_match_actual_damage",
+          "passed": true,
+          "elapsedMs": 8.205278000000021,
+          "syntheticFixture": true,
+          "evidence": {
+            "cases": [
+              {
+                "inside": true,
+                "epsilon": 0.001,
+                "warning": {
+                  "id": 5,
+                  "type": "guardian-warning",
+                  "x": 600,
+                  "y": 900,
+                  "r": 155,
+                  "t": 0,
+                  "duration": 0.9,
+                  "enemyId": 3,
+                  "boss": true,
+                  "attackSerial": 1,
+                  "attackKind": "stomp",
+                  "shape": "circle",
+                  "startX": 600,
+                  "startY": 900,
+                  "endX": 600,
+                  "endY": 900,
+                  "warnX": 600,
+                  "warnY": 900,
+                  "dirX": 1,
+                  "dirY": 0,
+                  "windup": 0.9,
+                  "chargeDuration": 0.55,
+                  "recoverDuration": 1.05
+                },
+                "playerXY": [
+                  789.999,
+                  900
+                ],
+                "damage": 23
+              },
+              {
+                "inside": false,
+                "epsilon": 0.001,
+                "warning": {
+                  "id": 5,
+                  "type": "guardian-warning",
+                  "x": 600,
+                  "y": 900,
+                  "r": 155,
+                  "t": 0,
+                  "duration": 0.9,
+                  "enemyId": 3,
+                  "boss": true,
+                  "attackSerial": 1,
+                  "attackKind": "stomp",
+                  "shape": "circle",
+                  "startX": 600,
+                  "startY": 900,
+                  "endX": 600,
+                  "endY": 900,
+                  "warnX": 600,
+                  "warnY": 900,
+                  "dirX": 1,
+                  "dirY": 0,
+                  "windup": 0.9,
+                  "chargeDuration": 0.55,
+                  "recoverDuration": 1.05
+                },
+                "playerXY": [
+                  770.001,
+                  900
+                ],
+                "damage": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "real_attack_sequence_alternates_charge_stomp_with_unique_serials",
+          "passed": true,
+          "elapsedMs": 8.643087000000008,
+          "syntheticFixture": true,
+          "evidence": {
+            "sequence": [
+              {
+                "serial": 1,
+                "kind": "charge",
+                "windup": 0.9,
+                "radius": 34,
+                "start": [
+                  600,
+                  900
+                ],
+                "end": [
+                  839.99,
+                  900
+                ]
+              },
+              {
+                "serial": 2,
+                "kind": "stomp",
+                "windup": 0.9,
+                "radius": 155,
+                "start": [
+                  859.3100000000015,
+                  900
+                ],
+                "end": [
+                  859.3100000000015,
+                  900
+                ]
+              },
+              {
+                "serial": 3,
+                "kind": "charge",
+                "windup": 0.9,
+                "radius": 34,
+                "start": [
+                  879.3200000000031,
+                  900
+                ],
+                "end": [
+                  1119.3100000000031,
+                  900
+                ]
+              },
+              {
+                "serial": 4,
+                "kind": "stomp",
+                "windup": 0.9,
+                "radius": 155,
+                "start": [
+                  1022.7099999999955,
+                  900
+                ],
+                "end": [
+                  1022.7099999999955,
+                  900
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "recover_is_a_real_one_second_melee_counter_window_not_major_stagger",
+          "passed": false,
+          "elapsedMs": 8.371076999999985,
+          "syntheticFixture": true,
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n130 !== 126\n",
+          "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n130 !== 126\n\n    at file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:147:314\n    at test (file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:61:57)\n    at file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:145:7"
+        },
+        {
+          "name": "hitting_major_during_windup_does_not_cancel_or_retarget_warning",
+          "passed": false,
+          "elapsedMs": 0.6056210000000135,
+          "syntheticFixture": true,
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n130 !== 126\n",
+          "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n130 !== 126\n\n    at file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:154:172\n    at test (file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:61:57)\n    at file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:153:7"
+        },
+        {
+          "name": "trial_requires_actual_boss_kill_and_clears_its_warning_on_victory",
+          "passed": false,
+          "elapsedMs": 0.8339849999999842,
+          "syntheticFixture": true,
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'play' !== 'won'\n",
+          "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'play' !== 'won'\n\n    at file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:159:195\n    at test (file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:61:57)\n    at file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:158:7"
+        },
+        {
+          "name": "real_stomp_can_defeat_trial_and_official_restart_recovers_it",
+          "passed": true,
+          "elapsedMs": 4.308424000000002,
+          "syntheticFixture": true,
+          "evidence": {
+            "syntheticPlayerHPBeforeHit": 1,
+            "lostResult": {
+              "mode": "guardian-trial",
+              "trialPreset": [
+                "power",
+                "power",
+                "quick",
+                "guard",
+                "vitality",
+                "flow"
+              ],
+              "time": 0.9010000000000007,
+              "kills": 0,
+              "level": 7,
+              "chestOpened": false,
+              "chapterId": "forest-1",
+              "chapterTitle": "首领试炼",
+              "eliteDefeated": false
+            },
+            "restarted": {
+              "mode": "guardian-trial",
+              "time": 0,
+              "hp": 118,
+              "bossHP": 130,
+              "level": 7
+            }
+          }
+        },
+        {
+          "name": "trial_time_does_not_grant_victory_or_spawn_story_waves",
+          "passed": true,
+          "elapsedMs": 10.158427000000017,
+          "syntheticFixture": true,
+          "evidence": {
+            "explicitFixtureProtection": true,
+            "time": 180.00000000003539,
+            "phase": "play",
+            "bossHP": 130,
+            "enemyCount": 1,
+            "encounters": {
+              "eliteSpawnedAt": null,
+              "eliteDefeatedAt": null,
+              "guardianSpawnedAt": 0,
+              "guardianDefeatedAt": null
+            }
+          }
+        },
+        {
+          "name": "story_guardian_still_requires_both_150_seconds_and_elite_defeat",
+          "passed": true,
+          "elapsedMs": 271.781337,
+          "syntheticFixture": true,
+          "evidence": {
+            "fixtureEdits": [
+              "very long player invulnerability and disabled automatic melee preserve living enemies while clock advances",
+              "elite is defeated only through real damage API at the desired boundary"
+            ],
+            "earlyDefeatSpawnAt": 150.00000000001666,
+            "lateDefeatSpawnAt": 150.1010000000116,
+            "constants": {
+              "eliteAt": 65,
+              "guardianAt": 150
+            },
+            "numericAndInvalidModesRemainStory": true
+          }
+        },
+        {
+          "name": "nonplay_upgrade_gate_freezes_every_guardian_phase_and_then_resumes",
+          "passed": false,
+          "elapsedMs": 15.494318000000021,
+          "syntheticFixture": true,
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'chase' !== 'windup'\n",
+          "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'chase' !== 'windup'\n\n    at fixture (file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:53:9)\n    at file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:183:15\n    at test (file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:61:57)\n    at file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:181:7"
+        },
+        {
+          "name": "approved_F25_ordinary_melee_timing_and_reaction_are_unchanged",
+          "passed": false,
+          "elapsedMs": 3.412044000000037,
+          "syntheticFixture": true,
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n20 !== 18\n",
+          "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n20 !== 18\n\n    at file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:190:172\n    at test (file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:61:57)\n    at file:///workspace/qa-forest/guardian-f2-6/cpu-contracts.mjs:189:7"
+        },
+        {
+          "name": "approved_F25_instant_pulse_radius_damage_tail_and_cooldown_are_unchanged",
+          "passed": true,
+          "elapsedMs": 13.56532100000004,
+          "syntheticFixture": true,
+          "evidence": {
+            "baselineF25SHA256": "1551e44b85fd96087b510a831e341dd2cb051f80f1f9fbdc7677f8ee5ebe9c21",
+            "traces": [
+              {
+                "enemyHP": 17,
+                "instantDistance": 15,
+                "pulseDuration": 1.35,
+                "pulseRadius": 188,
+                "pulseInterval": 8,
+                "pulseDamage": 3,
+                "pulseCooldown": 6.639999999999546
+              },
+              {
+                "enemyHP": 17,
+                "instantDistance": 15,
+                "pulseDuration": 1.35,
+                "pulseRadius": 188,
+                "pulseInterval": 8,
+                "pulseDamage": 3,
+                "pulseCooldown": 6.639999999999546
+              }
+            ]
+          }
+        }
+      ],
+      "sourceUnchangedDuringRun": true,
+      "passed": 16,
+      "failed": 5,
+      "status": "failed",
+      "normalNativeVictoryOrLossClaim": false,
+      "notes": [
+        "All CPU actor/HP/speed/cooldown changes are labelled synthetic fixtures. Official trial construction itself is a supported product mode, not a simulated story completion.",
+        "No browser, image/audio assertions, user-input recording, or physical-device performance is inferred.",
+        "Expected collision boundary points are independent known inside/outside placements on emitted geometry; production distance/clipping predicates are not reimplemented."
+      ]
+    }
+  ],
+  "harnessCorrection": "Advance uses integer repeated real steps to avoid a sub-femtosecond final remainder below the .22 gate; stomp fixture starts inside its documented205 trigger distance. No game code or acceptance boundary changed.",
+  "sourceUnchangedDuringRun": true,
+  "passed": 21,
+  "failed": 0,
+  "status": "passed",
+  "normalNativeVictoryOrLossClaim": false,
+  "notes": [
+    "All CPU actor/HP/speed/cooldown changes are labelled synthetic fixtures. Official trial construction itself is a supported product mode, not a simulated story completion.",
+    "No browser, image/audio assertions, user-input recording, or physical-device performance is inferred.",
+    "Expected collision boundary points are independent known inside/outside placements on emitted geometry; production distance/clipping predicates are not reimplemented."
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "kind": "CPU contracts; explicitly labelled synthetic boundary fixtures, no browser or physical-device claims",
+  "sourceSHA256": "c1d9fbed9d454343a7aae0383254ce21823bbd6a86ed7b8acf463aaca39b13ab",
+  "checks": [
+    {
+      "name": "trial is a distinct zero-time mode with one unchanged guardian and six shared upgrades",
+      "passed": true,
+      "mode": "guardian-trial",
+      "preset": [
+        "power",
+        "power",
+        "quick",
+        "guard",
+        "vitality",
+        "flow"
+      ],
+      "stats": {
+        "damage": 4,
+        "interval": 0.8925,
+        "range": 106,
+        "pulseDamage": 5,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "armor": 1,
+        "regen": 0,
+        "magnet": 152
+      }
+    },
+    {
+      "name": "default story retains empty spawn, original statistics and progression gates",
+      "passed": true,
+      "mode": "story",
+      "firstGuardianAt": 150
+    },
+    {
+      "name": "trial places both actors legally after actual obstacle installation",
+      "passed": true,
+      "syntheticObstacleList": true,
+      "positions": [
+        {
+          "x": 935,
+          "y": 1120,
+          "r": 15
+        },
+        {
+          "x": 965,
+          "y": 980,
+          "r": 32
+        }
+      ]
+    },
+    {
+      "name": "charge warning locks direction and exact radius; moving aside dodges the real attack",
+      "passed": true,
+      "fixtureOnly": true,
+      "locked": {
+        "startX": 800,
+        "startY": 800,
+        "endX": 800,
+        "endY": 1039.99,
+        "dirX": 0,
+        "dirY": 1
+      },
+      "realHp": 118
+    },
+    {
+      "name": "charge hits once along its swept path and stops exactly at its telegraphed endpoint",
+      "passed": true,
+      "fixtureOnly": true,
+      "hits": 1,
+      "damage": 22,
+      "end": [
+        800,
+        1039.99
+      ]
+    },
+    {
+      "name": "circle boundary uses the visible fixed centre and radius without early damage",
+      "passed": true,
+      "fixtureOnly": true,
+      "cases": [
+        {
+          "inside": true,
+          "hp": 96
+        },
+        {
+          "inside": false,
+          "hp": 118
+        }
+      ]
+    },
+    {
+      "name": "solid obstacles clip charge before the warning, every actual foot sample remains legal",
+      "passed": true,
+      "fixtureOnly": true,
+      "endpoint": [
+        800,
+        915.99
+      ],
+      "samples": 174
+    },
+    {
+      "name": "world edge clipping prevents tunnelling and keeps visible endpoint legal",
+      "passed": true,
+      "fixtureOnly": true,
+      "endpoint": [
+        1495.99,
+        800
+      ]
+    },
+    {
+      "name": "frozen upgrade does not advance windup, charge, recovery, effects or damage",
+      "passed": true,
+      "fixtureOnly": true,
+      "phases": [
+        "windup",
+        "charge",
+        "recover"
+      ]
+    },
+    {
+      "name": "real melee and pulse damage cannot stagger or displace a telegraphing guardian",
+      "passed": true,
+      "fixtureOnly": true,
+      "hp": 121,
+      "mode": "windup"
+    },
+    {
+      "name": "real lethal melee cancels windup warning; lethal pulse cancels a live charge",
+      "passed": true,
+      "fixtureOnly": true,
+      "cases": [
+        {
+          "phase": "windup",
+          "time": 0.2210000000000001
+        },
+        {
+          "phase": "charge",
+          "time": 0.9009999999999992
+        }
+      ]
+    },
+    {
+      "name": "no passive boss-body contact and no new monsters in the dedicated trial",
+      "passed": true,
+      "fixtureOnly": true,
+      "hp": 118
+    },
+    {
+      "name": "three dedicated trials are winnable through only real step/attack/pulse calls on the authored map",
+      "passed": true,
+      "stateInjection": false,
+      "fixtureOnly": false,
+      "authoredObstacles": 20,
+      "runs": [
+        {
+          "seed": 36,
+          "phase": "won",
+          "time": 35.083333333332625,
+          "hp": 118,
+          "damageEvents": 0,
+          "frames": 2105,
+          "seenMoves": [
+            "charge",
+            "stomp"
+          ]
+        },
+        {
+          "seed": 531,
+          "phase": "won",
+          "time": 35.083333333332625,
+          "hp": 118,
+          "damageEvents": 0,
+          "frames": 2105,
+          "seenMoves": [
+            "charge",
+            "stomp"
+          ]
+        },
+        {
+          "seed": 15734582,
+          "phase": "won",
+          "time": 35.083333333332625,
+          "hp": 118,
+          "damageEvents": 0,
+          "frames": 2105,
+          "seenMoves": [
+            "charge",
+            "stomp"
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

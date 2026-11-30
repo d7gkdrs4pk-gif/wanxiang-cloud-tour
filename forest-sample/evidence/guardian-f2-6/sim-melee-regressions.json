@@ -1,0 +1,262 @@
+{
+  "scope": "F2.6 rerun of accepted F2.5 CPU combat contracts, with guardian circle fixture selecting stomp and new effect names. Every enemy position/HP/phase setup below is an explicit synthetic boundary fixture. These are not browser play, raster rendering, audio, FPS, or physical-device claims.",
+  "baselineCommit": "a3cc2f2",
+  "physicalIPhone": false,
+  "source": {
+    "simulationSHA256": "c1d9fbed9d454343a7aae0383254ce21823bbd6a86ed7b8acf463aaca39b13ab",
+    "baselineSimulationSHA256": "f3256035b257e690857a9d488a19b2e5f7a6f3b310281ee8a7b0aa5759aa5bfd"
+  },
+  "checks": [
+    {
+      "name": "manual attack ID advances only on accepted attacks; hit is unique at .22 and recovery closes at .56",
+      "passed": true,
+      "fixture": true,
+      "hitAt": 0.221,
+      "hpBefore": 20,
+      "hpAfter": 18,
+      "recoveryAt": 0.561999999999999,
+      "attackId": 1
+    },
+    {
+      "name": "a real empty swing does not create a damage/impact/death event",
+      "passed": true,
+      "fixture": true,
+      "time": 0.5999999999999991,
+      "kills": 0,
+      "eventTypes": []
+    },
+    {
+      "name": "knockback is progressive, totals 15 world pixels in .05 seconds, and is not an instant teleport",
+      "passed": true,
+      "fixture": true,
+      "positions": [
+        848,
+        853,
+        858,
+        863
+      ],
+      "delta": 15,
+      "remainingStagger": 0.09000000000000002
+    },
+    {
+      "name": "progressive knockback respects a rock boundary on every step",
+      "passed": true,
+      "fixture": true,
+      "rock": {
+        "x": 896,
+        "y": 940,
+        "r": 30
+      },
+      "frames": [
+        {
+          "x": 851,
+          "y": 940,
+          "gap": 2
+        },
+        {
+          "x": 851,
+          "y": 940,
+          "gap": 2
+        },
+        {
+          "x": 851,
+          "y": 940,
+          "gap": 2
+        },
+        {
+          "x": 851,
+          "y": 940,
+          "gap": 2
+        },
+        {
+          "x": 851,
+          "y": 940,
+          "gap": 2
+        },
+        {
+          "x": 851,
+          "y": 940,
+          "gap": 2
+        },
+        {
+          "x": 851,
+          "y": 940,
+          "gap": 2
+        },
+        {
+          "x": 851,
+          "y": 940,
+          "gap": 2
+        }
+      ],
+      "actualPush": 3
+    },
+    {
+      "name": "stagger pauses chase/body contact while hurt timers and attack cooldown continue; chase then resumes",
+      "passed": true,
+      "fixture": true,
+      "beforeX": 797,
+      "afterX": 795.9324999999998,
+      "beforeHP": 100,
+      "afterHP": 90,
+      "cooldownBefore": 1,
+      "cooldownAfter": 0.8400000000000005
+    },
+    {
+      "name": "upgrade freezes attack, recoil, stagger and hurt timers and rejecting commands cannot advance IDs",
+      "passed": true,
+      "fixture": true,
+      "frozenAt": 0.01,
+      "knockBefore": 0.04000000000000001,
+      "knockAfter": 0.030000000000000006,
+      "staggerAfter": 0.11999999999999998
+    },
+    {
+      "name": "major enemies retain fixed ground tells and exact damaging delay when hit by melee",
+      "passed": true,
+      "fixture": true,
+      "cases": [
+        {
+          "elite": true,
+          "warningDuration": 0.82,
+          "center": [
+            848,
+            940
+          ],
+          "hpAfter": 82
+        },
+        {
+          "elite": false,
+          "warningDuration": 0.9,
+          "center": [
+            848,
+            940
+          ],
+          "hpAfter": 77
+        }
+      ]
+    },
+    {
+      "name": "pulse matches F2.4 instant damage/displacement/cooldown/radius/visual duration at interior and boundary points",
+      "passed": true,
+      "fixture": true,
+      "cases": [
+        {
+          "angle": 0,
+          "distance": 80,
+          "hp": 17,
+          "x": 863,
+          "y": 940
+        },
+        {
+          "angle": 0,
+          "distance": 200.999,
+          "hp": 17,
+          "x": 983.999,
+          "y": 940
+        },
+        {
+          "angle": 0,
+          "distance": 201.001,
+          "hp": 20,
+          "x": 969.001,
+          "y": 940
+        },
+        {
+          "angle": 0.7853981633974483,
+          "distance": 80,
+          "hp": 17,
+          "x": 835.175144212722,
+          "y": 1007.175144212722
+        },
+        {
+          "angle": 0.7853981633974483,
+          "distance": 200.999,
+          "hp": 17,
+          "x": 920.734357629513,
+          "y": 1092.734357629513
+        },
+        {
+          "angle": 0.7853981633974483,
+          "distance": 201.001,
+          "hp": 20,
+          "x": 910.1291701252773,
+          "y": 1082.1291701252771
+        },
+        {
+          "angle": 3.141592653589793,
+          "distance": 80,
+          "hp": 17,
+          "x": 673,
+          "y": 940
+        },
+        {
+          "angle": 3.141592653589793,
+          "distance": 200.999,
+          "hp": 17,
+          "x": 552.001,
+          "y": 940
+        },
+        {
+          "angle": 3.141592653589793,
+          "distance": 201.001,
+          "hp": 20,
+          "x": 566.999,
+          "y": 940
+        },
+        {
+          "angle": 4.71238898038469,
+          "distance": 80,
+          "hp": 17,
+          "x": 768,
+          "y": 845
+        },
+        {
+          "angle": 4.71238898038469,
+          "distance": 200.999,
+          "hp": 17,
+          "x": 768,
+          "y": 724.001
+        },
+        {
+          "angle": 4.71238898038469,
+          "distance": 201.001,
+          "hp": 20,
+          "x": 768,
+          "y": 738.999
+        }
+      ]
+    },
+    {
+      "name": "pulse does not damage late entrants and never applies repeated damage during the visual tail",
+      "passed": true,
+      "fixture": true,
+      "entryAt": 0.2,
+      "hpThroughTail": 20
+    },
+    {
+      "name": "multi-target hit events share the accepted attack ID and per-enemy death/XP happens once",
+      "passed": true,
+      "fixture": true,
+      "attackId": 1,
+      "hitAt": 0.2208333333333336,
+      "enemyIds": [
+        1,
+        101
+      ],
+      "kills": 2,
+      "allocatedXP": 4
+    },
+    {
+      "name": "accepted empty attack does not consume RNG or alter subsequent spawn IDs relative to F2.4",
+      "passed": true,
+      "fixture": true,
+      "rng": 1199734239,
+      "spawnId": 2,
+      "x": 531.0802007272512,
+      "y": 679.788411658468
+    }
+  ],
+  "sourceUnchangedDuringChecks": true,
+  "passed": true
+}

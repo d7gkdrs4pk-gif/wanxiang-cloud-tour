@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "53176f1c19f10833627a6b1d57d8e9788efa62fc",
+  "primary": "public/test.json",
+  "validation": "public/validation.json",
+  "performance": {
+    "allActive": {
+      "frames": 1491,
+      "fps": 59.682016139362105,
+      "p95Ms": 16.700000000000728,
+      "maxMs": 83.39999999999964
+    },
+    "bossAttackActive": {
+      "frames": 911,
+      "fps": 59.480282057978584,
+      "p95Ms": 16.799999999999272,
+      "maxMs": 83.39999999999964
+    }
+  },
+  "normalVictory": {
+    "time": 33.24869999999972,
+    "playerHP": 96
+  },
+  "normalDefeat": {
+    "time": 21.699066666666912,
+    "playerHP": 0,
+    "report": "flows/test.json"
+  },
+  "warningGeometryMatchesActualEffects": true,
+  "allCastDirectionsLocked": true,
+  "chargeDodgeAndMeleeCounterObserved": true,
+  "stompDodgeAndMeleeCounterObserved": true,
+  "maxBossFootAnchorError": 0.0,
+  "actualGuardianCuesDuringTake": 17,
+  "allThoseCuesPlayed": true,
+  "all27NetworkSourcesMatchFrozenLocal": true,
+  "webkitStatus": "passed",
+  "nativePauseResumeTrialRetryAndStorySwitch": "passed; see flows/test.json",
+  "DPR3FinalEntrySmoke": "Performed separately by root; see public-final-smoke.json",
+  "rawVideo": "public/raw/ (actual path in public/test.json)",
+  "realAudio": "public/actual-game-audio.webm",
+  "avSyncAndEncodedDelivery": "Performed by root from actual marker/audio; final common capture24.874s, not a speed change",
+  "environment": "Cloud Linux Chromium390x844DPR1; WebKit compatibility separately. Not a physical iPhone or WeChat device.",
+  "firstHitAndVictoryTakePreserved": "local-first-stomp-hit/test.json",
+  "controllerPolicy": "Final public neutral range115–135 for both attacks; no hidden nextAttackKind reads; react only to visible tell and shape."
+}

@@ -1,0 +1,89 @@
+{
+  "passed": 9,
+  "checks": [
+    "finite transforms",
+    "simulation not mutated",
+    "world foot unchanged",
+    "exact warning circle/capsule geometry",
+    "charge impact endpoint distinct from warning centre",
+    "new event isolation",
+    "two original painted poses",
+    "single cached dust canvas",
+    "reset counters without rebuilding canvas"
+  ],
+  "operations": 461,
+  "stats": {
+    "version": "F.2.6",
+    "phaseFrames": {
+      "chase": 5,
+      "windup": 5,
+      "charge": 5,
+      "recover": 5
+    },
+    "warningCounts": {
+      "circle": 1,
+      "capsule": 1
+    },
+    "impactCounts": {
+      "stomp": 1,
+      "charge": 1
+    },
+    "warningDraws": 2,
+    "warningEdgeDraws": 2,
+    "chargeTrailFrames": 5,
+    "recoveryFrames": 5,
+    "cachedCanvases": 1,
+    "lastPose": {
+      "enemyId": 13,
+      "attackSerial": 4,
+      "mode": "recover",
+      "attackKind": "charge",
+      "progress": 0.98,
+      "footX": 500,
+      "footY": 700,
+      "frameKey": "boss-idle",
+      "rotate": -0.00003143111111111152,
+      "scaleX": 1.0000251448888888,
+      "scaleY": 0.9998533214814815,
+      "offsetY": 0,
+      "flip": true
+    },
+    "lastWarning": {
+      "effectId": 81,
+      "enemyId": 13,
+      "attackSerial": 5,
+      "attackKind": "stomp",
+      "shape": "circle",
+      "x": 400,
+      "y": 700,
+      "startX": 400,
+      "startY": 700,
+      "endX": 400,
+      "endY": 700,
+      "r": 155,
+      "progress": 0.7777777777777777,
+      "eventTime": 0.7,
+      "duration": 0.9,
+      "observedAt": 3
+    },
+    "lastImpact": {
+      "effectId": 83,
+      "enemyId": 13,
+      "attackSerial": 5,
+      "attackKind": "stomp",
+      "shape": "circle",
+      "x": 400,
+      "y": 700,
+      "startX": 400,
+      "startY": 700,
+      "endX": 400,
+      "endY": 700,
+      "r": 155,
+      "impactX": 400,
+      "impactY": 700,
+      "eventTime": 0.14,
+      "progress": 0.15555555555555556
+    },
+    "geometryPolicy": "Exact world-space simulation circle/capsule; no squash, camera zoom or motion shake"
+  }
+}

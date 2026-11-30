@@ -1,0 +1,500 @@
+{
+  "version": "雾林试炼 F.2.6",
+  "mode": "guardian-trial",
+  "nativeTouch": true,
+  "noGameplayStateInjection": true,
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "environment": "Cloud Linux Chromium software Canvas2D390x844 DPR1, native CDP touchscreen",
+  "performance": {
+    "allActive": {
+      "frames": 1493,
+      "fps": 59.76207249903932,
+      "p95Ms": 16.799999999999272,
+      "maxMs": 66.69999999999982
+    },
+    "bossAttackActive": {
+      "frames": 902,
+      "fps": 59.60483711094955,
+      "p95Ms": 16.799999999999272,
+      "maxMs": 66.69999999999982
+    }
+  },
+  "controllerTransitions": [
+    {
+      "wall": 0.001498419499512238,
+      "time": 0.7500000000000004,
+      "serial": 0,
+      "mode": "chase",
+      "kind": null,
+      "bossHP": 130,
+      "playerHP": 118,
+      "playerXY": [
+        800,
+        1120
+      ],
+      "bossXY": [
+        828.5523216201406,
+        986.7558324393436
+      ]
+    },
+    {
+      "wall": 1.3133098964990495,
+      "time": 2.066599999999997,
+      "serial": 1,
+      "mode": "windup",
+      "kind": "charge",
+      "bossHP": 130,
+      "playerHP": 118,
+      "playerXY": [
+        764.0149139057728,
+        1287.9305816172493
+      ],
+      "bossXY": [
+        810.4818912511321,
+        1071.084545484716
+      ]
+    },
+    {
+      "wall": 2.1816447114997572,
+      "time": 2.933199999999994,
+      "serial": 1,
+      "mode": "charge",
+      "kind": "charge",
+      "bossHP": 130,
+      "playerHP": 118,
+      "playerXY": [
+        868.4965810144157,
+        1310.3194881931026
+      ],
+      "bossXY": [
+        808.9642029136708,
+        1078.1670956926362
+      ]
+    },
+    {
+      "wall": 2.767888992499138,
+      "time": 3.516499999999992,
+      "serial": 1,
+      "mode": "recover",
+      "kind": "charge",
+      "bossHP": 126,
+      "playerHP": 118,
+      "playerXY": [
+        868.4965810144157,
+        1310.3194881931026
+      ],
+      "bossXY": [
+        760.1970366966914,
+        1305.7473535784545
+      ]
+    },
+    {
+      "wall": 3.8894677034995766,
+      "time": 4.633199999999997,
+      "serial": 1,
+      "mode": "chase",
+      "kind": "charge",
+      "bossHP": 117,
+      "playerHP": 118,
+      "playerXY": [
+        839.9089918552219,
+        1309.1125701955018
+      ],
+      "bossXY": [
+        762.5018836546469,
+        1305.8446577942052
+      ]
+    },
+    {
+      "wall": 5.3352482364989555,
+      "time": 6.083100000000012,
+      "serial": 2,
+      "mode": "windup",
+      "kind": "stomp",
+      "bossHP": 113,
+      "playerHP": 118,
+      "playerXY": [
+        977.475067841638,
+        1314.9201220667987
+      ],
+      "bossXY": [
+        855.5551979869037,
+        1309.773072515463
+      ]
+    },
+    {
+      "wall": 6.167050279499563,
+      "time": 6.916400000000023,
+      "serial": 2,
+      "mode": "recover",
+      "kind": "stomp",
+      "bossHP": 109,
+      "playerHP": 118,
+      "playerXY": [
+        1025.5874489714845,
+        1414.8162776478239
+      ],
+      "bossXY": [
+        855.5551979869037,
+        1309.773072515463
+      ]
+    },
+    {
+      "wall": 7.250000964499122,
+      "time": 7.999600000000037,
+      "serial": 2,
+      "mode": "chase",
+      "kind": "stomp",
+      "bossHP": 105,
+      "playerHP": 118,
+      "playerXY": [
+        937.2967836510502,
+        1360.2717072060263
+      ],
+      "bossXY": [
+        858.4863580783178,
+        1311.5838959962316
+      ]
+    },
+    {
+      "wall": 8.684787618499286,
+      "time": 9.433000000000103,
+      "serial": 3,
+      "mode": "windup",
+      "kind": "charge",
+      "bossHP": 101,
+      "playerHP": 118,
+      "playerXY": [
+        1125.6099375172205,
+        1476.60858210545
+      ],
+      "bossXY": [
+        940.6684122167012,
+        1362.3546550765905
+      ]
+    },
+    {
+      "wall": 9.558433308499843,
+      "time": 10.31620000000014,
+      "serial": 3,
+      "mode": "charge",
+      "kind": "charge",
+      "bossHP": 101,
+      "playerHP": 118,
+      "playerXY": [
+        1179.9430394070582,
+        1388.9447494223198
+      ],
+      "bossXY": [
+        940.6684122167012,
+        1362.3546550765905
+      ]
+    },
+    {
+      "wall": 10.107071136499144,
+      "time": 10.866200000000168,
+      "serial": 3,
+      "mode": "recover",
+      "kind": "charge",
+      "bossHP": 97,
+      "playerHP": 118,
+      "playerXY": [
+        1179.9430394070582,
+        1388.9447494223198
+      ],
+      "bossXY": [
+        1144.8389165703165,
+        1488.4879387569513
+      ]
+    },
+    {
+      "wall": 11.224371614499432,
+      "time": 11.98290000000022,
+      "serial": 3,
+      "mode": "chase",
+      "kind": "charge",
+      "bossHP": 93,
+      "playerHP": 118,
+      "playerXY": [
+        1171.3802958468984,
+        1413.225742885612
+      ],
+      "bossXY": [
+        1145.2221459360987,
+        1487.401232475014
+      ]
+    },
+    {
+      "wall": 12.667685990499194,
+      "time": 13.416100000000283,
+      "serial": 4,
+      "mode": "windup",
+      "kind": "stomp",
+      "bossHP": 89,
+      "playerHP": 118,
+      "playerXY": [
+        1202.7608240486745,
+        1297.7048819898746
+      ],
+      "bossXY": [
+        1206.0378788160015,
+        1417.761729579969
+      ]
+    },
+    {
+      "wall": 13.57005602749905,
+      "time": 14.316000000000319,
+      "serial": 4,
+      "mode": "recover",
+      "kind": "stomp",
+      "bossHP": 85,
+      "playerHP": 118,
+      "playerXY": [
+        1206.338190148253,
+        1219.989957016632
+      ],
+      "bossXY": [
+        1206.0378788160015,
+        1417.761729579969
+      ]
+    },
+    {
+      "wall": 14.62994600049933,
+      "time": 15.38270000000036,
+      "serial": 4,
+      "mode": "chase",
+      "kind": "stomp",
+      "bossHP": 76,
+      "playerHP": 118,
+      "playerXY": [
+        1206.1849551128225,
+        1320.9036176191328
+      ],
+      "bossXY": [
+        1207.9889407771243,
+        1414.9168059910398
+      ]
+    },
+    {
+      "wall": 16.118234719499014,
+      "time": 16.86600000000034,
+      "serial": 5,
+      "mode": "windup",
+      "kind": "charge",
+      "bossHP": 72,
+      "playerHP": 118,
+      "playerXY": [
+        1176.785273152412,
+        1105.2988122924291
+      ],
+      "bossXY": [
+        1217.453630803761,
+        1321.5772351424155
+      ]
+    },
+    {
+      "wall": 16.94082675449954,
+      "time": 17.69930000000032,
+      "serial": 5,
+      "mode": "charge",
+      "kind": "charge",
+      "bossHP": 72,
+      "playerHP": 118,
+      "playerXY": [
+        1075.398110443606,
+        1124.2112157723443
+      ],
+      "bossXY": [
+        1217.4509429390068,
+        1321.5629408078553
+      ]
+    },
+    {
+      "wall": 17.54274312349935,
+      "time": 18.299200000000326,
+      "serial": 5,
+      "mode": "recover",
+      "kind": "charge",
+      "bossHP": 68,
+      "playerHP": 118,
+      "playerXY": [
+        1075.398110443606,
+        1124.2112157723443
+      ],
+      "bossXY": [
+        1173.1038623624374,
+        1085.7207149035191
+      ]
+    },
+    {
+      "wall": 18.652983086499262,
+      "time": 19.399200000000313,
+      "serial": 5,
+      "mode": "chase",
+      "kind": "charge",
+      "bossHP": 64,
+      "playerHP": 118,
+      "playerXY": [
+        1107.8852066271822,
+        1111.4131688330237
+      ],
+      "bossXY": [
+        1170.9639259258622,
+        1086.563728573288
+      ]
+    },
+    {
+      "wall": 20.036089747499318,
+      "time": 20.78250000000024,
+      "serial": 6,
+      "mode": "windup",
+      "kind": "stomp",
+      "bossHP": 60,
+      "playerHP": 118,
+      "playerXY": [
+        974.4052121472873,
+        1163.9966000268746
+      ],
+      "bossXY": [
+        1083.0496347470867,
+        1120.6179172117738
+      ]
+    },
+    {
+      "wall": 20.977220048499476,
+      "time": 21.732400000000204,
+      "serial": 6,
+      "mode": "recover",
+      "kind": "stomp",
+      "bossHP": 56,
+      "playerHP": 118,
+      "playerXY": [
+        892.8266176505584,
+        1170.9853015352644
+      ],
+      "bossXY": [
+        1083.0496347470867,
+        1120.6179172117738
+      ]
+    },
+    {
+      "wall": 22.044589895499485,
+      "time": 22.799100000000195,
+      "serial": 6,
+      "mode": "chase",
+      "kind": "stomp",
+      "bossHP": 52,
+      "playerHP": 118,
+      "playerXY": [
+        992.5610565482613,
+        1144.5775733207474
+      ],
+      "bossXY": [
+        1079.6365610007053,
+        1121.136859017224
+      ]
+    },
+    {
+      "wall": 23.453819633499734,
+      "time": 24.19900000000017,
+      "serial": 7,
+      "mode": "windup",
+      "kind": "stomp",
+      "bossHP": 44,
+      "playerHP": 118,
+      "playerXY": [
+        893.2333263000569,
+        1174.9365599773125
+      ],
+      "bossXY": [
+        987.6597156134617,
+        1146.2643694537574
+      ]
+    },
+    {
+      "wall": 24.402076060498985,
+      "time": 25.149000000000125,
+      "serial": 7,
+      "mode": "recover",
+      "kind": "stomp",
+      "bossHP": 40,
+      "playerHP": 96,
+      "playerXY": [
+        893.2333263000569,
+        1174.9365599773125
+      ],
+      "bossXY": [
+        987.6597156134617,
+        1146.2643694537574
+      ]
+    },
+    {
+      "wall": 30.946130825499495,
+      "time": 30.498899999999995,
+      "serial": 8,
+      "mode": "chase",
+      "kind": "stomp",
+      "bossHP": 11,
+      "playerHP": 74,
+      "playerXY": [
+        893.2333263000569,
+        1162.2671235188177
+      ],
+      "bossXY": [
+        930.4898913105284,
+        1164.7185290087014
+      ]
+    },
+    {
+      "wall": 31.465292944499197,
+      "time": 31.015499999999978,
+      "serial": 9,
+      "mode": "windup",
+      "kind": "stomp",
+      "bossHP": 11,
+      "playerHP": 74,
+      "playerXY": [
+        871.9297841869425,
+        1158.7058177522306
+      ],
+      "bossXY": [
+        923.3521990228583,
+        1150.4248917448278
+      ]
+    },
+    {
+      "wall": 32.46064490849949,
+      "time": 31.965499999999963,
+      "serial": 9,
+      "mode": "recover",
+      "kind": "stomp",
+      "bossHP": 7,
+      "playerHP": 52,
+      "playerXY": [
+        842.9983647180828,
+        1160.1881602521182
+      ],
+      "bossXY": [
+        923.3521990228583,
+        1150.4248917448278
+      ]
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "continuedActualPlayToVictory": true,
+  "note": "Second normal native play: maintained distance in advance; first three stomps avoided. Controller still chose chase distances using nextAttackKind; this is not the final public uniform-distance route.",
+  "reportSHA256": "6a48f4a01a2812ada2aae3451469ecc03ee538c40f083c4102e7d2af3a423c4d",
+  "rawRecordingRetainedInWorkspace": true,
+  "takeEnd": {
+    "phase": "play",
+    "time": 25.915600000000104,
+    "hp": 96
+  },
+  "final": {
+    "phase": "won",
+    "time": 33.065366666666456,
+    "hp": 52
+  }
+}

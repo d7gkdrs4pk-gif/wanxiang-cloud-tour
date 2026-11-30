@@ -1,0 +1,9 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json
+out=Path('/workspace/qa-forest/guardian-f2-6/art-review');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-gpu','--disable-accelerated-2d-canvas']);c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1);q=c.new_page();errors=[];q.on('pageerror',lambda e:errors.append(str(e)));q.goto('http://127.0.0.1:3000/forest-sample/?v=f2-6&mode=guardian&seed=15734582');q.wait_for_function('window.__FOREST?.snapshot().ready');q.evaluate('document.fonts.ready');cdp=c.new_cdp_session(q);r=q.locator('#joystick').bounding_box();x,y=r['x']+r['width']/2,r['y']+r['height']/2;cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'id':1,'x':x,'y':y}]});cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});rows=[]
+ for name,kind,mode,t in [('arrival',None,'chase',.25),('charge-warning','charge','windup',.45),('charging','charge','charge',.25),('charge-recovery','charge','recover',.4),('stomp-warning','stomp','windup',.55),('stomp-impact','stomp','recover',.12)]:
+  q.evaluate('''([kind,mode,t])=>{window.__ART_READY=false;const f=()=>{const e=__FOREST.simulation.enemies.find(e=>e.type==='stag');if(e&&e.mode===mode&&(!kind||e.attackKind===kind)&&(kind?e.attackT:__FOREST.simulation.time)>=t){__FOREST.pause();window.__ART_READY=true}else requestAnimationFrame(f)};requestAnimationFrame(f)}''',[kind,mode,t]);q.wait_for_function('__ART_READY',timeout=30000);q.screenshot(path=str(out/(name+'.png')));rows.append({'name':name,'snapshot':q.evaluate('__FOREST.snapshot()')});q.evaluate('__FOREST.resume()')
+ (out/'review.json').write_text(json.dumps({'frames':rows,'errors':errors},ensure_ascii=False,indent=2));print(json.dumps({'frames':[r['name']for r in rows],'errors':errors}));c.close();b.close()
