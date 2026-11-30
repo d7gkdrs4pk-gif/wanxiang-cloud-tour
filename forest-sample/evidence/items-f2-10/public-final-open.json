@@ -1,0 +1,4104 @@
+{
+  "URL": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-10&mode=guardian",
+  "runtimeVersion": "雾林试炼 F.2.10",
+  "environment": "Cloud Linux Chromium390x844,requested DPR3/game capped2,native CDP touch",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "performanceMeasurement": false,
+  "gameplayOrOwnershipInjection": false,
+  "initialClothTwoPotions": true,
+  "fullHPFeedbackAndNoConsumption": true,
+  "nativePickupTwoToThree": true,
+  "pausedTimeFrozenAndPotionKeyRejected": true,
+  "nativeArmorTabUnownedLockedAndTopClose": true,
+  "nativeMultiTouchFrostAndMove": true,
+  "distanceMoved": 199.4839674666664,
+  "releasedJoystickInactiveAndNotMoving": true,
+  "initial": {
+    "version": "雾林试炼 F.2.10",
+    "ready": true,
+    "paused": false,
+    "runId": "ee748ad7-15e0-42be-ac54-13ecd9efc2b1",
+    "equipment": {
+      "schemaVersion": 2,
+      "owned": [
+        "qingfeng"
+      ],
+      "equipped": "qingfeng",
+      "ownedArmor": [
+        "cloth"
+      ],
+      "equippedArmor": "cloth",
+      "saveStatus": "saved",
+      "saveReason": null,
+      "recovery": "new",
+      "revision": 0,
+      "seenLootCount": 0
+    },
+    "weaponVisual": {
+      "version": "F.2.9",
+      "ready": true,
+      "poseCount": 28,
+      "bodyCanvases": 28,
+      "handCanvases": 28,
+      "weaponCanvases": 2,
+      "clearedMetalPixels": 26765,
+      "clothRepairPixels": 1831,
+      "drawnLayers": 22,
+      "byWeapon": {
+        "qingfeng": 22,
+        "xuantie": 0
+      },
+      "frameNames": {
+        "idle-back": 2,
+        "windup-back": 4,
+        "release-back": 5,
+        "attack-back": 2,
+        "followthrough-back": 9
+      },
+      "fallbacks": 0,
+      "lastLayer": {
+        "weaponId": "qingfeng",
+        "frameName": "followthrough-back",
+        "alpha": 1,
+        "footX": 800,
+        "footY": 1120,
+        "layerX": 0,
+        "layerY": 0,
+        "gripX": 815.8914141414141,
+        "gripY": 1093.3838383838383,
+        "guardX": 817.4570707070707,
+        "guardY": 1095.5757575757575,
+        "tipX": 831.1427412452701,
+        "tipY": 1112.8008097359068,
+        "bladeLengthCSS": 22,
+        "bladeWidthCSS": 2.2,
+        "guardWidthCSS": 5.4,
+        "oldMetalRemoved": true
+      },
+      "canonicalCacheDPR": 2
+    },
+    "gearVisual": {
+      "version": "F.2.10",
+      "ready": true,
+      "poseCount": 28,
+      "armorCanvases": 28,
+      "iconCanvases": 3,
+      "armorLayers": 0,
+      "clothLayers": 22,
+      "fallbacks": 0,
+      "byFrame": {
+        "idle-back": 2,
+        "windup-back": 4,
+        "release-back": 5,
+        "attack-back": 2,
+        "followthrough-back": 9
+      },
+      "dropDraws": 22,
+      "potionUses": 0,
+      "effectRearFrames": 0,
+      "effectFrontFrames": 0,
+      "lastArmor": {
+        "armorId": "cloth",
+        "active": false,
+        "frameName": "followthrough-back",
+        "surface": "back",
+        "footX": 800,
+        "footY": 1120,
+        "sourceTorsoCenter": [
+          222.5,
+          190
+        ],
+        "localTorsoCenter": [
+          0.15656565656565657,
+          -36.01010101010101
+        ],
+        "worldTorsoCenter": [
+          800.1565656565657,
+          1083.989898989899
+        ],
+        "layerX": 0,
+        "layerY": 0,
+        "alpha": 1,
+        "bodyOverlayBeforeSword": true
+      },
+      "lastDrop": {
+        "id": 5,
+        "footX": 739.203998107163,
+        "footY": 1132.1592003785674,
+        "drawX": 739.203998107163,
+        "drawY": 1132.6548995389737,
+        "shadowY": 1133.9592003785674
+      },
+      "lastPotion": null,
+      "canonicalCacheDPR": 2
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 2,
+    "zoom": 1,
+    "joystick": {
+      "active": false,
+      "backend": null,
+      "id": null,
+      "x": 0,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 20,
+        "pulse": 0,
+        "impact": 0
+      },
+      "phases": {
+        "slash:gather": 4,
+        "slash:sweep": 11,
+        "slash:recover": 5
+      },
+      "maxParticlesPerEvent": 8,
+      "cachedStamps": 4,
+      "externalAtlasImages": 2,
+      "cachedImages": 6,
+      "groundAuraStamps": 1,
+      "sourceFrameCount": 6,
+      "primaryIceChunks": 0,
+      "primarySpikes": 0,
+      "clusterCount": 8,
+      "groundAnchored": true,
+      "rootChips": 0,
+      "mistPuffs": 10,
+      "secondaryFragments": 8,
+      "orbitingSwords": 0,
+      "dynamicPlayerCutout": true,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.2.5",
+      "pulseVersion": "F.2.4",
+      "lastMeleeSlash": {
+        "attackId": 1,
+        "age": 0.4166,
+        "phase": "recover",
+        "aimAngle": -1.35970299357215,
+        "headAngle": -0.15970299357215012,
+        "contactTime": 0.22,
+        "originX": 800,
+        "originY": 1093,
+        "radius": 99.64
+      },
+      "lastMeleeImpact": null,
+      "meleeImpactFragments": 6,
+      "atlasReady": true,
+      "sourcePaths": {
+        "metadata": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/atlas.json",
+        "clusters": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+        "ground": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+      },
+      "atlasDimensions": {
+        "clusters": [
+          1536,
+          1024
+        ],
+        "ground": [
+          1254,
+          1254
+        ]
+      },
+      "lastPulseGeometry": null
+    },
+    "combat": {
+      "version": "F.2.5",
+      "heroFrames": {
+        "idle-back": 2,
+        "windup-back": 4,
+        "release-back": 5,
+        "attack-back": 2,
+        "followthrough-back": 9
+      },
+      "heroPhases": {
+        "idle": 2,
+        "windup": 4,
+        "release": 5,
+        "strike": 2,
+        "followthrough": 9
+      },
+      "heroFallbackFrames": 0,
+      "enemyHitFrames": 0,
+      "meleeHitFrames": 0,
+      "pulseHitFrames": 0,
+      "deathFrames": 0,
+      "cachedMasks": 16,
+      "cachedSpriteCrops": 8,
+      "lastHero": {
+        "phase": "followthrough",
+        "dir": "back",
+        "frameNames": [
+          "followthrough-back"
+        ],
+        "attackT": 0.4166,
+        "attackId": 1,
+        "footX": 800,
+        "footY": 1120,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "lastEnemyReaction": null,
+      "globalHitstop": false,
+      "cameraShake": false,
+      "cameraZoom": false
+    },
+    "combatAudio": {
+      "counts": {
+        "swing": 0,
+        "hit": 0,
+        "kill": 0
+      },
+      "consumed": {
+        "swing": 1,
+        "impact": 0
+      },
+      "deduped": 0,
+      "ignoredSource": 0,
+      "unavailable": 1,
+      "buffersCreated": 0,
+      "maxDuration": 0,
+      "maxScheduledPeak": 0,
+      "cues": [],
+      "errors": [],
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 0,
+      "independentSwingImpactChannels": true,
+      "usesGameClockMutation": false
+    },
+    "guardian": {
+      "version": "F.2.6",
+      "phaseFrames": {
+        "chase": 22
+      },
+      "warningCounts": {
+        "circle": 0,
+        "capsule": 0
+      },
+      "impactCounts": {
+        "stomp": 0,
+        "charge": 0
+      },
+      "warningDraws": 0,
+      "warningEdgeDraws": 0,
+      "chargeTrailFrames": 0,
+      "recoveryFrames": 0,
+      "cachedCanvases": 1,
+      "lastPose": {
+        "enemyId": 3,
+        "attackSerial": 0,
+        "mode": "chase",
+        "attackKind": "stomp",
+        "progress": 0,
+        "footX": 829.5200107635353,
+        "footY": 982.2399497701686,
+        "frameKey": "boss-attack",
+        "rotate": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "offsetY": -0.9114163862921881,
+        "flip": false
+      },
+      "lastWarning": null,
+      "lastImpact": null,
+      "geometryPolicy": "Exact world-space simulation circle/capsule; no squash, camera zoom or motion shake"
+    },
+    "guardianAudio": {
+      "version": "F.2.6",
+      "observations": 22,
+      "counts": {
+        "windup": 0,
+        "charge": 0,
+        "stomp": 0,
+        "skid": 0
+      },
+      "transitions": 0,
+      "repeatedObservations": 0,
+      "unavailable": 0,
+      "lateTransitions": 0,
+      "unwitnessedTransitions": 0,
+      "voiceEvictions": 0,
+      "buffersCreated": 0,
+      "maxActiveVoices": 0,
+      "maxDuration": 0,
+      "maxScheduledPeak": 0,
+      "trace": [],
+      "errors": [],
+      "lastObservation": {
+        "enemyId": 3,
+        "attackSerial": 0,
+        "attackKind": null,
+        "mode": "chase",
+        "simTime": 0.6666000000000003,
+        "phaseTime": 0
+      },
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 0,
+      "maxVoiceLimit": 3,
+      "freshPhaseLimit": 0.16,
+      "usesGameClockMutation": false
+    },
+    "relicFX": {
+      "version": "F.2.8",
+      "cachedCanvases": 3,
+      "draws": 0,
+      "shieldFrames": 0,
+      "shieldBodyFrontFrames": 0,
+      "shieldBodyRearFrames": 0,
+      "lastShieldBody": {
+        "active": false,
+        "shield": 0,
+        "footX": 800,
+        "footY": 1120,
+        "centerX": 800,
+        "centerY": 1089,
+        "rx": 28,
+        "ry": 38,
+        "front": true
+      },
+      "suppressedShieldGainFrames": 0,
+      "lastGainSuppressed": null,
+      "events": {
+        "wind": 0,
+        "frost": 0,
+        "shield": 0,
+        "break": 0
+      },
+      "lastEvent": null
+    },
+    "camera": {
+      "x": 800,
+      "y": 1120
+    },
+    "mode": "guardian-trial",
+    "weaponId": "qingfeng",
+    "weapon": {
+      "id": "qingfeng",
+      "title": "青锋剑",
+      "category": "weapon",
+      "style": "轻快",
+      "damage": 2,
+      "interval": 0.9,
+      "description": "青银细刃，出剑轻快；适合连续追击。"
+    },
+    "armorId": "cloth",
+    "armor": {
+      "id": "cloth",
+      "title": "布衣",
+      "category": "armor",
+      "armor": 0,
+      "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+    },
+    "consumables": {
+      "potionCount": 2,
+      "potionMax": 3,
+      "potionHeal": 32,
+      "potionCooldown": 0,
+      "potionCooldownMax": 8,
+      "potionsUsed": 0,
+      "potionsPickedUp": 0,
+      "potionHealing": 0
+    },
+    "loot": [],
+    "trialRelicChoice": false,
+    "build": {
+      "upgradeCounts": {
+        "power": 2,
+        "quick": 1,
+        "guard": 1,
+        "renew": 0,
+        "vitality": 1,
+        "flow": 1
+      },
+      "activeRelic": null,
+      "counters": {
+        "effectiveMelee": 0,
+        "windStrikes": 0,
+        "windProcs": 0,
+        "frostProcs": 0,
+        "frostSecondsSaved": 0,
+        "shieldRefreshes": 0,
+        "shieldAbsorbed": 0
+      },
+      "shield": {
+        "current": 0,
+        "max": 12
+      },
+      "cooldown": {
+        "shield": 0
+      }
+    },
+    "trialPreset": [
+      "power",
+      "power",
+      "quick",
+      "guard",
+      "vitality",
+      "flow"
+    ],
+    "trialConfig": {
+      "title": "首领试炼 · 固定修行",
+      "preset": [
+        "power",
+        "power",
+        "quick",
+        "guard",
+        "vitality",
+        "flow"
+      ],
+      "startLevel": 7,
+      "relicSelection": "none"
+    },
+    "chapter": {
+      "id": "forest-1",
+      "title": "首领试炼",
+      "stageId": "guardian",
+      "stageTitle": "古木守关",
+      "stageIndex": 4,
+      "totalStages": 5,
+      "stageProgress": 0,
+      "objective": "横移避开鹿角冲锋 · 趁收势回身出剑",
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "bossSpawned": true,
+      "elapsed": 0.6666000000000003,
+      "targetDuration": 180
+    },
+    "encounters": {
+      "eliteSpawnedAt": null,
+      "eliteDefeatedAt": null,
+      "guardianSpawnedAt": 0,
+      "guardianDefeatedAt": null
+    },
+    "stageHistory": [
+      {
+        "id": "guardian",
+        "time": 0
+      }
+    ],
+    "phase": "play",
+    "time": 0.6666000000000003,
+    "kills": 0,
+    "level": 7,
+    "player": {
+      "x": 800,
+      "y": 1120,
+      "r": 15,
+      "hp": 118,
+      "maxHp": 118,
+      "level": 7,
+      "xp": 0,
+      "nextXp": 95,
+      "dirX": 0.20952908873087348,
+      "dirY": -0.9778024140774095,
+      "moving": false,
+      "attackT": 0.4166,
+      "attackPhase": "recover",
+      "attackDirX": 0.20952908873087348,
+      "attackDirY": -0.9778024140774095,
+      "attackId": 1,
+      "attackCooldown": 0.34839999999999943,
+      "pulseT": 0,
+      "pulseCooldown": 0,
+      "invuln": 0.6334000000000003,
+      "hurtT": 0,
+      "speed": 206.8,
+      "walkT": 0
+    },
+    "bossSpawned": true,
+    "boss": {
+      "id": 3,
+      "type": "stag",
+      "name": "古木灵鹿",
+      "x": 829.5200107635353,
+      "y": 982.2399497701686,
+      "r": 32,
+      "hp": 130,
+      "maxHp": 130,
+      "speed": 69,
+      "damage": 23,
+      "xp": 0,
+      "elite": false,
+      "scale": 1,
+      "tier": 0,
+      "dirX": -0.2095290887308735,
+      "dirY": 0.9778024140774096,
+      "moving": true,
+      "mode": "chase",
+      "attackT": 0,
+      "attackCooldown": 1.333400000000002,
+      "hurtT": 0,
+      "hurtAge": 0.16,
+      "hurtDuration": 0.16,
+      "hurtSource": null,
+      "hurtDX": 0,
+      "hurtDY": 0,
+      "staggerT": 0,
+      "knockT": 0,
+      "knockDX": 0,
+      "knockDY": 0,
+      "spawnT": 0,
+      "animT": 2.6268271332405497,
+      "dead": false,
+      "attackKind": null,
+      "nextAttackKind": "charge",
+      "attackSerial": 0,
+      "attackHit": false,
+      "phaseDuration": 0,
+      "attackRadius": 34,
+      "startX": 830,
+      "startY": 980,
+      "endX": 830,
+      "endY": 980,
+      "warnX": 830,
+      "warnY": 980,
+      "isElite": false
+    },
+    "levelChoices": [],
+    "upgradeTitle": "",
+    "upgradeSource": null,
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0.34839999999999943,
+      "pulse": 0,
+      "pulseMax": 8,
+      "potion": 0,
+      "potionMax": 8
+    },
+    "notice": {
+      "text": "首领试炼 · 固定六次修行 · 横移躲冲锋，收势时出剑",
+      "t": 0.6666000000000003,
+      "duration": 5
+    },
+    "result": null,
+    "seed": 891500805,
+    "rngState": 2723066618,
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "weaponDamage": 2,
+      "baseInterval": 0.9,
+      "damage": 4,
+      "interval": 0.765,
+      "range": 106,
+      "pulseDamage": 5,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "gearArmor": 0,
+      "guardArmor": 1,
+      "armor": 1,
+      "regen": 0,
+      "magnet": 152
+    },
+    "chestSpawned": false,
+    "enemies": [
+      {
+        "id": 3,
+        "type": "stag",
+        "name": "古木灵鹿",
+        "x": 829.5200107635353,
+        "y": 982.2399497701686,
+        "r": 32,
+        "hp": 130,
+        "maxHp": 130,
+        "speed": 69,
+        "damage": 23,
+        "xp": 0,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.2095290887308735,
+        "dirY": 0.9778024140774096,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 1.333400000000002,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 2.6268271332405497,
+        "dead": false,
+        "attackKind": null,
+        "nextAttackKind": "charge",
+        "attackSerial": 0,
+        "attackHit": false,
+        "phaseDuration": 0,
+        "attackRadius": 34,
+        "startX": 830,
+        "startY": 980,
+        "endX": 830,
+        "endY": 980,
+        "warnX": 830,
+        "warnY": 980
+      }
+    ],
+    "projectiles": [],
+    "drops": [
+      {
+        "id": 5,
+        "type": "potion",
+        "itemId": "huichun",
+        "source": "starting-supply",
+        "x": 739.203998107163,
+        "y": 1132.1592003785674,
+        "r": 9,
+        "amount": 1,
+        "value": 1,
+        "t": 0.6666000000000003,
+        "bob": 5.93
+      }
+    ],
+    "effects": [
+      {
+        "id": 6,
+        "type": "slash",
+        "x": 800,
+        "y": 1120,
+        "r": 106,
+        "t": 0.4166,
+        "duration": 0.56,
+        "dirX": 0.20952908873087348,
+        "dirY": -0.9778024140774095,
+        "angle": -1.35970299357215,
+        "followPlayer": true,
+        "attackId": 1,
+        "combatSounded": true,
+        "sounded": true
+      }
+    ],
+    "numbers": [],
+    "obstacles": [
+      {
+        "x": 430,
+        "y": 480,
+        "r": 23
+      },
+      {
+        "x": 800,
+        "y": 470,
+        "r": 23
+      },
+      {
+        "x": 1240,
+        "y": 460,
+        "r": 23
+      },
+      {
+        "x": 1120,
+        "y": 680,
+        "r": 23
+      },
+      {
+        "x": 465,
+        "y": 800,
+        "r": 23
+      },
+      {
+        "x": 1055,
+        "y": 1000,
+        "r": 23
+      },
+      {
+        "x": 520,
+        "y": 1195,
+        "r": 23
+      },
+      {
+        "x": 1130,
+        "y": 1380,
+        "r": 23
+      },
+      {
+        "x": 265,
+        "y": 1355,
+        "r": 23
+      },
+      {
+        "x": 275,
+        "y": 390,
+        "r": 23
+      },
+      {
+        "x": 1395,
+        "y": 1080,
+        "r": 23
+      },
+      {
+        "x": 1385,
+        "y": 740,
+        "r": 23
+      },
+      {
+        "x": 631,
+        "y": 778,
+        "r": 20
+      },
+      {
+        "x": 950,
+        "y": 500,
+        "r": 18
+      },
+      {
+        "x": 357,
+        "y": 1030,
+        "r": 21
+      },
+      {
+        "x": 1095,
+        "y": 1210,
+        "r": 17
+      },
+      {
+        "x": 865,
+        "y": 1190,
+        "r": 17
+      },
+      {
+        "x": 1245,
+        "y": 560,
+        "r": 17
+      },
+      {
+        "x": 1050,
+        "y": 275,
+        "r": 21
+      },
+      {
+        "x": 1480,
+        "y": 80,
+        "r": 200
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.2.10",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 0,
+      "assets": {
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "heroCombat": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 0,
+      "solidOcclusionFrames": 0,
+      "heroRevealFrames": 0,
+      "heroFrames": {
+        "idle-back": 2,
+        "windup-back": 4,
+        "release-back": 5,
+        "attack-back": 2,
+        "followthrough-back": 9
+      },
+      "started": 389.29999999701977,
+      "language": "zh-CN",
+      "runStarted": 1305.699999988079,
+      "loadedAt": 1306.5999999940395
+    }
+  },
+  "fullHealthAttempt": {
+    "version": "雾林试炼 F.2.10",
+    "ready": true,
+    "paused": false,
+    "runId": "ee748ad7-15e0-42be-ac54-13ecd9efc2b1",
+    "equipment": {
+      "schemaVersion": 2,
+      "owned": [
+        "qingfeng"
+      ],
+      "equipped": "qingfeng",
+      "ownedArmor": [
+        "cloth"
+      ],
+      "equippedArmor": "cloth",
+      "saveStatus": "saved",
+      "saveReason": null,
+      "recovery": "new",
+      "revision": 0,
+      "seenLootCount": 0
+    },
+    "weaponVisual": {
+      "version": "F.2.9",
+      "ready": true,
+      "poseCount": 28,
+      "bodyCanvases": 28,
+      "handCanvases": 28,
+      "weaponCanvases": 2,
+      "clearedMetalPixels": 26765,
+      "clothRepairPixels": 1831,
+      "drawnLayers": 54,
+      "byWeapon": {
+        "qingfeng": 54,
+        "xuantie": 0
+      },
+      "frameNames": {
+        "idle-back": 20,
+        "windup-back": 9,
+        "release-back": 9,
+        "attack-back": 3,
+        "followthrough-back": 13
+      },
+      "fallbacks": 0,
+      "lastLayer": {
+        "weaponId": "qingfeng",
+        "frameName": "attack-back",
+        "alpha": 1,
+        "footX": 800,
+        "footY": 1120,
+        "layerX": 0,
+        "layerY": 0,
+        "gripX": 818.7579617834394,
+        "gripY": 1075.5732484076434,
+        "guardX": 820.7324840764331,
+        "guardY": 1075.375796178344,
+        "tipX": 842.4110607087099,
+        "tipY": 1071.6288887604185,
+        "bladeLengthCSS": 22,
+        "bladeWidthCSS": 2.2,
+        "guardWidthCSS": 5.4,
+        "oldMetalRemoved": true
+      },
+      "canonicalCacheDPR": 2
+    },
+    "gearVisual": {
+      "version": "F.2.10",
+      "ready": true,
+      "poseCount": 28,
+      "armorCanvases": 28,
+      "iconCanvases": 3,
+      "armorLayers": 0,
+      "clothLayers": 54,
+      "fallbacks": 0,
+      "byFrame": {
+        "idle-back": 20,
+        "windup-back": 9,
+        "release-back": 9,
+        "attack-back": 3,
+        "followthrough-back": 13
+      },
+      "dropDraws": 52,
+      "potionUses": 0,
+      "effectRearFrames": 0,
+      "effectFrontFrames": 0,
+      "lastArmor": {
+        "armorId": "cloth",
+        "active": false,
+        "frameName": "attack-back",
+        "surface": "back",
+        "footX": 800,
+        "footY": 1120,
+        "sourceTorsoCenter": [
+          180.5,
+          148.75
+        ],
+        "localTorsoCenter": [
+          3.2579617834394905,
+          -36.775477707006374
+        ],
+        "worldTorsoCenter": [
+          803.2579617834394,
+          1083.2245222929937
+        ],
+        "layerX": 0,
+        "layerY": 0,
+        "alpha": 1,
+        "bodyOverlayBeforeSword": true
+      },
+      "lastDrop": {
+        "id": 5,
+        "footX": 739.203998107163,
+        "footY": 1132.1592003785674,
+        "drawX": 739.203998107163,
+        "drawY": 1132.8778387799287,
+        "shadowY": 1133.9592003785674
+      },
+      "lastPotion": null,
+      "canonicalCacheDPR": 2
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 2,
+    "zoom": 1,
+    "joystick": {
+      "active": false,
+      "backend": null,
+      "id": null,
+      "x": 0,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 38,
+        "pulse": 0,
+        "impact": 1
+      },
+      "phases": {
+        "slash:gather": 9,
+        "slash:sweep": 16,
+        "slash:recover": 13,
+        "impact:melee-contact": 1
+      },
+      "maxParticlesPerEvent": 8,
+      "cachedStamps": 4,
+      "externalAtlasImages": 2,
+      "cachedImages": 6,
+      "groundAuraStamps": 1,
+      "sourceFrameCount": 6,
+      "primaryIceChunks": 0,
+      "primarySpikes": 0,
+      "clusterCount": 8,
+      "groundAnchored": true,
+      "rootChips": 0,
+      "mistPuffs": 10,
+      "secondaryFragments": 8,
+      "orbitingSwords": 0,
+      "dynamicPlayerCutout": true,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.2.5",
+      "pulseVersion": "F.2.4",
+      "lastMeleeSlash": {
+        "attackId": 2,
+        "age": 0.23333333333333336,
+        "phase": "sweep",
+        "aimAngle": -1.359702993572152,
+        "headAngle": -1.1311315650007232,
+        "contactTime": 0.22,
+        "originX": 800,
+        "originY": 1093,
+        "radius": 99.64
+      },
+      "lastMeleeImpact": {
+        "attackId": 2,
+        "enemyId": 3,
+        "source": "melee",
+        "age": 3.333333333315272e-05,
+        "rootX": 821.326941477254,
+        "rootY": 1020.4742731061473,
+        "axisAngle": -0.32970299357215205
+      },
+      "meleeImpactFragments": 6,
+      "atlasReady": true,
+      "sourcePaths": {
+        "metadata": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/atlas.json",
+        "clusters": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+        "ground": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+      },
+      "atlasDimensions": {
+        "clusters": [
+          1536,
+          1024
+        ],
+        "ground": [
+          1254,
+          1254
+        ]
+      },
+      "lastPulseGeometry": null
+    },
+    "combat": {
+      "version": "F.2.5",
+      "heroFrames": {
+        "idle-back": 20,
+        "windup-back": 9,
+        "release-back": 9,
+        "attack-back": 3,
+        "followthrough-back": 13
+      },
+      "heroPhases": {
+        "idle": 14,
+        "windup": 9,
+        "release": 9,
+        "strike": 3,
+        "followthrough": 11,
+        "recover": 6
+      },
+      "heroFallbackFrames": 0,
+      "enemyHitFrames": 1,
+      "meleeHitFrames": 1,
+      "pulseHitFrames": 0,
+      "deathFrames": 0,
+      "cachedMasks": 16,
+      "cachedSpriteCrops": 8,
+      "lastHero": {
+        "phase": "strike",
+        "dir": "back",
+        "frameNames": [
+          "attack-back"
+        ],
+        "attackT": 0.23333333333333336,
+        "attackId": 2,
+        "footX": 800,
+        "footY": 1120,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "lastEnemyReaction": {
+        "enemyId": 3,
+        "source": "melee",
+        "age": 0.01669999999999982,
+        "flashAlpha": 0.4012273481292687,
+        "footX": 821.0855011083094,
+        "footY": 1021.6009948278886,
+        "rotate": -0.0014845767742440474,
+        "major": true
+      },
+      "globalHitstop": false,
+      "cameraShake": false,
+      "cameraZoom": false
+    },
+    "combatAudio": {
+      "counts": {
+        "swing": 1,
+        "hit": 1,
+        "kill": 0
+      },
+      "consumed": {
+        "swing": 2,
+        "impact": 1
+      },
+      "deduped": 0,
+      "ignoredSource": 0,
+      "unavailable": 1,
+      "buffersCreated": 1,
+      "maxDuration": 0.115,
+      "maxScheduledPeak": 0.031,
+      "cues": [
+        {
+          "type": "swing",
+          "attackId": 2,
+          "enemyId": null,
+          "eventId": 7,
+          "hitAt": null,
+          "simTime": 1.1833000000000002,
+          "eventAge": 0.16663333333333352,
+          "audioTime": 0.1219047619047619,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "hit",
+          "attackId": 2,
+          "enemyId": 3,
+          "eventId": 9,
+          "hitAt": 1.2499666666666667,
+          "simTime": 1.2499999999999998,
+          "eventAge": 3.333333333315272e-05,
+          "audioTime": 0.19156462585034015,
+          "duration": 0.115,
+          "peak": 0.031
+        }
+      ],
+      "errors": [],
+      "activeVoices": 2,
+      "cachedNoiseBuffers": 1,
+      "independentSwingImpactChannels": true,
+      "usesGameClockMutation": false
+    },
+    "guardian": {
+      "version": "F.2.6",
+      "phaseFrames": {
+        "chase": 52
+      },
+      "warningCounts": {
+        "circle": 0,
+        "capsule": 0
+      },
+      "impactCounts": {
+        "stomp": 0,
+        "charge": 0
+      },
+      "warningDraws": 0,
+      "warningEdgeDraws": 0,
+      "chargeTrailFrames": 0,
+      "recoveryFrames": 0,
+      "cachedCanvases": 1,
+      "lastPose": {
+        "enemyId": 3,
+        "attackSerial": 0,
+        "mode": "chase",
+        "attackKind": "stomp",
+        "progress": 0,
+        "footX": 821.0855011083094,
+        "footY": 1021.6009948278886,
+        "frameKey": "boss-idle",
+        "rotate": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "offsetY": -0.5740890478301653,
+        "flip": false
+      },
+      "lastWarning": null,
+      "lastImpact": null,
+      "geometryPolicy": "Exact world-space simulation circle/capsule; no squash, camera zoom or motion shake"
+    },
+    "guardianAudio": {
+      "version": "F.2.6",
+      "observations": 52,
+      "counts": {
+        "windup": 0,
+        "charge": 0,
+        "stomp": 0,
+        "skid": 0
+      },
+      "transitions": 0,
+      "repeatedObservations": 0,
+      "unavailable": 0,
+      "lateTransitions": 0,
+      "unwitnessedTransitions": 0,
+      "voiceEvictions": 0,
+      "buffersCreated": 0,
+      "maxActiveVoices": 0,
+      "maxDuration": 0,
+      "maxScheduledPeak": 0,
+      "trace": [],
+      "errors": [],
+      "lastObservation": {
+        "enemyId": 3,
+        "attackSerial": 0,
+        "attackKind": null,
+        "mode": "chase",
+        "simTime": 1.2499999999999998,
+        "phaseTime": 0
+      },
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 0,
+      "maxVoiceLimit": 3,
+      "freshPhaseLimit": 0.16,
+      "usesGameClockMutation": false
+    },
+    "relicFX": {
+      "version": "F.2.8",
+      "cachedCanvases": 3,
+      "draws": 0,
+      "shieldFrames": 0,
+      "shieldBodyFrontFrames": 0,
+      "shieldBodyRearFrames": 0,
+      "lastShieldBody": {
+        "active": false,
+        "shield": 0,
+        "footX": 800,
+        "footY": 1120,
+        "centerX": 800,
+        "centerY": 1089,
+        "rx": 28,
+        "ry": 38,
+        "front": true
+      },
+      "suppressedShieldGainFrames": 0,
+      "lastGainSuppressed": null,
+      "events": {
+        "wind": 0,
+        "frost": 0,
+        "shield": 0,
+        "break": 0
+      },
+      "lastEvent": null
+    },
+    "camera": {
+      "x": 800,
+      "y": 1120
+    },
+    "mode": "guardian-trial",
+    "weaponId": "qingfeng",
+    "weapon": {
+      "id": "qingfeng",
+      "title": "青锋剑",
+      "category": "weapon",
+      "style": "轻快",
+      "damage": 2,
+      "interval": 0.9,
+      "description": "青银细刃，出剑轻快；适合连续追击。"
+    },
+    "armorId": "cloth",
+    "armor": {
+      "id": "cloth",
+      "title": "布衣",
+      "category": "armor",
+      "armor": 0,
+      "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+    },
+    "consumables": {
+      "potionCount": 2,
+      "potionMax": 3,
+      "potionHeal": 32,
+      "potionCooldown": 0,
+      "potionCooldownMax": 8,
+      "potionsUsed": 0,
+      "potionsPickedUp": 0,
+      "potionHealing": 0
+    },
+    "loot": [],
+    "trialRelicChoice": false,
+    "build": {
+      "upgradeCounts": {
+        "power": 2,
+        "quick": 1,
+        "guard": 1,
+        "renew": 0,
+        "vitality": 1,
+        "flow": 1
+      },
+      "activeRelic": null,
+      "counters": {
+        "effectiveMelee": 1,
+        "windStrikes": 0,
+        "windProcs": 0,
+        "frostProcs": 0,
+        "frostSecondsSaved": 0,
+        "shieldRefreshes": 0,
+        "shieldAbsorbed": 0
+      },
+      "shield": {
+        "current": 0,
+        "max": 12
+      },
+      "cooldown": {
+        "shield": 0
+      }
+    },
+    "trialPreset": [
+      "power",
+      "power",
+      "quick",
+      "guard",
+      "vitality",
+      "flow"
+    ],
+    "trialConfig": {
+      "title": "首领试炼 · 固定修行",
+      "preset": [
+        "power",
+        "power",
+        "quick",
+        "guard",
+        "vitality",
+        "flow"
+      ],
+      "startLevel": 7,
+      "relicSelection": "none"
+    },
+    "chapter": {
+      "id": "forest-1",
+      "title": "首领试炼",
+      "stageId": "guardian",
+      "stageTitle": "古木守关",
+      "stageIndex": 4,
+      "totalStages": 5,
+      "stageProgress": 0.03076923076923077,
+      "objective": "横移避开鹿角冲锋 · 趁收势回身出剑",
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "bossSpawned": true,
+      "elapsed": 1.2499999999999998,
+      "targetDuration": 180
+    },
+    "encounters": {
+      "eliteSpawnedAt": null,
+      "eliteDefeatedAt": null,
+      "guardianSpawnedAt": 0,
+      "guardianDefeatedAt": null
+    },
+    "stageHistory": [
+      {
+        "id": "guardian",
+        "time": 0
+      }
+    ],
+    "phase": "play",
+    "time": 1.2499999999999998,
+    "kills": 0,
+    "level": 7,
+    "player": {
+      "x": 800,
+      "y": 1120,
+      "r": 15,
+      "hp": 118,
+      "maxHp": 118,
+      "level": 7,
+      "xp": 0,
+      "nextXp": 95,
+      "dirX": 0.2095290887308716,
+      "dirY": -0.9778024140774099,
+      "moving": false,
+      "attackT": 0.23333333333333336,
+      "attackPhase": "sweep",
+      "attackDirX": 0.2095290887308716,
+      "attackDirY": -0.9778024140774099,
+      "attackId": 2,
+      "attackCooldown": 0.5316666666666664,
+      "pulseT": 0,
+      "pulseCooldown": 0,
+      "invuln": 0.05000000000000039,
+      "hurtT": 0,
+      "speed": 206.8,
+      "walkT": 0
+    },
+    "bossSpawned": true,
+    "boss": {
+      "id": 3,
+      "type": "stag",
+      "name": "古木灵鹿",
+      "x": 821.0855011083094,
+      "y": 1021.6009948278886,
+      "r": 32,
+      "hp": 126,
+      "maxHp": 130,
+      "speed": 69,
+      "damage": 23,
+      "xp": 0,
+      "elite": false,
+      "scale": 1,
+      "tier": 0,
+      "dirX": -0.20952908873087114,
+      "dirY": 0.97780241407741,
+      "moving": true,
+      "mode": "chase",
+      "attackT": 0,
+      "attackCooldown": 0.750000000000003,
+      "hurtT": 0.14330000000000018,
+      "hurtAge": 0.01669999999999982,
+      "hurtDuration": 0.16,
+      "hurtSource": "melee",
+      "hurtDX": 0.2095290887308716,
+      "hurtDY": -0.9778024140774099,
+      "staggerT": 0,
+      "knockT": 0,
+      "knockDX": 0,
+      "knockDY": 0,
+      "spawnT": 0,
+      "animT": 3.2102271332405476,
+      "dead": false,
+      "attackKind": null,
+      "nextAttackKind": "charge",
+      "attackSerial": 0,
+      "attackHit": false,
+      "phaseDuration": 0,
+      "attackRadius": 34,
+      "startX": 830,
+      "startY": 980,
+      "endX": 830,
+      "endY": 980,
+      "warnX": 830,
+      "warnY": 980,
+      "isElite": false
+    },
+    "levelChoices": [],
+    "upgradeTitle": "",
+    "upgradeSource": null,
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0.5316666666666664,
+      "pulse": 0,
+      "pulseMax": 8,
+      "potion": 0,
+      "potionMax": 8
+    },
+    "notice": {
+      "text": "首领试炼 · 固定六次修行 · 横移躲冲锋，收势时出剑",
+      "t": 1.2499999999999998,
+      "duration": 5
+    },
+    "result": null,
+    "seed": 891500805,
+    "rngState": 2723066618,
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "weaponDamage": 2,
+      "baseInterval": 0.9,
+      "damage": 4,
+      "interval": 0.765,
+      "range": 106,
+      "pulseDamage": 5,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "gearArmor": 0,
+      "guardArmor": 1,
+      "armor": 1,
+      "regen": 0,
+      "magnet": 152
+    },
+    "chestSpawned": false,
+    "enemies": [
+      {
+        "id": 3,
+        "type": "stag",
+        "name": "古木灵鹿",
+        "x": 821.0855011083094,
+        "y": 1021.6009948278886,
+        "r": 32,
+        "hp": 126,
+        "maxHp": 130,
+        "speed": 69,
+        "damage": 23,
+        "xp": 0,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.20952908873087114,
+        "dirY": 0.97780241407741,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0.750000000000003,
+        "hurtT": 0.14330000000000018,
+        "hurtAge": 0.01669999999999982,
+        "hurtDuration": 0.16,
+        "hurtSource": "melee",
+        "hurtDX": 0.2095290887308716,
+        "hurtDY": -0.9778024140774099,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 3.2102271332405476,
+        "dead": false,
+        "attackKind": null,
+        "nextAttackKind": "charge",
+        "attackSerial": 0,
+        "attackHit": false,
+        "phaseDuration": 0,
+        "attackRadius": 34,
+        "startX": 830,
+        "startY": 980,
+        "endX": 830,
+        "endY": 980,
+        "warnX": 830,
+        "warnY": 980
+      }
+    ],
+    "projectiles": [],
+    "drops": [
+      {
+        "id": 5,
+        "type": "potion",
+        "itemId": "huichun",
+        "source": "starting-supply",
+        "x": 739.203998107163,
+        "y": 1132.1592003785674,
+        "r": 9,
+        "amount": 1,
+        "value": 1,
+        "t": 1.2499999999999998,
+        "bob": 5.93
+      }
+    ],
+    "effects": [
+      {
+        "id": 7,
+        "type": "slash",
+        "x": 800,
+        "y": 1120,
+        "r": 106,
+        "t": 0.23333333333333336,
+        "duration": 0.56,
+        "dirX": 0.2095290887308716,
+        "dirY": -0.9778024140774099,
+        "angle": -1.359702993572152,
+        "followPlayer": true,
+        "attackId": 2,
+        "combatSounded": true,
+        "sounded": true
+      },
+      {
+        "id": 9,
+        "type": "impact",
+        "x": 821.326941477254,
+        "y": 1020.4742731061473,
+        "r": 40,
+        "t": 3.333333333315272e-05,
+        "duration": 0.2,
+        "enemyType": "stag",
+        "source": "melee",
+        "enemyId": 3,
+        "attackId": 2,
+        "castId": null,
+        "hitAt": 1.2499666666666667,
+        "damage": 4,
+        "dirX": 0.2095290887308716,
+        "dirY": -0.9778024140774099,
+        "dx": 0.2095290887308716,
+        "dy": -0.9778024140774099,
+        "combatSounded": true,
+        "sounded": true
+      }
+    ],
+    "numbers": [
+      {
+        "id": 8,
+        "x": 821.326941477254,
+        "y": 998.4742731061473,
+        "text": "4",
+        "color": "#fff0c9",
+        "t": 3.333333333315272e-05,
+        "duration": 0.72
+      }
+    ],
+    "obstacles": [
+      {
+        "x": 430,
+        "y": 480,
+        "r": 23
+      },
+      {
+        "x": 800,
+        "y": 470,
+        "r": 23
+      },
+      {
+        "x": 1240,
+        "y": 460,
+        "r": 23
+      },
+      {
+        "x": 1120,
+        "y": 680,
+        "r": 23
+      },
+      {
+        "x": 465,
+        "y": 800,
+        "r": 23
+      },
+      {
+        "x": 1055,
+        "y": 1000,
+        "r": 23
+      },
+      {
+        "x": 520,
+        "y": 1195,
+        "r": 23
+      },
+      {
+        "x": 1130,
+        "y": 1380,
+        "r": 23
+      },
+      {
+        "x": 265,
+        "y": 1355,
+        "r": 23
+      },
+      {
+        "x": 275,
+        "y": 390,
+        "r": 23
+      },
+      {
+        "x": 1395,
+        "y": 1080,
+        "r": 23
+      },
+      {
+        "x": 1385,
+        "y": 740,
+        "r": 23
+      },
+      {
+        "x": 631,
+        "y": 778,
+        "r": 20
+      },
+      {
+        "x": 950,
+        "y": 500,
+        "r": 18
+      },
+      {
+        "x": 357,
+        "y": 1030,
+        "r": 21
+      },
+      {
+        "x": 1095,
+        "y": 1210,
+        "r": 17
+      },
+      {
+        "x": 865,
+        "y": 1190,
+        "r": 17
+      },
+      {
+        "x": 1245,
+        "y": 560,
+        "r": 17
+      },
+      {
+        "x": 1050,
+        "y": 275,
+        "r": 21
+      },
+      {
+        "x": 1480,
+        "y": 80,
+        "r": 200
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.2.10",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 1,
+      "assets": {
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "heroCombat": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 0,
+      "solidOcclusionFrames": 0,
+      "heroRevealFrames": 0,
+      "heroFrames": {
+        "idle-back": 20,
+        "windup-back": 9,
+        "release-back": 9,
+        "attack-back": 3,
+        "followthrough-back": 13
+      },
+      "started": 389.29999999701977,
+      "language": "zh-CN",
+      "runStarted": 1305.699999988079,
+      "loadedAt": 1306.5999999940395
+    }
+  },
+  "afterPickup": {
+    "version": "雾林试炼 F.2.10",
+    "ready": true,
+    "paused": false,
+    "runId": "ee748ad7-15e0-42be-ac54-13ecd9efc2b1",
+    "equipment": {
+      "schemaVersion": 2,
+      "owned": [
+        "qingfeng"
+      ],
+      "equipped": "qingfeng",
+      "ownedArmor": [
+        "cloth"
+      ],
+      "equippedArmor": "cloth",
+      "saveStatus": "saved",
+      "saveReason": null,
+      "recovery": "new",
+      "revision": 0,
+      "seenLootCount": 0
+    },
+    "weaponVisual": {
+      "version": "F.2.9",
+      "ready": true,
+      "poseCount": 28,
+      "bodyCanvases": 28,
+      "handCanvases": 28,
+      "weaponCanvases": 2,
+      "clearedMetalPixels": 26765,
+      "clothRepairPixels": 1831,
+      "drawnLayers": 89,
+      "byWeapon": {
+        "qingfeng": 89,
+        "xuantie": 0
+      },
+      "frameNames": {
+        "idle-back": 26,
+        "windup-back": 12,
+        "release-back": 9,
+        "attack-back": 5,
+        "followthrough-back": 25,
+        "walk-left": 2,
+        "idle-left": 7,
+        "walk-opposite-left": 3
+      },
+      "fallbacks": 0,
+      "lastLayer": {
+        "weaponId": "qingfeng",
+        "frameName": "windup-back",
+        "alpha": 1,
+        "footX": 725.7810338458299,
+        "footY": 1134.8438373895124,
+        "layerX": 0,
+        "layerY": 0,
+        "gripX": 740.0285085933047,
+        "gripY": 1085.0559586016336,
+        "guardX": 738.3062863710825,
+        "guardY": 1083.3337363794114,
+        "tipX": 719.941287859905,
+        "tipY": 1071.2206513188478,
+        "bladeLengthCSS": 22,
+        "bladeWidthCSS": 2.2,
+        "guardWidthCSS": 5.4,
+        "oldMetalRemoved": true
+      },
+      "canonicalCacheDPR": 2
+    },
+    "gearVisual": {
+      "version": "F.2.10",
+      "ready": true,
+      "poseCount": 28,
+      "armorCanvases": 28,
+      "iconCanvases": 3,
+      "armorLayers": 0,
+      "clothLayers": 89,
+      "fallbacks": 0,
+      "byFrame": {
+        "idle-back": 26,
+        "windup-back": 12,
+        "release-back": 9,
+        "attack-back": 5,
+        "followthrough-back": 25,
+        "walk-left": 2,
+        "idle-left": 7,
+        "walk-opposite-left": 3
+      },
+      "dropDraws": 69,
+      "potionUses": 0,
+      "effectRearFrames": 0,
+      "effectFrontFrames": 0,
+      "lastArmor": {
+        "armorId": "cloth",
+        "active": false,
+        "frameName": "windup-back",
+        "surface": "back",
+        "footX": 725.7810338458299,
+        "footY": 1134.8438373895124,
+        "sourceTorsoCenter": [
+          223,
+          188
+        ],
+        "localTorsoCenter": [
+          0.7828282828282829,
+          -36.01010101010101
+        ],
+        "worldTorsoCenter": [
+          726.5638621286582,
+          1098.8337363794114
+        ],
+        "layerX": 0,
+        "layerY": 0,
+        "alpha": 1,
+        "bodyOverlayBeforeSword": true
+      },
+      "lastDrop": {
+        "id": 5,
+        "footX": 739.203998107163,
+        "footY": 1132.1592003785674,
+        "drawX": 739.203998107163,
+        "drawY": 1132.2354091773707,
+        "shadowY": 1133.9592003785674
+      },
+      "lastPotion": null,
+      "canonicalCacheDPR": 2
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 2,
+    "zoom": 1,
+    "joystick": {
+      "active": false,
+      "backend": null,
+      "id": null,
+      "x": 0,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 59,
+        "pulse": 0,
+        "impact": 12
+      },
+      "phases": {
+        "slash:gather": 12,
+        "slash:sweep": 21,
+        "slash:recover": 26,
+        "impact:melee-contact": 4,
+        "impact:melee-scatter": 8
+      },
+      "maxParticlesPerEvent": 8,
+      "cachedStamps": 4,
+      "externalAtlasImages": 2,
+      "cachedImages": 6,
+      "groundAuraStamps": 1,
+      "sourceFrameCount": 6,
+      "primaryIceChunks": 0,
+      "primarySpikes": 0,
+      "clusterCount": 8,
+      "groundAnchored": true,
+      "rootChips": 0,
+      "mistPuffs": 10,
+      "secondaryFragments": 8,
+      "orbitingSwords": 0,
+      "dynamicPlayerCutout": true,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.2.5",
+      "pulseVersion": "F.2.4",
+      "lastMeleeSlash": {
+        "attackId": 3,
+        "age": 0.03333333333333334,
+        "phase": "gather",
+        "aimAngle": -0.7918916115960479,
+        "headAngle": -1.9918916115960479,
+        "contactTime": 0.22,
+        "originX": 725.7810338458299,
+        "originY": 1107.8438373895124,
+        "radius": 99.64
+      },
+      "lastMeleeImpact": {
+        "attackId": 2,
+        "enemyId": 3,
+        "source": "melee",
+        "age": 0.19993333333333327,
+        "rootX": 821.326941477254,
+        "rootY": 1020.4742731061473,
+        "axisAngle": -0.32970299357215205
+      },
+      "meleeImpactFragments": 6,
+      "atlasReady": true,
+      "sourcePaths": {
+        "metadata": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/atlas.json",
+        "clusters": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+        "ground": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+      },
+      "atlasDimensions": {
+        "clusters": [
+          1536,
+          1024
+        ],
+        "ground": [
+          1254,
+          1254
+        ]
+      },
+      "lastPulseGeometry": null
+    },
+    "combat": {
+      "version": "F.2.5",
+      "heroFrames": {
+        "idle-back": 26,
+        "windup-back": 12,
+        "release-back": 9,
+        "attack-back": 5,
+        "followthrough-back": 25,
+        "walk-left": 2,
+        "idle-left": 7,
+        "walk-opposite-left": 3
+      },
+      "heroPhases": {
+        "idle": 14,
+        "windup": 12,
+        "release": 9,
+        "strike": 5,
+        "followthrough": 21,
+        "recover": 12,
+        "walk": 12
+      },
+      "heroFallbackFrames": 0,
+      "enemyHitFrames": 8,
+      "meleeHitFrames": 8,
+      "pulseHitFrames": 0,
+      "deathFrames": 0,
+      "cachedMasks": 16,
+      "cachedSpriteCrops": 8,
+      "lastHero": {
+        "phase": "windup",
+        "dir": "back",
+        "frameNames": [
+          "windup-back"
+        ],
+        "attackT": 0.03333333333333334,
+        "attackId": 3,
+        "footX": 725.7810338458299,
+        "footY": 1134.8438373895124,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "lastEnemyReaction": {
+        "enemyId": 3,
+        "source": "melee",
+        "age": 0.15,
+        "flashAlpha": 0,
+        "footX": 819.1583154088894,
+        "footY": 1030.5945280918488,
+        "rotate": -0.0008992961426295378,
+        "major": true
+      },
+      "globalHitstop": false,
+      "cameraShake": false,
+      "cameraZoom": false
+    },
+    "combatAudio": {
+      "counts": {
+        "swing": 1,
+        "hit": 1,
+        "kill": 0
+      },
+      "consumed": {
+        "swing": 2,
+        "impact": 1
+      },
+      "deduped": 0,
+      "ignoredSource": 0,
+      "unavailable": 1,
+      "buffersCreated": 1,
+      "maxDuration": 0.115,
+      "maxScheduledPeak": 0.031,
+      "cues": [
+        {
+          "type": "swing",
+          "attackId": 2,
+          "enemyId": null,
+          "eventId": 7,
+          "hitAt": null,
+          "simTime": 1.1833000000000002,
+          "eventAge": 0.16663333333333352,
+          "audioTime": 0.1219047619047619,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "hit",
+          "attackId": 2,
+          "enemyId": 3,
+          "eventId": 9,
+          "hitAt": 1.2499666666666667,
+          "simTime": 1.2499999999999998,
+          "eventAge": 3.333333333315272e-05,
+          "audioTime": 0.19156462585034015,
+          "duration": 0.115,
+          "peak": 0.031
+        }
+      ],
+      "errors": [],
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 1,
+      "independentSwingImpactChannels": true,
+      "usesGameClockMutation": false
+    },
+    "guardian": {
+      "version": "F.2.6",
+      "phaseFrames": {
+        "chase": 85
+      },
+      "warningCounts": {
+        "circle": 0,
+        "capsule": 0
+      },
+      "impactCounts": {
+        "stomp": 0,
+        "charge": 0
+      },
+      "warningDraws": 0,
+      "warningEdgeDraws": 0,
+      "chargeTrailFrames": 0,
+      "recoveryFrames": 0,
+      "cachedCanvases": 1,
+      "lastPose": {
+        "enemyId": 3,
+        "attackSerial": 0,
+        "mode": "chase",
+        "attackKind": "stomp",
+        "progress": 0,
+        "footX": 803.845861988574,
+        "footY": 1055.763017881331,
+        "frameKey": "boss-idle",
+        "rotate": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "offsetY": -1.0257640616759705,
+        "flip": false
+      },
+      "lastWarning": null,
+      "lastImpact": null,
+      "geometryPolicy": "Exact world-space simulation circle/capsule; no squash, camera zoom or motion shake"
+    },
+    "guardianAudio": {
+      "version": "F.2.6",
+      "observations": 85,
+      "counts": {
+        "windup": 0,
+        "charge": 0,
+        "stomp": 0,
+        "skid": 0
+      },
+      "transitions": 0,
+      "repeatedObservations": 0,
+      "unavailable": 0,
+      "lateTransitions": 0,
+      "unwitnessedTransitions": 0,
+      "voiceEvictions": 0,
+      "buffersCreated": 0,
+      "maxActiveVoices": 0,
+      "maxDuration": 0,
+      "maxScheduledPeak": 0,
+      "trace": [],
+      "errors": [],
+      "lastObservation": {
+        "enemyId": 3,
+        "attackSerial": 0,
+        "attackKind": null,
+        "mode": "chase",
+        "simTime": 1.8165999999999978,
+        "phaseTime": 0
+      },
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 0,
+      "maxVoiceLimit": 3,
+      "freshPhaseLimit": 0.16,
+      "usesGameClockMutation": false
+    },
+    "relicFX": {
+      "version": "F.2.8",
+      "cachedCanvases": 3,
+      "draws": 0,
+      "shieldFrames": 0,
+      "shieldBodyFrontFrames": 0,
+      "shieldBodyRearFrames": 0,
+      "lastShieldBody": {
+        "active": false,
+        "shield": 0,
+        "footX": 725.7810338458299,
+        "footY": 1134.8438373895124,
+        "centerX": 725.7810338458299,
+        "centerY": 1103.8438373895124,
+        "rx": 28,
+        "ry": 38,
+        "front": true
+      },
+      "suppressedShieldGainFrames": 0,
+      "lastGainSuppressed": null,
+      "events": {
+        "wind": 0,
+        "frost": 0,
+        "shield": 0,
+        "break": 0
+      },
+      "lastEvent": null
+    },
+    "camera": {
+      "x": 748.7670201711935,
+      "y": 1130.2466264482753
+    },
+    "mode": "guardian-trial",
+    "weaponId": "qingfeng",
+    "weapon": {
+      "id": "qingfeng",
+      "title": "青锋剑",
+      "category": "weapon",
+      "style": "轻快",
+      "damage": 2,
+      "interval": 0.9,
+      "description": "青银细刃，出剑轻快；适合连续追击。"
+    },
+    "armorId": "cloth",
+    "armor": {
+      "id": "cloth",
+      "title": "布衣",
+      "category": "armor",
+      "armor": 0,
+      "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+    },
+    "consumables": {
+      "potionCount": 3,
+      "potionMax": 3,
+      "potionHeal": 32,
+      "potionCooldown": 0,
+      "potionCooldownMax": 8,
+      "potionsUsed": 0,
+      "potionsPickedUp": 1,
+      "potionHealing": 0
+    },
+    "loot": [],
+    "trialRelicChoice": false,
+    "build": {
+      "upgradeCounts": {
+        "power": 2,
+        "quick": 1,
+        "guard": 1,
+        "renew": 0,
+        "vitality": 1,
+        "flow": 1
+      },
+      "activeRelic": null,
+      "counters": {
+        "effectiveMelee": 1,
+        "windStrikes": 0,
+        "windProcs": 0,
+        "frostProcs": 0,
+        "frostSecondsSaved": 0,
+        "shieldRefreshes": 0,
+        "shieldAbsorbed": 0
+      },
+      "shield": {
+        "current": 0,
+        "max": 12
+      },
+      "cooldown": {
+        "shield": 0
+      }
+    },
+    "trialPreset": [
+      "power",
+      "power",
+      "quick",
+      "guard",
+      "vitality",
+      "flow"
+    ],
+    "trialConfig": {
+      "title": "首领试炼 · 固定修行",
+      "preset": [
+        "power",
+        "power",
+        "quick",
+        "guard",
+        "vitality",
+        "flow"
+      ],
+      "startLevel": 7,
+      "relicSelection": "none"
+    },
+    "chapter": {
+      "id": "forest-1",
+      "title": "首领试炼",
+      "stageId": "guardian",
+      "stageTitle": "古木守关",
+      "stageIndex": 4,
+      "totalStages": 5,
+      "stageProgress": 0.03076923076923077,
+      "objective": "横移避开鹿角冲锋 · 趁收势回身出剑",
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "bossSpawned": true,
+      "elapsed": 1.8165999999999978,
+      "targetDuration": 180
+    },
+    "encounters": {
+      "eliteSpawnedAt": null,
+      "eliteDefeatedAt": null,
+      "guardianSpawnedAt": 0,
+      "guardianDefeatedAt": null
+    },
+    "stageHistory": [
+      {
+        "id": "guardian",
+        "time": 0
+      }
+    ],
+    "phase": "play",
+    "time": 1.8165999999999978,
+    "kills": 0,
+    "level": 7,
+    "player": {
+      "x": 725.7810338458299,
+      "y": 1134.8438373895124,
+      "r": 15,
+      "hp": 118,
+      "maxHp": 118,
+      "level": 7,
+      "xp": 0,
+      "nextXp": 95,
+      "dirX": 0.7025003447188657,
+      "dirY": -0.7116834026938348,
+      "moving": false,
+      "attackT": 0.03333333333333334,
+      "attackPhase": "windup",
+      "attackDirX": 0.7025003447188657,
+      "attackDirY": -0.7116834026938348,
+      "attackId": 3,
+      "attackCooldown": 0.7316666666666666,
+      "pulseT": 0,
+      "pulseCooldown": 0,
+      "invuln": 0,
+      "hurtT": 0,
+      "speed": 206.8,
+      "walkT": 0.39999999999999997
+    },
+    "bossSpawned": true,
+    "boss": {
+      "id": 3,
+      "type": "stag",
+      "name": "古木灵鹿",
+      "x": 803.845861988574,
+      "y": 1055.763017881331,
+      "r": 32,
+      "hp": 126,
+      "maxHp": 130,
+      "speed": 69,
+      "damage": 23,
+      "xp": 0,
+      "elite": false,
+      "scale": 1,
+      "tier": 0,
+      "dirX": -0.7025204519783527,
+      "dirY": 0.7116635543233413,
+      "moving": true,
+      "mode": "chase",
+      "attackT": 0,
+      "attackCooldown": 0.1834000000000027,
+      "hurtT": 0,
+      "hurtAge": 0.16,
+      "hurtDuration": 0.16,
+      "hurtSource": "melee",
+      "hurtDX": 0.2095290887308716,
+      "hurtDY": -0.9778024140774099,
+      "staggerT": 0,
+      "knockT": 0,
+      "knockDX": 0,
+      "knockDY": 0,
+      "spawnT": 0,
+      "animT": 3.7768271332405456,
+      "dead": false,
+      "attackKind": null,
+      "nextAttackKind": "charge",
+      "attackSerial": 0,
+      "attackHit": false,
+      "phaseDuration": 0,
+      "attackRadius": 34,
+      "startX": 830,
+      "startY": 980,
+      "endX": 830,
+      "endY": 980,
+      "warnX": 830,
+      "warnY": 980,
+      "isElite": false
+    },
+    "levelChoices": [],
+    "upgradeTitle": "",
+    "upgradeSource": null,
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0.7316666666666666,
+      "pulse": 0,
+      "pulseMax": 8,
+      "potion": 0,
+      "potionMax": 8
+    },
+    "notice": {
+      "text": "拾得回春露 · 3 / 3",
+      "t": 0.25,
+      "duration": 2.2
+    },
+    "result": null,
+    "seed": 891500805,
+    "rngState": 2723066618,
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "weaponDamage": 2,
+      "baseInterval": 0.9,
+      "damage": 4,
+      "interval": 0.765,
+      "range": 106,
+      "pulseDamage": 5,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "gearArmor": 0,
+      "guardArmor": 1,
+      "armor": 1,
+      "regen": 0,
+      "magnet": 152
+    },
+    "chestSpawned": false,
+    "enemies": [
+      {
+        "id": 3,
+        "type": "stag",
+        "name": "古木灵鹿",
+        "x": 803.845861988574,
+        "y": 1055.763017881331,
+        "r": 32,
+        "hp": 126,
+        "maxHp": 130,
+        "speed": 69,
+        "damage": 23,
+        "xp": 0,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.7025204519783527,
+        "dirY": 0.7116635543233413,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0.1834000000000027,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": "melee",
+        "hurtDX": 0.2095290887308716,
+        "hurtDY": -0.9778024140774099,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 3.7768271332405456,
+        "dead": false,
+        "attackKind": null,
+        "nextAttackKind": "charge",
+        "attackSerial": 0,
+        "attackHit": false,
+        "phaseDuration": 0,
+        "attackRadius": 34,
+        "startX": 830,
+        "startY": 980,
+        "endX": 830,
+        "endY": 980,
+        "warnX": 830,
+        "warnY": 980
+      }
+    ],
+    "projectiles": [],
+    "drops": [],
+    "effects": [
+      {
+        "id": 10,
+        "type": "potion-pickup",
+        "x": 739.203998107163,
+        "y": 1132.1592003785674,
+        "r": 22,
+        "t": 0.25,
+        "duration": 0.55,
+        "itemId": "huichun",
+        "source": "starting-supply",
+        "count": 3
+      },
+      {
+        "id": 11,
+        "type": "slash",
+        "x": 725.7810338458299,
+        "y": 1134.8438373895124,
+        "r": 106,
+        "t": 0.03333333333333334,
+        "duration": 0.56,
+        "dirX": 0.7025003447188657,
+        "dirY": -0.7116834026938348,
+        "angle": -0.7918916115960479,
+        "followPlayer": true,
+        "attackId": 3
+      }
+    ],
+    "numbers": [
+      {
+        "id": 8,
+        "x": 821.326941477254,
+        "y": 998.4742731061473,
+        "text": "4",
+        "color": "#fff0c9",
+        "t": 0.5666333333333332,
+        "duration": 0.72
+      }
+    ],
+    "obstacles": [
+      {
+        "x": 430,
+        "y": 480,
+        "r": 23
+      },
+      {
+        "x": 800,
+        "y": 470,
+        "r": 23
+      },
+      {
+        "x": 1240,
+        "y": 460,
+        "r": 23
+      },
+      {
+        "x": 1120,
+        "y": 680,
+        "r": 23
+      },
+      {
+        "x": 465,
+        "y": 800,
+        "r": 23
+      },
+      {
+        "x": 1055,
+        "y": 1000,
+        "r": 23
+      },
+      {
+        "x": 520,
+        "y": 1195,
+        "r": 23
+      },
+      {
+        "x": 1130,
+        "y": 1380,
+        "r": 23
+      },
+      {
+        "x": 265,
+        "y": 1355,
+        "r": 23
+      },
+      {
+        "x": 275,
+        "y": 390,
+        "r": 23
+      },
+      {
+        "x": 1395,
+        "y": 1080,
+        "r": 23
+      },
+      {
+        "x": 1385,
+        "y": 740,
+        "r": 23
+      },
+      {
+        "x": 631,
+        "y": 778,
+        "r": 20
+      },
+      {
+        "x": 950,
+        "y": 500,
+        "r": 18
+      },
+      {
+        "x": 357,
+        "y": 1030,
+        "r": 21
+      },
+      {
+        "x": 1095,
+        "y": 1210,
+        "r": 17
+      },
+      {
+        "x": 865,
+        "y": 1190,
+        "r": 17
+      },
+      {
+        "x": 1245,
+        "y": 560,
+        "r": 17
+      },
+      {
+        "x": 1050,
+        "y": 275,
+        "r": 21
+      },
+      {
+        "x": 1480,
+        "y": 80,
+        "r": 200
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.2.10",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 2,
+      "assets": {
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "heroCombat": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 0,
+      "solidOcclusionFrames": 0,
+      "heroRevealFrames": 0,
+      "heroFrames": {
+        "idle-back": 26,
+        "windup-back": 12,
+        "release-back": 9,
+        "attack-back": 5,
+        "followthrough-back": 25,
+        "walk-left": 2,
+        "idle-left": 7,
+        "walk-opposite-left": 3
+      },
+      "started": 389.29999999701977,
+      "language": "zh-CN",
+      "runStarted": 1305.699999988079,
+      "loadedAt": 1306.5999999940395
+    }
+  },
+  "final": {
+    "version": "雾林试炼 F.2.10",
+    "ready": true,
+    "paused": false,
+    "runId": "ee748ad7-15e0-42be-ac54-13ecd9efc2b1",
+    "equipment": {
+      "schemaVersion": 2,
+      "owned": [
+        "qingfeng"
+      ],
+      "equipped": "qingfeng",
+      "ownedArmor": [
+        "cloth"
+      ],
+      "equippedArmor": "cloth",
+      "saveStatus": "saved",
+      "saveReason": null,
+      "recovery": "new",
+      "revision": 0,
+      "seenLootCount": 0
+    },
+    "weaponVisual": {
+      "version": "F.2.9",
+      "ready": true,
+      "poseCount": 28,
+      "bodyCanvases": 28,
+      "handCanvases": 28,
+      "weaponCanvases": 2,
+      "clearedMetalPixels": 26765,
+      "clothRepairPixels": 1831,
+      "drawnLayers": 268,
+      "byWeapon": {
+        "qingfeng": 268,
+        "xuantie": 0
+      },
+      "frameNames": {
+        "idle-back": 33,
+        "windup-back": 27,
+        "release-back": 19,
+        "attack-back": 11,
+        "followthrough-back": 137,
+        "walk-left": 2,
+        "idle-left": 7,
+        "walk-opposite-left": 3,
+        "walk-opposite-right": 6,
+        "idle-right": 18,
+        "walk-right": 5
+      },
+      "fallbacks": 0,
+      "lastLayer": {
+        "weaponId": "qingfeng",
+        "frameName": "idle-right",
+        "alpha": 1,
+        "footX": 925.2650013124963,
+        "footY": 1134.8438373895124,
+        "layerX": 0,
+        "layerY": 0,
+        "gripX": 918.551625516318,
+        "gripY": 1107.990334204799,
+        "guardX": 920.5261478093116,
+        "guardY": 1110.5572131856907,
+        "tipX": 932.36630761673,
+        "tipY": 1129.099344016175,
+        "bladeLengthCSS": 22,
+        "bladeWidthCSS": 2.2,
+        "guardWidthCSS": 5.4,
+        "oldMetalRemoved": true
+      },
+      "canonicalCacheDPR": 2
+    },
+    "gearVisual": {
+      "version": "F.2.10",
+      "ready": true,
+      "poseCount": 28,
+      "armorCanvases": 28,
+      "iconCanvases": 3,
+      "armorLayers": 0,
+      "clothLayers": 268,
+      "fallbacks": 0,
+      "byFrame": {
+        "idle-back": 33,
+        "windup-back": 27,
+        "release-back": 19,
+        "attack-back": 11,
+        "followthrough-back": 137,
+        "walk-left": 2,
+        "idle-left": 7,
+        "walk-opposite-left": 3,
+        "walk-opposite-right": 6,
+        "idle-right": 18,
+        "walk-right": 5
+      },
+      "dropDraws": 69,
+      "potionUses": 0,
+      "effectRearFrames": 0,
+      "effectFrontFrames": 0,
+      "lastArmor": {
+        "armorId": "cloth",
+        "active": false,
+        "frameName": "idle-right",
+        "surface": "right",
+        "footX": 925.2650013124963,
+        "footY": 1134.8438373895124,
+        "sourceTorsoCenter": [
+          180.75,
+          129.75
+        ],
+        "localTorsoCenter": [
+          1.1353503184713376,
+          -41.90923566878981
+        ],
+        "worldTorsoCenter": [
+          926.4003516309676,
+          1092.9346017207226
+        ],
+        "layerX": 0,
+        "layerY": 0,
+        "alpha": 1,
+        "bodyOverlayBeforeSword": true
+      },
+      "lastDrop": {
+        "id": 5,
+        "footX": 739.203998107163,
+        "footY": 1132.1592003785674,
+        "drawX": 739.203998107163,
+        "drawY": 1132.2354091773707,
+        "shadowY": 1133.9592003785674
+      },
+      "lastPotion": null,
+      "canonicalCacheDPR": 2
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 2,
+    "zoom": 1,
+    "joystick": {
+      "active": false,
+      "backend": null,
+      "id": null,
+      "x": 0,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 207,
+        "pulse": 22,
+        "impact": 129
+      },
+      "phases": {
+        "slash:gather": 27,
+        "slash:sweep": 43,
+        "slash:recover": 137,
+        "impact:melee-contact": 12,
+        "impact:melee-scatter": 113,
+        "pulse:frost": 2,
+        "impact:contact": 2,
+        "pulse:erupt": 3,
+        "impact:sparks": 2,
+        "pulse:hold": 17
+      },
+      "maxParticlesPerEvent": 8,
+      "cachedStamps": 4,
+      "externalAtlasImages": 2,
+      "cachedImages": 6,
+      "groundAuraStamps": 1,
+      "sourceFrameCount": 6,
+      "primaryIceChunks": 0,
+      "primarySpikes": 0,
+      "clusterCount": 8,
+      "groundAnchored": true,
+      "rootChips": 0,
+      "mistPuffs": 10,
+      "secondaryFragments": 8,
+      "orbitingSwords": 0,
+      "dynamicPlayerCutout": true,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.2.5",
+      "pulseVersion": "F.2.4",
+      "lastMeleeSlash": {
+        "attackId": 4,
+        "age": 0.5499333333333337,
+        "phase": "recover",
+        "aimAngle": -1.2651894725894384,
+        "headAngle": -0.06518947258943841,
+        "contactTime": 0.22,
+        "originX": 867.2438146458295,
+        "originY": 1107.8438373895124,
+        "radius": 99.64
+      },
+      "lastMeleeImpact": {
+        "attackId": 4,
+        "enemyId": 3,
+        "source": "melee",
+        "age": 0.1667000000000007,
+        "rootX": 794.9605940680874,
+        "rootY": 1064.7639250173454,
+        "axisAngle": -0.23518947258943834
+      },
+      "meleeImpactFragments": 6,
+      "atlasReady": true,
+      "sourcePaths": {
+        "metadata": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/atlas.json",
+        "clusters": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+        "ground": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+      },
+      "atlasDimensions": {
+        "clusters": [
+          1536,
+          1024
+        ],
+        "ground": [
+          1254,
+          1254
+        ]
+      },
+      "lastPulseGeometry": {
+        "id": 18,
+        "age": 0.7166,
+        "phase": "hold",
+        "roots": [
+          {
+            "index": 0,
+            "sprite": "rear-left",
+            "rootX": 749.6342338458298,
+            "rootY": 1097.8438373895124,
+            "front": false,
+            "growth": 1,
+            "height": 141.264375,
+            "scaleX": 0.328125,
+            "scaleY": 0.3084375,
+            "sourceRect": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              458
+            ]
+          },
+          {
+            "index": 1,
+            "sprite": "rear-high",
+            "rootX": 826.6342338458298,
+            "rootY": 1077.8438373895124,
+            "front": false,
+            "growth": 1,
+            "height": 173.5390625,
+            "scaleX": 0.37890625,
+            "scaleY": 0.37890625,
+            "sourceRect": [
+              512,
+              0,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              458
+            ]
+          },
+          {
+            "index": 2,
+            "sprite": "rear-right",
+            "rootX": 895.6342338458298,
+            "rootY": 1104.8438373895124,
+            "front": false,
+            "growth": 1,
+            "height": 131.227734375,
+            "scaleX": 0.318359375,
+            "scaleY": 0.28652343750000003,
+            "sourceRect": [
+              1024,
+              0,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              458
+            ]
+          },
+          {
+            "index": 3,
+            "sprite": "front-left",
+            "rootX": 709.6342338458298,
+            "rootY": 1139.8438373895124,
+            "front": false,
+            "growth": 1,
+            "height": 102.65625,
+            "scaleX": 0.29296875,
+            "scaleY": 0.234375,
+            "sourceRect": [
+              0,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 4,
+            "sprite": "front-right",
+            "rootX": 929.6342338458298,
+            "rootY": 1149.8438373895124,
+            "front": false,
+            "growth": 1,
+            "height": 104.076328125,
+            "scaleX": 0.30859375,
+            "scaleY": 0.2376171875,
+            "sourceRect": [
+              1024,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 5,
+            "sprite": "front-left",
+            "rootX": 745.6342338458298,
+            "rootY": 1183.8438373895124,
+            "front": true,
+            "growth": 1,
+            "height": 86.74453125000001,
+            "scaleX": 0.3046875,
+            "scaleY": 0.198046875,
+            "sourceRect": [
+              0,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 6,
+            "sprite": "front-low",
+            "rootX": 830.6342338458298,
+            "rootY": 1202.8438373895124,
+            "front": true,
+            "growth": 1,
+            "height": 80.6279296875,
+            "scaleX": 0.283203125,
+            "scaleY": 0.18408203125,
+            "sourceRect": [
+              512,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          },
+          {
+            "index": 7,
+            "sprite": "front-right",
+            "rootX": 901.6342338458298,
+            "rootY": 1185.8438373895124,
+            "front": true,
+            "growth": 1,
+            "height": 79.76390624999999,
+            "scaleX": 0.2890625,
+            "scaleY": 0.182109375,
+            "sourceRect": [
+              1024,
+              512,
+              512,
+              512
+            ],
+            "sourceAnchor": [
+              256,
+              438
+            ]
+          }
+        ]
+      }
+    },
+    "combat": {
+      "version": "F.2.5",
+      "heroFrames": {
+        "idle-back": 33,
+        "windup-back": 27,
+        "release-back": 19,
+        "attack-back": 11,
+        "followthrough-back": 137,
+        "walk-left": 2,
+        "idle-left": 7,
+        "walk-opposite-left": 3,
+        "walk-opposite-right": 6,
+        "idle-right": 18,
+        "walk-right": 5
+      },
+      "heroPhases": {
+        "idle": 20,
+        "windup": 27,
+        "release": 19,
+        "strike": 11,
+        "followthrough": 131,
+        "recover": 19,
+        "walk": 35
+      },
+      "heroFallbackFrames": 0,
+      "enemyHitFrames": 23,
+      "meleeHitFrames": 20,
+      "pulseHitFrames": 3,
+      "deathFrames": 0,
+      "cachedMasks": 16,
+      "cachedSpriteCrops": 8,
+      "lastHero": {
+        "phase": "idle",
+        "dir": "right",
+        "frameNames": [
+          "idle-right"
+        ],
+        "attackT": -1,
+        "attackId": 4,
+        "footX": 925.2650013124963,
+        "footY": 1134.8438373895124,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "lastEnemyReaction": {
+        "enemyId": 3,
+        "source": "pulse",
+        "age": 0.13330000000000017,
+        "flashAlpha": 0,
+        "footX": 784.7425405365551,
+        "footY": 1075.1149635871673,
+        "rotate": 0.00352444796007121,
+        "major": true
+      },
+      "globalHitstop": false,
+      "cameraShake": false,
+      "cameraZoom": false
+    },
+    "combatAudio": {
+      "counts": {
+        "swing": 3,
+        "hit": 3,
+        "kill": 0
+      },
+      "consumed": {
+        "swing": 4,
+        "impact": 3
+      },
+      "deduped": 0,
+      "ignoredSource": 0,
+      "unavailable": 1,
+      "buffersCreated": 1,
+      "maxDuration": 0.115,
+      "maxScheduledPeak": 0.031,
+      "cues": [
+        {
+          "type": "swing",
+          "attackId": 2,
+          "enemyId": null,
+          "eventId": 7,
+          "hitAt": null,
+          "simTime": 1.1833000000000002,
+          "eventAge": 0.16663333333333352,
+          "audioTime": 0.1219047619047619,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "hit",
+          "attackId": 2,
+          "enemyId": 3,
+          "eventId": 9,
+          "hitAt": 1.2499666666666667,
+          "simTime": 1.2499999999999998,
+          "eventAge": 3.333333333315272e-05,
+          "audioTime": 0.19156462585034015,
+          "duration": 0.115,
+          "peak": 0.031
+        },
+        {
+          "type": "swing",
+          "attackId": 3,
+          "enemyId": null,
+          "eventId": 11,
+          "hitAt": null,
+          "simTime": 1.9332999999999976,
+          "eventAge": 0.1500333333333336,
+          "audioTime": 0.8707482993197279,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "hit",
+          "attackId": 3,
+          "enemyId": 3,
+          "eventId": 13,
+          "hitAt": 2.016566666666664,
+          "simTime": 2.0165999999999973,
+          "eventAge": 3.333333333315272e-05,
+          "audioTime": 0.9520181405895691,
+          "duration": 0.115,
+          "peak": 0.031
+        },
+        {
+          "type": "swing",
+          "attackId": 4,
+          "enemyId": null,
+          "eventId": 15,
+          "hitAt": null,
+          "simTime": 2.699899999999995,
+          "eventAge": 0.15003333333333407,
+          "audioTime": 3.2420861678004536,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "hit",
+          "attackId": 4,
+          "enemyId": 3,
+          "eventId": 17,
+          "hitAt": 2.783199999999994,
+          "simTime": 2.783199999999994,
+          "eventAge": 0,
+          "audioTime": 3.332063492063492,
+          "duration": 0.115,
+          "peak": 0.031
+        }
+      ],
+      "errors": [],
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 1,
+      "independentSwingImpactChannels": true,
+      "usesGameClockMutation": false
+    },
+    "guardian": {
+      "version": "F.2.6",
+      "phaseFrames": {
+        "chase": 96,
+        "windup": 146,
+        "charge": 17,
+        "recover": 3
+      },
+      "warningCounts": {
+        "circle": 0,
+        "capsule": 1
+      },
+      "impactCounts": {
+        "stomp": 0,
+        "charge": 1
+      },
+      "warningDraws": 146,
+      "warningEdgeDraws": 146,
+      "chargeTrailFrames": 17,
+      "recoveryFrames": 3,
+      "cachedCanvases": 1,
+      "lastPose": {
+        "enemyId": 3,
+        "attackSerial": 1,
+        "mode": "recover",
+        "attackKind": "charge",
+        "progress": 0.04551515151515119,
+        "footX": 626.3627107978039,
+        "footY": 1235.5560614194053,
+        "frameKey": "boss-attack",
+        "rotate": 0.015,
+        "scaleX": 1.012,
+        "scaleY": 0.93,
+        "offsetY": 0,
+        "flip": false
+      },
+      "lastWarning": {
+        "effectId": 14,
+        "enemyId": 3,
+        "attackSerial": 1,
+        "attackKind": "charge",
+        "shape": "capsule",
+        "x": 794.9605940680874,
+        "y": 1064.7639250173454,
+        "startX": 794.9605940680874,
+        "startY": 1064.7639250173454,
+        "endX": 626.3627107978039,
+        "endY": 1235.5560614194053,
+        "r": 34,
+        "progress": 0.9259259259259268,
+        "eventTime": 0.8333333333333341,
+        "duration": 0.9,
+        "observedAt": 2.8498999999999945
+      },
+      "lastImpact": {
+        "effectId": 21,
+        "enemyId": 3,
+        "attackSerial": 1,
+        "attackKind": "charge",
+        "shape": "capsule",
+        "x": 794.9605940680874,
+        "y": 1064.7639250173454,
+        "startX": 794.9605940680874,
+        "startY": 1064.7639250173454,
+        "endX": 626.3627107978039,
+        "endY": 1235.5560614194053,
+        "r": 34,
+        "impactX": 626.3627107978039,
+        "impactY": 1235.5560614194053,
+        "eventTime": 0.050066666666666315,
+        "progress": 0.11920634920634837
+      },
+      "geometryPolicy": "Exact world-space simulation circle/capsule; no squash, camera zoom or motion shake"
+    },
+    "guardianAudio": {
+      "version": "F.2.6",
+      "observations": 262,
+      "counts": {
+        "windup": 1,
+        "charge": 1,
+        "stomp": 0,
+        "skid": 1
+      },
+      "transitions": 3,
+      "repeatedObservations": 163,
+      "unavailable": 0,
+      "lateTransitions": 0,
+      "unwitnessedTransitions": 0,
+      "voiceEvictions": 0,
+      "buffersCreated": 1,
+      "maxActiveVoices": 2,
+      "maxDuration": 0.5166666666666667,
+      "maxScheduledPeak": 0.032,
+      "trace": [
+        {
+          "type": "windup",
+          "enemyId": 3,
+          "attackSerial": 1,
+          "attackKind": "charge",
+          "mode": "windup",
+          "simTime": 2.0165999999999973,
+          "phaseTime": 3.333333333315272e-05,
+          "phaseEnteredAt": 2.016566666666664,
+          "played": true,
+          "reason": null,
+          "audioTime": 0.9520181405895691,
+          "duration": 0.27,
+          "peak": 0.023
+        },
+        {
+          "type": "charge",
+          "enemyId": 3,
+          "attackSerial": 1,
+          "attackKind": "charge",
+          "mode": "charge",
+          "simTime": 2.949899999999994,
+          "phaseTime": 0.03333333333333333,
+          "phaseEnteredAt": 2.916566666666661,
+          "played": true,
+          "reason": null,
+          "audioTime": 3.5323356009070297,
+          "duration": 0.5166666666666667,
+          "peak": 0.032
+        },
+        {
+          "type": "skid",
+          "enemyId": 3,
+          "attackSerial": 1,
+          "attackKind": "charge",
+          "mode": "recover",
+          "simTime": 3.4831999999999916,
+          "phaseTime": 6.666666666630544e-05,
+          "phaseEnteredAt": 3.4831333333333254,
+          "played": true,
+          "reason": null,
+          "audioTime": 4.051882086167801,
+          "duration": 0.18,
+          "peak": 0.025
+        }
+      ],
+      "errors": [],
+      "lastObservation": {
+        "enemyId": 3,
+        "attackSerial": 1,
+        "attackKind": "charge",
+        "mode": "recover",
+        "simTime": 3.5331999999999915,
+        "phaseTime": 0.050066666666666315
+      },
+      "activeVoices": 1,
+      "cachedNoiseBuffers": 1,
+      "maxVoiceLimit": 3,
+      "freshPhaseLimit": 0.16,
+      "usesGameClockMutation": false
+    },
+    "relicFX": {
+      "version": "F.2.8",
+      "cachedCanvases": 3,
+      "draws": 0,
+      "shieldFrames": 0,
+      "shieldBodyFrontFrames": 0,
+      "shieldBodyRearFrames": 0,
+      "lastShieldBody": {
+        "active": false,
+        "shield": 0,
+        "footX": 925.2650013124963,
+        "footY": 1134.8438373895124,
+        "centerX": 925.2650013124963,
+        "centerY": 1103.8438373895124,
+        "rx": 28,
+        "ry": 38,
+        "front": true
+      },
+      "suppressedShieldGainFrames": 0,
+      "lastGainSuppressed": null,
+      "events": {
+        "wind": 0,
+        "frost": 0,
+        "shield": 0,
+        "break": 0
+      },
+      "lastEvent": null
+    },
+    "camera": {
+      "x": 913.1195449295661,
+      "y": 1134.843837377932
+    },
+    "mode": "guardian-trial",
+    "weaponId": "qingfeng",
+    "weapon": {
+      "id": "qingfeng",
+      "title": "青锋剑",
+      "category": "weapon",
+      "style": "轻快",
+      "damage": 2,
+      "interval": 0.9,
+      "description": "青银细刃，出剑轻快；适合连续追击。"
+    },
+    "armorId": "cloth",
+    "armor": {
+      "id": "cloth",
+      "title": "布衣",
+      "category": "armor",
+      "armor": 0,
+      "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+    },
+    "consumables": {
+      "potionCount": 3,
+      "potionMax": 3,
+      "potionHeal": 32,
+      "potionCooldown": 0,
+      "potionCooldownMax": 8,
+      "potionsUsed": 0,
+      "potionsPickedUp": 1,
+      "potionHealing": 0
+    },
+    "loot": [],
+    "trialRelicChoice": false,
+    "build": {
+      "upgradeCounts": {
+        "power": 2,
+        "quick": 1,
+        "guard": 1,
+        "renew": 0,
+        "vitality": 1,
+        "flow": 1
+      },
+      "activeRelic": null,
+      "counters": {
+        "effectiveMelee": 3,
+        "windStrikes": 0,
+        "windProcs": 0,
+        "frostProcs": 0,
+        "frostSecondsSaved": 0,
+        "shieldRefreshes": 0,
+        "shieldAbsorbed": 0
+      },
+      "shield": {
+        "current": 0,
+        "max": 12
+      },
+      "cooldown": {
+        "shield": 0
+      }
+    },
+    "trialPreset": [
+      "power",
+      "power",
+      "quick",
+      "guard",
+      "vitality",
+      "flow"
+    ],
+    "trialConfig": {
+      "title": "首领试炼 · 固定修行",
+      "preset": [
+        "power",
+        "power",
+        "quick",
+        "guard",
+        "vitality",
+        "flow"
+      ],
+      "startLevel": 7,
+      "relicSelection": "none"
+    },
+    "chapter": {
+      "id": "forest-1",
+      "title": "首领试炼",
+      "stageId": "guardian",
+      "stageTitle": "古木守关",
+      "stageIndex": 4,
+      "totalStages": 5,
+      "stageProgress": 0.13076923076923075,
+      "objective": "横移避开鹿角冲锋 · 趁收势回身出剑",
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "bossSpawned": true,
+      "elapsed": 3.5331999999999915,
+      "targetDuration": 180
+    },
+    "encounters": {
+      "eliteSpawnedAt": null,
+      "eliteDefeatedAt": null,
+      "guardianSpawnedAt": 0,
+      "guardianDefeatedAt": null
+    },
+    "stageHistory": [
+      {
+        "id": "guardian",
+        "time": 0
+      }
+    ],
+    "phase": "play",
+    "time": 3.5331999999999915,
+    "kills": 0,
+    "level": 7,
+    "player": {
+      "x": 925.2650013124963,
+      "y": 1134.8438373895124,
+      "r": 15,
+      "hp": 118,
+      "maxHp": 118,
+      "level": 7,
+      "xp": 0,
+      "nextXp": 95,
+      "dirX": 1,
+      "dirY": 0,
+      "moving": false,
+      "attackT": -1,
+      "attackPhase": "idle",
+      "attackDirX": 0.3008719659134755,
+      "attackDirY": -0.9536645427650964,
+      "attackId": 4,
+      "attackCooldown": 0,
+      "pulseT": 0,
+      "pulseCooldown": 7.283400000000003,
+      "invuln": 0,
+      "hurtT": 0,
+      "speed": 206.8,
+      "walkT": 1.466599999999999
+    },
+    "bossSpawned": true,
+    "boss": {
+      "id": 3,
+      "type": "stag",
+      "name": "古木灵鹿",
+      "x": 626.3627107978039,
+      "y": 1235.5560614194053,
+      "r": 32,
+      "hp": 113,
+      "maxHp": 130,
+      "speed": 69,
+      "damage": 23,
+      "xp": 0,
+      "elite": false,
+      "scale": 1,
+      "tier": 0,
+      "dirX": -0.7025204519783474,
+      "dirY": 0.7116635543233462,
+      "moving": false,
+      "mode": "recover",
+      "attackT": 0.050066666666666315,
+      "attackCooldown": 2.449933333333334,
+      "hurtT": 0,
+      "hurtAge": 0.16,
+      "hurtDuration": 0.16,
+      "hurtSource": "pulse",
+      "hurtDX": -0.3200416215241788,
+      "hurtDY": -0.9474034834705719,
+      "staggerT": 0,
+      "knockT": 0,
+      "knockDX": 0,
+      "knockDY": 0,
+      "spawnT": 0,
+      "animT": 5.49342713324055,
+      "dead": false,
+      "attackKind": "charge",
+      "nextAttackKind": "stomp",
+      "attackSerial": 1,
+      "attackHit": false,
+      "phaseDuration": 1.1,
+      "attackRadius": 34,
+      "startX": 794.9605940680874,
+      "startY": 1064.7639250173454,
+      "endX": 626.3627107978039,
+      "endY": 1235.5560614194053,
+      "warnX": 794.9605940680874,
+      "warnY": 1064.7639250173454,
+      "windupDuration": 0.9,
+      "recoverDuration": 1.1,
+      "isElite": false
+    },
+    "levelChoices": [],
+    "upgradeTitle": "",
+    "upgradeSource": null,
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0,
+      "pulse": 7.283400000000003,
+      "pulseMax": 8,
+      "potion": 0,
+      "potionMax": 8
+    },
+    "notice": {
+      "text": "拾得回春露 · 3 / 3",
+      "t": 1.966599999999997,
+      "duration": 2.2
+    },
+    "result": null,
+    "seed": 891500805,
+    "rngState": 2723066618,
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "weaponDamage": 2,
+      "baseInterval": 0.9,
+      "damage": 4,
+      "interval": 0.765,
+      "range": 106,
+      "pulseDamage": 5,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "gearArmor": 0,
+      "guardArmor": 1,
+      "armor": 1,
+      "regen": 0,
+      "magnet": 152
+    },
+    "chestSpawned": false,
+    "enemies": [
+      {
+        "id": 3,
+        "type": "stag",
+        "name": "古木灵鹿",
+        "x": 626.3627107978039,
+        "y": 1235.5560614194053,
+        "r": 32,
+        "hp": 113,
+        "maxHp": 130,
+        "speed": 69,
+        "damage": 23,
+        "xp": 0,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.7025204519783474,
+        "dirY": 0.7116635543233462,
+        "moving": false,
+        "mode": "recover",
+        "attackT": 0.050066666666666315,
+        "attackCooldown": 2.449933333333334,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": "pulse",
+        "hurtDX": -0.3200416215241788,
+        "hurtDY": -0.9474034834705719,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 5.49342713324055,
+        "dead": false,
+        "attackKind": "charge",
+        "nextAttackKind": "stomp",
+        "attackSerial": 1,
+        "attackHit": false,
+        "phaseDuration": 1.1,
+        "attackRadius": 34,
+        "startX": 794.9605940680874,
+        "startY": 1064.7639250173454,
+        "endX": 626.3627107978039,
+        "endY": 1235.5560614194053,
+        "warnX": 794.9605940680874,
+        "warnY": 1064.7639250173454,
+        "windupDuration": 0.9,
+        "recoverDuration": 1.1
+      }
+    ],
+    "projectiles": [],
+    "drops": [],
+    "effects": [
+      {
+        "id": 18,
+        "type": "pulse",
+        "x": 818.6342338458298,
+        "y": 1134.8438373895124,
+        "r": 188,
+        "t": 0.7166,
+        "duration": 1.35,
+        "sounded": true
+      },
+      {
+        "id": 21,
+        "type": "guardian-impact",
+        "x": 626.3627107978039,
+        "y": 1235.5560614194053,
+        "r": 34,
+        "t": 0.050066666666666315,
+        "duration": 0.42,
+        "enemyId": 3,
+        "boss": true,
+        "attackSerial": 1,
+        "attackKind": "charge",
+        "shape": "capsule",
+        "startX": 794.9605940680874,
+        "startY": 1064.7639250173454,
+        "endX": 626.3627107978039,
+        "endY": 1235.5560614194053,
+        "warnX": 794.9605940680874,
+        "warnY": 1064.7639250173454,
+        "dirX": -0.7025204519783474,
+        "dirY": 0.7116635543233462,
+        "windup": 0.9,
+        "chargeDuration": 0.55,
+        "recoverDuration": 1.1
+      }
+    ],
+    "numbers": [
+      {
+        "id": 19,
+        "x": 794.9605940680874,
+        "y": 1042.7639250173454,
+        "text": "5",
+        "color": "#fff0c9",
+        "t": 0.7166,
+        "duration": 0.72
+      }
+    ],
+    "obstacles": [
+      {
+        "x": 430,
+        "y": 480,
+        "r": 23
+      },
+      {
+        "x": 800,
+        "y": 470,
+        "r": 23
+      },
+      {
+        "x": 1240,
+        "y": 460,
+        "r": 23
+      },
+      {
+        "x": 1120,
+        "y": 680,
+        "r": 23
+      },
+      {
+        "x": 465,
+        "y": 800,
+        "r": 23
+      },
+      {
+        "x": 1055,
+        "y": 1000,
+        "r": 23
+      },
+      {
+        "x": 520,
+        "y": 1195,
+        "r": 23
+      },
+      {
+        "x": 1130,
+        "y": 1380,
+        "r": 23
+      },
+      {
+        "x": 265,
+        "y": 1355,
+        "r": 23
+      },
+      {
+        "x": 275,
+        "y": 390,
+        "r": 23
+      },
+      {
+        "x": 1395,
+        "y": 1080,
+        "r": 23
+      },
+      {
+        "x": 1385,
+        "y": 740,
+        "r": 23
+      },
+      {
+        "x": 631,
+        "y": 778,
+        "r": 20
+      },
+      {
+        "x": 950,
+        "y": 500,
+        "r": 18
+      },
+      {
+        "x": 357,
+        "y": 1030,
+        "r": 21
+      },
+      {
+        "x": 1095,
+        "y": 1210,
+        "r": 17
+      },
+      {
+        "x": 865,
+        "y": 1190,
+        "r": 17
+      },
+      {
+        "x": 1245,
+        "y": 560,
+        "r": 17
+      },
+      {
+        "x": 1050,
+        "y": 275,
+        "r": 21
+      },
+      {
+        "x": 1480,
+        "y": 80,
+        "r": 200
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.2.10",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 4,
+      "assets": {
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "heroCombat": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 0,
+      "solidOcclusionFrames": 0,
+      "heroRevealFrames": 8,
+      "heroFrames": {
+        "idle-back": 33,
+        "windup-back": 27,
+        "release-back": 19,
+        "attack-back": 11,
+        "followthrough-back": 137,
+        "walk-left": 2,
+        "idle-left": 7,
+        "walk-opposite-left": 3,
+        "walk-opposite-right": 6,
+        "idle-right": 18,
+        "walk-right": 5
+      },
+      "started": 389.29999999701977,
+      "language": "zh-CN",
+      "runStarted": 1305.699999988079,
+      "loadedAt": 1306.5999999940395
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "sources": [
+    {
+      "file": "index.html",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-10&mode=guardian",
+      "status": 200,
+      "bytes": 8099,
+      "SHA256": "5806a056697e1b021df04316133591ad1796364b197311536cd1ec27565e7b30"
+    },
+    {
+      "file": "interface.css",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/interface.css?v=f2-10",
+      "status": 200,
+      "bytes": 19317,
+      "SHA256": "046ffc6521a4d5a00d9ca79b4d98824709a1d6c0e4fd454a590e1e123cb65a6e"
+    },
+    {
+      "file": "style.css",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/style.css?v=f1-3",
+      "status": 200,
+      "bytes": 11560,
+      "SHA256": "13d337ef9fbaecf5c39d36ca90d1cf0a6e20596b1730957915ce7197dc4d0e98"
+    },
+    {
+      "file": "assets/fonts/ui-serif.woff2",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/fonts/ui-serif.woff2?v=f2-10",
+      "status": 200,
+      "bytes": 167336,
+      "SHA256": "1216c2016eb94bfae1cba43fcbbe34ec38dd6ae5089e00b575fc8ca3de66cf97"
+    },
+    {
+      "file": "main.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/main.js?v=f2-10",
+      "status": 200,
+      "bytes": 48070,
+      "SHA256": "a7dbe26d0d63aeb82269c4c17f9c0f3b0a3f370ffafc6aa114f43a021ba74a6b"
+    },
+    {
+      "file": "joystick.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/joystick.js?v=f1-1",
+      "status": 200,
+      "bytes": 3382,
+      "SHA256": "3523dbe30adcbe24b313ab41dcf0ee9d4b98abaaf828aef6815b1a5987dd40da"
+    },
+    {
+      "file": "simulation.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/simulation.js?v=f2-10",
+      "status": 200,
+      "bytes": 49126,
+      "SHA256": "495adffab9d64d807e4ab977debdfa74876e82334fef165778fd4f71debdd658"
+    },
+    {
+      "file": "assets/fonts/ui-sans.woff2",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/fonts/ui-sans.woff2?v=f2-10",
+      "status": 200,
+      "bytes": 118052,
+      "SHA256": "135808f7f33ff5470f1b0a3584ad06eaad3494fc2e221b419d38b64822d23511"
+    },
+    {
+      "file": "combat-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/combat-render.js?v=f2-5",
+      "status": 200,
+      "bytes": 9788,
+      "SHA256": "5298e84a7f278563befd92a81ed1e0f26b8dd08645e27f6323cf2dd4ce094196"
+    },
+    {
+      "file": "guardian-audio.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/guardian-audio.js?v=f2-6",
+      "status": 200,
+      "bytes": 9573,
+      "SHA256": "1d41129a500a88069c95ee242548bb0f10709a9b1e62d7c94ec25a3fd536c240"
+    },
+    {
+      "file": "gear-data.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/gear-data.js?v=f2-10",
+      "status": 200,
+      "bytes": 1011,
+      "SHA256": "52f2a7a4f17815d0ccd19a58a9fc4ddb89b1bac4f8c86150c6d9ef75835ba18d"
+    },
+    {
+      "file": "gear-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/gear-render.js?v=f2-10",
+      "status": 200,
+      "bytes": 17857,
+      "SHA256": "7e74d3d1de6a9881f57dcb6d49c239b5ea093ae58b6ed836f1f6b3141e0c175c"
+    },
+    {
+      "file": "weapon-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/weapon-render.js?v=f2-10",
+      "status": 200,
+      "bytes": 20990,
+      "SHA256": "43a959e959f7153a831636e243af4bb5c81d85b526baced69dc4e2103fd61fb7"
+    },
+    {
+      "file": "equipment-store.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/equipment-store.js?v=f2-10",
+      "status": 200,
+      "bytes": 8816,
+      "SHA256": "2df7b5b2f0169831f2a515160c06d849f5c5bf07208b99f1627841811e635200"
+    },
+    {
+      "file": "skill-vfx.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/skill-vfx.js?v=f2-5",
+      "status": 200,
+      "bytes": 21384,
+      "SHA256": "e0a0fdc673315c2c7ff3c5a4dabc4d36b3c574e082848f709ac108035abf1b02"
+    },
+    {
+      "file": "combat-audio.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/combat-audio.js?v=f2-5",
+      "status": 200,
+      "bytes": 7535,
+      "SHA256": "d97ad15c509c1424d071c7e056fb6b24c9e37e4ae73739416f58cb123b63db26"
+    },
+    {
+      "file": "guardian-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/guardian-render.js?v=f2-6",
+      "status": 200,
+      "bytes": 13551,
+      "SHA256": "a9ee4a25cecd590bd2fbabb99b5205d020a70a933771206bf54521ad5713aa93"
+    },
+    {
+      "file": "relic-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/relic-render.js?v=f2-8",
+      "status": 200,
+      "bytes": 7800,
+      "SHA256": "3af8148895f70b4726c60a07f0d854cdd3f0bd4af803c2e49d671a598c57e187"
+    },
+    {
+      "file": "weapon-data.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/weapon-data.js?v=f2-9",
+      "status": 200,
+      "bytes": 1237,
+      "SHA256": "d83fecdfd6364d40edbe47364d8542852cd13990d78d87a241ebe9e6e944bf7e"
+    },
+    {
+      "file": "assets/skills/frost-f2-4/atlas.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/atlas.json",
+      "status": 200,
+      "bytes": 1550,
+      "SHA256": "85f59db7ff80825a6bb4c1c605ffc3c00308927cd924743d1b4105c1912e82a2"
+    },
+    {
+      "file": "assets/props/atlas.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/props/atlas.json",
+      "status": 200,
+      "bytes": 11013,
+      "SHA256": "60790bc8463b1956a500148e4390c38b096a347f9a215bba3fa34efd1589251a"
+    },
+    {
+      "file": "assets/enemies/atlas.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/enemies/atlas.json",
+      "status": 200,
+      "bytes": 7815,
+      "SHA256": "d153237cef8aaa773a8bb2ae85489d347fcd288b618f31af1ab324d615425739"
+    },
+    {
+      "file": "assets/hero/atlas.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/atlas.json",
+      "status": 200,
+      "bytes": 5872,
+      "SHA256": "700e5a39b3947157b636fa7bebb6c28a70dee72359f592a74dc8158f9d9b1ea8"
+    },
+    {
+      "file": "assets/hero/combat-f2-5.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/combat-f2-5.json",
+      "status": 200,
+      "bytes": 3134,
+      "SHA256": "28f138ce383e5772182d2160c898b6a453ffb366492a3be731a3ca213c1ed2e5"
+    },
+    {
+      "file": "assets/hero/supplement.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/supplement.json",
+      "status": 200,
+      "bytes": 5091,
+      "SHA256": "54f5cb225bdd025af58cd4db4d8f246d1c379e6f36618177785c84ccc361cb74"
+    },
+    {
+      "file": "assets/ground/forest-ground.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/ground/forest-ground.webp",
+      "status": 200,
+      "bytes": 1888350,
+      "SHA256": "80f53295610078d8b843402dbabd44d7927f9757522d276acb759d4bebc1bf96"
+    },
+    {
+      "file": "assets/skills/frost-f2-4/clusters.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+      "status": 200,
+      "bytes": 508270,
+      "SHA256": "2fb6c66f7c1695b1a78c4fe113664d392a08ebad3748a79be489cd21cf2a69f6"
+    },
+    {
+      "file": "assets/skills/frost-f2-4/frost-ground.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/frost-ground.webp",
+      "status": 200,
+      "bytes": 795376,
+      "SHA256": "39c3ef1273f21ac14a7ad30a05fa4c45473440742c9a73b5e4e52dfd57a6c288"
+    },
+    {
+      "file": "assets/enemies/atlas.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/enemies/atlas.webp",
+      "status": 200,
+      "bytes": 416072,
+      "SHA256": "36de754138f093bd3bb1fb1e2cc6d158ff14f5040f76dcd89e6dbeb779ed0272"
+    },
+    {
+      "file": "assets/props/atlas.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/props/atlas.webp",
+      "status": 200,
+      "bytes": 1118036,
+      "SHA256": "2baeb1dd89882a8932e7dbd3693db7f00858c40b24d511a4c3d3ce5b3b71f7c1"
+    },
+    {
+      "file": "assets/hero/combat-f2-5.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/combat-f2-5.webp",
+      "status": 200,
+      "bytes": 418790,
+      "SHA256": "61fee9097ec3c2f6d77a70de9071aa922716927cd94c3447ec51916769ab460e"
+    },
+    {
+      "file": "assets/hero/atlas.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/atlas.webp",
+      "status": 200,
+      "bytes": 848750,
+      "SHA256": "5d74d1558f2c56eea00b96aa285ca94229a4e2b6bf5ace40da717332af65b84f"
+    },
+    {
+      "file": "assets/hero/supplement.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/supplement.webp",
+      "status": 200,
+      "bytes": 823162,
+      "SHA256": "592e22a72ac250a4e088bc87faa42d2a252252bde9b46fe1feabfaa9755cd761"
+    }
+  ],
+  "rawVideo": "/workspace/qa-forest/items-f2-10/final-open/raw/page@88a4cce75bfd0d61da0c3af48980673e.webm"
+}

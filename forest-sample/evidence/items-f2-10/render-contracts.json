@@ -1,0 +1,99 @@
+{
+  "scope": "Non-rasterizing Canvas contract tests; synthetic atlas/Canvas stubs. Not browser pixels, gameplay FPS or physical iPhone.",
+  "sourceSHA256": "7e74d3d1de6a9881f57dcb6d49c239b5ea093ae58b6ed836f1f6b3141e0c175c",
+  "weaponHookSHA256": "43a959e959f7153a831636e243af4bb5c81d85b526baced69dc4e2103fd61fb7",
+  "checks": [
+    {
+      "name": "prepare covers all28 poses and is idempotent",
+      "passed": true,
+      "evidence": {
+        "poses": 28,
+        "caches": [
+          28,
+          3
+        ]
+      }
+    },
+    {
+      "name": "cloth makes no image draw; bamboo draws one bound torso image in all28 poses",
+      "passed": true,
+      "evidence": {
+        "poses": 28
+      }
+    },
+    {
+      "name": "world torso anchors include actual body offset and rotation; input metadata and alpha retained",
+      "passed": true,
+      "evidence": {
+        "armorId": "bamboo",
+        "active": true,
+        "frameName": "idle-front",
+        "surface": "front",
+        "footX": 803,
+        "footY": 1104,
+        "sourceTorsoCenter": [
+          219.5,
+          131.5
+        ],
+        "localTorsoCenter": [
+          0.9872611464968153,
+          -41.56369426751593
+        ],
+        "worldTorsoCenter": [
+          823.9731139955345,
+          1065.074602016228
+        ],
+        "layerX": 3.5,
+        "layerY": -1.2,
+        "alpha": 0.25,
+        "bodyOverlayBeforeSword": true
+      }
+    },
+    {
+      "name": "weapon hook executes strictly between body and independent sword/restored hand",
+      "passed": true,
+      "evidence": {
+        "order": [
+          "body",
+          "armor",
+          "sword",
+          "hand"
+        ]
+      }
+    },
+    {
+      "name": "potion effect rear/front share one consumption event and actual healed amount; drop anchor fixed",
+      "passed": true,
+      "evidence": {
+        "eventCount": 1,
+        "lastPotion": {
+          "eventId": 143,
+          "front": true,
+          "footX": 105,
+          "footY": 203,
+          "eventFootX": 100,
+          "eventFootY": 200,
+          "amount": 22,
+          "age": 0.2
+        },
+        "lastDrop": {
+          "id": 9,
+          "footX": 380,
+          "footY": 914,
+          "drawX": 380,
+          "drawY": 914.8053120549265,
+          "shadowY": 915.8
+        }
+      }
+    },
+    {
+      "name": "icon whitelist, fallback and reset preserve prepared caches",
+      "passed": true,
+      "evidence": {
+        "cachesPreserved": true
+      }
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

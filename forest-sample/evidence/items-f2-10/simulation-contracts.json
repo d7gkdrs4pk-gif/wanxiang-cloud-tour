@@ -1,0 +1,637 @@
+{
+  "scope": "F.2.10 independent simulation contracts. Synthetic boundary fixtures explicitly marked; final four guardian routes are CPU normal-gameplay APIs, not browser/device evidence.",
+  "sourceSHA256": "495adffab9d64d807e4ab977debdfa74876e82334fef165778fd4f71debdd658",
+  "catalogueSHA256": "52f2a7a4f17815d0ccd19a58a9fc4ddb89b1bac4f8c86150c6d9ef75835ba18d",
+  "checks": [
+    {
+      "name": "frozen catalogue and id whitelist reject saved numeric modifiers",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": {
+        "catalogueIds": [
+          "cloth",
+          "bamboo"
+        ],
+        "potion": {
+          "id": "huichun",
+          "title": "回春露",
+          "category": "consumable",
+          "startingCount": 2,
+          "capacity": 3,
+          "heal": 32,
+          "cooldown": 8,
+          "ordinaryKillsPerDrop": 12
+        }
+      }
+    },
+    {
+      "name": "armor is fixed for this run and restart resets run supplies",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "armor": "bamboo",
+        "supplies": {
+          "potionCount": 2,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 0,
+          "potionCooldownMax": 8,
+          "potionsUsed": 0,
+          "potionsPickedUp": 0,
+          "potionHealing": 0
+        }
+      }
+    },
+    {
+      "name": "armor preserves all five guard ranks and preview matches composed defense",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": [
+        {
+          "armorId": "cloth",
+          "stats": {
+            "weaponDamage": 2,
+            "baseInterval": 0.9,
+            "damage": 2,
+            "interval": 0.9,
+            "range": 106,
+            "pulseDamage": 3,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "gearArmor": 0,
+            "guardArmor": 5,
+            "armor": 5,
+            "regen": 0,
+            "magnet": 124
+          },
+          "guardRanks": 5
+        },
+        {
+          "armorId": "bamboo",
+          "stats": {
+            "weaponDamage": 2,
+            "baseInterval": 0.9,
+            "damage": 2,
+            "interval": 0.9,
+            "range": 106,
+            "pulseDamage": 3,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "gearArmor": 1,
+            "guardArmor": 5,
+            "armor": 6,
+            "regen": 0,
+            "magnet": 124
+          },
+          "guardRanks": 5
+        }
+      ]
+    },
+    {
+      "name": "fixed guardian preset composes selected armor without changing weapon and pulse values",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": [
+        {
+          "armorId": "cloth",
+          "weaponId": "qingfeng",
+          "stats": {
+            "weaponDamage": 2,
+            "baseInterval": 0.9,
+            "damage": 4,
+            "interval": 0.765,
+            "range": 106,
+            "pulseDamage": 5,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "gearArmor": 0,
+            "guardArmor": 1,
+            "armor": 1,
+            "regen": 0,
+            "magnet": 152
+          }
+        },
+        {
+          "armorId": "cloth",
+          "weaponId": "xuantie",
+          "stats": {
+            "weaponDamage": 3,
+            "baseInterval": 1.15,
+            "damage": 5,
+            "interval": 0.9774999999999999,
+            "range": 106,
+            "pulseDamage": 5,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "gearArmor": 0,
+            "guardArmor": 1,
+            "armor": 1,
+            "regen": 0,
+            "magnet": 152
+          }
+        },
+        {
+          "armorId": "bamboo",
+          "weaponId": "qingfeng",
+          "stats": {
+            "weaponDamage": 2,
+            "baseInterval": 0.9,
+            "damage": 4,
+            "interval": 0.765,
+            "range": 106,
+            "pulseDamage": 5,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "gearArmor": 1,
+            "guardArmor": 1,
+            "armor": 2,
+            "regen": 0,
+            "magnet": 152
+          }
+        },
+        {
+          "armorId": "bamboo",
+          "weaponId": "xuantie",
+          "stats": {
+            "weaponDamage": 3,
+            "baseInterval": 1.15,
+            "damage": 5,
+            "interval": 0.9774999999999999,
+            "range": 106,
+            "pulseDamage": 5,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "gearArmor": 1,
+            "guardArmor": 1,
+            "armor": 2,
+            "regen": 0,
+            "magnet": 152
+          }
+        }
+      ]
+    },
+    {
+      "name": "armor reduces incoming damage before wood shield and minimum damage stays one",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "gearArmor": 1,
+        "guardArmor": 1,
+        "totalArmor": 2,
+        "shieldAbsorbed": 12,
+        "HPDamage": 9,
+        "minimumDamage": 1
+      }
+    },
+    {
+      "name": "full HP rejects potion without consuming count cooldown counters or effects",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "unchanged": true
+      }
+    },
+    {
+      "name": "potion heals exact 32 and records one actual use without restarting sword animation",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "attack": {
+          "attackId": 0,
+          "attackT": -1,
+          "dirX": 0,
+          "dirY": -1
+        },
+        "consumables": {
+          "potionCount": 1,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 8,
+          "potionCooldownMax": 8,
+          "potionsUsed": 1,
+          "potionsPickedUp": 0,
+          "potionHealing": 32
+        },
+        "event": {
+          "id": 3,
+          "type": "potion-use",
+          "x": 768,
+          "y": 940,
+          "r": 26,
+          "t": 0,
+          "duration": 0.7,
+          "itemId": "huichun",
+          "healed": 32,
+          "count": 1,
+          "cooldown": 8,
+          "followPlayer": true
+        }
+      }
+    },
+    {
+      "name": "potion near max HP clamps actual healing and never overheals",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "actualHealed": 8.5,
+        "maxHP": 100
+      }
+    },
+    {
+      "name": "empty bottle dead player phase and cooldown reject without side effects",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "rejected": [
+          "empty",
+          "dead",
+          "upgrade",
+          "lost",
+          "won",
+          "cooldown"
+        ]
+      }
+    },
+    {
+      "name": "potion cooldown advances only simulation play and resumes exactly at eight seconds",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "currentCooldown": 8,
+        "used": 2,
+        "mainPauseGuardRequired": true
+      }
+    },
+    {
+      "name": "physical starter supplies wait for actual approach and are outside initial pickup radius",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": [
+        {
+          "mode": "story",
+          "count": 3,
+          "picked": 1
+        },
+        {
+          "mode": "guardian-trial",
+          "count": 3,
+          "picked": 1
+        }
+      ]
+    },
+    {
+      "name": "obstacle-adjusted startup creates exactly one legal nearby potion with no extra RNG",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "player": {
+          "x": 890,
+          "y": 1120,
+          "r": 15,
+          "hp": 118,
+          "maxHp": 118,
+          "level": 7,
+          "xp": 0,
+          "nextXp": 95,
+          "dirX": 0,
+          "dirY": -1,
+          "moving": false,
+          "attackT": -1,
+          "attackPhase": "idle",
+          "attackDirX": 0,
+          "attackDirY": -1,
+          "attackId": 0,
+          "attackCooldown": 0.25,
+          "pulseT": 0,
+          "pulseCooldown": 0,
+          "invuln": 1.3,
+          "hurtT": 0,
+          "speed": 206.8,
+          "walkT": 0
+        },
+        "drop": {
+          "id": 5,
+          "type": "potion",
+          "itemId": "huichun",
+          "source": "starting-supply",
+          "x": 950.796001892837,
+          "y": 1132.1592003785674,
+          "r": 9,
+          "amount": 1,
+          "value": 1,
+          "t": 0,
+          "bob": 0.033
+        },
+        "RNGUnchanged": true
+      }
+    },
+    {
+      "name": "full bag leaves close potion on ground and after use it can be collected once",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "groundPreserved": true,
+        "pickedOnce": true,
+        "count": 3
+      }
+    },
+    {
+      "name": "twelve actual ordinary deaths drop one bottle without consuming extra RNG",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "kills": 12,
+        "firstBottleSource": "ordinary-kills",
+        "extraRNG": false
+      }
+    },
+    {
+      "name": "existing instant health pickup remains health and does not consume bottled medicine",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "hp": 68,
+        "bottles": 2
+      }
+    },
+    {
+      "name": "registered major death grants both reward categories and relic chest remains separate",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "loot": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "dropId": "story:36:elite:2:xuantie",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 2,
+            "obtainedAt": 0
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "dropId": "story:36:elite:2:bamboo",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 2,
+            "obtainedAt": 0
+          }
+        ],
+        "relicChest": true
+      }
+    },
+    {
+      "name": "guardian fallback enters result before victory and elite plus guardian never duplicates either item",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "trial": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "dropId": "guardian-trial:15734582:guardian:3:xuantie",
+            "source": "guardian",
+            "mode": "guardian-trial",
+            "enemyId": 3,
+            "obtainedAt": 0
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "dropId": "guardian-trial:15734582:guardian:3:bamboo",
+            "source": "guardian",
+            "mode": "guardian-trial",
+            "enemyId": 3,
+            "obtainedAt": 0
+          }
+        ],
+        "story": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "dropId": "story:36:elite:2:xuantie",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 2,
+            "obtainedAt": 0
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "dropId": "story:36:elite:2:bamboo",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 2,
+            "obtainedAt": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "unregistered alive or wrong-source marker cannot grant either equipment reward",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "allRejected": true
+      }
+    },
+    {
+      "name": "armor consumable and result snapshots are detached",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "detached": true
+      }
+    },
+    {
+      "name": "both armors keep original melee hit and finish timing",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": [
+        {
+          "armorId": "cloth",
+          "hit": 0.22066666666666668,
+          "end": 0.5629999999999991
+        },
+        {
+          "armorId": "bamboo",
+          "hit": 0.22066666666666668,
+          "end": 0.5629999999999991
+        }
+      ]
+    },
+    {
+      "name": "all sword and armor combinations can win authored guardian via normal gameplay APIs",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": {
+        "authoredObstacles": 20,
+        "noGameplayStateWrites": true,
+        "runs": [
+          {
+            "armorId": "cloth",
+            "weaponId": "qingfeng",
+            "time": 31.46666666666616,
+            "hp": 118,
+            "loot": [
+              {
+                "id": "xuantie",
+                "itemId": "xuantie",
+                "category": "weapon",
+                "dropId": "guardian-trial:36:guardian:3:xuantie",
+                "source": "guardian",
+                "mode": "guardian-trial",
+                "enemyId": 3,
+                "obtainedAt": 31.46666666666616
+              },
+              {
+                "id": "bamboo",
+                "itemId": "bamboo",
+                "category": "armor",
+                "dropId": "guardian-trial:36:guardian:3:bamboo",
+                "source": "guardian",
+                "mode": "guardian-trial",
+                "enemyId": 3,
+                "obtainedAt": 31.46666666666616
+              }
+            ],
+            "consumables": {
+              "potionCount": 2,
+              "potionMax": 3,
+              "potionHeal": 32,
+              "potionCooldown": 0,
+              "potionCooldownMax": 8,
+              "potionsUsed": 0,
+              "potionsPickedUp": 0,
+              "potionHealing": 0
+            }
+          },
+          {
+            "armorId": "cloth",
+            "weaponId": "xuantie",
+            "time": 30.933333333332858,
+            "hp": 118,
+            "loot": [
+              {
+                "id": "xuantie",
+                "itemId": "xuantie",
+                "category": "weapon",
+                "dropId": "guardian-trial:36:guardian:3:xuantie",
+                "source": "guardian",
+                "mode": "guardian-trial",
+                "enemyId": 3,
+                "obtainedAt": 30.933333333332858
+              },
+              {
+                "id": "bamboo",
+                "itemId": "bamboo",
+                "category": "armor",
+                "dropId": "guardian-trial:36:guardian:3:bamboo",
+                "source": "guardian",
+                "mode": "guardian-trial",
+                "enemyId": 3,
+                "obtainedAt": 30.933333333332858
+              }
+            ],
+            "consumables": {
+              "potionCount": 3,
+              "potionMax": 3,
+              "potionHeal": 32,
+              "potionCooldown": 0,
+              "potionCooldownMax": 8,
+              "potionsUsed": 0,
+              "potionsPickedUp": 1,
+              "potionHealing": 0
+            }
+          },
+          {
+            "armorId": "bamboo",
+            "weaponId": "qingfeng",
+            "time": 31.46666666666616,
+            "hp": 118,
+            "loot": [
+              {
+                "id": "xuantie",
+                "itemId": "xuantie",
+                "category": "weapon",
+                "dropId": "guardian-trial:36:guardian:3:xuantie",
+                "source": "guardian",
+                "mode": "guardian-trial",
+                "enemyId": 3,
+                "obtainedAt": 31.46666666666616
+              },
+              {
+                "id": "bamboo",
+                "itemId": "bamboo",
+                "category": "armor",
+                "dropId": "guardian-trial:36:guardian:3:bamboo",
+                "source": "guardian",
+                "mode": "guardian-trial",
+                "enemyId": 3,
+                "obtainedAt": 31.46666666666616
+              }
+            ],
+            "consumables": {
+              "potionCount": 2,
+              "potionMax": 3,
+              "potionHeal": 32,
+              "potionCooldown": 0,
+              "potionCooldownMax": 8,
+              "potionsUsed": 0,
+              "potionsPickedUp": 0,
+              "potionHealing": 0
+            }
+          },
+          {
+            "armorId": "bamboo",
+            "weaponId": "xuantie",
+            "time": 30.933333333332858,
+            "hp": 118,
+            "loot": [
+              {
+                "id": "xuantie",
+                "itemId": "xuantie",
+                "category": "weapon",
+                "dropId": "guardian-trial:36:guardian:3:xuantie",
+                "source": "guardian",
+                "mode": "guardian-trial",
+                "enemyId": 3,
+                "obtainedAt": 30.933333333332858
+              },
+              {
+                "id": "bamboo",
+                "itemId": "bamboo",
+                "category": "armor",
+                "dropId": "guardian-trial:36:guardian:3:bamboo",
+                "source": "guardian",
+                "mode": "guardian-trial",
+                "enemyId": 3,
+                "obtainedAt": 30.933333333332858
+              }
+            ],
+            "consumables": {
+              "potionCount": 3,
+              "potionMax": 3,
+              "potionHeal": 32,
+              "potionCooldown": 0,
+              "potionCooldownMax": 8,
+              "potionsUsed": 0,
+              "potionsPickedUp": 1,
+              "potionHealing": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "passed": 21,
+  "failed": 0
+}

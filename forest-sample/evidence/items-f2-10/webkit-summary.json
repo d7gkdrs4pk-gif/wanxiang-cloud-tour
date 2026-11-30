@@ -1,0 +1,67 @@
+{
+  "sourceCommit": "5e0a778f0a442598024c0caa4cec8da23662ae15",
+  "url": "http://127.0.0.1:3000/forest-sample/?v=f2-10&mode=guardian&relic=choose&seed=36",
+  "environment": "Cloud Linux Playwright WebKit390x844 DPR2,844x390 and568x320 layouts",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "performanceMeasurement": false,
+  "nativeButtonTaps": true,
+  "scrollMethod": "locator assistance, not native touch pan",
+  "joystickMethod": "not tested in this compatibility script; native multi-touch route is separately Chromium",
+  "errors": [],
+  "failedRequests": [],
+  "passed": true,
+  "status": "passed",
+  "importedEarnedStorageFixture": {
+    "file": "/workspace/qa-forest/items-f2-10/local/earned-storage-state.json",
+    "SHA256": "4c0d20d85374c79c42ccbf1ca94877581c7c28f6ac7be6a8c7c36918df4952f7",
+    "sourceNativeReport": "/workspace/qa-forest/items-f2-10/local/test.json",
+    "claim": "Actual native acquisition imported for compatibility, not fresh WebKit acquisition."
+  },
+  "tests": [
+    {
+      "name": "fresh_cloth_bamboo_locked_and_two_potions",
+      "passed": true
+    },
+    {
+      "name": "schema1_migration_preserves_xuantie_and_defaults_to_cloth",
+      "passed": true,
+      "syntheticMigrationFixture": true
+    },
+    {
+      "name": "armor_selection_changes_next_run_only",
+      "passed": true
+    },
+    {
+      "name": "restart_applies_armor_and_resets_consumables",
+      "passed": true
+    },
+    {
+      "name": "reload_restores_equipment_not_consumables",
+      "passed": true
+    },
+    {
+      "name": "wood_frost_and_paused_consumable_clock_remain_usable",
+      "passed": true
+    },
+    {
+      "name": "both_landscape_equipment_layouts_reachable",
+      "passed": true
+    },
+    {
+      "name": "storage_securityerror_fallback_is_explicit_and_playable",
+      "passed": true,
+      "syntheticBrowserFault": true,
+      "statusText": "当前无法保存 · 仅本次打开有效"
+    }
+  ],
+  "testCount": 8,
+  "legacyMigrationFixture": {
+    "syntheticCompatibilityFixture": true,
+    "sourceSchema": 1,
+    "retainedXuantieOwnershipAndSelection": true,
+    "defaultArmor": "cloth",
+    "migratedToSchema": 2,
+    "consumablesNotPersisted": true
+  }
+}

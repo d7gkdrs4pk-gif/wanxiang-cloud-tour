@@ -1,0 +1,7 @@
+{
+  "scope": "Media export helper issue, not game runtime or input failure",
+  "initialMainDurationSeconds": 29.751833,
+  "dataWindowSeconds": 30,
+  "observed": "Sparse Opus packets carry timestamp gaps, including first packets at PTS0 and0.669. Straight sample concatenation loses silent intervals.",
+  "correction": "Analyze/decode/export with aresample async=1:first_pts=0 to preserve the recorded timestamp timeline and insert silence in missing intervals. No offline game sound, speed change or new gameplay recording."
+}

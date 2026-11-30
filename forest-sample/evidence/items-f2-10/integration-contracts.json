@@ -1,0 +1,273 @@
+{
+  "scope": "Independent CPU integration, with synthetic direct state/envelopes/fixtures explicitly labelled. No native-input, actual earned drop, visual or physical-device claim.",
+  "sourceHashes": {
+    "simulation.js": "495adffab9d64d807e4ab977debdfa74876e82334fef165778fd4f71debdd658",
+    "gear-data.js": "52f2a7a4f17815d0ccd19a58a9fc4ddb89b1bac4f8c86150c6d9ef75835ba18d",
+    "equipment-store.js": "2df7b5b2f0169831f2a515160c06d849f5c5bf07208b99f1627841811e635200"
+  },
+  "sourceFrozenDuringRun": true,
+  "tests": [
+    {
+      "name": "schema1 migration preserves earned weapon and ignores forged armor/consumable fields",
+      "passed": true,
+      "evidence": {
+        "syntheticLegacyFixture": true,
+        "snapshot": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "ownedArmor": [
+            "cloth"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "migrated",
+          "revision": 0,
+          "seenLootCount": 1
+        },
+        "canonicalKeys": [
+          "schemaVersion",
+          "owned",
+          "equipped",
+          "ownedArmor",
+          "equippedArmor",
+          "seenLoot"
+        ]
+      }
+    },
+    {
+      "name": "two slots are fixed during a run and independently applied on next construction",
+      "passed": true,
+      "evidence": {
+        "syntheticLootEnvelope": true,
+        "current": {
+          "weapon": "qingfeng",
+          "armor": "cloth",
+          "stats": {
+            "weaponDamage": 2,
+            "baseInterval": 0.9,
+            "damage": 4,
+            "interval": 0.765,
+            "range": 106,
+            "pulseDamage": 5,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "gearArmor": 0,
+            "guardArmor": 1,
+            "armor": 1,
+            "regen": 0,
+            "magnet": 152
+          }
+        },
+        "next": {
+          "weapon": "xuantie",
+          "armor": "bamboo",
+          "stats": {
+            "weaponDamage": 3,
+            "baseInterval": 1.15,
+            "damage": 5,
+            "interval": 0.9774999999999999,
+            "range": 106,
+            "pulseDamage": 5,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "gearArmor": 1,
+            "guardArmor": 1,
+            "armor": 2,
+            "regen": 0,
+            "magnet": 152
+          }
+        }
+      }
+    },
+    {
+      "name": "armor adds outside five guard ranks and damage is reduced before wood shield absorption",
+      "passed": true,
+      "evidence": {
+        "syntheticDamageAndChoiceFixture": true,
+        "evidence": [
+          {
+            "armorId": "cloth",
+            "damageAfterShield": 0,
+            "stats": {
+              "weaponDamage": 2,
+              "baseInterval": 0.9,
+              "damage": 4,
+              "interval": 0.765,
+              "range": 106,
+              "pulseDamage": 5,
+              "pulseRadius": 188,
+              "pulseInterval": 8,
+              "gearArmor": 0,
+              "guardArmor": 5,
+              "armor": 5,
+              "regen": 0,
+              "magnet": 152
+            }
+          },
+          {
+            "armorId": "bamboo",
+            "damageAfterShield": 0,
+            "stats": {
+              "weaponDamage": 2,
+              "baseInterval": 0.9,
+              "damage": 4,
+              "interval": 0.765,
+              "range": 106,
+              "pulseDamage": 5,
+              "pulseRadius": 188,
+              "pulseInterval": 8,
+              "gearArmor": 1,
+              "guardArmor": 5,
+              "armor": 6,
+              "regen": 0,
+              "magnet": 152
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "potion heals only missing HP and refuses full HP, empty, cooldown, lost and upgrade phases",
+      "passed": true,
+      "evidence": {
+        "syntheticHPModesAndEmptyFixtures": true,
+        "consumables": {
+          "potionCount": 1,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 0,
+          "potionCooldownMax": 8,
+          "potionsUsed": 2,
+          "potionsPickedUp": 0,
+          "potionHealing": 43
+        }
+      }
+    },
+    {
+      "name": "physical bottle does not magnetize and a full bag leaves it available until a real slot frees",
+      "passed": true,
+      "evidence": {
+        "syntheticFootAndCapacitySetup": true,
+        "initialPosition": {
+          "x": 707.203998107163,
+          "y": 952.1592003785674
+        },
+        "consumables": {
+          "potionCount": 3,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 8,
+          "potionCooldownMax": 8,
+          "potionsUsed": 1,
+          "potionsPickedUp": 1,
+          "potionHealing": 30
+        }
+      }
+    },
+    {
+      "name": "real registered death callback generates two unique equipment rewards and repeat callbacks do not",
+      "passed": true,
+      "evidence": {
+        "syntheticLethalCallbackNotActualGameplay": true,
+        "loot": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "dropId": "guardian-trial:15734582:guardian:3:xuantie",
+            "source": "guardian",
+            "mode": "guardian-trial",
+            "enemyId": 3,
+            "obtainedAt": 0
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "dropId": "guardian-trial:15734582:guardian:3:bamboo",
+            "source": "guardian",
+            "mode": "guardian-trial",
+            "enemyId": 3,
+            "obtainedAt": 0
+          }
+        ],
+        "receipt": {
+          "ok": true,
+          "granted": [
+            "xuantie",
+            "bamboo"
+          ],
+          "alreadyOwned": [],
+          "duplicates": [],
+          "ignored": 0,
+          "changed": true,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "dup": {
+          "ok": true,
+          "granted": [],
+          "alreadyOwned": [],
+          "duplicates": [
+            "guardian-trial:15734582:guardian:3:xuantie",
+            "guardian-trial:15734582:guardian:3:bamboo"
+          ],
+          "ignored": 0,
+          "changed": false,
+          "saveStatus": "saved",
+          "saveReason": null
+        }
+      }
+    },
+    {
+      "name": "potions reset per run, never persist in equipment, snapshots cannot mutate armor or consumables",
+      "passed": true,
+      "evidence": {
+        "syntheticMissingHPSetup": true,
+        "reset": {
+          "potionCount": 2,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 0,
+          "potionCooldownMax": 8,
+          "potionsUsed": 0,
+          "potionsPickedUp": 0,
+          "potionHealing": 0
+        },
+        "catalogue": [
+          {
+            "id": "cloth",
+            "title": "布衣",
+            "category": "armor",
+            "armor": 0,
+            "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+          },
+          {
+            "id": "bamboo",
+            "title": "竹纹护甲",
+            "category": "armor",
+            "armor": 1,
+            "description": "竹青护肩与胸甲，每次受到的伤害减少1点；与护身修行叠加。"
+          }
+        ],
+        "potion": {
+          "id": "huichun",
+          "title": "回春露",
+          "category": "consumable",
+          "startingCount": 2,
+          "capacity": 3,
+          "heal": 32,
+          "cooldown": 8,
+          "ordinaryKillsPerDrop": 12
+        }
+      }
+    }
+  ],
+  "passed": 7,
+  "failed": 0
+}

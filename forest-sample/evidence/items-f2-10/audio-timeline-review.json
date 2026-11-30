@@ -1,0 +1,1359 @@
+{
+  "scope": "Offline audit of the unchanged actual recorded Opus/audio and existing gameplay logs. No browser rerun, game edits, new game sounds, time scaling, pitch modification or physical-device claim. Concatenated PCM duration is not treated as wall time.",
+  "sourceCommit": "5e0a778f0a442598024c0caa4cec8da23662ae15",
+  "audioRawSHA256": "17ef6627fd7d36c720d32186bdc0af257d1e562993105171543f701821269b8d",
+  "sampleRateForAnalysis": 48000,
+  "packets": 414,
+  "frames": 414,
+  "firstPacketPTS": 0.0,
+  "lastPacketPTS": 58.698,
+  "lastPacketEndPTS": 58.758,
+  "decodedConcatenatedPCMSecondsNotWallTime": 24.84,
+  "PTSResampledPCMSeconds": 58.76,
+  "gapsLongerThan20ms": [
+    {
+      "afterPacket": 0,
+      "start": 0.06,
+      "end": 0.669,
+      "duration": 0.609,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 4,
+      "start": 0.909,
+      "end": 1.468,
+      "duration": 0.5589999999999999,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 10,
+      "start": 1.829,
+      "end": 2.248,
+      "duration": 0.41900000000000026,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 22,
+      "start": 2.979,
+      "end": 3.338,
+      "duration": 0.359,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 25,
+      "start": 3.519,
+      "end": 3.858,
+      "duration": 0.33899999999999997,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 40,
+      "start": 4.7589999999999995,
+      "end": 4.848,
+      "duration": 0.08900000000000041,
+      "interiorRMS": 0.003033670568427977
+    },
+    {
+      "afterPacket": 44,
+      "start": 5.087999999999999,
+      "end": 5.671,
+      "duration": 0.5830000000000011,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 51,
+      "start": 6.1,
+      "end": 6.719,
+      "duration": 0.6190000000000007,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 56,
+      "start": 7.018,
+      "end": 7.231,
+      "duration": 0.21300000000000008,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 59,
+      "start": 7.4079999999999995,
+      "end": 7.991,
+      "duration": 0.5830000000000002,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 63,
+      "start": 8.23,
+      "end": 8.79,
+      "duration": 0.5599999999999987,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 66,
+      "start": 8.969000000000001,
+      "end": 9.26,
+      "duration": 0.2909999999999986,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 74,
+      "start": 9.739,
+      "end": 10.168,
+      "duration": 0.4289999999999985,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 83,
+      "start": 10.709,
+      "end": 10.741,
+      "duration": 0.03200000000000003,
+      "interiorRMS": 1.8806677662131185e-05
+    },
+    {
+      "afterPacket": 86,
+      "start": 10.919,
+      "end": 11.128,
+      "duration": 0.20899999999999963,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 89,
+      "start": 11.309000000000001,
+      "end": 11.878,
+      "duration": 0.5689999999999991,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 93,
+      "start": 12.118,
+      "end": 12.67,
+      "duration": 0.5519999999999996,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 96,
+      "start": 12.858,
+      "end": 13.24,
+      "duration": 0.3819999999999997,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 101,
+      "start": 13.539,
+      "end": 14.128,
+      "duration": 0.5890000000000004,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 106,
+      "start": 14.42,
+      "end": 14.639,
+      "duration": 0.21899999999999942,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 122,
+      "start": 15.6,
+      "end": 16.178,
+      "duration": 0.5780000000000012,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 125,
+      "start": 16.358999999999998,
+      "end": 16.658,
+      "duration": 0.29900000000000304,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 133,
+      "start": 17.137999999999998,
+      "end": 17.57,
+      "duration": 0.43200000000000216,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 142,
+      "start": 18.107999999999997,
+      "end": 18.13,
+      "duration": 0.022000000000002018,
+      "interiorRMS": null
+    },
+    {
+      "afterPacket": 145,
+      "start": 18.308,
+      "end": 18.51,
+      "duration": 0.20200000000000173,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 148,
+      "start": 18.698,
+      "end": 19.27,
+      "duration": 0.5719999999999992,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 152,
+      "start": 19.509999999999998,
+      "end": 20.069,
+      "duration": 0.559000000000001,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 155,
+      "start": 20.25,
+      "end": 20.329,
+      "duration": 0.07900000000000063,
+      "interiorRMS": 0.0031156585677215663
+    },
+    {
+      "afterPacket": 166,
+      "start": 20.997999999999998,
+      "end": 21.511,
+      "duration": 0.5130000000000017,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 171,
+      "start": 21.808999999999997,
+      "end": 22.068,
+      "duration": 0.2590000000000039,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 174,
+      "start": 22.249,
+      "end": 22.828,
+      "duration": 0.5790000000000006,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 178,
+      "start": 23.070999999999998,
+      "end": 23.63,
+      "duration": 0.559000000000001,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 181,
+      "start": 23.808,
+      "end": 24.05,
+      "duration": 0.24200000000000088,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 186,
+      "start": 24.349,
+      "end": 24.392,
+      "duration": 0.04299999999999926,
+      "interiorRMS": 0.005113212776922169
+    },
+    {
+      "afterPacket": 188,
+      "start": 24.509999999999998,
+      "end": 24.969,
+      "duration": 0.4590000000000032,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 197,
+      "start": 25.508,
+      "end": 25.54,
+      "duration": 0.03200000000000003,
+      "interiorRMS": 0.0059906891855803345
+    },
+    {
+      "afterPacket": 200,
+      "start": 25.718,
+      "end": 26.0,
+      "duration": 0.28200000000000003,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 217,
+      "start": 27.019,
+      "end": 29.4,
+      "duration": 2.3810000000000002,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 220,
+      "start": 29.578999999999997,
+      "end": 30.148,
+      "duration": 0.5690000000000026,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 223,
+      "start": 30.328999999999997,
+      "end": 30.888,
+      "duration": 0.5590000000000046,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 229,
+      "start": 31.249,
+      "end": 31.869,
+      "duration": 0.620000000000001,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 238,
+      "start": 32.409,
+      "end": 32.448,
+      "duration": 0.03900000000000148,
+      "interiorRMS": 2.691979658163055e-05
+    },
+    {
+      "afterPacket": 241,
+      "start": 32.629000000000005,
+      "end": 32.868,
+      "duration": 0.23899999999999721,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 258,
+      "start": 33.888000000000005,
+      "end": 34.461,
+      "duration": 0.5729999999999933,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 261,
+      "start": 34.638000000000005,
+      "end": 34.99,
+      "duration": 0.35199999999999676,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 267,
+      "start": 35.348,
+      "end": 35.91,
+      "duration": 0.5619999999999976,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 271,
+      "start": 36.150000000000006,
+      "end": 36.369,
+      "duration": 0.2189999999999941,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 274,
+      "start": 36.550000000000004,
+      "end": 37.109,
+      "duration": 0.5589999999999975,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 278,
+      "start": 37.35,
+      "end": 37.928,
+      "duration": 0.5779999999999959,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 281,
+      "start": 38.109,
+      "end": 38.398,
+      "duration": 0.2890000000000015,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 289,
+      "start": 38.881,
+      "end": 39.319,
+      "duration": 0.4380000000000024,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 301,
+      "start": 40.050000000000004,
+      "end": 40.279,
+      "duration": 0.2289999999999992,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 304,
+      "start": 40.46,
+      "end": 41.029,
+      "duration": 0.5690000000000026,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 307,
+      "start": 41.211000000000006,
+      "end": 41.769,
+      "duration": 0.5579999999999927,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 311,
+      "start": 42.010000000000005,
+      "end": 42.388,
+      "duration": 0.377999999999993,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 316,
+      "start": 42.690000000000005,
+      "end": 43.289,
+      "duration": 0.5989999999999966,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 321,
+      "start": 43.589000000000006,
+      "end": 43.818,
+      "duration": 0.2289999999999921,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 337,
+      "start": 44.778000000000006,
+      "end": 45.3,
+      "duration": 0.5219999999999914,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 341,
+      "start": 45.54,
+      "end": 45.819,
+      "duration": 0.27900000000000347,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 349,
+      "start": 46.308,
+      "end": 46.72,
+      "duration": 0.41199999999999903,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 357,
+      "start": 47.199000000000005,
+      "end": 47.238,
+      "duration": 0.03899999999999437,
+      "interiorRMS": 3.069350494527481e-05
+    },
+    {
+      "afterPacket": 361,
+      "start": 47.479,
+      "end": 47.69,
+      "duration": 0.21099999999999852,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 364,
+      "start": 47.868,
+      "end": 48.45,
+      "duration": 0.5820000000000007,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 367,
+      "start": 48.628,
+      "end": 49.2,
+      "duration": 0.5720000000000027,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 370,
+      "start": 49.378,
+      "end": 49.76,
+      "duration": 0.3819999999999979,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 375,
+      "start": 50.059000000000005,
+      "end": 52.668,
+      "duration": 2.6089999999999947,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 380,
+      "start": 52.97,
+      "end": 54.742,
+      "duration": 1.7719999999999985,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 383,
+      "start": 54.92,
+      "end": 55.17,
+      "duration": 0.25,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 388,
+      "start": 55.47,
+      "end": 55.508,
+      "duration": 0.03800000000000381,
+      "interiorRMS": 7.238822729830208e-06
+    },
+    {
+      "afterPacket": 391,
+      "start": 55.689,
+      "end": 56.089,
+      "duration": 0.3999999999999986,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 404,
+      "start": 56.878,
+      "end": 57.07,
+      "duration": 0.19200000000000017,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 407,
+      "start": 57.25,
+      "end": 57.83,
+      "duration": 0.5799999999999983,
+      "interiorRMS": 0.0
+    },
+    {
+      "afterPacket": 410,
+      "start": 58.008,
+      "end": 58.58,
+      "duration": 0.5719999999999956,
+      "interiorRMS": 0.0
+    }
+  ],
+  "toneWindows": [
+    {
+      "range": [
+        0.02,
+        0.04
+      ],
+      "rms": 0.1559165938481634,
+      "coherent1000HzAmplitude": 0.12738478161449276
+    },
+    {
+      "range": [
+        0.04,
+        0.06
+      ],
+      "rms": 0.3001276332669295,
+      "coherent1000HzAmplitude": 0.4244389360176195
+    },
+    {
+      "range": [
+        0.07,
+        0.09000000000000001
+      ],
+      "rms": 0.0,
+      "coherent1000HzAmplitude": 0.0
+    },
+    {
+      "range": [
+        0.1,
+        0.12000000000000001
+      ],
+      "rms": 0.0,
+      "coherent1000HzAmplitude": 0.0
+    },
+    {
+      "range": [
+        0.2,
+        0.22
+      ],
+      "rms": 0.0,
+      "coherent1000HzAmplitude": 0.0
+    },
+    {
+      "range": [
+        0.64,
+        0.66
+      ],
+      "rms": 0.0,
+      "coherent1000HzAmplitude": 0.0
+    },
+    {
+      "range": [
+        0.67,
+        0.6900000000000001
+      ],
+      "rms": 0.29862598983980015,
+      "coherent1000HzAmplitude": 0.4223143752062992
+    },
+    {
+      "range": [
+        0.69,
+        0.71
+      ],
+      "rms": 0.3009154654745746,
+      "coherent1000HzAmplitude": 0.42555609040606607
+    },
+    {
+      "range": [
+        0.71,
+        0.73
+      ],
+      "rms": 0.14782699882961461,
+      "coherent1000HzAmplitude": 0.13815003238374693
+    },
+    {
+      "range": [
+        0.73,
+        0.75
+      ],
+      "rms": 0.005036667058174985,
+      "coherent1000HzAmplitude": 0.00013629197818662821
+    },
+    {
+      "range": [
+        0.75,
+        0.77
+      ],
+      "rms": 0.0023757308163001303,
+      "coherent1000HzAmplitude": 0.00013945763403873913
+    }
+  ],
+  "sameRunCueRowMatches": 63,
+  "contextVsPageCueAlignment": {
+    "minSeconds": -0.03395124717745546,
+    "maxSeconds": -0.02220634921826914,
+    "interpretation": "Scheduling timestamp relative to capture-only marker compared with first actual RAF row at cue simTime, not direct acoustic onset. Includes RAF/AudioContext quantum and sample granularity."
+  },
+  "cueRows": [
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 0.3999999999999999,
+      "rowPerfMS": 31484.5,
+      "contextTime": 29.46031746031746,
+      "predictedRawAudioPTS": 29.38748015873016,
+      "contextMinusPageMarkerElapsedSeconds": -0.027569841281763985,
+      "rmsAroundPredictedPTS": 0.0029375247655482645,
+      "rmsAfterPredictedPTS": 0.0024064302124569338
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 0.4832999999999992,
+      "rowPerfMS": 31567.8,
+      "contextTime": 29.541587301587303,
+      "predictedRawAudioPTS": 29.468750000000004,
+      "contextMinusPageMarkerElapsedSeconds": -0.02960000001191787,
+      "rmsAroundPredictedPTS": 0.0024483374176623293,
+      "rmsAfterPredictedPTS": 0.00272854302777075
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 1.1667000000000014,
+      "rowPerfMS": 32251.2,
+      "contextTime": 30.232380952380954,
+      "predictedRawAudioPTS": 30.159543650793655,
+      "contextMinusPageMarkerElapsedSeconds": -0.02220634921826914,
+      "rmsAroundPredictedPTS": 0.002927764093197641,
+      "rmsAfterPredictedPTS": 0.003175187549866391
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 1.2500000000000004,
+      "rowPerfMS": 32334.5,
+      "contextTime": 30.310748299319727,
+      "predictedRawAudioPTS": 30.237910997732428,
+      "contextMinusPageMarkerElapsedSeconds": -0.02713900227949395,
+      "rmsAroundPredictedPTS": 0.0024028920228786788,
+      "rmsAfterPredictedPTS": 0.002701012483464383
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 1.9333000000000025,
+      "rowPerfMS": 33017.8,
+      "contextTime": 30.992834467120183,
+      "predictedRawAudioPTS": 30.919997165532884,
+      "contextMinusPageMarkerElapsedSeconds": -0.028352834479040467,
+      "rmsAroundPredictedPTS": 0.0035717782168259663,
+      "rmsAfterPredictedPTS": 0.0039022353020899646
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 2.016599999999998,
+      "rowPerfMS": 33101.1,
+      "contextTime": 31.071201814058956,
+      "predictedRawAudioPTS": 30.998364512471657,
+      "contextMinusPageMarkerElapsedSeconds": -0.03328548754026528,
+      "rmsAroundPredictedPTS": 0.003169615419610298,
+      "rmsAfterPredictedPTS": 0.0036865683155741674
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 3.166599999999996,
+      "rowPerfMS": 34251.1,
+      "contextTime": 32.220589569161,
+      "predictedRawAudioPTS": 32.14775226757369,
+      "contextMinusPageMarkerElapsedSeconds": -0.033897732438227024,
+      "rmsAroundPredictedPTS": 0.0029812567248582384,
+      "rmsAfterPredictedPTS": 0.003421077125787908
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 3.2331999999999943,
+      "rowPerfMS": 34317.7,
+      "contextTime": 32.290249433106574,
+      "predictedRawAudioPTS": 32.21741213151927,
+      "contextMinusPageMarkerElapsedSeconds": -0.03083786849264669,
+      "rmsAroundPredictedPTS": 0.0027709734252193505,
+      "rmsAfterPredictedPTS": 0.002716617650638698
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 3.916499999999995,
+      "rowPerfMS": 35001,
+      "contextTime": 32.97233560090703,
+      "predictedRawAudioPTS": 32.899498299319724,
+      "contextMinusPageMarkerElapsedSeconds": -0.03205170069219321,
+      "rmsAroundPredictedPTS": 0.03306087300653114,
+      "rmsAfterPredictedPTS": 0.03600053966179645
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 3.9998999999999967,
+      "rowPerfMS": 35084.4,
+      "contextTime": 33.06231292517007,
+      "predictedRawAudioPTS": 32.98947562358276,
+      "contextMinusPageMarkerElapsedSeconds": -0.02547437642915895,
+      "rmsAroundPredictedPTS": 0.039785057324599644,
+      "rmsAfterPredictedPTS": 0.03795063978698322
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 4.683199999999984,
+      "rowPerfMS": 35767.7,
+      "contextTime": 33.74149659863946,
+      "predictedRawAudioPTS": 33.66865929705215,
+      "contextMinusPageMarkerElapsedSeconds": -0.029590702959765736,
+      "rmsAroundPredictedPTS": 0.003371948591026183,
+      "rmsAfterPredictedPTS": 0.003271009074820436
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 4.7664999999999855,
+      "rowPerfMS": 35851,
+      "contextTime": 33.822766439909294,
+      "predictedRawAudioPTS": 33.74992913832199,
+      "contextMinusPageMarkerElapsedSeconds": -0.03162086168993028,
+      "rmsAroundPredictedPTS": 0.002614710394257504,
+      "rmsAfterPredictedPTS": 0.002937074482550703
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 5.449799999999985,
+      "rowPerfMS": 36534.3,
+      "contextTime": 34.510657596371885,
+      "predictedRawAudioPTS": 34.43782029478458,
+      "contextMinusPageMarkerElapsedSeconds": -0.02702970522734205,
+      "rmsAroundPredictedPTS": 0.0028991802325774472,
+      "rmsAfterPredictedPTS": 0.0023753342845062907
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 5.533199999999978,
+      "rowPerfMS": 36617.7,
+      "contextTime": 34.59192743764172,
+      "predictedRawAudioPTS": 34.519090136054416,
+      "contextMinusPageMarkerElapsedSeconds": -0.029159863957502807,
+      "rmsAroundPredictedPTS": 0.0024216775027164033,
+      "rmsAfterPredictedPTS": 0.0026882793196036574
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 6.233099999999976,
+      "rowPerfMS": 37317.6,
+      "contextTime": 35.29142857142857,
+      "predictedRawAudioPTS": 35.21859126984126,
+      "contextMinusPageMarkerElapsedSeconds": -0.029558730170656133,
+      "rmsAroundPredictedPTS": 0.001960490216348277,
+      "rmsAfterPredictedPTS": 0.0023832568614665325
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 7.399699999999971,
+      "rowPerfMS": 38484.2,
+      "contextTime": 36.46113378684807,
+      "predictedRawAudioPTS": 36.38829648526077,
+      "contextMinusPageMarkerElapsedSeconds": -0.026453514751146656,
+      "rmsAroundPredictedPTS": 0.0029425484887962766,
+      "rmsAfterPredictedPTS": 0.003476619090386924
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 7.466399999999975,
+      "rowPerfMS": 38550.9,
+      "contextTime": 36.52208616780045,
+      "predictedRawAudioPTS": 36.449248866213146,
+      "contextMinusPageMarkerElapsedSeconds": -0.032201133798771764,
+      "rmsAroundPredictedPTS": 0.002946663519751226,
+      "rmsAfterPredictedPTS": 0.002805932973397913
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 8.149699999999974,
+      "rowPerfMS": 39234.2,
+      "contextTime": 37.212879818594104,
+      "predictedRawAudioPTS": 37.1400425170068,
+      "contextMinusPageMarkerElapsedSeconds": -0.02470748300511616,
+      "rmsAroundPredictedPTS": 0.0029131081776820208,
+      "rmsAfterPredictedPTS": 0.0025152072089224325
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 8.232999999999981,
+      "rowPerfMS": 39317.5,
+      "contextTime": 37.29124716553288,
+      "predictedRawAudioPTS": 37.218409863945574,
+      "contextMinusPageMarkerElapsedSeconds": -0.029640136066348077,
+      "rmsAroundPredictedPTS": 0.0025305589779541565,
+      "rmsAfterPredictedPTS": 0.0027110775680672153
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 8.933000000000012,
+      "rowPerfMS": 40017.5,
+      "contextTime": 37.990748299319726,
+      "predictedRawAudioPTS": 37.91791099773242,
+      "contextMinusPageMarkerElapsedSeconds": -0.030139002279497618,
+      "rmsAroundPredictedPTS": 0.0029584207459015734,
+      "rmsAfterPredictedPTS": 0.00339086206838343
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 8.999600000000013,
+      "rowPerfMS": 40084.1,
+      "contextTime": 38.06040816326531,
+      "predictedRawAudioPTS": 37.987570861678,
+      "contextMinusPageMarkerElapsedSeconds": -0.027079138333917285,
+      "rmsAroundPredictedPTS": 0.002869318170179988,
+      "rmsAfterPredictedPTS": 0.002728677237283644
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 9.683000000000048,
+      "rowPerfMS": 40767.5,
+      "contextTime": 38.74249433106576,
+      "predictedRawAudioPTS": 38.66965702947845,
+      "contextMinusPageMarkerElapsedSeconds": -0.02839297053346712,
+      "rmsAroundPredictedPTS": 0.002892044457174429,
+      "rmsAfterPredictedPTS": 0.003092251041665312
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 9.766300000000054,
+      "rowPerfMS": 40850.8,
+      "contextTime": 38.82086167800453,
+      "predictedRawAudioPTS": 38.74802437641723,
+      "contextMinusPageMarkerElapsedSeconds": -0.03332562359469193,
+      "rmsAroundPredictedPTS": 0.0023948554762906822,
+      "rmsAfterPredictedPTS": 0.0026641883926263356
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 10.516300000000088,
+      "rowPerfMS": 41600.8,
+      "contextTime": 39.572607709750564,
+      "predictedRawAudioPTS": 39.49977040816326,
+      "contextMinusPageMarkerElapsedSeconds": -0.03157959184866144,
+      "rmsAroundPredictedPTS": 0.0032184444637866575,
+      "rmsAfterPredictedPTS": 0.0026322451367642185
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 10.599600000000088,
+      "rowPerfMS": 41684.1,
+      "contextTime": 39.6625850340136,
+      "predictedRawAudioPTS": 39.5897477324263,
+      "contextMinusPageMarkerElapsedSeconds": -0.02490226758562386,
+      "rmsAroundPredictedPTS": 0.0023540521641833606,
+      "rmsAfterPredictedPTS": 0.002744572654570327
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 11.299600000000117,
+      "rowPerfMS": 42384.1,
+      "contextTime": 40.362086167800456,
+      "predictedRawAudioPTS": 40.28924886621315,
+      "contextMinusPageMarkerElapsedSeconds": -0.025401133798766296,
+      "rmsAroundPredictedPTS": 0.0029164112446683835,
+      "rmsAfterPredictedPTS": 0.0034920477693419914
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 11.366200000000118,
+      "rowPerfMS": 42450.7,
+      "contextTime": 40.42013605442177,
+      "predictedRawAudioPTS": 40.34729875283446,
+      "contextMinusPageMarkerElapsedSeconds": -0.03395124717745546,
+      "rmsAroundPredictedPTS": 0.002918656198997465,
+      "rmsAfterPredictedPTS": 0.0027807548834008844
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 12.049500000000151,
+      "rowPerfMS": 43134,
+      "contextTime": 41.11092970521542,
+      "predictedRawAudioPTS": 41.03809240362811,
+      "contextMinusPageMarkerElapsedSeconds": -0.02645759638380696,
+      "rmsAroundPredictedPTS": 0.002858944341765423,
+      "rmsAfterPredictedPTS": 0.0023620816635122827
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 12.132900000000156,
+      "rowPerfMS": 43217.4,
+      "contextTime": 41.19219954648526,
+      "predictedRawAudioPTS": 41.11936224489796,
+      "contextMinusPageMarkerElapsedSeconds": -0.02858775511396061,
+      "rmsAroundPredictedPTS": 0.002373656870396735,
+      "rmsAfterPredictedPTS": 0.0026359268914163316
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 12.81620000000018,
+      "rowPerfMS": 43900.7,
+      "contextTime": 41.87138321995465,
+      "predictedRawAudioPTS": 41.798545918367346,
+      "contextMinusPageMarkerElapsedSeconds": -0.032704081644567395,
+      "rmsAroundPredictedPTS": 0.0028349463474551732,
+      "rmsAfterPredictedPTS": 0.0023551521688939927
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 12.899500000000186,
+      "rowPerfMS": 43984,
+      "contextTime": 41.96136054421769,
+      "predictedRawAudioPTS": 41.888523242630384,
+      "contextMinusPageMarkerElapsedSeconds": -0.026026757381536925,
+      "rmsAroundPredictedPTS": 0.0022896725874545078,
+      "rmsAfterPredictedPTS": 0.0026876947976029898
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 13.58280000000022,
+      "rowPerfMS": 44667.3,
+      "contextTime": 42.64054421768707,
+      "predictedRawAudioPTS": 42.567706916099766,
+      "contextMinusPageMarkerElapsedSeconds": -0.03014308391215792,
+      "rmsAroundPredictedPTS": 0.001929729604646758,
+      "rmsAfterPredictedPTS": 0.002345212864906495
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 14.799400000000269,
+      "rowPerfMS": 45883.9,
+      "contextTime": 43.86249433106576,
+      "predictedRawAudioPTS": 43.789657029478455,
+      "contextMinusPageMarkerElapsedSeconds": -0.0247929705334613,
+      "rmsAroundPredictedPTS": 0.017528100252275507,
+      "rmsAfterPredictedPTS": 0.0023747193468085497
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 14.882700000000266,
+      "rowPerfMS": 45967.2,
+      "contextTime": 43.94086167800454,
+      "predictedRawAudioPTS": 43.86802437641723,
+      "contextMinusPageMarkerElapsedSeconds": -0.029725623594686112,
+      "rmsAroundPredictedPTS": 0.035569045354655035,
+      "rmsAfterPredictedPTS": 0.03892762095107988
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 15.566100000000299,
+      "rowPerfMS": 46650.6,
+      "contextTime": 44.62004535147392,
+      "predictedRawAudioPTS": 44.54720804988661,
+      "contextMinusPageMarkerElapsedSeconds": -0.03394195012530332,
+      "rmsAroundPredictedPTS": 0.0036647451944597466,
+      "rmsAfterPredictedPTS": 0.0032610330466736354
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 15.649400000000306,
+      "rowPerfMS": 46733.9,
+      "contextTime": 44.71002267573696,
+      "predictedRawAudioPTS": 44.63718537414965,
+      "contextMinusPageMarkerElapsedSeconds": -0.027264625862265746,
+      "rmsAroundPredictedPTS": 0.0028687248560155874,
+      "rmsAfterPredictedPTS": 0.0031566301578609024
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 16.332700000000315,
+      "rowPerfMS": 47417.2,
+      "contextTime": 45.392108843537414,
+      "predictedRawAudioPTS": 45.31927154195011,
+      "contextMinusPageMarkerElapsedSeconds": -0.028478458061805156,
+      "rmsAroundPredictedPTS": 0.002926260757790993,
+      "rmsAfterPredictedPTS": 0.0032271494795769033
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 16.416000000000317,
+      "rowPerfMS": 47500.5,
+      "contextTime": 45.47047619047619,
+      "predictedRawAudioPTS": 45.397638888888885,
+      "contextMinusPageMarkerElapsedSeconds": -0.033411111123037074,
+      "rmsAroundPredictedPTS": 0.002358705325341817,
+      "rmsAfterPredictedPTS": 0.0026634664301898687
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 17.099400000000305,
+      "rowPerfMS": 48183.9,
+      "contextTime": 46.16126984126984,
+      "predictedRawAudioPTS": 46.088432539682536,
+      "contextMinusPageMarkerElapsedSeconds": -0.02601746032938479,
+      "rmsAroundPredictedPTS": 0.002937107522323349,
+      "rmsAfterPredictedPTS": 0.0034114904261680293
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 17.1826000000003,
+      "rowPerfMS": 48267.1,
+      "contextTime": 46.242539682539686,
+      "predictedRawAudioPTS": 46.16970238095238,
+      "contextMinusPageMarkerElapsedSeconds": -0.02794761905953891,
+      "rmsAroundPredictedPTS": 0.00225310363577676,
+      "rmsAfterPredictedPTS": 0.002674963201065668
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 17.93260000000027,
+      "rowPerfMS": 49017.1,
+      "contextTime": 46.99138321995465,
+      "predictedRawAudioPTS": 46.91854591836734,
+      "contextMinusPageMarkerElapsedSeconds": -0.029104081644575786,
+      "rmsAroundPredictedPTS": 0.0030577189419544026,
+      "rmsAfterPredictedPTS": 0.003463971315618783
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 17.999300000000275,
+      "rowPerfMS": 49083.8,
+      "contextTime": 47.06104308390022,
+      "predictedRawAudioPTS": 46.98820578231292,
+      "contextMinusPageMarkerElapsedSeconds": -0.02614421769900588,
+      "rmsAroundPredictedPTS": 0.002786874043997144,
+      "rmsAfterPredictedPTS": 0.002712952064520789
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 18.68260000000023,
+      "rowPerfMS": 49767.1,
+      "contextTime": 47.74022675736961,
+      "predictedRawAudioPTS": 47.667389455782306,
+      "contextMinusPageMarkerElapsedSeconds": -0.030260544229612663,
+      "rmsAroundPredictedPTS": 0.0029030422328514666,
+      "rmsAfterPredictedPTS": 0.0024894600576318036
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 18.76590000000023,
+      "rowPerfMS": 49850.4,
+      "contextTime": 47.821496598639456,
+      "predictedRawAudioPTS": 47.74865929705215,
+      "contextMinusPageMarkerElapsedSeconds": -0.0322907029597701,
+      "rmsAroundPredictedPTS": 0.002398270486358179,
+      "rmsAfterPredictedPTS": 0.002676175127190971
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 19.46590000000019,
+      "rowPerfMS": 50550.4,
+      "contextTime": 48.5209977324263,
+      "predictedRawAudioPTS": 48.448160430838996,
+      "contextMinusPageMarkerElapsedSeconds": -0.03278956917292675,
+      "rmsAroundPredictedPTS": 0.002928573493272653,
+      "rmsAfterPredictedPTS": 0.0033984767456056923
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 19.532600000000187,
+      "rowPerfMS": 50617.1,
+      "contextTime": 48.590657596371884,
+      "predictedRawAudioPTS": 48.51782029478458,
+      "contextMinusPageMarkerElapsedSeconds": -0.02982970522734263,
+      "rmsAroundPredictedPTS": 0.002752470549210621,
+      "rmsAfterPredictedPTS": 0.002691943628952691
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 20.232500000000158,
+      "rowPerfMS": 51317,
+      "contextTime": 49.29015873015873,
+      "predictedRawAudioPTS": 49.217321428571424,
+      "contextMinusPageMarkerElapsedSeconds": -0.030228571440495955,
+      "rmsAroundPredictedPTS": 0.0029323580698161233,
+      "rmsAfterPredictedPTS": 0.003297103563999103
+    },
+    {
+      "channel": "combat",
+      "kind": "hit",
+      "simTime": 20.299200000000152,
+      "rowPerfMS": 51383.7,
+      "contextTime": 49.36272108843537,
+      "predictedRawAudioPTS": 49.289883786848065,
+      "contextMinusPageMarkerElapsedSeconds": -0.02436621316385157,
+      "rmsAroundPredictedPTS": 0.002674888941041039,
+      "rmsAfterPredictedPTS": 0.002708868435615515
+    },
+    {
+      "channel": "combat",
+      "kind": "swing",
+      "simTime": 20.982500000000144,
+      "rowPerfMS": 52067,
+      "contextTime": 50.04190476190476,
+      "predictedRawAudioPTS": 49.969067460317454,
+      "contextMinusPageMarkerElapsedSeconds": -0.02848253969446546,
+      "rmsAroundPredictedPTS": 0.0019543477466721884,
+      "rmsAfterPredictedPTS": 0.0023753199866440537
+    },
+    {
+      "channel": "guardian",
+      "kind": "windup",
+      "simTime": 2.016599999999998,
+      "rowPerfMS": 33101.1,
+      "contextTime": 31.071201814058956,
+      "predictedRawAudioPTS": 30.998364512471657,
+      "contextMinusPageMarkerElapsedSeconds": -0.03328548754026528,
+      "rmsAroundPredictedPTS": 0.003169615419610298,
+      "rmsAfterPredictedPTS": 0.003344592404208572
+    },
+    {
+      "channel": "guardian",
+      "kind": "charge",
+      "simTime": 2.9165999999999963,
+      "rowPerfMS": 34001.1,
+      "contextTime": 31.970975056689344,
+      "predictedRawAudioPTS": 31.898137755102045,
+      "contextMinusPageMarkerElapsedSeconds": -0.03351224490987548,
+      "rmsAroundPredictedPTS": 0.005099156160594014,
+      "rmsAfterPredictedPTS": 0.005618993055203889
+    },
+    {
+      "channel": "guardian",
+      "kind": "skid",
+      "simTime": 3.4831999999999934,
+      "rowPerfMS": 34567.7,
+      "contextTime": 32.5427664399093,
+      "predictedRawAudioPTS": 32.469929138321994,
+      "contextMinusPageMarkerElapsedSeconds": -0.028320861689920207,
+      "rmsAroundPredictedPTS": 0.002108718541131789,
+      "rmsAfterPredictedPTS": 0.001823296291583647
+    },
+    {
+      "channel": "guardian",
+      "kind": "windup",
+      "simTime": 5.999699999999976,
+      "rowPerfMS": 37084.2,
+      "contextTime": 35.062131519274374,
+      "predictedRawAudioPTS": 34.98929421768707,
+      "contextMinusPageMarkerElapsedSeconds": -0.025455782324847576,
+      "rmsAroundPredictedPTS": 0.001907628546645975,
+      "rmsAfterPredictedPTS": 0.002102104276053552
+    },
+    {
+      "channel": "guardian",
+      "kind": "stomp",
+      "simTime": 6.899699999999973,
+      "rowPerfMS": 37984.2,
+      "contextTime": 35.96190476190476,
+      "predictedRawAudioPTS": 35.889067460317456,
+      "contextMinusPageMarkerElapsedSeconds": -0.025682539694457773,
+      "rmsAroundPredictedPTS": 0.0071077027962181205,
+      "rmsAfterPredictedPTS": 0.00783230701129822
+    },
+    {
+      "channel": "guardian",
+      "kind": "windup",
+      "simTime": 9.416300000000037,
+      "rowPerfMS": 40500.8,
+      "contextTime": 38.47256235827665,
+      "predictedRawAudioPTS": 38.39972505668934,
+      "contextMinusPageMarkerElapsedSeconds": -0.031624943322583476,
+      "rmsAroundPredictedPTS": 0.0019101963310086713,
+      "rmsAfterPredictedPTS": 0.00210491858061078
+    },
+    {
+      "channel": "guardian",
+      "kind": "charge",
+      "simTime": 10.332900000000079,
+      "rowPerfMS": 41417.4,
+      "contextTime": 39.39265306122449,
+      "predictedRawAudioPTS": 39.31981575963719,
+      "contextMinusPageMarkerElapsedSeconds": -0.02813424037473311,
+      "rmsAroundPredictedPTS": 0.0050653901491901935,
+      "rmsAfterPredictedPTS": 0.005581787435320632
+    },
+    {
+      "channel": "guardian",
+      "kind": "skid",
+      "simTime": 10.8829000000001,
+      "rowPerfMS": 41967.4,
+      "contextTime": 39.94122448979592,
+      "predictedRawAudioPTS": 39.868387188208615,
+      "contextMinusPageMarkerElapsedSeconds": -0.029562811803302225,
+      "rmsAroundPredictedPTS": 0.0021103272458975362,
+      "rmsAfterPredictedPTS": 0.002325438177562213
+    },
+    {
+      "channel": "guardian",
+      "kind": "windup",
+      "simTime": 13.39940000000021,
+      "rowPerfMS": 44483.9,
+      "contextTime": 42.460589569160994,
+      "predictedRawAudioPTS": 42.38775226757369,
+      "contextMinusPageMarkerElapsedSeconds": -0.026697732438229593,
+      "rmsAroundPredictedPTS": 0.0019430924680944556,
+      "rmsAfterPredictedPTS": 0.002141183614142485
+    },
+    {
+      "channel": "guardian",
+      "kind": "stomp",
+      "simTime": 14.299400000000247,
+      "rowPerfMS": 45383.9,
+      "contextTime": 43.36036281179138,
+      "predictedRawAudioPTS": 43.28752551020408,
+      "contextMinusPageMarkerElapsedSeconds": -0.02692448980783979,
+      "rmsAroundPredictedPTS": 0.007320306024474748,
+      "rmsAfterPredictedPTS": 0.008066584358429985
+    },
+    {
+      "channel": "guardian",
+      "kind": "windup",
+      "simTime": 16.816000000000308,
+      "rowPerfMS": 47900.5,
+      "contextTime": 45.87102040816327,
+      "predictedRawAudioPTS": 45.79818310657596,
+      "contextMinusPageMarkerElapsedSeconds": -0.03286689343595839,
+      "rmsAroundPredictedPTS": 0.001961615845456697,
+      "rmsAfterPredictedPTS": 0.0021615953818467292
+    },
+    {
+      "channel": "guardian",
+      "kind": "charge",
+      "simTime": 17.71600000000028,
+      "rowPerfMS": 48800.5,
+      "contextTime": 46.77079365079365,
+      "predictedRawAudioPTS": 46.69795634920634,
+      "contextMinusPageMarkerElapsedSeconds": -0.03309365080557569,
+      "rmsAroundPredictedPTS": 0.005056499281956328,
+      "rmsAfterPredictedPTS": 0.0055719908265949945
+    },
+    {
+      "channel": "guardian",
+      "kind": "skid",
+      "simTime": 18.282600000000254,
+      "rowPerfMS": 49367.1,
+      "contextTime": 47.3425850340136,
+      "predictedRawAudioPTS": 47.269747732426296,
+      "contextMinusPageMarkerElapsedSeconds": -0.027902267585623974,
+      "rmsAroundPredictedPTS": 0.0020730061800632773,
+      "rmsAfterPredictedPTS": 0.0017884247250558784
+    },
+    {
+      "channel": "guardian",
+      "kind": "windup",
+      "simTime": 20.79910000000014,
+      "rowPerfMS": 51883.6,
+      "contextTime": 49.86195011337868,
+      "predictedRawAudioPTS": 49.78911281179138,
+      "contextMinusPageMarkerElapsedSeconds": -0.025037188220537132,
+      "rmsAroundPredictedPTS": 0.0019247013641665951,
+      "rmsAfterPredictedPTS": 0.002119628959207277
+    }
+  ],
+  "methodUnderReview": "aresample=async=1:first_pts=0 decodes explicit PTS gaps into timeline silence before PCM analysis/AAC export; packet PTS and marker anchor remain authoritative.",
+  "verdict": "The PTS-aware resampling/export is appropriate for preserving the original recorded timeline. It corrects offline concatenation of sparse decoded frames; it does not prove perfect acoustic/gameplay synchronization or repair missing captured samples.",
+  "PTSResampleTimelineMatchesSourceEndWithinSeconds": 0.001999999999995339,
+  "synchronizationScope": {
+    "videoMarkerFrameQuantizationSeconds": 0.04,
+    "thisIsNotAnUpperBoundForEveryGameSound": true,
+    "originalCalibrationToneIsSplitAcrossCapturePTSGap": true,
+    "toneEvidence": "Coherent1000Hz amplitude~0.424 at .04-.06s, zeros .07-.66s, ~0.422-.426 at .67-.71s. This is present in the original encoded Opus data, before re-export.",
+    "cueSchedulingAlignmentStable": true,
+    "cueSchedulingIsNotAcousticOnsetProof": true,
+    "publicationWording": "Actual recorded game audio; original packet timeline retained with its gaps represented as silence. Marker frame quantization ≤40ms. Do not claim every effect is acoustically synchronized within40ms."
+  },
+  "noRuntimeOrBrowserChangesForThisReview": true,
+  "decodedConcatenatedPCMUsedOnlyAsCounterexample": true,
+  "newGameSoundsAdded": false,
+  "timeScaleFilterUsed": false,
+  "newPTSResampledGameAudioRMS": 0.0062191476209050335,
+  "supersededConcatenatedRMSNotUsedForDelivery": 0.0031427,
+  "reExportedMediaProbe": [
+    {
+      "file": "items-touch-30s.mp4",
+      "SHA256": "2c40a999dee250f1fc479bda24fa2260ec94561127e8de48c27aad14e8ab12fa",
+      "containerSeconds": 30.0,
+      "audioSeconds": 30.0,
+      "videoSeconds": 29.96,
+      "audioCodec": "aac",
+      "sampleRate": "48000",
+      "videoFPS": "25/1"
+    },
+    {
+      "file": "pickup-touch.mp4",
+      "SHA256": "32f3d534292460d59e514d1d88d1ba4cfdbfa016370c0611e4659184d2584110",
+      "containerSeconds": 2.737,
+      "audioSeconds": 2.737,
+      "videoSeconds": 2.72,
+      "audioCodec": "aac",
+      "sampleRate": "48000",
+      "videoFPS": "25/1"
+    }
+  ],
+  "supersededFirstExportReportedByParentSeconds": 29.7518,
+  "whyTheFirstExportWasSuperseded": "-shortest over sparse original audio PTS ended before the requested30s window. Decode/export now retain the source PTS gaps as timeline silence; the measurement session and game runtime were unchanged."
+}

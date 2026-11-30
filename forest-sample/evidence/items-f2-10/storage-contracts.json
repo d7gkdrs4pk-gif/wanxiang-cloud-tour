@@ -1,0 +1,645 @@
+{
+  "scope": "CPU fake-Storage two-slot ownership, real-earned-v1-record migration and failure boundaries only. Native localStorage process reopen is tested separately.",
+  "sourceSHA256": "2df7b5b2f0169831f2a515160c06d849f5c5bf07208b99f1627841811e635200",
+  "checks": [
+    {
+      "name": "fresh two-slot inventory saves only starter equipment and no consumable or stat data",
+      "passed": true,
+      "evidence": {
+        "snapshot": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 0,
+          "seenLootCount": 0
+        },
+        "persistedKeys": [
+          "schemaVersion",
+          "owned",
+          "equipped",
+          "ownedArmor",
+          "equippedArmor",
+          "seenLoot"
+        ]
+      }
+    },
+    {
+      "name": "unowned sword and armor both reject selection without persistence changes",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth"
+        ],
+        "equippedArmor": "cloth",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 0,
+        "seenLootCount": 0
+      }
+    },
+    {
+      "name": "actual earned F2.9 record migrates weapon ownership selection and dedupe without inventing armor",
+      "passed": true,
+      "evidence": {
+        "recordSource": "/workspace/qa-forest/weapons-f2-9/local/test.json",
+        "sourceStateSHA256": "73f55de213d9255184640a2a58b4eabbb69295456a40377ce3c07a9baa641239",
+        "before": {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "seenLoot": [
+            {
+              "runId": "45a5db85-210d-411f-afce-845f6e876873",
+              "dropId": "guardian-trial:15734582:guardian:3:xuantie"
+            }
+          ]
+        },
+        "after": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "ownedArmor": [
+            "cloth"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "migrated",
+          "revision": 0,
+          "seenLootCount": 1
+        }
+      }
+    },
+    {
+      "name": "legacy version zero and missing version preserve weapons and initialize only cloth",
+      "passed": true,
+      "evidence": [
+        {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "ownedArmor": [
+            "cloth"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "migrated",
+          "revision": 0,
+          "seenLootCount": 0
+        },
+        {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "ownedArmor": [
+            "cloth"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "migrated",
+          "revision": 0,
+          "seenLootCount": 0
+        }
+      ]
+    },
+    {
+      "name": "both real-shaped loot rewards can be selected and recovered from canonical schema2",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "xuantie",
+        "ownedArmor": [
+          "cloth",
+          "bamboo"
+        ],
+        "equippedArmor": "bamboo",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "loaded",
+        "revision": 0,
+        "seenLootCount": 2
+      }
+    },
+    {
+      "name": "selecting one slot leaves the other slot unchanged and repeated selection is idempotent",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth",
+          "bamboo"
+        ],
+        "equippedArmor": "cloth",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 5,
+        "seenLootCount": 2
+      }
+    },
+    {
+      "name": "two item drop ids dedupe independently both in-run and across store reload",
+      "passed": true,
+      "evidence": {
+        "second": {
+          "ok": true,
+          "granted": [],
+          "alreadyOwned": [],
+          "duplicates": [
+            "story:36:elite:12:xuantie",
+            "story:36:elite:12:bamboo"
+          ],
+          "ignored": 0,
+          "changed": false,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "afterReload": {
+          "ok": true,
+          "granted": [],
+          "alreadyOwned": [],
+          "duplicates": [
+            "story:36:elite:12:xuantie",
+            "story:36:elite:12:bamboo"
+          ],
+          "ignored": 0,
+          "changed": false,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "snapshot": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "loaded",
+          "revision": 0,
+          "seenLootCount": 2
+        }
+      }
+    },
+    {
+      "name": "same deterministic loot on a new run never stacks owned counts or numeric bonuses",
+      "passed": true,
+      "evidence": {
+        "result": {
+          "ok": true,
+          "granted": [],
+          "alreadyOwned": [
+            "xuantie",
+            "bamboo"
+          ],
+          "duplicates": [],
+          "ignored": 0,
+          "changed": true,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "snapshot": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 2,
+          "seenLootCount": 4
+        }
+      }
+    },
+    {
+      "name": "unknown starters consumables hostile fields and invalid sources cannot grant items or stats",
+      "passed": true,
+      "evidence": {
+        "ignored": 11,
+        "snapshot": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 0,
+          "seenLootCount": 0
+        }
+      }
+    },
+    {
+      "name": "snapshots and grant response arrays are detached from both ownership sets",
+      "passed": true,
+      "evidence": {
+        "detached": true
+      }
+    },
+    {
+      "name": "broken JSON resets safely and writes current two-slot schema",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth"
+        ],
+        "equippedArmor": "cloth",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "reset-invalid",
+        "revision": 0,
+        "seenLootCount": 0
+      }
+    },
+    {
+      "name": "schema2 whitelist repairs ids removes duplicates and never loads supplied combat or potion state",
+      "passed": true,
+      "evidence": {
+        "snapshot": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "bamboo",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "repaired",
+          "revision": 0,
+          "seenLootCount": 1
+        },
+        "saved": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "bamboo",
+          "seenLoot": [
+            {
+              "runId": "r",
+              "dropId": "d"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "schema1 optional armor fields are not treated as an earned armor collection",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "xuantie",
+        "ownedArmor": [
+          "cloth"
+        ],
+        "equippedArmor": "cloth",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "migrated",
+        "revision": 0,
+        "seenLootCount": 0
+      }
+    },
+    {
+      "name": "invalid or unowned selected ids fall back per slot without discarding valid collections",
+      "passed": true,
+      "evidence": {
+        "unknownSelected": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "repaired",
+          "revision": 0,
+          "seenLootCount": 0
+        },
+        "unownedSelected": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "repaired",
+          "revision": 0,
+          "seenLootCount": 0
+        }
+      }
+    },
+    {
+      "name": "future schema bytes are preserved and new in-memory equipment never overwrites them",
+      "passed": true,
+      "evidence": {
+        "originalPreserved": true,
+        "live": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "bamboo",
+          "saveStatus": "memory-only",
+          "saveReason": "unsupported-schema",
+          "recovery": "unsupported-schema",
+          "revision": 3,
+          "seenLootCount": 2
+        }
+      }
+    },
+    {
+      "name": "missing or read-denied storage supports both playable slots without unsafe writes",
+      "passed": true,
+      "evidence": [
+        {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "bamboo",
+          "saveStatus": "memory-only",
+          "saveReason": "storage-unavailable",
+          "recovery": "new",
+          "revision": 3,
+          "seenLootCount": 2
+        },
+        {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "bamboo",
+          "saveStatus": "memory-only",
+          "saveReason": "storage-read-failed",
+          "recovery": "unavailable",
+          "revision": 3,
+          "seenLootCount": 2
+        }
+      ]
+    },
+    {
+      "name": "quota errors and no-op storage never claim successful armor persistence",
+      "passed": true,
+      "evidence": [
+        {
+          "mode": "quota",
+          "live": {
+            "schemaVersion": 2,
+            "owned": [
+              "qingfeng",
+              "xuantie"
+            ],
+            "equipped": "xuantie",
+            "ownedArmor": [
+              "cloth",
+              "bamboo"
+            ],
+            "equippedArmor": "bamboo",
+            "saveStatus": "memory-only",
+            "saveReason": "storage-write-failed",
+            "recovery": "new",
+            "revision": 3,
+            "seenLootCount": 2
+          },
+          "reload": {
+            "schemaVersion": 2,
+            "owned": [
+              "qingfeng"
+            ],
+            "equipped": "qingfeng",
+            "ownedArmor": [
+              "cloth"
+            ],
+            "equippedArmor": "cloth",
+            "saveStatus": "memory-only",
+            "saveReason": "storage-write-failed",
+            "recovery": "loaded",
+            "revision": 0,
+            "seenLootCount": 0
+          }
+        },
+        {
+          "mode": "noop",
+          "live": {
+            "schemaVersion": 2,
+            "owned": [
+              "qingfeng",
+              "xuantie"
+            ],
+            "equipped": "xuantie",
+            "ownedArmor": [
+              "cloth",
+              "bamboo"
+            ],
+            "equippedArmor": "bamboo",
+            "saveStatus": "memory-only",
+            "saveReason": "storage-verify-failed",
+            "recovery": "new",
+            "revision": 3,
+            "seenLootCount": 2
+          },
+          "reload": {
+            "schemaVersion": 2,
+            "owned": [
+              "qingfeng"
+            ],
+            "equipped": "qingfeng",
+            "ownedArmor": [
+              "cloth"
+            ],
+            "equippedArmor": "cloth",
+            "saveStatus": "saved",
+            "saveReason": null,
+            "recovery": "loaded",
+            "revision": 0,
+            "seenLootCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "cross-slot dedupe history stays at128 and expired history cannot duplicate owned equipment",
+      "passed": true,
+      "evidence": {
+        "snapshot": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "loaded",
+          "revision": 1,
+          "seenLootCount": 128
+        },
+        "old": {
+          "ok": true,
+          "granted": [],
+          "alreadyOwned": [
+            "xuantie"
+          ],
+          "duplicates": [],
+          "ignored": 0,
+          "changed": true,
+          "saveStatus": "saved",
+          "saveReason": null
+        }
+      }
+    },
+    {
+      "name": "oversized and nonnumeric versions preserve unsupported bytes",
+      "passed": true,
+      "evidence": [
+        {
+          "reason": "oversized-save",
+          "bytes": 96001
+        },
+        {
+          "reason": "unsupported-schema",
+          "bytes": 43
+        },
+        {
+          "reason": "unsupported-schema",
+          "bytes": 45
+        }
+      ]
+    },
+    {
+      "name": "global localStorage getter SecurityError is caught before any slot mutation",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth",
+          "bamboo"
+        ],
+        "equippedArmor": "bamboo",
+        "saveStatus": "memory-only",
+        "saveReason": "storage-unavailable",
+        "recovery": "new",
+        "revision": 2,
+        "seenLootCount": 2
+      }
+    }
+  ],
+  "passed": 20,
+  "failed": 0
+}

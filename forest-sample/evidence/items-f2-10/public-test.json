@@ -1,0 +1,1253 @@
+{
+  "status": "passed",
+  "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-10&mode=guardian&seed=15734582",
+  "sourceCommit": "5e0a778f0a442598024c0caa4cec8da23662ae15",
+  "environment": "Cloud Linux Chromium software Canvas2D390x844 DPR1,native CDP touch,isolated persistent QA profile",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "nativeTouch": true,
+  "noGameplayStateInjection": true,
+  "noStorageOwnershipInjection": true,
+  "profileInitiallyNew": true,
+  "processReopenIsSeparateTest": true,
+  "checks": {
+    "nativePickupTwoToThree": true,
+    "pauseFreezesAndPreventsPotion": true,
+    "freshClothAndTwoPotions": true,
+    "fullHealthDoesNotConsume": true,
+    "nativeRealDamageAndPotionHeal": true,
+    "cooldownRepressDoesNotConsume": true,
+    "realGuardianDualLoot": true,
+    "lootDoesNotAutoEquip": true,
+    "armorSelectionDoesNotMutateCurrentMechanics": true,
+    "newRunUsesBambooAndResetConsumables": true,
+    "realSecondBrowserProcessRestoresArmor": true,
+    "actualGameAudioCaptured": true
+  },
+  "events": [
+    {
+      "event": "actual-potion-use",
+      "wall": 0,
+      "healed": 22,
+      "count": 2,
+      "cooldown": 7.899899999999997
+    },
+    {
+      "event": "actual-boss-kill-and-dual-loot",
+      "wall": 6.601019006993738,
+      "time": 26.95466666667272,
+      "loot": [
+        {
+          "id": "xuantie",
+          "itemId": "xuantie",
+          "category": "weapon",
+          "dropId": "guardian-trial:15734582:guardian:3:xuantie",
+          "source": "guardian",
+          "mode": "guardian-trial",
+          "enemyId": 3,
+          "obtainedAt": 26.95466666667272
+        },
+        {
+          "id": "bamboo",
+          "itemId": "bamboo",
+          "category": "armor",
+          "dropId": "guardian-trial:15734582:guardian:3:bamboo",
+          "source": "guardian",
+          "mode": "guardian-trial",
+          "enemyId": 3,
+          "obtainedAt": 26.95466666667272
+        }
+      ]
+    },
+    {
+      "event": "equip-armor-next-only",
+      "wall": 7.962476806002087,
+      "currentArmor": "cloth",
+      "equippedNext": "bamboo",
+      "stats": {
+        "weaponDamage": 2,
+        "baseInterval": 0.9,
+        "damage": 4,
+        "interval": 0.765,
+        "range": 106,
+        "pulseDamage": 5,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "gearArmor": 0,
+        "guardArmor": 1,
+        "armor": 1,
+        "regen": 0,
+        "magnet": 152
+      }
+    },
+    {
+      "event": "new-run-bamboo",
+      "wall": 8.872092038000119,
+      "stats": {
+        "weaponDamage": 2,
+        "baseInterval": 0.9,
+        "damage": 4,
+        "interval": 0.765,
+        "range": 106,
+        "pulseDamage": 5,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "gearArmor": 1,
+        "guardArmor": 1,
+        "armor": 2,
+        "regen": 0,
+        "magnet": 152
+      },
+      "consumables": {
+        "potionCount": 2,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 0,
+        "potionHealing": 0
+      }
+    }
+  ],
+  "performance": {
+    "activeGameplay": {
+      "frames": 1665,
+      "fps": 59.93024335638159,
+      "p95Ms": 16.700000000004366,
+      "maxMs": 33.400000000001455
+    },
+    "cloth": {
+      "frames": 393,
+      "fps": 60.00183211701121,
+      "p95Ms": 16.700000000000728,
+      "maxMs": 16.80000000000291
+    },
+    "bamboo": {
+      "frames": 1272,
+      "fps": 59.90815966089722,
+      "p95Ms": 16.799999999995634,
+      "maxMs": 33.400000000001455
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "reopenErrors": [],
+  "reopenFailedRequests": [],
+  "sourceFrozenDuringRun": true,
+  "viewport": [
+    390,
+    844
+  ],
+  "DPR": 1,
+  "fpsScope": "Only consecutive active-play frame intervals with the same runId; excludes menus, pause, result and reset. Not hardware iPhone or recording FPS.",
+  "snapshots": {
+    "initial": {
+      "weaponId": "qingfeng",
+      "armorId": "cloth",
+      "stats": {
+        "weaponDamage": 2,
+        "baseInterval": 0.9,
+        "damage": 4,
+        "interval": 0.765,
+        "range": 106,
+        "pulseDamage": 5,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "gearArmor": 0,
+        "guardArmor": 1,
+        "armor": 1,
+        "regen": 0,
+        "magnet": 152
+      },
+      "consumables": {
+        "potionCount": 2,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 0,
+        "potionHealing": 0
+      },
+      "equipment": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth"
+        ],
+        "equippedArmor": "cloth",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 0,
+        "seenLootCount": 0
+      }
+    },
+    "afterNativePickup": {
+      "weaponId": "qingfeng",
+      "armorId": "cloth",
+      "stats": {
+        "weaponDamage": 2,
+        "baseInterval": 0.9,
+        "damage": 4,
+        "interval": 0.765,
+        "range": 106,
+        "pulseDamage": 5,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "gearArmor": 0,
+        "guardArmor": 1,
+        "armor": 1,
+        "regen": 0,
+        "magnet": 152
+      },
+      "consumables": {
+        "potionCount": 3,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 1,
+        "potionHealing": 0
+      },
+      "equipment": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth"
+        ],
+        "equippedArmor": "cloth",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 0,
+        "seenLootCount": 0
+      }
+    },
+    "naturallyHurt": {
+      "weaponId": "qingfeng",
+      "armorId": "cloth",
+      "stats": {
+        "weaponDamage": 2,
+        "baseInterval": 0.9,
+        "damage": 4,
+        "interval": 0.765,
+        "range": 106,
+        "pulseDamage": 5,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "gearArmor": 0,
+        "guardArmor": 1,
+        "armor": 1,
+        "regen": 0,
+        "magnet": 152
+      },
+      "consumables": {
+        "potionCount": 3,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 1,
+        "potionHealing": 0
+      },
+      "equipment": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth"
+        ],
+        "equippedArmor": "cloth",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 0,
+        "seenLootCount": 0
+      }
+    },
+    "actualVictory": {
+      "weaponId": "qingfeng",
+      "armorId": "cloth",
+      "stats": {
+        "weaponDamage": 2,
+        "baseInterval": 0.9,
+        "damage": 4,
+        "interval": 0.765,
+        "range": 106,
+        "pulseDamage": 5,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "gearArmor": 0,
+        "guardArmor": 1,
+        "armor": 1,
+        "regen": 0,
+        "magnet": 152
+      },
+      "consumables": {
+        "potionCount": 2,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 1.5168333333333244,
+        "potionCooldownMax": 8,
+        "potionsUsed": 1,
+        "potionsPickedUp": 1,
+        "potionHealing": 22
+      },
+      "equipment": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth",
+          "bamboo"
+        ],
+        "equippedArmor": "cloth",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 1,
+        "seenLootCount": 2
+      }
+    },
+    "newRun": {
+      "weaponId": "qingfeng",
+      "armorId": "bamboo",
+      "stats": {
+        "weaponDamage": 2,
+        "baseInterval": 0.9,
+        "damage": 4,
+        "interval": 0.765,
+        "range": 106,
+        "pulseDamage": 5,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "gearArmor": 1,
+        "guardArmor": 1,
+        "armor": 2,
+        "regen": 0,
+        "magnet": 152
+      },
+      "consumables": {
+        "potionCount": 2,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 0,
+        "potionHealing": 0
+      },
+      "equipment": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth",
+          "bamboo"
+        ],
+        "equippedArmor": "bamboo",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 2,
+        "seenLootCount": 2
+      }
+    },
+    "reopened": {
+      "weaponId": "qingfeng",
+      "armorId": "bamboo",
+      "stats": {
+        "weaponDamage": 2,
+        "baseInterval": 0.9,
+        "damage": 4,
+        "interval": 0.765,
+        "range": 106,
+        "pulseDamage": 5,
+        "pulseRadius": 188,
+        "pulseInterval": 8,
+        "gearArmor": 1,
+        "guardArmor": 1,
+        "armor": 2,
+        "regen": 0,
+        "magnet": 152
+      },
+      "consumables": {
+        "potionCount": 2,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 0,
+        "potionHealing": 0
+      },
+      "equipment": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth",
+          "bamboo"
+        ],
+        "equippedArmor": "bamboo",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "loaded",
+        "revision": 0,
+        "seenLootCount": 4
+      }
+    }
+  },
+  "actualPotionUse": {
+    "healed": 22,
+    "before": {
+      "player": {
+        "x": 569.2371783868645,
+        "y": 1130.812193000224,
+        "r": 15,
+        "hp": 96,
+        "maxHp": 118,
+        "level": 7,
+        "xp": 0,
+        "nextXp": 95,
+        "dirX": -0.9947947943143568,
+        "dirY": 0.10189856331203252,
+        "moving": true,
+        "attackT": 0.33329999999999926,
+        "attackPhase": "sweep",
+        "attackDirX": -0.9947947943143568,
+        "attackDirY": 0.10189856331203252,
+        "attackId": 25,
+        "attackCooldown": 0.4317000000000001,
+        "pulseT": 0,
+        "pulseCooldown": 2.450199999999978,
+        "invuln": 0,
+        "hurtT": 0,
+        "speed": 206.8,
+        "walkT": 9.416300000000096
+      },
+      "consumables": {
+        "potionCount": 3,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 1,
+        "potionHealing": 0
+      }
+    },
+    "after": {
+      "player": {
+        "x": 569.2371783868645,
+        "y": 1130.812193000224,
+        "r": 15,
+        "hp": 118,
+        "maxHp": 118,
+        "level": 7,
+        "xp": 0,
+        "nextXp": 95,
+        "dirX": -0.9947947943143568,
+        "dirY": 0.10189856331203252,
+        "moving": false,
+        "attackT": 0.5334000000000014,
+        "attackPhase": "recover",
+        "attackDirX": -0.9947947943143568,
+        "attackDirY": 0.10189856331203252,
+        "attackId": 25,
+        "attackCooldown": 0.23159999999999795,
+        "pulseT": 0,
+        "pulseCooldown": 2.2500999999999762,
+        "invuln": 0,
+        "hurtT": 0,
+        "speed": 206.8,
+        "walkT": 9.416300000000096
+      },
+      "consumables": {
+        "potionCount": 2,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 7.899899999999997,
+        "potionCooldownMax": 8,
+        "potionsUsed": 1,
+        "potionsPickedUp": 1,
+        "potionHealing": 22
+      }
+    }
+  },
+  "selectionDoesNotChangeCurrentMechanics": true,
+  "actualTouchActions": [
+    {
+      "wall": 0,
+      "selector": "#potion",
+      "reason": "full-health-potion-is-not-consumed",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 0.6833000000000001,
+      "afterTime": 0.7333000000000002,
+      "beforeAttackId": 1,
+      "afterAttackId": 1,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 0,
+      "selector": "#pause",
+      "reason": "pause-before-potion-invalid-key-check",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 2.9997999999999942,
+      "afterTime": 3.049799999999994,
+      "beforeAttackId": 4,
+      "afterAttackId": 4,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 0,
+      "selector": "#resume",
+      "reason": "resume-after-paused-item-check",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 3.049799999999994,
+      "afterTime": 3.049799999999994,
+      "beforeAttackId": 4,
+      "afterAttackId": 4,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 0.780521228996804,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 3.888800000005952,
+      "afterTime": 3.9388000000059518,
+      "beforeAttackId": 5,
+      "afterAttackId": 5,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 0.780521228996804,
+      "selector": "#pulse",
+      "reason": "existing-skill-in-real-recovery",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 3.955600000005951,
+      "afterTime": 4.105500000005952,
+      "beforeAttackId": 5,
+      "afterAttackId": 6,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 1.2227656979957828,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 4.322200000005954,
+      "afterTime": 4.372200000005955,
+      "beforeAttackId": 6,
+      "afterAttackId": 6,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 1.5080946730013238,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 4.572200000005957,
+      "afterTime": 4.622200000005957,
+      "beforeAttackId": 6,
+      "afterAttackId": 6,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 4.201754217996495,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 7.272100000005985,
+      "afterTime": 7.322100000005986,
+      "beforeAttackId": 9,
+      "afterAttackId": 9,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 4.484710693999659,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 7.57210000000599,
+      "afterTime": 7.62200000000599,
+      "beforeAttackId": 9,
+      "afterAttackId": 9,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 4.757156213003327,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 7.838700000005993,
+      "afterTime": 7.872000000005992,
+      "beforeAttackId": 9,
+      "afterAttackId": 9,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 8.032461994996993,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 11.105200000006127,
+      "afterTime": 11.155300000006129,
+      "beforeAttackId": 13,
+      "afterAttackId": 14,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 8.32595506600046,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 11.405200000006138,
+      "afterTime": 11.45520000000614,
+      "beforeAttackId": 14,
+      "afterAttackId": 14,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 8.59551887899579,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 11.67190000000615,
+      "afterTime": 11.721900000006153,
+      "beforeAttackId": 14,
+      "afterAttackId": 14,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 8.84868200100027,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 11.921900000006161,
+      "afterTime": 11.971900000006164,
+      "beforeAttackId": 15,
+      "afterAttackId": 15,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 11.630202186992392,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 14.688400000006286,
+      "afterTime": 14.755100000006289,
+      "beforeAttackId": 18,
+      "afterAttackId": 18,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 11.630202186992392,
+      "selector": "#pulse",
+      "reason": "existing-skill-in-real-recovery",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 14.78850000000629,
+      "afterTime": 14.855200000006292,
+      "beforeAttackId": 18,
+      "afterAttackId": 18,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 11.885850063001271,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 14.971700000006296,
+      "afterTime": 15.055100000006302,
+      "beforeAttackId": 18,
+      "afterAttackId": 18,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 12.154763066995656,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 15.23840000000631,
+      "afterTime": 15.321800000006313,
+      "beforeAttackId": 18,
+      "afterAttackId": 18,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 15.43710454799293,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 18.50500000000624,
+      "afterTime": 18.571600000006246,
+      "beforeAttackId": 23,
+      "afterAttackId": 23,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 15.751715769001748,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 18.821600000006246,
+      "afterTime": 18.871600000006246,
+      "beforeAttackId": 23,
+      "afterAttackId": 23,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 16.036046259003342,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 19.121600000006243,
+      "afterTime": 19.171600000006244,
+      "beforeAttackId": 23,
+      "afterAttackId": 23,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 16.328806771998643,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 19.388200000006243,
+      "afterTime": 19.43830000000624,
+      "beforeAttackId": 24,
+      "afterAttackId": 24,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 0,
+      "selector": "#potion",
+      "reason": "use-earned-bottle-after-real-damage",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 20.421600000006222,
+      "afterTime": 20.488200000006216,
+      "beforeAttackId": 25,
+      "afterAttackId": 25,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 0.1,
+      "selector": "#potion",
+      "reason": "cooldown-repress-does-not-consume",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 20.7715000000062,
+      "afterTime": 20.854900000006197,
+      "beforeAttackId": 25,
+      "afterAttackId": 26,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 19.049530778996996,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 22.121500000006147,
+      "afterTime": 22.171500000006148,
+      "beforeAttackId": 27,
+      "afterAttackId": 27,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 19.371977378992597,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 22.45480000000614,
+      "afterTime": 22.504800000006142,
+      "beforeAttackId": 27,
+      "afterAttackId": 27,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 19.64749631099403,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 22.721500000006138,
+      "afterTime": 22.77150000000614,
+      "beforeAttackId": 27,
+      "afterAttackId": 27,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 22.833995203996892,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 25.904700000006066,
+      "afterTime": 25.954700000006063,
+      "beforeAttackId": 31,
+      "afterAttackId": 32,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 23.005121848997078,
+      "selector": "#pulse",
+      "reason": "existing-skill-in-real-recovery",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 26.07140000000606,
+      "afterTime": 26.13800000000606,
+      "beforeAttackId": 32,
+      "afterAttackId": 32,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 23.17279613399296,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 26.271300000006057,
+      "afterTime": 26.33800000000606,
+      "beforeAttackId": 32,
+      "afterAttackId": 32,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 23.478162847997737,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 26.57140000000606,
+      "afterTime": 26.654700000006056,
+      "beforeAttackId": 32,
+      "afterAttackId": 32,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 6.601019006993738,
+      "selector": "#equipment-open-result",
+      "reason": "open-real-armor-library",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 26.95466666667272,
+      "afterTime": 26.95466666667272,
+      "beforeAttackId": 33,
+      "afterAttackId": 33,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 6.601019006993738,
+      "selector": "#equipment-tab-armor",
+      "reason": "switch-to-armor-comparison",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 26.95466666667272,
+      "afterTime": 26.95466666667272,
+      "beforeAttackId": 33,
+      "afterAttackId": 33,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 6.601019006993738,
+      "selector": "button[data-equip-armor=\"bamboo\"]",
+      "reason": "select-bamboo-for-next-run",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 26.95466666667272,
+      "afterTime": 26.95466666667272,
+      "beforeAttackId": 33,
+      "afterAttackId": 33,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 7.962482774993987,
+      "reason": "carry-bamboo-into-next-run-native-pan",
+      "nativeUISwipe": true,
+      "UIOnly": true,
+      "noScrollTopAssignment": true,
+      "selector": "#equipment-panel",
+      "from": [
+        195.0,
+        557.0400000000001
+      ],
+      "to": [
+        195.0,
+        211.0
+      ],
+      "scrollTopBefore": 0,
+      "scrollTopAfter": 290
+    },
+    {
+      "wall": 7.962482774993987,
+      "selector": "#equipment-start",
+      "reason": "carry-bamboo-into-next-run",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 26.95466666667272,
+      "afterTime": 0.016700000000000728,
+      "beforeAttackId": 33,
+      "afterAttackId": 0,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 12.49684078899736,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 3.7498999999999967,
+      "afterTime": 3.7998999999999965,
+      "beforeAttackId": 4,
+      "afterAttackId": 5,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 12.624576071000774,
+      "selector": "#pulse",
+      "reason": "existing-skill-in-real-recovery",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 3.8830999999999936,
+      "afterTime": 3.9331999999999923,
+      "beforeAttackId": 5,
+      "afterAttackId": 5,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 12.77880021299643,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 4.066499999999995,
+      "afterTime": 4.116499999999994,
+      "beforeAttackId": 5,
+      "afterAttackId": 5,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 13.04432422100217,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 4.3164999999999925,
+      "afterTime": 4.366499999999991,
+      "beforeAttackId": 5,
+      "afterAttackId": 5,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 13.298338363994844,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 4.56639999999999,
+      "afterTime": 4.616499999999988,
+      "beforeAttackId": 6,
+      "afterAttackId": 6,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 16.082737200995325,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 7.349699999999971,
+      "afterTime": 7.399699999999971,
+      "beforeAttackId": 9,
+      "afterAttackId": 9,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 16.388733252999373,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 7.64969999999997,
+      "afterTime": 7.69969999999997,
+      "beforeAttackId": 9,
+      "afterAttackId": 9,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 16.678397159994347,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 7.932999999999971,
+      "afterTime": 7.98299999999997,
+      "beforeAttackId": 9,
+      "afterAttackId": 9,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 19.97890871699201,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 11.232800000000118,
+      "afterTime": 11.28280000000012,
+      "beforeAttackId": 14,
+      "afterAttackId": 14,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 20.317594123989693,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 11.582900000000132,
+      "afterTime": 11.632800000000135,
+      "beforeAttackId": 14,
+      "afterAttackId": 14,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 20.593648701993516,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 11.849500000000141,
+      "afterTime": 11.899500000000144,
+      "beforeAttackId": 14,
+      "afterAttackId": 15,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 23.433158902000287,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 14.699400000000264,
+      "afterTime": 14.749400000000266,
+      "beforeAttackId": 18,
+      "afterAttackId": 18,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 23.433158902000287,
+      "selector": "#pulse",
+      "reason": "existing-skill-in-real-recovery",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 14.832700000000266,
+      "afterTime": 14.882700000000266,
+      "beforeAttackId": 18,
+      "afterAttackId": 18,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 23.7317708269984,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 15.049400000000277,
+      "afterTime": 15.09940000000028,
+      "beforeAttackId": 18,
+      "afterAttackId": 18,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 24.04753297100251,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 15.316100000000286,
+      "afterTime": 15.36600000000029,
+      "beforeAttackId": 18,
+      "afterAttackId": 18,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 27.2760434380034,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": true,
+      "beforeTime": 18.53260000000024,
+      "afterTime": 18.582600000000237,
+      "beforeAttackId": 23,
+      "afterAttackId": 23,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 27.61317114699341,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 18.865900000000224,
+      "afterTime": 18.91590000000022,
+      "beforeAttackId": 23,
+      "afterAttackId": 23,
+      "afterSnapshotAvailable": true
+    },
+    {
+      "wall": 27.925440060993424,
+      "selector": "#attack",
+      "reason": "native-recovery-counter",
+      "nativeTouch": true,
+      "joystickHeld": false,
+      "beforeTime": 19.182600000000203,
+      "afterTime": 19.2325000000002,
+      "beforeAttackId": 23,
+      "afterAttackId": 23,
+      "afterSnapshotAvailable": true
+    }
+  ],
+  "reopenActions": [],
+  "runtimeNetworkValidation": {
+    "count": 33,
+    "allHTTP200SizeSHAMatched": true
+  },
+  "armorRenderValidation": {
+    "rows": 1793,
+    "matchedRunArmorRows": 1793,
+    "clothRows": 520,
+    "bambooRows": 1273,
+    "poseCount": 28,
+    "armorCaches": 28,
+    "footDriftWorldMax": 0,
+    "localToWorldRotationLengthErrorMax": 1.7763568394002505e-13,
+    "bodyBeforeSwordEveryRow": true,
+    "fallbacks": 0,
+    "originalSwordMetalRemoved": true
+  },
+  "potionValidation": {
+    "mainFilmUseEffectFrames": 41,
+    "eventActualHealingValues": [
+      22
+    ],
+    "actualHealed": 22,
+    "countBefore": 3,
+    "countAfter": 2,
+    "cooldownAfter": 7.899899999999997,
+    "physicalPickup2To3": true,
+    "fullHealthAndCooldownRepressDoNotConsume": true,
+    "pauseEKeyDoesNotConsume": true,
+    "perRunConsumablesNotSaved": true
+  },
+  "video": {
+    "gameplayStartOffset": 22.282999999999998,
+    "gameplayEndOffset": 52.283,
+    "dataWindowSeconds": 30.0,
+    "movieStartPerformanceNow": 22346.19999998808,
+    "clockMappingUncertaintySeconds": 0.000316281002596952,
+    "originalSpeed": true,
+    "noTimeScaleChanges": true,
+    "separateActualAudioAvailable": true,
+    "processReopenIsSeparateTest": true,
+    "hostEstimatedGameplayStartOffset": 22.383881026005838,
+    "pageTimeWindowCalibratedToEncodedMarker": true
+  },
+  "preludeCapture": {
+    "startPerformanceNow": 2292.5,
+    "endPerformanceNow": 5029.699999988079,
+    "scope": "Same actual raw take/audio before the primary film. Actual native pickup and natural damage; full-health/pause refusals. Not spliced into main continuous film."
+  },
+  "audio": {
+    "available": true,
+    "mime": "audio/webm;codecs=opus",
+    "bytes": 403701,
+    "SHA256": "17ef6627fd7d36c720d32186bdc0af257d1e562993105171543f701821269b8d",
+    "originalSpeed": true,
+    "generatedOffline": false
+  },
+  "persistence": "Same-browser localStorage equipment only. Consumables reset every run; no account or cross-device save.",
+  "evidenceFiles": {
+    "fullReport": "public-native-session.json",
+    "validation": "public-validation.json",
+    "movie": "items-touch-30s.mp4",
+    "pickupMovie": "pickup-touch.mp4",
+    "videoMetadata": "video-info.json",
+    "AVSync": "av-sync.json",
+    "browserReopen": "reopened-bamboo.png",
+    "lastDirectOpen": "public-final-open.json"
+  },
+  "publishedMainDurationSeconds": 30.0,
+  "publishedPreludeDurationSeconds": 2.737,
+  "audioSynchronization": {
+    "method": "Detect actual encoded magenta bar and capture-only tone, anchor both encoded stream starts to the same page performance marker, then align/crop to the exact sampled page-time window",
+    "videoMarkerPTS": 2.04,
+    "audioMarkerPTS": 0.03375,
+    "matchingVideoFrames": 4,
+    "videoFPS": 25.0,
+    "encodedFrameDurationSeconds": 0.04,
+    "audioSampleRateForAnalysis": 48000,
+    "markerPeak": 0.4286789298057556,
+    "pageSecondsFromMarkerToMovieStart": 20.243,
+    "calibratedVideoTrimStartSeconds": 22.282999999999998,
+    "calibratedAudioTrimStartSeconds": 20.27675,
+    "hostEstimatedVideoTrimStartSeconds": 22.383881026005838,
+    "videoStartCorrectionSeconds": -0.10088102600584037,
+    "performanceClockAudioTrimSeconds": 20.26559999999404,
+    "differenceFromPerformanceEstimateSeconds": 0.01115000000595856,
+    "maximumQuantizationUncertaintySeconds": 0.04,
+    "gameAudioRMSAfterMarkerRemoved": 0.0062191476209050335,
+    "calibrationExcludedFromDeliveredTake": true,
+    "deliveredTakeSeconds": 30.0,
+    "captureOnlyMarkerNotGameSound": true,
+    "actualGameAudioNotSynthesizedOffline": true,
+    "originalSpeed": true,
+    "physicalIPhone": false
+  },
+  "audioCaptureScope": "Original encoded packet timestamp gaps preserved and missing intervals filled with silence; marker quantization is not an absolute whole-film acoustic sync guarantee."
+}

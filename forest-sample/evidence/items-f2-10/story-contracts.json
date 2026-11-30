@@ -1,0 +1,351 @@
+{
+  "scope": "F2.10 independent two-loadout complete story smoke. Starting armour/weapon selected by the authored constructor catalogue, not a claim of earned ownership. CPU only; both runs use normal constructor/setObstacles/step/attack/pulse/choose/read APIs. No HP, enemy, clock or position edits; not browser or physical-device evidence.",
+  "physicalIPhone": false,
+  "source": {
+    "simulationSHA256": "495adffab9d64d807e4ab977debdfa74876e82334fef165778fd4f71debdd658",
+    "mainSHA256": "a7dbe26d0d63aeb82269c4c17f9c0f3b0a3f370ffafc6aa114f43a021ba74a6b"
+  },
+  "obstacles": [
+    {
+      "x": 430,
+      "y": 480,
+      "r": 23
+    },
+    {
+      "x": 800,
+      "y": 470,
+      "r": 23
+    },
+    {
+      "x": 1240,
+      "y": 460,
+      "r": 23
+    },
+    {
+      "x": 1120,
+      "y": 680,
+      "r": 23
+    },
+    {
+      "x": 465,
+      "y": 800,
+      "r": 23
+    },
+    {
+      "x": 1055,
+      "y": 1000,
+      "r": 23
+    },
+    {
+      "x": 520,
+      "y": 1195,
+      "r": 23
+    },
+    {
+      "x": 1130,
+      "y": 1380,
+      "r": 23
+    },
+    {
+      "x": 265,
+      "y": 1355,
+      "r": 23
+    },
+    {
+      "x": 275,
+      "y": 390,
+      "r": 23
+    },
+    {
+      "x": 1395,
+      "y": 1080,
+      "r": 23
+    },
+    {
+      "x": 1385,
+      "y": 740,
+      "r": 23
+    },
+    {
+      "x": 631,
+      "y": 778,
+      "r": 20
+    },
+    {
+      "x": 950,
+      "y": 500,
+      "r": 18
+    },
+    {
+      "x": 357,
+      "y": 1030,
+      "r": 21
+    },
+    {
+      "x": 1095,
+      "y": 1210,
+      "r": 17
+    },
+    {
+      "x": 865,
+      "y": 1190,
+      "r": 17
+    },
+    {
+      "x": 1245,
+      "y": 560,
+      "r": 17
+    },
+    {
+      "x": 1050,
+      "y": 275,
+      "r": 21
+    },
+    {
+      "x": 1480,
+      "y": 80,
+      "r": 200
+    }
+  ],
+  "checks": [
+    {
+      "name": "normal story completes with qingfeng",
+      "passed": true,
+      "wallMs": 134.08675100000002,
+      "weaponId": "qingfeng",
+      "armorId": "cloth",
+      "consumables": {
+        "potionCount": 3,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 1,
+        "potionHealing": 0
+      },
+      "seed": 15734582,
+      "time": 167.1166666666918,
+      "hp": 100,
+      "kills": 117,
+      "level": 8,
+      "eliteAt": 65.01666666666426,
+      "eliteDefeatedAt": 74.18333333333041,
+      "guardianAt": 150.0000000000115,
+      "chestOpened": true,
+      "loot": [
+        {
+          "id": "xuantie",
+          "itemId": "xuantie",
+          "category": "weapon",
+          "dropId": "story:15734582:elite:282:xuantie",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 282,
+          "obtainedAt": 74.16666666666374
+        },
+        {
+          "id": "bamboo",
+          "itemId": "bamboo",
+          "category": "armor",
+          "dropId": "story:15734582:elite:282:bamboo",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 282,
+          "obtainedAt": 74.16666666666374
+        }
+      ],
+      "stageIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "choices": [
+        {
+          "time": 9.450000000000049,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 24.38333333333323,
+          "id": "renew",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 39.49999999999904,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 60.14999999999787,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 74.73333333333038,
+          "id": "wind",
+          "source": "chest",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 87.06666666666301,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 112.21666666666158,
+          "id": "renew",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 136.70000000000093,
+          "id": "quick",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        }
+      ],
+      "foot": {
+        "samples": 10027,
+        "minRootClearance": 0.23975977541955018,
+        "maxEnemies": 9
+      }
+    },
+    {
+      "name": "normal story completes with xuantie",
+      "passed": true,
+      "wallMs": 97.49254500000004,
+      "weaponId": "xuantie",
+      "armorId": "bamboo",
+      "consumables": {
+        "potionCount": 3,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 1,
+        "potionHealing": 0
+      },
+      "seed": 15734582,
+      "time": 167.1166666666918,
+      "hp": 96.2125000000059,
+      "kills": 124,
+      "level": 8,
+      "eliteAt": 65.01666666666426,
+      "eliteDefeatedAt": 74.3333333333304,
+      "guardianAt": 150.0000000000115,
+      "chestOpened": true,
+      "loot": [
+        {
+          "id": "xuantie",
+          "itemId": "xuantie",
+          "category": "weapon",
+          "dropId": "story:15734582:elite:279:xuantie",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 279,
+          "obtainedAt": 74.3333333333304
+        },
+        {
+          "id": "bamboo",
+          "itemId": "bamboo",
+          "category": "armor",
+          "dropId": "story:15734582:elite:279:bamboo",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 279,
+          "obtainedAt": 74.3333333333304
+        }
+      ],
+      "stageIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "choices": [
+        {
+          "time": 9.450000000000049,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 24.38333333333323,
+          "id": "renew",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 38.01666666666579,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 54.316666666664865,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 74.68333333333038,
+          "id": "wind",
+          "source": "chest",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 75.91666666666364,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 107.38333333332852,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 127.59999999999404,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        }
+      ],
+      "foot": {
+        "samples": 10027,
+        "minRootClearance": 0.1503251756849764,
+        "maxEnemies": 10
+      }
+    }
+  ],
+  "sourceUnchanged": true,
+  "passed": 2,
+  "failed": 0
+}
