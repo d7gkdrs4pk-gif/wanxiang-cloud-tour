@@ -2,6 +2,12 @@
 // ground/foot coordinates. Call step with real elapsed seconds; menus pause it.
 const WORLD = 1536, PLAYER_R = 15, ATTACK_HIT = .22, ATTACK_END = .56;
 const MELEE_STAGGER = .14, MELEE_KNOCK_TIME = .05, HIT_REACTION = .16;
+const UPGRADE_IDS = ['power', 'quick', 'guard', 'renew', 'vitality', 'flow'];
+export const RELICS = Object.freeze([
+  Object.freeze({ id: 'wind', title: '回风剑穗', category: 'relic', kind: 'sword', description: '每第三次有效普攻，本剑伤害加2；空挥不计数' }),
+  Object.freeze({ id: 'frost', title: '霜息玉', category: 'relic', kind: 'frost', description: '普攻命中使清霜破当前冷却减少0.45秒；每剑一次' }),
+  Object.freeze({ id: 'wood', title: '青木护符', category: 'relic', kind: 'shield', description: '立得12点护盾，此后每10秒补满至12点；不叠加' })
+]);
 const GUARDIAN_TRIAL_PRESET = Object.freeze(['power', 'power', 'quick', 'guard', 'vitality', 'flow']);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const finite = (v, fallback = 0) => Number.isFinite(v) ? v : fallback;
@@ -35,6 +41,7 @@ export class ForestRun {
   constructor(options = {}) {
     this.seed = ((typeof options === 'number' ? options : options.seed) ?? 0xF01736) >>> 0;
     this.mode = options.mode === 'guardian-trial' ? 'guardian-trial' : 'story';
+    this.trialRelicChoice = this.mode === 'guardian-trial' && options.trialRelicChoice === true;
     this.width = this.height = WORLD;
     this.obstacles = [];
     this.restart();
@@ -56,6 +63,11 @@ export class ForestRun {
     this.stageHistory = [{ id: STAGES[0].id, time: 0 }];
     this.chestOpened = false; this.levelChoices = []; this.upgradeTitle = '';
     this.trialPreset = [];
+    this._upgradeCounts = Object.fromEntries(UPGRADE_IDS.map(id => [id, 0]));
+    this.relic = null; this._pendingUpgrades = [];
+    this.relicState = { effectiveMelee: 0, windStrikes: 0, windProcs: 0,
+      frostProcs: 0, frostSecondsSaved: 0, shieldRefreshes: 0, shieldAbsorbed: 0,
+      shield: 0, shieldCooldown: 0 };
     this.upgradeSource = null; this.result = null; this._spawnIn = 1.7;
     this.stats = { damage: 2, interval: 1.05, range: 106, pulseDamage: 3,
       pulseRadius: 188, pulseInterval: 8, armor: 0, regen: 0, magnet: 124 };
@@ -68,7 +80,7 @@ export class ForestRun {
     this.effects = []; this.numbers = [];
     this.notice = { text: '左侧拖动走位，靠近敌人自动出剑', t: 0, duration: 6 };
     this._pushOut(this.player);
-    if (this.mode === 'guardian-trial') this._setupGuardianTrial();
+    if (this.mode === 'guardian-trial') { this._setupGuardianTrial(); if (this.trialRelicChoice) this._openUpgrade('relic-trial'); }
     return this._ui();
   }
 
@@ -234,12 +246,32 @@ export class ForestRun {
 
   _hitMelee() {
     const p = this.player;
-    for (const e of this.enemies) {
-      if (e.dead) continue;
+    const targets = this.enemies.filter(e => {
+      if (e.dead) return false;
       const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy);
-      if (d > this.stats.range + e.r) continue;
-      if (d > e.r + p.r && (dx * p.attackDirX + dy * p.attackDirY) / d < Math.cos(.98)) continue;
-      this._damageEnemy(e, this.stats.damage, p.attackDirX, p.attackDirY, 'melee', p.attackId);
+      return d <= this.stats.range + e.r && (d <= e.r + p.r ||
+        (dx * p.attackDirX + dy * p.attackDirY) / d >= Math.cos(.98));
+    });
+    if (!targets.length) return;
+    const r = this.relicState; r.effectiveMelee++;
+    let bonus = 0;
+    if (this.relic?.id === 'wind') {
+      r.windStrikes++;
+      if (r.windStrikes === 3) {
+        r.windStrikes = 0; r.windProcs++; bonus = 2;
+        this._effect('relic-wind', p.x, p.y, this.stats.range, .35,
+          { attackId: p.attackId, bonus, dirX: p.attackDirX, dirY: p.attackDirY });
+      }
+    }
+    if (this.relic?.id === 'frost' && p.pulseCooldown > 0) {
+      const amount = Math.min(.45, p.pulseCooldown);
+      p.pulseCooldown -= amount; r.frostProcs++; r.frostSecondsSaved += amount;
+      this._effect('relic-frost', p.x, p.y, 28, .4,
+        { attackId: p.attackId, amount, dirX: p.attackDirX, dirY: p.attackDirY });
+    }
+    // One simulation hit per eligible target: no second reward/damage callback.
+    for (const e of targets) {
+      this._damageEnemy(e, this.stats.damage + bonus, p.attackDirX, p.attackDirY, 'melee', p.attackId);
       if (this.phase !== 'play') break;
     }
   }
@@ -315,9 +347,16 @@ export class ForestRun {
   _damagePlayer(amount, fromX, fromY) {
     const p = this.player;
     if (this.phase !== 'play' || p.invuln > 0) return false;
-    const damage = Math.max(1, amount - this.stats.armor);
+    const incoming = Math.max(1, amount - this.stats.armor), r = this.relicState;
+    const absorbed = this.relic?.id === 'wood' ? Math.min(incoming, r.shield) : 0;
+    if (absorbed > 0) {
+      r.shield -= absorbed; r.shieldAbsorbed += absorbed;
+      this._effect('relic-break', p.x, p.y, 25, .45,
+        { absorbed, remaining: r.shield, reason: 'damage' });
+    }
+    const damage = incoming - absorbed;
     p.hp = Math.max(0, p.hp - damage); p.invuln = .85; p.hurtT = .25;
-    this._number(p.x, p.y - 32, '-' + damage, '#ffb4a5');
+    if (damage > 0) this._number(p.x, p.y - 32, '-' + damage, '#ffb4a5');
     const dx = p.x - fromX, dy = p.y - fromY, d = Math.hypot(dx, dy) || 1;
     this._move(p, dx / d * 20, dy / d * 20);
     if (p.hp <= 0) this._finish('lost');
@@ -554,23 +593,40 @@ export class ForestRun {
   }
 
   _choices() {
+    const p = this.player, s = this.stats, fmt = n => String(Number(n.toFixed(2)));
+    const heal = (n, max = p.maxHp) => fmt(Math.min(n, max - p.hp));
     const options = [
-      { id: 'power', title: '锋芒', description: '近战与灵息伤害各加1', kind: 'damage' },
-      { id: 'quick', title: '疾刃', description: '出剑间隔缩短15%', kind: 'attack_speed' },
-      { id: 'guard', title: '护身', description: '受到伤害减少1，恢复16生命', kind: 'armor' },
-      { id: 'renew', title: '生息', description: '恢复32生命，并持续缓慢恢复', kind: 'recovery' },
-      { id: 'vitality', title: '壮心', description: '生命上限加18，恢复30生命', kind: 'health' },
-      { id: 'flow', title: '轻步', description: '移速加10%，拾取范围加28', kind: 'movement' }
-    ].filter(o => !(o.id === 'quick' && this.stats.interval <= .63) &&
-      !(o.id === 'guard' && this.stats.armor >= 5) && !(o.id === 'renew' && this.stats.regen >= 1.8));
+      { id: 'power', title: '锋芒', kind: 'damage', description: `近战 ${s.damage}→${s.damage + 1} · 清霜破 ${s.pulseDamage}→${s.pulseDamage + 1}`,
+        preview: { damage: { before: s.damage, after: s.damage + 1 }, pulseDamage: { before: s.pulseDamage, after: s.pulseDamage + 1 } } },
+      { id: 'quick', title: '疾刃', kind: 'attack_speed', maxRank: 4, description: `出剑间隔 ${fmt(s.interval)}→${fmt(Math.max(.62, s.interval * .85))}秒 · 最低0.62秒`,
+        preview: { interval: { before: s.interval, after: Math.max(.62, s.interval * .85) } } },
+      { id: 'guard', title: '护身', kind: 'armor', maxRank: 5, description: `减伤 ${s.armor}→${Math.min(5, s.armor + 1)} · 本次回血 ${heal(16)} · 减伤上限5`,
+        preview: { armor: { before: s.armor, after: Math.min(5, s.armor + 1) } } },
+      { id: 'renew', title: '生息', kind: 'recovery', maxRank: 4, description: `每秒恢复 ${fmt(s.regen)}→${fmt(Math.min(1.8, s.regen + .55))} · 本次回血 ${heal(32)}`,
+        preview: { regen: { before: s.regen, after: Math.min(1.8, s.regen + .55) } } },
+      { id: 'vitality', title: '壮心', kind: 'health', description: `生命上限 ${p.maxHp}→${p.maxHp + 18} · 本次回血 ${heal(30, p.maxHp + 18)}`,
+        preview: { maxHp: { before: p.maxHp, after: p.maxHp + 18 } } },
+      { id: 'flow', title: '轻步', kind: 'movement', description: `${p.speed >= 270 ? '移速已达270上限' : `移速 ${fmt(p.speed)}→${fmt(Math.min(270, p.speed * 1.1))}`} · 拾取 ${s.magnet}→${s.magnet + 28}`,
+        preview: { speed: { before: p.speed, after: Math.min(270, p.speed * 1.1) }, magnet: { before: s.magnet, after: s.magnet + 28 } } }
+    ].filter(o => !(o.id === 'quick' && s.interval <= .62000001) &&
+      !(o.id === 'guard' && s.armor >= 5) && !(o.id === 'renew' && s.regen >= 1.8));
+    for (const o of options) Object.assign(o, { category: 'upgrade', count: this._upgradeCounts[o.id],
+      rank: this._upgradeCounts[o.id] + 1, maxRank: o.maxRank ?? null });
     for (let i = options.length - 1; i > 0; i--) { const j = Math.floor(this._random() * (i + 1)); [options[i], options[j]] = [options[j], options[i]]; }
     return options.slice(0, 3);
   }
 
   _openUpgrade(source) {
+    const relic = source === 'chest' || source === 'relic-trial';
+    if (relic && this.relic) return false;
+    if (this.phase === 'upgrade') {
+      if (!relic || !this._pendingUpgrades.some(s => s === 'chest' || s === 'relic-trial')) this._pendingUpgrades.push(source);
+      return true;
+    }
     this.phase = 'upgrade'; this.upgradeSource = source;
-    this.upgradeTitle = source === 'chest' ? '林间宝箱' : '林间赐福';
-    this.levelChoices = this._choices(); this.player.moving = false;
+    this.upgradeTitle = relic ? '林间遗珍' : '林间赐福';
+    this.levelChoices = relic ? RELICS.map(r => ({ ...r, rank: 1, count: 0, maxRank: 1 })) : this._choices();
+    this.player.moving = false; return true;
   }
 
   _checkLevel() {
@@ -584,22 +640,37 @@ export class ForestRun {
 
   choose(id) {
     if (this.phase !== 'upgrade' || !this.levelChoices.some(c => c.id === id)) return false;
-    this._applyChoice(id);
+    const card = this.levelChoices.find(c => c.id === id);
+    if (card.category === 'relic') {
+      if (this.relic) return false;
+      const relic = RELICS.find(r => r.id === id); if (!relic) return false;
+      this.relic = { ...relic };
+      if (id === 'wood') {
+        this.relicState.shield = 12; this.relicState.shieldCooldown = 10;
+        this.relicState.shieldRefreshes++;
+        this._effect('relic-shield', this.player.x, this.player.y, 25, .5,
+          { gain: 12, shield: 12, reason: 'acquired' });
+      }
+    } else if (!this._applyChoice(id)) return false;
     const p = this.player;
     this.levelChoices = []; this.upgradeTitle = ''; this.upgradeSource = null;
     this.phase = 'play'; p.invuln = Math.max(p.invuln, .7);
-    this._checkLevel();
+    if (this._pendingUpgrades.length) this._openUpgrade(this._pendingUpgrades.shift());
+    if (this.phase === 'play') this._checkLevel();
     return true;
   }
 
   _applyChoice(id) {
     const p = this.player, s = this.stats;
+    if (!UPGRADE_IDS.includes(id)) return false;
+    this._upgradeCounts[id]++;
     if (id === 'power') { s.damage++; s.pulseDamage++; }
     if (id === 'quick') s.interval = Math.max(.62, s.interval * .85);
     if (id === 'guard') { s.armor = Math.min(5, s.armor + 1); this._heal(16); }
     if (id === 'renew') { s.regen = Math.min(1.8, s.regen + .55); this._heal(32); }
     if (id === 'vitality') { p.maxHp += 18; this._heal(30); }
     if (id === 'flow') { p.speed = Math.min(270, p.speed * 1.1); s.magnet += 28; }
+    return true;
   }
 
   _heal(amount) {
@@ -630,13 +701,25 @@ export class ForestRun {
   _finish(phase) {
     this.phase = phase; this.player.moving = false;
     this.levelChoices = []; this.upgradeTitle = ''; this.upgradeSource = null;
-    this.result = { mode: this.mode, trialPreset: [...this.trialPreset], time: this.time, kills: this.kills, level: this.player.level, chestOpened: this.chestOpened, chapterId: LEVEL_RULES.id, chapterTitle: this.chapter.title, eliteDefeated: this.eliteDefeated };
+    this.result = { mode: this.mode, trialPreset: [...this.trialPreset], time: this.time, kills: this.kills, level: this.player.level, chestOpened: this.chestOpened, build: this._buildSnapshot(), chapterId: LEVEL_RULES.id, chapterTitle: this.chapter.title, eliteDefeated: this.eliteDefeated };
     this.enemies = this.enemies.filter(e => !e.dead);
   }
 
   _tick(dt, input) {
     this.time += dt;
     const p = this.player;
+    if (this.relic?.id === 'wood') {
+      const r = this.relicState; r.shieldCooldown -= dt;
+      if (r.shieldCooldown <= 1e-9) {
+        r.shieldCooldown += 10;
+        const gain = 12 - r.shield; r.shield = 12;
+        if (gain > 0) {
+          r.shieldRefreshes++;
+          this._effect('relic-shield', p.x, p.y, 25, .5,
+            { gain, shield: r.shield, reason: 'refresh' });
+        }
+      }
+    }
     for (const e of this.effects) e.t += dt;
     this.effects = this.effects.filter(e => e.t < e.duration);
     for (const n of this.numbers) n.t += dt;
@@ -699,10 +782,19 @@ export class ForestRun {
     return this._ui();
   }
 
+  _buildSnapshot() {
+    const r = this.relicState;
+    return { upgradeCounts: { ...this._upgradeCounts }, activeRelic: this.relic ? { ...this.relic } : null,
+      counters: { effectiveMelee: r.effectiveMelee, windStrikes: r.windStrikes, windProcs: r.windProcs,
+        frostProcs: r.frostProcs, frostSecondsSaved: r.frostSecondsSaved,
+        shieldRefreshes: r.shieldRefreshes, shieldAbsorbed: r.shieldAbsorbed },
+      shield: { current: r.shield, max: 12 }, cooldown: { shield: r.shieldCooldown } };
+  }
+
   _ui() {
     const boss = this.enemies.find(e => !e.dead && (e.type === 'stag' || e.elite));
-    return { mode: this.mode, trialPreset: [...this.trialPreset],
-      trialConfig: this.mode === 'guardian-trial' ? { title: '首领试炼 · 固定修行', preset: [...this.trialPreset], startLevel: 7 } : null,
+    return { mode: this.mode, trialRelicChoice: this.trialRelicChoice, build: this._buildSnapshot(), trialPreset: [...this.trialPreset],
+      trialConfig: this.mode === 'guardian-trial' ? { title: '首领试炼 · 固定修行', preset: [...this.trialPreset], startLevel: 7, relicSelection: this.trialRelicChoice ? 'choose-one' : 'none' } : null,
       chapter: this.chapter, encounters: { ...this.encounters }, stageHistory: this.stageHistory.map(s => ({ ...s })), phase: this.phase, time: this.time, kills: this.kills, level: this.player.level,
       player: { ...this.player }, bossSpawned: this.bossSpawned,
       boss: boss ? { ...boss, isElite: boss.elite } : null,

@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#142c2a">
 <title>雾林试炼 · 第一关</title>
 <link rel="stylesheet" href="style.css?v=f1-3">
-<link rel="stylesheet" href="interface.css?v=f2-6">
-<link rel="preload" href="assets/fonts/ui-serif.woff2?v=f2-6" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="interface.css?v=f2-7">
+<link rel="preload" href="assets/fonts/ui-serif.woff2?v=f2-7" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <canvas id="scene" aria-label="雾林试炼可操作游戏场景"></canvas>
@@ -18,6 +18,7 @@
  </div>
  <div class="session-status"><div class="timer"><span id="clock">00:00</span><small id="kills">斩妖 0</small></div><button id="pause" class="icon-button" aria-label="暂停游戏"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg></button></div>
 </header>
+<div id="relic-state" hidden aria-live="off"></div>
 <div id="boss" hidden><div><b id="boss-name">古木灵鹿</b><small id="boss-role">林海守护者</small></div><div class="boss-track"><i id="boss-fill"></i></div></div>
 <div id="objective"><div class="stage-heading"><span id="stage-label">壹 · 入林初试</span><span id="stage-count">1 / 5</span></div><span id="objective-text">拾取灵光，熟悉剑招</span><div class="stage-track" aria-hidden="true"><i id="stage-fill"></i></div></div>
 <div id="notice" role="status"></div>
@@ -26,13 +27,13 @@
  <div class="skills"><button id="pulse" class="skill pulse" aria-label="施放清霜破范围技能"><svg viewBox="0 0 48 48"><path d="M24 3V45M5.8 13.5 42.2 34.5M5.8 34.5 42.2 13.5M17 7 24 13 31 7M17 41 24 35 31 41M7 19 15 19 12 11M41 29 33 29 36 37M7 29 15 29 12 37M41 19 33 19 36 11"/></svg><span>清霜破</span><i id="pulse-cd"></i></button><button id="attack" class="skill attack" aria-label="挥剑攻击"><svg viewBox="0 0 48 48"><path class="blade" d="M13 33 35 5 40 6 39 12 18 36Z"/><path d="M9 28 23 41M15 35 7 43M9 40 12 43"/></svg><span>拔剑</span></button></div>
 </div>
 <div id="hint">左侧移动 · 右侧出剑<br><small>靠近妖物时，剑招会自动施放</small></div>
-<section id="choice-panel" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="choice-title"><div class="choice-wrap"><div class="panel-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39V15M24 28C10 28 8 19 9 12c10-1 15 6 15 16ZM24 21C24 10 31 6 39 8c1 9-5 15-15 13Z"/><path d="m13 16 11 12m10-15-10 8"/></svg></div><div class="panel-head"><small class="eyebrow" id="choice-source">修行精进</small><h2 id="choice-title">林间赐福</h2><p>择一修行，凝聚新的力量</p></div><div id="choices"></div><p class="panel-foot">轻触一项，即刻生效</p></div></section>
-<section id="pause-panel" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title"><div class="paper"><div class="panel-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39V15M24 28C10 28 8 19 9 12c10-1 15 6 15 16ZM24 21C24 10 31 6 39 8c1 9-5 15-15 13Z"/><path d="m13 16 11 12m10-15-10 8"/></svg></div><div class="panel-head"><small class="eyebrow">且听风吟</small><h2 id="pause-title">暂歇片刻</h2><p>林间风息，剑意未歇</p></div><div class="pause-guide"><div><span class="guide-label">行走</span><p>左侧拖动摇杆，自由穿行林间</p></div><div><span class="guide-label">出剑</span><p>靠近妖物自动出剑，右侧施放技能</p></div><div><span class="guide-label">修行</span><p id="trial-guide">拾取灵光，击破精英并迎战灵鹿</p></div></div><button id="resume" class="primary">继续试炼<span aria-hidden="true">›</span></button><button id="restart-pause" class="secondary">重新开始</button><button class="secondary mode-switch">首领试炼</button></div></section>
-<section id="result-panel" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="result-title"><div class="paper"><div class="panel-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39V15M24 28C10 28 8 19 9 12c10-1 15 6 15 16ZM24 21C24 10 31 6 39 8c1 9-5 15-15 13Z"/><path d="m13 16 11 12m10-15-10 8"/></svg></div><div class="panel-head"><small id="result-eyebrow" class="eyebrow">第一关 · 雾林初试</small><h2 id="result-title">林海复明</h2><p id="result-copy"></p></div><div id="result-stats"></div><button id="restart" class="primary">再入林海<span aria-hidden="true">›</span></button><button class="secondary mode-switch">首领试炼</button></div></section>
+<section id="choice-panel" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="choice-title"><div class="choice-wrap"><div class="panel-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39V15M24 28C10 28 8 19 9 12c10-1 15 6 15 16ZM24 21C24 10 31 6 39 8c1 9-5 15-15 13Z"/><path d="m13 16 11 12m10-15-10 8"/></svg></div><div class="panel-head"><small class="eyebrow" id="choice-source">修行精进</small><h2 id="choice-title">林间赐福</h2><p id="choice-caption">查看数值变化，择一精进</p></div><div id="choices"></div><p class="panel-foot" id="choice-foot">轻触一项，即刻生效</p></div></section>
+<section id="pause-panel" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title"><div class="paper"><div class="panel-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39V15M24 28C10 28 8 19 9 12c10-1 15 6 15 16ZM24 21C24 10 31 6 39 8c1 9-5 15-15 13Z"/><path d="m13 16 11 12m10-15-10 8"/></svg></div><div class="panel-head"><small class="eyebrow">且听风吟</small><h2 id="pause-title">暂歇片刻</h2><p>林间风息，剑意未歇</p></div><div class="pause-guide"><div><span class="guide-label">行走</span><p>左侧拖动摇杆，自由穿行林间</p></div><div><span class="guide-label">出剑</span><p>靠近妖物自动出剑，右侧施放技能</p></div><div><span class="guide-label">修行</span><p id="trial-guide">拾取灵光，击破精英并迎战灵鹿</p></div></div><div id="pause-build" class="build-summary"></div><button id="resume" class="primary">继续试炼<span aria-hidden="true">›</span></button><button id="restart-pause" class="secondary">重新开始</button><button class="secondary mode-switch">首领试炼</button></div></section>
+<section id="result-panel" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="result-title"><div class="paper"><div class="panel-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39V15M24 28C10 28 8 19 9 12c10-1 15 6 15 16ZM24 21C24 10 31 6 39 8c1 9-5 15-15 13Z"/><path d="m13 16 11 12m10-15-10 8"/></svg></div><div class="panel-head"><small id="result-eyebrow" class="eyebrow">第一关 · 雾林初试</small><h2 id="result-title">林海复明</h2><p id="result-copy"></p></div><div id="result-stats"></div><div id="result-build" class="build-summary"></div><button id="restart" class="primary">再入林海<span aria-hidden="true">›</span></button><button class="secondary mode-switch">首领试炼</button></div></section>
 <section id="loading"><div><svg class="loading-mark" viewBox="0 0 48 48"><path d="M24 3 30 17 45 24 30 30 24 45 18 30 3 24 18 17Z"/></svg><p class="eyebrow">第一关 · 雾林初试 · 约三分钟</p><h2>雾林试炼</h2><p id="load-status">正在铺开林间古径…</p><div class="load-track"><i id="load-progress"></i></div><button id="retry" class="secondary" hidden onclick="location.reload()">重新载入</button></div></section>
 <script>
 // Recovery is available even if the entry module or one of its imports fails.
 (()=>{const recover=()=>{if(window.__FOREST?.snapshot().ready)return;document.getElementById('load-status').textContent='林间画卷载入较慢，请重试';document.getElementById('retry').hidden=false;};window.addEventListener('error',recover,true);setTimeout(recover,18000);})();
 </script>
-<script type="module" src="main.js?v=f2-6"></script>
+<script type="module" src="main.js?v=f2-7"></script>
 </body></html>

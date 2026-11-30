@@ -1,3 +1,13 @@
+# 雾林试炼 F.2.7 · 宝箱遗物与局内修行
+
+快捷试玩：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-7&mode=guardian&relic=choose 。普通第一关：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-7 。快捷入口为明确的固定七阶遗物试炼：先选一件本局遗物，再按同一套规则迎战灵鹿；不带relic=choose的首领入口仍为无遗物对照。
+
+精英宝箱改为本局唯一遗物三选一：回风剑穗让每第三次有效普攻对本剑命中的目标额外加2伤害，空挥不计、多目标一剑只累计一次；霜息玉让每次实际普攻命中减少清霜破当前冷却0.45秒，每剑一次，冷却已好不产生假收益；青木护符立得12点护盾，之后每10模拟秒补满至12而不叠加，先结算护甲再吸收，完全吸收也会消耗本次有效命中与无敌时间。遗物只在本局生效，重开清空；普通第一关仍需真实击败精英并拾取宝箱。
+
+六种普通修行显示已修次数、实际前后数值及封顶，轻步到270后明确只继续增加拾取范围。暂停和结算展示本局修行、遗物及触发统计，战斗中仅在小血条下保留一行遗物状态。原画面、触控、普攻、已定稿清霜破和灵鹿预警/判定保持；小型余锋、脚下回霜纹与青木护盾反馈由relic-render.js绘制，无新增媒体下载。
+
+运行文件28项见runtime-manifest.json。验证与原速实玩在QA.md和evidence/relic-f2-7/；云端浏览器模拟与实体iPhone/微信结果分别注明。以下F.2.6及更早记录为历史。
+
 # 雾林试炼 F.2.6 · 古木灵鹿首领战
 
 首领试炼：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-6&mode=guardian 。完整第一关：https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-6 。暂停和结果页可以切换两种入口。

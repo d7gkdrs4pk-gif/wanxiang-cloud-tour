@@ -1,20 +1,23 @@
-import { ForestRun } from './simulation.js?v=f2-6';
+import { ForestRun } from './simulation.js?v=f2-7';
 import { createJoystick } from './joystick.js?v=f1-1';
 import { createSkillVFX } from './skill-vfx.js?v=f2-5';
 import { createCombatRenderer } from './combat-render.js?v=f2-5';
 import { createCombatAudio } from './combat-audio.js?v=f2-5';
 import { createGuardianRenderer } from './guardian-render.js?v=f2-6';
 import { createGuardianAudio } from './guardian-audio.js?v=f2-6';
+import { createRelicRenderer } from './relic-render.js?v=f2-7';
 
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
-const W=1536,VERSION='雾林试炼 F.2.6',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX(),combatRenderer=createCombatRenderer(),guardianRenderer=createGuardianRenderer();
+const W=1536,VERSION='雾林试炼 F.2.7',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX(),combatRenderer=createCombatRenderer(),guardianRenderer=createGuardianRenderer(),relicRenderer=createRelicRenderer();
 let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0,heroBlocked=false,heroReveal=0;
 // A pinned seed reproduces a report; normal retries vary waves and upgrades.
 const seedText=new URL(location.href).searchParams.get('seed');
 const fixedSeed=/^\d{1,10}$/.test(seedText??'')&&Number(seedText)<=0xffffffff?Number(seedText):null;
 const guardianTrial=new URL(location.href).searchParams.get('mode')==='guardian';
+const relicTrial=guardianTrial&&new URL(location.href).searchParams.get('relic')==='choose';
 if(guardianTrial){document.title='雾林试炼 · 古木灵鹿';document.querySelector('#loading .eyebrow').textContent='首领试炼 · 固定修行';document.querySelector('#loading h2').textContent='古木灵鹿';$('trial-guide').textContent='七阶预设 · 锋芒×2、疾刃、护身、壮心、轻步';$('result-eyebrow').textContent='首领试炼 · 固定修行';$('restart').firstChild.textContent='再战灵鹿';$('restart-pause').textContent='重战灵鹿';}
-for(const button of document.querySelectorAll('.mode-switch')){button.textContent=guardianTrial?'返回第一关':'首领试炼';button.onclick=()=>{const url=new URL(location.href);url.searchParams.set('v','f2-6');if(guardianTrial)url.searchParams.delete('mode');else url.searchParams.set('mode','guardian');location.href=url.href;};}
+if(relicTrial){document.title='雾林试炼 · 遗物试炼';document.querySelector('#loading .eyebrow').textContent='遗物试炼 · 固定七阶';$('result-eyebrow').textContent='遗物试炼 · 本局构筑';$('restart').firstChild.textContent='重选遗物再战';$('restart-pause').textContent='重选遗物再战';}
+for(const button of document.querySelectorAll('.mode-switch')){button.textContent=guardianTrial?'返回第一关':'遗物试炼';button.onclick=()=>{const url=new URL(location.href);url.searchParams.set('v','f2-7');if(guardianTrial){url.searchParams.delete('mode');url.searchParams.delete('relic');}else{url.searchParams.set('mode','guardian');url.searchParams.set('relic','choose');}location.href=url.href;};}
 function nextRunSeed(){if(fixedSeed!==null)return fixedSeed;return window.crypto?.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*0x100000000);}
 function majorEnemy(){return run?.enemies.find(e=>(e.type==='stag'||e.elite)&&e.hp>0);}
 const camera={x:768,y:940},telemetry={version:VERSION,ready:false,errors:[],inputEvents:0,assets:{},frames:[],occlusionFrames:0,solidOcclusionFrames:0,heroRevealFrames:0,heroFrames:{},started:performance.now(),language:'zh-CN'};
@@ -56,11 +59,11 @@ async function boot(){
   for(const [k,a]of Object.entries(atlas))telemetry.assets[k]={width:a.image.width,height:a.image.height,frames:a.frames.size};
   telemetry.assets.ground={width:ground.width,height:ground.height};
   combatRenderer.prepare(atlas);
-  guardianRenderer.prepare();
+  guardianRenderer.prepare();relicRenderer.prepare();
   restart();ready=true;telemetry.ready=true;telemetry.loadedAt=performance.now();$('loading').hidden=true;last=performance.now();requestAnimationFrame(loop);
  }catch(e){fail(e.message)}finally{clearTimeout(timeout)}
 }
-function restart(){joyEnd();keys.clear();skillVFX.reset();combatRenderer.reset();combatAudio.reset();guardianRenderer.reset();guardianAudio.reset();heroReveal=0;heroBlocked=false;run=new ForestRun({seed:nextRunSeed(),mode:guardianTrial?'guardian-trial':'story'});run.player.dirY=guardianTrial?-1:1;run.setObstacles(props.filter(p=>p.r).map(p=>({x:p.x,y:p.y,r:p.r})).concat([{x:1480,y:80,r:200}]));camera.x=run.player.x;camera.y=run.player.y;paused=false;shownPhase='';choiceKey='';previousHp=run.player.hp;previousNotice=run.notice?.text||'';telemetry.runStarted=performance.now();$('pause-panel').hidden=true;$('result-panel').hidden=true;$('choice-panel').hidden=true;$('hint').style.opacity=1;for(const p of props)p.fade=1;notice(guardianTrial?'首领试炼 · 固定修行':'第一关 · 雾林初试',2400);updateUI();}
+function restart(){joyEnd();keys.clear();skillVFX.reset();combatRenderer.reset();combatAudio.reset();guardianRenderer.reset();guardianAudio.reset();relicRenderer.reset();heroReveal=0;heroBlocked=false;run=new ForestRun({seed:nextRunSeed(),mode:guardianTrial?'guardian-trial':'story',trialRelicChoice:relicTrial});run.player.dirY=guardianTrial?-1:1;run.setObstacles(props.filter(p=>p.r).map(p=>({x:p.x,y:p.y,r:p.r})).concat([{x:1480,y:80,r:200}]));camera.x=run.player.x;camera.y=run.player.y;paused=false;shownPhase='';choiceKey='';previousHp=run.player.hp;previousNotice=run.notice?.text||'';telemetry.runStarted=performance.now();$('pause-panel').hidden=true;$('result-panel').hidden=true;$('choice-panel').hidden=true;$('hint').style.opacity=1;for(const p of props)p.fade=1;notice(relicTrial?'遗物试炼 · 择一遗珍':guardianTrial?'首领试炼 · 固定修行':'第一关 · 雾林初试',2400);updateUI();}
 
 let audio=null,audioEnabled=true,audioMaster=null,audioTap=null;
 function audioOutput(){
@@ -111,10 +114,13 @@ const joystick=createJoystick({element:$('joystick'),knob:$('joy-knob'),input,ca
 const joyEnd=()=>joystick.release();
 $('attack').addEventListener('pointerdown',e=>{e.preventDefault();telemetry.inputEvents++;unlockAudio();if(ready&&!paused&&run.phase==='play')run.attack();});
 $('pulse').addEventListener('pointerdown',e=>{e.preventDefault();telemetry.inputEvents++;unlockAudio();if(ready&&!paused&&run.phase==='play'&&run.pulse())notice('清霜破',1000,'skill');});
-$('pause').onclick=()=>{if(!ready||run.phase!=='play')return;paused=true;joyEnd();$('pause-panel').hidden=false;};$('resume').onclick=()=>{paused=false;$('pause-panel').hidden=true;last=performance.now();};$('restart').onclick=restart;$('restart-pause').onclick=restart;
-addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys.add(e.key.toLowerCase());unlockAudio();if(e.repeat)return;if(e.key===' '&&ready)run.attack();if(e.key.toLowerCase()==='q'&&ready)run.pulse();if(e.key==='Escape'&&ready){paused=!paused;$('pause-panel').hidden=!paused;}});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+$('pause').onclick=()=>{if(!ready||run.phase!=='play')return;paused=true;joyEnd();renderBuild($('pause-build'),run._buildSnapshot());$('pause-panel').hidden=false;};$('resume').onclick=()=>{paused=false;$('pause-panel').hidden=true;last=performance.now();};$('restart').onclick=restart;$('restart-pause').onclick=restart;
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys.add(e.key.toLowerCase());unlockAudio();if(e.repeat)return;if(e.key===' '&&ready)run.attack();if(e.key.toLowerCase()==='q'&&ready)run.pulse();if(e.key==='Escape'&&ready){paused=!paused;if(paused)renderBuild($('pause-build'),run._buildSnapshot());$('pause-panel').hidden=!paused;}});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 addEventListener('blur',()=>{keys.clear();joyEnd()});document.addEventListener('visibilitychange',()=>{last=performance.now();keys.clear();joyEnd();});
 const choiceArt={
+ wind:{label:'剑势 · 本局唯一',color:'#a17e3c',path:'M10 28 29 5l4 1-1 5-18 21Zm-4-4 12 10m-7-5-7 8M23 23c14-7 17 6 6 10m-5-3 5 3-1-5'},
+ frost:{label:'寒霜 · 本局唯一',color:'#4e9291',path:'M18 3v30M5 10l26 16M5 26 31 10M12 6l6 6 6-6M12 30l6-6 6 6'},
+ wood:{label:'护元 · 本局唯一',color:'#6b8750',path:'M18 3 31 8v11c0 8-13 14-13 14S5 27 5 19V8Zm0 22V11m0 9C8 21 9 12 10 11c6 0 8 5 8 9Zm0-4c0-6 5-8 8-8 0 5-3 8-8 8'},
  power:{label:'剑意',color:'#977339',path:'m12 27 16-23 5 1-1 5-18 19Zm-3-4 10 9m-5-4-7 7m11-11 11 7'},
  quick:{label:'迅捷',color:'#527f80',path:'m19 7 9-3-8 12h9L15 33l4-13h-9ZM8 10H4m7 6H5m2 7H3'},
  guard:{label:'护体',color:'#70805c',path:'M18 4 30 9v10c0 8-12 14-12 14S6 27 6 19V9Zm-5 14 4 4 8-10'},
@@ -125,17 +131,26 @@ const choiceArt={
 function choiceIcon(art){const icon=document.createElement('span');icon.className='choice-icon';icon.setAttribute('aria-hidden','true');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');svg.setAttribute('viewBox','0 0 36 36');path.setAttribute('d',art.path);svg.append(path);icon.append(svg);return icon;}
 function presentChoices(){
  const key=JSON.stringify(run.levelChoices);if(key===choiceKey)return;choiceKey=key;
- $('choice-title').textContent=run.upgradeTitle||'林间赐福';$('choice-source').textContent=run.upgradeSource==='chest'?'宝箱馈赠':'修行精进';$('choices').replaceChildren();
+ const isRelic=run.levelChoices.some(c=>c.category==='relic');$('choice-panel').classList.toggle('relic-choice',isRelic);$('choice-title').textContent=run.upgradeTitle||'林间赐福';$('choice-source').textContent=isRelic?(run.upgradeSource==='relic-trial'?'遗物试炼 · 固定七阶':'精英宝箱 · 遗物馈赠'):'修行精进';$('choice-caption').textContent=isRelic?'三件遗物择一，本局生效':'查看数值变化，择一精进';$('choice-foot').textContent=isRelic?'不占普通修行次数 · 重新开始后重选':'轻触一项，即刻生效';$('choices').replaceChildren();
  for(const item of run.levelChoices||[]){
   const art=choiceArt[item.id]||choiceArt.power,button=document.createElement('button');button.className='choice';button.type='button';button.style.setProperty('--choice-accent',art.color);button.setAttribute('aria-label',item.title+'，'+item.description);
-  const label=document.createElement('span');label.className='choice-copy';const category=document.createElement('span');category.className='choice-category';category.textContent=art.label;
+  const label=document.createElement('span');label.className='choice-copy';const category=document.createElement('span');category.className='choice-category';category.textContent=item.category==='relic'?art.label:`${art.label} · 已修${item.count||0}重${item.maxRank?' / '+item.maxRank+'重':''}`;
   const title=document.createElement('b'),desc=document.createElement('small');title.textContent=item.title;
   for(const part of item.description.split(/(\d+(?:\.\d+)?%?)/g)){if(/^\d/.test(part)){const value=document.createElement('strong');value.textContent=part;desc.append(value);}else desc.append(document.createTextNode(part));}
   label.append(category,title,desc);const mark=document.createElement('span');mark.className='choose-mark';mark.setAttribute('aria-hidden','true');mark.textContent='›';button.append(choiceIcon(art),label,mark);
-  button.onclick=()=>{unlockAudio();if(!run.choose(item.id))return;telemetry.inputEvents++;choiceKey='';$('choice-panel').hidden=true;sound('upgrade');notice('修为精进 · '+item.title,1500)};$('choices').append(button);
+  button.onclick=()=>{unlockAudio();if(!run.choose(item.id))return;telemetry.inputEvents++;choiceKey='';$('choice-panel').hidden=true;sound('upgrade');notice((item.category==='relic'?'已得遗物 · ':'修为精进 · ')+item.title,1500)};$('choices').append(button);
  }
 }
-function updateUI(){if(!run)return;const p=run.player;$('level').textContent=`${p.level}阶`;$('clock').textContent=String(Math.floor(run.time/60)).padStart(2,'0')+':'+String(Math.floor(run.time%60)).padStart(2,'0');$('kills').textContent='斩妖 '+run.kills;$('hp-fill').style.width=(p.hp/p.maxHp*100)+'%';$('hp-text').textContent=Math.ceil(p.hp)+' / '+p.maxHp;$('xp-fill').style.width=(p.xp/p.nextXp*100)+'%';const cd=run.pulseCooldown??p.pulseCooldown??0;$('pulse-cd').textContent=cd>.1?Math.ceil(cd):'';$('pulse').classList.toggle('casting',run.effects.some(e=>e.type==='pulse'&&e.t<e.duration));$('pulse').classList.toggle('available',cd<=.1);$('attack').classList.toggle('casting',p.attackT>=.15&&p.attackT<.34);$('hint').style.opacity=run.time>8||Math.abs(input.x)+Math.abs(input.y)>.1?0:1;
+function renderBuild(target,build){
+ target.replaceChildren();const heading=document.createElement('h3');heading.textContent='本局修行';target.append(heading);
+ const relic=document.createElement('p');relic.className='build-relic';relic.textContent=build.activeRelic?build.activeRelic.title+' · '+build.activeRelic.description:'尚未获得遗物 · 击败精英后开启宝箱';target.append(relic);
+ const chips=document.createElement('div');chips.className='build-chips';let count=0;
+ for(const [id,n]of Object.entries(build.upgradeCounts)){if(!n)continue;count+=n;const chip=document.createElement('span');chip.textContent=({power:'锋芒',quick:'疾刃',guard:'护身',renew:'生息',vitality:'壮心',flow:'轻步'})[id]+' '+n+'重';chips.append(chip);}
+ if(!count){const empty=document.createElement('span');empty.textContent='尚未选择普通修行';chips.append(empty);}target.append(chips);
+ if(build.activeRelic){const p=document.createElement('small'),c=build.counters;const id=build.activeRelic.id;p.textContent=id==='wind'?`本局强化 ${c.windProcs}剑`:id==='frost'?`累计回霜 ${c.frostSecondsSaved.toFixed(2)}秒`:`累计吸收 ${c.shieldAbsorbed}点伤害`;target.append(p);}
+}
+function updateRelicHUD(){const b=run._buildSnapshot(),r=b.activeRelic;$('relic-state').hidden=!r;if(!r)return;$('relic-state').dataset.relic=r.id;const c=b.counters;const text=r.id==='wind'?(c.windStrikes===2?'下剑强化':`蓄势 ${c.windStrikes}/3`):r.id==='frost'?`累计回霜 ${c.frostSecondsSaved.toFixed(1)}秒`:`护盾 ${b.shield.current} · ${Math.ceil(b.cooldown.shield)}秒`;$('relic-state').textContent=r.title+' · '+text;}
+function updateUI(){if(!run)return;updateRelicHUD();const p=run.player;$('level').textContent=`${p.level}阶`;$('clock').textContent=String(Math.floor(run.time/60)).padStart(2,'0')+':'+String(Math.floor(run.time%60)).padStart(2,'0');$('kills').textContent='斩妖 '+run.kills;$('hp-fill').style.width=(p.hp/p.maxHp*100)+'%';$('hp-text').textContent=Math.ceil(p.hp)+' / '+p.maxHp;$('xp-fill').style.width=(p.xp/p.nextXp*100)+'%';const cd=run.pulseCooldown??p.pulseCooldown??0;$('pulse-cd').textContent=cd>.1?Math.ceil(cd):'';$('pulse').classList.toggle('casting',run.effects.some(e=>e.type==='pulse'&&e.t<e.duration));$('pulse').classList.toggle('available',cd<=.1);$('attack').classList.toggle('casting',p.attackT>=.15&&p.attackT<.34);$('hint').style.opacity=run.time>8||Math.abs(input.x)+Math.abs(input.y)>.1?0:1;
 const boss=majorEnemy(),chapter=run.chapter;
 $('boss').hidden=!boss;$('boss-fill').style.width=boss?Math.max(0,boss.hp/boss.maxHp*100)+'%':'100%';
 if(boss){$('boss-name').textContent=boss.name||'古木灵鹿';const state=guardianRenderer.hud(boss);$('boss-role').textContent=boss.elite?'林间精英 · 留意蓄力':state.label;$('boss').dataset.phase=state?.phase||'elite';$('boss').classList.toggle('elite',!!boss.elite);}
@@ -143,7 +158,7 @@ if(chapter){$('stage-label').textContent=guardianTrial?'首领试炼 · 固定�
 $('objective').hidden=!!boss;$('objective').style.opacity=.88;
 if(p.hp<previousHp){$('hud').classList.remove('hit-flash');void $('hud').offsetWidth;$('hud').classList.add('hit-flash');sound('hit')}previousHp=p.hp;
 if(run.phase==='upgrade'){presentChoices();$('choice-panel').hidden=false;}else $('choice-panel').hidden=true;
-if((run.phase==='won'||run.phase==='lost')&&shownPhase!==run.phase){$('result-panel').hidden=false;$('result-title').textContent=guardianTrial?(run.phase==='won'?'试炼完成':'再试一次'):(run.phase==='won'?'林海复明':'且待重来');$('result-copy').textContent=guardianTrial?(run.phase==='won'?'古木灵鹿归于平静，本次试炼完成。':'抓住出招后的空隙，再试一次。'):(run.phase==='won'?'精英已破，守护者归于宁静。雾林初试完成。':`止步于${run.chapter?.stageTitle||'雾林'}，调整修行再来一试。`);$('result-stats').innerHTML=`<div><span>${run.kills}</span><small>斩妖</small></div><div><span>${p.level}</span><small>修为</small></div><div><span>${Math.floor(run.time/60)}分${String(Math.floor(run.time%60)).padStart(2,'0')}秒</span><small>历练</small></div>`;}shownPhase=run.phase;if(run.notice&&run.notice.text!==previousNotice){previousNotice=run.notice.text;notice(run.notice.text,2400);}if(performance.now()>noticeUntil)$('notice').classList.remove('show');}
+if((run.phase==='won'||run.phase==='lost')&&shownPhase!==run.phase){renderBuild($('result-build'),run.result?.build||run._buildSnapshot());$('result-panel').hidden=false;$('result-title').textContent=guardianTrial?(run.phase==='won'?'试炼完成':'再试一次'):(run.phase==='won'?'林海复明':'且待重来');$('result-copy').textContent=guardianTrial?(run.phase==='won'?'古木灵鹿归于平静，本次试炼完成。':'抓住出招后的空隙，再试一次。'):(run.phase==='won'?'精英已破，守护者归于宁静。雾林初试完成。':`止步于${run.chapter?.stageTitle||'雾林'}，调整修行再来一试。`);$('result-stats').innerHTML=`<div><span>${run.kills}</span><small>斩妖</small></div><div><span>${p.level}</span><small>修为</small></div><div><span>${Math.floor(run.time/60)}分${String(Math.floor(run.time%60)).padStart(2,'0')}秒</span><small>历练</small></div>`;}shownPhase=run.phase;if(run.notice&&run.notice.text!==previousNotice){previousNotice=run.notice.text;notice(run.notice.text,2400);}if(performance.now()>noticeUntil)$('notice').classList.remove('show');}
 
 function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
 const shadowStamp=document.createElement('canvas');shadowStamp.width=shadowStamp.height=64;{const g=shadowStamp.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(13,32,23,1)');r.addColorStop(.5,'rgba(13,32,23,.7)');r.addColorStop(1,'rgba(13,32,23,0)');g.fillStyle=r;g.fillRect(0,0,64,64);}
@@ -184,7 +199,7 @@ function drawProp(p,dt){const f=atlas.props.frames.get(p.type);if(!f)return;cons
  sprite(atlas.props,f,p.x,p.y,s,p.fade);
 }}
 function drawDrop(d){const t=run.time,id=d.id||0;const pulse=.7+.3*Math.sin(t*3+id),y=d.y+Math.sin(t*3+id)*1.8;softShadow(d.x,d.y+2,6,2,.16);if(d.type==='chest'){ctx.save();ctx.translate(d.x,y);ctx.fillStyle='#755b35';ctx.strokeStyle='#bda068';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(-12,-16,24,17,3);ctx.fill();ctx.stroke();const wood=ctx.createLinearGradient(0,-23,0,-13);wood.addColorStop(0,'#b7a76b');wood.addColorStop(.55,'#80673e');wood.addColorStop(1,'#6a5031');ctx.fillStyle=wood;ctx.beginPath();ctx.moveTo(-12,-14);ctx.bezierCurveTo(-14,-28,14,-28,12,-14);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#d2b66e';ctx.fillRect(-8,-22,2,21);ctx.fillRect(6,-22,2,21);ctx.fillRect(-2,-13,4,7);ctx.fillStyle='#eff0bf';ctx.fillRect(-.5,-11,1,2);ctx.restore();return;}if(d.type==='health'){ctx.strokeStyle='#e8d8b1';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(d.x-3,y-7);ctx.lineTo(d.x+3,y-7);ctx.moveTo(d.x,y-10);ctx.lineTo(d.x,y-4);ctx.stroke();return;}const g=ctx.createRadialGradient(d.x,y-4,1,d.x,y-4,11);g.addColorStop(0,'rgba(191,236,186,.23)');g.addColorStop(1,'rgba(167,228,184,0)');ctx.fillStyle=g;ctx.fillRect(d.x-11,y-15,22,22);ctx.fillStyle='#a9dcb3';ctx.strokeStyle='#e1edbd';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(d.x,y-10);ctx.lineTo(d.x+3.5,y-5);ctx.lineTo(d.x,y);ctx.lineTo(d.x-3,y-5);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=`rgba(255,248,203,${pulse})`;ctx.fillRect(d.x-1,y-8,1,4);}
-function drawEffect(e,front){if(guardianRenderer.drawEffect(ctx,e,{front,time:run.time}))return;const t=e.t||0,d=e.duration||.6,k=Math.min(1,t/d),a=1-k;
+function drawEffect(e,front){if(relicRenderer.drawEffect(ctx,e,{front,time:run.time}))return;if(guardianRenderer.drawEffect(ctx,e,{front,time:run.time}))return;const t=e.t||0,d=e.duration||.6,k=Math.min(1,t/d),a=1-k;
  if(!e.elite&&skillVFX.draw(ctx,e,{front,player:run.player,time:run.time})){
   if(front&&!e.sounded&&e.type!=='slash'&&e.source!=='melee'){sound(e.type==='pulse'?'pulse':'hit');e.sounded=true;}
   return;
@@ -213,6 +228,7 @@ function draw(now,dt){heroBlocked=false;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fi
  for(const p of props)if(visible(p.x,p.y)){const tree=p.type==='pine'||p.type==='broadleaf';if(tree)softShadow(p.x+18,p.y+5,70,19,.13);else if(p.r)softShadow(p.x,p.y+3,28,9,.16);}
  for(const e of run.enemies)if(e.hp>0&&visible(e.x,e.y,100))softShadow(e.x,e.y,e.type==='stag'?43:e.elite?23:e.type==='moth'?13:16,e.type==='stag'?12:e.elite?8:5,e.type==='moth'?.16:.23);
  softShadow(run.player.x,run.player.y,16,5,.28);
+ relicRenderer.drawPlayerFloor(ctx,run.player,run._buildSnapshot(),run.time);
  for(const e of run.enemies)if(e.type==='stag'&&e.hp>0)guardianRenderer.drawBossFloor(ctx,e,run.time);
  for(const e of run.effects)drawEffect(e,false);
  for(const d of run.drops)if(visible(d.x,d.y,20))drawDrop(d);
@@ -231,5 +247,5 @@ function draw(now,dt){heroBlocked=false;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fi
  const g=ctx.createRadialGradient(vw*.5,vh*.5,Math.min(vw,vh)*.3,vw*.5,vh*.5,Math.max(vw,vh)*.65);g.addColorStop(0,'rgba(6,32,25,0)');g.addColorStop(1,'rgba(6,32,25,.17)');ctx.fillStyle=g;ctx.fillRect(0,0,vw,vh);drawMajorGuide();
 }
 function loop(now){requestAnimationFrame(loop);if(!ready||document.hidden){last=now;return;}const dt=Math.min(.15,Math.max(0,(now-last)/1000));last=now;try{if(!paused){const x=input.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),y=input.y+(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);run.step(dt,{x,y});}const p=run.player;camera.x+=(p.x-camera.x)*(1-Math.exp(-dt*6));camera.y+=(p.y-camera.y)*(1-Math.exp(-dt*6));const halfX=vw/zoom/2,topY=vh*.53/zoom,bottomY=vh*.47/zoom;camera.x=halfX<W/2?Math.max(halfX,Math.min(W-halfX,camera.x)):W/2;camera.y=topY+bottomY<W?Math.max(topY,Math.min(W-bottomY,camera.y)):W/2;consumeCombatAudio();draw(now,dt);if(frame++%4===0)updateUI();telemetry.frames.push({time:performance.timeOrigin+now,runTime:run.time,enemies:run.enemies.length,phase:run.phase});if(telemetry.frames.length>18000)telemetry.frames.shift();}catch(e){fail(e.message)}}
-window.__FOREST={snapshot:()=>({version:VERSION,ready,paused,viewport:[vw,vh],DPR:dpr,zoom,joystick:joystick.snapshot(),vfx:skillVFX.snapshot(),combat:combatRenderer.snapshot(),combatAudio:combatAudio.snapshot(),guardian:guardianRenderer.snapshot(),guardianAudio:guardianAudio.snapshot(),camera:{...camera},...run?.snapshot(),telemetry:{...telemetry,frames:undefined}}),project,unproject,audioStream:captureAudioStream,get audioContext(){return audio},get audioCaptureNode(){return audioTap},audioState:()=>({enabled:audioEnabled,state:audio?.state||'locked',currentTime:audio?.currentTime||0,sampleRate:audio?.sampleRate||0,captureReady:!!audioTap,combat:combatAudio.snapshot(),guardian:guardianAudio.snapshot()}),frames:()=>telemetry.frames.slice(),get simulation(){return run},get props(){return props},pause:()=>{paused=true},resume:()=>{paused=false;last=performance.now()}};
+window.__FOREST={snapshot:()=>({version:VERSION,ready,paused,viewport:[vw,vh],DPR:dpr,zoom,joystick:joystick.snapshot(),vfx:skillVFX.snapshot(),combat:combatRenderer.snapshot(),combatAudio:combatAudio.snapshot(),guardian:guardianRenderer.snapshot(),guardianAudio:guardianAudio.snapshot(),relicFX:relicRenderer.snapshot(),camera:{...camera},...run?.snapshot(),telemetry:{...telemetry,frames:undefined}}),project,unproject,audioStream:captureAudioStream,get audioContext(){return audio},get audioCaptureNode(){return audioTap},audioState:()=>({enabled:audioEnabled,state:audio?.state||'locked',currentTime:audio?.currentTime||0,sampleRate:audio?.sampleRate||0,captureReady:!!audioTap,combat:combatAudio.snapshot(),guardian:guardianAudio.snapshot()}),frames:()=>telemetry.frames.slice(),get simulation(){return run},get props(){return props},pause:()=>{paused=true},resume:()=>{paused=false;last=performance.now()}};
 boot();

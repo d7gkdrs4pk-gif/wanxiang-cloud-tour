@@ -1,6 +1,6 @@
 /* Original forest UI. Both bundled Noto-derived subsets use the SIL OFL. */
-@font-face{font-family:"Forest UI Serif";src:url("assets/fonts/ui-serif.woff2?v=f2-6") format("woff2");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Forest UI Sans";src:url("assets/fonts/ui-sans.woff2?v=f2-6") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Forest UI Serif";src:url("assets/fonts/ui-serif.woff2?v=f2-7") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Forest UI Sans";src:url("assets/fonts/ui-sans.woff2?v=f2-7") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 :root{--ui-serif:"Forest UI Serif","Songti SC",serif;--ui-sans:"Forest UI Sans","PingFang SC",system-ui,sans-serif;--ui-ink:#29483b;--ui-paper:#eeeedd;--ui-soft:#bbcaaf}
 body{font-family:var(--ui-sans);font-synthesis:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{font-family:var(--ui-sans);font-weight:400}
@@ -78,3 +78,9 @@ button{font-family:var(--ui-sans);font-weight:400}
 
 /* Boss state uses the same danger/moss palette as its real floor geometry. */
 #boss[data-phase="windup"] small,#boss[data-phase="charge"] small{color:#efb195}#boss[data-phase="recover"] small{color:#c1d8a5}#boss[data-phase="recover"] .boss-track{border-color:#a8c88d80}.mode-switch{margin-top:8px!important}
+
+/* Compact relic state fits the existing gap under the small player strip. */
+#relic-state{position:absolute;z-index:2;top:calc(var(--safe-top) + 59px);left:max(20px,env(safe-area-inset-left,0px));font:9px/14px var(--ui-sans);color:#ded5b1;pointer-events:none;text-shadow:0 1px 3px #122d22;white-space:nowrap}#relic-state[hidden]{display:none}#relic-state[data-relic="frost"]{color:#b7e5df}#relic-state[data-relic="wood"]{color:#c7dda6}
+.relic-choice .choice{border-color:#d4c58d9c;background:linear-gradient(115deg,#f0eddc,#dfe6ce)}.relic-choice .choice-category{letter-spacing:1px}.relic-choice .choice-icon{border-color:var(--choice-accent)}
+.build-summary{text-align:left;padding:14px 0 15px;border-top:1px solid #d0d4b52e}.build-summary h3{margin:0 0 7px;font:14px var(--ui-serif);letter-spacing:1px;color:#e2dfbe}.build-summary .build-relic{margin:0 0 9px;font:11px/1.8 var(--ui-sans);color:#c1d0ad}.build-chips{display:flex;flex-wrap:wrap;gap:6px}.build-chips span{padding:3px 7px;font:10px/1.4 var(--ui-sans);border:1px solid #bbc79735;border-radius:4px;color:#c3cfaf;background:#75926b0c}.build-summary>small{display:block;margin-top:9px;font:10px/1.5 var(--ui-sans);color:#b6c89f}
+@media(max-height:550px){#relic-state{top:calc(var(--safe-top) + 56px);font-size:8px}.build-summary{padding:10px 0}}
