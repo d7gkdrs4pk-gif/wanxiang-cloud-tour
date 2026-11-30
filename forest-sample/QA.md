@@ -10,6 +10,12 @@
 
 空挥6帧是正常入口真实按键，仅临时隐藏notice便于动作诊断，现有pause API冻结真实时刻，未赋值攻击时钟；新旧镜头/脚点/62px比例/390×844画幅一致。WebKit兼容5项通过，webkit-compat.json。独立受击时序夹具显式编辑固定HP6敌人和初始状态、遮血条，native按剑/真实时钟在.22门槛后子步HP6→4；synthetic-hit-fixture.json，不是自然实玩/FPS/真机。最初夹具把绝对simTime误要求恰.22，已修正测试为实际攻击起点+.22至一个固定子步上界，未修改runtime。
 
+公开源368adc8已重开，25实际网络资源SHA全部匹配冻结本地。最终真实摇杆预玩约20秒后开阔路面连续20秒：16次HP变化（5存活受击/11击杀）归属14次命中攻击与14个实际hit/kill音效cue，同一剑多目标共享一个cue；移动、升级正常，无pulse/无游戏状态注入，0错误/0失败。活跃59.952FPS、近战60.001FPS/636帧、P9516.70ms，结束仍play/HP58。该公开段未观察空挥/冷却连按，也未附末尾pause检查，相关验证由本地原生/独立动作诊断与普通入口重开覆盖，不夸称在同一段出现。
+
+真实音轨与编码图像按片前marker校准，移除校准后录到游戏音效RMS .003295；host起点267ms偏差已校正，视频25FPS量化不确定度≤40ms。连续20秒数据窗，最终共同音画原速导出19.850秒H264/AAC48k双声道，未离线生成音效/未变速。public-test.json/public-native-validation.json/av-sync.json/video-info.json与melee-touch-20s.mp4。普通随机种子入口再双指移动185.57/空挥无impact/松手停止、音频running、8动作帧0fallback与已定稿pulse资源/1.35s确认通过，0错误/0失败；public-final-smoke.json。
+
+第一段公网控制器在等空挥后过晚起录、局部站战，53秒正常败北，未算为最终FPS/完成演示。原始视频/音轨保留工作区，失败元数据与结尾图failed-route-attempt.json/failed-route-end.png；修正为真实更早起录/绕行后成功，未改runtime、HP、敌人或时钟。云端Chromium390×844 DPR1，不是iPhone/微信真机。
+
 以下F.2.4及更早数据和录像为历史，不作为本轮性能。
 
 # F.2.4 参考冰爆的素材重绘验证

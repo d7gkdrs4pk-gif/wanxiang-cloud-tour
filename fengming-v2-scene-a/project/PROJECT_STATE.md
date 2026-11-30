@@ -1,6 +1,6 @@
 # 凤鸣山门｜项目状态 V1.50
 
-森林F.2.5（2026-11-30）：用户批准普攻与受击轮。当前试玩 https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-5 。新4方向release/followthrough共8帧、62px统一尺/真实脚锚，举剑→出剑→.22命中→挥过→.56收势；单一锋头短剑气、局部切口。普通敌人.14s短硬直、原15px退改.05s分步碰撞推动，缓存白闪、方向反冲/倒地物种碎片；major不推/不打断警戒。风切/实际命中/击杀独立attackId去重音效，真实masterGain可录音轨；notice移开人物。清霜破pulse函数与3项素材逐字保持，伤害/范围/CD/控制/关卡保留。25运行资源，新动作来源assets/hero/COMBAT_F2_5_SOURCE.md。独立CPU11、原关卡CPU13、音频调度mock7通过；本地原生20s约60FPS，存活受击/击杀/移动/升级/空挥/冷却/暂停通过，0正常错误/失败，真实音轨校准；WebKit兼容5项通过。云模拟，非iPhone/微信真机。数据evidence/combat-f2-5/，公开复测与最终开阔路面带音轨录像稍后补录。以下V1.49及更早历史保留。
+森林F.2.5（2026-11-30）：用户批准普攻与受击轮。当前试玩 https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-5 。新4方向release/followthrough共8帧、62px统一尺/真实脚锚，举剑→出剑→.22命中→挥过→.56收势；单一锋头短剑气、局部切口。普通敌人.14s短硬直、原15px退改.05s分步碰撞推动，缓存白闪、方向反冲/倒地物种碎片；major不推/不打断警戒。风切/实际命中/击杀独立attackId去重音效，真实masterGain可录音轨；notice移开人物。清霜破pulse函数与3项素材逐字保持，伤害/范围/CD/控制/关卡保留。25运行资源，新动作来源assets/hero/COMBAT_F2_5_SOURCE.md。独立CPU11、原关卡CPU13、音频调度mock7通过；本地原生20s约60FPS，存活受击/击杀/移动/升级/空挥/冷却/暂停通过，0正常错误/失败，真实音轨校准；WebKit兼容5项通过。云模拟，非iPhone/微信真机。公开368adc8已复测25资源SHA一致；最终开阔真实20s窗口16次HP变化/5存活/11击杀，14攻击对应14实际音效cue，活跃59.952/近战60.001FPS，0错误/0失败，结束play/HP58。普通随机入口再移动/空挥/松手/音效/已定稿pulse通过。同步原速19.85秒H264/AAC录像与数据forest-sample/evidence/combat-f2-5/；片前校准已裁除。首段53秒真实败北试走已另档保留，不算最终FPS。以下V1.49及更早历史保留。
 
 # 凤鸣山门｜项目状态 V1.49
 

@@ -1,0 +1,603 @@
+{
+  "method": "Offline analysis of already captured normal native rAF state and actual WebAudio cue log; no replay or state edits",
+  "sourceCommit": "368adc885e7e17023b28cb661738cbe393f6eccf",
+  "all25RuntimeHashesMatchLocalFrozenBytes": true,
+  "completedContinuousTake": true,
+  "meleeHPTransitions": [
+    {
+      "attackId": 7,
+      "enemyId": 30,
+      "type": "seed",
+      "beforeHP": 2,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 20.749166666666934,
+      "actualHitAge": 0.23329999999999274,
+      "firstObservedPlayerAttackAge": 0.23329999999999929
+    },
+    {
+      "attackId": 8,
+      "enemyId": 39,
+      "type": "seed",
+      "beforeHP": 2,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 21.81576666666694,
+      "actualHitAge": 0.2333000000000034,
+      "firstObservedPlayerAttackAge": 0.23329999999999923
+    },
+    {
+      "attackId": 9,
+      "enemyId": 50,
+      "type": "seed",
+      "beforeHP": 2,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 22.865766666666925,
+      "actualHitAge": 0.23329999999998918,
+      "firstObservedPlayerAttackAge": 0.23329999999999923
+    },
+    {
+      "attackId": 10,
+      "enemyId": 57,
+      "type": "moth",
+      "beforeHP": 2,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 24.31566666666686,
+      "actualHitAge": 0.23333333333332362,
+      "firstObservedPlayerAttackAge": 0.23333333333333328
+    },
+    {
+      "attackId": 13,
+      "enemyId": 69,
+      "type": "seed",
+      "beforeHP": 2,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 27.89883333333344,
+      "actualHitAge": 0.23326666666665474,
+      "firstObservedPlayerAttackAge": 0.23340000000000147
+    },
+    {
+      "attackId": 15,
+      "enemyId": 76,
+      "type": "seed",
+      "beforeHP": 2,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 29.982133333333405,
+      "actualHitAge": 0.23336666666666872,
+      "firstObservedPlayerAttackAge": 0.23339999999999775
+    },
+    {
+      "attackId": 18,
+      "enemyId": 80,
+      "type": "shroom",
+      "beforeHP": 4,
+      "afterHP": 2,
+      "hitAtAbsoluteGameTime": 33.615333333333076,
+      "actualHitAge": 0.23336666666661898,
+      "firstObservedPlayerAttackAge": 0.2334000000000014,
+      "staggerAtFirstHPFrame": 0.12329999999999565,
+      "knockTimeAtFirstHPFrame": 0.03329999999999564,
+      "fullKnockVectorLength": 15.000000000000002
+    },
+    {
+      "attackId": 19,
+      "enemyId": 80,
+      "type": "shroom",
+      "beforeHP": 2,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 34.51533333333294,
+      "actualHitAge": 0.23339999999996763,
+      "firstObservedPlayerAttackAge": 0.2334333333333391
+    },
+    {
+      "attackId": 19,
+      "enemyId": 89,
+      "type": "shroom",
+      "beforeHP": 4,
+      "afterHP": 2,
+      "hitAtAbsoluteGameTime": 34.51533333333294,
+      "actualHitAge": 0.23339999999996763,
+      "firstObservedPlayerAttackAge": 0.2334333333333391,
+      "staggerAtFirstHPFrame": 0.12329999999999565,
+      "knockTimeAtFirstHPFrame": 0.03329999999999564,
+      "fullKnockVectorLength": 15.000000000000002
+    },
+    {
+      "attackId": 20,
+      "enemyId": 97,
+      "type": "moth",
+      "beforeHP": 3,
+      "afterHP": 1,
+      "hitAtAbsoluteGameTime": 35.41523333333279,
+      "actualHitAge": 0.2333666666666261,
+      "firstObservedPlayerAttackAge": 0.23339999999999414,
+      "staggerAtFirstHPFrame": 0.12330000000000294,
+      "knockTimeAtFirstHPFrame": 0.03330000000000292,
+      "fullKnockVectorLength": 14.999999999999998
+    },
+    {
+      "attackId": 21,
+      "enemyId": 89,
+      "type": "shroom",
+      "beforeHP": 2,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 36.315233333332635,
+      "actualHitAge": 0.2333666666666332,
+      "firstObservedPlayerAttackAge": 0.23339999999999414
+    },
+    {
+      "attackId": 21,
+      "enemyId": 97,
+      "type": "moth",
+      "beforeHP": 1,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 36.315233333332635,
+      "actualHitAge": 0.2333666666666332,
+      "firstObservedPlayerAttackAge": 0.23339999999999414
+    },
+    {
+      "attackId": 22,
+      "enemyId": 100,
+      "type": "moth",
+      "beforeHP": 3,
+      "afterHP": 1,
+      "hitAtAbsoluteGameTime": 37.215166666665795,
+      "actualHitAge": 0.23333333333329165,
+      "firstObservedPlayerAttackAge": 0.23333333333333328,
+      "staggerAtFirstHPFrame": 0.12340000000000147,
+      "knockTimeAtFirstHPFrame": 0.033400000000001456,
+      "fullKnockVectorLength": 15.0
+    },
+    {
+      "attackId": 23,
+      "enemyId": 100,
+      "type": "moth",
+      "beforeHP": 1,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 38.1151333333323,
+      "actualHitAge": 0.2332999999999572,
+      "firstObservedPlayerAttackAge": 0.2333333333333333
+    },
+    {
+      "attackId": 24,
+      "enemyId": 128,
+      "type": "moth",
+      "beforeHP": 3,
+      "afterHP": 1,
+      "hitAtAbsoluteGameTime": 39.1484333333321,
+      "actualHitAge": 0.23339999999994632,
+      "firstObservedPlayerAttackAge": 0.23343333333333183,
+      "staggerAtFirstHPFrame": 0.12329999999999565,
+      "knockTimeAtFirstHPFrame": 0.03329999999999564,
+      "fullKnockVectorLength": 15.0
+    },
+    {
+      "attackId": 25,
+      "enemyId": 128,
+      "type": "moth",
+      "beforeHP": 1,
+      "afterHP": 0,
+      "hitAtAbsoluteGameTime": 40.048433333331936,
+      "actualHitAge": 0.23339999999995342,
+      "firstObservedPlayerAttackAge": 0.23343333333333183
+    }
+  ],
+  "sameAttackEnemyNeverDamagedTwice": true,
+  "audioGroupingRule": "One actual hit/kill cue per sword attack. Two multi-target attacks deliberately share one cue across their targets.",
+  "audioCueGroups": [
+    {
+      "attackId": 7,
+      "damagedEnemyIds": [
+        30
+      ],
+      "hpTransitions": [
+        [
+          2,
+          0
+        ]
+      ],
+      "actualCue": {
+        "type": "kill",
+        "attackId": 7,
+        "enemyId": 30,
+        "eventId": 54,
+        "hitAt": 20.749166666666934,
+        "simTime": 20.749166666666934,
+        "eventAge": 0,
+        "audioTime": 20.50031746031746,
+        "duration": 0.185,
+        "peak": 0.036
+      },
+      "cueGameDelaySeconds": 0.0,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 8,
+      "damagedEnemyIds": [
+        39
+      ],
+      "hpTransitions": [
+        [
+          2,
+          0
+        ]
+      ],
+      "actualCue": {
+        "type": "kill",
+        "attackId": 8,
+        "enemyId": 39,
+        "eventId": 61,
+        "hitAt": 21.81576666666694,
+        "simTime": 21.81576666666694,
+        "eventAge": 0,
+        "audioTime": 21.562630385487527,
+        "duration": 0.185,
+        "peak": 0.036
+      },
+      "cueGameDelaySeconds": 0.0,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 9,
+      "damagedEnemyIds": [
+        50
+      ],
+      "hpTransitions": [
+        [
+          2,
+          0
+        ]
+      ],
+      "actualCue": {
+        "type": "kill",
+        "attackId": 9,
+        "enemyId": 50,
+        "eventId": 66,
+        "hitAt": 22.865766666666925,
+        "simTime": 22.865766666666925,
+        "eventAge": 0,
+        "audioTime": 22.610430839002266,
+        "duration": 0.185,
+        "peak": 0.036
+      },
+      "cueGameDelaySeconds": 0.0,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 10,
+      "damagedEnemyIds": [
+        57
+      ],
+      "hpTransitions": [
+        [
+          2,
+          0
+        ]
+      ],
+      "actualCue": {
+        "type": "kill",
+        "attackId": 10,
+        "enemyId": 57,
+        "eventId": 73,
+        "hitAt": 24.31566666666686,
+        "simTime": 24.31566666666686,
+        "eventAge": 0,
+        "audioTime": 24.061678004535146,
+        "duration": 0.185,
+        "peak": 0.036
+      },
+      "cueGameDelaySeconds": 0.0,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 13,
+      "damagedEnemyIds": [
+        69
+      ],
+      "hpTransitions": [
+        [
+          2,
+          0
+        ]
+      ],
+      "actualCue": {
+        "type": "kill",
+        "attackId": 13,
+        "enemyId": 69,
+        "eventId": 84,
+        "hitAt": 27.89883333333344,
+        "simTime": 27.898966666666777,
+        "eventAge": 0.0001333333333362434,
+        "audioTime": 27.65206349206349,
+        "duration": 0.185,
+        "peak": 0.036
+      },
+      "cueGameDelaySeconds": 0.00013333333333775954,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 15,
+      "damagedEnemyIds": [
+        76
+      ],
+      "hpTransitions": [
+        [
+          2,
+          0
+        ]
+      ],
+      "actualCue": {
+        "type": "kill",
+        "attackId": 15,
+        "enemyId": 76,
+        "eventId": 93,
+        "hitAt": 29.982133333333405,
+        "simTime": 29.982166666666735,
+        "eventAge": 3.3333333330422266e-05,
+        "audioTime": 29.881179138321997,
+        "duration": 0.185,
+        "peak": 0.036
+      },
+      "cueGameDelaySeconds": 3.333333333088717e-05,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 18,
+      "damagedEnemyIds": [
+        80
+      ],
+      "hpTransitions": [
+        [
+          4,
+          2
+        ]
+      ],
+      "actualCue": {
+        "type": "hit",
+        "attackId": 18,
+        "enemyId": 80,
+        "eventId": 104,
+        "hitAt": 33.615333333333076,
+        "simTime": 33.61536666666641,
+        "eventAge": 3.3333333337697696e-05,
+        "audioTime": 33.51219954648526,
+        "duration": 0.115,
+        "peak": 0.031
+      },
+      "cueGameDelaySeconds": 3.3333333334439885e-05,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 19,
+      "damagedEnemyIds": [
+        80,
+        89
+      ],
+      "hpTransitions": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "actualCue": {
+        "type": "kill",
+        "attackId": 19,
+        "enemyId": 80,
+        "eventId": 107,
+        "hitAt": 34.51533333333294,
+        "simTime": 34.515366666666274,
+        "eventAge": 3.3333333337697696e-05,
+        "audioTime": 34.411972789115644,
+        "duration": 0.185,
+        "peak": 0.036
+      },
+      "cueGameDelaySeconds": 3.3333333334439885e-05,
+      "oneCueSharedByMultipleTargets": true
+    },
+    {
+      "attackId": 20,
+      "damagedEnemyIds": [
+        97
+      ],
+      "hpTransitions": [
+        [
+          3,
+          1
+        ]
+      ],
+      "actualCue": {
+        "type": "hit",
+        "attackId": 20,
+        "enemyId": 97,
+        "eventId": 117,
+        "hitAt": 35.41523333333279,
+        "simTime": 35.41526666666612,
+        "eventAge": 3.3333333330422266e-05,
+        "audioTime": 35.31174603174603,
+        "duration": 0.115,
+        "peak": 0.031
+      },
+      "cueGameDelaySeconds": 3.333333332733446e-05,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 21,
+      "damagedEnemyIds": [
+        89,
+        97
+      ],
+      "hpTransitions": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "actualCue": {
+        "type": "kill",
+        "attackId": 21,
+        "enemyId": 89,
+        "eventId": 121,
+        "hitAt": 36.315233333332635,
+        "simTime": 36.31526666666596,
+        "eventAge": 3.3333333330422266e-05,
+        "audioTime": 36.211519274376414,
+        "duration": 0.185,
+        "peak": 0.036
+      },
+      "cueGameDelaySeconds": 3.333333332733446e-05,
+      "oneCueSharedByMultipleTargets": true
+    },
+    {
+      "attackId": 22,
+      "damagedEnemyIds": [
+        100
+      ],
+      "hpTransitions": [
+        [
+          3,
+          1
+        ]
+      ],
+      "actualCue": {
+        "type": "hit",
+        "attackId": 22,
+        "enemyId": 100,
+        "eventId": 132,
+        "hitAt": 37.215166666665795,
+        "simTime": 37.215166666665795,
+        "eventAge": 0,
+        "audioTime": 37.1112925170068,
+        "duration": 0.115,
+        "peak": 0.031
+      },
+      "cueGameDelaySeconds": 0.0,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 23,
+      "damagedEnemyIds": [
+        100
+      ],
+      "hpTransitions": [
+        [
+          1,
+          0
+        ]
+      ],
+      "actualCue": {
+        "type": "kill",
+        "attackId": 23,
+        "enemyId": 100,
+        "eventId": 138,
+        "hitAt": 38.1151333333323,
+        "simTime": 38.11516666666563,
+        "eventAge": 3.3333333330422266e-05,
+        "audioTime": 38.01106575963719,
+        "duration": 0.185,
+        "peak": 0.036
+      },
+      "cueGameDelaySeconds": 3.333333332733446e-05,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 24,
+      "damagedEnemyIds": [
+        128
+      ],
+      "hpTransitions": [
+        [
+          3,
+          1
+        ]
+      ],
+      "actualCue": {
+        "type": "hit",
+        "attackId": 24,
+        "enemyId": 128,
+        "eventId": 143,
+        "hitAt": 39.1484333333321,
+        "simTime": 39.148466666665435,
+        "eventAge": 3.3333333337697696e-05,
+        "audioTime": 39.05015873015873,
+        "duration": 0.115,
+        "peak": 0.031
+      },
+      "cueGameDelaySeconds": 3.3333333334439885e-05,
+      "oneCueSharedByMultipleTargets": false
+    },
+    {
+      "attackId": 25,
+      "damagedEnemyIds": [
+        128
+      ],
+      "hpTransitions": [
+        [
+          1,
+          0
+        ]
+      ],
+      "actualCue": {
+        "type": "kill",
+        "attackId": 25,
+        "enemyId": 128,
+        "eventId": 149,
+        "hitAt": 40.048433333331936,
+        "simTime": 40.04846666666527,
+        "eventAge": 3.3333333337697696e-05,
+        "audioTime": 39.952834467120184,
+        "duration": 0.185,
+        "peak": 0.036
+      },
+      "cueGameDelaySeconds": 3.3333333334439885e-05,
+      "oneCueSharedByMultipleTargets": false
+    }
+  ],
+  "meleeHPTransitionCount": 16,
+  "distinctMeleeHitAttacks": 14,
+  "actualLinkedHitKillCues": 14,
+  "naturalSurvivingHitCount": 5,
+  "hitThresholdSeconds": 0.22,
+  "actualHitAgeRange": [
+    0.23326666666665474,
+    0.23339999999996763
+  ],
+  "engineSubstepMaxSeconds": 0.016666666666666666,
+  "recoverThresholdSeconds": 0.56,
+  "actualFirstObservedIdleAgeRange": [
+    0.5665999999998945,
+    0.5833333333332433
+  ],
+  "maximumActualRafGapSeconds": 0.03329999999999563,
+  "recoveryObservationNote": "One33.3ms sampler interval observes idle at.5833; this is consistent with the .56 engine gate and recorded sampling interval, not a claimed .5833 attack duration.",
+  "maxLogicalFootAnchorErrorWorldPx": 0.0,
+  "actualPulseInputs": 0,
+  "publicEmptyAndCooldown": "Not claimed for final take; validated separately in local/native/WebKit/CPU records",
+  "postTakePause": {
+    "attempted": true,
+    "passed": null,
+    "reason": "Optional after-take pause could not be observed: Locator.tap: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator(\"#pause\")\n    - locator resolved to <button id=\"pause\" aria-label=\"暂停游戏\" class=\"icon-button\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section class=\"modal\" role=\"dialog\" id=\"choice-panel\" aria-modal=\"true\" aria-labelledby=\"choice-title\">…</section> intercepts pointer events\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section class=\"modal\" role=\"dialog\" id=\"choice-panel\" aria-modal=\"true\" aria-labelledby=\"choice-title\">…</section> intercepts pointer events\n    - retrying tap action\n      - waiting 100ms\n    3 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section class=\"modal\" role=\"dialog\" id=\"choice-panel\" aria-modal=\"true\" aria-labelledby=\"choice-title\">…</section> intercepts pointer events\n    - retrying tap action\n      - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n"
+  },
+  "performance": {
+    "allActive": {
+      "frames": 1187,
+      "fps": 59.95161445101595,
+      "p95Ms": 16.700000000004366,
+      "maxMs": 33.299999999995634
+    },
+    "meleeActive": {
+      "frames": 636,
+      "fps": 60.000566043075786,
+      "p95Ms": 16.700000000004366,
+      "maxMs": 16.80000000000291
+    }
+  },
+  "defeatAttemptPreservedAt": "../public-failed-30/failure-status.json",
+  "physicalIPhone": false,
+  "wechatDevice": false
+}

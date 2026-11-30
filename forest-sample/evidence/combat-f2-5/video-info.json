@@ -1,0 +1,82 @@
+{
+  "version": "雾林试炼 F.2.5",
+  "sourceCommit": "368adc885e7e17023b28cb661738cbe393f6eccf",
+  "file": "melee-touch-20s.mp4",
+  "SHA256": "4e41babf86346cbe09e5aba6cdbb6711d5161271397fcc01e5d5ced19c2cfc9f",
+  "environment": "Cloud Linux Chromium software Canvas2D390x844 DPR1, native CDP touchscreen",
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "nativeTouch": true,
+  "noGameplayStateInjection": true,
+  "originalSpeed": true,
+  "encodingFPS": 25,
+  "measuredRendering": {
+    "allActive": {
+      "frames": 1187,
+      "fps": 59.95161445101595,
+      "p95Ms": 16.700000000004366,
+      "maxMs": 33.299999999995634
+    },
+    "meleeActive": {
+      "frames": 636,
+      "fps": 60.000566043075786,
+      "p95Ms": 16.700000000004366,
+      "maxMs": 16.80000000000291
+    }
+  },
+  "audioTrack": true,
+  "audioSource": "Actual browser masterGain MediaStream captured during these native inputs; no offline sound generation",
+  "audioSynchronization": {
+    "method": "Detect actual encoded magenta bar and capture-only tone, anchor both encoded stream starts to the same page performance marker, then align/crop to the exact sampled20s page-time window",
+    "videoMarkerPTS": 21.28,
+    "audioMarkerPTS": 0.0134375,
+    "matchingVideoFrames": 5,
+    "videoFPS": 25.0,
+    "encodedFrameDurationSeconds": 0.04,
+    "audioSampleRateForAnalysis": 48000,
+    "markerPeak": 0.42898544669151306,
+    "pageSecondsFromMarkerToMovieStart": 0.20529999999981374,
+    "calibratedVideoTrimStartSeconds": 21.485299999999814,
+    "calibratedAudioTrimStartSeconds": 0.21873749999981373,
+    "hostEstimatedVideoTrimStartSeconds": 21.752377618000082,
+    "videoStartCorrectionSeconds": -0.2670776180002683,
+    "performanceClockAudioTrimSeconds": 0.22589999999990687,
+    "differenceFromPerformanceEstimateSeconds": -0.007162500000093136,
+    "maximumQuantizationUncertaintySeconds": 0.04,
+    "gameAudioRMSAfterMarkerRemoved": 0.00329513559938269,
+    "calibrationExcludedFrom20sTake": true,
+    "captureOnlyMarkerNotGameSound": true,
+    "actualGameAudioNotSynthesizedOffline": true,
+    "originalSpeed": true,
+    "physicalIPhone": false
+  },
+  "trim": {
+    "videoStart": 21.485299999999814,
+    "audioStart": 0.21873749999981373,
+    "duration": 20
+  },
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 390,
+        "height": 844,
+        "avg_frame_rate": "25/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "19.850333",
+      "size": "4291357"
+    }
+  }
+}

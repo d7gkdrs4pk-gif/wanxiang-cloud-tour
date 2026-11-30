@@ -1,0 +1,40 @@
+{
+  "status": "failed-controller-walkthrough",
+  "sourceCommit": "368adc885e7e17023b28cb661738cbe393f6eccf",
+  "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f2-5&seed=15734582",
+  "controller": {
+    "naturalPrerollTargetSeconds": 30,
+    "requiredEmptyFieldDistanceBeforeTake": 220,
+    "arenaCentre": [
+      760,
+      1120
+    ]
+  },
+  "gameplayStateWasEdited": false,
+  "runtimeWasChanged": false,
+  "observedOutcome": "Real defeat at game clock00:53 (visible end screenshot); result panel intercepted the optional post-take pause tap",
+  "QAError": "Post-take pause Locator.tap timed out after30000ms because result-panel intercepted pointer input. First script version had not yet saved its final JSON; no FPS/hit metrics are invented for this attempt.",
+  "metricsFinalized": false,
+  "artifacts": [
+    {
+      "file": "actual-game-audio.webm",
+      "bytes": 61594,
+      "SHA256": "30db6f7a81821ed9253638ceecad4860f07dfb5d3d3e3f7a5f3ff4a1f91d56cf"
+    },
+    {
+      "file": "before-recording-calibration.png",
+      "bytes": 529004,
+      "SHA256": "c28c959175ca287d318b0b07a72259120274a1706a22a90b76dd1e5ae2401041"
+    },
+    {
+      "file": "movie-end.png",
+      "bytes": 231073,
+      "SHA256": "849e08fd7eee1562bc2f20185a3de67dbe3b3ff394fcbbafefcb6ec18a06337d"
+    },
+    {
+      "file": "raw/page@e08ea6829a8048746672b4d855b23d39.webm",
+      "bytes": 7010724,
+      "SHA256": "b747a421edbaa871ba595dbf31d33b93bdc21c4a95ca9bfd5750a6572a228a13"
+    }
+  ]
+}
