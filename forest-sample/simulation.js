@@ -1,3 +1,5 @@
+import { weaponById, normalizeWeaponId, maxQuickRanks, MIN_ATTACK_INTERVAL } from './weapon-data.js?v=f2-9';
+
 // Original, dependency-free forest sample simulation. All x/y positions are
 // ground/foot coordinates. Call step with real elapsed seconds; menus pause it.
 const WORLD = 1536, PLAYER_R = 15, ATTACK_HIT = .22, ATTACK_END = .56;
@@ -42,6 +44,11 @@ export class ForestRun {
     this.seed = ((typeof options === 'number' ? options : options.seed) ?? 0xF01736) >>> 0;
     this.mode = options.mode === 'guardian-trial' ? 'guardian-trial' : 'story';
     this.trialRelicChoice = this.mode === 'guardian-trial' && options.trialRelicChoice === true;
+    // Equipment is chosen when constructing the next run, never mid-combat.
+    // Catalogue values are authoritative; caller-supplied weapon stats/loot are ignored.
+    const weaponId = normalizeWeaponId(options.weaponId);
+    Object.defineProperty(this, 'weaponId', { value: weaponId, enumerable: true });
+    Object.defineProperty(this, 'weapon', { value: weaponById(weaponId), enumerable: true });
     this.width = this.height = WORLD;
     this.obstacles = [];
     this.restart();
@@ -62,14 +69,15 @@ export class ForestRun {
     this.encounters = { eliteSpawnedAt: null, eliteDefeatedAt: null, guardianSpawnedAt: null, guardianDefeatedAt: null };
     this.stageHistory = [{ id: STAGES[0].id, time: 0 }];
     this.chestOpened = false; this.levelChoices = []; this.upgradeTitle = '';
-    this.trialPreset = [];
+    this.trialPreset = []; this.loot = [];
     this._upgradeCounts = Object.fromEntries(UPGRADE_IDS.map(id => [id, 0]));
     this.relic = null; this._pendingUpgrades = [];
     this.relicState = { effectiveMelee: 0, windStrikes: 0, windProcs: 0,
       frostProcs: 0, frostSecondsSaved: 0, shieldRefreshes: 0, shieldAbsorbed: 0,
       shield: 0, shieldCooldown: 0 };
     this.upgradeSource = null; this.result = null; this._spawnIn = 1.7;
-    this.stats = { damage: 2, interval: 1.05, range: 106, pulseDamage: 3,
+    this.stats = { weaponDamage: this.weapon.damage, baseInterval: this.weapon.interval,
+      damage: this.weapon.damage, interval: this.weapon.interval, range: 106, pulseDamage: 3,
       pulseRadius: 188, pulseInterval: 8, armor: 0, regen: 0, magnet: 124 };
     this.player = { x: 768, y: 940, r: PLAYER_R, hp: 100, maxHp: 100,
       level: 1, xp: 0, nextXp: 8, dirX: 0, dirY: -1, moving: false,
@@ -328,8 +336,9 @@ export class ForestRun {
     this._effect('death', e.x, e.y, e.r * 1.6, .45,
       { enemyType: e.type, elite: e.elite, scale: e.scale,
         facingX: e.dirX || 0, facingY: e.dirY ?? 1, wasMoving: e.moving === true, ...hit });
-    if (e.type === 'stag') { this.encounters.guardianDefeatedAt = this.time; this._finish('won'); return; }
+    if (e.type === 'stag') { this._awardWeaponLoot(e, 'guardian'); this.encounters.guardianDefeatedAt = this.time; this._finish('won'); return; }
     if (e.elite) {
+      this._awardWeaponLoot(e, 'elite');
       this.eliteDefeated = true; this.encounters.eliteDefeatedAt = this.time;
       this._spawnIn = Math.max(this._spawnIn, 6);
       this.chestSpawned = true; this._drop('chest', e.x + 30, e.y + 16, 1);
@@ -343,6 +352,25 @@ export class ForestRun {
     const healthChance = this.player.hp < this.player.maxHp * .6 ? .23 : .08;
     if (this._random() < healthChance) this._drop('health', e.x + 13, e.y + 5, 18);
   }
+
+  _awardWeaponLoot(enemy, source) {
+    // One authored weapon reward per run. A guardian is the fallback for trials
+    // or a run without an elite reward; the ordinary relic chest stays separate.
+    if (!enemy?.dead || enemy.hp !== 0 || !this.enemies.includes(enemy) ||
+        (source !== 'elite' && source !== 'guardian') ||
+        (source === 'elite' && !enemy.elite) ||
+        (source === 'guardian' && enemy.type !== 'stag') ||
+        this.loot.some(item => item.id === 'xuantie')) return false;
+    const item = { id: 'xuantie',
+      dropId: `${this.mode}:${this.seed}:${source}:${enemy.id}:xuantie`,
+      source, mode: this.mode, enemyId: enemy.id, obtainedAt: this.time };
+    this.loot.push(item);
+    this._effect('weapon-loot', enemy.x, enemy.y, enemy.r + 12, .95,
+      { weaponId: item.id, dropId: item.dropId, source, mode: this.mode, enemyId: enemy.id });
+    return true;
+  }
+
+  _lootSnapshot() { return this.loot.map(item => ({ ...item })); }
 
   _damagePlayer(amount, fromX, fromY) {
     const p = this.player;
@@ -598,8 +626,8 @@ export class ForestRun {
     const options = [
       { id: 'power', title: '锋芒', kind: 'damage', description: `近战 ${s.damage}→${s.damage + 1} · 清霜破 ${s.pulseDamage}→${s.pulseDamage + 1}`,
         preview: { damage: { before: s.damage, after: s.damage + 1 }, pulseDamage: { before: s.pulseDamage, after: s.pulseDamage + 1 } } },
-      { id: 'quick', title: '疾刃', kind: 'attack_speed', maxRank: 4, description: `出剑间隔 ${fmt(s.interval)}→${fmt(Math.max(.62, s.interval * .85))}秒 · 最低0.62秒`,
-        preview: { interval: { before: s.interval, after: Math.max(.62, s.interval * .85) } } },
+      { id: 'quick', title: '疾刃', kind: 'attack_speed', maxRank: maxQuickRanks(this.weaponId), description: `出剑间隔 ${fmt(s.interval)}→${fmt(Math.max(MIN_ATTACK_INTERVAL, s.interval * .85))}秒 · 最低0.62秒`,
+        preview: { interval: { before: s.interval, after: Math.max(MIN_ATTACK_INTERVAL, s.interval * .85) } } },
       { id: 'guard', title: '护身', kind: 'armor', maxRank: 5, description: `减伤 ${s.armor}→${Math.min(5, s.armor + 1)} · 本次回血 ${heal(16)} · 减伤上限5`,
         preview: { armor: { before: s.armor, after: Math.min(5, s.armor + 1) } } },
       { id: 'renew', title: '生息', kind: 'recovery', maxRank: 4, description: `每秒恢复 ${fmt(s.regen)}→${fmt(Math.min(1.8, s.regen + .55))} · 本次回血 ${heal(32)}`,
@@ -665,7 +693,7 @@ export class ForestRun {
     if (!UPGRADE_IDS.includes(id)) return false;
     this._upgradeCounts[id]++;
     if (id === 'power') { s.damage++; s.pulseDamage++; }
-    if (id === 'quick') s.interval = Math.max(.62, s.interval * .85);
+    if (id === 'quick') s.interval = Math.max(MIN_ATTACK_INTERVAL, s.interval * .85);
     if (id === 'guard') { s.armor = Math.min(5, s.armor + 1); this._heal(16); }
     if (id === 'renew') { s.regen = Math.min(1.8, s.regen + .55); this._heal(32); }
     if (id === 'vitality') { p.maxHp += 18; this._heal(30); }
@@ -701,7 +729,7 @@ export class ForestRun {
   _finish(phase) {
     this.phase = phase; this.player.moving = false;
     this.levelChoices = []; this.upgradeTitle = ''; this.upgradeSource = null;
-    this.result = { mode: this.mode, trialPreset: [...this.trialPreset], time: this.time, kills: this.kills, level: this.player.level, chestOpened: this.chestOpened, build: this._buildSnapshot(), chapterId: LEVEL_RULES.id, chapterTitle: this.chapter.title, eliteDefeated: this.eliteDefeated };
+    this.result = { mode: this.mode, weaponId: this.weaponId, weapon: { ...this.weapon }, loot: this._lootSnapshot(), trialPreset: [...this.trialPreset], time: this.time, kills: this.kills, level: this.player.level, chestOpened: this.chestOpened, build: this._buildSnapshot(), chapterId: LEVEL_RULES.id, chapterTitle: this.chapter.title, eliteDefeated: this.eliteDefeated };
     this.enemies = this.enemies.filter(e => !e.dead);
   }
 
@@ -793,7 +821,7 @@ export class ForestRun {
 
   _ui() {
     const boss = this.enemies.find(e => !e.dead && (e.type === 'stag' || e.elite));
-    return { mode: this.mode, trialRelicChoice: this.trialRelicChoice, build: this._buildSnapshot(), trialPreset: [...this.trialPreset],
+    return { mode: this.mode, weaponId: this.weaponId, weapon: { ...this.weapon }, loot: this._lootSnapshot(), trialRelicChoice: this.trialRelicChoice, build: this._buildSnapshot(), trialPreset: [...this.trialPreset],
       trialConfig: this.mode === 'guardian-trial' ? { title: '首领试炼 · 固定修行', preset: [...this.trialPreset], startLevel: 7, relicSelection: this.trialRelicChoice ? 'choose-one' : 'none' } : null,
       chapter: this.chapter, encounters: { ...this.encounters }, stageHistory: this.stageHistory.map(s => ({ ...s })), phase: this.phase, time: this.time, kills: this.kills, level: this.player.level,
       player: { ...this.player }, bossSpawned: this.bossSpawned,
@@ -801,7 +829,7 @@ export class ForestRun {
       levelChoices: this.levelChoices.map(c => ({ ...c })), upgradeTitle: this.upgradeTitle,
       upgradeSource: this.upgradeSource, chestOpened: this.chestOpened,
       cooldowns: { attack: this.player.attackCooldown, pulse: this.player.pulseCooldown, pulseMax: this.stats.pulseInterval },
-      notice: this.notice ? { ...this.notice } : null, result: this.result ? { ...this.result } : null };
+      notice: this.notice ? { ...this.notice } : null, result: this.result ? { ...this.result, weapon: { ...this.result.weapon }, loot: this.result.loot.map(item => ({ ...item })) } : null };
   }
 
   snapshot() {

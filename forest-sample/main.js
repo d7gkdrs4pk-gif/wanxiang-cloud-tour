@@ -1,4 +1,4 @@
-import { ForestRun } from './simulation.js?v=f2-7';
+import { ForestRun } from './simulation.js?v=f2-9';
 import { createJoystick } from './joystick.js?v=f1-1';
 import { createSkillVFX } from './skill-vfx.js?v=f2-5';
 import { createCombatRenderer } from './combat-render.js?v=f2-5';
@@ -6,10 +6,14 @@ import { createCombatAudio } from './combat-audio.js?v=f2-5';
 import { createGuardianRenderer } from './guardian-render.js?v=f2-6';
 import { createGuardianAudio } from './guardian-audio.js?v=f2-6';
 import { createRelicRenderer } from './relic-render.js?v=f2-8';
+import { WEAPONS, weaponById } from './weapon-data.js?v=f2-9';
+import { createEquipmentStore } from './equipment-store.js?v=f2-9';
+import { createWeaponRenderer } from './weapon-render.js?v=f2-9';
 
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
-const W=1536,VERSION='雾林试炼 F.2.8',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX(),combatRenderer=createCombatRenderer(),guardianRenderer=createGuardianRenderer(),relicRenderer=createRelicRenderer();
-let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0,heroBlocked=false,heroReveal=0;
+const W=1536,VERSION='雾林试炼 F.2.9',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX(),combatRenderer=createCombatRenderer(),guardianRenderer=createGuardianRenderer(),relicRenderer=createRelicRenderer(),weaponRenderer=createWeaponRenderer(),equipmentStore=createEquipmentStore();
+let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0,heroBlocked=false,heroReveal=0,runId='',equipmentReturn='pause';
+let seenRunLoot=new Set(),lootReceipts=new Map();
 // A pinned seed reproduces a report; normal retries vary waves and upgrades.
 const seedText=new URL(location.href).searchParams.get('seed');
 const fixedSeed=/^\d{1,10}$/.test(seedText??'')&&Number(seedText)<=0xffffffff?Number(seedText):null;
@@ -17,8 +21,9 @@ const guardianTrial=new URL(location.href).searchParams.get('mode')==='guardian'
 const relicTrial=guardianTrial&&new URL(location.href).searchParams.get('relic')==='choose';
 if(guardianTrial){document.title='雾林试炼 · 古木灵鹿';document.querySelector('#loading .eyebrow').textContent='首领试炼 · 固定修行';document.querySelector('#loading h2').textContent='古木灵鹿';$('trial-guide').textContent='七阶预设 · 锋芒×2、疾刃、护身、壮心、轻步';$('result-eyebrow').textContent='首领试炼 · 固定修行';$('restart').firstChild.textContent='再战灵鹿';$('restart-pause').textContent='重战灵鹿';}
 if(relicTrial){document.title='雾林试炼 · 遗物试炼';document.querySelector('#loading .eyebrow').textContent='遗物试炼 · 固定七阶';$('result-eyebrow').textContent='遗物试炼 · 本局构筑';$('restart').firstChild.textContent='重选遗物再战';$('restart-pause').textContent='重选遗物再战';}
-for(const button of document.querySelectorAll('.mode-switch')){button.textContent=guardianTrial?'返回第一关':'遗物试炼';button.onclick=()=>{const url=new URL(location.href);url.searchParams.set('v','f2-8');if(guardianTrial){url.searchParams.delete('mode');url.searchParams.delete('relic');}else{url.searchParams.set('mode','guardian');url.searchParams.set('relic','choose');}location.href=url.href;};}
+for(const button of document.querySelectorAll('.mode-switch')){button.textContent=guardianTrial?'返回第一关':'遗物试炼';button.onclick=()=>{const url=new URL(location.href);url.searchParams.set('v','f2-9');if(guardianTrial){url.searchParams.delete('mode');url.searchParams.delete('relic');}else{url.searchParams.set('mode','guardian');url.searchParams.set('relic','choose');}location.href=url.href;};}
 function nextRunSeed(){if(fixedSeed!==null)return fixedSeed;return window.crypto?.getRandomValues?crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*0x100000000);}
+function nextRunId(){return window.crypto?.randomUUID?crypto.randomUUID():'run-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
 function majorEnemy(){return run?.enemies.find(e=>(e.type==='stag'||e.elite)&&e.hp>0);}
 const camera={x:768,y:940},telemetry={version:VERSION,ready:false,errors:[],inputEvents:0,assets:{},frames:[],occlusionFrames:0,solidOcclusionFrames:0,heroRevealFrames:0,heroFrames:{},started:performance.now(),language:'zh-CN'};
 const props=[
@@ -58,12 +63,12 @@ async function boot(){
   ]);
   for(const [k,a]of Object.entries(atlas))telemetry.assets[k]={width:a.image.width,height:a.image.height,frames:a.frames.size};
   telemetry.assets.ground={width:ground.width,height:ground.height};
-  combatRenderer.prepare(atlas);
+  combatRenderer.prepare(atlas);if(!weaponRenderer.prepare(atlas))throw Error('佩剑画卷未能展开，请重试');
   guardianRenderer.prepare();relicRenderer.prepare();
   restart();ready=true;telemetry.ready=true;telemetry.loadedAt=performance.now();$('loading').hidden=true;last=performance.now();requestAnimationFrame(loop);
  }catch(e){fail(e.message)}finally{clearTimeout(timeout)}
 }
-function restart(){joyEnd();keys.clear();skillVFX.reset();combatRenderer.reset();combatAudio.reset();guardianRenderer.reset();guardianAudio.reset();relicRenderer.reset();heroReveal=0;heroBlocked=false;run=new ForestRun({seed:nextRunSeed(),mode:guardianTrial?'guardian-trial':'story',trialRelicChoice:relicTrial});run.player.dirY=guardianTrial?-1:1;run.setObstacles(props.filter(p=>p.r).map(p=>({x:p.x,y:p.y,r:p.r})).concat([{x:1480,y:80,r:200}]));camera.x=run.player.x;camera.y=run.player.y;paused=false;shownPhase='';choiceKey='';previousHp=run.player.hp;previousNotice=run.notice?.text||'';telemetry.runStarted=performance.now();$('pause-panel').hidden=true;$('result-panel').hidden=true;$('choice-panel').hidden=true;$('hint').style.opacity=1;for(const p of props)p.fade=1;notice(relicTrial?'遗物试炼 · 择一遗珍':guardianTrial?'首领试炼 · 固定修行':'第一关 · 雾林初试',2400);updateUI();}
+function restart(){syncWeaponLoot(true);joyEnd();keys.clear();skillVFX.reset();combatRenderer.reset();combatAudio.reset();guardianRenderer.reset();guardianAudio.reset();relicRenderer.reset();weaponRenderer.reset();runId=nextRunId();seenRunLoot=new Set();lootReceipts=new Map();heroReveal=0;heroBlocked=false;run=new ForestRun({seed:nextRunSeed(),mode:guardianTrial?'guardian-trial':'story',trialRelicChoice:relicTrial,weaponId:equipmentStore.snapshot().equipped});run.player.dirY=guardianTrial?-1:1;run.setObstacles(props.filter(p=>p.r).map(p=>({x:p.x,y:p.y,r:p.r})).concat([{x:1480,y:80,r:200}]));camera.x=run.player.x;camera.y=run.player.y;paused=false;shownPhase='';choiceKey='';previousHp=run.player.hp;previousNotice=run.notice?.text||'';telemetry.runStarted=performance.now();$('pause-panel').hidden=true;$('result-panel').hidden=true;$('equipment-panel').hidden=true;$('choice-panel').hidden=true;$('hint').style.opacity=1;for(const p of props)p.fade=1;notice(run.weapon.title+' · '+(relicTrial?'择一遗珍':guardianTrial?'七阶修行试炼':'雾林初试'),2400);updateUI();}
 
 let audio=null,audioEnabled=true,audioMaster=null,audioTap=null;
 function audioOutput(){
@@ -115,8 +120,40 @@ const joyEnd=()=>joystick.release();
 $('attack').addEventListener('pointerdown',e=>{e.preventDefault();telemetry.inputEvents++;unlockAudio();if(ready&&!paused&&run.phase==='play')run.attack();});
 $('pulse').addEventListener('pointerdown',e=>{e.preventDefault();telemetry.inputEvents++;unlockAudio();if(ready&&!paused&&run.phase==='play'&&run.pulse())notice('清霜破',1000,'skill');});
 $('pause').onclick=()=>{if(!ready||run.phase!=='play')return;paused=true;joyEnd();renderBuild($('pause-build'),run._buildSnapshot());$('pause-panel').hidden=false;};$('resume').onclick=()=>{paused=false;$('pause-panel').hidden=true;last=performance.now();};$('restart').onclick=restart;$('restart-pause').onclick=restart;
-addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys.add(e.key.toLowerCase());unlockAudio();if(e.repeat)return;if(e.key===' '&&ready)run.attack();if(e.key.toLowerCase()==='q'&&ready)run.pulse();if(e.key==='Escape'&&ready){paused=!paused;if(paused)renderBuild($('pause-build'),run._buildSnapshot());$('pause-panel').hidden=!paused;}});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
-addEventListener('blur',()=>{keys.clear();joyEnd()});document.addEventListener('visibilitychange',()=>{last=performance.now();keys.clear();joyEnd();});
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys.add(e.key.toLowerCase());unlockAudio();if(e.repeat)return;if(e.key===' '&&ready&&!paused)run.attack();if(e.key.toLowerCase()==='q'&&ready&&!paused)run.pulse();if(e.key==='Escape'&&ready){if(!$('equipment-panel').hidden){closeEquipment();return;}paused=!paused;if(paused)renderBuild($('pause-build'),run._buildSnapshot());$('pause-panel').hidden=!paused;}});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+addEventListener('blur',()=>{keys.clear();joyEnd()});document.addEventListener('visibilitychange',()=>{last=performance.now();keys.clear();joyEnd();if(document.hidden)syncWeaponLoot(true);});addEventListener('pagehide',()=>syncWeaponLoot(true));
+function storageCopy(){const s=equipmentStore.snapshot();return s.saveStatus==='saved'?'已保存本机 · 同一浏览器可继续':'当前无法保存 · 仅本次打开有效';}
+function syncWeaponLoot(silent=false){
+ if(!run)return;const fresh=(run.loot||[]).filter(x=>!seenRunLoot.has(x.dropId));if(!fresh.length)return;
+ const receipt=equipmentStore.grantLoot({runId,loot:fresh});
+ for(const item of fresh){seenRunLoot.add(item.dropId);lootReceipts.set(item.id,{newlyOwned:receipt.granted.includes(item.id)});}
+ if(!silent&&receipt.granted.length){previousNotice=run.notice?.text||'';notice('获得'+receipt.granted.map(id=>weaponById(id).title).join('、')+' · 已收入武器库',2600);}
+}
+function weaponIcon(id,size=64){const c=document.createElement('canvas');c.className='weapon-icon';c.width=c.height=size*2;c.setAttribute('aria-hidden','true');const g=c.getContext('2d');g.scale(2,2);weaponRenderer.drawIcon(g,id,{x:0,y:0,size});return c;}
+function renderLoot(){
+ const box=$('result-loot');box.replaceChildren();const loot=run.result?.loot||run.loot||[];box.hidden=!loot.length;if(!loot.length)return;
+ const title=document.createElement('h3');title.textContent='本局战利品';box.append(title);
+ for(const item of loot){const w=weaponById(item.id),row=document.createElement('div');row.className='loot-receipt';row.append(weaponIcon(w.id,48));const copy=document.createElement('div'),name=document.createElement('b'),detail=document.createElement('small');name.textContent=w.title;detail.textContent=(lootReceipts.get(w.id)?.newlyOwned?'新获得':'已收录')+' · '+(equipmentStore.snapshot().saveStatus==='saved'?'已保存本机':'本次可用');copy.append(name,detail);row.append(copy);box.append(row);}
+}
+function renderEquipment(message=''){
+ const save=equipmentStore.snapshot(),current=run.weapon;const next=weaponById(save.equipped);
+ $('equipment-current').textContent=`本局佩剑：${current.title} · 实际剑伤 ${run.stats.damage} / 间隔 ${run.stats.interval.toFixed(2)}秒`;
+ $('equipment-next').textContent=`下局装备：${next.title} · 已拥有 ${save.owned.length}/${WEAPONS.length}`;
+ $('equipment-save').textContent=storageCopy();$('equipment-save').dataset.status=save.saveStatus;
+ $('equipment-message').textContent=message;$('equipment-list').replaceChildren();
+ for(const w of WEAPONS){
+  const owned=save.owned.includes(w.id),equipped=save.equipped===w.id,card=document.createElement('article');card.className='weapon-card'+(equipped?' selected':'')+(!owned?' locked':'');card.dataset.weaponId=w.id;
+  const top=document.createElement('div');top.className='weapon-heading';top.append(weaponIcon(w.id,64));const copy=document.createElement('div'),tag=document.createElement('small'),name=document.createElement('h3'),desc=document.createElement('p');tag.className='weapon-tag';tag.textContent=equipped?'下局已装备':owned?'已拥有':'尚未获得';name.textContent=w.title+' · '+w.style;desc.textContent=w.description;copy.append(tag,name,desc);top.append(copy);card.append(top);
+  const stats=document.createElement('div');stats.className='weapon-stats';for(const [label,value]of [['基础剑伤',String(w.damage)],['出剑间隔',w.interval.toFixed(2)+'秒']]){const col=document.createElement('div'),l=document.createElement('small'),v=document.createElement('b');l.textContent=label;v.textContent=value;col.append(l,v);stats.append(col);}card.append(stats);
+  const compare=document.createElement('p');compare.className='weapon-compare';const diffs=[['剑伤',w.damage-current.damage,false],['间隔',Number((w.interval-current.interval).toFixed(2)),true]];compare.append(document.createTextNode('相比本局佩剑：'));
+  for(let i=0;i<diffs.length;i++){const[label,n,interval]=diffs[i],part=document.createElement('span');part.className=n===0?'same':(interval?n<0:n>0)?'gain':'tradeoff';part.textContent=label+' '+(n>0?'+':'')+n+(interval?'秒':'');compare.append(part);if(i===0)compare.append(document.createTextNode(' · '));}card.append(compare);
+  const action=document.createElement('button');action.type='button';action.className=equipped?'secondary':'primary';action.dataset.equipWeapon=w.id;action.disabled=!owned||equipped;action.textContent=equipped?'已选作下局佩剑':owned?'下局装备':'击败精英或灵鹿获得';action.onclick=()=>{const result=equipmentStore.equip(w.id);if(result.ok){telemetry.inputEvents++;renderEquipment(w.title+'已选定 · 下局生效');}else renderEquipment('尚未获得此剑');};card.append(action);$('equipment-list').append(card);
+ }
+ $('equipment-start').textContent=equipmentReturn==='result'?'携剑再战':'重开并使用';$('equipment-close').textContent=equipmentReturn==='result'?'返回结算':'返回暂停';
+}
+function openEquipment(origin){if(!ready)return;syncWeaponLoot(true);equipmentReturn=origin;paused=true;joyEnd();keys.clear();$('pause-panel').hidden=true;$('result-panel').hidden=true;$('equipment-panel').hidden=false;renderEquipment();}
+function closeEquipment(){$('equipment-panel').hidden=true;keys.clear();if(equipmentReturn==='pause'){$('pause-panel').hidden=false;renderBuild($('pause-build'),run._buildSnapshot());paused=true;}else{$('result-panel').hidden=false;paused=false;}last=performance.now();}
+$('equipment-open-pause').onclick=()=>openEquipment('pause');$('equipment-open-result').onclick=()=>openEquipment('result');$('equipment-close').onclick=closeEquipment;$('equipment-close-top').onclick=closeEquipment;$('equipment-start').onclick=restart;
 const choiceArt={
  wind:{label:'剑势 · 本局唯一',color:'#a17e3c',path:'M10 28 29 5l4 1-1 5-18 21Zm-4-4 12 10m-7-5-7 8M23 23c14-7 17 6 6 10m-5-3 5 3-1-5'},
  frost:{label:'寒霜 · 本局唯一',color:'#4e9291',path:'M18 3v30M5 10l26 16M5 26 31 10M12 6l6 6 6-6M12 30l6-6 6 6'},
@@ -142,7 +179,7 @@ function presentChoices(){
  }
 }
 function renderBuild(target,build){
- target.replaceChildren();const heading=document.createElement('h3');heading.textContent='本局修行';target.append(heading);
+ target.replaceChildren();const sword=document.createElement('p');sword.className='build-weapon';sword.textContent='本局佩剑 · '+run.weapon.title;target.append(sword);const heading=document.createElement('h3');heading.textContent='本局修行';target.append(heading);
  const relic=document.createElement('p');relic.className='build-relic';relic.textContent=build.activeRelic?build.activeRelic.title+' · '+build.activeRelic.description:'尚未获得遗物 · 击败精英后开启宝箱';target.append(relic);
  const chips=document.createElement('div');chips.className='build-chips';let count=0;
  for(const [id,n]of Object.entries(build.upgradeCounts)){if(!n)continue;count+=n;const chip=document.createElement('span');chip.textContent=({power:'锋芒',quick:'疾刃',guard:'护身',renew:'生息',vitality:'壮心',flow:'轻步'})[id]+' '+n+'重';chips.append(chip);}
@@ -158,7 +195,7 @@ if(chapter){$('stage-label').textContent=guardianTrial?'首领试炼 · 固定�
 $('objective').hidden=!!boss;$('objective').style.opacity=.88;
 if(p.hp<previousHp){$('hud').classList.remove('hit-flash');void $('hud').offsetWidth;$('hud').classList.add('hit-flash');sound('hit')}previousHp=p.hp;
 if(run.phase==='upgrade'){presentChoices();$('choice-panel').hidden=false;}else $('choice-panel').hidden=true;
-if((run.phase==='won'||run.phase==='lost')&&shownPhase!==run.phase){renderBuild($('result-build'),run.result?.build||run._buildSnapshot());$('result-panel').hidden=false;$('result-title').textContent=guardianTrial?(run.phase==='won'?'试炼完成':'再试一次'):(run.phase==='won'?'林海复明':'且待重来');$('result-copy').textContent=guardianTrial?(run.phase==='won'?'古木灵鹿归于平静，本次试炼完成。':'抓住出招后的空隙，再试一次。'):(run.phase==='won'?'精英已破，守护者归于宁静。雾林初试完成。':`止步于${run.chapter?.stageTitle||'雾林'}，调整修行再来一试。`);$('result-stats').innerHTML=`<div><span>${run.kills}</span><small>斩妖</small></div><div><span>${p.level}</span><small>修为</small></div><div><span>${Math.floor(run.time/60)}分${String(Math.floor(run.time%60)).padStart(2,'0')}秒</span><small>历练</small></div>`;}shownPhase=run.phase;if(run.notice&&run.notice.text!==previousNotice){previousNotice=run.notice.text;notice(run.notice.text,2400);}if(performance.now()>noticeUntil)$('notice').classList.remove('show');}
+if((run.phase==='won'||run.phase==='lost')&&shownPhase!==run.phase){syncWeaponLoot(true);renderLoot();renderBuild($('result-build'),run.result?.build||run._buildSnapshot());$('result-panel').hidden=false;$('result-title').textContent=guardianTrial?(run.phase==='won'?'试炼完成':'再试一次'):(run.phase==='won'?'林海复明':'且待重来');$('result-copy').textContent=guardianTrial?(run.phase==='won'?'古木灵鹿归于平静，本次试炼完成。':'抓住出招后的空隙，再试一次。'):(run.phase==='won'?'精英已破，守护者归于宁静。雾林初试完成。':`止步于${run.chapter?.stageTitle||'雾林'}，调整修行再来一试。`);$('result-stats').innerHTML=`<div><span>${run.kills}</span><small>斩妖</small></div><div><span>${p.level}</span><small>修为</small></div><div><span>${Math.floor(run.time/60)}分${String(Math.floor(run.time%60)).padStart(2,'0')}秒</span><small>历练</small></div>`;}shownPhase=run.phase;if(run.notice&&run.notice.text!==previousNotice){previousNotice=run.notice.text;notice(run.notice.text,2400);}if(performance.now()>noticeUntil)$('notice').classList.remove('show');}
 
 function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
 const shadowStamp=document.createElement('canvas');shadowStamp.width=shadowStamp.height=64;{const g=shadowStamp.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(13,32,23,1)');r.addColorStop(.5,'rgba(13,32,23,.7)');r.addColorStop(1,'rgba(13,32,23,0)');g.fillStyle=r;g.fillRect(0,0,64,64);}
@@ -173,7 +210,7 @@ function drawPlayer(reveal=0){
  const shieldBuild=!reveal?run._buildSnapshot():null;
  if(!reveal)relicRenderer.drawPlayerShield(ctx,p,shieldBuild,run.time,{front:false});
  const pose=combatRenderer.heroPose(p,atlas,run.time,{track:!reveal});
- for(const l of pose.layers){sprite(l.a,l.f,p.x+l.x,p.y+l.y,l.s,l.alpha,false,l.rotate);if(!reveal&&l.alpha>.01)telemetry.heroFrames[l.name]=(telemetry.heroFrames[l.name]||0)+1;}
+ for(const l of pose.layers){if(!weaponRenderer.drawLayer(ctx,l,p.x,p.y,run.weaponId,{track:!reveal}))sprite(l.a,l.f,p.x+l.x,p.y+l.y,l.s,l.alpha,false,l.rotate);if(!reveal&&l.alpha>.01)telemetry.heroFrames[l.name]=(telemetry.heroFrames[l.name]||0)+1;}
  if(!reveal)relicRenderer.drawPlayerShield(ctx,p,shieldBuild,run.time,{front:true});
  ctx.restore();
 }
@@ -202,7 +239,9 @@ function drawProp(p,dt){const f=atlas.props.frames.get(p.type);if(!f)return;cons
  sprite(atlas.props,f,p.x,p.y,s,p.fade);
 }}
 function drawDrop(d){const t=run.time,id=d.id||0;const pulse=.7+.3*Math.sin(t*3+id),y=d.y+Math.sin(t*3+id)*1.8;softShadow(d.x,d.y+2,6,2,.16);if(d.type==='chest'){ctx.save();ctx.translate(d.x,y);ctx.fillStyle='#755b35';ctx.strokeStyle='#bda068';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(-12,-16,24,17,3);ctx.fill();ctx.stroke();const wood=ctx.createLinearGradient(0,-23,0,-13);wood.addColorStop(0,'#b7a76b');wood.addColorStop(.55,'#80673e');wood.addColorStop(1,'#6a5031');ctx.fillStyle=wood;ctx.beginPath();ctx.moveTo(-12,-14);ctx.bezierCurveTo(-14,-28,14,-28,12,-14);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#d2b66e';ctx.fillRect(-8,-22,2,21);ctx.fillRect(6,-22,2,21);ctx.fillRect(-2,-13,4,7);ctx.fillStyle='#eff0bf';ctx.fillRect(-.5,-11,1,2);ctx.restore();return;}if(d.type==='health'){ctx.strokeStyle='#e8d8b1';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(d.x-3,y-7);ctx.lineTo(d.x+3,y-7);ctx.moveTo(d.x,y-10);ctx.lineTo(d.x,y-4);ctx.stroke();return;}const g=ctx.createRadialGradient(d.x,y-4,1,d.x,y-4,11);g.addColorStop(0,'rgba(191,236,186,.23)');g.addColorStop(1,'rgba(167,228,184,0)');ctx.fillStyle=g;ctx.fillRect(d.x-11,y-15,22,22);ctx.fillStyle='#a9dcb3';ctx.strokeStyle='#e1edbd';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(d.x,y-10);ctx.lineTo(d.x+3.5,y-5);ctx.lineTo(d.x,y);ctx.lineTo(d.x-3,y-5);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=`rgba(255,248,203,${pulse})`;ctx.fillRect(d.x-1,y-8,1,4);}
-function drawEffect(e,front){if(relicRenderer.drawEffect(ctx,e,{front,time:run.time,player:run.player,shieldCurrent:run.relicState.shield}))return;if(guardianRenderer.drawEffect(ctx,e,{front,time:run.time}))return;const t=e.t||0,d=e.duration||.6,k=Math.min(1,t/d),a=1-k;
+function drawEffect(e,front){if(e.type==='weapon-loot'){
+ if(front){const k=Math.min(1,(e.t||0)/e.duration);ctx.save();ctx.translate(e.x,e.y-35-28*k);ctx.globalAlpha=1-k;weaponRenderer.drawIcon(ctx,e.weaponId,{x:-17,y:-17,size:34});ctx.font='12px "Forest UI Serif",serif';ctx.textAlign='center';ctx.fillStyle='#f1dfb1';ctx.strokeStyle='#233b2d';ctx.lineWidth=2;ctx.strokeText(weaponById(e.weaponId).title,0,28);ctx.fillText(weaponById(e.weaponId).title,0,28);ctx.restore();}return;}
+if(relicRenderer.drawEffect(ctx,e,{front,time:run.time,player:run.player,shieldCurrent:run.relicState.shield}))return;if(guardianRenderer.drawEffect(ctx,e,{front,time:run.time}))return;const t=e.t||0,d=e.duration||.6,k=Math.min(1,t/d),a=1-k;
  if(!e.elite&&skillVFX.draw(ctx,e,{front,player:run.player,time:run.time})){
   if(front&&!e.sounded&&e.type!=='slash'&&e.source!=='melee'){sound(e.type==='pulse'?'pulse':'hit');e.sounded=true;}
   return;
@@ -249,6 +288,6 @@ function draw(now,dt){heroBlocked=false;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fi
  // A quiet edge grade keeps native phone-sized actors ahead of the scenery.
  const g=ctx.createRadialGradient(vw*.5,vh*.5,Math.min(vw,vh)*.3,vw*.5,vh*.5,Math.max(vw,vh)*.65);g.addColorStop(0,'rgba(6,32,25,0)');g.addColorStop(1,'rgba(6,32,25,.17)');ctx.fillStyle=g;ctx.fillRect(0,0,vw,vh);drawMajorGuide();
 }
-function loop(now){requestAnimationFrame(loop);if(!ready||document.hidden){last=now;return;}const dt=Math.min(.15,Math.max(0,(now-last)/1000));last=now;try{if(!paused){const x=input.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),y=input.y+(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);run.step(dt,{x,y});}const p=run.player;camera.x+=(p.x-camera.x)*(1-Math.exp(-dt*6));camera.y+=(p.y-camera.y)*(1-Math.exp(-dt*6));const halfX=vw/zoom/2,topY=vh*.53/zoom,bottomY=vh*.47/zoom;camera.x=halfX<W/2?Math.max(halfX,Math.min(W-halfX,camera.x)):W/2;camera.y=topY+bottomY<W?Math.max(topY,Math.min(W-bottomY,camera.y)):W/2;consumeCombatAudio();draw(now,dt);if(frame++%4===0)updateUI();telemetry.frames.push({time:performance.timeOrigin+now,runTime:run.time,enemies:run.enemies.length,phase:run.phase});if(telemetry.frames.length>18000)telemetry.frames.shift();}catch(e){fail(e.message)}}
-window.__FOREST={snapshot:()=>({version:VERSION,ready,paused,viewport:[vw,vh],DPR:dpr,zoom,joystick:joystick.snapshot(),vfx:skillVFX.snapshot(),combat:combatRenderer.snapshot(),combatAudio:combatAudio.snapshot(),guardian:guardianRenderer.snapshot(),guardianAudio:guardianAudio.snapshot(),relicFX:relicRenderer.snapshot(),camera:{...camera},...run?.snapshot(),telemetry:{...telemetry,frames:undefined}}),project,unproject,audioStream:captureAudioStream,get audioContext(){return audio},get audioCaptureNode(){return audioTap},audioState:()=>({enabled:audioEnabled,state:audio?.state||'locked',currentTime:audio?.currentTime||0,sampleRate:audio?.sampleRate||0,captureReady:!!audioTap,combat:combatAudio.snapshot(),guardian:guardianAudio.snapshot()}),frames:()=>telemetry.frames.slice(),get simulation(){return run},get props(){return props},pause:()=>{paused=true},resume:()=>{paused=false;last=performance.now()}};
+function loop(now){requestAnimationFrame(loop);if(!ready||document.hidden){last=now;return;}const dt=Math.min(.15,Math.max(0,(now-last)/1000));last=now;try{if(!paused){const x=input.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),y=input.y+(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);run.step(dt,{x,y});}syncWeaponLoot();const p=run.player;camera.x+=(p.x-camera.x)*(1-Math.exp(-dt*6));camera.y+=(p.y-camera.y)*(1-Math.exp(-dt*6));const halfX=vw/zoom/2,topY=vh*.53/zoom,bottomY=vh*.47/zoom;camera.x=halfX<W/2?Math.max(halfX,Math.min(W-halfX,camera.x)):W/2;camera.y=topY+bottomY<W?Math.max(topY,Math.min(W-bottomY,camera.y)):W/2;consumeCombatAudio();draw(now,dt);if(frame++%4===0)updateUI();telemetry.frames.push({time:performance.timeOrigin+now,runTime:run.time,enemies:run.enemies.length,phase:run.phase});if(telemetry.frames.length>18000)telemetry.frames.shift();}catch(e){fail(e.message)}}
+window.__FOREST={snapshot:()=>({version:VERSION,ready,paused,runId,equipment:equipmentStore.snapshot(),weaponVisual:weaponRenderer.snapshot(),viewport:[vw,vh],DPR:dpr,zoom,joystick:joystick.snapshot(),vfx:skillVFX.snapshot(),combat:combatRenderer.snapshot(),combatAudio:combatAudio.snapshot(),guardian:guardianRenderer.snapshot(),guardianAudio:guardianAudio.snapshot(),relicFX:relicRenderer.snapshot(),camera:{...camera},...run?.snapshot(),telemetry:{...telemetry,frames:undefined}}),project,unproject,audioStream:captureAudioStream,get audioContext(){return audio},get audioCaptureNode(){return audioTap},audioState:()=>({enabled:audioEnabled,state:audio?.state||'locked',currentTime:audio?.currentTime||0,sampleRate:audio?.sampleRate||0,captureReady:!!audioTap,combat:combatAudio.snapshot(),guardian:guardianAudio.snapshot()}),frames:()=>telemetry.frames.slice(),get simulation(){return run},get props(){return props},pause:()=>{paused=true},resume:()=>{paused=false;last=performance.now()}};
 boot();
