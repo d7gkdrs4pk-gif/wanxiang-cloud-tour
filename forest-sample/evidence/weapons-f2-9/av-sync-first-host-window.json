@@ -1,0 +1,13 @@
+{
+  "scope": "AV helper initial assumption, not runtime or recording failure",
+  "status": "failed-helper-window",
+  "expectedVideoMarkerPTS": 24.14461332050449,
+  "assumedMaximumHostErrorSeconds": 0.6,
+  "actualEncodedMarkerPTS": [
+    23.4,
+    23.44,
+    23.48,
+    23.52
+  ],
+  "correction": "Identify the unique contiguous magenta marker within the pre-take encoded video, then anchor both actual encoded streams to the shared page marker. No recording/gameplay changes."
+}

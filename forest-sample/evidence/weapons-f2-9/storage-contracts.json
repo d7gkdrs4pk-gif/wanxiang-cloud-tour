@@ -1,0 +1,317 @@
+{
+  "scope": "CPU fake-Storage ownership/migration/failure cases only; native localStorage reload is validated separately by the browser agent",
+  "sourceSHA256": "efca39d4044d282cb54d05ba6a9bddd04d5bcedcbf0960a3462dd5bb85d83dcb",
+  "checks": [
+    {
+      "name": "fresh store persists only a starter weapon and rejects unowned equip",
+      "passed": true,
+      "evidence": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng"
+          ],
+          "equipped": "qingfeng",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 0,
+          "seenLootCount": 0
+        },
+        "persistedKeys": [
+          "schemaVersion",
+          "owned",
+          "equipped",
+          "seenLoot"
+        ]
+      }
+    },
+    {
+      "name": "real-shaped loot grants once and equip survives a new store instance",
+      "passed": true,
+      "evidence": {
+        "reloaded": {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "loaded",
+          "revision": 0,
+          "seenLootCount": 1
+        },
+        "duplicate": {
+          "ok": true,
+          "granted": [],
+          "alreadyOwned": [],
+          "duplicates": [
+            "story:36:elite:12:xuantie"
+          ],
+          "ignored": 0,
+          "changed": false,
+          "saveStatus": "saved",
+          "saveReason": null
+        }
+      }
+    },
+    {
+      "name": "same deterministic drop id on a different run is not a second owned item",
+      "passed": true,
+      "evidence": {
+        "ok": true,
+        "granted": [],
+        "alreadyOwned": [
+          "xuantie"
+        ],
+        "duplicates": [],
+        "ignored": 0,
+        "changed": true,
+        "saveStatus": "saved",
+        "saveReason": null
+      }
+    },
+    {
+      "name": "invalid envelopes and forged ids or sources cannot grant weapons or stats",
+      "passed": true,
+      "evidence": {
+        "ignored": 7,
+        "snapshot": {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng"
+          ],
+          "equipped": "qingfeng",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 0,
+          "seenLootCount": 0
+        }
+      }
+    },
+    {
+      "name": "snapshots and result arrays cannot mutate stored ownership",
+      "passed": true,
+      "evidence": {
+        "detached": true
+      }
+    },
+    {
+      "name": "a corrupted JSON record repairs to safe starter defaults",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 1,
+        "owned": [
+          "qingfeng"
+        ],
+        "equipped": "qingfeng",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "reset-invalid",
+        "revision": 0,
+        "seenLootCount": 0
+      }
+    },
+    {
+      "name": "schema one fields are whitelisted and starter is always retained",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 1,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "xuantie",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "repaired",
+        "revision": 0,
+        "seenLootCount": 1
+      }
+    },
+    {
+      "name": "legacy missing version and version zero migrate owned equipment",
+      "passed": true,
+      "evidence": [
+        {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "migrated",
+          "revision": 0,
+          "seenLootCount": 0
+        },
+        {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "migrated",
+          "revision": 0,
+          "seenLootCount": 0
+        }
+      ]
+    },
+    {
+      "name": "future schemas preserve their original bytes and continue only in memory",
+      "passed": true,
+      "evidence": {
+        "snapshot": {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "saveStatus": "memory-only",
+          "saveReason": "unsupported-schema",
+          "recovery": "unsupported-schema",
+          "revision": 2,
+          "seenLootCount": 1
+        },
+        "originalPreserved": true
+      }
+    },
+    {
+      "name": "unknown equipped item safely falls back without discarding valid owned items",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 1,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "qingfeng",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "repaired",
+        "revision": 0,
+        "seenLootCount": 0
+      }
+    },
+    {
+      "name": "missing or read-denied storage keeps the playable memory inventory",
+      "passed": true,
+      "evidence": [
+        {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "saveStatus": "memory-only",
+          "saveReason": "storage-unavailable",
+          "recovery": "new",
+          "revision": 2,
+          "seenLootCount": 1
+        },
+        {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "saveStatus": "memory-only",
+          "saveReason": "storage-read-failed",
+          "recovery": "unavailable",
+          "revision": 2,
+          "seenLootCount": 1
+        }
+      ]
+    },
+    {
+      "name": "quota errors and a no-op storage never claim a successful save",
+      "passed": true,
+      "evidence": [
+        {
+          "mode": "quota",
+          "live": {
+            "schemaVersion": 1,
+            "owned": [
+              "qingfeng",
+              "xuantie"
+            ],
+            "equipped": "xuantie",
+            "saveStatus": "memory-only",
+            "saveReason": "storage-write-failed",
+            "recovery": "new",
+            "revision": 2,
+            "seenLootCount": 1
+          },
+          "reload": {
+            "schemaVersion": 1,
+            "owned": [
+              "qingfeng"
+            ],
+            "equipped": "qingfeng",
+            "saveStatus": "memory-only",
+            "saveReason": "storage-write-failed",
+            "recovery": "loaded",
+            "revision": 0,
+            "seenLootCount": 0
+          }
+        },
+        {
+          "mode": "noop",
+          "live": {
+            "schemaVersion": 1,
+            "owned": [
+              "qingfeng",
+              "xuantie"
+            ],
+            "equipped": "xuantie",
+            "saveStatus": "memory-only",
+            "saveReason": "storage-verify-failed",
+            "recovery": "new",
+            "revision": 2,
+            "seenLootCount": 1
+          },
+          "reload": {
+            "schemaVersion": 1,
+            "owned": [
+              "qingfeng"
+            ],
+            "equipped": "qingfeng",
+            "saveStatus": "saved",
+            "saveReason": null,
+            "recovery": "loaded",
+            "revision": 0,
+            "seenLootCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "dedupe history is bounded across reload and cannot duplicate owned counts after eviction",
+      "passed": true,
+      "evidence": {
+        "seen": 128,
+        "inventorySize": 2
+      }
+    },
+    {
+      "name": "oversized and malformed numeric schema records preserve unknown data safely",
+      "passed": true,
+      "evidence": {
+        "oversizedReason": "oversized-save",
+        "numericSchemaReason": "unsupported-schema"
+      }
+    }
+  ],
+  "passed": 14,
+  "failed": 0
+}

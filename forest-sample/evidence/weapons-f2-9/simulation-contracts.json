@@ -1,0 +1,269 @@
+{
+  "scope": "F2.9 weapon simulation contracts; synthetic fixtures explicitly marked, full trial bots use normal APIs, not browser or physical-device evidence",
+  "sourceSHA256": "b74554effc015bc21724299070ead49af4d880ddf109a9fec6acb0ef2f3958a9",
+  "catalogueSHA256": "d83fecdfd6364d40edbe47364d8542852cd13990d78d87a241ebe9e6e944bf7e",
+  "checks": [
+    {
+      "name": "catalogue has only two immutable authoritative weapon definitions",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": {
+        "ids": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "minInterval": 0.62
+      }
+    },
+    {
+      "name": "unknown and crafted constructor values cannot supply weapon stats or loot",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": {
+        "fallback": "qingfeng",
+        "injectedFieldsIgnored": true
+      }
+    },
+    {
+      "name": "weapon selection fixes only starting melee damage and cadence",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": [
+        {
+          "id": "qingfeng",
+          "stats": {
+            "weaponDamage": 2,
+            "baseInterval": 0.9,
+            "damage": 2,
+            "interval": 0.9,
+            "range": 106,
+            "pulseDamage": 3,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "armor": 0,
+            "regen": 0,
+            "magnet": 124
+          }
+        },
+        {
+          "id": "xuantie",
+          "stats": {
+            "weaponDamage": 3,
+            "baseInterval": 1.15,
+            "damage": 3,
+            "interval": 1.15,
+            "range": 106,
+            "pulseDamage": 3,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "armor": 0,
+            "regen": 0,
+            "magnet": 124
+          }
+        }
+      ]
+    },
+    {
+      "name": "trial six shared upgrades combine correctly with each equipped sword",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": [
+        {
+          "id": "qingfeng",
+          "damage": 4,
+          "interval": 0.765
+        },
+        {
+          "id": "xuantie",
+          "damage": 5,
+          "interval": 0.9774999999999999
+        }
+      ]
+    },
+    {
+      "name": "live weapon cannot be reassigned, restart retains it, next construction can change it",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": {
+        "live": "qingfeng",
+        "next": "xuantie"
+      }
+    },
+    {
+      "name": "power and quick previews match exact post-choice values and dynamic rank caps",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": [
+        {
+          "id": "qingfeng",
+          "maxRank": 3,
+          "finalInterval": 0.62,
+          "weaponDamage": 2,
+          "powerDamage": 3
+        },
+        {
+          "id": "xuantie",
+          "maxRank": 4,
+          "finalInterval": 0.62,
+          "weaponDamage": 3,
+          "powerDamage": 4
+        }
+      ]
+    },
+    {
+      "name": "both swords still hit only at .22 and complete the .56 action",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": [
+        {
+          "id": "qingfeng",
+          "damage": 4,
+          "hitAt": 0.22066666666666668,
+          "endAt": 0.5629999999999991
+        },
+        {
+          "id": "xuantie",
+          "damage": 5,
+          "hitAt": 0.22066666666666668,
+          "endAt": 0.5629999999999991
+        }
+      ]
+    },
+    {
+      "name": "ordinary enemy death never produces permanent weapon loot",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "ordinaryKills": 1,
+        "loot": 0
+      }
+    },
+    {
+      "name": "registered elite death guarantees weapon once and leaves relic chest reward intact",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "reward": {
+          "id": "xuantie",
+          "dropId": "story:36:elite:1:xuantie",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 1,
+          "obtainedAt": 0
+        },
+        "chestStillDropped": true,
+        "activeWeaponUnchanged": true
+      }
+    },
+    {
+      "name": "guardian fallback reward enters result before victory and remains explicitly trial-mode",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "actualAttack": true,
+        "syntheticEnemyHPFixture": true,
+        "mode": "guardian-trial",
+        "loot": [
+          {
+            "id": "xuantie",
+            "dropId": "guardian-trial:36:guardian:3:xuantie",
+            "source": "guardian",
+            "mode": "guardian-trial",
+            "enemyId": 3,
+            "obtainedAt": 0.22000000000000045
+          }
+        ]
+      }
+    },
+    {
+      "name": "elite plus guardian in one run still awards one weapon",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "lootCount": 1,
+        "source": "elite"
+      }
+    },
+    {
+      "name": "loot requires an actual registered defeated major, not a supplied marker",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "unregisteredRejected": true,
+        "aliveRejected": true,
+        "sourceWhiteList": true
+      }
+    },
+    {
+      "name": "loot and weapon snapshots are detached and restart clears only per-run rewards",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "detached": true,
+        "restartWeapon": "xuantie",
+        "restartLoot": 0
+      }
+    },
+    {
+      "name": "loot drop id is deterministic for a replayed seed while mode/source stay explicit",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "dropId": "story:531:elite:1:xuantie",
+        "storageRunIdRequiredForCrossRunDedupe": true
+      }
+    },
+    {
+      "name": "choice pause freezes weapon cooldown and loot with no live mutation",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "frozenAt": 0,
+        "woodStillWorks": true
+      }
+    },
+    {
+      "name": "both equipped swords can genuinely win the authored guardian through ordinary simulation APIs",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": {
+        "gameplayStateInjection": false,
+        "authoredObstacles": 20,
+        "runs": [
+          {
+            "weaponId": "qingfeng",
+            "phase": "won",
+            "time": 31.46666666666616,
+            "hp": 118,
+            "frames": 1888,
+            "loot": {
+              "id": "xuantie",
+              "dropId": "guardian-trial:36:guardian:3:xuantie",
+              "source": "guardian",
+              "mode": "guardian-trial",
+              "enemyId": 3,
+              "obtainedAt": 31.46666666666616
+            }
+          },
+          {
+            "weaponId": "xuantie",
+            "phase": "won",
+            "time": 30.933333333332858,
+            "hp": 118,
+            "frames": 1856,
+            "loot": {
+              "id": "xuantie",
+              "dropId": "guardian-trial:36:guardian:3:xuantie",
+              "source": "guardian",
+              "mode": "guardian-trial",
+              "enemyId": 3,
+              "obtainedAt": 30.933333333332858
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "passed": 16,
+  "failed": 0
+}

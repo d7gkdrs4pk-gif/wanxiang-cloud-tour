@@ -1,0 +1,221 @@
+{
+  "scope": "CPU integration checks; all synthetic envelopes, fixed actors, direct modifier and lethal-callback fixtures are labelled. No normal-play, native, pixel or hardware claims.",
+  "sourceHashes": {
+    "simulation.js": "b74554effc015bc21724299070ead49af4d880ddf109a9fec6acb0ef2f3958a9",
+    "weapon-data.js": "d83fecdfd6364d40edbe47364d8542852cd13990d78d87a241ebe9e6e944bf7e",
+    "equipment-store.js": "efca39d4044d282cb54d05ba6a9bddd04d5bcedcbf0960a3462dd5bb85d83dcb"
+  },
+  "sourceFrozenDuringRun": true,
+  "tests": [
+    {
+      "name": "new saves own only the starter, both catalogue values are authoritative",
+      "passed": true,
+      "evidence": {
+        "catalogue": [
+          {
+            "id": "qingfeng",
+            "title": "青锋剑",
+            "category": "weapon",
+            "style": "轻快",
+            "damage": 2,
+            "interval": 0.9,
+            "description": "青银细刃，出剑轻快；适合连续追击。"
+          },
+          {
+            "id": "xuantie",
+            "title": "玄铁剑",
+            "category": "weapon",
+            "style": "沉稳",
+            "damage": 3,
+            "interval": 1.15,
+            "description": "宽厚铁刃，单剑更重；出剑间隔较长。"
+          }
+        ],
+        "unearnedEquipDenied": true
+      }
+    },
+    {
+      "name": "fixed six real upgrades compose with either weapon without changing skill damage",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "qingfeng",
+          "weapon": {
+            "id": "qingfeng",
+            "title": "青锋剑",
+            "category": "weapon",
+            "style": "轻快",
+            "damage": 2,
+            "interval": 0.9,
+            "description": "青银细刃，出剑轻快；适合连续追击。"
+          },
+          "stats": {
+            "weaponDamage": 2,
+            "baseInterval": 0.9,
+            "damage": 4,
+            "interval": 0.765,
+            "range": 106,
+            "pulseDamage": 5,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "armor": 1,
+            "regen": 0,
+            "magnet": 152
+          }
+        },
+        {
+          "id": "xuantie",
+          "weapon": {
+            "id": "xuantie",
+            "title": "玄铁剑",
+            "category": "weapon",
+            "style": "沉稳",
+            "damage": 3,
+            "interval": 1.15,
+            "description": "宽厚铁刃，单剑更重；出剑间隔较长。"
+          },
+          "stats": {
+            "weaponDamage": 3,
+            "baseInterval": 1.15,
+            "damage": 5,
+            "interval": 0.9774999999999999,
+            "range": 106,
+            "pulseDamage": 5,
+            "pulseRadius": 188,
+            "pulseInterval": 8,
+            "armor": 1,
+            "regen": 0,
+            "magnet": 152
+          }
+        }
+      ]
+    },
+    {
+      "name": "equipment selection changes next construction, never current combat or its snapshots",
+      "passed": true,
+      "evidence": {
+        "scope": "Synthetic storage envelope solely to test the module boundary, not earned loot gameplay",
+        "liveWeapon": "qingfeng",
+        "nextWeapon": "xuantie",
+        "reloaded": {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "loaded",
+          "revision": 0,
+          "seenLootCount": 1
+        }
+      }
+    },
+    {
+      "name": "seen loot identity survives store recreation and does not create repeated ownership",
+      "passed": true,
+      "evidence": {
+        "first": {
+          "ok": true,
+          "granted": [
+            "xuantie"
+          ],
+          "alreadyOwned": [],
+          "duplicates": [],
+          "ignored": 0,
+          "changed": true,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "repeated": {
+          "ok": true,
+          "granted": [],
+          "alreadyOwned": [],
+          "duplicates": [
+            "synthetic:d1"
+          ],
+          "ignored": 0,
+          "changed": false,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "persisted": {
+          "schemaVersion": 1,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "seenLoot": [
+            {
+              "runId": "synthetic:r1",
+              "dropId": "synthetic:d1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "unknown weapon ids fall back and damage/cooldown timing is still .22/.56",
+      "passed": true,
+      "evidence": {
+        "syntheticFixedTarget": true,
+        "evidence": [
+          {
+            "id": "qingfeng",
+            "damage": 2,
+            "enemyHP": 18,
+            "attackEnd": -1
+          },
+          {
+            "id": "xuantie",
+            "damage": 3,
+            "enemyHP": 17,
+            "attackEnd": -1
+          }
+        ]
+      }
+    },
+    {
+      "name": "weapon-specific quick cap metadata matches the number of actual modifier applications",
+      "passed": true,
+      "evidence": {
+        "syntheticChoiceApplication": true,
+        "evidence": [
+          {
+            "id": "qingfeng",
+            "capRanks": 3,
+            "actualInterval": 0.62
+          },
+          {
+            "id": "xuantie",
+            "capRanks": 4,
+            "actualInterval": 0.62
+          }
+        ]
+      }
+    },
+    {
+      "name": "living or fabricated enemies cannot create weapon loot, and one real death callback rewards once",
+      "passed": true,
+      "evidence": {
+        "scope": "Explicit synthetic lethal damage callback fixture, not normal-play victory",
+        "loot": [
+          {
+            "id": "xuantie",
+            "dropId": "guardian-trial:15734582:guardian:3:xuantie",
+            "source": "guardian",
+            "mode": "guardian-trial",
+            "enemyId": 3,
+            "obtainedAt": 0
+          }
+        ],
+        "phase": "won",
+        "killCount": 1
+      }
+    }
+  ],
+  "passed": 7,
+  "failed": 0
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "Synthetic renderer geometry/cache/immutability contracts only. No pixel quality or native gameplay is inferred from the no-pixel Canvas mock.",
+  "checks": [
+    {
+      "name": "all28 authored poses covered and prepare is idempotent",
+      "passed": true,
+      "evidence": {
+        "poses": 28,
+        "caches": [
+          28,
+          28,
+          2
+        ]
+      }
+    },
+    {
+      "name": "all poses render both independent weapons at original layer and finite hand/tip coordinates",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: 21.999989761164652 != 22",
+      "stack": "AssertionError [ERR_ASSERTION]: 21.999989761164652 != 22\n    at near (file:///workspace/qa-forest/weapons-f2-9/art/contracts.mjs:13:64)\n    at file:///workspace/qa-forest/weapons-f2-9/art/contracts.mjs:15:573\n    at check (file:///workspace/qa-forest/weapons-f2-9/art/contracts.mjs:12:44)\n    at file:///workspace/qa-forest/weapons-f2-9/art/contracts.mjs:15:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)"
+    },
+    {
+      "name": "layer rotation and bob are included in world attachment coordinates",
+      "passed": true,
+      "evidence": {
+        "weaponId": "qingfeng",
+        "frameName": "idle-front",
+        "alpha": 1,
+        "footX": 100,
+        "footY": 200,
+        "layerX": 0,
+        "layerY": -1.2,
+        "gripX": 126.65605095541402,
+        "gripY": 186.6566878980892,
+        "guardX": 124.28662420382166,
+        "guardY": 185.66942675159237,
+        "tipX": 107.06940220382165,
+        "tipY": 171.97389875159237,
+        "bladeLengthCSS": 22,
+        "bladeWidthCSS": 2.2,
+        "guardWidthCSS": 5.4,
+        "oldMetalRemoved": true
+      }
+    },
+    {
+      "name": "weapon image drawn by inventory icon is the exact same cached design as the game layer",
+      "passed": true,
+      "evidence": {
+        "sameCanvases": true
+      }
+    },
+    {
+      "name": "alpha is inherited and restored; input metadata remains immutable",
+      "passed": true,
+      "evidence": {
+        "drawingAlpha": 0.2,
+        "restoredAlpha": 0.5
+      }
+    },
+    {
+      "name": "unknown frames explicitly fall back and reset keeps all prepared caches",
+      "passed": true,
+      "evidence": {
+        "cachesRetained": true
+      }
+    }
+  ],
+  "sourceSHA256": "7a5a8a1fbac14ea904b7feb58ac480129e0a4a82aeb8371ae0ec13dcde8a609f",
+  "passed": 5,
+  "failed": 1
+}

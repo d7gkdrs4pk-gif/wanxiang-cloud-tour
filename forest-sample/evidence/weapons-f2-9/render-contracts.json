@@ -1,0 +1,73 @@
+{
+  "scope": "Synthetic renderer geometry/cache/immutability contracts only. No pixel quality or native gameplay is inferred from the no-pixel Canvas mock.",
+  "checks": [
+    {
+      "name": "all28 authored poses covered and prepare is idempotent",
+      "passed": true,
+      "evidence": {
+        "poses": 28,
+        "caches": [
+          28,
+          28,
+          2
+        ]
+      }
+    },
+    {
+      "name": "all poses render both independent weapons at original layer and finite hand/tip coordinates",
+      "passed": true,
+      "evidence": {
+        "rendered": 56,
+        "fallbacks": 0
+      }
+    },
+    {
+      "name": "layer rotation and bob are included in world attachment coordinates",
+      "passed": true,
+      "evidence": {
+        "weaponId": "qingfeng",
+        "frameName": "idle-front",
+        "alpha": 1,
+        "footX": 100,
+        "footY": 200,
+        "layerX": 0,
+        "layerY": -1.2,
+        "gripX": 126.65605095541402,
+        "gripY": 186.6566878980892,
+        "guardX": 124.28662420382166,
+        "guardY": 185.66942675159237,
+        "tipX": 107.06940612742721,
+        "tipY": 171.97390187264463,
+        "bladeLengthCSS": 22,
+        "bladeWidthCSS": 2.2,
+        "guardWidthCSS": 5.4,
+        "oldMetalRemoved": true
+      }
+    },
+    {
+      "name": "weapon image drawn by inventory icon is the exact same cached design as the game layer",
+      "passed": true,
+      "evidence": {
+        "sameCanvases": true
+      }
+    },
+    {
+      "name": "alpha is inherited and restored; input metadata remains immutable",
+      "passed": true,
+      "evidence": {
+        "drawingAlpha": 0.2,
+        "restoredAlpha": 0.5
+      }
+    },
+    {
+      "name": "unknown frames explicitly fall back and reset keeps all prepared caches",
+      "passed": true,
+      "evidence": {
+        "cachesRetained": true
+      }
+    }
+  ],
+  "sourceSHA256": "d6f4ebdffaa2868c083c01afca08fee2a04c6fbbf2678d434534026708b1d57a",
+  "passed": 6,
+  "failed": 0
+}

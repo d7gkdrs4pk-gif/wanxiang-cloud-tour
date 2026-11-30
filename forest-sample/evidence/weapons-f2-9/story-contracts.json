@@ -1,0 +1,305 @@
+{
+  "scope": "F2.9 independent two-weapon complete story smoke. CPU only; both runs use normal constructor/setObstacles/step/attack/pulse/choose/read APIs. No HP, enemy, clock or position edits; not browser or physical-device evidence.",
+  "physicalIPhone": false,
+  "source": {
+    "simulationSHA256": "b74554effc015bc21724299070ead49af4d880ddf109a9fec6acb0ef2f3958a9",
+    "mainSHA256": "cd7d74d1d96500cb66409bb22398915c9ae4ce5d726fed839b14f28e469fdaf4"
+  },
+  "obstacles": [
+    {
+      "x": 430,
+      "y": 480,
+      "r": 23
+    },
+    {
+      "x": 800,
+      "y": 470,
+      "r": 23
+    },
+    {
+      "x": 1240,
+      "y": 460,
+      "r": 23
+    },
+    {
+      "x": 1120,
+      "y": 680,
+      "r": 23
+    },
+    {
+      "x": 465,
+      "y": 800,
+      "r": 23
+    },
+    {
+      "x": 1055,
+      "y": 1000,
+      "r": 23
+    },
+    {
+      "x": 520,
+      "y": 1195,
+      "r": 23
+    },
+    {
+      "x": 1130,
+      "y": 1380,
+      "r": 23
+    },
+    {
+      "x": 265,
+      "y": 1355,
+      "r": 23
+    },
+    {
+      "x": 275,
+      "y": 390,
+      "r": 23
+    },
+    {
+      "x": 1395,
+      "y": 1080,
+      "r": 23
+    },
+    {
+      "x": 1385,
+      "y": 740,
+      "r": 23
+    },
+    {
+      "x": 631,
+      "y": 778,
+      "r": 20
+    },
+    {
+      "x": 950,
+      "y": 500,
+      "r": 18
+    },
+    {
+      "x": 357,
+      "y": 1030,
+      "r": 21
+    },
+    {
+      "x": 1095,
+      "y": 1210,
+      "r": 17
+    },
+    {
+      "x": 865,
+      "y": 1190,
+      "r": 17
+    },
+    {
+      "x": 1245,
+      "y": 560,
+      "r": 17
+    },
+    {
+      "x": 1050,
+      "y": 275,
+      "r": 21
+    },
+    {
+      "x": 1480,
+      "y": 80,
+      "r": 200
+    }
+  ],
+  "checks": [
+    {
+      "name": "normal story completes with qingfeng",
+      "passed": true,
+      "wallMs": 224.597844,
+      "weaponId": "qingfeng",
+      "seed": 15734582,
+      "time": 167.1166666666918,
+      "hp": 100,
+      "kills": 117,
+      "level": 8,
+      "eliteAt": 65.01666666666426,
+      "eliteDefeatedAt": 81.31666666666334,
+      "guardianAt": 150.0000000000115,
+      "chestOpened": true,
+      "loot": [
+        {
+          "id": "xuantie",
+          "dropId": "story:15734582:elite:267:xuantie",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 267,
+          "obtainedAt": 81.31666666666334
+        }
+      ],
+      "stageIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "choices": [
+        {
+          "time": 9.433333333333382,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 24.23333333333324,
+          "id": "renew",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 39.69999999999903,
+          "id": "quick",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 60.233333333331196,
+          "id": "renew",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 81.79999999999664,
+          "id": "wind",
+          "source": "chest",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 91.36666666666277,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 112.73333333332822,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 132.91666666666458,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        }
+      ],
+      "foot": {
+        "samples": 10027,
+        "minRootClearance": 0.2704805659267606,
+        "maxEnemies": 9
+      }
+    },
+    {
+      "name": "normal story completes with xuantie",
+      "passed": true,
+      "wallMs": 129.99936599999995,
+      "weaponId": "xuantie",
+      "seed": 15734582,
+      "time": 165.6166666666906,
+      "hp": 100,
+      "kills": 118,
+      "level": 8,
+      "eliteAt": 65.01666666666426,
+      "eliteDefeatedAt": 77.13333333333024,
+      "guardianAt": 150.0000000000115,
+      "chestOpened": true,
+      "loot": [
+        {
+          "id": "xuantie",
+          "dropId": "story:15734582:elite:272:xuantie",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 272,
+          "obtainedAt": 77.13333333333024
+        }
+      ],
+      "stageIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "choices": [
+        {
+          "time": 9.433333333333382,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 24.23333333333324,
+          "id": "renew",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 37.94999999999913,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 54.433333333331525,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 77.69999999999688,
+          "id": "wind",
+          "source": "chest",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 84.51666666666316,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 109.36666666666174,
+          "id": "quick",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 132.71666666666442,
+          "id": "quick",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        }
+      ],
+      "foot": {
+        "samples": 9937,
+        "minRootClearance": 0.06321972364977313,
+        "maxEnemies": 10
+      }
+    }
+  ],
+  "sourceUnchanged": true,
+  "passed": 2,
+  "failed": 0
+}
