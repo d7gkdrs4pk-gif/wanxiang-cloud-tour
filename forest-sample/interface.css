@@ -1,6 +1,6 @@
 /* Original forest UI. Both bundled Noto-derived subsets use the SIL OFL. */
-@font-face{font-family:"Forest UI Serif";src:url("assets/fonts/ui-serif.woff2?v=f2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Forest UI Sans";src:url("assets/fonts/ui-sans.woff2?v=f2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Forest UI Serif";src:url("assets/fonts/ui-serif.woff2?v=f2-6") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Forest UI Sans";src:url("assets/fonts/ui-sans.woff2?v=f2-6") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 :root{--ui-serif:"Forest UI Serif","Songti SC",serif;--ui-sans:"Forest UI Sans","PingFang SC",system-ui,sans-serif;--ui-ink:#29483b;--ui-paper:#eeeedd;--ui-soft:#bbcaaf}
 body{font-family:var(--ui-sans);font-synthesis:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{font-family:var(--ui-sans);font-weight:400}
@@ -75,3 +75,6 @@ button{font-family:var(--ui-sans);font-weight:400}
 #notice:not(.skill-notice){top:calc(var(--safe-top) + 132px)}
 @media(max-height:550px){#notice.skill-notice{top:auto;bottom:86px;font-size:14px;letter-spacing:2px;max-width:calc(100% - 240px);padding:4px 12px}}
 @media(max-height:550px){#notice:not(.skill-notice){top:auto;bottom:86px;font-size:14px;letter-spacing:1px;max-width:calc(100% - 240px);padding:4px 12px}}
+
+/* Boss state uses the same danger/moss palette as its real floor geometry. */
+#boss[data-phase="windup"] small,#boss[data-phase="charge"] small{color:#efb195}#boss[data-phase="recover"] small{color:#c1d8a5}#boss[data-phase="recover"] .boss-track{border-color:#a8c88d80}.mode-switch{margin-top:8px!important}

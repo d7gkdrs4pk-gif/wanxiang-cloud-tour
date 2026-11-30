@@ -21,7 +21,7 @@ The builder needs Python 3, fontTools and Brotli, plus the installed upstream
 Noto CJK collections at the paths recorded in `SOURCES.json`. The system Python
 already has these dependencies; the default workspace Python lacks Brotli.
 The builder reads current Chinese/punctuation in `index.html`, `main.js`,
-`simulation.js` and `style.css`, ASCII characters, and planned UI wording in
+`simulation.js`, `style.css` and `guardian-render.js`, ASCII characters, and planned UI wording in
 `extra-copy.txt`. It writes only this font directory. Rerun after adding UI copy;
 `characters.txt` and the missing-glyph lists make coverage reviewable.
 
