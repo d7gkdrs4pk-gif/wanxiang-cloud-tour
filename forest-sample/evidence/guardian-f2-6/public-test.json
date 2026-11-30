@@ -1,7 +1,7 @@
 {
   "sourceCommit": "53176f1c19f10833627a6b1d57d8e9788efa62fc",
-  "primary": "public/test.json",
-  "validation": "public/validation.json",
+  "primary": "public-native-session.json",
+  "validation": "public-native-validation.json",
   "performance": {
     "allActive": {
       "frames": 1491,
@@ -23,7 +23,7 @@
   "normalDefeat": {
     "time": 21.699066666666912,
     "playerHP": 0,
-    "report": "flows/test.json"
+    "report": "native-flows.json"
   },
   "warningGeometryMatchesActualEffects": true,
   "allCastDirectionsLocked": true,
@@ -41,5 +41,10 @@
   "avSyncAndEncodedDelivery": "Performed by root from actual marker/audio; final common capture24.874s, not a speed change",
   "environment": "Cloud Linux Chromium390x844DPR1; WebKit compatibility separately. Not a physical iPhone or WeChat device.",
   "firstHitAndVictoryTakePreserved": "local-first-stomp-hit/test.json",
-  "controllerPolicy": "Final public neutral range115–135 for both attacks; no hidden nextAttackKind reads; react only to visible tell and shape."
+  "controllerPolicy": "Final public neutral range115–135 for both attacks; no hidden nextAttackKind reads; react only to visible tell and shape.",
+  "workspacePaths": {
+    "primary": "public/test.json",
+    "validation": "public/validation.json",
+    "normalDefeatReport": "flows/test.json"
+  }
 }

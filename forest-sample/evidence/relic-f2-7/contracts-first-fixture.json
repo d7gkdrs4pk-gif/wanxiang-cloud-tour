@@ -1,0 +1,121 @@
+{
+  "scope": "CPU explicit synthetic boundary fixtures; not physical-device or native-play evidence",
+  "sourceSHA256": "d2973a91fc511043c7022a439a8553c7204ec9a4c2e5b76206cdc292cf3d5c56",
+  "tests": [
+    {
+      "name": "official choice is frozen at time zero and selects exactly one relic",
+      "passed": true,
+      "evidence": {
+        "time0": true,
+        "choices": 3,
+        "oneRelic": true
+      }
+    },
+    {
+      "name": "legacy trial and default story keep baseline statistics without new passives",
+      "passed": true,
+      "evidence": {
+        "legacyTrialUnchanged": true,
+        "storyIgnoresTrialOption": true
+      }
+    },
+    {
+      "name": "third effective swing adds damage once to each target, empty swings do not count",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n992 !== 986\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n992 !== 986\n\n    at file:///workspace/qa-forest/relic-f2-7/contracts.mjs:13:335\n    at test (file:///workspace/qa-forest/relic-f2-7/contracts.mjs:5:65)\n    at file:///workspace/qa-forest/relic-f2-7/contracts.mjs:13:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)"
+    },
+    {
+      "name": "enhanced lethal sword has one death, one kill and one XP drop",
+      "passed": true,
+      "evidence": {
+        "killCount": 1,
+        "xpDropCount": 1,
+        "xp": 4
+      }
+    },
+    {
+      "name": "frost shortens actual current cooldown once for a multi-target hit",
+      "passed": true,
+      "evidence": {
+        "afterCooldown": 7.309999999999963,
+        "saved": 0.45
+      }
+    },
+    {
+      "name": "frost clamps partial cooldown and ready skills produce no fake benefit",
+      "passed": true,
+      "evidence": {
+        "partialSaved": 0.0799999999999998,
+        "readyDidNotProc": true
+      }
+    },
+    {
+      "name": "wood absorbs after armor, keeps invulnerability and does not stack",
+      "passed": true,
+      "evidence": {
+        "incoming": 23,
+        "armor": 1,
+        "absorbed": 12,
+        "hpLoss": 10
+      }
+    },
+    {
+      "name": "a fully shielded hit still returns true and consumes boss charge hit flag",
+      "passed": true,
+      "evidence": {
+        "syntheticBossDamage": 10,
+        "actualCharge": true,
+        "absorbed": 9,
+        "hitFlag": true,
+        "hpLoss": 0
+      }
+    },
+    {
+      "name": "shield refresh uses ten simulation seconds, freezes in choices and never stacks",
+      "passed": true,
+      "evidence": {
+        "refreshCount": 2,
+        "cap": 12
+      }
+    },
+    {
+      "name": "trial presets and ordinary choices share counts, card previews and cap wording",
+      "passed": true,
+      "evidence": {
+        "flowDescription": "移速已达270上限 · 拾取 432→460",
+        "countsTracked": true
+      }
+    },
+    {
+      "name": "same-foot XP and chest preserve both reward choices: xp-first",
+      "passed": true,
+      "evidence": {
+        "explicitSyntheticPickupAtFoot": true,
+        "upgrades": 2,
+        "relics": 1,
+        "level": 3
+      }
+    },
+    {
+      "name": "same-foot XP and chest preserve both reward choices: chest-first",
+      "passed": true,
+      "evidence": {
+        "explicitSyntheticPickupAtFoot": true,
+        "upgrades": 2,
+        "relics": 1,
+        "level": 3
+      }
+    },
+    {
+      "name": "result is detached and restart clears relic and all ordinary build state",
+      "passed": true,
+      "evidence": {
+        "detached": true,
+        "reselectOnTrialRestart": true
+      }
+    }
+  ],
+  "passed": 12,
+  "failed": 1
+}

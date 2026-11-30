@@ -1,0 +1,84 @@
+{
+  "runtimeCommit": "b13b7b0b2e9c021aade4f587c14bfab6b2cf5323",
+  "version": "雾林试炼 F.2.7",
+  "nativeTouch": true,
+  "noGameplayStateInjection": true,
+  "officialSupportedTrialSelection": true,
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "runtimeFiles": 28,
+  "allActualNetworkHashesMatch": true,
+  "mismatch": [],
+  "uniqueActualMeleeHits": 23,
+  "windProcCount": 7,
+  "thirdEffectiveHitAttackIds": [
+    4,
+    7,
+    10,
+    13,
+    16,
+    19,
+    22
+  ],
+  "everyProcMatchesRealDamage": true,
+  "damageAmounts": [
+    4,
+    6
+  ],
+  "relicRenderedCountMatchesSimulation": true,
+  "build": {
+    "upgradeCounts": {
+      "power": 2,
+      "quick": 1,
+      "guard": 1,
+      "renew": 0,
+      "vitality": 1,
+      "flow": 1
+    },
+    "activeRelic": {
+      "id": "wind",
+      "title": "回风剑穗",
+      "category": "relic",
+      "kind": "sword",
+      "description": "每第三次有效普攻，本剑伤害加2；空挥不计数"
+    },
+    "counters": {
+      "effectiveMelee": 23,
+      "windStrikes": 2,
+      "windProcs": 7,
+      "frostProcs": 0,
+      "frostSecondsSaved": 0,
+      "shieldRefreshes": 0,
+      "shieldAbsorbed": 0
+    },
+    "shield": {
+      "current": 0,
+      "max": 12
+    },
+    "cooldown": {
+      "shield": 0
+    }
+  },
+  "performance": {
+    "allActive": {
+      "frames": 1491,
+      "fps": 59.682255036565884,
+      "p95Ms": 16.700000000000728,
+      "maxMs": 83.39999999999964
+    },
+    "bossAttackActive": {
+      "frames": 882,
+      "fps": 59.464014832293955,
+      "p95Ms": 16.700000000000728,
+      "maxMs": 83.39999999999964
+    }
+  },
+  "actualVictoryTime": 27.33220000000014,
+  "actualVictoryHP": 118,
+  "ordinaryStoryRewardEvidence": "story-native.json",
+  "frostEvidence": "frost-native.json",
+  "woodEvidence": "wood-native.json",
+  "mainSession": "public-native-session.json",
+  "errors": [],
+  "failedRequests": []
+}
