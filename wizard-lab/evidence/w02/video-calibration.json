@@ -1,0 +1,29 @@
+{
+  "method": "Actual encoded capture-only magenta bar anchored to the recorded page-performance marker.",
+  "sourceVideo": "/workspace/qa-wizard-w02/public/raw/page@ff36874d360c6ddefc577b00f9a7c6c7.webm",
+  "videoFPS": 25.0,
+  "width": 390,
+  "height": 844,
+  "allMarkerGroups": [
+    {
+      "startPTS": 3.44,
+      "lastPTS": 3.6,
+      "frames": 5
+    }
+  ],
+  "selectedMarkerPTS": 3.44,
+  "pageSecondsMarkerToTake": 0.2790999999910591,
+  "hostEstimatedVideoTrimSeconds": 4.578244428004837,
+  "calibratedVideoTrimSeconds": 3.7190999999910592,
+  "trimCorrectionSeconds": -0.8591444280137774,
+  "takeSeconds": 15,
+  "originalSpeed": true,
+  "noTimeScaleChanges": true,
+  "noSplicing": true,
+  "audioCaptured": false,
+  "captureOnlyMarkerExcluded": true,
+  "encodedMarkerQuantizationSeconds": 0.04,
+  "scope": "Marker/frame encoding quantization only, not a bound on all GPU-present or page-time-to-picture latency. Animation-clock progression is independently measured from actual snapshots.",
+  "physicalIPhone": false,
+  "physicalWeChat": false
+}

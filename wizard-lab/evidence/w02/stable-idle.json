@@ -1,0 +1,20 @@
+{
+  "scope": "Read-only motion-control clarification, not dynamic geometric sole-floor collision measurement.",
+  "sourceSHA256": "88df5a2cccfe4ceccf68c9882c69b39251555468613c6ece42c680887166fc19",
+  "definition": "Unpaused, not walking/casting, walkWeight<.01 and both feet stance; contiguous >12 rows. Sole controls are not actual mesh lowest vertices.",
+  "longestStableIdleSegmentRows": 123,
+  "rootMaxDrift": 0.0,
+  "nominalSoleMaxDrift": {
+    "L": 4.742874840267547e-16,
+    "R": 5.79553433516819e-16
+  },
+  "stanceAnkleMaxError": {
+    "L": 4.041272810440265e-16,
+    "R": 4.47545209131181e-16
+  },
+  "allAnkleMaxError": 4.742874840267547e-16,
+  "rootY": -0.01116,
+  "authoredMeshSoleOffset": 0.01116,
+  "groundY": 0,
+  "interpretation": "Foot-control errors are numerical IK/anchor checks. Static mesh rest sole+.01116 is placed at ground0 by actor root-.01116. Startup whole-phone screenshots are reviewed separately. Old broad idle metric accidentally included walk-to-idle settling; original failed-attempt reports remain unchanged."
+}

@@ -1,0 +1,303 @@
+{
+  "scope": "Preserved short render-only diagnostics, approx6.5s resumedidle, not final public15s native take, not GPU-present or physical phone. Source JSON had no exact commit fields; do not attribute these experiments to e902. None crashed; errors[] means not adopted/performance inadequate, not functional failure.",
+  "stages": [
+    {
+      "sourceRelativeToQA": "aa-profile/results.json",
+      "originalSHA256": "c7e47eb8d9a5618bc3c3c58045ca1a9def679edc3e33fda8d50a40c95f2be205",
+      "scope": "W01 original15896tri fixed startup pose+resumedidle; earlyW01 cold/load-contended14FPS versus laterclean31FPS is not valid one-factor performance comparison.",
+      "rows": [
+        {
+          "name": "w01",
+          "version": "怪诞小法师 · 动作试验 W.01",
+          "renderDPR": 0.85,
+          "requestedAntialias": false,
+          "actualSamples": 0,
+          "actualContextAttributes": {
+            "alpha": true,
+            "antialias": false,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "modelTriangles": 15896,
+          "renderCalls": 59,
+          "elapsedWallSeconds": 6.56320000000298,
+          "renderSubmissionFPS": 14.017552413450485,
+          "animationClockElapsed": 4.616599999999991,
+          "p95Ms": 466.7000000000007,
+          "errors": [],
+          "originalScope": "Diagnostic render-only variation; identical actual W01 model, fixed startup pose screenshot, no GPU-present timing or physical phone claim."
+        },
+        {
+          "name": "msaa1",
+          "version": "怪诞小法师 · 动作试验 W.01",
+          "renderDPR": 1,
+          "requestedAntialias": true,
+          "actualSamples": 4,
+          "actualContextAttributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "modelTriangles": 15896,
+          "renderCalls": 59,
+          "elapsedWallSeconds": 6.6,
+          "renderSubmissionFPS": 24.242424242424242,
+          "animationClockElapsed": 6.616399999999992,
+          "p95Ms": 66.69999999999982,
+          "errors": [],
+          "originalScope": "Diagnostic render-only variation; identical actual W01 model, fixed startup pose screenshot, no GPU-present timing or physical phone claim."
+        },
+        {
+          "name": "msaa115",
+          "version": "怪诞小法师 · 动作试验 W.01",
+          "renderDPR": 1.15,
+          "requestedAntialias": true,
+          "actualSamples": 4,
+          "actualContextAttributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "modelTriangles": 15896,
+          "renderCalls": 59,
+          "elapsedWallSeconds": 6.519600000008941,
+          "renderSubmissionFPS": 19.479722682346438,
+          "animationClockElapsed": 6.5163999999999875,
+          "p95Ms": 100.0,
+          "errors": [],
+          "originalScope": "Diagnostic render-only variation; identical actual W01 model, fixed startup pose screenshot, no GPU-present timing or physical phone claim."
+        }
+      ]
+    },
+    {
+      "sourceRelativeToQA": "fxaa-profile/results.json",
+      "originalSHA256": "f352e71931e18cdd16bfe961b23f0c18a80fc4bc9ea533edf3ccd472490abc3e",
+      "scope": "Earlier27492triW02; full HDR/ACES/sRGB softwareFXAA experiment not adopted/published.",
+      "rows": [
+        {
+          "name": "fxaa1",
+          "version": "怪诞小法师 · 轮廓打磨 W.02",
+          "renderDPR": 1,
+          "requestedAntialias": false,
+          "actualSamples": 0,
+          "actualContextAttributes": {
+            "alpha": true,
+            "antialias": false,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "modelTriangles": 27492,
+          "renderCalls": 50,
+          "elapsedWallSeconds": 6.63370000000298,
+          "renderSubmissionFPS": 16.280507107640002,
+          "animationClockElapsed": 6.68309999999999,
+          "p95Ms": 116.69999999999982,
+          "errors": [],
+          "originalScope": "Diagnostic render-only variation; identical actual W02 model; finalsoftwareFXAA wrapper, fixed startup pose screenshot, no GPU-present timing or physical phone claim."
+        },
+        {
+          "name": "fxaa085",
+          "version": "怪诞小法师 · 轮廓打磨 W.02",
+          "renderDPR": 0.85,
+          "requestedAntialias": false,
+          "actualSamples": 0,
+          "actualContextAttributes": {
+            "alpha": true,
+            "antialias": false,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "modelTriangles": 27492,
+          "renderCalls": 50,
+          "elapsedWallSeconds": 6.57409999999404,
+          "renderSubmissionFPS": 19.774569903122536,
+          "animationClockElapsed": 6.566499999999992,
+          "p95Ms": 83.39999999999964,
+          "errors": [],
+          "originalScope": "Diagnostic render-only variation; identical actual W02 model; finalsoftwareFXAA wrapper, fixed startup pose screenshot, no GPU-present timing or physical phone claim."
+        }
+      ]
+    },
+    {
+      "sourceRelativeToQA": "lambert-profile/results.json",
+      "originalSHA256": "f24ad162b567987dd03d6be80c35ba01df292798090c6ed562f1674f44533c11",
+      "scope": "Earlier27492triW02; software Lambert material replacement experiment not adopted/published.",
+      "rows": [
+        {
+          "name": "msaa-lambert1",
+          "version": "怪诞小法师 · 轮廓打磨 W.02",
+          "renderDPR": 1,
+          "requestedAntialias": true,
+          "actualSamples": 4,
+          "actualContextAttributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "modelTriangles": 27492,
+          "renderCalls": 49,
+          "elapsedWallSeconds": 6.5947999999970195,
+          "renderSubmissionFPS": 18.499423788447736,
+          "animationClockElapsed": 6.616499999999992,
+          "p95Ms": 100.0,
+          "errors": [],
+          "originalScope": "Diagnostic render-only variation; identical actual W02 model; softwarestaticLambert material variation, fixed startup pose screenshot, no GPU-present timing or physical phone claim."
+        },
+        {
+          "name": "msaa-lambert085",
+          "version": "怪诞小法师 · 轮廓打磨 W.02",
+          "renderDPR": 0.85,
+          "requestedAntialias": true,
+          "actualSamples": 4,
+          "actualContextAttributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "modelTriangles": 27492,
+          "renderCalls": 49,
+          "elapsedWallSeconds": 6.598399999991059,
+          "renderSubmissionFPS": 21.368816682861155,
+          "animationClockElapsed": 6.5996999999999915,
+          "p95Ms": 66.70000000000073,
+          "errors": [],
+          "originalScope": "Diagnostic render-only variation; identical actual W02 model; softwarestaticLambert material variation, fixed startup pose screenshot, no GPU-present timing or physical phone claim."
+        }
+      ]
+    },
+    {
+      "sourceRelativeToQA": "culling-profile/results.json",
+      "originalSHA256": "6ed6e28b2fc9d136fc9ad8fdda8c5c535185be0389df5a9fb5de7a6bf57d4207",
+      "scope": "OriginalW01 compared with21956triW02+nativeMSAA+culling; DPR/model/AA/culling all differ, not one-factor causal proof.",
+      "rows": [
+        {
+          "name": "w01-clean",
+          "version": "怪诞小法师 · 动作试验 W.01",
+          "renderDPR": 0.85,
+          "requestedAntialias": false,
+          "actualSamples": 0,
+          "actualContextAttributes": {
+            "alpha": true,
+            "antialias": false,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "modelTriangles": 15896,
+          "renderCalls": 59,
+          "elapsedWallSeconds": 6.552900000005961,
+          "renderSubmissionFPS": 31.28385905474119,
+          "animationClockElapsed": 6.566400000000046,
+          "p95Ms": 50.0,
+          "errors": [],
+          "originalScope": "Diagnostic render-only variation; Original W01 vs21,956tri W02 nativeMSAA and frontfaceculling; staticstartup pose; only resumedidle microbenchmark, not15s touch-window comparison, fixed startup pose screenshot, no GPU-present timing or physical phone claim."
+        },
+        {
+          "name": "cull1",
+          "version": "怪诞小法师 · 轮廓打磨 W.02",
+          "renderDPR": 1,
+          "requestedAntialias": true,
+          "actualSamples": 4,
+          "actualContextAttributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "modelTriangles": 21956,
+          "renderCalls": 49,
+          "elapsedWallSeconds": 6.58859999999404,
+          "renderSubmissionFPS": 24.13259266007101,
+          "animationClockElapsed": 6.633000000000041,
+          "p95Ms": 66.70000000000073,
+          "errors": [],
+          "originalScope": "Diagnostic render-only variation; Original W01 vs21,956tri W02 nativeMSAA and frontfaceculling; staticstartup pose; only resumedidle microbenchmark, not15s touch-window comparison, fixed startup pose screenshot, no GPU-present timing or physical phone claim."
+        },
+        {
+          "name": "cull09",
+          "version": "怪诞小法师 · 轮廓打磨 W.02",
+          "renderDPR": 0.9,
+          "requestedAntialias": true,
+          "actualSamples": 4,
+          "actualContextAttributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "high-performance",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "modelTriangles": 21956,
+          "renderCalls": 49,
+          "elapsedWallSeconds": 6.5385,
+          "renderSubmissionFPS": 28.141010935229794,
+          "animationClockElapsed": 6.5331000000000365,
+          "p95Ms": 66.59999999999854,
+          "errors": [],
+          "originalScope": "Diagnostic render-only variation; Original W01 vs21,956tri W02 nativeMSAA and frontfaceculling; staticstartup pose; only resumedidle microbenchmark, not15s touch-window comparison, fixed startup pose screenshot, no GPU-present timing or physical phone claim."
+        }
+      ]
+    }
+  ]
+}

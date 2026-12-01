@@ -1,0 +1,19 @@
+{
+  "scope": "Clarification only, preserves original raw test.json and analysis.json. Old idleSoleMaxDrift included walk-to-idle leg-settle before both feet planted, so it is not a planted-foot slip test.",
+  "rawSHA256": "9bd0725793930d3521dcc326359aa8eddae61ea7750f7a72ea87dee194b03cb6",
+  "definition": "Unpaused, not walking/casting, walkWeight<.01,both stance=true, contiguous >10 sampled rows. Nominal feet controls, not dynamic mesh lowest vertex.",
+  "stableIdleSegments": [
+    63,
+    12,
+    69
+  ],
+  "stableIdleRootMaxDrift": 0,
+  "stableNominalSoleMaxDrift": {
+    "L": 4.460365043975677e-16,
+    "R": 3.6506759942727966e-16
+  },
+  "originalBroadIdleSoleMaxDrift": {
+    "L": 0.13772402594056596,
+    "R": 0.1390416734690134
+  }
+}

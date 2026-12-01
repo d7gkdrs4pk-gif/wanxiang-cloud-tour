@@ -1,0 +1,1335 @@
+{
+  "sourceCommit": "e9023a70a8447126e6ae1b86433e9561fbf8e64d",
+  "scope": "Same initial paused pose only. W01 original model+DPR.85/noAA compared with W02 refined21956-triangle model+DPR.75/MSAA4+closed-front culling; same390x844CSS/camera, actual internalbuffers W01 331x717 and W02 292x633 are DIFFERENT. This is the delivered profile comparison, not AA-only attribution. No performance claim from paused rendering.",
+  "cases": [
+    {
+      "version": "w01",
+      "sourceCommit": "b0ba841cee5f8cb28f89577216bf8a6b22f0e0cf",
+      "routePurpose": "Only initial paused false->true, actual complete main source otherwise unchanged. Camera/model/animation/time are not assigned through a test API. This is a frozen-pose diagnostic, not normal entry, active gameplay footage, or a performance test.",
+      "sourcePath": "wizard-lab/main-w01.js",
+      "originalSHA256": "bfedd790545f1b6380b3fe9a2f68f58c03a04e043b3f9f5c85b02ed6e1681996",
+      "diagnosticSHA256": "4536a58fb371692f4117f7df6a9b91bdb71585a1d82b8e052699364ad28afa15",
+      "singleInitializerReplacement": true,
+      "URL": "http://127.0.0.1:3001/wizard-lab/?v=w01",
+      "GL": {
+        "webgl2": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "lost": false,
+        "contextAttributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "samples": 0,
+        "sampleBuffers": 0,
+        "drawingBuffer": [
+          331,
+          717
+        ],
+        "canvasIntrinsic": [
+          331,
+          717
+        ],
+        "canvasCSS": [
+          390,
+          844
+        ],
+        "devicePixelRatio": 1
+      },
+      "showcaseSnapshot": {
+        "version": "怪诞小法师 · 动作试验 W.01",
+        "renderFrameCounter": 13,
+        "ready": true,
+        "paused": true,
+        "time": 0,
+        "mode": "idle",
+        "demoMode": "idle",
+        "rootPosition": [
+          0,
+          -0.01116,
+          0
+        ],
+        "heading": 0,
+        "input": {
+          "x": 0,
+          "y": 0,
+          "active": false
+        },
+        "view": "showcase",
+        "gameSizeTargetCSS": 68,
+        "softwareRendering": true,
+        "quality": {
+          "antialias": false,
+          "shadows": "foot-contact-blobs",
+          "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+        },
+        "groundY": 0,
+        "meshSoleRestOffset": 0.01116,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 0.85,
+        "motion": {
+          "version": "W.0.1",
+          "mode": "auto",
+          "time": 0,
+          "walking": false,
+          "walkingInPlace": false,
+          "effectiveSpeed": 0,
+          "locomotionPhase": 0,
+          "walkWeight": 0,
+          "heading": 0,
+          "reducedMotion": false,
+          "dt": 0,
+          "cast": {
+            "active": false,
+            "time": 0,
+            "duration": 0.84,
+            "progress": 0,
+            "phase": "none",
+            "phaseTime": 0,
+            "serial": 0,
+            "releaseSerial": 0
+          },
+          "joints": {
+            "hips": [
+              0,
+              0,
+              0
+            ],
+            "spine": [
+              -0.0,
+              0,
+              -0.0163672217310652
+            ],
+            "chest": [
+              -0.0,
+              -0.0,
+              0.023923104376117662
+            ],
+            "head": [
+              0,
+              0.035462424799360744,
+              -0.01957344903500536
+            ],
+            "hatTip": [
+              -0.045095238106638375,
+              -0.02945148446827638,
+              -0.10517925671964098
+            ],
+            "scarf": [
+              -0.04010433120276459,
+              -0.039166345481374175,
+              -0.11184469031606716
+            ],
+            "upperArm_L": [
+              -0.027233388258121778,
+              -0.008659138573908303,
+              0.05178090271395204
+            ],
+            "upperArm_R": [
+              0.008940119885777755,
+              -0.011682550269259516,
+              -0.03862964198080277
+            ],
+            "foreArm_L": [
+              -0.12636840462323118,
+              0,
+              -0.05874951822206125
+            ],
+            "foreArm_R": [
+              -0.10329840929976028,
+              0,
+              -0.017933902272488072
+            ],
+            "hand_L": [
+              -0.03865306123426146,
+              0.041320422282716096,
+              -0.06389347581823647
+            ],
+            "hand_R": [
+              0,
+              -0.019583172740687087,
+              0
+            ],
+            "thigh_L": [
+              -0.2395849026133748,
+              0.03515904957761638,
+              0.02313041370987455
+            ],
+            "thigh_R": [
+              -0.24173955963397437,
+              -0.026251602063073445,
+              0.00555324793741485
+            ],
+            "shin_L": [
+              0.4512813685417825,
+              -0.06600918845727698,
+              -0.025244102298660337
+            ],
+            "shin_R": [
+              0.45485325607864785,
+              0.04283564030055773,
+              -0.022127212189139746
+            ],
+            "foot_L": [
+              -0.2128294236455673,
+              0.019564742546524898,
+              0.024450777844338318
+            ],
+            "foot_R": [
+              -0.21243689530102972,
+              -0.02238124314077541,
+              0.0009043486737802919
+            ]
+          },
+          "feet": {
+            "L": {
+              "stance": true,
+              "swing": 0,
+              "target": [
+                -0.2278500339031222,
+                0.13764008096695013,
+                0.013950000661611561
+              ],
+              "actual": [
+                -0.2278500339031222,
+                0.13764008096695013,
+                0.013950000661611547
+              ],
+              "sole": [
+                -0.2278500339031222,
+                -0.011160000000000003,
+                0.013950000661611547
+              ],
+              "local": [
+                -0.2278500339031222,
+                0.14880008096695013,
+                0.013950000661611547
+              ],
+              "error": 1.3877787807814457e-17,
+              "correctiveStep": false,
+              "requestedDistance": 0
+            },
+            "R": {
+              "stance": true,
+              "swing": 0,
+              "target": [
+                0.19995003257989907,
+                0.13764008096695013,
+                0.013950000661611561
+              ],
+              "actual": [
+                0.19995003257989905,
+                0.13764008096695013,
+                0.01395000066161145
+              ],
+              "sole": [
+                0.19995003257989905,
+                -0.011160000000000003,
+                0.01395000066161145
+              ],
+              "local": [
+                0.19995003257989905,
+                0.14880008096695013,
+                0.01395000066161145
+              ],
+              "error": 1.1443916996305594e-16,
+              "correctiveStep": false,
+              "requestedDistance": 0
+            }
+          },
+          "rootWorld": [
+            0,
+            -0.01116,
+            0
+          ],
+          "rootLocal": [
+            0,
+            0,
+            0
+          ],
+          "missingNodes": [],
+          "teleportResets": 0,
+          "correctiveSteps": 0,
+          "swingReachClips": 0,
+          "maxSwingReachClip": 0,
+          "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+        },
+        "renderer": {
+          "calls": 59,
+          "triangles": 19510,
+          "geometries": 59,
+          "textures": 1,
+          "isWebGL2": true,
+          "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "model": {
+          "url": "http://127.0.0.1:3001/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+          "loaded": true,
+          "meshes": 33,
+          "triangles": 15896
+        },
+        "camera": {
+          "viewHeight": 6.2,
+          "position": [
+            3.5,
+            4.6,
+            6.2
+          ],
+          "target": [
+            0,
+            1.2,
+            0
+          ]
+        },
+        "releaseSerial": 0,
+        "errors": []
+      },
+      "gameSizeSnapshot": {
+        "version": "怪诞小法师 · 动作试验 W.01",
+        "renderFrameCounter": 79,
+        "ready": true,
+        "paused": true,
+        "time": 0,
+        "mode": "idle",
+        "demoMode": "idle",
+        "rootPosition": [
+          0,
+          -0.01116,
+          0
+        ],
+        "heading": 0,
+        "input": {
+          "x": 0,
+          "y": 0,
+          "active": false
+        },
+        "view": "game",
+        "gameSizeTargetCSS": 68,
+        "softwareRendering": true,
+        "quality": {
+          "antialias": false,
+          "shadows": "foot-contact-blobs",
+          "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+        },
+        "groundY": 0,
+        "meshSoleRestOffset": 0.01116,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 0.85,
+        "motion": {
+          "version": "W.0.1",
+          "mode": "auto",
+          "time": 0,
+          "walking": false,
+          "walkingInPlace": false,
+          "effectiveSpeed": 0,
+          "locomotionPhase": 0,
+          "walkWeight": 0,
+          "heading": 0,
+          "reducedMotion": false,
+          "dt": 0,
+          "cast": {
+            "active": false,
+            "time": 0,
+            "duration": 0.84,
+            "progress": 0,
+            "phase": "none",
+            "phaseTime": 0,
+            "serial": 0,
+            "releaseSerial": 0
+          },
+          "joints": {
+            "hips": [
+              0,
+              0,
+              0
+            ],
+            "spine": [
+              -0.0,
+              0,
+              -0.0163672217310652
+            ],
+            "chest": [
+              -0.0,
+              -0.0,
+              0.023923104376117662
+            ],
+            "head": [
+              0,
+              0.035462424799360744,
+              -0.01957344903500536
+            ],
+            "hatTip": [
+              -0.045095238106638375,
+              -0.02945148446827638,
+              -0.10517925671964098
+            ],
+            "scarf": [
+              -0.04010433120276459,
+              -0.039166345481374175,
+              -0.11184469031606716
+            ],
+            "upperArm_L": [
+              -0.027233388258121778,
+              -0.008659138573908303,
+              0.05178090271395204
+            ],
+            "upperArm_R": [
+              0.008940119885777755,
+              -0.011682550269259516,
+              -0.03862964198080277
+            ],
+            "foreArm_L": [
+              -0.12636840462323118,
+              0,
+              -0.05874951822206125
+            ],
+            "foreArm_R": [
+              -0.10329840929976028,
+              0,
+              -0.017933902272488072
+            ],
+            "hand_L": [
+              -0.03865306123426146,
+              0.041320422282716096,
+              -0.06389347581823647
+            ],
+            "hand_R": [
+              0,
+              -0.019583172740687087,
+              0
+            ],
+            "thigh_L": [
+              -0.2395849026133748,
+              0.03515904957761638,
+              0.02313041370987455
+            ],
+            "thigh_R": [
+              -0.24173955963397437,
+              -0.026251602063073445,
+              0.00555324793741485
+            ],
+            "shin_L": [
+              0.4512813685417825,
+              -0.06600918845727698,
+              -0.025244102298660337
+            ],
+            "shin_R": [
+              0.45485325607864785,
+              0.04283564030055773,
+              -0.022127212189139746
+            ],
+            "foot_L": [
+              -0.2128294236455673,
+              0.019564742546524898,
+              0.024450777844338318
+            ],
+            "foot_R": [
+              -0.21243689530102972,
+              -0.02238124314077541,
+              0.0009043486737802919
+            ]
+          },
+          "feet": {
+            "L": {
+              "stance": true,
+              "swing": 0,
+              "target": [
+                -0.2278500339031222,
+                0.13764008096695013,
+                0.013950000661611561
+              ],
+              "actual": [
+                -0.2278500339031222,
+                0.13764008096695013,
+                0.013950000661611547
+              ],
+              "sole": [
+                -0.2278500339031222,
+                -0.011160000000000003,
+                0.013950000661611547
+              ],
+              "local": [
+                -0.2278500339031222,
+                0.14880008096695013,
+                0.013950000661611547
+              ],
+              "error": 1.3877787807814457e-17,
+              "correctiveStep": false,
+              "requestedDistance": 0
+            },
+            "R": {
+              "stance": true,
+              "swing": 0,
+              "target": [
+                0.19995003257989907,
+                0.13764008096695013,
+                0.013950000661611561
+              ],
+              "actual": [
+                0.19995003257989905,
+                0.13764008096695013,
+                0.01395000066161145
+              ],
+              "sole": [
+                0.19995003257989905,
+                -0.011160000000000003,
+                0.01395000066161145
+              ],
+              "local": [
+                0.19995003257989905,
+                0.14880008096695013,
+                0.01395000066161145
+              ],
+              "error": 1.1443916996305594e-16,
+              "correctiveStep": false,
+              "requestedDistance": 0
+            }
+          },
+          "rootWorld": [
+            0,
+            -0.01116,
+            0
+          ],
+          "rootLocal": [
+            0,
+            0,
+            0
+          ],
+          "missingNodes": [],
+          "teleportResets": 0,
+          "correctiveSteps": 0,
+          "swingReachClips": 0,
+          "maxSwingReachClip": 0,
+          "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+        },
+        "renderer": {
+          "calls": 59,
+          "triangles": 19510,
+          "geometries": 59,
+          "textures": 1,
+          "isWebGL2": true,
+          "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "model": {
+          "url": "http://127.0.0.1:3001/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+          "loaded": true,
+          "meshes": 33,
+          "triangles": 15896
+        },
+        "camera": {
+          "viewHeight": 27.496854589912616,
+          "position": [
+            3.5,
+            4.6,
+            6.2
+          ],
+          "target": [
+            0,
+            1.2,
+            0
+          ]
+        },
+        "releaseSerial": 0,
+        "errors": []
+      },
+      "errors": [],
+      "failedRequests": [],
+      "actualDiagnosticResponses": [
+        {
+          "path": "/wizard-lab/",
+          "url": "http://127.0.0.1:3001/wizard-lab/?v=w01",
+          "status": 200,
+          "bytes": 2718,
+          "SHA256": "c11e374aca344250beb0483bca73fd5d885c10bf95b3c3e8dc52098a1c1d1b29"
+        },
+        {
+          "path": "/wizard-lab/style.css",
+          "url": "http://127.0.0.1:3001/wizard-lab/style.css?v=w01",
+          "status": 200,
+          "bytes": 5207,
+          "SHA256": "c248e9993b95bf91dd41e41efa966e2bb2899adaa0d76ad3077fbfa4dc754bd0"
+        },
+        {
+          "path": "/wizard-lab/main-w01.js",
+          "url": "http://127.0.0.1:3001/wizard-lab/main-w01.js?v=w01",
+          "status": 200,
+          "bytes": 16493,
+          "SHA256": "4536a58fb371692f4117f7df6a9b91bdb71585a1d82b8e052699364ad28afa15"
+        },
+        {
+          "path": "/wizard-lab/motion.js",
+          "url": "http://127.0.0.1:3001/wizard-lab/motion.js?v=w01",
+          "status": 200,
+          "bytes": 21702,
+          "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b"
+        },
+        {
+          "path": "/fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+          "url": "http://127.0.0.1:3001/fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+          "status": 200,
+          "bytes": 110273,
+          "SHA256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+        },
+        {
+          "path": "/fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+          "url": "http://127.0.0.1:3001/fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+          "status": 200,
+          "bytes": 31768,
+          "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+        },
+        {
+          "path": "/fengming-v2-scene-a/vendor/three/three.module.js",
+          "url": "http://127.0.0.1:3001/fengming-v2-scene-a/vendor/three/three.module.js",
+          "status": 200,
+          "bytes": 1314681,
+          "SHA256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+        },
+        {
+          "path": "/wizard-lab/assets/model/odd-wizard.glb",
+          "url": "http://127.0.0.1:3001/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+          "status": 200,
+          "bytes": 408480,
+          "SHA256": "b49abeccc3e164fa7d85fd50fdf9f54f404322d64881f333f44b85cbb66918a3"
+        }
+      ],
+      "actions": [
+        {
+          "reason": "frozen-pose-game-proportion",
+          "selector": "#game-size",
+          "nativeTouch": true,
+          "leftFingerHeld": false,
+          "before": {
+            "time": 0,
+            "mode": "idle",
+            "cast": {
+              "active": false,
+              "time": 0,
+              "duration": 0.84,
+              "progress": 0,
+              "phase": "none",
+              "phaseTime": 0,
+              "serial": 0,
+              "releaseSerial": 0
+            }
+          },
+          "after": {
+            "time": 0,
+            "mode": "idle"
+          }
+        }
+      ],
+      "status": "passed",
+      "rawDiagnosticVideo": "/workspace/qa-wizard-w02/compare/w01/raw/page@64713003cdb754ce4e54bc8f47cbb176.webm",
+      "browserClosed": true
+    },
+    {
+      "version": "w02",
+      "sourceCommit": "e9023a70a8447126e6ae1b86433e9561fbf8e64d",
+      "routePurpose": "Only initial paused false->true, actual complete main source otherwise unchanged. Camera/model/animation/time are not assigned through a test API. This is a frozen-pose diagnostic, not normal entry, active gameplay footage, or a performance test.",
+      "sourcePath": "wizard-lab/main.js",
+      "originalSHA256": "768d7eed2c15f90078f3f02e4909754a26689143a73922e3171a8b48295f7419",
+      "diagnosticSHA256": "fe1135b82d4a8bc2d3f5ee9b546cac58a194a929259cbc25a06a5d9771ccf9cc",
+      "singleInitializerReplacement": true,
+      "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/?v=w02",
+      "GL": {
+        "webgl2": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "lost": false,
+        "contextAttributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "samples": 4,
+        "sampleBuffers": 1,
+        "drawingBuffer": [
+          292,
+          633
+        ],
+        "canvasIntrinsic": [
+          292,
+          633
+        ],
+        "canvasCSS": [
+          390,
+          844
+        ],
+        "devicePixelRatio": 1
+      },
+      "showcaseSnapshot": {
+        "version": "怪诞小法师 · 轮廓打磨 W.02",
+        "renderFrameCounter": 15,
+        "ready": true,
+        "paused": true,
+        "time": 0,
+        "mode": "idle",
+        "demoMode": "idle",
+        "rootPosition": [
+          0,
+          -0.01116,
+          0
+        ],
+        "heading": 0,
+        "input": {
+          "x": 0,
+          "y": 0,
+          "active": false
+        },
+        "view": "showcase",
+        "gameSizeTargetCSS": 68,
+        "softwareRendering": true,
+        "quality": {
+          "surfaceCulling": "closed-surface front faces",
+          "antialias": true,
+          "samples": 4,
+          "framebuffer": [
+            292,
+            633
+          ],
+          "shadows": "foot-contact-blobs",
+          "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+        },
+        "groundY": 0,
+        "meshSoleRestOffset": 0.01116,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 0.75,
+        "motion": {
+          "version": "W.0.1",
+          "mode": "auto",
+          "time": 0,
+          "walking": false,
+          "walkingInPlace": false,
+          "effectiveSpeed": 0,
+          "locomotionPhase": 0,
+          "walkWeight": 0,
+          "heading": 0,
+          "reducedMotion": false,
+          "dt": 0,
+          "cast": {
+            "active": false,
+            "time": 0,
+            "duration": 0.84,
+            "progress": 0,
+            "phase": "none",
+            "phaseTime": 0,
+            "serial": 0,
+            "releaseSerial": 0
+          },
+          "joints": {
+            "hips": [
+              0,
+              0,
+              0
+            ],
+            "spine": [
+              -0.0,
+              0,
+              -0.0163672217310652
+            ],
+            "chest": [
+              -0.0,
+              -0.0,
+              0.023923104376117662
+            ],
+            "head": [
+              0,
+              0.035462424799360744,
+              -0.01957344903500536
+            ],
+            "hatTip": [
+              -0.045095238106638375,
+              -0.02945148446827638,
+              -0.10517925671964098
+            ],
+            "scarf": [
+              -0.04010433120276459,
+              -0.039166345481374175,
+              -0.11184469031606716
+            ],
+            "upperArm_L": [
+              -0.027233388258121778,
+              -0.008659138573908303,
+              0.05178090271395204
+            ],
+            "upperArm_R": [
+              0.008940119885777755,
+              -0.011682550269259516,
+              -0.03862964198080277
+            ],
+            "foreArm_L": [
+              -0.12636840462323118,
+              0,
+              -0.05874951822206125
+            ],
+            "foreArm_R": [
+              -0.10329840929976028,
+              0,
+              -0.017933902272488072
+            ],
+            "hand_L": [
+              -0.03865306123426146,
+              0.041320422282716096,
+              -0.06389347581823647
+            ],
+            "hand_R": [
+              0,
+              -0.019583172740687087,
+              0
+            ],
+            "thigh_L": [
+              -0.2395849026133748,
+              0.03515904957761638,
+              0.02313041370987455
+            ],
+            "thigh_R": [
+              -0.24173955963397437,
+              -0.026251602063073445,
+              0.00555324793741485
+            ],
+            "shin_L": [
+              0.4512813685417825,
+              -0.06600918845727698,
+              -0.025244102298660337
+            ],
+            "shin_R": [
+              0.45485325607864785,
+              0.04283564030055773,
+              -0.022127212189139746
+            ],
+            "foot_L": [
+              -0.2128294236455673,
+              0.019564742546524898,
+              0.024450777844338318
+            ],
+            "foot_R": [
+              -0.21243689530102972,
+              -0.02238124314077541,
+              0.0009043486737802919
+            ]
+          },
+          "feet": {
+            "L": {
+              "stance": true,
+              "swing": 0,
+              "target": [
+                -0.2278500339031222,
+                0.13764008096695013,
+                0.013950000661611561
+              ],
+              "actual": [
+                -0.2278500339031222,
+                0.13764008096695013,
+                0.013950000661611547
+              ],
+              "sole": [
+                -0.2278500339031222,
+                -0.011160000000000003,
+                0.013950000661611547
+              ],
+              "local": [
+                -0.2278500339031222,
+                0.14880008096695013,
+                0.013950000661611547
+              ],
+              "error": 1.3877787807814457e-17,
+              "correctiveStep": false,
+              "requestedDistance": 0
+            },
+            "R": {
+              "stance": true,
+              "swing": 0,
+              "target": [
+                0.19995003257989907,
+                0.13764008096695013,
+                0.013950000661611561
+              ],
+              "actual": [
+                0.19995003257989905,
+                0.13764008096695013,
+                0.01395000066161145
+              ],
+              "sole": [
+                0.19995003257989905,
+                -0.011160000000000003,
+                0.01395000066161145
+              ],
+              "local": [
+                0.19995003257989905,
+                0.14880008096695013,
+                0.01395000066161145
+              ],
+              "error": 1.1443916996305594e-16,
+              "correctiveStep": false,
+              "requestedDistance": 0
+            }
+          },
+          "rootWorld": [
+            0,
+            -0.01116,
+            0
+          ],
+          "rootLocal": [
+            0,
+            0,
+            0
+          ],
+          "missingNodes": [],
+          "teleportResets": 0,
+          "correctiveSteps": 0,
+          "swingReachClips": 0,
+          "maxSwingReachClip": 0,
+          "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+        },
+        "renderer": {
+          "calls": 49,
+          "triangles": 25922,
+          "geometries": 49,
+          "textures": 1,
+          "isWebGL2": true,
+          "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "model": {
+          "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model-w02/odd-wizard.glb?v=w02",
+          "loaded": true,
+          "meshes": 33,
+          "triangles": 21956
+        },
+        "camera": {
+          "viewHeight": 6.2,
+          "position": [
+            3.5,
+            4.6,
+            6.2
+          ],
+          "target": [
+            0,
+            1.2,
+            0
+          ]
+        },
+        "releaseSerial": 0,
+        "errors": []
+      },
+      "gameSizeSnapshot": {
+        "version": "怪诞小法师 · 轮廓打磨 W.02",
+        "renderFrameCounter": 76,
+        "ready": true,
+        "paused": true,
+        "time": 0,
+        "mode": "idle",
+        "demoMode": "idle",
+        "rootPosition": [
+          0,
+          -0.01116,
+          0
+        ],
+        "heading": 0,
+        "input": {
+          "x": 0,
+          "y": 0,
+          "active": false
+        },
+        "view": "game",
+        "gameSizeTargetCSS": 68,
+        "softwareRendering": true,
+        "quality": {
+          "surfaceCulling": "closed-surface front faces",
+          "antialias": true,
+          "samples": 4,
+          "framebuffer": [
+            292,
+            633
+          ],
+          "shadows": "foot-contact-blobs",
+          "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+        },
+        "groundY": 0,
+        "meshSoleRestOffset": 0.01116,
+        "viewport": [
+          390,
+          844
+        ],
+        "DPR": 0.75,
+        "motion": {
+          "version": "W.0.1",
+          "mode": "auto",
+          "time": 0,
+          "walking": false,
+          "walkingInPlace": false,
+          "effectiveSpeed": 0,
+          "locomotionPhase": 0,
+          "walkWeight": 0,
+          "heading": 0,
+          "reducedMotion": false,
+          "dt": 0,
+          "cast": {
+            "active": false,
+            "time": 0,
+            "duration": 0.84,
+            "progress": 0,
+            "phase": "none",
+            "phaseTime": 0,
+            "serial": 0,
+            "releaseSerial": 0
+          },
+          "joints": {
+            "hips": [
+              0,
+              0,
+              0
+            ],
+            "spine": [
+              -0.0,
+              0,
+              -0.0163672217310652
+            ],
+            "chest": [
+              -0.0,
+              -0.0,
+              0.023923104376117662
+            ],
+            "head": [
+              0,
+              0.035462424799360744,
+              -0.01957344903500536
+            ],
+            "hatTip": [
+              -0.045095238106638375,
+              -0.02945148446827638,
+              -0.10517925671964098
+            ],
+            "scarf": [
+              -0.04010433120276459,
+              -0.039166345481374175,
+              -0.11184469031606716
+            ],
+            "upperArm_L": [
+              -0.027233388258121778,
+              -0.008659138573908303,
+              0.05178090271395204
+            ],
+            "upperArm_R": [
+              0.008940119885777755,
+              -0.011682550269259516,
+              -0.03862964198080277
+            ],
+            "foreArm_L": [
+              -0.12636840462323118,
+              0,
+              -0.05874951822206125
+            ],
+            "foreArm_R": [
+              -0.10329840929976028,
+              0,
+              -0.017933902272488072
+            ],
+            "hand_L": [
+              -0.03865306123426146,
+              0.041320422282716096,
+              -0.06389347581823647
+            ],
+            "hand_R": [
+              0,
+              -0.019583172740687087,
+              0
+            ],
+            "thigh_L": [
+              -0.2395849026133748,
+              0.03515904957761638,
+              0.02313041370987455
+            ],
+            "thigh_R": [
+              -0.24173955963397437,
+              -0.026251602063073445,
+              0.00555324793741485
+            ],
+            "shin_L": [
+              0.4512813685417825,
+              -0.06600918845727698,
+              -0.025244102298660337
+            ],
+            "shin_R": [
+              0.45485325607864785,
+              0.04283564030055773,
+              -0.022127212189139746
+            ],
+            "foot_L": [
+              -0.2128294236455673,
+              0.019564742546524898,
+              0.024450777844338318
+            ],
+            "foot_R": [
+              -0.21243689530102972,
+              -0.02238124314077541,
+              0.0009043486737802919
+            ]
+          },
+          "feet": {
+            "L": {
+              "stance": true,
+              "swing": 0,
+              "target": [
+                -0.2278500339031222,
+                0.13764008096695013,
+                0.013950000661611561
+              ],
+              "actual": [
+                -0.2278500339031222,
+                0.13764008096695013,
+                0.013950000661611547
+              ],
+              "sole": [
+                -0.2278500339031222,
+                -0.011160000000000003,
+                0.013950000661611547
+              ],
+              "local": [
+                -0.2278500339031222,
+                0.14880008096695013,
+                0.013950000661611547
+              ],
+              "error": 1.3877787807814457e-17,
+              "correctiveStep": false,
+              "requestedDistance": 0
+            },
+            "R": {
+              "stance": true,
+              "swing": 0,
+              "target": [
+                0.19995003257989907,
+                0.13764008096695013,
+                0.013950000661611561
+              ],
+              "actual": [
+                0.19995003257989905,
+                0.13764008096695013,
+                0.01395000066161145
+              ],
+              "sole": [
+                0.19995003257989905,
+                -0.011160000000000003,
+                0.01395000066161145
+              ],
+              "local": [
+                0.19995003257989905,
+                0.14880008096695013,
+                0.01395000066161145
+              ],
+              "error": 1.1443916996305594e-16,
+              "correctiveStep": false,
+              "requestedDistance": 0
+            }
+          },
+          "rootWorld": [
+            0,
+            -0.01116,
+            0
+          ],
+          "rootLocal": [
+            0,
+            0,
+            0
+          ],
+          "missingNodes": [],
+          "teleportResets": 0,
+          "correctiveSteps": 0,
+          "swingReachClips": 0,
+          "maxSwingReachClip": 0,
+          "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+        },
+        "renderer": {
+          "calls": 49,
+          "triangles": 25922,
+          "geometries": 49,
+          "textures": 1,
+          "isWebGL2": true,
+          "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "model": {
+          "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model-w02/odd-wizard.glb?v=w02",
+          "loaded": true,
+          "meshes": 33,
+          "triangles": 21956
+        },
+        "camera": {
+          "viewHeight": 27.499276089591987,
+          "position": [
+            3.5,
+            4.6,
+            6.2
+          ],
+          "target": [
+            0,
+            1.2,
+            0
+          ]
+        },
+        "releaseSerial": 0,
+        "errors": []
+      },
+      "errors": [],
+      "failedRequests": [],
+      "actualDiagnosticResponses": [
+        {
+          "path": "/wizard-lab/",
+          "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/?v=w02",
+          "status": 200,
+          "bytes": 2718,
+          "SHA256": "c11e374aca344250beb0483bca73fd5d885c10bf95b3c3e8dc52098a1c1d1b29"
+        },
+        {
+          "path": "/wizard-lab/style.css",
+          "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/style.css?v=w01",
+          "status": 200,
+          "bytes": 5207,
+          "SHA256": "c248e9993b95bf91dd41e41efa966e2bb2899adaa0d76ad3077fbfa4dc754bd0"
+        },
+        {
+          "path": "/wizard-lab/main.js",
+          "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/main.js?v=w02",
+          "status": 200,
+          "bytes": 17102,
+          "SHA256": "fe1135b82d4a8bc2d3f5ee9b546cac58a194a929259cbc25a06a5d9771ccf9cc"
+        },
+        {
+          "path": "/wizard-lab/motion.js",
+          "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/motion.js?v=w01",
+          "status": 200,
+          "bytes": 21702,
+          "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b"
+        },
+        {
+          "path": "/fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+          "url": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+          "status": 200,
+          "bytes": 110273,
+          "SHA256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+        },
+        {
+          "path": "/fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+          "url": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+          "status": 200,
+          "bytes": 31768,
+          "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+        },
+        {
+          "path": "/fengming-v2-scene-a/vendor/three/three.module.js",
+          "url": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/three.module.js",
+          "status": 200,
+          "bytes": 1314681,
+          "SHA256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+        },
+        {
+          "path": "/wizard-lab/assets/model-w02/odd-wizard.glb",
+          "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model-w02/odd-wizard.glb?v=w02",
+          "status": 200,
+          "bytes": 515568,
+          "SHA256": "a71b5331d07600b36d98daad3936590675d8f35920eef14069713449fef85077"
+        }
+      ],
+      "actions": [
+        {
+          "reason": "frozen-pose-game-proportion",
+          "selector": "#game-size",
+          "nativeTouch": true,
+          "leftFingerHeld": false,
+          "before": {
+            "time": 0,
+            "mode": "idle",
+            "cast": {
+              "active": false,
+              "time": 0,
+              "duration": 0.84,
+              "progress": 0,
+              "phase": "none",
+              "phaseTime": 0,
+              "serial": 0,
+              "releaseSerial": 0
+            }
+          },
+          "after": {
+            "time": 0,
+            "mode": "idle"
+          }
+        }
+      ],
+      "status": "passed",
+      "rawDiagnosticVideo": "/workspace/qa-wizard-w02/compare/w02/raw/page@012777b224ba9d4fbae0e4a5277fa8fe.webm",
+      "browserClosed": true
+    }
+  ],
+  "allBrowsersClosed": true,
+  "samePoseAndCamera": {
+    "time": true,
+    "root": true,
+    "heading": true,
+    "joints": true,
+    "camera": true,
+    "viewport": true,
+    "initialScale": true
+  },
+  "status": "passed",
+  "renderProfileDifference": {
+    "sameCSSViewport": [
+      390,
+      844
+    ],
+    "sameCameraPoseVerified": true,
+    "W01": {
+      "renderDPR": 0.85,
+      "internalBuffer": [
+        331,
+        717
+      ],
+      "antialias": false,
+      "triangles": 15896,
+      "retainedScreenshotFromCommit": "b0ba841cee5f8cb28f89577216bf8a6b22f0e0cf",
+      "modelAndMainRemainByteIdenticalToFinalComparisonManifest": true
+    },
+    "W02": {
+      "renderDPR": 0.75,
+      "internalBuffer": [
+        292,
+        633
+      ],
+      "MSAASamples": 4,
+      "triangles": 21956,
+      "sourceCommit": "e9023a70a8447126e6ae1b86433e9561fbf8e64d"
+    },
+    "internalBuffersAreEqual": false,
+    "scope": "Combined delivered profile comparison, not AA-only comparison. Frozen initial paused source-route diagnostic, not an unmodified normal entry or active15s take."
+  }
+}

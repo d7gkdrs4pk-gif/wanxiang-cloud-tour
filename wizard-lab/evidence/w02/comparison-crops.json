@@ -1,0 +1,81 @@
+{
+  "scope": "Actual390x844 screenshot copies and matching original-pixel crops; no rescaling/sharpening/repaint. W01 left, W02 right. Startup-pause diagnostic, separate from active footage.",
+  "boxesCSSandSourcePixels": {
+    "hat-hook": [
+      150,
+      260,
+      263,
+      323
+    ],
+    "hat-brim": [
+      113,
+      319,
+      280,
+      376
+    ],
+    "sleeve": [
+      88,
+      391,
+      169,
+      459
+    ],
+    "curled-shoes": [
+      115,
+      529,
+      230,
+      598
+    ],
+    "staff": [
+      234,
+      359,
+      276,
+      545
+    ]
+  },
+  "samePoseProof": "comparison.json",
+  "renderProfileDifference": {
+    "sameCSSViewport": [
+      390,
+      844
+    ],
+    "sameCameraPoseVerified": true,
+    "W01": {
+      "renderDPR": 0.85,
+      "internalBuffer": [
+        331,
+        717
+      ],
+      "antialias": false,
+      "triangles": 15896,
+      "retainedScreenshotFromCommit": "b0ba841cee5f8cb28f89577216bf8a6b22f0e0cf",
+      "modelAndMainRemainByteIdenticalToFinalComparisonManifest": true
+    },
+    "W02": {
+      "renderDPR": 0.75,
+      "internalBuffer": [
+        292,
+        633
+      ],
+      "MSAASamples": 4,
+      "triangles": 21956,
+      "sourceCommit": "e9023a70a8447126e6ae1b86433e9561fbf8e64d"
+    },
+    "internalBuffersAreEqual": false,
+    "scope": "Combined delivered profile comparison, not AA-only comparison. Frozen initial paused source-route diagnostic, not an unmodified normal entry or active15s take."
+  },
+  "visualReview": {
+    "showcase": "At390CSS, hat hook/brim, sleeve, curled shoes and staff show less stair-stepping and smoother surface transitions. Software DPR.75 is softer than a full-resolution physical-GPU image; this was not tested on iPhone.",
+    "gameProportion": "Silhouette/staff remain recognizable near68CSS target; fine bevel differences are limited at this size. This view is a lab proportion indication, not a combat level.",
+    "performance": "Frozen-pose pictures do not establish smooth animation. Public15s has27.7962 render submissions/sec and performanceNeedsReview=true."
+  },
+  "sourceHashes": {
+    "w01": {
+      "showcase.png": "519d8d937010634a293bc153e368b2e0442ea2488e56f1c7d0845c259709d9a2",
+      "game-size.png": "b56fb55340e8c9e03d671e5d43050df9ecea72e658154558c16de2efab664e1c"
+    },
+    "w02": {
+      "showcase.png": "1e63f95856b867105def6563ea8a2cac9eb3916ae6197a44b1f08796d534c3c4",
+      "game-size.png": "7e0b07b64380f7cd0817b825f18c20964d777c3bf5219133476839f0ba003c7d"
+    }
+  }
+}

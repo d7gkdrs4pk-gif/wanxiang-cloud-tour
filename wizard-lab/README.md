@@ -1,3 +1,31 @@
+# 怪诞小法师 W.02｜轮廓与边缘打磨
+
+新版入口：https://wanxiang-cloud-tour.pages.dev/wizard-lab/?v=w02
+
+W.01对照：https://wanxiang-cloud-tour.pages.dev/wizard-lab/?v=w01
+
+沿用用户已认可的极致怪诞角色和扭动动作，只修改轮廓曲面与渲染边缘。帽冠、帽钩、卷鞋和袖管采用形状保持的曲线采样与连续截面，帽檐补薄圆唇，衣摆边缘小圆角；保留偏位独眼、歪笑、尖钩、细腰和非对称性。不是圆润可爱重设计，也不是完整战斗关卡。
+
+运行源：`e9023a70a8447126e6ae1b86433e9561fbf8e64d`。新模型 [model-w02/odd-wizard.glb](assets/model-w02/odd-wizard.glb) 为本地原创Blender资产，515568B、21956三角面、18mesh/33材质primitive。22命名关节的局部TRS、父子关系、手持插槽与16个材质定义逐值保持；脚底高度保持，帽钩平滑后包络高度增加约0.24%。模型来源、可编辑.blend、构建脚本、实际GLB几何核对在 [SOURCE.json](assets/model-w02/SOURCE.json) 与 [geometry-validation.json](assets/model-w02/geometry-validation.json)。
+
+启用原生MSAA，按实际上下文报告AA与样本数；软件渲染DPR为0.75，硬件路径DPR封顶2。软件路径保持足部接触影，硬件阴影贴图512改1024。封闭GLB表面改为FrontSide剔除，地台八个刻度和书本四个角分别实例化，将相同场景的渲染提交从59降到49；增加曲面预算的同时减少静态物件提交。普通控件、相机、约68CSS游戏比例、摇杆、双指施法、0.84秒动作时序及原motion.js均保持。
+
+用户指定的Runway使用路径为GitHub工程内直连API。已核对 `.github/workflows/runway-api-check.yml` 和 `.github/scripts/runway_api_check.py`：它们目前仅支持组织GET健康检查，不含生成POST、轮询或资产下载。本轮直接修现有模型，无需生成服务，未调用Runway插件、API生成或产生本轮生成费用。W.01插件返回的限制不用于推断GitHub API能力；不把历史无映射Secret的报告当作当前所有Secret的结论。
+
+最终公网e9023a7已以原生CDP触控完成15秒连续窗：待机、行走、摇杆改变方向、左指保持时右指施法、松手回稳、第二次完整原地施法及收势；窗外暂停冻结、相机收敛后的游戏比例切换通过。实际GLB九项CPU契约9/0；8项公网响应HTTP/bytes/SHA匹配，运行8项与W01对照2项冻结，forest45未改，0脚本错误/失败请求/context loss。新GLB515568B/21956三角，场景49个draw calls/25922三角；封闭体采用FrontSide剔除，减少隐藏背面绘制。
+
+云端Chromium156/SwiftShader软件WebGL2、390×844 CSS、实际DPR0.75/292×633 framebuffer、MSAA4、足部接触影。15秒窗416个活跃间隔，27.79615次渲染帧提交/秒，P95 66.7ms/最长116.7ms；动作时钟推进14.9661秒，保持约99.77%原速。功能检查通过；软件帧率仍低于30诊断线，原始analysis保留performanceNeedsReview=true/deliveryReady=false。本轮作为视觉修边预览交付，不宣称已达到稳定30/60FPS。不是iPhone或微信真机结果，也不能由此推断硬件GPU路径帧率。
+
+录像15.00秒、390×844、25编码FPS、连续原速静音；未插帧、变速或拼接，片前校准条排除。编码FPS与渲染帧提交率分列。静态对照只为冻结相同初始姿态而路由替换启动paused值，未改模型/骨骼/时间/相机；不作为实玩或性能样本。两版同390×844 CSS与同相机、朝向、人物比例，但W01内部331×717/无AA，W02内部292×633/MSAA4，明确属于整套交付档位对比。
+
+首次27492三角/MSAA4/DPR1约17.57FPS、预算优化21956三角/DPR0.85约25.23FPS的功能与性能记录均保留，不把性能失败改写为通过。FXAA/HDR后处理和静态Lambert诊断未改善本环境，已撤回，不含在最终依赖。最初受CPU竞争的14FPS旧版profile仅为诊断，不用作升降性能归因。
+
+[原速录像、整屏对照与原始记录](evidence/w02/)。
+
+以下保留W.01的实现与历史实测记录；其中旧DPR、AA和帧率仅对应W.01。
+
+---
+
 # 怪诞小法师 W.01｜实时3D角色动作预览
 
 这是独立的实时3D角色动作预览，用于判断造型与“身体扭来扭去”的表现；不是完成的割草战斗新关。

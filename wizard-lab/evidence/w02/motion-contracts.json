@@ -1,0 +1,86 @@
+{
+  "scope": "Independent CPU geometry/pose math, reconstructs actual GLB node hierarchy without textures or raster rendering. Not a browser or device-FPS test.",
+  "asset": "/workspace/wanxiang-cloud-tour/wizard-lab/assets/model-w02/odd-wizard.glb",
+  "passed": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "actual exported GLB joints, authored scale and caller root preserved",
+      "passed": true,
+      "wizardRootScale": [
+        0.9300000071525574,
+        0.9300000071525574,
+        0.9300000071525574
+      ],
+      "nodes": []
+    },
+    {
+      "name": "idle wriggles actual opposing hips/chest while both soles stay planted",
+      "passed": true,
+      "maxFootError": 4.263892432392673e-16,
+      "maxSoleAbsY": 3.885780586188048e-16,
+      "hipRange": 0.27998848633830675,
+      "chestRange": 0.6799720382501735
+    },
+    {
+      "name": "actual translating straight walk keeps stance feet still and lifts alternating shoes",
+      "passed": true,
+      "maxFootError": 1.095202798281839e-15,
+      "maxSameStanceWorldDrift": 1.1564453092915794e-15,
+      "maxLift": 0.1299987987999109,
+      "leftSwingSamples": 174,
+      "rightSwingSamples": 178
+    },
+    {
+      "name": "walk-to-idle settles on a flat ground with no residual foot drift",
+      "passed": true,
+      "remainingWalkWeight": 6.914399328826939e-13
+    },
+    {
+      "name": "cast has anticipation release recover and exactly one actual release event",
+      "passed": true,
+      "phases": [
+        "anticipation",
+        "release",
+        "recover",
+        "none"
+      ],
+      "releaseCount": 1,
+      "peakChestYaw": 0.8897411332936375
+    },
+    {
+      "name": "zero dt is a frozen pose and reduced motion lowers idle angular span",
+      "passed": true,
+      "maxNormal": 0.3399972037974219,
+      "maxReduced": 0.10199900106817177
+    },
+    {
+      "name": "repeated casts rearm cleanly and reset does not relocate the caller",
+      "passed": true,
+      "resetRoot": [
+        -2,
+        0,
+        3
+      ]
+    },
+    {
+      "name": "curved caller-owned locomotion preserves stance anchors under turning",
+      "passed": true,
+      "maxFootError": 7.108895957933346e-16,
+      "maxSameStanceDrift": 5.9787339602818175e-16
+    },
+    {
+      "name": "actual preview figure-eight controller at up to1.05u/s with smooth heading",
+      "passed": true,
+      "maxFootError": 6.871957671317179e-16,
+      "maxSameStanceDrift": 8.8295891268391035e-16,
+      "maxActualControllerSpeed": 0.6949678114442392
+    }
+  ],
+  "runtimeSHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+  "actualGLBSHA256": "a71b5331d07600b36d98daad3936590675d8f35920eef14069713449fef85077",
+  "sourceCommit": "8d83713905630390afe5ebaadb30902b2cfcd955",
+  "notes": [
+    "Feet.sole is nominal foot-root control; actual rest sole offset+.01116 is compensated by actor root y=-.01116."
+  ]
+}

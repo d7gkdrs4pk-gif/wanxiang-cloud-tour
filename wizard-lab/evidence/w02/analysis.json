@@ -1,0 +1,121 @@
+{
+  "scope": "Read-only native snapshot geometry/motion analysis, not a subjective visual-fidelity or physical-device claim.",
+  "sourceSHA256": "88df5a2cccfe4ceccf68c9882c69b39251555468613c6ece42c680887166fc19",
+  "nativeStatus": "passed",
+  "sampleRows": 417,
+  "longestIdleSegmentRows": 123,
+  "idleRootMaxDrift": 0.0,
+  "idleSoleMaxDrift": {
+    "L": 4.742874840267547e-16,
+    "R": 5.79553433516819e-16
+  },
+  "stanceFootMaxError": {
+    "L": 4.041272810440265e-16,
+    "R": 4.47545209131181e-16
+  },
+  "allFootMaxError": 4.742874840267547e-16,
+  "hipsChestLocalYawCorrelation": -1.0,
+  "hipsYawSpan": 0.2798851305006711,
+  "chestYawSpan": 0.6797210312159156,
+  "observedCastPhases": [
+    "anticipation",
+    "recover",
+    "release"
+  ],
+  "releaseSerialRange": [
+    0,
+    2
+  ],
+  "allMissingNodes": [],
+  "nativeJoystickAndCast": true,
+  "inputActiveSamples": 45,
+  "viewAfterNativeToggle": "game",
+  "pauseFreezesSimulation": true,
+  "rendererInfoObservedRanges": {
+    "calls": {
+      "max": 49,
+      "min": 49
+    },
+    "triangles": {
+      "max": 25922,
+      "min": 25922
+    },
+    "geometries": {
+      "max": 49,
+      "min": 49
+    },
+    "textures": {
+      "max": 1,
+      "min": 1
+    }
+  },
+  "performance": {
+    "activeIntervals": 416,
+    "fps": 27.796152638295883,
+    "p95Ms": 66.70000000000073,
+    "maxMs": 116.69999999999982,
+    "scope": "Only observed active RAF intervals in this15s original-time window, cloud SwiftShader software WebGL2; not physical iPhone, and not encoded video FPS.",
+    "observedRenderCallAdvances": 416,
+    "renderSubmissionFPS": 27.796152638295883,
+    "renderCounterScope": "Number of renderer.render submissions observed between snapshots; not a GPU-present clock.",
+    "animationClockElapsedSeconds": 14.96610000000027
+  },
+  "GL": {
+    "webgl2": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "lost": false,
+    "contextAttributes": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "samples": 4,
+    "sampleBuffers": 1,
+    "drawingBuffer": [
+      292,
+      633
+    ],
+    "canvasIntrinsic": [
+      292,
+      633
+    ],
+    "canvasCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 1
+  },
+  "errors": [],
+  "failedRequests": [],
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "stableIdleDefinition": "Unpaused, not walking/casting, walkWeight<.01 and both feet stance; contiguous >12 rows. Sole controls are not actual mesh lowest vertices.",
+  "checks": {
+    "nativeScriptPassed": true,
+    "actualWebGL2": true,
+    "noMissingRigNodes": true,
+    "twoOpposingTorsoJoints": true,
+    "idleExternalRootStable": true,
+    "threeCastStages": true,
+    "nativeTwoFingerCast": true,
+    "pauseFreezes": true,
+    "gameProportionToggle": true,
+    "noErrorsOrFailedRequests": true
+  },
+  "allCoreChecksPassed": true,
+  "animationTimeRatioToWallWindow": 0.9977400000000181,
+  "animationClockNearOriginalWallSpeed": true,
+  "performanceNeedsReview": true,
+  "deliveryReady": false,
+  "qualityScope": "Functional assertions passing do not establish fluent animation. FPS and animation-clock progression must be reviewed separately; software-driver results are not physical phone results."
+}

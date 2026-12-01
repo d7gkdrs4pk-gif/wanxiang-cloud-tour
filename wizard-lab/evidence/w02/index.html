@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怪诞小法师 W.02｜修边对照与原速实录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0eae0;color:#39243e;font:15px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif}main{max-width:850px;margin:auto;padding:24px 16px 64px}h1{font-size:25px;line-height:1.3}h2{font-size:19px;margin-top:32px}a{color:#77408a}nav{display:flex;flex-wrap:wrap;gap:12px}nav a{padding:9px 15px;border-radius:12px;background:#e0cce9;text-decoration:none;font-weight:650}video{display:block;width:390px;max-width:100%;border-radius:16px;background:#e8e0d7}small,.note{color:#756776}.data{background:#e8dcec;border-radius:14px;padding:14px 18px}.pair{overflow-x:auto;background:#e5ded5;border-radius:12px}.pair img{display:block;width:780px;max-width:none;height:auto}.poses{display:flex;gap:12px;overflow:auto}.poses figure{margin:0;flex:0 0 195px}.poses img{width:195px;height:auto;display:block;border-radius:10px}.poses figcaption{font-size:13px}code{word-break:break-all}li{margin-bottom:8px}
+</style>
+<main>
+<h1>帽钩更顺，怪劲儿保留。</h1>
+<p>W.02沿用已确认的极致怪诞造型与扭动动作，修整帽檐、袖口、衣摆和卷鞋，加入原生抗锯齿。这是可操作的实时3D角色动作预览，尚非完整战斗关卡。</p>
+<nav><a href="../../?v=w02">操作新版 W.02 ↗</a><a href="../../?v=w01">操作对照 W.01 ↗</a></nav>
+<h2>15秒原速触控实录</h2>
+<video controls playsinline preload="metadata" poster="pose-idle.png" src="character-motion-15s.mp4"></video>
+<p class="note">15.00秒 · 390×844 · H.264 · 25编码FPS · 静音。一段连续原速操作，未插帧、变速或拼接；片前校准条已剪除。待机→怪步行走→摇杆换向→双指施法→回稳→原地施法与收势。</p>
+<div class="data"><strong>实测范围</strong><br>云端Chromium156／SwiftShader软件WebGL2；390×844 CSS，内部292×633／DPR0.75／MSAA4。15秒窗平均<strong>27.80次渲染帧提交/秒</strong>，P95 66.7ms，最长116.7ms；动作时钟推进14.9661秒。<br><strong>功能通过，软件性能仍低于30诊断线。</strong>原始记录保留性能待评估状态，不宣称稳定30/60FPS。尚未测试iPhone或微信真机；提交计数不是GPU呈现时钟，25编码FPS也不是游戏帧率。硬件路径设置为原生抗锯齿、DPR最高2，其设备性能未由此测定。</div>
+<h2>同机位、同姿态整屏对照</h2>
+<p>左W.01，右W.02。画面均为390×844 CSS、相同机位、朝向、人物比例与初始骨姿。横向滑动查看原尺寸整屏。</p>
+<div class="pair"><img src="comparison-showcase.png" width="780" height="844" alt="左W01与右W02相同初始姿态的手机整屏对照"></div>
+<p class="note">为准确冻结同一姿态，诊断仅把启动暂停值改为true；没有写入模型、骨骼、时钟或相机，不属于实玩录像。两版内部缓冲不同：W01为331×717／无AA，W02为292×633／MSAA4。这是最终交付档位整体对比，不能把差异全部归因于抗锯齿。</p>
+<div class="pair"><img src="comparison-game-size.png" width="780" height="844" alt="相同正常游戏比例的W01与W02整屏对照"></div>
+<h2>原速录像里的动作帧</h2>
+<div class="poses">
+<figure><img src="pose-idle.png" alt="扭动待机"><figcaption>扭动待机</figcaption></figure>
+<figure><img src="pose-walk.png" alt="怪步行走"><figcaption>怪步行走</figcaption></figure>
+<figure><img src="pose-anticipation.png" alt="施法蓄扭"><figcaption>蓄扭</figcaption></figure>
+<figure><img src="pose-release.png" alt="法杖释放"><figcaption>释放</figcaption></figure>
+<figure><img src="pose-recover.png" alt="施法回弹"><figcaption>回弹收势</figcaption></figure>
+</div>
+<p class="note">来自实际编码画面，未重绘或改变机位；上方缩略展示，文件保留完整390×844。</p>
+<h2>实现与记录</h2>
+<p>原创GLB515,568B／21,956三角，22关节与手持插槽保持；静态刻度和书角实例化，封闭模型背面剔除。原触控、相机、扭动和0.84秒施法保持。Runway后续按用户指定的GitHub API路径接入，本轮没有使用生成服务。</p>
+<ul>
+<li><a href="../../README.md">实现、操作与测试边界</a> · <a href="../../assets/model-w02/SOURCE.json">原创资产来源</a> · <a href="../../assets/model-w02/odd-wizard-source.blend">可编辑Blender工程</a></li>
+<li><a href="public-test.json">公开版测试汇总</a> · <a href="native-session.json.gz">完整原始触控记录 gzip</a> · <a href="analysis.json">分析（保留性能待评估状态）</a></li>
+<li><a href="motion-contracts.json">实际GLB九项契约</a> · <a href="comparison.json">对照姿态、机位与采样说明</a> · <a href="video-info.json">录像编码与来源</a></li>
+<li><a href="diagnostics/">早期性能诊断文件</a> · <a href="compressed-records.json">原始/压缩SHA记录</a> · <a href="evidence-manifest.json">证据文件校验清单</a></li>
+</ul>
+<p class="note">运行源 <code>e9023a70a8447126e6ae1b86433e9561fbf8e64d</code>。旧forest-sample45项运行资源、原角色、装备和关卡存档保持。</p>
+</main>
+</html>

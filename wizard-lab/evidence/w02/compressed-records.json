@@ -1,0 +1,148 @@
+{
+  "scope": "Lossless records packaging after every browser was closed and calibration finished; no runtime/repo edits or new test. Root packages video/images/gallery independently. Original absolute source paths in retained records identify evidence provenance, not all published locations.",
+  "sourceCommit": "e9023a70a8447126e6ae1b86433e9561fbf8e64d",
+  "allBrowsersClosed": true,
+  "compressedRecords": [
+    {
+      "sourceRelativeToQA": "public/test.json",
+      "packaged": "native-session.json.gz",
+      "originalBytes": 3397803,
+      "compressedBytes": 325078,
+      "decompressedBytes": 3397803,
+      "originalSHA256": "88df5a2cccfe4ceccf68c9882c69b39251555468613c6ece42c680887166fc19",
+      "compressedSHA256": "7f2c86a129d7990ee33020e6c314870e972945807400c6be4d7507e81bc23ede",
+      "decompressedSHA256": "88df5a2cccfe4ceccf68c9882c69b39251555468613c6ece42c680887166fc19",
+      "lossless": true,
+      "gzipMtime": 0
+    },
+    {
+      "sourceRelativeToQA": "local/test.json",
+      "packaged": "diagnostics/first-msaa-session.json.gz",
+      "originalBytes": 2150354,
+      "compressedBytes": 214028,
+      "decompressedBytes": 2150354,
+      "originalSHA256": "9bd0725793930d3521dcc326359aa8eddae61ea7750f7a72ea87dee194b03cb6",
+      "compressedSHA256": "6f920c7e61b3bc454ac1cc73bba42d353be5920a0ff4cd8377e37ad30d44c419",
+      "decompressedSHA256": "9bd0725793930d3521dcc326359aa8eddae61ea7750f7a72ea87dee194b03cb6",
+      "lossless": true,
+      "gzipMtime": 0
+    },
+    {
+      "sourceRelativeToQA": "local-optimized/test.json",
+      "packaged": "diagnostics/optimized-085-session.json.gz",
+      "originalBytes": 3082919,
+      "compressedBytes": 299894,
+      "decompressedBytes": 3082919,
+      "originalSHA256": "b5f3907375d99ffad0f3a92dd1d6efb027b3d810a0f966462ae1c75cb0a35e8a",
+      "compressedSHA256": "8e72b93b663a210850ba0a3cd36a8b41f449c92c1d1b8e3b2f89aad48face705",
+      "decompressedSHA256": "b5f3907375d99ffad0f3a92dd1d6efb027b3d810a0f966462ae1c75cb0a35e8a",
+      "lossless": true,
+      "gzipMtime": 0
+    }
+  ],
+  "byteExactCopies": [
+    {
+      "sourceRelativeToQA": "public/summary.json",
+      "packaged": "public-test.json",
+      "bytes": 12157,
+      "SHA256": "ce4d94e62db62eb50ddc44c67ffdc5b5fc9354ca2f0394a12da873b1280c158c",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "public/analysis.json",
+      "packaged": "analysis.json",
+      "bytes": 3697,
+      "SHA256": "61da4fd77debeae7f8d7dde4ed8f903955d516cabb658f0eca622fe3e787959e",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "public/stable-idle.json",
+      "packaged": "stable-idle.json",
+      "bytes": 1048,
+      "SHA256": "4bb32225952fb3543a2d17e62f657790b2318c01a4c1399675c11259cd9c32be",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "contracts.json",
+      "packaged": "motion-contracts.json",
+      "bytes": 2902,
+      "SHA256": "d9e56ef312b90f17a49af274e410a5b6d17c4fdb5498e634cdcc763bbf020944",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "compare/comparison.json",
+      "packaged": "comparison.json",
+      "bytes": 39797,
+      "SHA256": "346008aab07aad97a419afa3ade446fe154a9878d305df4b02e485483ed20e22",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "compare/crops.json",
+      "packaged": "comparison-crops.json",
+      "bytes": 2501,
+      "SHA256": "a2758456ad30f53110b5effa92276acd493c792fb2223d59a351b30a24ec0d3c",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "public/video-calibration.json",
+      "packaged": "video-calibration.json",
+      "bytes": 1051,
+      "SHA256": "cfb2bfb5f6786585afdbb8e92a2daab3cf80bc58666ac588e4f987830872fb9e",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "public/pose-extraction.json",
+      "packaged": "pose-extraction.json",
+      "bytes": 2911,
+      "SHA256": "b9ea516150004a297948592c5302a1cffa3b1775667eb7d6291f187dc75e0963",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "baseline/forest-baseline.json",
+      "packaged": "forest-baseline.json",
+      "bytes": 11309,
+      "SHA256": "f55081d8d68ee6987d1a3535fdab34a7cf8ac0a8a9a866e2e307383abf521652",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "local/analysis.json",
+      "packaged": "diagnostics/first-msaa-analysis.json",
+      "bytes": 3525,
+      "SHA256": "6e2d3b4a04eb4aa825c471425bf1556d5821f5081ea9e523a8078d878c2c4ff3",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "local/analysis-supplement.json",
+      "packaged": "diagnostics/first-msaa-stable-idle-supplement.json",
+      "bytes": 745,
+      "SHA256": "76dd18ecf8dfc068bb1a4b7f57afe47b5b612a1f7736b1811a06798c0334d7e8",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "local-optimized/analysis.json",
+      "packaged": "diagnostics/optimized-085-analysis.json",
+      "bytes": 3714,
+      "SHA256": "5aae33a6cd9e27634ff1cdb9734adf1e02e21e91a427311bdfbccdeb863361a4",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToRepo": "wizard-lab/runtime-manifest.json",
+      "packaged": "frozen-runtime-manifest.json",
+      "bytes": 1967,
+      "SHA256": "ec90c0743c921da5c995a079bf6db9db3ba0cfe5084813495760b9b04cc2ae9d",
+      "byteExact": true
+    }
+  ],
+  "derivedFiles": {
+    "diagnostics/short-profiles.json": {
+      "scope": "Preserved short render-only diagnostics, approx6.5s resumedidle, not final public15s native take, not GPU-present or physical phone. Source JSON had no exact commit fields; do not attribute these experiments to e902. None crashed; errors[] means not adopted/performance inadequate, not functional failure.",
+      "SHA256": "1e22e73881436e192ddf2678a91ea546c27d3351ee0ec4677b88ffe4cf1bb15e"
+    }
+  },
+  "excluded": [
+    "browser profile/NSS/cookies/CA",
+    "complete raw WebM video"
+  ],
+  "performanceScope": "Public15s27.7962 actual render submissions/sec, below30 diagnostic line; no change to raw/analysis status or FPS. Not physical iPhone/WeChat, not GPU-present FPS.",
+  "createdUTC": "2026-12-01T07:50:50.203204+00:00"
+}
