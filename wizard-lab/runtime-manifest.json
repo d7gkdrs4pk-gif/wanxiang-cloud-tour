@@ -1,11 +1,11 @@
 {
-  "version": "W.01",
-  "scope": "Interactive character motion lab only, not a completed combat level",
+  "version": "W.02",
+  "scope": "Same interactive character motion lab, refined model contours and native MSAA; not a combat level",
   "runtimeFiles": [
     {
       "path": "wizard-lab/index.html",
-      "bytes": 2195,
-      "SHA256": "2208cf2072544b0e86bd9a955c27a3915dd38df755f26db2558fb9444ef6021b"
+      "bytes": 2718,
+      "SHA256": "c11e374aca344250beb0483bca73fd5d885c10bf95b3c3e8dc52098a1c1d1b29"
     },
     {
       "path": "wizard-lab/style.css",
@@ -14,8 +14,8 @@
     },
     {
       "path": "wizard-lab/main.js",
-      "bytes": 16494,
-      "SHA256": "bfedd790545f1b6380b3fe9a2f68f58c03a04e043b3f9f5c85b02ed6e1681996"
+      "bytes": 16968,
+      "SHA256": "3bffb6e573d5b48d3bb2b5e75febe5d8bd23c813bd55f2bd559163ea5e0a8903"
     },
     {
       "path": "wizard-lab/motion.js",
@@ -23,9 +23,9 @@
       "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b"
     },
     {
-      "path": "wizard-lab/assets/model/odd-wizard.glb",
-      "bytes": 408480,
-      "SHA256": "b49abeccc3e164fa7d85fd50fdf9f54f404322d64881f333f44b85cbb66918a3"
+      "path": "wizard-lab/assets/model-w02/odd-wizard.glb",
+      "bytes": 633244,
+      "SHA256": "af5235252e30c1f2f2b7c21e70db86404a92f24589dc56fc5f8f44895f7ad900"
     },
     {
       "path": "fengming-v2-scene-a/vendor/three/three.module.js",
@@ -42,5 +42,18 @@
       "bytes": 31768,
       "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
     }
-  ]
+  ],
+  "comparisonFiles": [
+    {
+      "path": "wizard-lab/main-w01.js",
+      "bytes": 16494,
+      "SHA256": "bfedd790545f1b6380b3fe9a2f68f58c03a04e043b3f9f5c85b02ed6e1681996"
+    },
+    {
+      "path": "wizard-lab/assets/model/odd-wizard.glb",
+      "bytes": 408480,
+      "SHA256": "b49abeccc3e164fa7d85fd50fdf9f54f404322d64881f333f44b85cbb66918a3"
+    }
+  ],
+  "previousEntry": "./?v=w01"
 }

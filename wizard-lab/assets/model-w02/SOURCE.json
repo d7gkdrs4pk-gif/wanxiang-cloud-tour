@@ -1,0 +1,77 @@
+{
+  "version": "W.0.2",
+  "date": "2026-12-01",
+  "asset": "odd-wizard.glb",
+  "purpose": "Incremental geometric edge/silhouette polish of the accepted W01 weird wizard; same actual3D articulation and material identity. No post-render image editing.",
+  "reference": "../model/odd-wizard.glb; user-approved extreme eccentric concept",
+  "baseGLBSHA256": "b49abeccc3e164fa7d85fd50fdf9f54f404322d64881f333f44b85cbb66918a3",
+  "geometry": "Original project-authored Blender Python; shape-preserving cubic Bézier centreline samples and monotone radii on visible bent cloth/boots, parallel-transport cross-sections;96-segment thick brim with narrow rounded lip; denser skirt parametric surface and narrow edge bevel. Unrelated eyes/face/teeth/crystals not subdivided.",
+  "materials": "All16 glTF material definitions exactly matchW01 by name. No new texture downloads.",
+  "authoringTool": "Blender4.3.2",
+  "sourceScript": "build_wizard.py",
+  "metadataScript": "build_metadata.py",
+  "editableSource": "odd-wizard-source.blend",
+  "rig": "rig.json",
+  "front": "+Z in Three/glTF",
+  "up": "+Y",
+  "rootRestScale": 0.93,
+  "namedJoints": [
+    "wizardRoot",
+    "hips",
+    "spine",
+    "chest",
+    "head",
+    "hatTip",
+    "scarf",
+    "upperArm_L",
+    "foreArm_L",
+    "hand_L",
+    "upperArm_R",
+    "foreArm_R",
+    "hand_R",
+    "staffSocket_R",
+    "bookSocket",
+    "staffTip",
+    "thigh_L",
+    "shin_L",
+    "foot_L",
+    "thigh_R",
+    "shin_R",
+    "foot_R"
+  ],
+  "jointContractMatchesW01Exactly": true,
+  "staffTipMatchesW01Exactly": true,
+  "triangles": 27492,
+  "meshes": 18,
+  "materialPrimitives": 33,
+  "bytes": 633244,
+  "SHA256": "af5235252e30c1f2f2b7c21e70db86404a92f24589dc56fc5f8f44895f7ad900",
+  "bounds": {
+    "min": [
+      -0.8187386673723872,
+      0.011160070339367334,
+      -0.45666162162811436
+    ],
+    "max": [
+      0.6621600755193835,
+      2.5283298144481243,
+      0.5585829536084217
+    ],
+    "height": 2.517169744108757
+  },
+  "baseBounds": {
+    "min": [
+      -0.819149682544988,
+      0.011160070339367334,
+      -0.4584900368225583
+    ],
+    "max": [
+      0.6621600755193835,
+      2.5223114165937623,
+      0.5583712021457641
+    ],
+    "height": 2.511151346254395
+  },
+  "diagnosticScope": "diagnostic-three-quarter.png is a Blender geometry shape check, not browser/iPhone/FPS proof. Viewed against W01: elbow/boot bends and hat hook visibly smoother, crooked silhouette retained.",
+  "runtimeCaution": "KeepwizardRoot .93 rest scale, identity local rotations, root sole anchor and all22 exact existing joint/socket TRS. Existing motion.js may load unchanged."
+}

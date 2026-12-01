@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createWizardAnimator } from './motion.js?v=w01';
 
-const VERSION='怪诞小法师 · 动作试验 W.01';
+const VERSION='怪诞小法师 · 轮廓打磨 W.02';
 const $=id=>document.getElementById(id),canvas=$('scene'),errors=[],frames=[];
-const state={ready:false,paused:false,time:0,mode:'idle',view:'showcase',heading:0,moving:false,speed:0,softwareRendering:false,input:{x:0,y:0,active:false},modelURL:new URL('./assets/model/odd-wizard.glb?v=w01',import.meta.url).href};
+const state={ready:false,paused:false,time:0,mode:'idle',view:'showcase',heading:0,moving:false,speed:0,softwareRendering:false,input:{x:0,y:0,active:false},modelURL:new URL('./assets/model-w02/odd-wizard.glb?v=w02',import.meta.url).href};
 let renderer,scene,camera,actor,model,animator,book,lastMotion=null,lastNow=0,renderFrameCounter=0,modelInfo=null,viewHeight=6.2,releaseSerial=0,pulseAge=99,pointerId=null,walkOrigin=new THREE.Vector3(),walkStart=0;
 const footShadows=[];
 const castPosition=new THREE.Vector3(),right=new THREE.Vector3(),forward=new THREE.Vector3(),direction=new THREE.Vector3(),target=new THREE.Vector3(),offset=new THREE.Vector3(3.5,3.4,6.2),tmp=new THREE.Vector3();
@@ -16,7 +16,8 @@ function makeBook(){
  const g=new THREE.Group(),cover=mat('#734174',.75),paper=mat('#f2dba6',.9),gold=mat('#d7a14e',.45);
  const pages=mesh(new THREE.BoxGeometry(.23,.29,.056),paper,g);pages.position.z=.004;
  for(const z of[-.035,.045]){const c=mesh(new THREE.ExtrudeGeometry(rounded(.25,.315,.025),{depth:.012,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.007,bevelThickness:.006,curveSegments:4}),cover,g);c.position.z=z;}
- for(const x of[-.1,.1])for(const y of[-.125,.125]){const corner=mesh(new THREE.SphereGeometry(.023,8,6),gold,g);corner.scale.set(1.2,.8,.5);corner.position.set(x,y,.065);}
+ const corners=new THREE.InstancedMesh(new THREE.SphereGeometry(.023,12,8),gold,4),cornerPose=new THREE.Object3D();let ci=0;
+ for(const x of[-.1,.1])for(const y of[-.125,.125]){cornerPose.scale.set(1.2,.8,.5);cornerPose.position.set(x,y,.065);cornerPose.updateMatrix();corners.setMatrixAt(ci++,cornerPose.matrix);}corners.castShadow=true;corners.receiveShadow=true;g.add(corners);
  const eye=mesh(new THREE.SphereGeometry(.033,16,10),mat('#edbc60',.5),g);eye.scale.set(1,.75,.35);eye.position.set(.015,.005,.064);
  const pupil=mesh(new THREE.SphereGeometry(.009,8,6),mat('#3a2140'),g);pupil.scale.set(.5,1.5,.25);pupil.position.set(.018,.006,.077);
  const eyelid=mesh(new THREE.BoxGeometry(.071,.019,.012),cover,g);eyelid.position.set(.012,.026,.073);eyelid.rotation.z=-.12;
@@ -25,14 +26,15 @@ function makeBook(){
 function makeStage(){
  scene.background=new THREE.Color('#f4edde');
  const hemi=new THREE.HemisphereLight('#eef4ff','#bda6a2',2.0);scene.add(hemi);
- const sun=new THREE.DirectionalLight('#fff0d6',3.7);sun.position.set(-3.5,7.5,5);sun.castShadow=!state.softwareRendering;sun.shadow.mapSize.set(512,512);sun.shadow.camera.left=-5;sun.shadow.camera.right=5;sun.shadow.camera.top=5;sun.shadow.camera.bottom=-5;sun.shadow.camera.near=.5;sun.shadow.camera.far=18;sun.shadow.bias=-.00035;sun.shadow.normalBias=.015;sun.shadow.radius=3;sun.target.position.set(0,.8,0);scene.add(sun,sun.target);
+ const sun=new THREE.DirectionalLight('#fff0d6',3.7);sun.position.set(-3.5,7.5,5);sun.castShadow=!state.softwareRendering;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-5;sun.shadow.camera.right=5;sun.shadow.camera.top=5;sun.shadow.camera.bottom=-5;sun.shadow.camera.near=.5;sun.shadow.camera.far=18;sun.shadow.bias=-.00035;sun.shadow.normalBias=.015;sun.shadow.radius=3;sun.target.position.set(0,.8,0);scene.add(sun,sun.target);
  const fill=new THREE.DirectionalLight('#d9d5ff',.9);fill.position.set(4,3,-3);scene.add(fill);
  const ground=mesh(new THREE.PlaneGeometry(100,100),mat('#f1e7d6',.92));ground.rotation.x=-Math.PI/2;ground.position.y=-.15;ground.castShadow=false;
  const stage=mesh(new THREE.CylinderGeometry(3.2,3.25,.15,80),mat('#e9dcd1',.8));stage.position.y=-.075;stage.castShadow=false;
  const edge=mesh(new THREE.TorusGeometry(3.18,.018,6,80),mat('#c4a5c8',.6));edge.rotation.x=Math.PI/2;edge.position.y=.003;edge.castShadow=false;
  const ring=mesh(new THREE.TorusGeometry(1.48,.006,4,80),mat('#c7b4be',.9));ring.rotation.x=Math.PI/2;ring.position.y=.003;ring.castShadow=false;
  // The stage marks are scale cues only; they never move with the character.
- for(let i=0;i<8;i++){const a=i*Math.PI/4;const tick=mesh(new THREE.BoxGeometry(.028,.003,.12),mat('#c4a5c8',.8));tick.position.set(Math.sin(a)*1.55,.003,Math.cos(a)*1.55);tick.rotation.y=a;tick.castShadow=false;}
+ const ticks=new THREE.InstancedMesh(new THREE.BoxGeometry(.028,.003,.12),mat('#c4a5c8',.8),8),tickPose=new THREE.Object3D();
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;tickPose.position.set(Math.sin(a)*1.55,.003,Math.cos(a)*1.55);tickPose.rotation.y=a;tickPose.updateMatrix();ticks.setMatrixAt(i,tickPose.matrix);}ticks.receiveShadow=true;scene.add(ticks);
 }
 let castGlow,castRing;
 function makeFootShadows(){
@@ -46,7 +48,7 @@ function makeCastCue(){
  castRing=mesh(new THREE.TorusGeometry(.1,.009,5,24),new THREE.MeshBasicMaterial({color:'#ba8de3',transparent:true,opacity:0,depthWrite:false}));castRing.castShadow=false;
 }
 function projectCamera(){const ratio=innerWidth/innerHeight;camera.left=-viewHeight*ratio/2;camera.right=viewHeight*ratio/2;camera.top=viewHeight/2;camera.bottom=-viewHeight/2;camera.updateProjectionMatrix();}
-function resize(){if(!renderer)return;renderer.setPixelRatio(state.softwareRendering?.85:Math.min(2,devicePixelRatio||1));renderer.setSize(innerWidth,innerHeight,false);projectCamera();}
+function resize(){if(!renderer)return;renderer.setPixelRatio(state.softwareRendering?1:Math.min(2,devicePixelRatio||1));renderer.setSize(innerWidth,innerHeight,false);projectCamera();}
 function button(id,action){let touched=-1000;const b=$(id);b.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;e.preventDefault();touched=performance.now();action();});b.addEventListener('click',()=>{if(performance.now()-touched<400)return;action();});}
 function clearInput(){pointerId=null;Object.assign(state.input,{x:0,y:0,active:false});$('knob').style.transform='translate(0px,0px)';$('joystick').classList.remove('active');keys.clear();}
 function updateButtons(){
@@ -91,12 +93,12 @@ function draw(now){
  const phase=lastMotion?.cast?.phase||'none',casting=!!lastMotion?.cast?.active;$('cast').classList.toggle('active',casting);$('cast-label').classList.toggle('show',phase==='anticipation'||phase==='release');$('cast-label').textContent=phase==='anticipation'?'拧一拧…':phase==='release'?'放出来！':'';$('state-label').textContent=state.paused?'暂停 · 姿态保持':casting?'蓄扭 → 施放 → 回弹':state.view==='game'?'正常游戏比例示意':state.moving?'肩胯反摆 · 怪步行走':'脚下站稳 · 身体扭动';
  frames.push({now,renderFrameCounter,time:state.time,paused:state.paused,mode:casting?'cast':state.moving?'walk':'idle',root:[actor.position.x,actor.position.y,actor.position.z],heading:state.heading,castPhase:phase,releaseSerial,view:state.view,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles});if(frames.length>3600)frames.shift();
 }
-function snapshot(){const gl=renderer?.getContext(),d=gl?.getExtension('WEBGL_debug_renderer_info');return{version:VERSION,renderFrameCounter,ready:state.ready,paused:state.paused,time:state.time,mode:lastMotion?.cast?.active?'cast':state.moving?'walk':'idle',demoMode:state.mode,rootPosition:actor?[actor.position.x,actor.position.y,actor.position.z]:null,heading:state.heading,input:{...state.input},view:state.view,gameSizeTargetCSS:68,softwareRendering:state.softwareRendering,quality:{antialias:false,shadows:state.softwareRendering?'foot-contact-blobs':'dynamic-PCFSoft',clock:'wall-time with60Hz motion substeps, .25s interruption cap'},groundY:0,meshSoleRestOffset:.01116,viewport:[innerWidth,innerHeight],DPR:renderer?.getPixelRatio(),motion:animator?.snapshot(),renderer:renderer?{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,isWebGL2:typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext,GLVersion:gl.getParameter(gl.VERSION),unmaskedRenderer:d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):null}:null,model:{url:state.modelURL,loaded:!!model,...modelInfo},camera:camera?{viewHeight,position:camera.position.toArray(),target:target.toArray()}:null,releaseSerial,errors:[...errors]};}
+function snapshot(){const gl=renderer?.getContext(),d=gl?.getExtension('WEBGL_debug_renderer_info');return{version:VERSION,renderFrameCounter,ready:state.ready,paused:state.paused,time:state.time,mode:lastMotion?.cast?.active?'cast':state.moving?'walk':'idle',demoMode:state.mode,rootPosition:actor?[actor.position.x,actor.position.y,actor.position.z]:null,heading:state.heading,input:{...state.input},view:state.view,gameSizeTargetCSS:68,softwareRendering:state.softwareRendering,quality:{antialias:gl?.getContextAttributes()?.antialias||false,samples:gl?.getParameter(gl.SAMPLES)||0,framebuffer:[canvas.width,canvas.height],shadows:state.softwareRendering?'foot-contact-blobs':'dynamic-PCFSoft',clock:'wall-time with60Hz motion substeps, .25s interruption cap'},groundY:0,meshSoleRestOffset:.01116,viewport:[innerWidth,innerHeight],DPR:renderer?.getPixelRatio(),motion:animator?.snapshot(),renderer:renderer?{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,isWebGL2:typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext,GLVersion:gl.getParameter(gl.VERSION),unmaskedRenderer:d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):null}:null,model:{url:state.modelURL,loaded:!!model,...modelInfo},camera:camera?{viewHeight,position:camera.position.toArray(),target:target.toArray()}:null,releaseSerial,errors:[...errors]};}
 window.__WIZARD_LAB={snapshot,frames:()=>frames.slice()};
 async function boot(){
  const slow=setTimeout(()=>{$('load-copy').textContent='还在等小法师整理帽子，可重新载入';$('retry').hidden=false;},20000);
  try{
-  renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info'),gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'';state.softwareRendering=/SwiftShader|llvmpipe|software/i.test(gpu);renderer.shadowMap.enabled=!state.softwareRendering;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info'),gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'';state.softwareRendering=/SwiftShader|llvmpipe|software/i.test(gpu);renderer.shadowMap.enabled=!state.softwareRendering;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   scene=new THREE.Scene();camera=new THREE.OrthographicCamera(-2,2,3,-3,.1,100);makeStage();makeCastCue();makeFootShadows();actor=new THREE.Group();actor.position.y=-.01116;scene.add(actor);resize();
   const gltf=await new GLTFLoader().loadAsync(state.modelURL);model=gltf.scene;actor.add(model);let meshes=0,triangles=0;model.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;o.castShadow=true;o.receiveShadow=true;}});modelInfo={meshes,triangles};
   animator=createWizardAnimator(model,{reducedMotion:reduced.matches,maxGroundSpeed:1.3});animator.setMode('auto');reduced.addEventListener('change',e=>animator.setReducedMotion(e.matches));

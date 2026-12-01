@@ -1,0 +1,849 @@
+{
+  "version": "W.0.2",
+  "coordinates": "Three/glTF y-up, front +Z; source Blender Z up/front -Y",
+  "root": "wizardRoot",
+  "rootRestScale": 0.93,
+  "rootAtFootGround": true,
+  "joints": {
+    "wizardRoot": {
+      "parent": null,
+      "worldRest": [
+        0,
+        0,
+        0
+      ],
+      "sourceBlenderLocation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hips": {
+      "parent": "wizardRoot",
+      "worldRest": [
+        0.0,
+        0.9021,
+        -0.0
+      ],
+      "sourceBlenderLocation": [
+        0.0,
+        0.0,
+        0.9700000286102295
+      ]
+    },
+    "spine": {
+      "parent": "hips",
+      "worldRest": [
+        0.01395,
+        1.0788,
+        -0.0
+      ],
+      "sourceBlenderLocation": [
+        0.014999999664723873,
+        0.0,
+        1.159999966621399
+      ]
+    },
+    "chest": {
+      "parent": "spine",
+      "worldRest": [
+        -0.02325,
+        1.3206,
+        -0.0
+      ],
+      "sourceBlenderLocation": [
+        -0.02500000037252903,
+        0.0,
+        1.4199999570846558
+      ]
+    },
+    "head": {
+      "parent": "chest",
+      "worldRest": [
+        -0.02325,
+        1.6368,
+        0.01395
+      ],
+      "sourceBlenderLocation": [
+        -0.02500000037252903,
+        -0.014999999664723873,
+        1.7599999904632568
+      ]
+    },
+    "hatTip": {
+      "parent": "head",
+      "worldRest": [
+        0.04185,
+        2.2599,
+        -0.04185
+      ],
+      "sourceBlenderLocation": [
+        0.04500000178813934,
+        0.04500000178813934,
+        2.430000066757202
+      ]
+    },
+    "scarf": {
+      "parent": "chest",
+      "worldRest": [
+        0.0,
+        1.3764,
+        0.0744
+      ],
+      "sourceBlenderLocation": [
+        0.0,
+        -0.07999999821186066,
+        1.4800000190734863
+      ]
+    },
+    "upperArm_L": {
+      "parent": "chest",
+      "worldRest": [
+        -0.21855,
+        1.3206,
+        -0.0
+      ],
+      "sourceBlenderLocation": [
+        -0.23499999940395355,
+        0.0,
+        1.4199999570846558
+      ]
+    },
+    "foreArm_L": {
+      "parent": "upperArm_L",
+      "worldRest": [
+        -0.4371,
+        1.1625,
+        0.02325
+      ],
+      "sourceBlenderLocation": [
+        -0.4699999988079071,
+        -0.02500000037252903,
+        1.25
+      ]
+    },
+    "hand_L": {
+      "parent": "foreArm_L",
+      "worldRest": [
+        -0.6417,
+        1.1067,
+        0.093
+      ],
+      "sourceBlenderLocation": [
+        -0.6899999976158142,
+        -0.10000000149011612,
+        1.190000057220459
+      ]
+    },
+    "upperArm_R": {
+      "parent": "chest",
+      "worldRest": [
+        0.1767,
+        1.302,
+        -0.01395
+      ],
+      "sourceBlenderLocation": [
+        0.1899999976158142,
+        0.014999999664723873,
+        1.399999976158142
+      ]
+    },
+    "foreArm_R": {
+      "parent": "upperArm_R",
+      "worldRest": [
+        0.3255,
+        1.0881,
+        0.0186
+      ],
+      "sourceBlenderLocation": [
+        0.3499999940395355,
+        -0.019999999552965164,
+        1.1699999570846558
+      ]
+    },
+    "hand_R": {
+      "parent": "foreArm_R",
+      "worldRest": [
+        0.4743,
+        1.1253,
+        0.1209
+      ],
+      "sourceBlenderLocation": [
+        0.5099999904632568,
+        -0.12999999523162842,
+        1.2100000381469727
+      ]
+    },
+    "staffSocket_R": {
+      "parent": "hand_R",
+      "worldRest": [
+        0.4743,
+        1.1253,
+        0.1209
+      ],
+      "sourceBlenderLocation": [
+        0.5099999904632568,
+        -0.12999999523162842,
+        1.2100000381469727
+      ]
+    },
+    "bookSocket": {
+      "parent": "chest",
+      "worldRest": [
+        -0.5115,
+        1.5159,
+        -0.0465
+      ],
+      "sourceBlenderLocation": [
+        -0.550000011920929,
+        0.05000000074505806,
+        1.6299999952316284
+      ]
+    },
+    "staffTip": {
+      "parent": "staffSocket_R",
+      "worldRest": [
+        0.5766,
+        1.8786,
+        0.1302
+      ],
+      "sourceBlenderLocation": [
+        0.6200000047683716,
+        -0.14000000059604645,
+        2.0199999809265137
+      ]
+    },
+    "thigh_L": {
+      "parent": "hips",
+      "worldRest": [
+        -0.1209,
+        0.9021,
+        -0.0
+      ],
+      "sourceBlenderLocation": [
+        -0.12999999523162842,
+        0.0,
+        0.9700000286102295
+      ]
+    },
+    "shin_L": {
+      "parent": "thigh_L",
+      "worldRest": [
+        -0.1767,
+        0.5487,
+        -0.0
+      ],
+      "sourceBlenderLocation": [
+        -0.1899999976158142,
+        0.0,
+        0.5899999737739563
+      ]
+    },
+    "foot_L": {
+      "parent": "shin_L",
+      "worldRest": [
+        -0.22785,
+        0.1488,
+        0.01395
+      ],
+      "sourceBlenderLocation": [
+        -0.24500000476837158,
+        -0.014999999664723873,
+        0.1599999964237213
+      ]
+    },
+    "thigh_R": {
+      "parent": "hips",
+      "worldRest": [
+        0.1209,
+        0.9021,
+        -0.0
+      ],
+      "sourceBlenderLocation": [
+        0.12999999523162842,
+        0.0,
+        0.9700000286102295
+      ]
+    },
+    "shin_R": {
+      "parent": "thigh_R",
+      "worldRest": [
+        0.1581,
+        0.5487,
+        -0.0
+      ],
+      "sourceBlenderLocation": [
+        0.17000000178813934,
+        0.0,
+        0.5899999737739563
+      ]
+    },
+    "foot_R": {
+      "parent": "shin_R",
+      "worldRest": [
+        0.19995,
+        0.1488,
+        0.01395
+      ],
+      "sourceBlenderLocation": [
+        0.2150000035762787,
+        -0.014999999664723873,
+        0.1599999964237213
+      ]
+    }
+  },
+  "axisContract": "Empty joints have rest rotation identity in glTF. Use local X=forward/back swing, local Y=twist, local Z=side swing; add to saved rest quaternion. Root scale is .93 and must be retained.",
+  "physicalModelHeightApprox": 2.517169744108757,
+  "soleGroundY": 0.01116,
+  "staffSocket": "staffSocket_R",
+  "staffTip": "staffTip",
+  "bookSocket": "bookSocket",
+  "glTFRestNodes": {
+    "wizardRoot": {
+      "parent": null,
+      "localTranslation": [
+        0,
+        0,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        0.9300000071525574,
+        0.9300000071525574,
+        0.9300000071525574
+      ],
+      "worldTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hips": {
+      "parent": "wizardRoot",
+      "localTranslation": [
+        0,
+        0.9700000882148743,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.0,
+        0.9021000889778144,
+        0.0
+      ]
+    },
+    "spine": {
+      "parent": "hips",
+      "localTranslation": [
+        0.015000000596046448,
+        0.18999993801116943,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.013950000661611561,
+        1.0788000326871874,
+        0.0
+      ]
+    },
+    "chest": {
+      "parent": "spine",
+      "localTranslation": [
+        -0.04000000283122063,
+        0.25999999046325684,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        -0.023250002257525937,
+        1.320600025677681,
+        0.0
+      ]
+    },
+    "head": {
+      "parent": "chest",
+      "localTranslation": [
+        0,
+        0.3400001525878906,
+        0.015000000596046448
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        -0.023250002257525937,
+        1.63680017001629,
+        0.013950000661611561
+      ]
+    },
+    "hatTip": {
+      "parent": "head",
+      "localTranslation": [
+        0.07000000774860382,
+        0.6700001955032349,
+        -0.06000000238418579
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.04185000544935469,
+        2.2599003566265132,
+        -0.041850001984834684
+      ]
+    },
+    "scarf": {
+      "parent": "chest",
+      "localTranslation": [
+        0.02500000223517418,
+        0.060000061988830566,
+        0.08000000566244125
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.0,
+        1.3764000837564474,
+        0.074400005838275
+      ]
+    },
+    "upperArm_L": {
+      "parent": "chest",
+      "localTranslation": [
+        -0.20999999344348907,
+        0,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        -0.21854999766200778,
+        1.320600025677681,
+        0.0
+      ]
+    },
+    "foreArm_L": {
+      "parent": "upperArm_L",
+      "localTranslation": [
+        -0.23499999940395355,
+        -0.1699998378753662,
+        0.02500000223517418
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        -0.43709999878853556,
+        1.162500175237657,
+        0.023250002257525937
+      ]
+    },
+    "hand_L": {
+      "parent": "foreArm_L",
+      "localTranslation": [
+        -0.22000005841255188,
+        -0.059999942779541016,
+        0.07500000298023224
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        -0.6417000546857718,
+        1.1067002280235307,
+        0.09300000556558374
+      ]
+    },
+    "upperArm_R": {
+      "parent": "chest",
+      "localTranslation": [
+        0.2150000035762787,
+        -0.01999986171722412,
+        -0.015000000596046448
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.1767000026062131,
+        1.3020001541376125,
+        -0.013950000661611561
+      ]
+    },
+    "foreArm_R": {
+      "parent": "upperArm_R",
+      "localTranslation": [
+        0.1600000262260437,
+        -0.23000013828277588,
+        0.03500000014901161
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.3255000281408431,
+        1.0881000238895417,
+        0.018599999727308747
+      ]
+    },
+    "hand_R": {
+      "parent": "foreArm_R",
+      "localTranslation": [
+        0.15999996662139893,
+        0.040000200271606445,
+        0.11000000685453415
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.47429999824315305,
+        1.1253002104282395,
+        0.12090000688880687
+      ]
+    },
+    "staffSocket_R": {
+      "parent": "hand_R",
+      "localTranslation": [
+        0,
+        0,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.47429999824315305,
+        1.1253002104282395,
+        0.12090000688880687
+      ]
+    },
+    "bookSocket": {
+      "parent": "chest",
+      "localTranslation": [
+        -0.5250000357627869,
+        0.2100001573562622,
+        -0.05000000447034836
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        -0.5115000392720106,
+        1.5159001735210431,
+        -0.046500004515051874
+      ]
+    },
+    "staffTip": {
+      "parent": "staffSocket_R",
+      "localTranslation": [
+        0.11000007390975952,
+        0.809999942779541,
+        0.01000000536441803
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.5766000677660112,
+        1.8786001630067837,
+        0.13020001194924125
+      ]
+    },
+    "thigh_L": {
+      "parent": "hips",
+      "localTranslation": [
+        -0.1300000101327896,
+        0,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        -0.12090001035332687,
+        0.9021000889778144,
+        0.0
+      ]
+    },
+    "shin_L": {
+      "parent": "thigh_L",
+      "localTranslation": [
+        -0.06000000238418579,
+        -0.3800000548362732,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        -0.17670001299977312,
+        0.5487000352621081,
+        0.0
+      ]
+    },
+    "foot_L": {
+      "parent": "shin_L",
+      "localTranslation": [
+        -0.05500002205371857,
+        -0.4299999475479126,
+        0.015000000596046448
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        -0.2278500339031222,
+        0.14880008096695008,
+        0.013950000661611561
+      ]
+    },
+    "thigh_R": {
+      "parent": "hips",
+      "localTranslation": [
+        0.1300000101327896,
+        0,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.12090001035332687,
+        0.9021000889778144,
+        0.0
+      ]
+    },
+    "shin_R": {
+      "parent": "thigh_R",
+      "localTranslation": [
+        0.04000002145767212,
+        -0.3800000548362732,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.1581000305950644,
+        0.5487000352621081,
+        0.0
+      ]
+    },
+    "foot_R": {
+      "parent": "shin_R",
+      "localTranslation": [
+        0.04500000178813934,
+        -0.4299999475479126,
+        0.015000000596046448
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "worldTranslation": [
+        0.19995003257989907,
+        0.14880008096695008,
+        0.013950000661611561
+      ]
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.8187386673723872,
+      0.011160070339367334,
+      -0.45666162162811436
+    ],
+    "max": [
+      0.6621600755193835,
+      2.5283298144481243,
+      0.5585829536084217
+    ],
+    "height": 2.517169744108757
+  },
+  "meshStatistics": {
+    "meshes": 18,
+    "materialPrimitives": 33,
+    "triangles": 27492
+  }
+}
