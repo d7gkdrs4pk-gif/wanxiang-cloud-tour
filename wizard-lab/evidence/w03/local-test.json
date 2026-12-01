@@ -1,0 +1,757 @@
+{
+  "status": "passed",
+  "sourceCommit": "cf5a1c7",
+  "allBrowsersClosed": true,
+  "routes": [
+    {
+      "route": "lightning",
+      "outcome": "won",
+      "gameSeconds": 67.2465999999915,
+      "wallSeconds": 71.77257523601293,
+      "HP": 32,
+      "stats": {
+        "kills": 112,
+        "frostShots": 204,
+        "frostHits": 203,
+        "freezes": 113,
+        "comboCasts": 17,
+        "comboFizzes": 0,
+        "comboReleases": 17,
+        "chainCasts": 17,
+        "chainHits": 102,
+        "steamCasts": 0,
+        "steamBursts": 0,
+        "steamHits": 0,
+        "consumedFreezes": 17,
+        "actualDamage": 600,
+        "playerHits": 12,
+        "playerDamage": 48,
+        "eliteSpawned": true,
+        "eliteDefeated": true,
+        "eliteDamage": 45,
+        "eliteWindups": 5,
+        "eliteImpacts": 5,
+        "maxEnemies": 17
+      },
+      "eliteDeathEvents": [
+        {
+          "runId": 1,
+          "observedPerformanceNow": 77201.80000001192,
+          "observedSimulationTime": 67.2465999999915,
+          "observedPhase": "won",
+          "observedPaused": false,
+          "id": 1298,
+          "type": "enemyDead",
+          "time": 67.2465999999915,
+          "age": 0,
+          "duration": 0.65,
+          "ttl": 0.65,
+          "enemyId": 220,
+          "enemyType": "elite",
+          "elite": true,
+          "x": -0.390671967505001,
+          "y": -1.2995127793945727,
+          "damage": 1,
+          "hp": 0,
+          "source": "chain",
+          "sourceId": 17,
+          "dirX": -0.5080286794372189,
+          "dirY": -0.8613401539863771,
+          "r": 0.55,
+          "scale": 1
+        }
+      ],
+      "densePerformance": {
+        "runId": 1,
+        "startPerformanceNow": 32586.9,
+        "endPerformanceNow": 52586.9,
+        "gameTimeBeforeMarker": 22.41499999999409,
+        "gameTimeImmediatelyAfterStart": 22.86489999999407,
+        "plannedWallSeconds": 20,
+        "sampleRows": 532,
+        "activeIntervals": 531,
+        "observedActiveWallSeconds": 19.999299999999995,
+        "renderSubmissions": 531,
+        "renderSubmissionFPS": 26.550929282524894,
+        "rafSampleFPS": 26.550929282524894,
+        "p95Ms": 83.30000000000291,
+        "maxMs": 116.70000000000437,
+        "simulationClockElapsed": 19.999299999998915,
+        "simulationClockRatioToObservedActiveWall": 0.999999999999946,
+        "enemyCount": {
+          "min": 9,
+          "max": 17,
+          "mean": 12.793233082706767
+        },
+        "rendererRanges": {
+          "calls": {
+            "min": 31,
+            "max": 34
+          },
+          "triangles": {
+            "min": 26469,
+            "max": 29883
+          }
+        },
+        "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS."
+      },
+      "actualSnapshotMeanHz": 3.900034551637075,
+      "snapshotMedianSeconds": 0.21729999999701977,
+      "snapshotP95Seconds": 0.46309999999403956,
+      "nativeComboLeftRetainedCount": 16,
+      "comboTapMedianSeconds": 0.28631599199434277,
+      "maxSparseNominalFootIKError": 6.916653802134305e-16,
+      "missingRigNodes": [],
+      "menus": [
+        {
+          "label": "actual-choice",
+          "noGameplayProgress": true,
+          "inputCleared": true
+        },
+        {
+          "label": "actual-pause",
+          "noGameplayProgress": true,
+          "inputCleared": true
+        },
+        {
+          "label": "actual-result",
+          "noGameplayProgress": true,
+          "inputCleared": true
+        }
+      ]
+    },
+    {
+      "route": "fire",
+      "outcome": "won",
+      "gameSeconds": 64.04776666666436,
+      "wallSeconds": 66.12483098299708,
+      "HP": 28,
+      "stats": {
+        "kills": 106,
+        "frostShots": 203,
+        "frostHits": 199,
+        "freezes": 106,
+        "comboCasts": 16,
+        "comboFizzes": 0,
+        "comboReleases": 16,
+        "chainCasts": 0,
+        "chainHits": 0,
+        "steamCasts": 16,
+        "steamBursts": 16,
+        "steamHits": 103,
+        "consumedFreezes": 16,
+        "actualDamage": 564,
+        "playerHits": 13,
+        "playerDamage": 52,
+        "eliteSpawned": true,
+        "eliteDefeated": true,
+        "eliteDamage": 45,
+        "eliteWindups": 5,
+        "eliteImpacts": 5,
+        "maxEnemies": 19
+      },
+      "eliteDeathEvents": [
+        {
+          "runId": 2,
+          "observedPerformanceNow": 147555,
+          "observedSimulationTime": 64.04776666666436,
+          "observedPhase": "won",
+          "observedPaused": false,
+          "id": 1197,
+          "type": "enemyDead",
+          "time": 64.04776666666436,
+          "age": 0.24993333333333917,
+          "duration": 0.65,
+          "ttl": 0.65,
+          "enemyId": 225,
+          "enemyType": "elite",
+          "elite": true,
+          "x": -0.401361735965582,
+          "y": -1.823239717561723,
+          "damage": 1,
+          "hp": 0,
+          "source": "frost",
+          "sourceId": 320,
+          "dirX": -0.3551092499564038,
+          "dirY": 0.934824807434741,
+          "r": 0.55,
+          "scale": 1
+        }
+      ],
+      "densePerformance": {
+        "runId": 2,
+        "startPerformanceNow": 103667.4,
+        "endPerformanceNow": 123667.4,
+        "gameTimeBeforeMarker": 20.132800000000167,
+        "gameTimeImmediatelyAfterStart": 20.58270000000015,
+        "plannedWallSeconds": 20,
+        "sampleRows": 541,
+        "activeIntervals": 540,
+        "observedActiveWallSeconds": 19.9993,
+        "renderSubmissions": 540,
+        "renderSubmissionFPS": 27.000945033076157,
+        "rafSampleFPS": 27.000945033076157,
+        "p95Ms": 83.30000000000291,
+        "maxMs": 133.3000000000029,
+        "simulationClockElapsed": 19.999299999998993,
+        "simulationClockRatioToObservedActiveWall": 0.9999999999999496,
+        "enemyCount": {
+          "min": 8,
+          "max": 18,
+          "mean": 13.053604436229206
+        },
+        "rendererRanges": {
+          "calls": {
+            "min": 31,
+            "max": 37
+          },
+          "triangles": {
+            "min": 25945,
+            "max": 30167
+          }
+        },
+        "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS."
+      },
+      "actualSnapshotMeanHz": 4.30070668069615,
+      "snapshotMedianSeconds": 0.21009999999403953,
+      "snapshotP95Seconds": 0.49839999999105933,
+      "nativeComboLeftRetainedCount": 15,
+      "comboTapMedianSeconds": 0.28092887849197723,
+      "maxSparseNominalFootIKError": 5.900916318210353e-16,
+      "missingRigNodes": [],
+      "menus": [
+        {
+          "label": "actual-choice",
+          "noGameplayProgress": true,
+          "inputCleared": true
+        },
+        {
+          "label": "actual-result",
+          "noGameplayProgress": true,
+          "inputCleared": true
+        }
+      ]
+    }
+  ],
+  "normalRestart": {
+    "beforeRunId": 1,
+    "afterRunId": 2,
+    "afterTime": 0.37760000000000576,
+    "resetStats": {
+      "kills": 0,
+      "frostShots": 0,
+      "frostHits": 0,
+      "freezes": 0,
+      "comboCasts": 0,
+      "comboFizzes": 0,
+      "comboReleases": 0,
+      "chainCasts": 0,
+      "chainHits": 0,
+      "steamCasts": 0,
+      "steamBursts": 0,
+      "steamHits": 0,
+      "consumedFreezes": 0,
+      "actualDamage": 0,
+      "playerHits": 0,
+      "playerDamage": 0,
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "eliteDamage": 0,
+      "eliteWindups": 0,
+      "eliteImpacts": 0,
+      "maxEnemies": 3
+    },
+    "resetHP": 80,
+    "passed": true
+  },
+  "runtimeChecks": [
+    {
+      "path": "wizard-lab/play.html",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/battle/style.css",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/battle/main.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/battle/simulation.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/battle/rules.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/battle/garden.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/battle/combat-renderer.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/battle/audio.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/battle/world.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-book.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    }
+  ],
+  "sourceFrozen": true,
+  "old13Unchanged": true,
+  "forest45": true,
+  "audioCapture": {
+    "available": true,
+    "meta": {
+      "available": true,
+      "mimeType": "audio/webm;codecs=opus",
+      "contextState": "running",
+      "sampleRate": 44100,
+      "audioContextTimeBeforeStart": 0.36281179138321995,
+      "startRequestedPerformanceNow": 5297.800000011921,
+      "tracks": [
+        {
+          "kind": "audio",
+          "label": "MediaStreamAudioDestinationNode",
+          "enabled": true,
+          "muted": false,
+          "readyState": "live"
+        }
+      ],
+      "scope": "Captures actual game WebAudio master stream after native unlock; no synthesized replacement or external soundtrack.",
+      "startPerformanceNow": 5358.9000000059605,
+      "audioContextTimeOnStart": 0.42086167800453517,
+      "outputTimestampOnStart": {
+        "contextTime": 0.38007199999999997,
+        "performanceTime": 5358
+      },
+      "stopPerformanceNow": 151413.40000000596,
+      "audioContextTimeOnStop": 138.53024943310658,
+      "outputTimestampOnStop": {
+        "contextTime": 138.49001900000002,
+        "performanceTime": 151406.10000000894
+      }
+    },
+    "bytes": 1161848,
+    "path": "/workspace/qa-wizard-battle/local-efficient/actual-game-audio.webm",
+    "SHA256": "0f6998f91f7a6b1b64d7cbf24b404e383c2d0deb391f8820cfd3bebfa9126a8d"
+  },
+  "rawVideo": "/workspace/qa-wizard-battle/local-efficient/raw/page@8e40f0029a73c0619393efe79ea6d6d0.webm",
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "contextLoss": [],
+  "sourceCommitFull": "cf5a1c77cc4d907baaf217e1ed773ff212f67886",
+  "verificationStage": "LOCAL cloud390x844 fullnative2routes; actualpublicentry smoke and16assetSHA are separate",
+  "publicEntry": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/play.html?v=w03",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "quality": {
+    "antialias": true,
+    "samples": 4,
+    "framebuffer": [
+      292,
+      633
+    ],
+    "shadows": "baked-contact",
+    "surfaceCulling": "closed front faces",
+    "clock": "wall-time60Hzsubsteps,.25s interruptioncap"
+  },
+  "actualDPR": 0.75,
+  "model": {
+    "url": "http://127.0.0.1:3001/wizard-lab/battle/hero-lod/odd-wizard-lod.glb?v=w03",
+    "loaded": true,
+    "meshes": 18,
+    "triangles": 13775
+  },
+  "garden": {
+    "version": "W.03",
+    "original": true,
+    "geometry": "project-authored beveled/lathed/curved meshes merged by three material families",
+    "texture": "original low-frequency color and static contact-AO DataTexture384x576",
+    "staticDrawCalls": 4,
+    "triangles": 8704,
+    "softwareRendering": true,
+    "groundLighting": "Lambert diffuse with original baked contact-AO",
+    "staticLighting": "Lambert diffuse for floor/solid/glass/brass; original normals and colors",
+    "objects": {
+      "greenhouse": 1,
+      "activeObstaclePlanters": 2,
+      "borderPots": 6,
+      "pavingSlabs": 7,
+      "leafBlades": 46,
+      "mushrooms": 5
+    },
+    "activeObstacleFootprints": [
+      {
+        "x": -2.4,
+        "y": -0.8,
+        "r": 0.48
+      },
+      {
+        "x": 2.4,
+        "y": 1,
+        "r": 0.48
+      }
+    ],
+    "bounds": {
+      "minX": -3.55,
+      "maxX": 3.55,
+      "minY": -4.85,
+      "maxY": 4.85
+    },
+    "worldBasis": {
+      "right": [
+        0.8708243919529223,
+        0,
+        -0.49159422126365926
+      ],
+      "down": [
+        0.49159422126365926,
+        0,
+        0.8708243919529223
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    },
+    "greenhouse": {
+      "center": {
+        "x": 0,
+        "y": -6.4
+      },
+      "width": 5.48,
+      "depth": 1.96,
+      "height": 3.62,
+      "opaqueGlass": true
+    },
+    "extraActiveCollisionObstacles": 0,
+    "lastTime": 0.5332999999999998,
+    "disposed": false
+  },
+  "actualDown": {
+    "beforeActorWorld": [
+      1.130666708906416,
+      -0.01116,
+      2.0028961014917206
+    ],
+    "afterActorWorld": [
+      1.2952523363495168,
+      -0.01116,
+      2.2944478991794686
+    ],
+    "beforeFootCSS": [
+      195.00000000000006,
+      516.4305473226624
+    ],
+    "afterFootCSS": [
+      195.00000000000006,
+      525.970620229153
+    ],
+    "actualRenderedFootCSSDelta": [
+      0.0,
+      9.54007290649065
+    ],
+    "cameraBefore": {
+      "position": [
+        5.89913065516391,
+        10.4,
+        10.449892703435065
+      ],
+      "target": [
+        0,
+        0.8,
+        0
+      ],
+      "viewHeight": 18.503076923076925,
+      "right": [
+        0.870824391952922,
+        0,
+        -0.49159422126365915
+      ],
+      "down": [
+        0.49159422126365915,
+        0,
+        0.870824391952922
+      ],
+      "fixed": true
+    },
+    "cameraAfter": {
+      "position": [
+        5.89913065516391,
+        10.4,
+        10.449892703435065
+      ],
+      "target": [
+        0,
+        0.8,
+        0
+      ],
+      "viewHeight": 18.503076923076925,
+      "right": [
+        0.870824391952922,
+        0,
+        -0.49159422126365915
+      ],
+      "down": [
+        0.49159422126365915,
+        0,
+        0.870824391952922
+      ],
+      "fixed": true
+    },
+    "fixedCameraUnchanged": true,
+    "heldInput": {
+      "x": 0,
+      "y": 0.6199995561079545,
+      "active": true
+    },
+    "releasedInput": {
+      "x": 0,
+      "y": 0,
+      "active": false
+    },
+    "passed": true
+  },
+  "startOverlay": {
+    "label": "actual-start",
+    "phase": "start",
+    "paused": false,
+    "physicalFingersAtGate": [],
+    "gateInput": {
+      "x": 0,
+      "y": 0,
+      "active": false
+    },
+    "gateJoystick": {
+      "active": false,
+      "backend": null,
+      "id": null,
+      "origin": null,
+      "radius": 59,
+      "x": 0,
+      "y": 0
+    },
+    "before": {
+      "time": 0,
+      "player": {
+        "x": 0,
+        "y": 2.3,
+        "hp": 80
+      },
+      "enemies": [
+        {
+          "id": 1,
+          "x": -1.55,
+          "y": 0.38,
+          "hp": 4,
+          "frozenT": 0
+        },
+        {
+          "id": 2,
+          "x": 1.65,
+          "y": 0.55,
+          "hp": 5,
+          "frozenT": 0
+        },
+        {
+          "id": 3,
+          "x": 0.15,
+          "y": -0.25,
+          "hp": 4,
+          "frozenT": 0
+        }
+      ],
+      "projectiles": [],
+      "stats": {
+        "kills": 0,
+        "frostShots": 0,
+        "frostHits": 0,
+        "freezes": 0,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 0,
+        "chainHits": 0,
+        "steamCasts": 0,
+        "steamBursts": 0,
+        "steamHits": 0,
+        "consumedFreezes": 0,
+        "actualDamage": 0,
+        "playerHits": 0,
+        "playerDamage": 0,
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "eliteDamage": 0,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 3
+      }
+    },
+    "after": {
+      "time": 0,
+      "player": {
+        "x": 0,
+        "y": 2.3,
+        "hp": 80
+      },
+      "enemies": [
+        {
+          "id": 1,
+          "x": -1.55,
+          "y": 0.38,
+          "hp": 4,
+          "frozenT": 0
+        },
+        {
+          "id": 2,
+          "x": 1.65,
+          "y": 0.55,
+          "hp": 5,
+          "frozenT": 0
+        },
+        {
+          "id": 3,
+          "x": 0.15,
+          "y": -0.25,
+          "hp": 4,
+          "frozenT": 0
+        }
+      ],
+      "projectiles": [],
+      "stats": {
+        "kills": 0,
+        "frostShots": 0,
+        "frostHits": 0,
+        "freezes": 0,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 0,
+        "chainHits": 0,
+        "steamCasts": 0,
+        "steamBursts": 0,
+        "steamHits": 0,
+        "consumedFreezes": 0,
+        "actualDamage": 0,
+        "playerHits": 0,
+        "playerDamage": 0,
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "eliteDamage": 0,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 3
+      }
+    },
+    "coveredPoint": [
+      315.0,
+      708.5
+    ],
+    "actualElementOverControl": {
+      "id": "start-panel",
+      "button": null
+    },
+    "noGameplayProgress": true,
+    "noClickthrough": true,
+    "inputCleared": true
+  },
+  "moviesSilent": true,
+  "audioStatus": "audio-status.json: actualmasterrecorded butcaptureclock/syncunvalidated; no replacement soundtrack or time-scaling",
+  "failedAttempts": [
+    {
+      "sourceCommit": "24bd31f",
+      "rawStatus": "failed",
+      "route": "lightning",
+      "actualOutcome": "lost",
+      "actualTime": 43.70213333333823,
+      "HP": 0,
+      "record": "diagnostics/first-native-failed.json.gz",
+      "cleanupIssue": "Failure captured actualgame loss, thenPlaywrightwith-scope exited before audiovisualflush; validrawvideo recovered separately, nofirstaudiofile."
+    },
+    {
+      "sourceCommit": "24bd31f18c511e1e90a4b7bbab005d9c6aac5b6f",
+      "rawStatus": "failed",
+      "route": "lightning",
+      "actualOutcome": "lost",
+      "actualTime": 51.27286666665931,
+      "HP": 0,
+      "record": "diagnostics/second-native-failed.json.gz",
+      "scope": "LowRPCoperatornotyetfixed; actualread2.29Hz/nativeMove2.04Hz, leftvectorgap acrosscombo median.705s; actualloss, not an appcrash."
+    }
+  ],
+  "finalScopeVsEarlierAttempts": {
+    "changedRuntimeFilesFrom24b": [
+      "wizard-lab/battle/style.css",
+      "wizard-lab/battle/garden.js"
+    ],
+    "gameplayMainSimulationRulesModelMotionInputUnchanged": true,
+    "QAoperatorChanges": "Fullspeed CPU-proven publicsnapshotsteering, skip safe frozen bodies, lowRPC cached combo hitpoint, actualpartialfingerrelease; never HP/time/state changes. Softwaregraphics also changed: staticLambert garden+HUD no backdropfilter. Differentenemycounts/operator invalidate one-factorFPS attribution."
+  },
+  "publicSmokeScope": {
+    "record": "public-smoke.json",
+    "sourceScript": "public-smoke.py",
+    "firstCaptureFailedRetained": "diagnostics/public-smoke-first-capture-failed.json",
+    "scope": "Rootactualpublicstart/down/choosefire/combo5hits/pause-resume/16runtimeSHA. Not fullpublicvictories or phoneperformance."
+  },
+  "CPUContracts": {
+    "simulation17": "contracts.json",
+    "audio11Mock": "audio-contracts.json",
+    "audioPinBoundary": "audio-contract-scope.json"
+  },
+  "media": "video-info.json",
+  "calibration": "calibrated-windows.json",
+  "actualFrameSelection": "selected-frames.json",
+  "rawNativeRecord": "local-session.json.gz"
+}

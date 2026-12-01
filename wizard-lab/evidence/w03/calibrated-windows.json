@@ -1,0 +1,88 @@
+{
+  "sourceCommit": "cf5a1c7",
+  "source": "/workspace/qa-wizard-battle/local-efficient/raw/page@8e40f0029a73c0619393efe79ea6d6d0.webm",
+  "videoFPS": 25.0,
+  "markerGroups": [
+    {
+      "startPTS": 8.28,
+      "lastPTS": 8.48,
+      "frames": 6
+    },
+    {
+      "startPTS": 31.52,
+      "lastPTS": 31.68,
+      "frames": 5
+    },
+    {
+      "startPTS": 102.52,
+      "lastPTS": 102.68,
+      "frames": 5
+    }
+  ],
+  "windows": [
+    {
+      "label": "first-combo-15s",
+      "source": "/workspace/qa-wizard-battle/local-efficient/raw/page@8e40f0029a73c0619393efe79ea6d6d0.webm",
+      "trimSeconds": 8.546599999988079,
+      "durationSeconds": 15,
+      "startPagePerformanceNow": 9387.9,
+      "markerStartPTS": 8.28,
+      "markerLastPTS": 8.48,
+      "markerToTakeSeconds": 0.2665999999880787,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "noSplicing": true,
+      "noTimeScaleChanges": true,
+      "markerExcluded": true,
+      "width": 390,
+      "height": 844,
+      "audioPlan": "silent-unless-actual-stream-sync-is-independently-validated",
+      "scope": "Actual encodedmarker;40ms quantization is not universalGPU/page-to-picture latency bound. Choice wall-time remains in first15s."
+    },
+    {
+      "label": "lightning-dense-20s",
+      "source": "/workspace/qa-wizard-battle/local-efficient/raw/page@8e40f0029a73c0619393efe79ea6d6d0.webm",
+      "trimSeconds": 31.79029999999106,
+      "durationSeconds": 20,
+      "startPagePerformanceNow": 32586.9,
+      "markerStartPTS": 31.52,
+      "markerLastPTS": 31.68,
+      "markerToTakeSeconds": 0.27029999999106075,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "noSplicing": true,
+      "noTimeScaleChanges": true,
+      "markerExcluded": true,
+      "width": 390,
+      "height": 844,
+      "audioPlan": "silent-unless-actual-stream-sync-is-independently-validated",
+      "scope": "Actual encodedmarker;40ms quantization is not universalGPU/page-to-picture latency bound. Choice wall-time remains in first15s."
+    },
+    {
+      "label": "fire-dense-20s",
+      "source": "/workspace/qa-wizard-battle/local-efficient/raw/page@8e40f0029a73c0619393efe79ea6d6d0.webm",
+      "trimSeconds": 102.81209999998806,
+      "durationSeconds": 20,
+      "startPagePerformanceNow": 103667.4,
+      "markerStartPTS": 102.52,
+      "markerLastPTS": 102.68,
+      "markerToTakeSeconds": 0.29209999998807323,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "noSplicing": true,
+      "noTimeScaleChanges": true,
+      "markerExcluded": true,
+      "width": 390,
+      "height": 844,
+      "audioPlan": "silent-unless-actual-stream-sync-is-independently-validated",
+      "scope": "Actual encodedmarker;40ms quantization is not universalGPU/page-to-picture latency bound. Choice wall-time remains in first15s."
+    }
+  ],
+  "actualAudioSource": "/workspace/qa-wizard-battle/local-efficient/actual-game-audio.webm",
+  "audioSynchronizationValidated": false,
+  "physicalIPhone": false,
+  "physicalWeChat": false
+}

@@ -1,0 +1,76 @@
+{
+  "scope": "Procedural audio scheduling/recording-path mock only; not rendered audio, real capture, gameplay or physical-device proof",
+  "checks": [
+    {
+      "name": "no context or autoplay before gesture; old events consumed silently",
+      "passed": true,
+      "constructors": 0
+    },
+    {
+      "name": "unlock creates one compressed master shared by hardware and recording",
+      "passed": true,
+      "oneContext": true,
+      "sharedMaster": true
+    },
+    {
+      "name": "spell hit groups duplicate enemy hurt and actual ids play once",
+      "passed": true,
+      "counts": {
+        "frostShot": 1,
+        "frostHit": 1
+      }
+    },
+    {
+      "name": "each chain hop has its own rising index, shared noise is cached",
+      "passed": true,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "buffers": 1
+    },
+    {
+      "name": "steam blast plus group death cannot produce a stack of hurt pops",
+      "passed": true,
+      "groupedHurt": 3
+    },
+    {
+      "name": "mute consumes future events and unmute never replays them; combo release cancels its charge",
+      "passed": true,
+      "consumedNoReplay": true
+    },
+    {
+      "name": "a later unlock resumes a suspended context instead of returning stale promise",
+      "passed": true,
+      "resumes": 1
+    },
+    {
+      "name": "winner and choice cues exist and repeated frozen events do not repeat",
+      "passed": true,
+      "threeNoteWin": true
+    },
+    {
+      "name": "polyphony/trace are bounded and finished voices disconnect",
+      "passed": true,
+      "maxVoices": 8,
+      "trace": 120,
+      "evictions": 142
+    },
+    {
+      "name": "reset accepts new-run reused ids but keeps the same unlocked recording stream",
+      "passed": true,
+      "oneContextAcrossRuns": true
+    },
+    {
+      "name": "schedules and telemetry are finite and events are never mutated",
+      "passed": true,
+      "noErrors": true
+    }
+  ],
+  "passed": true
+}

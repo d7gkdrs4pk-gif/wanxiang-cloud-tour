@@ -1,0 +1,88 @@
+{
+  "sourceCommit": "cf5a1c7",
+  "scope": "Actual localnative gameplay. All3silentH264faststart390x844 originalspeed, no interpolation or splicing. Encoding25fps is not renderFPS or iPhoneFPS. Realcaptured audio notmuxed because synchronizationunvalidated.",
+  "sourceRawPrivate": "/workspace/qa-wizard-battle/local-efficient/raw/page@8e40f0029a73c0619393efe79ea6d6d0.webm",
+  "videos": [
+    {
+      "file": "first-combo-15s.mp4",
+      "bytes": 859619,
+      "SHA256": "80deb593dc85efc3643c7e1f901ef07bb61cc8870285adb6b403d87a99f9eccf",
+      "sourceRequestedTrim": 8.546599999988079,
+      "originalSpeed": true,
+      "continuousTake": true,
+      "silent": true,
+      "noSplicing": true,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 390,
+            "height": 844,
+            "avg_frame_rate": "25/1",
+            "nb_frames": "375"
+          }
+        ],
+        "format": {
+          "duration": "15.000000",
+          "size": "859619"
+        }
+      }
+    },
+    {
+      "file": "lightning-dense-20s.mp4",
+      "bytes": 1409465,
+      "SHA256": "b880d31e520e31ab97ff39b2b9d3e6272a48a5cb7896af8888ade4af8ca50b1d",
+      "sourceRequestedTrim": 31.79029999999106,
+      "originalSpeed": true,
+      "continuousTake": true,
+      "silent": true,
+      "noSplicing": true,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 390,
+            "height": 844,
+            "avg_frame_rate": "25/1",
+            "nb_frames": "500"
+          }
+        ],
+        "format": {
+          "duration": "20.000000",
+          "size": "1409465"
+        }
+      }
+    },
+    {
+      "file": "fire-dense-20s.mp4",
+      "bytes": 1345873,
+      "SHA256": "32783be090de3f72de339123508dcfe62a1dc85ebaa512d65db9320dd2ccca23",
+      "sourceRequestedTrim": 102.81209999998806,
+      "originalSpeed": true,
+      "continuousTake": true,
+      "silent": true,
+      "noSplicing": true,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_type": "video",
+            "width": 390,
+            "height": 844,
+            "avg_frame_rate": "25/1",
+            "nb_frames": "499"
+          }
+        ],
+        "format": {
+          "duration": "19.960000",
+          "size": "1345873"
+        }
+      }
+    }
+  ]
+}

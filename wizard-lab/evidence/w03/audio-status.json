@@ -1,0 +1,41 @@
+{
+  "capturedActualGameAudio": true,
+  "source": "/workspace/qa-wizard-battle/local-efficient/actual-game-audio.webm",
+  "SHA256": "0f6998f91f7a6b1b64d7cbf24b404e383c2d0deb391f8820cfd3bebfa9126a8d",
+  "sourceHasActualSignal": true,
+  "energy": {
+    "samplesDecoded": 178488,
+    "peakAbsolute": 0.043424878269433975,
+    "rms": 0.0021025119349360466,
+    "nonzeroSamples": 128927,
+    "scope": "First24s actual captured master decoded for non-silence only; no audio normalization, synthesis, time scaling, or synchronization performed."
+  },
+  "clockProbe": {
+    "audioPackets": 2210,
+    "firstPTS": 0.0,
+    "lastPTS": 144.158,
+    "lastEndPTS": 144.218,
+    "sumPacketDurations": 132.6,
+    "positiveTimestampGapsTotal": 13.999000000000015,
+    "maxPacketGap": 2.1779999999999995,
+    "firstChunk": {
+      "timecode": 0,
+      "bytes": 695,
+      "performanceNow": 5597.800000011921
+    },
+    "lastChunk": {
+      "timecode": 145815.59999999404,
+      "bytes": 58,
+      "performanceNow": 151413.40000000596
+    },
+    "wallDuration": 146.0545,
+    "contextDuration": 138.10938775510203,
+    "scope": "Actual recorded media packet clock vs wall/audioContext clock; no synthesis or resampling performed."
+  },
+  "synchronizationValidated": false,
+  "recommendedMovieAudio": "silent",
+  "recommendationReason": "Actual WebAudio recording exists, but headless clock progression/packet gaps are irregular; reliable per-event A/V alignment has not been established. Do not fake or time-scale a soundtrack. Browser game audio itself is enabled/running; this is capture scope, not a claim about iPhone playback.",
+  "actualGameAudioErrors": [],
+  "physicalIPhone": false,
+  "physicalWeChat": false
+}

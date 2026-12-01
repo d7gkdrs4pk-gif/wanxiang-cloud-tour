@@ -1,0 +1,132 @@
+{
+  "scope": "Derived clarification of preserved firstnativefailedrun; original test.json is not rewritten. First failure was actual HP0 loss; cleanup then hit a QA with-scope error.",
+  "originalRawReportSHA256": "1154ec5cb1e42aabd9904bb0de1bbbbdba34050a92e7016896e00384c25dca57",
+  "status": "failed",
+  "actualOutcome": "lost",
+  "time": 43.70213333333823,
+  "HP": 0,
+  "densePerformance": {
+    "runId": 1,
+    "startPerformanceNow": 31762.2,
+    "endPerformanceNow": 51762.2,
+    "gameTimeBeforeMarker": 20.00310000000615,
+    "gameTimeImmediatelyAfterStart": 20.503000000006132,
+    "plannedWallSeconds": 20,
+    "sampleRows": 431,
+    "activeIntervals": 430,
+    "observedActiveWallSeconds": 19.9826,
+    "renderSubmissions": 430,
+    "renderSubmissionFPS": 21.51872128752014,
+    "rafSampleFPS": 21.51872128752014,
+    "p95Ms": 100.0,
+    "maxMs": 133.29999999999563,
+    "simulationClockElapsed": 19.982599999998975,
+    "simulationClockRatioToObservedActiveWall": 0.9999999999999486,
+    "enemyCount": {
+      "min": 16,
+      "max": 23,
+      "mean": 20.338747099767982
+    },
+    "rendererRanges": {
+      "calls": {
+        "min": 32,
+        "max": 34
+      },
+      "triangles": {
+        "min": 29165,
+        "max": 32647
+      }
+    },
+    "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS."
+  },
+  "runtimeResponseChecks": [
+    {
+      "path": "wizard-lab/play.html",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/style.css",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/main.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/simulation.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/rules.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/garden.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/combat-renderer.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/audio.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/world.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-book.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "matches": true
+    }
+  ],
+  "runtimeAll16Matched": true,
+  "sourceStillFrozen": true,
+  "rawVideoRecoveredPath": "/workspace/qa-wizard-battle/local/raw/page@e63e3cf7625fd4043d17d59a8aa852ac.webm",
+  "rawVideoProbeExit": 0,
+  "rawVideoProbe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 390,
+        "height": 844,
+        "avg_frame_rate": "25/1"
+      }
+    ],
+    "format": {
+      "duration": "57.800000",
+      "size": "5916377"
+    }
+  },
+  "actualAudioFileSaved": false,
+  "cleanupIssue": "Exception left sync_playwright context before capture handler; corrected to manual start/stop with failure capture before stop. No app source change.",
+  "firstPolicySHA256": "64396f03fc05ec32e45c6107f81b58b7cf9a0903c8dcf429155f95d2b9c54059",
+  "firstRunnerSHA256": "0325d7c897ca7dc6eacbf77c00d822d7abb1d4451e551a651e06c1f61f30e471"
+}

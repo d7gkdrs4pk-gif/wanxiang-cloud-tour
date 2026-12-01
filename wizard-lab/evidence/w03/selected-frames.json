@@ -1,0 +1,41 @@
+{
+  "peaks": [
+    {
+      "file": "lightning-peak.png",
+      "movie": "lightning-dense-20s.mp4",
+      "movieSeconds": 7.96
+    },
+    {
+      "file": "fire-peak.png",
+      "movie": "fire-dense-20s.mp4",
+      "movieSeconds": 4.64
+    }
+  ],
+  "adjacentFrames": [
+    {
+      "file": "frames/combo-frame-01.png",
+      "movie": "fire-dense-20s.mp4",
+      "movieSeconds": 4.32,
+      "scope": "Adjacent actual encodedframes, not simulationeventphase or exactdamage sync proof."
+    },
+    {
+      "file": "frames/combo-frame-02.png",
+      "movie": "fire-dense-20s.mp4",
+      "movieSeconds": 4.48,
+      "scope": "Adjacent actual encodedframes, not simulationeventphase or exactdamage sync proof."
+    },
+    {
+      "file": "frames/combo-frame-03.png",
+      "movie": "fire-dense-20s.mp4",
+      "movieSeconds": 4.64,
+      "scope": "Adjacent actual encodedframes, not simulationeventphase or exactdamage sync proof."
+    },
+    {
+      "file": "frames/combo-frame-04.png",
+      "movie": "fire-dense-20s.mp4",
+      "movieSeconds": 4.8,
+      "scope": "Adjacent actual encodedframes, not simulationeventphase or exactdamage sync proof."
+    }
+  ],
+  "scope": "Unmodified390x844actualmovieframes, chosen by observedUIcooldown sequence, awaitingvisualreview; no repaint/zoom or state assignment."
+}
