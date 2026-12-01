@@ -1,0 +1,452 @@
+{
+  "sourceCommit": "0f770386145342ce5caccc90a58dd057fd1ed29a",
+  "status": "passed-route-evidence",
+  "scope": "LOCAL cloud Linux Chromium156 native CDP touch, 390x844 CSS. No state/HP/clock assignment, simulation bypass, AI-made footage, or physical iPhone/WeChat testing. Public smoke is separate.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "environment": {
+    "viewport": [
+      390,
+      844
+    ],
+    "GL": {
+      "webgl2": true,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "samples": 4,
+      "contextAttributes": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      },
+      "drawingBuffer": [
+        292,
+        633
+      ],
+      "canvasCSS": [
+        390,
+        844
+      ],
+      "devicePixelRatio": 1,
+      "lost": false
+    },
+    "quality": {
+      "antialias": true,
+      "samples": 4,
+      "framebuffer": [
+        292,
+        633
+      ],
+      "shadows": "baked-contact",
+      "surfaceCulling": "closed front faces",
+      "clock": "wall-time60Hzsubsteps,.25s interruptioncap"
+    }
+  },
+  "runtimeResponseChecks": [
+    {
+      "path": "wizard-lab/play.html",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/style.css",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/main.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/simulation.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/rules.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/garden.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/combat-renderer.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/audio.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/world.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-book.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "matches": true
+    }
+  ],
+  "sourceUnchangedDuringNativeSession": true,
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "contextLoss": [],
+  "allBrowsersClosed": true,
+  "naturalWinObserved": true,
+  "routes": [
+    {
+      "route": "lightning",
+      "status": "route-evidence-complete",
+      "outcome": "won",
+      "finalPhase": "won",
+      "gameTime": 65.3476666666644,
+      "HP": 36,
+      "stats": {
+        "kills": 94,
+        "frostShots": 210,
+        "frostHits": 208,
+        "freezes": 119,
+        "comboCasts": 17,
+        "comboFizzes": 0,
+        "comboReleases": 17,
+        "chainCasts": 17,
+        "chainHits": 81,
+        "steamCasts": 0,
+        "steamBursts": 0,
+        "steamHits": 0,
+        "consumedFreezes": 17,
+        "actualDamage": 485,
+        "playerHits": 11,
+        "playerDamage": 44,
+        "eliteSpawned": true,
+        "eliteDefeated": true,
+        "eliteDamage": 45,
+        "eliteWindups": 6,
+        "eliteImpacts": 6,
+        "maxEnemies": 24
+      },
+      "elite": {
+        "spawned": true,
+        "id": 224,
+        "defeated": true,
+        "spawnedAt": 44.01513333333227,
+        "defeatedAt": 65.3476666666644
+      },
+      "choicePausedAt6": true,
+      "hpDamageObserved": true,
+      "nativeComboInputs": 17,
+      "acceptedNativeCombos": 17,
+      "twoFingerLeftRetained": {
+        "checked": 16,
+        "passed": 16
+      },
+      "performance20s": {
+        "seconds": 20,
+        "startPerformanceNow": 19531.8,
+        "markerPerformanceNow": 19272.10000000894,
+        "hostStart": 109597.4845619495,
+        "hostEstimatedVideoTrimSeconds": 19.66217321449949,
+        "clockMappingUncertaintySeconds": 0.007327174498641398,
+        "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS.",
+        "runId": 1,
+        "endPerformanceNow": 39531.8,
+        "deliverSeconds": 15,
+        "gameTimeBeforeMarker": 14.316300000000297,
+        "sampleRows": 464,
+        "activeIntervals": 463,
+        "observedActiveWallSeconds": 19.999100000000002,
+        "renderSubmissions": 463,
+        "renderSubmissionFPS": 23.151041796880858,
+        "rafSampleFPS": 23.151041796880858,
+        "p95Ms": 83.40000000000146,
+        "maxMs": 166.59999999999854,
+        "simulationClockElapsed": 19.999099999999125,
+        "simulationClockRatioToObservedActiveWall": 0.9999999999999561,
+        "enemyCount": {
+          "min": 15,
+          "max": 23,
+          "mean": 19.30387931034483
+        },
+        "rendererRanges": {
+          "calls": {
+            "min": 34,
+            "max": 38
+          },
+          "triangles": {
+            "min": 30495,
+            "max": 34351
+          }
+        }
+      },
+      "fullNativeVictory": true,
+      "limitations": "Complete natural elite victory observed."
+    },
+    {
+      "route": "fire",
+      "status": "route-evidence-complete",
+      "outcome": "continuous-route-demo-complete",
+      "finalPhase": "play",
+      "gameTime": 35.03219999999948,
+      "HP": 64,
+      "stats": {
+        "kills": 45,
+        "frostShots": 110,
+        "frostHits": 108,
+        "freezes": 60,
+        "comboCasts": 8,
+        "comboFizzes": 0,
+        "comboReleases": 8,
+        "chainCasts": 0,
+        "chainHits": 0,
+        "steamCasts": 8,
+        "steamBursts": 8,
+        "steamHits": 38,
+        "consumedFreezes": 8,
+        "actualDamage": 223,
+        "playerHits": 4,
+        "playerDamage": 16,
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "eliteDamage": 0,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 23
+      },
+      "elite": {
+        "spawned": false,
+        "id": null,
+        "defeated": false,
+        "spawnedAt": null,
+        "defeatedAt": null
+      },
+      "choicePausedAt6": true,
+      "hpDamageObserved": true,
+      "nativeComboInputs": 8,
+      "acceptedNativeCombos": 8,
+      "twoFingerLeftRetained": {
+        "checked": 7,
+        "passed": 7
+      },
+      "performance20s": {
+        "seconds": 20,
+        "startPerformanceNow": 89295.7,
+        "markerPerformanceNow": 88974.60000000894,
+        "hostStart": 109667.2291676745,
+        "hostEstimatedVideoTrimSeconds": 89.40677893949032,
+        "clockMappingUncertaintySeconds": 0.023684457504714373,
+        "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS.",
+        "runId": 2,
+        "endPerformanceNow": 109295.7,
+        "deliverSeconds": 15,
+        "gameTimeBeforeMarker": 14.216300000000263,
+        "sampleRows": 507,
+        "activeIntervals": 506,
+        "observedActiveWallSeconds": 19.9825,
+        "renderSubmissions": 506,
+        "renderSubmissionFPS": 25.322156887276364,
+        "rafSampleFPS": 25.322156887276364,
+        "p95Ms": 83.39999999999418,
+        "maxMs": 116.69999999999709,
+        "simulationClockElapsed": 19.98249999999921,
+        "simulationClockRatioToObservedActiveWall": 0.9999999999999604,
+        "enemyCount": {
+          "min": 5,
+          "max": 23,
+          "mean": 16.21104536489152
+        },
+        "rendererRanges": {
+          "calls": {
+            "min": 32,
+            "max": 40
+          },
+          "triangles": {
+            "min": 26969,
+            "max": 34297
+          }
+        }
+      },
+      "fullNativeVictory": false,
+      "limitations": "Fire stopped naturally while still playable after continuous combo evidence; not a second native victory."
+    }
+  ],
+  "performanceNeedsReview": true,
+  "performanceLimitations": "Actual measured software render submissions are ~23.15/25.32 per second, below30; not a smoothness or iPhone FPS claim. Video25FPS is encoding only; renderFrameCounter counts renderer.render calls, not GPU-presented frames.",
+  "mapComparison": {
+    "oldBounds": {
+      "minX": -3.55,
+      "maxX": 3.55,
+      "minY": -4.85,
+      "maxY": 4.85
+    },
+    "newBounds": {
+      "minX": -5.4,
+      "maxX": 5.4,
+      "minY": -9.2,
+      "maxY": 9.2
+    },
+    "areaRatio": 2.885436329316103,
+    "oldViewHeight": 18.503076923076925,
+    "newViewHeight": 27.05128205128205,
+    "sameHeroModelTriangles": 13775,
+    "sameHeroModelMeshes": 18,
+    "actorScale": 1,
+    "projectedHeroSizeRatioFromCamera": 0.684,
+    "scope": "Normal default cameras intentionally differ to make the actual expanded map visible. Same spawn, portraitviewport and real model. No special close-up."
+  },
+  "newAreaExploration": {
+    "xBeyondOldMax3_55": 4.129860000000005,
+    "spawnY": 2.3,
+    "actualY": 2.3,
+    "actorWorld": [
+      4.727049532257116,
+      -0.01116,
+      -0.027319209136217548
+    ],
+    "footCSS": [
+      323.8516320000002,
+      486.5904943687011
+    ],
+    "originFootCSS": [
+      195.00000000000006,
+      486.5904943687011
+    ],
+    "scope": "Native right-stick only from spawn y2.3; no position setter."
+  },
+  "downNativeInput": {
+    "footCSSDelta": [
+      0.0,
+      7.095423533155611
+    ],
+    "before": [
+      336.9556320000002,
+      486.5904943687011
+    ],
+    "after": [
+      336.9556320000002,
+      493.6859179018567
+    ]
+  },
+  "audio": "Both delivered movies are silent. Actual game audio was not captured or synchronized in this W04 run; no replacement soundtrack.",
+  "videos": [
+    {
+      "route": "lightning",
+      "file": "lightning-15s.mp4",
+      "source": "/workspace/qa-wizard-w04/local/raw/page@3fc90f4eaa89776ab3842f44d79f08d8.webm",
+      "trimSeconds": 18.81969999999106,
+      "durationSeconds": 15,
+      "markerStartPTS": 18.56,
+      "markerLastPTS": 18.72,
+      "pageMarkerToWindowSeconds": 0.2596999999910586,
+      "markerExcluded": true,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "noSplicing": true,
+      "noTimeScaleChanges": true,
+      "width": 390,
+      "height": 844,
+      "sourceRenderSubmissionFPS": 23.151041796880858,
+      "scope": "Real native-input capture. Video frame timestamps/encoded marker set trim. No claim of exact event-to-picture alignment; no GPU-present/iPhone FPS claim.",
+      "actualSeconds": 14.96,
+      "bytes": 775757,
+      "SHA256": "c6ea6b3e5c79c13c7a8ceb2ceead56f3310ead92528f1d202c6ae931fb30ae91"
+    },
+    {
+      "route": "fire",
+      "file": "fire-15s.mp4",
+      "source": "/workspace/qa-wizard-w04/local/raw/page@3fc90f4eaa89776ab3842f44d79f08d8.webm",
+      "trimSeconds": 88.56109999999106,
+      "durationSeconds": 15,
+      "markerStartPTS": 88.24,
+      "markerLastPTS": 88.48,
+      "pageMarkerToWindowSeconds": 0.3210999999910564,
+      "markerExcluded": true,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "noSplicing": true,
+      "noTimeScaleChanges": true,
+      "width": 390,
+      "height": 844,
+      "sourceRenderSubmissionFPS": 25.322156887276364,
+      "scope": "Real native-input capture. Video frame timestamps/encoded marker set trim. No claim of exact event-to-picture alignment; no GPU-present/iPhone FPS claim.",
+      "actualSeconds": 14.96,
+      "bytes": 731479,
+      "SHA256": "a5272f8f80a29f9492368a9b4026fcf6af7f33158b6ce9b1be17b0b7d4563628"
+    }
+  ],
+  "oldFilesUnchanged": {
+    "scope": "Read-only local byte/SHA verification against frozen W04 baseline witnesses. No browser, public-network or performance test.",
+    "runtimeSourceCommit": "0f77038",
+    "observedGitHEAD": "0f770386145342ce5caccc90a58dd057fd1ed29a",
+    "w021Old13": {
+      "entries": 13,
+      "matched": 13,
+      "failed": 0,
+      "failures": [],
+      "baseline": "/workspace/qa-wizard-w04/baseline/w021-runtime-manifest.json",
+      "baselineSHA256": "914b4c989c68ea6896effed9b79a466bf03218dee80e88bf1359d358df3ad9a6",
+      "runtimeEntries": 9,
+      "comparisonEntries": 4
+    },
+    "forest45": {
+      "entries": 45,
+      "matched": 45,
+      "failed": 0,
+      "failures": [],
+      "baseline": "/workspace/qa-wizard-w04/baseline/forest-baseline.json",
+      "baselineSHA256": "f55081d8d68ee6987d1a3535fdab34a7cf8ac0a8a9a866e2e307383abf521652"
+    },
+    "w03Archive": {
+      "entries": 16,
+      "matched": 16,
+      "failed": 0,
+      "failures": [],
+      "baseline": "/workspace/qa-wizard-w04/baseline/w03-archive-witness.json",
+      "baselineSHA256": "e01498cad95b718075db77b6fe578fc7614ae9c3aaadcfdff962071ec672ff5a",
+      "historicalGitRef": "393c665",
+      "entry": "wizard-lab/play-w03.html?v=w03",
+      "intentionalEntryRewires": [
+        {
+          "originalPath": "wizard-lab/play.html",
+          "archivePath": "wizard-lab/play-w03.html",
+          "sameBytesAsHistorical": false,
+          "checkedAgainstArchiveWitness": true
+        }
+      ],
+      "policy": "Intentional historical entry module URL rewiring is checked against archiveSHA256/archiveBytes, not falsely required to equal originalSHA256."
+    },
+    "totalEntries": 74,
+    "totalFailed": 0,
+    "passed": true
+  }
+}

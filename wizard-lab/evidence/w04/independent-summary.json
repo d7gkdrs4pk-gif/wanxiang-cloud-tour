@@ -1,0 +1,144 @@
+{
+  "scope": "Independent W04 CPU regression, run only after root froze simulation/rules. No renderer quality, browser, native touch, iPhone, audio, real wall-clock performance or FPS claims. Did not edit runtime, use Git, or start a browser.",
+  "passed": true,
+  "checks": 17,
+  "source": {
+    "simulationSHA256": "34025560bcda2a194e74d2248d873edeac8214a559a7d9b733058b6641cef11d",
+    "rulesSHA256": "e392c0190b80fe060dab84c119accd82192353f84af6bb7ee69d5ceb90364301"
+  },
+  "sourceUnchangedDuringChecks": true,
+  "normalRunCount": 6,
+  "normalRuns": [
+    {
+      "route": "lightning",
+      "seed": 1462776737,
+      "time": 72.66666666666384,
+      "hp": 76,
+      "extent": {
+        "minX": -3.928511606395728,
+        "maxX": 4.1492023637673086,
+        "minY": -6.8033641697271126,
+        "maxY": 6.8027624715158135
+      },
+      "legalAPIsOnly": true,
+      "noStateInjection": true
+    },
+    {
+      "route": "lightning",
+      "seed": 36,
+      "time": 67.44999999999747,
+      "hp": 76,
+      "extent": {
+        "minX": -5.127934767637558,
+        "maxX": 4.050256211009753,
+        "minY": -6.827175363166855,
+        "maxY": 6.801823041568454
+      },
+      "legalAPIsOnly": true,
+      "noStateInjection": true
+    },
+    {
+      "route": "lightning",
+      "seed": 531,
+      "time": 62.26666666666443,
+      "hp": 76,
+      "extent": {
+        "minX": -3.6999710863516713,
+        "maxX": 3.7284694677045485,
+        "minY": -6.813864457775202,
+        "maxY": 6.82166580557783
+      },
+      "legalAPIsOnly": true,
+      "noStateInjection": true
+    },
+    {
+      "route": "fire",
+      "seed": 1462776737,
+      "time": 60.88333333333117,
+      "hp": 68,
+      "extent": {
+        "minX": -3.700006877575145,
+        "maxX": 4.1492023637673086,
+        "minY": -6.8820348061589005,
+        "maxY": 6.817633981288301
+      },
+      "legalAPIsOnly": true,
+      "noStateInjection": true
+    },
+    {
+      "route": "fire",
+      "seed": 36,
+      "time": 60.88333333333117,
+      "hp": 72,
+      "extent": {
+        "minX": -3.7000064472425196,
+        "maxX": 4.050256211009753,
+        "minY": -7.007397309126725,
+        "maxY": 6.8170119465772405
+      },
+      "legalAPIsOnly": true,
+      "noStateInjection": true
+    },
+    {
+      "route": "fire",
+      "seed": 531,
+      "time": 64.01666666666434,
+      "hp": 64,
+      "extent": {
+        "minX": -3.6999966034031626,
+        "maxX": 3.7000039179625723,
+        "minY": -6.802261938862099,
+        "maxY": 6.82166580557783
+      },
+      "legalAPIsOnly": true,
+      "noStateInjection": true
+    }
+  ],
+  "loss": {
+    "name": "normal idle play can lose, then a fresh instance clears combat/selection and permits the other route",
+    "fixture": false,
+    "passed": true,
+    "loss": {
+      "time": 26.08333333333315,
+      "stats": {
+        "kills": 16,
+        "frostShots": 83,
+        "frostHits": 83,
+        "freezes": 31,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 0,
+        "chainHits": 0,
+        "steamCasts": 0,
+        "steamBursts": 0,
+        "steamHits": 0,
+        "consumedFreezes": 0,
+        "actualDamage": 83,
+        "playerHits": 20,
+        "playerDamage": 80,
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "eliteDamage": 0,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 23
+      }
+    },
+    "freshRoute": "lightning",
+    "newSeed": 531,
+    "legalAPIsOnly": true,
+    "noStateInjection": true
+  },
+  "files": [
+    "visual-diagnosis.md",
+    "contracts.mjs",
+    "contracts.json",
+    "contracts.stdout.json"
+  ],
+  "limitations": [
+    "Boundary fixtures intentionally suppress unrelated combat/spawn and may set up entity positions/HP/timers; labelled fixture=true. They are not human/native gameplay.",
+    "Complete normal routes are legal API-only CPU controllers at 60 simulation steps per second; this is not measured rendering FPS.",
+    "Visual diagnosis used actual existing W03 video-derived frames and static projection estimates; W04 visual approval requires separate browser/native evidence."
+  ]
+}

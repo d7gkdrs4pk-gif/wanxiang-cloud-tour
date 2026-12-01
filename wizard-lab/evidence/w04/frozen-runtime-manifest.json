@@ -1,0 +1,92 @@
+{
+  "version": "W.04",
+  "scope": "Expanded walkable garden (2.8854x boundary area), smaller hero on fixed phone camera, vivid real-event spell effects",
+  "entry": "wizard-lab/play.html?v=w04",
+  "runtimeFiles": [
+    {
+      "path": "wizard-lab/play.html",
+      "bytes": 5741,
+      "SHA256": "cf1ba2b318feff2f35dfeca2c950358c26f2530cc81e6f7a5aa17858d91da183"
+    },
+    {
+      "path": "wizard-lab/battle/style.css",
+      "bytes": 11201,
+      "SHA256": "e1bfda287a7ec9a1d0f8735485b6b62ae0aba91b8df431a42ace083649a270ac"
+    },
+    {
+      "path": "wizard-lab/battle/main.js",
+      "bytes": 20929,
+      "SHA256": "8ca6a1c9b9685a8e053e195e32f40f6bcccf52f8fcc2abb0f3bccc8d989eb3af"
+    },
+    {
+      "path": "wizard-lab/battle/simulation.js",
+      "bytes": 29080,
+      "SHA256": "34025560bcda2a194e74d2248d873edeac8214a559a7d9b733058b6641cef11d"
+    },
+    {
+      "path": "wizard-lab/battle/rules.js",
+      "bytes": 1389,
+      "SHA256": "e392c0190b80fe060dab84c119accd82192353f84af6bb7ee69d5ceb90364301"
+    },
+    {
+      "path": "wizard-lab/battle/garden.js",
+      "bytes": 27859,
+      "SHA256": "2b5ec34e553524defe39030f0d0c740d853239160c722b9ee9a55c0c88a6f0de"
+    },
+    {
+      "path": "wizard-lab/battle/combat-renderer.js",
+      "bytes": 31448,
+      "SHA256": "a42d00754754f61e72371b264445b064f923a228102ffe1fbd3a5daf5afe296b"
+    },
+    {
+      "path": "wizard-lab/battle/audio.js",
+      "bytes": 13602,
+      "SHA256": "f98e421864081d780eb69bc72074704229aad87b2fe6924c9119d55796e35cb0"
+    },
+    {
+      "path": "wizard-lab/battle/world.js",
+      "bytes": 642,
+      "SHA256": "7f0d2db6cbaa78c8c10b5a61d95a77255107ffb2f7a1e706436c4840d785f3b4"
+    },
+    {
+      "path": "wizard-lab/battle/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa"
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "bytes": 361348,
+      "SHA256": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d"
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "bytes": 21702,
+      "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b"
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "bytes": 3823,
+      "SHA256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4"
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "bytes": 1314681,
+      "SHA256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "bytes": 110273,
+      "SHA256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "bytes": 31768,
+      "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    }
+  ],
+  "qualityProfiles": {
+    "software": "DPR.75/MSAA4; all static garden diffuse Lambert with baked contactAO; live HUD without backdrop filtering",
+    "hardware": "DPR<=2/MSAA; garden and hero PBR with shadow pass",
+    "effects": "12 fixed instance pools, saturated untoneMapped FX, no bloom; actual damaging ring distinguished from cosmetic aftershock"
+  }
+}

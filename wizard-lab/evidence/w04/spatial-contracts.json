@@ -1,0 +1,120 @@
+{
+  "version": "W.04",
+  "scope": "Expanded-space/rule-preservation CPU contracts. Synthetic factory fixtures are isolated and labelled; normal movement uses only public inputs. Not browser/physical-device performance.",
+  "sourceHashes": {
+    "simulation.js": "34025560bcda2a194e74d2248d873edeac8214a559a7d9b733058b6641cef11d",
+    "rules.js": "e392c0190b80fe060dab84c119accd82192353f84af6bb7ee69d5ceb90364301"
+  },
+  "sourceFrozen": true,
+  "passed": true,
+  "passedCount": 4,
+  "failedCount": 0,
+  "checks": [
+    {
+      "name": "actual-world-area-and-walking-bounds",
+      "scope": "Rules and direct boundary legality, no gameplay claim",
+      "passed": true,
+      "result": {
+        "area": 198.72,
+        "oldArea": 68.86999999999999,
+        "ratio": 2.885436329316103
+      }
+    },
+    {
+      "name": "damage-health-combo-and-pot-footprints-preserved",
+      "scope": "Compare authored combat rule values and every unchanged sim method against saved W03 source",
+      "passed": true,
+      "result": {
+        "preservedRuleValues": 46,
+        "preservedMethods": [
+          "constructor",
+          "_random",
+          "_event",
+          "_legalPoint",
+          "terrainLegal",
+          "_move",
+          "_findFrozenTarget",
+          "_refreshCombo",
+          "choose",
+          "requestCombo",
+          "_damageEnemy",
+          "_hurtPlayer",
+          "_finish",
+          "_beginAuto",
+          "_releaseAuto",
+          "_updateProjectiles",
+          "_releaseCombo",
+          "_chainHit",
+          "_burstSteam",
+          "_updateEnemies",
+          "_tick",
+          "_syncResult",
+          "_offerChoice",
+          "step",
+          "snapshot"
+        ]
+      }
+    },
+    {
+      "name": "growth-sites-legal-at-expanded-edges-and-corners",
+      "scope": "Explicit synthetic factory/position fixtures; not player-earned gameplay or win",
+      "passed": true,
+      "result": {
+        "samples": 180,
+        "elites": 180,
+        "outsideOld": 144,
+        "minGrowthDistance": 3.8365880945003052,
+        "maxGrowthDistance": 5.490496860747225,
+        "minEliteDistance": 5.012302949558943,
+        "maxEliteDistance": 5.994409918086602
+      }
+    },
+    {
+      "name": "normal-input-reaches-real-new-outer-boundaries",
+      "scope": "Public constructor/step/choose/requestCombo only; no position/HP/time/entity assignment",
+      "passed": true,
+      "result": [
+        {
+          "input": [
+            1,
+            0
+          ],
+          "time": 4.999999999999988,
+          "x": 5.15,
+          "y": 2.3,
+          "hp": 80
+        },
+        {
+          "input": [
+            -1,
+            0
+          ],
+          "time": 4.999999999999988,
+          "x": -5.15,
+          "y": 2.3,
+          "hp": 80
+        },
+        {
+          "input": [
+            0,
+            1
+          ],
+          "time": 6.9999999999999964,
+          "x": 0,
+          "y": 8.95,
+          "hp": 80
+        },
+        {
+          "input": [
+            0,
+            -1
+          ],
+          "time": 9.000000000000043,
+          "x": 0,
+          "y": -8.95,
+          "hp": 80
+        }
+      ]
+    }
+  ]
+}

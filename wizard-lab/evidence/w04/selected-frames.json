@@ -1,0 +1,114 @@
+{
+  "scope": "Local Linux native CDP touch test; not physical iPhone/WeChat.",
+  "frames": [
+    {
+      "file": "lightning-peak.png",
+      "sourceMovie": "lightning-15s.mp4",
+      "movieSeconds": 3.44,
+      "width": 390,
+      "height": 844,
+      "scope": "Actual encoded movie frame selected for visibly readable effect. Original full viewport; no repaint, zoom, sharpen, pause or retiming. It is not proof of an exact simulation release/hit timestamp."
+    },
+    {
+      "file": "fire-peak.png",
+      "sourceMovie": "fire-15s.mp4",
+      "movieSeconds": 7.32,
+      "width": 390,
+      "height": 844,
+      "scope": "Actual encoded movie frame selected for visibly readable effect. Original full viewport; no repaint, zoom, sharpen, pause or retiming. It is not proof of an exact simulation release/hit timestamp."
+    }
+  ],
+  "openingScreenshots": {
+    "oldOpening": {
+      "file": "w03-normal.png",
+      "time": 0.26670000000000027,
+      "player": [
+        0,
+        2.3
+      ],
+      "camera": {
+        "position": [
+          5.89913065516391,
+          10.4,
+          10.449892703435065
+        ],
+        "target": [
+          0,
+          0.8,
+          0
+        ],
+        "viewHeight": 18.503076923076925,
+        "right": [
+          0.870824391952922,
+          0,
+          -0.49159422126365915
+        ],
+        "down": [
+          0.49159422126365915,
+          0,
+          0.870824391952922
+        ],
+        "fixed": true
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "framebuffer": [
+          292,
+          633
+        ],
+        "shadows": "baked-contact",
+        "surfaceCulling": "closed front faces",
+        "clock": "wall-time60Hzsubsteps,.25s interruptioncap"
+      },
+      "scope": "Normal fixed gameplay camera390x844, original spawn/no joystick input, no virtual-time or pose freeze."
+    },
+    "newOpening": {
+      "file": "w04-normal.png",
+      "time": 0.3000999999999999,
+      "player": [
+        0,
+        2.3
+      ],
+      "camera": {
+        "mapWidth": 12.5,
+        "actorScale": 1,
+        "framing": "larger-garden-smaller-screen-hero",
+        "position": [
+          5.89913065516391,
+          10.4,
+          10.449892703435065
+        ],
+        "target": [
+          0,
+          0.8,
+          0
+        ],
+        "viewHeight": 27.05128205128205,
+        "right": [
+          0.870824391952922,
+          0,
+          -0.49159422126365915
+        ],
+        "down": [
+          0.49159422126365915,
+          0,
+          0.870824391952922
+        ],
+        "fixed": true
+      },
+      "quality": {
+        "antialias": true,
+        "samples": 4,
+        "framebuffer": [
+          292,
+          633
+        ],
+        "shadows": "baked-contact",
+        "surfaceCulling": "closed front faces",
+        "clock": "wall-time60Hzsubsteps,.25s interruptioncap"
+      },
+      "scope": "Normal fixed gameplay camera390x844, original spawn/no joystick input, no virtual-time or pose freeze."
+    }
+  }
+}

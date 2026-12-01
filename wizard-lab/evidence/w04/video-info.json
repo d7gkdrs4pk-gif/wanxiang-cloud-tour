@@ -1,0 +1,68 @@
+{
+  "sourceCommit": "0f77038",
+  "source": "/workspace/qa-wizard-w04/local/raw/page@3fc90f4eaa89776ab3842f44d79f08d8.webm",
+  "videoFPS": 25.0,
+  "markerGroups": [
+    {
+      "startPTS": 18.56,
+      "lastPTS": 18.72,
+      "frames": 5
+    },
+    {
+      "startPTS": 88.24,
+      "lastPTS": 88.48,
+      "frames": 7
+    }
+  ],
+  "windows": [
+    {
+      "route": "lightning",
+      "file": "lightning-15s.mp4",
+      "source": "/workspace/qa-wizard-w04/local/raw/page@3fc90f4eaa89776ab3842f44d79f08d8.webm",
+      "trimSeconds": 18.81969999999106,
+      "durationSeconds": 15,
+      "markerStartPTS": 18.56,
+      "markerLastPTS": 18.72,
+      "pageMarkerToWindowSeconds": 0.2596999999910586,
+      "markerExcluded": true,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "noSplicing": true,
+      "noTimeScaleChanges": true,
+      "width": 390,
+      "height": 844,
+      "sourceRenderSubmissionFPS": 23.151041796880858,
+      "scope": "Real native-input capture. Video frame timestamps/encoded marker set trim. No claim of exact event-to-picture alignment; no GPU-present/iPhone FPS claim.",
+      "actualSeconds": 14.96,
+      "bytes": 775757,
+      "SHA256": "c6ea6b3e5c79c13c7a8ceb2ceead56f3310ead92528f1d202c6ae931fb30ae91"
+    },
+    {
+      "route": "fire",
+      "file": "fire-15s.mp4",
+      "source": "/workspace/qa-wizard-w04/local/raw/page@3fc90f4eaa89776ab3842f44d79f08d8.webm",
+      "trimSeconds": 88.56109999999106,
+      "durationSeconds": 15,
+      "markerStartPTS": 88.24,
+      "markerLastPTS": 88.48,
+      "pageMarkerToWindowSeconds": 0.3210999999910564,
+      "markerExcluded": true,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "noSplicing": true,
+      "noTimeScaleChanges": true,
+      "width": 390,
+      "height": 844,
+      "sourceRenderSubmissionFPS": 25.322156887276364,
+      "scope": "Real native-input capture. Video frame timestamps/encoded marker set trim. No claim of exact event-to-picture alignment; no GPU-present/iPhone FPS claim.",
+      "actualSeconds": 14.96,
+      "bytes": 731479,
+      "SHA256": "a5272f8f80a29f9492368a9b4026fcf6af7f33158b6ce9b1be17b0b7d4563628"
+    }
+  ],
+  "audio": "Silent. No audio capture or substituted soundtrack.",
+  "physicalIPhone": false,
+  "physicalWeChat": false
+}
