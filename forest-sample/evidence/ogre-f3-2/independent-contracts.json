@@ -1,0 +1,570 @@
+{
+  "scope": "Independent synthetic CPU damage/timing/geometry/reward/store checks. Underscore methods, fixed entities/HP/positions and memory Storage are deliberate fixtures; no browser, actual-earned reward, FPS or device claim.",
+  "sourceHashes": {
+    "simulation.js": "201b48c7e11269897812e1cc916c2282d47355a2e152fc1312760f33ed91434f",
+    "level-data.js": "94fe790d6d0d0b867bb6e3c2ec48997b03422f7e91507e23a594612e27b07c55",
+    "progress-store.js": "0bc48dccaa003045ca51f36fc62977722b0ebdc08959754fc6fabbddfa83a8fc",
+    "equipment-store.js": "97c71b7ca6e82dd63b82fa24702c28ec58489c9488ee0cdc08fff2eac0d576d3",
+    "gear-data.js": "d3cd7f99a20b1eb6c05ed37a2eb7359d3f930a2261c662cb9a7ae13571d8747b"
+  },
+  "sourceFrozenDuringRun": true,
+  "tests": [
+    {
+      "name": "New identity and authored rules are separated from original forest guardian",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "ogre": {
+          "name": "岩甲河妖",
+          "variant": "ravine-ogre",
+          "hp": 170,
+          "r": 36
+        },
+        "forest": {
+          "name": "古木灵鹿",
+          "hp": 130
+        }
+      }
+    },
+    {
+      "name": "Armored and exposed raw hits produce distinct real nonlethal HP deltas and impact metadata",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "armorDamage": 6.5,
+        "coreDamage": 16,
+        "totalDamage": 22.5
+      }
+    },
+    {
+      "name": "Windup locks a capsule at the committed direction and causes no premature damage",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "warning": {
+          "id": 8,
+          "type": "ogre-warning",
+          "x": 1100,
+          "y": 1000,
+          "r": 54,
+          "t": 0,
+          "duration": 1.05,
+          "enemyId": 3,
+          "variant": "ravine-ogre",
+          "levelId": "ravine-2",
+          "boss": true,
+          "attackSerial": 1,
+          "attackKind": "stone-slam",
+          "shape": "capsule",
+          "warnX": 1100,
+          "warnY": 1000,
+          "startX": 1130,
+          "startY": 1000,
+          "endX": 1285,
+          "endY": 1000,
+          "dirX": 1,
+          "dirY": 0,
+          "angle": 0,
+          "attackRadius": 54,
+          "projectileRadius": 0,
+          "waveHalfWidth": 0,
+          "launchOffset": 30,
+          "range": 185,
+          "windup": 1.05,
+          "recoverDuration": 1.75
+        },
+        "hpBeforeContact": 118
+      }
+    },
+    {
+      "name": "Actual slam uses capsule contact once, then opens and closes finite recovery core",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "damage": 25,
+        "oneContact": true,
+        "closed": true
+      }
+    },
+    {
+      "name": "Pulse interrupt requires the latter windup and cancels pending heavy strike with exposed pulse damage",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "earlyDamage": 6.5,
+        "lateDamage": 16,
+        "cancelledStrike": true
+      }
+    },
+    {
+      "name": "Surge is one authored wide wave after the exact corridor warning, no old deer fan/ring attack",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "geometry": {
+          "id": 8,
+          "type": "ogre-warning",
+          "x": 1100,
+          "y": 1000,
+          "r": 13,
+          "t": 0,
+          "duration": 0.85,
+          "enemyId": 3,
+          "variant": "ravine-ogre",
+          "levelId": "ravine-2",
+          "boss": true,
+          "attackSerial": 1,
+          "attackKind": "river-surge",
+          "shape": "wave-corridor",
+          "warnX": 1100,
+          "warnY": 1000,
+          "startX": 1151,
+          "startY": 1000,
+          "endX": 1450,
+          "endY": 1000,
+          "dirX": 1,
+          "dirY": 0,
+          "angle": 0,
+          "attackRadius": 13,
+          "projectileRadius": 13,
+          "waveHalfWidth": 64,
+          "launchOffset": 51,
+          "range": 350,
+          "windup": 0.85,
+          "recoverDuration": 0.95
+        },
+        "projectile": {
+          "id": 9,
+          "type": "river-surge",
+          "variant": "ravine-ogre",
+          "enemyId": 3,
+          "attackSerial": 1,
+          "x": 1151,
+          "y": 1000,
+          "startX": 1151,
+          "startY": 1000,
+          "dirX": 1,
+          "dirY": 0,
+          "vx": 220,
+          "vy": 0,
+          "r": 13,
+          "halfWidth": 64,
+          "t": 0,
+          "life": 1.4590909090909092,
+          "originX": 1100,
+          "originY": 1000,
+          "maxTravel": 350,
+          "damage": 26,
+          "dead": false
+        }
+      }
+    },
+    {
+      "name": "Wide wave catches the true edge with player radius and deduplicates one attack serial",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "results": [
+          {
+            "offset": 91.999,
+            "damage": 25
+          },
+          {
+            "offset": 92,
+            "damage": 25
+          },
+          {
+            "offset": 92.001,
+            "damage": 0
+          }
+        ],
+        "oneSerialOneDamage": true
+      }
+    },
+    {
+      "name": "Practice victory from a real-shaped synthetic lethal callback grants no loot or chapter clear",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "result": {
+          "guardianCombat": {
+            "species": "ravine-ogre",
+            "armoredHits": 1,
+            "armorMitigated": 3500,
+            "weakpointHits": 0,
+            "weakpointDamage": 0,
+            "damageTaken": 170,
+            "frostBreaks": 0,
+            "armorBreakSerial": 0,
+            "slamCount": 0,
+            "surgeCount": 0,
+            "slamHits": 0,
+            "surgeHits": 0
+          },
+          "phase": "won",
+          "levelId": "ravine-2",
+          "levelTitle": "山涧试炼",
+          "practice": true,
+          "guardianDefeatedAt": 0,
+          "mode": "guardian-trial",
+          "weaponId": "qingfeng",
+          "weapon": {
+            "id": "qingfeng",
+            "title": "青锋剑",
+            "category": "weapon",
+            "style": "轻快",
+            "damage": 2,
+            "interval": 0.9,
+            "description": "青银细刃，出剑轻快；适合连续追击。"
+          },
+          "armorId": "cloth",
+          "armor": {
+            "id": "cloth",
+            "title": "布衣",
+            "category": "armor",
+            "armor": 0,
+            "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+          },
+          "consumables": {
+            "potionCount": 2,
+            "potionMax": 3,
+            "potionHeal": 32,
+            "potionCooldown": 0,
+            "potionCooldownMax": 8,
+            "potionsUsed": 0,
+            "potionsPickedUp": 0,
+            "potionHealing": 0
+          },
+          "loot": [],
+          "trialPreset": [
+            "power",
+            "power",
+            "quick",
+            "guard",
+            "vitality",
+            "flow"
+          ],
+          "time": 0,
+          "kills": 1,
+          "level": 7,
+          "chestOpened": false,
+          "build": {
+            "upgradeCounts": {
+              "power": 2,
+              "quick": 1,
+              "guard": 1,
+              "renew": 0,
+              "vitality": 1,
+              "flow": 1
+            },
+            "activeRelic": null,
+            "counters": {
+              "effectiveMelee": 0,
+              "windStrikes": 0,
+              "windProcs": 0,
+              "frostProcs": 0,
+              "frostSecondsSaved": 0,
+              "shieldRefreshes": 0,
+              "shieldAbsorbed": 0
+            },
+            "shield": {
+              "current": 0,
+              "max": 12
+            },
+            "cooldown": {
+              "shield": 0
+            }
+          },
+          "chapterId": "ravine-2",
+          "chapterTitle": "山涧演练",
+          "eliteDefeated": false
+        },
+        "progress": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1"
+          ],
+          "clearModes": {
+            "forest-1": "guardian-trial"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 1,
+          "seenVictoryCount": 1
+        }
+      }
+    },
+    {
+      "name": "Formal guardian death only once grants flowcoat and can clear the unlocked second story",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "loot": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:guardian:4:xuantie",
+            "source": "guardian",
+            "mode": "story",
+            "enemyId": 4,
+            "obtainedAt": 0
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:guardian:4:bamboo",
+            "source": "guardian",
+            "mode": "story",
+            "enemyId": 4,
+            "obtainedAt": 0
+          },
+          {
+            "id": "flowcoat",
+            "itemId": "flowcoat",
+            "category": "armor",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:guardian:4:flowcoat",
+            "source": "guardian",
+            "mode": "story",
+            "enemyId": 4,
+            "obtainedAt": 0
+          }
+        ],
+        "result": {
+          "guardianCombat": {
+            "species": "ravine-ogre",
+            "armoredHits": 2,
+            "armorMitigated": 3500.3,
+            "weakpointHits": 0,
+            "weakpointDamage": 0,
+            "damageTaken": 170,
+            "frostBreaks": 0,
+            "armorBreakSerial": 0,
+            "slamCount": 0,
+            "surgeCount": 0,
+            "slamHits": 0,
+            "surgeHits": 0
+          },
+          "phase": "won",
+          "levelId": "ravine-2",
+          "levelTitle": "山涧试炼",
+          "practice": false,
+          "guardianDefeatedAt": 0,
+          "mode": "story",
+          "weaponId": "qingfeng",
+          "weapon": {
+            "id": "qingfeng",
+            "title": "青锋剑",
+            "category": "weapon",
+            "style": "轻快",
+            "damage": 2,
+            "interval": 0.9,
+            "description": "青银细刃，出剑轻快；适合连续追击。"
+          },
+          "armorId": "cloth",
+          "armor": {
+            "id": "cloth",
+            "title": "布衣",
+            "category": "armor",
+            "armor": 0,
+            "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+          },
+          "consumables": {
+            "potionCount": 2,
+            "potionMax": 3,
+            "potionHeal": 32,
+            "potionCooldown": 0,
+            "potionCooldownMax": 8,
+            "potionsUsed": 0,
+            "potionsPickedUp": 0,
+            "potionHealing": 0
+          },
+          "loot": [
+            {
+              "id": "xuantie",
+              "itemId": "xuantie",
+              "category": "weapon",
+              "levelId": "ravine-2",
+              "practice": false,
+              "dropId": "ravine-2:story:15734582:guardian:4:xuantie",
+              "source": "guardian",
+              "mode": "story",
+              "enemyId": 4,
+              "obtainedAt": 0
+            },
+            {
+              "id": "bamboo",
+              "itemId": "bamboo",
+              "category": "armor",
+              "levelId": "ravine-2",
+              "practice": false,
+              "dropId": "ravine-2:story:15734582:guardian:4:bamboo",
+              "source": "guardian",
+              "mode": "story",
+              "enemyId": 4,
+              "obtainedAt": 0
+            },
+            {
+              "id": "flowcoat",
+              "itemId": "flowcoat",
+              "category": "armor",
+              "levelId": "ravine-2",
+              "practice": false,
+              "dropId": "ravine-2:story:15734582:guardian:4:flowcoat",
+              "source": "guardian",
+              "mode": "story",
+              "enemyId": 4,
+              "obtainedAt": 0
+            }
+          ],
+          "trialPreset": [],
+          "time": 0,
+          "kills": 1,
+          "level": 1,
+          "chestOpened": false,
+          "build": {
+            "upgradeCounts": {
+              "power": 0,
+              "quick": 0,
+              "guard": 0,
+              "renew": 0,
+              "vitality": 0,
+              "flow": 0
+            },
+            "activeRelic": null,
+            "counters": {
+              "effectiveMelee": 0,
+              "windStrikes": 0,
+              "windProcs": 0,
+              "frostProcs": 0,
+              "frostSecondsSaved": 0,
+              "shieldRefreshes": 0,
+              "shieldAbsorbed": 0
+            },
+            "shield": {
+              "current": 0,
+              "max": 12
+            },
+            "cooldown": {
+              "shield": 0
+            }
+          },
+          "chapterId": "ravine-2",
+          "chapterTitle": "山涧试炼",
+          "eliteDefeated": false
+        },
+        "progress": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "clearModes": {
+            "forest-1": "guardian-trial",
+            "ravine-2": "story"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 2,
+          "seenVictoryCount": 2
+        },
+        "equipment": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo",
+            "flowcoat"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 1,
+          "seenLootCount": 3
+        }
+      }
+    },
+    {
+      "name": "F3.1 valid gear/progress saves preserve owned selections, not numeric combat state",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "progress": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "clearModes": {
+            "forest-1": "guardian-trial",
+            "ravine-2": "story"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "ravine-2",
+          "lastLevel": "ravine-2",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "loaded",
+          "revision": 0,
+          "seenVictoryCount": 0
+        },
+        "equipment": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "xuantie",
+          "ownedArmor": [
+            "cloth",
+            "bamboo",
+            "flowcoat"
+          ],
+          "equippedArmor": "flowcoat",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "repaired",
+          "revision": 0,
+          "seenLootCount": 0
+        },
+        "newRun": {
+          "level": 1,
+          "time": 0,
+          "potions": 2,
+          "cd": 6
+        }
+      }
+    }
+  ],
+  "passed": 10,
+  "failed": 0
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "Actual post-capture RAF observation mapped to encoded marker-calibrated raw video PTS. One continuous25s take. No image editing or speed changes.",
+  "rawVideo": "/workspace/qa-forest/ogre-f3-2/qa/public-retry/raw/page@b07ee217bef1d6917138700b83c4e067.webm",
+  "videoTrimStart": 6.3145,
+  "duration": 25,
+  "frames": {
+    "core-exposed": {
+      "rowPagePerformanceNow": 6379.8,
+      "gameTime": 4.966500000000002,
+      "attackSerial": 1,
+      "mode": "recover",
+      "attackKind": "stone-slam",
+      "weakpoint": true,
+      "deliveredMovieSeconds": 0.004100000011921111,
+      "rawVideoPTS": 6.318600000011921,
+      "note": "Extract normal full390x844 source frame;25FPS encoded quantization up to one40ms frame. Never zoom or repaint."
+    },
+    "surge-windup": {
+      "rowPagePerformanceNow": 7629.7,
+      "gameTime": 6.216400000000016,
+      "attackSerial": 2,
+      "mode": "windup",
+      "attackKind": "river-surge",
+      "weakpoint": false,
+      "deliveredMovieSeconds": 1.2540000000119207,
+      "rawVideoPTS": 7.5685000000119205,
+      "note": "Extract normal full390x844 source frame;25FPS encoded quantization up to one40ms frame. Never zoom or repaint."
+    },
+    "surge-release": {
+      "rowPagePerformanceNow": 8063.1,
+      "gameTime": 6.64980000000002,
+      "attackSerial": 2,
+      "mode": "surge",
+      "attackKind": "river-surge",
+      "weakpoint": false,
+      "deliveredMovieSeconds": 1.6874000000119214,
+      "rawVideoPTS": 8.001900000011922,
+      "note": "Extract normal full390x844 source frame;25FPS encoded quantization up to one40ms frame. Never zoom or repaint."
+    },
+    "slam-windup": {
+      "rowPagePerformanceNow": 11462.9,
+      "gameTime": 10.049600000000128,
+      "attackSerial": 3,
+      "mode": "windup",
+      "attackKind": "stone-slam",
+      "weakpoint": false,
+      "deliveredMovieSeconds": 5.08720000001192,
+      "rawVideoPTS": 11.401700000011921,
+      "note": "Extract normal full390x844 source frame;25FPS encoded quantization up to one40ms frame. Never zoom or repaint."
+    },
+    "frost-interrupt": {
+      "rowPagePerformanceNow": 11629.6,
+      "gameTime": 10.216300000000135,
+      "attackSerial": 3,
+      "mode": "recover",
+      "attackKind": "stone-slam",
+      "weakpoint": true,
+      "deliveredMovieSeconds": 5.253900000011921,
+      "rawVideoPTS": 11.56840000001192,
+      "note": "Extract normal full390x844 source frame;25FPS encoded quantization up to one40ms frame. Never zoom or repaint."
+    },
+    "slam-contact": {
+      "rowPagePerformanceNow": 18695.9,
+      "gameTime": 17.282600000000354,
+      "attackSerial": 5,
+      "mode": "slam",
+      "attackKind": "stone-slam",
+      "weakpoint": true,
+      "deliveredMovieSeconds": 12.320200000011923,
+      "rawVideoPTS": 18.63470000001192,
+      "note": "Extract normal full390x844 source frame;25FPS encoded quantization up to one40ms frame. Never zoom or repaint."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "scope": "Read-only offline validation of actual RAF snapshots and renderer telemetry from one native take. This checks coordinates/pose selection, not image fidelity or physical phone performance. Old last-drawn offscreen snapshots excluded explicitly.",
+  "sourceReportSHA256": "e8024a7b8b052d8f237b1551d60f8bd40c808407bbae31bf1e4a0be857973ecb",
+  "sourceFrozenDuringRun": true,
+  "passed": true,
+  "counts": {
+    "rows": 1494,
+    "ogrePoseMatches": 1381,
+    "reedPoseMatches": 113,
+    "warningMatches": 393,
+    "slamWarningMatches": 170,
+    "surgeWarningMatches": 206,
+    "projectileMatches": 192,
+    "surgeProjectileMatches": 111,
+    "staleOffscreenProjectilesExcluded": 21,
+    "staleEnemyPoseExcluded": 0
+  },
+  "maxAbsoluteDrift": {
+    "enemyFootDrift": 0,
+    "warningGeometryDrift": 0,
+    "projectileCenterDrift": 0,
+    "surgeEndpointDrift": 0
+  },
+  "ogrePoseSamples": {
+    "ogre-idle": 614,
+    "ogre-hurt": 93,
+    "ogre-slam-windup": 170,
+    "ogre-exposed": 309,
+    "ogre-torrent": 184,
+    "ogre-slam-impact": 11
+  },
+  "actualAllDrawnPoseFrameCounters": {
+    "reed-attack": 100,
+    "ogre-idle": 690,
+    "reed-idle": 231,
+    "ogre-slam-windup": 234,
+    "ogre-slam-impact": 22,
+    "ogre-exposed": 413,
+    "ogre-hurt": 102,
+    "ogre-torrent": 246
+  },
+  "performance": {
+    "activeIntervals": 1493,
+    "fps": 59.762311716695415,
+    "p95Ms": 16.700000000000728,
+    "maxMs": 66.69999999999891,
+    "scope": "Only active original-time intervals within this take; not video frame rate or physical phone result."
+  },
+  "actualFinalGuardianCombat": {
+    "species": "ravine-ogre",
+    "armoredHits": 28,
+    "armorMitigated": 39.2,
+    "weakpointHits": 15,
+    "weakpointDamage": 97.2,
+    "damageTaken": 170,
+    "frostBreaks": 3,
+    "armorBreakSerial": 6,
+    "slamCount": 3,
+    "surgeCount": 5,
+    "slamHits": 1,
+    "surgeHits": 0
+  },
+  "actualVictoryGameSeconds": 38.61519999999879,
+  "noFormalRewardInPreview": true,
+  "oldDeerAudioCounts": {
+    "windup": 0,
+    "charge": 0,
+    "stomp": 0,
+    "skid": 0
+  },
+  "newOgreAudioCounts": {
+    "windup": 11,
+    "slam": 3,
+    "surge": 5,
+    "break": 2
+  },
+  "errors": [],
+  "failedRequests": []
+}

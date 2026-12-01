@@ -1,0 +1,60 @@
+{
+  "version": "F.3.2",
+  "scope": "Node non-acoustic WebAudio mock contracts. Not browser sound/FPS or physical device testing; no sound is generated offline for delivery.",
+  "passed": 13,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "Only the new river ogre is observed, original forest and earlier deer are rejected",
+      "passed": true
+    },
+    {
+      "name": "A witnessed stone arm produces one windup and one impact, never a hoof/skid or natural break cue",
+      "passed": true
+    },
+    {
+      "name": "Water sound begins in the actual surge release, not the later recovery",
+      "passed": true
+    },
+    {
+      "name": "Frost interruption receives its own serial-deduplicated rock fracture and no fabricated impact",
+      "passed": true
+    },
+    {
+      "name": "Paused repeated phase observations produce no duplicate cues",
+      "passed": true
+    },
+    {
+      "name": "Muted and locked phases are consumed; enabling/resuming cannot replay them",
+      "passed": true
+    },
+    {
+      "name": "Late or unseen active phases are never backfilled on load",
+      "passed": true
+    },
+    {
+      "name": "Enemy replacement cannot connect an unseen release to the old enemy windup",
+      "passed": true
+    },
+    {
+      "name": "Small fixed voice budget and one deterministic noise buffer are retained",
+      "passed": true
+    },
+    {
+      "name": "Reset disconnects active voices, clears phase deduplication, and permits a new run cue",
+      "passed": true
+    },
+    {
+      "name": "Source-end disposal does not leave active voices or connected nodes",
+      "passed": true
+    },
+    {
+      "name": "Unavailable outputs and scheduling errors fail closed without throwing into gameplay",
+      "passed": true
+    },
+    {
+      "name": "Snapshots are independent copies and simulation objects stay frozen and unchanged",
+      "passed": true
+    }
+  ]
+}

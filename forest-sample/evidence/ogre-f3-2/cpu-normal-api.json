@@ -1,0 +1,3087 @@
+{
+  "scope": "F3.2 normal constructor/setObstacles/step/attack/pulse/usePotion/choose APIs on actual ravine geometry. No HP/time/position/enemy assignments. Catalog equipment in story is explicit CPU input, not earned ownership. Not browser, native touch, physical device or FPS.",
+  "sourceSHA256": "201b48c7e11269897812e1cc916c2282d47355a2e152fc1312760f33ed91434f",
+  "sourceFrozenDuringRun": true,
+  "passed": 2,
+  "failed": 0,
+  "runs": [
+    {
+      "config": {
+        "seed": 15734582,
+        "levelId": "ravine-2",
+        "mode": "guardian-trial"
+      },
+      "passed": true,
+      "failure": null,
+      "normalAPIOnly": true,
+      "frames": 2238,
+      "time": 37.299999999999166,
+      "hp": 88,
+      "phase": "won",
+      "seen": [
+        "chase:null",
+        "windup:stone-slam",
+        "recover:stone-slam",
+        "chase:stone-slam",
+        "windup:river-surge",
+        "surge:river-surge",
+        "recover:river-surge",
+        "chase:river-surge",
+        "slam:stone-slam"
+      ],
+      "actions": [
+        {
+          "action": "late-frost-break",
+          "time": 2.6499999999999955
+        },
+        {
+          "action": "late-frost-break",
+          "time": 16.616666666667005
+        },
+        {
+          "action": "late-frost-break",
+          "time": 30.583333333332877
+        }
+      ],
+      "result": {
+        "guardianCombat": {
+          "species": "ravine-ogre",
+          "armoredHits": 32,
+          "armorMitigated": 44.8,
+          "weakpointHits": 13,
+          "weakpointDamage": 88,
+          "damageTaken": 170,
+          "frostBreaks": 3,
+          "armorBreakSerial": 5,
+          "slamCount": 2,
+          "surgeCount": 5,
+          "slamHits": 0,
+          "surgeHits": 0
+        },
+        "phase": "won",
+        "levelId": "ravine-2",
+        "levelTitle": "山涧试炼",
+        "practice": true,
+        "guardianDefeatedAt": 37.299999999999166,
+        "mode": "guardian-trial",
+        "weaponId": "qingfeng",
+        "weapon": {
+          "id": "qingfeng",
+          "title": "青锋剑",
+          "category": "weapon",
+          "style": "轻快",
+          "damage": 2,
+          "interval": 0.9,
+          "description": "青银细刃，出剑轻快；适合连续追击。"
+        },
+        "armorId": "cloth",
+        "armor": {
+          "id": "cloth",
+          "title": "布衣",
+          "category": "armor",
+          "armor": 0,
+          "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+        },
+        "consumables": {
+          "potionCount": 2,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 0,
+          "potionCooldownMax": 8,
+          "potionsUsed": 0,
+          "potionsPickedUp": 0,
+          "potionHealing": 0
+        },
+        "loot": [],
+        "trialPreset": [
+          "power",
+          "power",
+          "quick",
+          "guard",
+          "vitality",
+          "flow"
+        ],
+        "time": 37.299999999999166,
+        "kills": 1,
+        "level": 7,
+        "chestOpened": false,
+        "build": {
+          "upgradeCounts": {
+            "power": 2,
+            "quick": 1,
+            "guard": 1,
+            "renew": 0,
+            "vitality": 1,
+            "flow": 1
+          },
+          "activeRelic": null,
+          "counters": {
+            "effectiveMelee": 42,
+            "windStrikes": 0,
+            "windProcs": 0,
+            "frostProcs": 0,
+            "frostSecondsSaved": 0,
+            "shieldRefreshes": 0,
+            "shieldAbsorbed": 0
+          },
+          "shield": {
+            "current": 0,
+            "max": 12
+          },
+          "cooldown": {
+            "shield": 0
+          }
+        },
+        "chapterId": "ravine-2",
+        "chapterTitle": "山涧演练",
+        "eliteDefeated": false
+      },
+      "log": [
+        {
+          "time": 0.016666666666666666,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 620.7164198450597,
+            "y": 1056.6286124938365
+          },
+          "boss": {
+            "hp": 170,
+            "mode": "chase",
+            "attackKind": null,
+            "weakpoint": false,
+            "armoredHits": 0,
+            "weakpointHits": 0
+          }
+        },
+        {
+          "time": 1.0000000000000013,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 803.7813990462975,
+            "y": 975.0106246496623
+          },
+          "boss": {
+            "hp": 170,
+            "mode": "chase",
+            "attackKind": null,
+            "weakpoint": false,
+            "armoredHits": 0,
+            "weakpointHits": 0
+          }
+        },
+        {
+          "time": 2.0166666666666644,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 857.2304124123278,
+            "y": 931.1744625718499
+          },
+          "boss": {
+            "hp": 167.4,
+            "mode": "windup",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 1,
+            "weakpointHits": 0
+          }
+        },
+        {
+          "time": 3.016666666666661,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 896.5828195585763,
+            "y": 852.9627291883827
+          },
+          "boss": {
+            "hp": 150.4,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 2,
+            "weakpointHits": 2
+          }
+        },
+        {
+          "time": 4.016666666666658,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 899.8541878181226,
+            "y": 855.8512895148098
+          },
+          "boss": {
+            "hp": 144,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 2,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 5.016666666666654,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 870.5995280031051,
+            "y": 819.9056482598927
+          },
+          "boss": {
+            "hp": 141.4,
+            "mode": "chase",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 3,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 6.016666666666651,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 960.422947809188,
+            "y": 729.1288541902367
+          },
+          "boss": {
+            "hp": 138.8,
+            "mode": "surge",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 4,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 7.016666666666647,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 966.4475520172026,
+            "y": 781.0139236244892
+          },
+          "boss": {
+            "hp": 136.2,
+            "mode": "recover",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 5,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 8.016666666666644,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 977.1885108111978,
+            "y": 737.8195886367101
+          },
+          "boss": {
+            "hp": 131,
+            "mode": "chase",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 7,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 9.000000000000027,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 936.7953943337271,
+            "y": 686.8747707310222
+          },
+          "boss": {
+            "hp": 128.4,
+            "mode": "windup",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 8,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 10.000000000000076,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 936.5377982573292,
+            "y": 607.3056001925323
+          },
+          "boss": {
+            "hp": 128.4,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 8,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 11.000000000000126,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 949.2419004435267,
+            "y": 708.1934346197704
+          },
+          "boss": {
+            "hp": 122,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 8,
+            "weakpointHits": 4
+          }
+        },
+        {
+          "time": 12.000000000000176,
+          "phase": "play",
+          "hp": 118,
+          "kills": 0,
+          "foot": {
+            "x": 945.7018572069695,
+            "y": 680.0806809060059
+          },
+          "boss": {
+            "hp": 113,
+            "mode": "chase",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 9,
+            "weakpointHits": 5
+          }
+        },
+        {
+          "time": 13.000000000000226,
+          "phase": "play",
+          "hp": 108,
+          "kills": 0,
+          "foot": {
+            "x": 1021.5862594309078,
+            "y": 633.4409230236271
+          },
+          "boss": {
+            "hp": 110.4,
+            "mode": "windup",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 10,
+            "weakpointHits": 5
+          }
+        },
+        {
+          "time": 14.000000000000275,
+          "phase": "play",
+          "hp": 108,
+          "kills": 0,
+          "foot": {
+            "x": 1024.9248173992887,
+            "y": 671.8168259197499
+          },
+          "boss": {
+            "hp": 107.8,
+            "mode": "recover",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 11,
+            "weakpointHits": 5
+          }
+        },
+        {
+          "time": 15.000000000000325,
+          "phase": "play",
+          "hp": 108,
+          "kills": 0,
+          "foot": {
+            "x": 1041.887978014143,
+            "y": 650.6451494517216
+          },
+          "boss": {
+            "hp": 105.2,
+            "mode": "chase",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 12,
+            "weakpointHits": 5
+          }
+        },
+        {
+          "time": 16.000000000000373,
+          "phase": "play",
+          "hp": 108,
+          "kills": 0,
+          "foot": {
+            "x": 1086.7464903782366,
+            "y": 611.8505336178405
+          },
+          "boss": {
+            "hp": 100,
+            "mode": "windup",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 14,
+            "weakpointHits": 5
+          }
+        },
+        {
+          "time": 17.000000000000316,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 1025.295649972576,
+            "y": 584.4243541292459
+          },
+          "boss": {
+            "hp": 92,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 14,
+            "weakpointHits": 6
+          }
+        },
+        {
+          "time": 18.00000000000026,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 1023.7699352887047,
+            "y": 593.9484928208682
+          },
+          "boss": {
+            "hp": 85.6,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 14,
+            "weakpointHits": 7
+          }
+        },
+        {
+          "time": 19.000000000000203,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 1032.9658567234171,
+            "y": 549.5141865695351
+          },
+          "boss": {
+            "hp": 76.6,
+            "mode": "chase",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 15,
+            "weakpointHits": 8
+          }
+        },
+        {
+          "time": 20.000000000000146,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 921.4732329657013,
+            "y": 508.0107245906916
+          },
+          "boss": {
+            "hp": 76.6,
+            "mode": "surge",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 15,
+            "weakpointHits": 8
+          }
+        },
+        {
+          "time": 21.00000000000009,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 939.9893716312085,
+            "y": 553.2298331429599
+          },
+          "boss": {
+            "hp": 74,
+            "mode": "recover",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 16,
+            "weakpointHits": 8
+          }
+        },
+        {
+          "time": 22.000000000000032,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 919.107652904503,
+            "y": 524.8885373974246
+          },
+          "boss": {
+            "hp": 71.4,
+            "mode": "chase",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 17,
+            "weakpointHits": 8
+          }
+        },
+        {
+          "time": 23.01666666666664,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 857.8153064779108,
+            "y": 514.1187481478676
+          },
+          "boss": {
+            "hp": 66.2,
+            "mode": "windup",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 19,
+            "weakpointHits": 8
+          }
+        },
+        {
+          "time": 24.016666666666584,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 776.9659127703527,
+            "y": 505.61740536521535
+          },
+          "boss": {
+            "hp": 66.2,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 19,
+            "weakpointHits": 8
+          }
+        },
+        {
+          "time": 25.016666666666527,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 925.8189378318534,
+            "y": 528.5706874677336
+          },
+          "boss": {
+            "hp": 59.8,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 19,
+            "weakpointHits": 9
+          }
+        },
+        {
+          "time": 26.01666666666647,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 957.939680013702,
+            "y": 494.7292248608545
+          },
+          "boss": {
+            "hp": 53.4,
+            "mode": "chase",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 19,
+            "weakpointHits": 10
+          }
+        },
+        {
+          "time": 27.016666666666413,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 896.0632417799197,
+            "y": 440.86101990763973
+          },
+          "boss": {
+            "hp": 50.8,
+            "mode": "windup",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 20,
+            "weakpointHits": 10
+          }
+        },
+        {
+          "time": 28.016666666666357,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 905.9757067176905,
+            "y": 466.2939725334394
+          },
+          "boss": {
+            "hp": 45.6,
+            "mode": "recover",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 22,
+            "weakpointHits": 10
+          }
+        },
+        {
+          "time": 29.0166666666663,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 881.9989925274175,
+            "y": 446.9701545951471
+          },
+          "boss": {
+            "hp": 43,
+            "mode": "chase",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 23,
+            "weakpointHits": 10
+          }
+        },
+        {
+          "time": 30.016666666666243,
+          "phase": "play",
+          "hp": 98,
+          "kills": 0,
+          "foot": {
+            "x": 896.2028138147832,
+            "y": 426.2298502383754
+          },
+          "boss": {
+            "hp": 40.4,
+            "mode": "windup",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 24,
+            "weakpointHits": 10
+          }
+        },
+        {
+          "time": 31.016666666666186,
+          "phase": "play",
+          "hp": 88,
+          "kills": 0,
+          "foot": {
+            "x": 966.2756141187871,
+            "y": 394.27815468057105
+          },
+          "boss": {
+            "hp": 23.4,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 25,
+            "weakpointHits": 12
+          }
+        },
+        {
+          "time": 32.01666666666613,
+          "phase": "play",
+          "hp": 88,
+          "kills": 0,
+          "foot": {
+            "x": 966.2435684062109,
+            "y": 394.3426020802888
+          },
+          "boss": {
+            "hp": 17,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 25,
+            "weakpointHits": 13
+          }
+        },
+        {
+          "time": 33.016666666666076,
+          "phase": "play",
+          "hp": 88,
+          "kills": 0,
+          "foot": {
+            "x": 988.6848290456074,
+            "y": 349.2107957225064
+          },
+          "boss": {
+            "hp": 14.4,
+            "mode": "chase",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 26,
+            "weakpointHits": 13
+          }
+        },
+        {
+          "time": 34.01666666666602,
+          "phase": "play",
+          "hp": 88,
+          "kills": 0,
+          "foot": {
+            "x": 1085.1962398678427,
+            "y": 401.95923380279254
+          },
+          "boss": {
+            "hp": 11.8,
+            "mode": "surge",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 27,
+            "weakpointHits": 13
+          }
+        },
+        {
+          "time": 35.01666666666596,
+          "phase": "play",
+          "hp": 88,
+          "kills": 0,
+          "foot": {
+            "x": 1053.3214497024712,
+            "y": 419.4085741609856
+          },
+          "boss": {
+            "hp": 6.6,
+            "mode": "recover",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 29,
+            "weakpointHits": 13
+          }
+        },
+        {
+          "time": 36.016666666665905,
+          "phase": "play",
+          "hp": 88,
+          "kills": 0,
+          "foot": {
+            "x": 1100.8042907865188,
+            "y": 410.32362431957176
+          },
+          "boss": {
+            "hp": 4,
+            "mode": "chase",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 30,
+            "weakpointHits": 13
+          }
+        },
+        {
+          "time": 37.01666666666585,
+          "phase": "play",
+          "hp": 88,
+          "kills": 0,
+          "foot": {
+            "x": 1109.1896732792504,
+            "y": 335.1145067682198
+          },
+          "boss": {
+            "hp": 1.4,
+            "mode": "windup",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 31,
+            "weakpointHits": 13
+          }
+        }
+      ]
+    },
+    {
+      "config": {
+        "seed": 15734582,
+        "levelId": "ravine-2",
+        "mode": "story",
+        "weaponId": "xuantie",
+        "armorId": "bamboo"
+      },
+      "passed": true,
+      "failure": null,
+      "normalAPIOnly": true,
+      "frames": 10282,
+      "time": 171.36666666669518,
+      "hp": 100,
+      "phase": "won",
+      "seen": [
+        "chase:null",
+        "windup:stone-slam",
+        "recover:stone-slam",
+        "chase:stone-slam",
+        "windup:river-surge",
+        "surge:river-surge",
+        "recover:river-surge",
+        "chase:river-surge",
+        "slam:stone-slam"
+      ],
+      "actions": [
+        {
+          "action": "choose",
+          "id": "renew",
+          "time": 5.083333333333321
+        },
+        {
+          "action": "choose",
+          "id": "power",
+          "time": 14.000000000000275
+        },
+        {
+          "action": "choose",
+          "id": "power",
+          "time": 20.866666666666763
+        },
+        {
+          "action": "potion",
+          "time": 41.18333333333228
+        },
+        {
+          "action": "choose",
+          "id": "guard",
+          "time": 41.3666666666656
+        },
+        {
+          "action": "choose",
+          "id": "quick",
+          "time": 64.21666666666431
+        },
+        {
+          "action": "potion",
+          "time": 80.28333333333006
+        },
+        {
+          "action": "choose",
+          "id": "wood",
+          "time": 80.51666666666338
+        },
+        {
+          "action": "choose",
+          "id": "power",
+          "time": 96.26666666666249
+        },
+        {
+          "action": "choose",
+          "id": "quick",
+          "time": 123.06666666666096
+        },
+        {
+          "action": "choose",
+          "id": "power",
+          "time": 148.41666666667692
+        },
+        {
+          "action": "late-frost-break",
+          "time": 152.63333333334694
+        },
+        {
+          "action": "late-frost-break",
+          "time": 166.60000000002472
+        }
+      ],
+      "result": {
+        "guardianCombat": {
+          "species": "ravine-ogre",
+          "armoredHits": 18,
+          "armorMitigated": 43.2,
+          "weakpointHits": 8,
+          "weakpointDamage": 89.6,
+          "damageTaken": 170,
+          "frostBreaks": 2,
+          "armorBreakSerial": 3,
+          "slamCount": 1,
+          "surgeCount": 3,
+          "slamHits": 0,
+          "surgeHits": 0
+        },
+        "phase": "won",
+        "levelId": "ravine-2",
+        "levelTitle": "山涧试炼",
+        "practice": false,
+        "guardianDefeatedAt": 171.36666666669518,
+        "mode": "story",
+        "weaponId": "xuantie",
+        "weapon": {
+          "id": "xuantie",
+          "title": "玄铁剑",
+          "category": "weapon",
+          "style": "沉稳",
+          "damage": 3,
+          "interval": 1.15,
+          "description": "宽厚铁刃，单剑更重；出剑间隔较长。"
+        },
+        "armorId": "bamboo",
+        "armor": {
+          "id": "bamboo",
+          "title": "竹纹护甲",
+          "category": "armor",
+          "armor": 1,
+          "description": "竹青护肩与胸甲，每次受到的伤害减少1点；与护身修行叠加。"
+        },
+        "consumables": {
+          "potionCount": 3,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 0,
+          "potionCooldownMax": 8,
+          "potionsUsed": 2,
+          "potionsPickedUp": 3,
+          "potionHealing": 64
+        },
+        "loot": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:elite:406:xuantie",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 406,
+            "obtainedAt": 80.51666666666338
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:elite:406:bamboo",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 406,
+            "obtainedAt": 80.51666666666338
+          },
+          {
+            "id": "flowcoat",
+            "itemId": "flowcoat",
+            "category": "armor",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:guardian:1244:flowcoat",
+            "source": "guardian",
+            "mode": "story",
+            "enemyId": 1244,
+            "obtainedAt": 171.36666666669518
+          }
+        ],
+        "trialPreset": [],
+        "time": 171.36666666669518,
+        "kills": 115,
+        "level": 9,
+        "chestOpened": true,
+        "build": {
+          "upgradeCounts": {
+            "power": 4,
+            "quick": 2,
+            "guard": 1,
+            "renew": 1,
+            "vitality": 0,
+            "flow": 0
+          },
+          "activeRelic": {
+            "id": "wood",
+            "title": "青木护符",
+            "category": "relic",
+            "kind": "shield",
+            "description": "立得12点护盾，此后每10秒补满至12点；不叠加"
+          },
+          "counters": {
+            "effectiveMelee": 139,
+            "windStrikes": 0,
+            "windProcs": 0,
+            "frostProcs": 0,
+            "frostSecondsSaved": 0,
+            "shieldRefreshes": 10,
+            "shieldAbsorbed": 99
+          },
+          "shield": {
+            "current": 12,
+            "max": 12
+          },
+          "cooldown": {
+            "shield": 9.149999999999286
+          }
+        },
+        "chapterId": "ravine-2",
+        "chapterTitle": "山涧试炼",
+        "eliteDefeated": true
+      },
+      "log": [
+        {
+          "time": 0.016666666666666666,
+          "phase": "play",
+          "hp": 100,
+          "kills": 0,
+          "foot": {
+            "x": 620.6512907682361,
+            "y": 1056.935102267124
+          },
+          "boss": null
+        },
+        {
+          "time": 1.0000000000000013,
+          "phase": "play",
+          "hp": 100,
+          "kills": 0,
+          "foot": {
+            "x": 791.4552035572108,
+            "y": 1019.5177942589288
+          },
+          "boss": null
+        },
+        {
+          "time": 2.0166666666666644,
+          "phase": "play",
+          "hp": 90,
+          "kills": 0,
+          "foot": {
+            "x": 944.1320691401243,
+            "y": 1003.73283086836
+          },
+          "boss": null
+        },
+        {
+          "time": 3.016666666666661,
+          "phase": "play",
+          "hp": 90,
+          "kills": 1,
+          "foot": {
+            "x": 1040.679245943975,
+            "y": 975.3938208574591
+          },
+          "boss": null
+        },
+        {
+          "time": 4.016666666666658,
+          "phase": "play",
+          "hp": 80,
+          "kills": 1,
+          "foot": {
+            "x": 1190.3867523467488,
+            "y": 925.2585396630602
+          },
+          "boss": null
+        },
+        {
+          "time": 5.016666666666654,
+          "phase": "play",
+          "hp": 80,
+          "kills": 1,
+          "foot": {
+            "x": 1300.646208489424,
+            "y": 888.3339460279046
+          },
+          "boss": null
+        },
+        {
+          "time": 6.016666666666651,
+          "phase": "play",
+          "hp": 100,
+          "kills": 2,
+          "foot": {
+            "x": 1194.0799853881554,
+            "y": 1007.5615080137326
+          },
+          "boss": null
+        },
+        {
+          "time": 7.016666666666647,
+          "phase": "play",
+          "hp": 90.21083333333347,
+          "kills": 2,
+          "foot": {
+            "x": 1088.3698925808424,
+            "y": 1119.7568927069608
+          },
+          "boss": null
+        },
+        {
+          "time": 8.016666666666644,
+          "phase": "play",
+          "hp": 90.76083333333382,
+          "kills": 3,
+          "foot": {
+            "x": 1029.9688353493248,
+            "y": 1183.4729439623263
+          },
+          "boss": null
+        },
+        {
+          "time": 9.000000000000027,
+          "phase": "play",
+          "hp": 91.3016666666675,
+          "kills": 3,
+          "foot": {
+            "x": 1189.6526308437578,
+            "y": 1116.0067771796325
+          },
+          "boss": null
+        },
+        {
+          "time": 10.000000000000076,
+          "phase": "play",
+          "hp": 81.85166666666785,
+          "kills": 3,
+          "foot": {
+            "x": 1334.0626263005686,
+            "y": 1072.0401466445433
+          },
+          "boss": null
+        },
+        {
+          "time": 11.000000000000126,
+          "phase": "play",
+          "hp": 82.4016666666682,
+          "kills": 4,
+          "foot": {
+            "x": 1396.59083646977,
+            "y": 1064.7537530506793
+          },
+          "boss": null
+        },
+        {
+          "time": 12.000000000000176,
+          "phase": "play",
+          "hp": 82.95166666666856,
+          "kills": 4,
+          "foot": {
+            "x": 1269.2367381572374,
+            "y": 1194.9695589145567
+          },
+          "boss": null
+        },
+        {
+          "time": 13.000000000000226,
+          "phase": "play",
+          "hp": 73.50166666666891,
+          "kills": 4,
+          "foot": {
+            "x": 1160.336121014916,
+            "y": 1306.3172250529508
+          },
+          "boss": null
+        },
+        {
+          "time": 14.000000000000275,
+          "phase": "upgrade",
+          "hp": 74.05166666666926,
+          "kills": 5,
+          "foot": {
+            "x": 1086.3073065992828,
+            "y": 1382.009502364842
+          },
+          "boss": null
+        },
+        {
+          "time": 15.000000000000325,
+          "phase": "play",
+          "hp": 74.60166666666962,
+          "kills": 6,
+          "foot": {
+            "x": 1263.632684413951,
+            "y": 1384.7573307187313
+          },
+          "boss": null
+        },
+        {
+          "time": 16.000000000000373,
+          "phase": "play",
+          "hp": 75.15166666666997,
+          "kills": 7,
+          "foot": {
+            "x": 1239.1436092510132,
+            "y": 1287.380026794197
+          },
+          "boss": null
+        },
+        {
+          "time": 17.000000000000316,
+          "phase": "play",
+          "hp": 75.70166666667032,
+          "kills": 8,
+          "foot": {
+            "x": 1154.8549786765402,
+            "y": 1148.959101686681
+          },
+          "boss": null
+        },
+        {
+          "time": 18.00000000000026,
+          "phase": "play",
+          "hp": 76.25166666667067,
+          "kills": 8,
+          "foot": {
+            "x": 1059.843481880121,
+            "y": 986.7345182336717
+          },
+          "boss": null
+        },
+        {
+          "time": 19.000000000000203,
+          "phase": "play",
+          "hp": 66.80166666667103,
+          "kills": 8,
+          "foot": {
+            "x": 984.0923653172594,
+            "y": 857.3955040631971
+          },
+          "boss": null
+        },
+        {
+          "time": 20.000000000000146,
+          "phase": "play",
+          "hp": 67.35166666667138,
+          "kills": 9,
+          "foot": {
+            "x": 980.3786222850161,
+            "y": 958.0640413308143
+          },
+          "boss": null
+        },
+        {
+          "time": 21.00000000000009,
+          "phase": "play",
+          "hp": 67.90166666667173,
+          "kills": 10,
+          "foot": {
+            "x": 955.2614060363499,
+            "y": 1071.1227571844622
+          },
+          "boss": null
+        },
+        {
+          "time": 22.000000000000032,
+          "phase": "play",
+          "hp": 86.45166666667208,
+          "kills": 10,
+          "foot": {
+            "x": 793.2285837399747,
+            "y": 1010.8110502499583
+          },
+          "boss": null
+        },
+        {
+          "time": 23.01666666666664,
+          "phase": "play",
+          "hp": 87.01083333333911,
+          "kills": 11,
+          "foot": {
+            "x": 638.8362995647277,
+            "y": 1067.6116446970725
+          },
+          "boss": null
+        },
+        {
+          "time": 24.016666666666584,
+          "phase": "play",
+          "hp": 87.56083333333946,
+          "kills": 11,
+          "foot": {
+            "x": 590.889449342277,
+            "y": 1244.4322826038108
+          },
+          "boss": null
+        },
+        {
+          "time": 25.016666666666527,
+          "phase": "play",
+          "hp": 88.11083333333981,
+          "kills": 12,
+          "foot": {
+            "x": 556.9346760547647,
+            "y": 1357.8712940576884
+          },
+          "boss": null
+        },
+        {
+          "time": 26.01666666666647,
+          "phase": "play",
+          "hp": 88.66083333334016,
+          "kills": 12,
+          "foot": {
+            "x": 369.994467517621,
+            "y": 1344.1830788839068
+          },
+          "boss": null
+        },
+        {
+          "time": 27.016666666666413,
+          "phase": "play",
+          "hp": 79.21083333334052,
+          "kills": 13,
+          "foot": {
+            "x": 227.43214787619604,
+            "y": 1330.5223058371757
+          },
+          "boss": null
+        },
+        {
+          "time": 28.016666666666357,
+          "phase": "play",
+          "hp": 79.76083333334087,
+          "kills": 13,
+          "foot": {
+            "x": 286.0621265793482,
+            "y": 1183.2589758628917
+          },
+          "boss": null
+        },
+        {
+          "time": 29.0166666666663,
+          "phase": "play",
+          "hp": 80.31083333334122,
+          "kills": 14,
+          "foot": {
+            "x": 321.9661281864671,
+            "y": 1048.0396790721243
+          },
+          "boss": null
+        },
+        {
+          "time": 30.016666666666243,
+          "phase": "play",
+          "hp": 80.86083333334157,
+          "kills": 14,
+          "foot": {
+            "x": 189.45638625893395,
+            "y": 1103.3779096312028
+          },
+          "boss": null
+        },
+        {
+          "time": 31.016666666666186,
+          "phase": "play",
+          "hp": 81.41083333334193,
+          "kills": 15,
+          "foot": {
+            "x": 141.46027637464275,
+            "y": 1123.4218683325055
+          },
+          "boss": null
+        },
+        {
+          "time": 32.01666666666613,
+          "phase": "play",
+          "hp": 81.96083333334228,
+          "kills": 15,
+          "foot": {
+            "x": 177.30941567517118,
+            "y": 1243.5188443804311
+          },
+          "boss": null
+        },
+        {
+          "time": 33.016666666666076,
+          "phase": "play",
+          "hp": 82.51083333334263,
+          "kills": 16,
+          "foot": {
+            "x": 208.31892117012876,
+            "y": 1347.4027286618882
+          },
+          "boss": null
+        },
+        {
+          "time": 34.01666666666602,
+          "phase": "play",
+          "hp": 83.06083333334298,
+          "kills": 16,
+          "foot": {
+            "x": 285.61811022995846,
+            "y": 1184.0925577789853
+          },
+          "boss": null
+        },
+        {
+          "time": 35.01666666666596,
+          "phase": "play",
+          "hp": 83.61083333334334,
+          "kills": 17,
+          "foot": {
+            "x": 301.57043534565656,
+            "y": 1053.4315873705957
+          },
+          "boss": null
+        },
+        {
+          "time": 36.016666666665905,
+          "phase": "play",
+          "hp": 84.16083333334369,
+          "kills": 18,
+          "foot": {
+            "x": 274.27288820366044,
+            "y": 874.9645080334233
+          },
+          "boss": null
+        },
+        {
+          "time": 37.01666666666585,
+          "phase": "play",
+          "hp": 84.71083333334404,
+          "kills": 18,
+          "foot": {
+            "x": 367.06357358166196,
+            "y": 796.3327657382231
+          },
+          "boss": null
+        },
+        {
+          "time": 38.01666666666579,
+          "phase": "play",
+          "hp": 75.2608333333444,
+          "kills": 18,
+          "foot": {
+            "x": 437.2987375113323,
+            "y": 660.1916865354473
+          },
+          "boss": null
+        },
+        {
+          "time": 39.016666666665735,
+          "phase": "play",
+          "hp": 75.81083333334475,
+          "kills": 19,
+          "foot": {
+            "x": 477.7325904048706,
+            "y": 565.1105901566198
+          },
+          "boss": null
+        },
+        {
+          "time": 40.01666666666568,
+          "phase": "play",
+          "hp": 76.3608333333451,
+          "kills": 19,
+          "foot": {
+            "x": 317.210092461563,
+            "y": 490.97747845853667
+          },
+          "boss": null
+        },
+        {
+          "time": 41.01666666666562,
+          "phase": "play",
+          "hp": 76.91083333334545,
+          "kills": 20,
+          "foot": {
+            "x": 162.00595269181213,
+            "y": 532.1207452673252
+          },
+          "boss": null
+        },
+        {
+          "time": 42.016666666665564,
+          "phase": "play",
+          "hp": 100,
+          "kills": 21,
+          "foot": {
+            "x": 208.10100413420528,
+            "y": 487.31093704511363
+          },
+          "boss": null
+        },
+        {
+          "time": 43.01666666666551,
+          "phase": "play",
+          "hp": 100,
+          "kills": 22,
+          "foot": {
+            "x": 342.4578508584052,
+            "y": 392.8808123930514
+          },
+          "boss": null
+        },
+        {
+          "time": 44.01666666666545,
+          "phase": "play",
+          "hp": 100,
+          "kills": 22,
+          "foot": {
+            "x": 414.48110868414085,
+            "y": 231.28786373537514
+          },
+          "boss": null
+        },
+        {
+          "time": 45.016666666665394,
+          "phase": "play",
+          "hp": 91.2016666666668,
+          "kills": 22,
+          "foot": {
+            "x": 469.7682310590752,
+            "y": 91.96756246305486
+          },
+          "boss": null
+        },
+        {
+          "time": 46.01666666666534,
+          "phase": "play",
+          "hp": 91.75166666666715,
+          "kills": 23,
+          "foot": {
+            "x": 496.4728490941786,
+            "y": 63.98533659640449
+          },
+          "boss": null
+        },
+        {
+          "time": 47.01666666666528,
+          "phase": "play",
+          "hp": 92.3016666666675,
+          "kills": 23,
+          "foot": {
+            "x": 514.8799808693284,
+            "y": 247.86647617155504
+          },
+          "boss": null
+        },
+        {
+          "time": 48.01666666666522,
+          "phase": "play",
+          "hp": 92.85166666666785,
+          "kills": 24,
+          "foot": {
+            "x": 573.1208084943949,
+            "y": 385.6517508315413
+          },
+          "boss": null
+        },
+        {
+          "time": 49.01666666666517,
+          "phase": "play",
+          "hp": 93.4016666666682,
+          "kills": 24,
+          "foot": {
+            "x": 756.973256530436,
+            "y": 424.92358999340564
+          },
+          "boss": null
+        },
+        {
+          "time": 50.01666666666511,
+          "phase": "play",
+          "hp": 93.95166666666856,
+          "kills": 26,
+          "foot": {
+            "x": 925.1410869214826,
+            "y": 426.0148885242696
+          },
+          "boss": null
+        },
+        {
+          "time": 51.01666666666505,
+          "phase": "play",
+          "hp": 94.50166666666891,
+          "kills": 26,
+          "foot": {
+            "x": 988.2650540704947,
+            "y": 263.92453658973966
+          },
+          "boss": null
+        },
+        {
+          "time": 52.016666666664996,
+          "phase": "play",
+          "hp": 95.05166666666926,
+          "kills": 26,
+          "foot": {
+            "x": 996.896144703318,
+            "y": 239.9572891364339
+          },
+          "boss": null
+        },
+        {
+          "time": 53.01666666666494,
+          "phase": "play",
+          "hp": 95.60166666666962,
+          "kills": 27,
+          "foot": {
+            "x": 979.557815819769,
+            "y": 379.76108387460266
+          },
+          "boss": null
+        },
+        {
+          "time": 54.01666666666488,
+          "phase": "play",
+          "hp": 96.15166666666997,
+          "kills": 27,
+          "foot": {
+            "x": 827.4768928005946,
+            "y": 422.10012040147296
+          },
+          "boss": null
+        },
+        {
+          "time": 55.016666666664825,
+          "phase": "play",
+          "hp": 96.70166666667032,
+          "kills": 29,
+          "foot": {
+            "x": 676.5984819653042,
+            "y": 368.0653296100623
+          },
+          "boss": null
+        },
+        {
+          "time": 56.01666666666477,
+          "phase": "play",
+          "hp": 97.25166666667067,
+          "kills": 29,
+          "foot": {
+            "x": 631.08592545266,
+            "y": 311.2219886210382
+          },
+          "boss": null
+        },
+        {
+          "time": 57.01666666666471,
+          "phase": "play",
+          "hp": 97.80166666667103,
+          "kills": 30,
+          "foot": {
+            "x": 670.1392965653622,
+            "y": 402.44749842221165
+          },
+          "boss": null
+        },
+        {
+          "time": 58.016666666664655,
+          "phase": "play",
+          "hp": 98.35166666667138,
+          "kills": 32,
+          "foot": {
+            "x": 766.3666177304472,
+            "y": 453.1008580944811
+          },
+          "boss": null
+        },
+        {
+          "time": 59.0166666666646,
+          "phase": "play",
+          "hp": 98.90166666667173,
+          "kills": 32,
+          "foot": {
+            "x": 579.2541257149369,
+            "y": 434.8548905469582
+          },
+          "boss": null
+        },
+        {
+          "time": 60.01666666666454,
+          "phase": "play",
+          "hp": 99.45166666667208,
+          "kills": 33,
+          "foot": {
+            "x": 525.3763093140358,
+            "y": 508.1832324574864
+          },
+          "boss": null
+        },
+        {
+          "time": 61.016666666664484,
+          "phase": "play",
+          "hp": 100,
+          "kills": 33,
+          "foot": {
+            "x": 583.5145846918581,
+            "y": 670.6466551404717
+          },
+          "boss": null
+        },
+        {
+          "time": 62.01666666666443,
+          "phase": "play",
+          "hp": 100,
+          "kills": 34,
+          "foot": {
+            "x": 595.3037119616854,
+            "y": 733.7130917864074
+          },
+          "boss": null
+        },
+        {
+          "time": 63.01666666666437,
+          "phase": "play",
+          "hp": 100,
+          "kills": 34,
+          "foot": {
+            "x": 447.7546890789196,
+            "y": 827.2200583225177
+          },
+          "boss": null
+        },
+        {
+          "time": 64.01666666666432,
+          "phase": "play",
+          "hp": 100,
+          "kills": 34,
+          "foot": {
+            "x": 399.8773469453012,
+            "y": 857.5616013653563
+          },
+          "boss": null
+        },
+        {
+          "time": 65.01666666666426,
+          "phase": "play",
+          "hp": 92.05500000000004,
+          "kills": 35,
+          "foot": {
+            "x": 419.61226240882286,
+            "y": 745.4962062887101
+          },
+          "boss": null
+        },
+        {
+          "time": 66.01666666666421,
+          "phase": "play",
+          "hp": 92.60500000000039,
+          "kills": 36,
+          "foot": {
+            "x": 510.90336897104544,
+            "y": 695.0943004922988
+          },
+          "boss": null
+        },
+        {
+          "time": 67.01666666666415,
+          "phase": "play",
+          "hp": 93.15500000000074,
+          "kills": 37,
+          "foot": {
+            "x": 490.4049192338741,
+            "y": 737.7376021713314
+          },
+          "boss": null
+        },
+        {
+          "time": 68.0166666666641,
+          "phase": "play",
+          "hp": 93.70500000000109,
+          "kills": 38,
+          "foot": {
+            "x": 375.29922584168014,
+            "y": 881.6354952662139
+          },
+          "boss": null
+        },
+        {
+          "time": 69.01666666666404,
+          "phase": "play",
+          "hp": 85.25500000000144,
+          "kills": 39,
+          "foot": {
+            "x": 246.9037968665605,
+            "y": 806.692964725539
+          },
+          "boss": null
+        },
+        {
+          "time": 70.01666666666398,
+          "phase": "play",
+          "hp": 85.8050000000018,
+          "kills": 39,
+          "foot": {
+            "x": 161.25556016669626,
+            "y": 756.0835470118844
+          },
+          "boss": null
+        },
+        {
+          "time": 71.01666666666392,
+          "phase": "play",
+          "hp": 100,
+          "kills": 40,
+          "foot": {
+            "x": 314.9316945644588,
+            "y": 814.0388408910625
+          },
+          "boss": null
+        },
+        {
+          "time": 72.01666666666387,
+          "phase": "play",
+          "hp": 100,
+          "kills": 40,
+          "foot": {
+            "x": 469.50237378274755,
+            "y": 907.7993789397061
+          },
+          "boss": null
+        },
+        {
+          "time": 73.01666666666381,
+          "phase": "play",
+          "hp": 100,
+          "kills": 40,
+          "foot": {
+            "x": 634.991533114862,
+            "y": 944.4165133610896
+          },
+          "boss": null
+        },
+        {
+          "time": 74.01666666666375,
+          "phase": "play",
+          "hp": 83.47666666666697,
+          "kills": 40,
+          "foot": {
+            "x": 680.8183058593494,
+            "y": 953.9242211256529
+          },
+          "boss": null
+        },
+        {
+          "time": 75.0166666666637,
+          "phase": "play",
+          "hp": 84.02666666666732,
+          "kills": 40,
+          "foot": {
+            "x": 681.8614256651396,
+            "y": 954.1406378114218
+          },
+          "boss": null
+        },
+        {
+          "time": 76.01666666666364,
+          "phase": "play",
+          "hp": 84.57666666666768,
+          "kills": 40,
+          "foot": {
+            "x": 681.8614256651396,
+            "y": 954.1406378114218
+          },
+          "boss": null
+        },
+        {
+          "time": 77.01666666666358,
+          "phase": "play",
+          "hp": 85.12666666666803,
+          "kills": 40,
+          "foot": {
+            "x": 680.8183058593494,
+            "y": 953.9242211256526
+          },
+          "boss": null
+        },
+        {
+          "time": 78.01666666666353,
+          "phase": "play",
+          "hp": 68.67666666666838,
+          "kills": 40,
+          "foot": {
+            "x": 678.6002075489145,
+            "y": 953.4640309515325
+          },
+          "boss": null
+        },
+        {
+          "time": 79.01666666666347,
+          "phase": "play",
+          "hp": 69.22666666666873,
+          "kills": 40,
+          "foot": {
+            "x": 678.6002075489145,
+            "y": 953.4640309515328
+          },
+          "boss": null
+        },
+        {
+          "time": 80.01666666666341,
+          "phase": "play",
+          "hp": 69.77666666666909,
+          "kills": 41,
+          "foot": {
+            "x": 679.6433273547046,
+            "y": 953.680447637302
+          },
+          "boss": null
+        },
+        {
+          "time": 81.01666666666335,
+          "phase": "play",
+          "hp": 100,
+          "kills": 42,
+          "foot": {
+            "x": 606.5586923853149,
+            "y": 949.6131670389635
+          },
+          "boss": null
+        },
+        {
+          "time": 82.0166666666633,
+          "phase": "play",
+          "hp": 100,
+          "kills": 42,
+          "foot": {
+            "x": 442.96704126765314,
+            "y": 946.4274596279197
+          },
+          "boss": null
+        },
+        {
+          "time": 83.01666666666324,
+          "phase": "play",
+          "hp": 100,
+          "kills": 43,
+          "foot": {
+            "x": 528.3782225757451,
+            "y": 942.997808077164
+          },
+          "boss": null
+        },
+        {
+          "time": 84.01666666666318,
+          "phase": "play",
+          "hp": 100,
+          "kills": 43,
+          "foot": {
+            "x": 688.2660386021246,
+            "y": 936.7458974640631
+          },
+          "boss": null
+        },
+        {
+          "time": 85.01666666666313,
+          "phase": "play",
+          "hp": 100,
+          "kills": 44,
+          "foot": {
+            "x": 810.7191157773103,
+            "y": 932.0594455761961
+          },
+          "boss": null
+        },
+        {
+          "time": 86.01666666666307,
+          "phase": "play",
+          "hp": 100,
+          "kills": 44,
+          "foot": {
+            "x": 910.5020999996966,
+            "y": 822.2918471261976
+          },
+          "boss": null
+        },
+        {
+          "time": 87.01666666666301,
+          "phase": "play",
+          "hp": 100,
+          "kills": 44,
+          "foot": {
+            "x": 1019.9434994069765,
+            "y": 769.0789458619546
+          },
+          "boss": null
+        },
+        {
+          "time": 88.01666666666296,
+          "phase": "play",
+          "hp": 100,
+          "kills": 45,
+          "foot": {
+            "x": 1153.1458646296903,
+            "y": 867.3770906604726
+          },
+          "boss": null
+        },
+        {
+          "time": 89.0166666666629,
+          "phase": "play",
+          "hp": 100,
+          "kills": 45,
+          "foot": {
+            "x": 1211.3803569522347,
+            "y": 1042.7659567408557
+          },
+          "boss": null
+        },
+        {
+          "time": 90.01666666666284,
+          "phase": "play",
+          "hp": 94.35750000000023,
+          "kills": 45,
+          "foot": {
+            "x": 1258.5578661564662,
+            "y": 1185.0371585787416
+          },
+          "boss": null
+        },
+        {
+          "time": 91.01666666666279,
+          "phase": "play",
+          "hp": 94.90750000000058,
+          "kills": 46,
+          "foot": {
+            "x": 1187.2716225047488,
+            "y": 1124.5380359390217
+          },
+          "boss": null
+        },
+        {
+          "time": 92.01666666666273,
+          "phase": "play",
+          "hp": 95.45750000000093,
+          "kills": 46,
+          "foot": {
+            "x": 1058.3908747395792,
+            "y": 988.3993055108206
+          },
+          "boss": null
+        },
+        {
+          "time": 93.01666666666267,
+          "phase": "play",
+          "hp": 96.00750000000129,
+          "kills": 46,
+          "foot": {
+            "x": 959.2864237187629,
+            "y": 883.7137386149652
+          },
+          "boss": null
+        },
+        {
+          "time": 94.01666666666262,
+          "phase": "play",
+          "hp": 96.55750000000164,
+          "kills": 47,
+          "foot": {
+            "x": 1083.5887389417683,
+            "y": 943.1458380756038
+          },
+          "boss": null
+        },
+        {
+          "time": 95.01666666666256,
+          "phase": "play",
+          "hp": 97.10750000000199,
+          "kills": 49,
+          "foot": {
+            "x": 1251.4094146286768,
+            "y": 976.6462171090797
+          },
+          "boss": null
+        },
+        {
+          "time": 96.0166666666625,
+          "phase": "play",
+          "hp": 91.65750000000234,
+          "kills": 49,
+          "foot": {
+            "x": 1393.9538149821249,
+            "y": 1002.4877791634123
+          },
+          "boss": null
+        },
+        {
+          "time": 97.01666666666245,
+          "phase": "play",
+          "hp": 92.2075000000027,
+          "kills": 50,
+          "foot": {
+            "x": 1308.0146565811735,
+            "y": 912.2722347655557
+          },
+          "boss": null
+        },
+        {
+          "time": 98.01666666666239,
+          "phase": "play",
+          "hp": 92.75750000000305,
+          "kills": 51,
+          "foot": {
+            "x": 1171.0430267682566,
+            "y": 798.7836979657149
+          },
+          "boss": null
+        },
+        {
+          "time": 99.01666666666233,
+          "phase": "play",
+          "hp": 85.3075000000034,
+          "kills": 52,
+          "foot": {
+            "x": 1081.4559023765178,
+            "y": 706.3831473077985
+          },
+          "boss": null
+        },
+        {
+          "time": 100.01666666666227,
+          "phase": "play",
+          "hp": 85.85750000000375,
+          "kills": 53,
+          "foot": {
+            "x": 1229.489369364992,
+            "y": 722.3651852556889
+          },
+          "boss": null
+        },
+        {
+          "time": 101.01666666666222,
+          "phase": "play",
+          "hp": 86.4075000000041,
+          "kills": 54,
+          "foot": {
+            "x": 1200.5955966894294,
+            "y": 889.2388813405335
+          },
+          "boss": null
+        },
+        {
+          "time": 102.01666666666216,
+          "phase": "play",
+          "hp": 86.95750000000446,
+          "kills": 56,
+          "foot": {
+            "x": 1192.2695802115468,
+            "y": 973.4387497015217
+          },
+          "boss": null
+        },
+        {
+          "time": 103.0166666666621,
+          "phase": "play",
+          "hp": 87.50750000000481,
+          "kills": 59,
+          "foot": {
+            "x": 1235.807708238664,
+            "y": 817.3970886310985
+          },
+          "boss": null
+        },
+        {
+          "time": 104.01666666666205,
+          "phase": "play",
+          "hp": 88.05750000000516,
+          "kills": 59,
+          "foot": {
+            "x": 1159.38459522946,
+            "y": 655.5925722342239
+          },
+          "boss": null
+        },
+        {
+          "time": 105.01666666666199,
+          "phase": "play",
+          "hp": 96.08250000000005,
+          "kills": 60,
+          "foot": {
+            "x": 1278.6874132804176,
+            "y": 646.434440095214
+          },
+          "boss": null
+        },
+        {
+          "time": 106.01666666666193,
+          "phase": "play",
+          "hp": 87.6325000000004,
+          "kills": 61,
+          "foot": {
+            "x": 1315.2343197617824,
+            "y": 781.3476812147777
+          },
+          "boss": null
+        },
+        {
+          "time": 107.01666666666188,
+          "phase": "play",
+          "hp": 88.18250000000076,
+          "kills": 62,
+          "foot": {
+            "x": 1259.669239231349,
+            "y": 907.3877850525951
+          },
+          "boss": null
+        },
+        {
+          "time": 108.01666666666182,
+          "phase": "play",
+          "hp": 88.73250000000111,
+          "kills": 63,
+          "foot": {
+            "x": 1293.2204310731,
+            "y": 923.1075920330638
+          },
+          "boss": null
+        },
+        {
+          "time": 109.01666666666176,
+          "phase": "play",
+          "hp": 80.28250000000146,
+          "kills": 64,
+          "foot": {
+            "x": 1437.6335592889125,
+            "y": 873.7834734576221
+          },
+          "boss": null
+        },
+        {
+          "time": 110.0166666666617,
+          "phase": "play",
+          "hp": 80.83250000000182,
+          "kills": 64,
+          "foot": {
+            "x": 1435.1441436220684,
+            "y": 857.3010742567943
+          },
+          "boss": null
+        },
+        {
+          "time": 111.01666666666165,
+          "phase": "play",
+          "hp": 81.38250000000217,
+          "kills": 66,
+          "foot": {
+            "x": 1311.2513100661643,
+            "y": 831.6891065612451
+          },
+          "boss": null
+        },
+        {
+          "time": 112.01666666666159,
+          "phase": "play",
+          "hp": 81.93250000000252,
+          "kills": 67,
+          "foot": {
+            "x": 1164.4066493989958,
+            "y": 801.6315304671207
+          },
+          "boss": null
+        },
+        {
+          "time": 113.01666666666154,
+          "phase": "play",
+          "hp": 82.48250000000287,
+          "kills": 67,
+          "foot": {
+            "x": 1016.3863640967571,
+            "y": 771.3333162267694
+          },
+          "boss": null
+        },
+        {
+          "time": 114.01666666666148,
+          "phase": "play",
+          "hp": 83.03250000000322,
+          "kills": 69,
+          "foot": {
+            "x": 1094.4977040276185,
+            "y": 849.1942488568159
+          },
+          "boss": null
+        },
+        {
+          "time": 115.01666666666142,
+          "phase": "play",
+          "hp": 77.58250000000358,
+          "kills": 70,
+          "foot": {
+            "x": 1204.5758540952313,
+            "y": 956.3450342094782
+          },
+          "boss": null
+        },
+        {
+          "time": 116.01666666666137,
+          "phase": "play",
+          "hp": 78.13250000000393,
+          "kills": 70,
+          "foot": {
+            "x": 1292.387765507723,
+            "y": 1041.8217184135876
+          },
+          "boss": null
+        },
+        {
+          "time": 117.01666666666131,
+          "phase": "play",
+          "hp": 78.68250000000428,
+          "kills": 71,
+          "foot": {
+            "x": 1283.2150571328598,
+            "y": 1008.7701651821698
+          },
+          "boss": null
+        },
+        {
+          "time": 118.01666666666125,
+          "phase": "play",
+          "hp": 73.23250000000463,
+          "kills": 73,
+          "foot": {
+            "x": 1279.2372202167242,
+            "y": 933.0322964023985
+          },
+          "boss": null
+        },
+        {
+          "time": 119.0166666666612,
+          "phase": "play",
+          "hp": 73.78250000000499,
+          "kills": 75,
+          "foot": {
+            "x": 1171.7899187951448,
+            "y": 868.1919423615745
+          },
+          "boss": null
+        },
+        {
+          "time": 120.01666666666114,
+          "phase": "play",
+          "hp": 74.33250000000534,
+          "kills": 76,
+          "foot": {
+            "x": 1067.8560416225957,
+            "y": 827.6276365166882
+          },
+          "boss": null
+        },
+        {
+          "time": 121.01666666666108,
+          "phase": "play",
+          "hp": 74.88250000000569,
+          "kills": 77,
+          "foot": {
+            "x": 1042.3020222669213,
+            "y": 963.8514267079322
+          },
+          "boss": null
+        },
+        {
+          "time": 122.01666666666102,
+          "phase": "play",
+          "hp": 75.43250000000604,
+          "kills": 77,
+          "foot": {
+            "x": 1032.5244548407368,
+            "y": 787.8653503449394
+          },
+          "boss": null
+        },
+        {
+          "time": 123.01666666666097,
+          "phase": "play",
+          "hp": 75.9825000000064,
+          "kills": 78,
+          "foot": {
+            "x": 1031.6169226331854,
+            "y": 911.2510782954449
+          },
+          "boss": null
+        },
+        {
+          "time": 124.01666666666091,
+          "phase": "play",
+          "hp": 76.53250000000675,
+          "kills": 79,
+          "foot": {
+            "x": 1013.5815895346426,
+            "y": 1066.104987654259
+          },
+          "boss": null
+        },
+        {
+          "time": 125.01666666666085,
+          "phase": "play",
+          "hp": 77.0825000000071,
+          "kills": 80,
+          "foot": {
+            "x": 1006.2577088002128,
+            "y": 933.5099683738897
+          },
+          "boss": null
+        },
+        {
+          "time": 126.0166666666608,
+          "phase": "play",
+          "hp": 77.63250000000745,
+          "kills": 81,
+          "foot": {
+            "x": 1000.6632841926804,
+            "y": 760.5150695230216
+          },
+          "boss": null
+        },
+        {
+          "time": 127.01666666666074,
+          "phase": "play",
+          "hp": 78.1825000000078,
+          "kills": 82,
+          "foot": {
+            "x": 1097.1552424713454,
+            "y": 794.2362785727968
+          },
+          "boss": null
+        },
+        {
+          "time": 128.01666666666068,
+          "phase": "play",
+          "hp": 76.73250000000816,
+          "kills": 83,
+          "foot": {
+            "x": 1250.4485168101176,
+            "y": 861.7431391875399
+          },
+          "boss": null
+        },
+        {
+          "time": 129.01666666666148,
+          "phase": "play",
+          "hp": 77.28250000000851,
+          "kills": 83,
+          "foot": {
+            "x": 1276.6139772996573,
+            "y": 868.6902149299158
+          },
+          "boss": null
+        },
+        {
+          "time": 130.01666666666227,
+          "phase": "play",
+          "hp": 77.83250000000886,
+          "kills": 85,
+          "foot": {
+            "x": 1151.241304334824,
+            "y": 788.7226045180873
+          },
+          "boss": null
+        },
+        {
+          "time": 131.01666666666307,
+          "phase": "play",
+          "hp": 78.38250000000922,
+          "kills": 86,
+          "foot": {
+            "x": 1047.4112617883582,
+            "y": 747.6667147583868
+          },
+          "boss": null
+        },
+        {
+          "time": 132.01666666666387,
+          "phase": "play",
+          "hp": 78.93250000000957,
+          "kills": 87,
+          "foot": {
+            "x": 1073.2607398074001,
+            "y": 786.264545392477
+          },
+          "boss": null
+        },
+        {
+          "time": 133.01666666666466,
+          "phase": "play",
+          "hp": 79.48250000000992,
+          "kills": 88,
+          "foot": {
+            "x": 1003.9286664103352,
+            "y": 703.6548322463927
+          },
+          "boss": null
+        },
+        {
+          "time": 134.01666666666546,
+          "phase": "play",
+          "hp": 80.03250000001027,
+          "kills": 89,
+          "foot": {
+            "x": 1028.877943450007,
+            "y": 868.470489733706
+          },
+          "boss": null
+        },
+        {
+          "time": 135.01666666666625,
+          "phase": "play",
+          "hp": 80.58250000001063,
+          "kills": 94,
+          "foot": {
+            "x": 1085.9321518216727,
+            "y": 857.5088929016194
+          },
+          "boss": null
+        },
+        {
+          "time": 136.00000000000037,
+          "phase": "play",
+          "hp": 81.1233333333443,
+          "kills": 96,
+          "foot": {
+            "x": 1164.1082547425851,
+            "y": 714.4480375082683
+          },
+          "boss": null
+        },
+        {
+          "time": 137.00000000000117,
+          "phase": "play",
+          "hp": 81.67333333334466,
+          "kills": 98,
+          "foot": {
+            "x": 1191.1810585617084,
+            "y": 648.8851892515048
+          },
+          "boss": null
+        },
+        {
+          "time": 138.00000000000196,
+          "phase": "play",
+          "hp": 82.22333333334501,
+          "kills": 98,
+          "foot": {
+            "x": 1044.2231018997668,
+            "y": 552.1674252492882
+          },
+          "boss": null
+        },
+        {
+          "time": 139.00000000000276,
+          "phase": "play",
+          "hp": 82.77333333334536,
+          "kills": 99,
+          "foot": {
+            "x": 896.9859118391705,
+            "y": 515.0411322298105
+          },
+          "boss": null
+        },
+        {
+          "time": 140.00000000000355,
+          "phase": "play",
+          "hp": 83.32333333334572,
+          "kills": 99,
+          "foot": {
+            "x": 748.1698337710675,
+            "y": 508.5250533828565
+          },
+          "boss": null
+        },
+        {
+          "time": 141.00000000000435,
+          "phase": "play",
+          "hp": 83.87333333334607,
+          "kills": 100,
+          "foot": {
+            "x": 906.655811014774,
+            "y": 495.5765974616891
+          },
+          "boss": null
+        },
+        {
+          "time": 142.00000000000514,
+          "phase": "play",
+          "hp": 84.42333333334642,
+          "kills": 100,
+          "foot": {
+            "x": 917.0854617455998,
+            "y": 673.3205407774175
+          },
+          "boss": null
+        },
+        {
+          "time": 143.00000000000594,
+          "phase": "play",
+          "hp": 84.97333333334677,
+          "kills": 106,
+          "foot": {
+            "x": 920.4148892257331,
+            "y": 794.945215514167
+          },
+          "boss": null
+        },
+        {
+          "time": 144.00000000000674,
+          "phase": "play",
+          "hp": 100,
+          "kills": 106,
+          "foot": {
+            "x": 1041.9794472564547,
+            "y": 661.4622101617789
+          },
+          "boss": null
+        },
+        {
+          "time": 145.00000000000753,
+          "phase": "play",
+          "hp": 100,
+          "kills": 107,
+          "foot": {
+            "x": 1140.7522778674268,
+            "y": 553.0054815667291
+          },
+          "boss": null
+        },
+        {
+          "time": 146.00000000000833,
+          "phase": "play",
+          "hp": 100,
+          "kills": 109,
+          "foot": {
+            "x": 1194.7200216096353,
+            "y": 493.74662566749123
+          },
+          "boss": null
+        },
+        {
+          "time": 147.00000000000912,
+          "phase": "play",
+          "hp": 100,
+          "kills": 109,
+          "foot": {
+            "x": 1018.031672146297,
+            "y": 478.48008245366657
+          },
+          "boss": null
+        },
+        {
+          "time": 148.00000000000992,
+          "phase": "play",
+          "hp": 94.14666666666676,
+          "kills": 110,
+          "foot": {
+            "x": 871.8197655731767,
+            "y": 468.82159523399656
+          },
+          "boss": null
+        },
+        {
+          "time": 149.00000000001071,
+          "phase": "play",
+          "hp": 94.69666666666711,
+          "kills": 111,
+          "foot": {
+            "x": 1000.7175286759445,
+            "y": 516.8870073819535
+          },
+          "boss": null
+        },
+        {
+          "time": 150.0000000000115,
+          "phase": "play",
+          "hp": 95.24666666666747,
+          "kills": 113,
+          "foot": {
+            "x": 1126.3444169331826,
+            "y": 562.0339261913787
+          },
+          "boss": null
+        },
+        {
+          "time": 151.0000000000123,
+          "phase": "play",
+          "hp": 100,
+          "kills": 113,
+          "foot": {
+            "x": 1046.5347802812053,
+            "y": 715.9541701785557
+          },
+          "boss": {
+            "hp": 170,
+            "mode": "chase",
+            "attackKind": null,
+            "weakpoint": false,
+            "armoredHits": 0,
+            "weakpointHits": 0
+          }
+        },
+        {
+          "time": 152.0000000000131,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1037.9675499337864,
+            "y": 715.6016175985121
+          },
+          "boss": {
+            "hp": 165.4,
+            "mode": "windup",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 1,
+            "weakpointHits": 0
+          }
+        },
+        {
+          "time": 153.0000000000139,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1112.4661512376845,
+            "y": 763.1667490175305
+          },
+          "boss": {
+            "hp": 138.4,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 2,
+            "weakpointHits": 2
+          }
+        },
+        {
+          "time": 154.0000000000147,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1108.6695383333217,
+            "y": 767.5126147703164
+          },
+          "boss": {
+            "hp": 127.2,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 2,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 155.0000000000155,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1151.4209649655822,
+            "y": 743.6866016619426
+          },
+          "boss": {
+            "hp": 122.6,
+            "mode": "chase",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 3,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 156.00000000001629,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1238.3868257981162,
+            "y": 831.9723660513305
+          },
+          "boss": {
+            "hp": 118,
+            "mode": "surge",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 4,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 157.00000000001708,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1178.3935883237334,
+            "y": 829.3966623259081
+          },
+          "boss": {
+            "hp": 113.4,
+            "mode": "recover",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 5,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 158.00000000001788,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1218.938487056587,
+            "y": 826.8851178835763
+          },
+          "boss": {
+            "hp": 108.8,
+            "mode": "chase",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 6,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 159.00000000001867,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1261.6996055032082,
+            "y": 791.2245643534469
+          },
+          "boss": {
+            "hp": 99.6,
+            "mode": "windup",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 8,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 160.00000000001947,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1234.8622041927078,
+            "y": 766.0558371486505
+          },
+          "boss": {
+            "hp": 99.6,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 8,
+            "weakpointHits": 3
+          }
+        },
+        {
+          "time": 161.00000000002026,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1226.005122624251,
+            "y": 773.4649033107952
+          },
+          "boss": {
+            "hp": 88.4,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 8,
+            "weakpointHits": 4
+          }
+        },
+        {
+          "time": 162.00000000002106,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1188.2895059222108,
+            "y": 865.0129637851604
+          },
+          "boss": {
+            "hp": 77.2,
+            "mode": "chase",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 8,
+            "weakpointHits": 5
+          }
+        },
+        {
+          "time": 163.00000000002186,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1305.8462276591401,
+            "y": 861.5632062703825
+          },
+          "boss": {
+            "hp": 72.6,
+            "mode": "windup",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 9,
+            "weakpointHits": 5
+          }
+        },
+        {
+          "time": 164.00000000002265,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1295.3564431660782,
+            "y": 845.7924541342659
+          },
+          "boss": {
+            "hp": 63.4,
+            "mode": "recover",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 11,
+            "weakpointHits": 5
+          }
+        },
+        {
+          "time": 165.00000000002345,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1322.4781524469058,
+            "y": 842.3677682452467
+          },
+          "boss": {
+            "hp": 58.8,
+            "mode": "chase",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 12,
+            "weakpointHits": 5
+          }
+        },
+        {
+          "time": 166.00000000002424,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1363.7070252237256,
+            "y": 845.9792247485835
+          },
+          "boss": {
+            "hp": 54.2,
+            "mode": "windup",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 13,
+            "weakpointHits": 5
+          }
+        },
+        {
+          "time": 167.00000000002504,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1335.5726489939743,
+            "y": 778.0822113787857
+          },
+          "boss": {
+            "hp": 38.4,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 14,
+            "weakpointHits": 6
+          }
+        },
+        {
+          "time": 168.00000000002584,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1334.8050574218425,
+            "y": 778.9942525239084
+          },
+          "boss": {
+            "hp": 27.2,
+            "mode": "recover",
+            "attackKind": "stone-slam",
+            "weakpoint": true,
+            "armoredHits": 14,
+            "weakpointHits": 7
+          }
+        },
+        {
+          "time": 169.00000000002663,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1309.6529658280367,
+            "y": 863.984323756047
+          },
+          "boss": {
+            "hp": 11.4,
+            "mode": "chase",
+            "attackKind": "stone-slam",
+            "weakpoint": false,
+            "armoredHits": 15,
+            "weakpointHits": 8
+          }
+        },
+        {
+          "time": 170.00000000002743,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1202.4480296746335,
+            "y": 918.0228470592344
+          },
+          "boss": {
+            "hp": 6.8,
+            "mode": "surge",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 16,
+            "weakpointHits": 8
+          }
+        },
+        {
+          "time": 171.00000000002822,
+          "phase": "play",
+          "hp": 100,
+          "kills": 114,
+          "foot": {
+            "x": 1212.0613142368197,
+            "y": 911.7783312439673
+          },
+          "boss": {
+            "hp": 2.2,
+            "mode": "recover",
+            "attackKind": "river-surge",
+            "weakpoint": false,
+            "armoredHits": 17,
+            "weakpointHits": 8
+          }
+        }
+      ]
+    }
+  ]
+}

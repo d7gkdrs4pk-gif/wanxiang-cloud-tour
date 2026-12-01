@@ -1,0 +1,36 @@
+{
+  "method": "Detect actual encoded magenta bar and capture-only tone, anchor both encoded stream starts to the same page performance marker, then align/crop to the exact sampled page-time window",
+  "videoMarkerPTS": 6.12,
+  "audioMarkerPTS": 0.0134375,
+  "matchingVideoFrames": 4,
+  "allPreTakeMarkerGroups": [
+    {
+      "sequence": 1,
+      "startPTS": 6.12,
+      "lastPTS": 6.24,
+      "frames": 4
+    }
+  ],
+  "selectedMarkerSequence": 1,
+  "synchronizationScope": "Encoded marker quantization only; not a whole-film absolute acoustic sync bound. Original audio PTS gaps are preserved and filled with silence, not reconstructed sounds.",
+  "videoFPS": 25.0,
+  "encodedFrameDurationSeconds": 0.04,
+  "audioSampleRateForAnalysis": 48000,
+  "markerPeak": 0.42800578474998474,
+  "pageSecondsFromMarkerToMovieStart": 0.1945,
+  "calibratedVideoTrimStartSeconds": 6.3145,
+  "calibratedAudioTrimStartSeconds": 0.2079375,
+  "hostEstimatedVideoTrimStartSeconds": 6.421066121998592,
+  "videoStartCorrectionSeconds": -0.1065661219985925,
+  "performanceClockAudioTrimSeconds": 0.2135,
+  "differenceFromPerformanceEstimateSeconds": -0.005562499999999998,
+  "maximumQuantizationUncertaintySeconds": 0.04,
+  "gameAudioRMSAfterMarkerRemoved": 0.011148805017851557,
+  "menuWindowMayBeQuiet": false,
+  "calibrationExcludedFromDeliveredTake": true,
+  "deliveredTakeSeconds": 25,
+  "captureOnlyMarkerNotGameSound": true,
+  "actualGameAudioNotSynthesizedOffline": true,
+  "originalSpeed": true,
+  "physicalIPhone": false
+}

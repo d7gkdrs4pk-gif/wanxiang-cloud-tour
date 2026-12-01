@@ -1,0 +1,185 @@
+{
+  "version": "F.3.2",
+  "scope": "Original source records are copied byte-for-byte or losslessly gzipped. No raw failed status is rewritten. Native first TLS failure preceded game load; normal verified TLS was recovered by permitting existing NSS SQLite trust store locking, not by ignoring certificates.",
+  "mappingCorrection": "Requested qa/public/test.json is retained at actual qa/public-first-cloud-cert/test.json after archival; copied to diagnostics/first-public-tls.json unchanged.",
+  "excluded": [
+    "profiles",
+    "NSS databases",
+    "cookies",
+    "storage_state",
+    "CA certificates",
+    "raw media directories"
+  ],
+  "parentOwnedUntouched": [
+    "all PNG except explicitly requested final-open.png",
+    "*.mp4",
+    "video-info.json",
+    "index.html"
+  ],
+  "records": [
+    {
+      "source": "qa/public-retry/summary.json",
+      "publishedFile": "public-test.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 19246,
+      "originalSHA256": "15979ec9997cd42207db79341d7ac8f6eb0f66461a9b4ea222db08faf4465f8f",
+      "publishedSHA256": "15979ec9997cd42207db79341d7ac8f6eb0f66461a9b4ea222db08faf4465f8f"
+    },
+    {
+      "source": "qa/public-retry/recording-analysis.json",
+      "publishedFile": "recording-analysis.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 2196,
+      "originalSHA256": "3c4cf9f3fae09b0b5bc8a5a0599faec398f00f6336c13c063efb4fb9a6292cd3",
+      "publishedSHA256": "3c4cf9f3fae09b0b5bc8a5a0599faec398f00f6336c13c063efb4fb9a6292cd3"
+    },
+    {
+      "source": "qa/public-retry/pose-extraction.json",
+      "publishedFile": "pose-extraction.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 2937,
+      "originalSHA256": "7a52c8b7e2457ff942573369d49bc618842561810c362511ea8e85259a082e29",
+      "publishedSHA256": "7a52c8b7e2457ff942573369d49bc618842561810c362511ea8e85259a082e29"
+    },
+    {
+      "source": "qa/public-retry/take/av-sync.json",
+      "publishedFile": "av-sync.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 1510,
+      "originalSHA256": "ed7a0a30cec737dfe293dc0be4cefd83018f4fa4974fccda4871e541d8e1978f",
+      "publishedSHA256": "ed7a0a30cec737dfe293dc0be4cefd83018f4fa4974fccda4871e541d8e1978f"
+    },
+    {
+      "source": "sim/contracts.json",
+      "publishedFile": "simulation-contracts.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 14583,
+      "originalSHA256": "2499cd9ff45bdce058cb4033d7534c38abc46ddfe103f7b599ab5e2ed204744b",
+      "publishedSHA256": "2499cd9ff45bdce058cb4033d7534c38abc46ddfe103f7b599ab5e2ed204744b"
+    },
+    {
+      "source": "sim/normal-api.json",
+      "publishedFile": "cpu-normal-api.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 76939,
+      "originalSHA256": "3ab270918f3b4010d2bae246dd844fdf21d02a6e02867d87f72d76de6ba9a1ad",
+      "publishedSHA256": "3ab270918f3b4010d2bae246dd844fdf21d02a6e02867d87f72d76de6ba9a1ad"
+    },
+    {
+      "source": "sim/forest-regression.json",
+      "publishedFile": "forest-regression.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 820,
+      "originalSHA256": "e8d4d616c6d64140868247fad6ebb21c22b7750b1ec8cf4353658a3002fe3612",
+      "publishedSHA256": "e8d4d616c6d64140868247fad6ebb21c22b7750b1ec8cf4353658a3002fe3612"
+    },
+    {
+      "source": "qa/contracts/ogre-boundaries.json",
+      "publishedFile": "independent-contracts.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 15995,
+      "originalSHA256": "d78f461eaf8f7969bd47bc45c7a1d98acf56c59f647c53063f369c36dcf65c9a",
+      "publishedSHA256": "d78f461eaf8f7969bd47bc45c7a1d98acf56c59f647c53063f369c36dcf65c9a"
+    },
+    {
+      "source": "art/contracts.json",
+      "publishedFile": "art-contracts.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 12077,
+      "originalSHA256": "992d25158b4b42397c9cb2f533dd2e2c5a554e3dbf9b59a707021abad922e5fd",
+      "publishedSHA256": "992d25158b4b42397c9cb2f533dd2e2c5a554e3dbf9b59a707021abad922e5fd"
+    },
+    {
+      "source": "audio/contracts.json",
+      "publishedFile": "audio-contracts.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 1897,
+      "originalSHA256": "111d05d52109808509916b6c3299ae9bb36a5d5ef2ca10982e47901c6d474737",
+      "publishedSHA256": "111d05d52109808509916b6c3299ae9bb36a5d5ef2ca10982e47901c6d474737"
+    },
+    {
+      "source": "final-open/public-final-open.json",
+      "publishedFile": "final-open.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 118164,
+      "originalSHA256": "58327638f17da081df475bb0158476e218276539c91a32792fb388c8fb6ecdd4",
+      "publishedSHA256": "58327638f17da081df475bb0158476e218276539c91a32792fb388c8fb6ecdd4"
+    },
+    {
+      "source": "final-open/public-final-open.png",
+      "publishedFile": "final-open.png",
+      "method": "unmodified byte copy",
+      "originalBytes": 539115,
+      "originalSHA256": "0dd0361c8cfe19be5c23310f5225958d811c5b1e1f1ac79af835a5ef607f2036",
+      "publishedSHA256": "0dd0361c8cfe19be5c23310f5225958d811c5b1e1f1ac79af835a5ef607f2036"
+    },
+    {
+      "source": "art/contracts-first-text-fixture.json",
+      "publishedFile": "diagnostics/art-first-fixture.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 11872,
+      "originalSHA256": "db4bc59cd45d0f1b2acf0c4cf25b09318ad08e68da3b739688cbe328c57b3cf6",
+      "publishedSHA256": "db4bc59cd45d0f1b2acf0c4cf25b09318ad08e68da3b739688cbe328c57b3cf6"
+    },
+    {
+      "source": "qa/public-first-cloud-cert/test.json",
+      "publishedFile": "diagnostics/first-public-tls.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 8098,
+      "originalSHA256": "7df614537784920e8030a48dfaefcf8928393f91dd9a0749044e108b3077d4e3",
+      "publishedSHA256": "7df614537784920e8030a48dfaefcf8928393f91dd9a0749044e108b3077d4e3"
+    },
+    {
+      "source": "qa/tls-smoke-nss-writable.json",
+      "publishedFile": "diagnostics/tls-recovery.json",
+      "method": "unmodified byte copy",
+      "originalBytes": 12856,
+      "originalSHA256": "92d30656e5b83eeb329dfbf817f0496377a3715f5f99f03f382bd37a8d047f92",
+      "publishedSHA256": "92d30656e5b83eeb329dfbf817f0496377a3715f5f99f03f382bd37a8d047f92"
+    },
+    {
+      "source": "qa/public-retry/test.json",
+      "publishedFile": "native-session.json.gz",
+      "method": "lossless gzip, original JSON bytes unchanged",
+      "originalBytes": 30576044,
+      "compressedBytes": 934525,
+      "originalSHA256": "e8024a7b8b052d8f237b1551d60f8bd40c808407bbae31bf1e4a0be857973ecb",
+      "compressedSHA256": "c6b2c128430c6d701c9fbc48cb384a14609407452dc0dc2df42d6aa62a74fa66",
+      "decompressedSHA256": "e8024a7b8b052d8f237b1551d60f8bd40c808407bbae31bf1e4a0be857973ecb",
+      "lossless": true
+    },
+    {
+      "source": "qa/public-retry/take/test.json",
+      "publishedFile": "native-take.json.gz",
+      "method": "lossless gzip, original JSON bytes unchanged",
+      "originalBytes": 27875021,
+      "compressedBytes": 835569,
+      "originalSHA256": "886c96d2d7dc3256d49120643671bb9ef5174e97d0abda4ec8e6de3868c08e88",
+      "compressedSHA256": "627c971fa6cdf5c7098648fc168445aca112b98ee75ce98381989b449a68f754",
+      "decompressedSHA256": "886c96d2d7dc3256d49120643671bb9ef5174e97d0abda4ec8e6de3868c08e88",
+      "lossless": true
+    },
+    {
+      "source": "qa/local/test.json",
+      "publishedFile": "diagnostics/local-session.json.gz",
+      "method": "lossless gzip, original JSON bytes unchanged",
+      "originalBytes": 32169221,
+      "compressedBytes": 1037868,
+      "originalSHA256": "acc64ef5e8dfb09c5ed1d875115a47fb5c67fa70d6cc093f491f17b632a88f62",
+      "compressedSHA256": "d0a5d155ff68aaf389e8ce651a86af795fdfdb1240e70934ff1f916d160f1153",
+      "decompressedSHA256": "acc64ef5e8dfb09c5ed1d875115a47fb5c67fa70d6cc093f491f17b632a88f62",
+      "lossless": true
+    },
+    {
+      "source": "qa/local/take/test.json",
+      "publishedFile": "diagnostics/local-take.json.gz",
+      "method": "lossless gzip, original JSON bytes unchanged",
+      "originalBytes": 29321244,
+      "compressedBytes": 931088,
+      "originalSHA256": "723db1a6479cc3a6d78db0761321678044495600324424f37d147cd76e98580d",
+      "compressedSHA256": "7b6e29fa79bed1a3fbbb859a3ac09b5564818f0c4f175d52372fb35f5b5f84a0",
+      "decompressedSHA256": "723db1a6479cc3a6d78db0761321678044495600324424f37d147cd76e98580d",
+      "lossless": true
+    }
+  ]
+}

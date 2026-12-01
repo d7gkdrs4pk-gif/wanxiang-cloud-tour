@@ -1,0 +1,424 @@
+{
+  "scope": "Independent actual @napi-rs/canvas pixels and geometry/loader contracts. Diagnostic authored entities only, not live gameplay, native touch, browser FPS or physical device.",
+  "sourceSHA256": "c41d7608368a552bd5fd64c1d27a8e5e3dda0742898ee65dc063565b581dbd6f",
+  "checks": [
+    {
+      "name": "new required atlas prepares six ogre poses and two unchanged reed poses only",
+      "passed": true,
+      "detail": {
+        "version": "F.3.2",
+        "ready": true,
+        "assetReady": true,
+        "sourcePaths": {
+          "metadata": "file:///workspace/wanxiang-cloud-tour/forest-sample/assets/ravine-foes-f3-1/atlas.json",
+          "image": "file:///workspace/wanxiang-cloud-tour/forest-sample/assets/ravine-foes-f3-1/atlas.webp",
+          "ogreMetadata": "file:///workspace/wanxiang-cloud-tour/forest-sample/assets/river-ogre-f3-2/atlas.json",
+          "ogreImage": "file:///workspace/wanxiang-cloud-tour/forest-sample/assets/river-ogre-f3-2/atlas.webp"
+        },
+        "atlasDimensions": [
+          512,
+          512
+        ],
+        "ogreAtlasDimensions": [
+          768,
+          512
+        ],
+        "frameCount": 8,
+        "cachedSpriteCanvases": 8,
+        "cachedFlashCanvases": 8,
+        "enemyDraws": 0,
+        "byEnemy": {
+          "reed": 0,
+          "riverOgre": 0
+        },
+        "phaseFrames": {},
+        "poseFrames": {},
+        "projectileDraws": 0,
+        "warningDraws": 0,
+        "warningEdgeDraws": 0,
+        "warningCounts": {
+          "reed": 0,
+          "slam": 0,
+          "surge": 0
+        },
+        "releaseCount": 0,
+        "impactCount": 0,
+        "breakCount": 0,
+        "exposedFrames": 0,
+        "hitFrames": 0,
+        "deathFrames": 0,
+        "recoveryFrames": 0,
+        "fallbacks": 0,
+        "lastEnemyPose": null,
+        "lastWarning": null,
+        "lastProjectile": null,
+        "lastImpact": null,
+        "geometryPolicy": "Ogre slam uses the exact locked capsule; moving river wave is a transverse capsule and its warning is the exact swept rounded rectangle. Reed lanes remain actual locked projectile paths. A new six-pose original ogre atlas is required; deer art is never selected for the second guardian."
+      }
+    },
+    {
+      "name": "all six original silhouettes are selected at normal128CSS idle size with exact foot metadata and no caller mutation",
+      "passed": true,
+      "detail": [
+        {
+          "enemyId": 1,
+          "type": "stag",
+          "variant": "ravine-ogre",
+          "frameName": "ogre-idle",
+          "phase": "chase",
+          "attackKind": "stone-slam",
+          "attackSerial": 0,
+          "progress": 0.5,
+          "footX": 170,
+          "footY": 210,
+          "visibleHeightCSS": 128,
+          "sourceRect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "anchor": [
+            128,
+            208
+          ],
+          "alpha": 1,
+          "flip": false,
+          "bob": 0,
+          "scale": 0.87074829921875,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "weakpointOpen": false,
+          "armorState": "armored"
+        },
+        {
+          "enemyId": 1,
+          "type": "stag",
+          "variant": "ravine-ogre",
+          "frameName": "ogre-slam-windup",
+          "phase": "windup",
+          "attackKind": "stone-slam",
+          "attackSerial": 0,
+          "progress": 0.5,
+          "footX": 520,
+          "footY": 210,
+          "visibleHeightCSS": 128,
+          "sourceRect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "anchor": [
+            128,
+            208
+          ],
+          "alpha": 1,
+          "flip": false,
+          "bob": 0,
+          "scale": 0.87074829921875,
+          "scaleX": 1.006,
+          "scaleY": 0.991,
+          "rotation": 0.004,
+          "weakpointOpen": false,
+          "armorState": "armored"
+        },
+        {
+          "enemyId": 1,
+          "type": "stag",
+          "variant": "ravine-ogre",
+          "frameName": "ogre-slam-impact",
+          "phase": "slam",
+          "attackKind": "stone-slam",
+          "attackSerial": 0,
+          "progress": 0.5,
+          "footX": 870,
+          "footY": 210,
+          "visibleHeightCSS": 128,
+          "sourceRect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "anchor": [
+            128,
+            208
+          ],
+          "alpha": 1,
+          "flip": false,
+          "bob": 0,
+          "scale": 0.87074829921875,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "weakpointOpen": true,
+          "armorState": "exposed"
+        },
+        {
+          "enemyId": 1,
+          "type": "stag",
+          "variant": "ravine-ogre",
+          "frameName": "ogre-torrent",
+          "phase": "surge",
+          "attackKind": "river-surge",
+          "attackSerial": 0,
+          "progress": 0.5,
+          "footX": 170,
+          "footY": 440,
+          "visibleHeightCSS": 128,
+          "sourceRect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "anchor": [
+            128,
+            208
+          ],
+          "alpha": 1,
+          "flip": false,
+          "bob": 0,
+          "scale": 0.87074829921875,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "weakpointOpen": false,
+          "armorState": "armored"
+        },
+        {
+          "enemyId": 1,
+          "type": "stag",
+          "variant": "ravine-ogre",
+          "frameName": "ogre-exposed",
+          "phase": "recover",
+          "attackKind": "stone-slam",
+          "attackSerial": 0,
+          "progress": 0.5,
+          "footX": 520,
+          "footY": 440,
+          "visibleHeightCSS": 128,
+          "sourceRect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "anchor": [
+            128,
+            208
+          ],
+          "alpha": 1,
+          "flip": false,
+          "bob": 0,
+          "scale": 0.87074829921875,
+          "scaleX": 1.003,
+          "scaleY": 0.9955,
+          "rotation": 0.002,
+          "weakpointOpen": true,
+          "armorState": "exposed"
+        },
+        {
+          "enemyId": 1,
+          "type": "stag",
+          "variant": "ravine-ogre",
+          "frameName": "ogre-hurt",
+          "phase": "chase",
+          "attackKind": "river-surge",
+          "attackSerial": 0,
+          "progress": 0.5,
+          "footX": 870,
+          "footY": 440,
+          "visibleHeightCSS": 128,
+          "sourceRect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "anchor": [
+            128,
+            208
+          ],
+          "alpha": 1,
+          "flip": false,
+          "bob": 0,
+          "scale": 0.87074829921875,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0,
+          "weakpointOpen": false,
+          "armorState": "armored"
+        }
+      ]
+    },
+    {
+      "name": "forest stag and legacy ravine deer are never rendered by rock ogre subsystem",
+      "passed": true,
+      "detail": {
+        "forestOwnerPreserved": true,
+        "noDeerFramesSelected": true
+      }
+    },
+    {
+      "name": "slam warning and impact use exact locked capsule, not an approximate circle",
+      "passed": true,
+      "detail": {
+        "warning": {
+          "effectId": 11,
+          "enemyId": 1,
+          "attackSerial": 2,
+          "attackKind": "stone-slam",
+          "shape": "capsule",
+          "originX": 70,
+          "originY": 600,
+          "startX": 100,
+          "startY": 600,
+          "endX": 255,
+          "endY": 600,
+          "radius": 54,
+          "angle": 0,
+          "dirX": 1,
+          "dirY": 0,
+          "range": 310,
+          "waveHalfWidth": 64,
+          "projectileRadius": 8,
+          "launchOffset": 26,
+          "innerRadius": 0,
+          "fanAngles": [],
+          "lanes": [],
+          "eventTime": 0.8,
+          "duration": 1.05,
+          "windup": 1.05,
+          "progress": 0.7619047619047619,
+          "frontEdge": true,
+          "observedAt": 0
+        },
+        "impact": {
+          "effectId": 13,
+          "enemyId": 1,
+          "attackSerial": 2,
+          "shape": "capsule",
+          "originX": 70,
+          "originY": 600,
+          "startX": 100,
+          "startY": 600,
+          "endX": 255,
+          "endY": 600,
+          "radius": 54,
+          "angle": 0,
+          "dirX": 1,
+          "dirY": 0,
+          "range": 310,
+          "waveHalfWidth": 64,
+          "projectileRadius": 8,
+          "launchOffset": 26,
+          "innerRadius": 0,
+          "fanAngles": [],
+          "lanes": [],
+          "eventTime": 0.12,
+          "front": true
+        }
+      }
+    },
+    {
+      "name": "surge warning is the exact swept transverse capsule rounded rectangle, no extra forward77px cap",
+      "passed": true,
+      "detail": {
+        "geometry": {
+          "effectId": 12,
+          "enemyId": 1,
+          "attackSerial": 2,
+          "attackKind": "river-surge",
+          "shape": "wave-corridor",
+          "originX": 70,
+          "originY": 600,
+          "startX": 400,
+          "startY": 600,
+          "endX": 699,
+          "endY": 600,
+          "radius": 54,
+          "angle": 0,
+          "dirX": 1,
+          "dirY": 0,
+          "range": 350,
+          "waveHalfWidth": 64,
+          "projectileRadius": 13,
+          "launchOffset": 51,
+          "innerRadius": 0,
+          "fanAngles": [],
+          "lanes": [],
+          "eventTime": 0.6,
+          "duration": 0.85,
+          "windup": 0.85,
+          "progress": 0.7058823529411765,
+          "frontEdge": true,
+          "observedAt": 0
+        },
+        "fullBounds": [
+          387,
+          523,
+          712,
+          677
+        ],
+        "notLongitudinalRadius77": true
+      }
+    },
+    {
+      "name": "moving surge body uses actual transverse endpoints and does not mutate projectile",
+      "passed": true,
+      "detail": {
+        "id": 22,
+        "enemyId": 1,
+        "attackSerial": 3,
+        "type": "river-surge",
+        "x": 880,
+        "y": 575,
+        "radius": 13,
+        "halfWidth": 64,
+        "dirX": 0.6,
+        "dirY": 0.8,
+        "startX": 828.8,
+        "startY": 613.4,
+        "endX": 931.2,
+        "endY": 536.6,
+        "maxTravel": 350,
+        "filledBodyInsideActualCapsule": true
+      }
+    },
+    {
+      "name": "reed sprite, lamp, fan and actual r8 projectile remain on original assets",
+      "passed": true,
+      "detail": {
+        "frame": "reed-attack",
+        "heightCSS": 56
+      }
+    },
+    {
+      "name": "HUD tracks actual exposed flag and slam state, no old deer labels",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(hs.every(x=>!/[鹿角踏浪]/.test(x.label)))\n",
+      "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(hs.every(x=>!/[鹿角踏浪]/.test(x.label)))\n\n    at file:///workspace/qa-forest/ogre-f3-2/art/contracts.mjs:19:440\n    at test (file:///workspace/qa-forest/ogre-f3-2/art/contracts.mjs:7:77)\n    at file:///workspace/qa-forest/ogre-f3-2/art/contracts.mjs:19:7"
+    },
+    {
+      "name": "reset preserves required source caches, snapshots are detached and renderer owns no simulation writes",
+      "passed": true,
+      "detail": {
+        "resetCountersOnly": true
+      }
+    },
+    {
+      "name": "missing mandatory ogre metadata rejects load and never prepares the old deer as fallback",
+      "passed": true,
+      "detail": {
+        "missingOgreRejects": true,
+        "prepareFalse": true
+      }
+    }
+  ],
+  "passed": 9,
+  "failed": 1,
+  "actualCanvas": "actual-canvas.png"
+}

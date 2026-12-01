@@ -1,0 +1,28 @@
+{
+  "scope": "Mechanical first-level regression against frozen F3.1 source. Both simulations get identical normal inputs and choices; underscore fields are read-only comparisons. New metadata fields are excluded. CPU, not browser/FPS.",
+  "baselineCommit": "18f28c6",
+  "sourceSHA256": "201b48c7e11269897812e1cc916c2282d47355a2e152fc1312760f33ed91434f",
+  "sourceFrozenDuringRun": true,
+  "runs": [
+    {
+      "mode": "story",
+      "passed": true,
+      "error": null,
+      "time": 169.05000000002667,
+      "hp": 100,
+      "comparedStates": 10151,
+      "normalAPIOnly": true
+    },
+    {
+      "mode": "guardian-trial",
+      "passed": true,
+      "error": null,
+      "time": 26.499999999999776,
+      "hp": 118,
+      "comparedStates": 1590,
+      "normalAPIOnly": true
+    }
+  ],
+  "passed": 2,
+  "failed": 0
+}
