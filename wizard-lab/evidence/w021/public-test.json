@@ -1,0 +1,585 @@
+{
+  "version": "W.02.1",
+  "sourceCommit": "533b8049536e6bb424dccbb9533cb84a13f658b1",
+  "status": "passed",
+  "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/?v=w021",
+  "existingW02EntryUpdated": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/?v=w02",
+  "archivedOriginalW02": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/?v=w02-original",
+  "scope": "Joystick/input/layout fix only. Actual native touch and pointer fallback. No model/AA/motion/camera art change, no FPS or new art validation claimed.",
+  "environment": "Cloud Linux Chromium156 SwiftShader,390x844CSS,requestDPR1; native CDP touch. No FPS measurement performed.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "FPSMeasuredThisRound": false,
+  "allBrowsersClosed": true,
+  "causeProven": {
+    "baselineInputAtOffCenterStart": {
+      "x": 0,
+      "y": -1,
+      "active": true
+    },
+    "baselineFingerDeltaCSS": [
+      0,
+      20
+    ],
+    "baselineInputAfterFingerDown": {
+      "x": 0,
+      "y": -0.5555555555555556,
+      "active": true
+    },
+    "baselineFixedStartCameraScreenDeltaCSS": [
+      3.778339648321097e-14,
+      -29.034314400157154
+    ],
+    "rootCause": "Input measured against fixed pad centre: press40px abovecentre then drag20pxdown still generatednegativeY/up. Center-start8directions were correct; world-directionY sign was not the fault.",
+    "fixedInputAtStart": {
+      "x": 0,
+      "y": 0,
+      "active": true
+    },
+    "fixedInputAfterFingerDown": {
+      "x": 0,
+      "y": 0.2909090909090909,
+      "active": true
+    },
+    "fixedStartCameraScreenDeltaCSS": [
+      -3.778339648321097e-15,
+      7.19529814086836
+    ],
+    "sameNativeOffsetFixtureCorrected": true
+  },
+  "controlArea": {
+    "oldPadCSS": 115,
+    "newPortraitPadRect": {
+      "x": 14,
+      "y": 634,
+      "width": 176,
+      "height": 176
+    },
+    "areaRatioToOriginal": 2.3422306238185255,
+    "portraitHitTests": {
+      "joystick": [
+        {
+          "at": [
+            102,
+            722
+          ],
+          "target": "joystick",
+          "valid": true
+        },
+        {
+          "at": [
+            40.4,
+            722
+          ],
+          "target": "joystick",
+          "valid": true
+        },
+        {
+          "at": [
+            163.6,
+            722
+          ],
+          "target": "joystick",
+          "valid": true
+        },
+        {
+          "at": [
+            102,
+            660.4
+          ],
+          "target": "joystick",
+          "valid": true
+        },
+        {
+          "at": [
+            102,
+            783.6
+          ],
+          "target": "joystick",
+          "valid": true
+        }
+      ],
+      "mode-idle": [
+        {
+          "at": [
+            289,
+            650
+          ],
+          "target": "mode-idle",
+          "valid": true
+        }
+      ],
+      "mode-walk": [
+        {
+          "at": [
+            289,
+            702
+          ],
+          "target": "mode-walk",
+          "valid": true
+        }
+      ],
+      "cast": [
+        {
+          "at": [
+            289,
+            754
+          ],
+          "target": "cast",
+          "valid": true
+        }
+      ],
+      "pause": [
+        {
+          "at": [
+            347,
+            148.5
+          ],
+          "target": "pause",
+          "valid": true
+        }
+      ],
+      "game-size": [
+        {
+          "at": [
+            287,
+            148.5
+          ],
+          "target": "game-size",
+          "valid": true
+        }
+      ]
+    },
+    "localLayouts": [
+      {
+        "scenario": {
+          "name": "portrait",
+          "width": 390,
+          "height": 844,
+          "safeBottom": 0
+        },
+        "padRect": {
+          "x": 14,
+          "y": 634,
+          "width": 176,
+          "height": 176
+        },
+        "safeAreaSimulatedBottom": 0,
+        "allControlsInsideViewport": true
+      },
+      {
+        "scenario": {
+          "name": "short",
+          "width": 390,
+          "height": 667,
+          "safeBottom": 0
+        },
+        "padRect": {
+          "x": 14,
+          "y": 476.40625,
+          "width": 156,
+          "height": 156
+        },
+        "safeAreaSimulatedBottom": 0,
+        "allControlsInsideViewport": true
+      },
+      {
+        "scenario": {
+          "name": "safe34-css-simulation",
+          "width": 390,
+          "height": 844,
+          "safeBottom": 34
+        },
+        "padRect": {
+          "x": 14,
+          "y": 600,
+          "width": 176,
+          "height": 176
+        },
+        "safeAreaSimulatedBottom": 34,
+        "allControlsInsideViewport": true
+      }
+    ],
+    "safeAreaScope": "34px simulation overrides CSS variable only; it is not actual iPhone/WeChat hardware testing."
+  },
+  "publicPortraitDirectionalResults": [
+    {
+      "direction": "上",
+      "fixedStartCameraScreenDeltaCSS": [
+        0.0,
+        -17.595911067944062
+      ],
+      "axisSignPass": true,
+      "released": true
+    },
+    {
+      "direction": "右上",
+      "fixedStartCameraScreenDeltaCSS": [
+        24.25695742728942,
+        -10.453122351098584
+      ],
+      "axisSignPass": true,
+      "released": true
+    },
+    {
+      "direction": "右",
+      "fixedStartCameraScreenDeltaCSS": [
+        40.84197677419355,
+        -1.8891698241605486e-15
+      ],
+      "axisSignPass": true,
+      "released": true
+    },
+    {
+      "direction": "右下",
+      "fixedStartCameraScreenDeltaCSS": [
+        27.715306500494393,
+        11.943438937726631
+      ],
+      "axisSignPass": true,
+      "released": true
+    },
+    {
+      "direction": "下",
+      "fixedStartCameraScreenDeltaCSS": [
+        5.667509472481646e-15,
+        15.48828753868239
+      ],
+      "axisSignPass": true,
+      "released": true
+    },
+    {
+      "direction": "左下",
+      "fixedStartCameraScreenDeltaCSS": [
+        -28.872709897739337,
+        12.442202204193336
+      ],
+      "axisSignPass": true,
+      "released": true
+    },
+    {
+      "direction": "左",
+      "fixedStartCameraScreenDeltaCSS": [
+        -42.46899096774193,
+        -0.0
+      ],
+      "axisSignPass": true,
+      "released": true
+    },
+    {
+      "direction": "左上",
+      "fixedStartCameraScreenDeltaCSS": [
+        -24.250026868024477,
+        -10.45013574471255
+      ],
+      "axisSignPass": true,
+      "released": true
+    }
+  ],
+  "nativeTwoFinger": {
+    "passed": true,
+    "leftInputAfterRightRelease": {
+      "x": -0.49402859773188745,
+      "y": 0.49402859773188745,
+      "active": true
+    },
+    "leftInputAtCastRelease": {
+      "x": -0.49402859773188745,
+      "y": 0.49402859773188745,
+      "active": true
+    },
+    "castSerialBefore": 0,
+    "castSerialAfter": 1,
+    "releasedInput": {
+      "x": 0,
+      "y": 0,
+      "active": false
+    },
+    "realTouchEventsProof": "Publicraw twofinger case records touchend changed=[right2],touches=[left1],thenlaterleftend; corrected helper explicitly ends specified finger."
+  },
+  "localValidation": {
+    "totalCasesCovered": 38,
+    "firstRawStatus": "failed",
+    "firstRawPassCount": 37,
+    "singleHelperFailedCaseRetained": [
+      {
+        "scenario": "portrait",
+        "case": "two-finger-cast",
+        "failure": ""
+      }
+    ],
+    "correctedSingleCaseStatus": "passed",
+    "compositePath": "composite-local-validation.json",
+    "deepCasesCovered": [
+      "eightdirections in390x844/390x667/safe34CSS",
+      "offsetDOWN fixture in all3layouts",
+      "lower-edgepress thenDOWN",
+      "outsidepadcontinuedinput/release/cancel",
+      "manualstartinterruptsauto and doesnotresume",
+      "native mousepointercaptureoutside",
+      "stageboundary stopsactualwalking and oppositeinputreturns"
+    ]
+  },
+  "publicValidation": {
+    "caseCount": 11,
+    "failedCases": [],
+    "entrySmokes": [
+      {
+        "versionQuery": "w02",
+        "actualVersion": "怪诞小法师 · 摇杆修复 W.02.1",
+        "status": "passed",
+        "nativeCastClick": true,
+        "castSerialBefore": 0,
+        "castSerialAfter": 1,
+        "expectedArchiveOrCurrentSources": [
+          {
+            "path": "wizard-lab/main.js",
+            "matches": true
+          },
+          {
+            "path": "wizard-lab/style.css",
+            "matches": true
+          }
+        ]
+      },
+      {
+        "versionQuery": "w02-original",
+        "actualVersion": "怪诞小法师 · 轮廓打磨 W.02",
+        "status": "passed",
+        "nativeCastClick": true,
+        "castSerialBefore": 0,
+        "castSerialAfter": 1,
+        "expectedArchiveOrCurrentSources": [
+          {
+            "path": "wizard-lab/main-w02.js",
+            "matches": true
+          },
+          {
+            "path": "wizard-lab/style-w02.css",
+            "matches": true
+          }
+        ]
+      },
+      {
+        "versionQuery": "w01",
+        "actualVersion": "怪诞小法师 · 动作试验 W.01",
+        "status": "passed",
+        "nativeCastClick": true,
+        "castSerialBefore": 0,
+        "castSerialAfter": 1,
+        "expectedArchiveOrCurrentSources": [
+          {
+            "path": "wizard-lab/main-w01.js",
+            "matches": true
+          },
+          {
+            "path": "wizard-lab/style-w02.css",
+            "matches": true
+          }
+        ]
+      }
+    ],
+    "runtimeResponseChecks": [
+      {
+        "path": "wizard-lab/index.html",
+        "capturedResponseCount": 11,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/style.css",
+        "capturedResponseCount": 11,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/main.js",
+        "capturedResponseCount": 11,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/motion.js",
+        "capturedResponseCount": 11,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/assets/model-w02/odd-wizard.glb",
+        "capturedResponseCount": 11,
+        "matches": true
+      },
+      {
+        "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+        "capturedResponseCount": 11,
+        "matches": true
+      },
+      {
+        "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+        "capturedResponseCount": 11,
+        "matches": true
+      },
+      {
+        "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+        "capturedResponseCount": 11,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/joystick.js",
+        "capturedResponseCount": 11,
+        "matches": true
+      }
+    ],
+    "fullGETReadbacks9Runtime4Comparison": [
+      {
+        "path": "wizard-lab/index.html",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/index.html?v=w021",
+        "status": 200,
+        "bytes": 3497,
+        "SHA256": "81bab36c459b0433c7b71c17f727b48a2365192be4d45a8398811a8c2d962ead",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/style.css",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/style.css?v=w021",
+        "status": 200,
+        "bytes": 5843,
+        "SHA256": "4681aca4d57cf360aae6b3924b23cd18bcfcc28e02d96df2045b0381522813a1",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/main.js",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/main.js?v=w021",
+        "status": 200,
+        "bytes": 17249,
+        "SHA256": "e0a4d4b11f8090677434d784e55db162866589adaf04f394af5b7e8b3fb333c4",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/motion.js",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/motion.js?v=w021",
+        "status": 200,
+        "bytes": 21702,
+        "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/assets/model-w02/odd-wizard.glb",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model-w02/odd-wizard.glb?v=w021",
+        "status": 200,
+        "bytes": 515568,
+        "SHA256": "a71b5331d07600b36d98daad3936590675d8f35920eef14069713449fef85077",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/three.module.js?v=w021",
+        "status": 200,
+        "bytes": 1314681,
+        "SHA256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js?v=w021",
+        "status": 200,
+        "bytes": 110273,
+        "SHA256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js?v=w021",
+        "status": 200,
+        "bytes": 31768,
+        "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/joystick.js",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/joystick.js?v=w021",
+        "status": 200,
+        "bytes": 3823,
+        "SHA256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/main-w01.js",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/main-w01.js?v=w021",
+        "status": 200,
+        "bytes": 16494,
+        "SHA256": "bfedd790545f1b6380b3fe9a2f68f58c03a04e043b3f9f5c85b02ed6e1681996",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/assets/model/odd-wizard.glb",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model/odd-wizard.glb?v=w021",
+        "status": 200,
+        "bytes": 408480,
+        "SHA256": "b49abeccc3e164fa7d85fd50fdf9f54f404322d64881f333f44b85cbb66918a3",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/main-w02.js",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/main-w02.js?v=w021",
+        "status": 200,
+        "bytes": 17103,
+        "SHA256": "768d7eed2c15f90078f3f02e4909754a26689143a73922e3171a8b48295f7419",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/style-w02.css",
+        "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/style-w02.css?v=w021",
+        "status": 200,
+        "bytes": 5207,
+        "SHA256": "c248e9993b95bf91dd41e41efa966e2bb2899adaa0d76ad3077fbfa4dc754bd0",
+        "TLSVerified": true,
+        "rangeRequested": false,
+        "matches": true
+      }
+    ],
+    "sourceFrozen": true,
+    "forest45Unchanged": true
+  },
+  "helperCorrectionDisclosure": {
+    "old": "Deleted right finger then sent remaining left point as touchEnd, which actually ended left touch.",
+    "corrected": "Send the ENDED right point as touchEnd; observed touchend changed=[2],touches=[1],pointerup3 then laterpointerup2.",
+    "appWasNotChanged": true,
+    "beforeHelperSHA256": "5942fa57cbf16c654d7ee4674ef3618437981b1d029cb4f09209b64c1457a011",
+    "correctedHelperSHA256": "001cb12efe561bb49cbe7b223c50ca26519f466641a9db838844a9a19f5154ec"
+  },
+  "records": {
+    "publicRaw": "native-input-test.json.gz",
+    "compositeLocal": "composite-local-validation.json",
+    "firstRawFailed": "diagnostics/local-first-session.json.gz",
+    "correctedTwoFingerRaw": "diagnostics/twofinger-corrected-session.json.gz",
+    "oldBaselineOffset": "baseline-offset-down.json.gz",
+    "oldBaselineEightDirections": "baseline-eight-directions.json.gz"
+  },
+  "screens": {
+    "public": "screens/public-portrait.png",
+    "localPortrait": "screens/local-portrait.png",
+    "localShort": "screens/local-short.png",
+    "localCSSSafe34": "screens/local-safe34.png"
+  }
+}

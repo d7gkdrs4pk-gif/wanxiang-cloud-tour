@@ -1,0 +1,95 @@
+{
+  "status": "reproduced-fixed-center-bias",
+  "URL": "http://127.0.0.1:3001/wizard-lab/?v=w02",
+  "version": "怪诞小法师 · 轮廓打磨 W.02",
+  "scope": "One fresh centered idle page, genuine native touch begins40px ABOVE fixed joystick center, finger moves20px DOWN but still ends20px above old center;350ms hold. NoFPS/device claim; no game state assignments.",
+  "nativeTouch": true,
+  "viewport": [
+    390,
+    844
+  ],
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "joystickRect": {
+    "x": 19,
+    "y": 706,
+    "width": 115,
+    "height": 115
+  },
+  "touchStartCSS": [
+    76.5,
+    723.5
+  ],
+  "touchEndCSS": [
+    76.5,
+    743.5
+  ],
+  "fingerDeltaCSS": [
+    0,
+    20
+  ],
+  "inputAtStart": {
+    "x": 0,
+    "y": -1,
+    "active": true
+  },
+  "inputWhileHeld": {
+    "x": 0,
+    "y": -0.5555555555555556,
+    "active": true
+  },
+  "inputReleased": {
+    "x": 0,
+    "y": 0,
+    "active": false
+  },
+  "rootDelta": [
+    -0.24330917030088386,
+    0.0,
+    -0.43100481596156626
+  ],
+  "fixedStartCameraScreenDeltaCSS": [
+    3.778339648321097e-14,
+    -29.034314400157154
+  ],
+  "cameraFrozenForProjection": {
+    "viewHeight": 6.2,
+    "position": [
+      3.5,
+      4.6,
+      6.2
+    ],
+    "target": [
+      0,
+      1.2,
+      0
+    ]
+  },
+  "holdMs": 350,
+  "reproduced": true,
+  "errors": [],
+  "failedRequests": [],
+  "sourceHashesBefore": {
+    "wizard-lab/index.html": "c11e374aca344250beb0483bca73fd5d885c10bf95b3c3e8dc52098a1c1d1b29",
+    "wizard-lab/style.css": "c248e9993b95bf91dd41e41efa966e2bb2899adaa0d76ad3077fbfa4dc754bd0",
+    "wizard-lab/main.js": "768d7eed2c15f90078f3f02e4909754a26689143a73922e3171a8b48295f7419",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/assets/model-w02/odd-wizard.glb": "a71b5331d07600b36d98daad3936590675d8f35920eef14069713449fef85077",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+  },
+  "sourceHashesAfter": {
+    "wizard-lab/index.html": "c11e374aca344250beb0483bca73fd5d885c10bf95b3c3e8dc52098a1c1d1b29",
+    "wizard-lab/style.css": "c248e9993b95bf91dd41e41efa966e2bb2899adaa0d76ad3077fbfa4dc754bd0",
+    "wizard-lab/main.js": "768d7eed2c15f90078f3f02e4909754a26689143a73922e3171a8b48295f7419",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/assets/model-w02/odd-wizard.glb": "a71b5331d07600b36d98daad3936590675d8f35920eef14069713449fef85077",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+  },
+  "sourceScope": "Original8W02referenced runtime files only; ignores new unreferenced candidate assets.",
+  "allBrowsersClosed": true,
+  "original8RuntimeUnchanged": true
+}

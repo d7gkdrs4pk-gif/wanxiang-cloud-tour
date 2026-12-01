@@ -1,0 +1,83 @@
+{
+  "status": "passed-with-corrected-helper",
+  "sourceCommit": "533b8049536e6bb424dccbb9533cb84a13f658b1",
+  "scope": "37unchanged-source localcases passed in original38 sweep; only helper-failed twofinger case rerun and passed after correcting nativeCDPpartial touchEnd. Original failed report retained verbatim. No app source changes or hidden retests.",
+  "originalSweep": {
+    "path": "local/input-test.json",
+    "SHA256": "8a4a11530ecc3fcbd7b6a45109c435ddaeb071b2620d2a4c27e4953f20248a68",
+    "rawStatus": "failed",
+    "caseCount": 38,
+    "passedCases": 37,
+    "failedCase": {
+      "scenario": "portrait",
+      "case": "two-finger-cast",
+      "failure": ""
+    }
+  },
+  "correctedSingleCase": {
+    "path": "local-twofinger-corrected/input-test.json",
+    "SHA256": "f63d58e74b5459a83ded400070b24392e827554821276cffccd168064e3cbc62",
+    "status": "passed"
+  },
+  "helperCorrection": {
+    "old": "Deleted right finger then sent remaining left point as touchEnd, which actually ended left touch.",
+    "corrected": "Send the ENDED right point as touchEnd; observed touchend changed=[2],touches=[1],pointerup3 then laterpointerup2.",
+    "appWasNotChanged": true,
+    "beforeHelperSHA256": "5942fa57cbf16c654d7ee4674ef3618437981b1d029cb4f09209b64c1457a011",
+    "correctedHelperSHA256": "001cb12efe561bb49cbe7b223c50ca26519f466641a9db838844a9a19f5154ec"
+  },
+  "all38LocalCasesCovered": true,
+  "allBrowsersClosed": true,
+  "sourceFrozen": true,
+  "forest45Unchanged": true,
+  "runtimeResponseChecks": [
+    {
+      "path": "wizard-lab/index.html",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/style.css",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/main.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/assets/model-w02/odd-wizard.glb",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "loaded": true,
+      "allCapturedResponsesMatch": true
+    }
+  ],
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "FPSMeasured": false
+}

@@ -1,0 +1,141 @@
+{
+  "sourceCommit": "533b8049536e6bb424dccbb9533cb84a13f658b1",
+  "scope": "Lossless originalJSON packaging plus composite summary. Preserves failedfirst37/38 and corrected nativepartial-release singleton separately; originalfailedstatusnotrewritten. No app source modifications byQA. No browserprofile/NSS/cookies/CA included.",
+  "createdUTC": "2026-12-01T08:13:36.540850+00:00",
+  "allBrowsersClosed": true,
+  "copyRecords": [
+    {
+      "sourceRelativeToQA": "public/summary.json",
+      "packaged": "public-test.json",
+      "bytes": 16744,
+      "SHA256": "0cf94167f96eac90e625fde7e4f1e169f4130f367daf2c5ec28bfde3b5ff73dd",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "composite-local-validation.json",
+      "packaged": "composite-local-validation.json",
+      "bytes": 2758,
+      "SHA256": "31530e9da48c4a858e184d7237c57d73c4da0f08afc8a045fcad4610bebc071d",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "baseline/w02-runtime-manifest.json",
+      "packaged": "baseline-w02-runtime-manifest.json",
+      "bytes": 1967,
+      "SHA256": "ec90c0743c921da5c995a079bf6db9db3ba0cfe5084813495760b9b04cc2ae9d",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "public/portrait-layout.png",
+      "packaged": "screens/public-portrait.png",
+      "bytes": 104819,
+      "SHA256": "c5d5a3b55edc2e3cdfb8bf6b9f9a44bb6ae97b1bbfbc55984501fd80aef83a75",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "local/portrait-layout.png",
+      "packaged": "screens/local-portrait.png",
+      "bytes": 104774,
+      "SHA256": "041bdd8b13b7410f5e64830dcac498ded3038c05e674bf0e3e1b3124357df606",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "local/short-layout.png",
+      "packaged": "screens/local-short.png",
+      "bytes": 86766,
+      "SHA256": "3459b6d4d8fc7d5d89da8e61f73151b87d89ae5b2cef1e2534a0f72b966c882a",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "local/safe34-css-simulation-layout.png",
+      "packaged": "screens/local-safe34.png",
+      "bytes": 106764,
+      "SHA256": "61d03720411c2c273d738c6950e45eabf0f755dc4aa34574df63b258ebfaa34a",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToRepo": "wizard-lab/runtime-manifest.json",
+      "packaged": "frozen-runtime-manifest.json",
+      "bytes": 2559,
+      "SHA256": "914b4c989c68ea6896effed9b79a466bf03218dee80e88bf1359d358df3ad9a6",
+      "byteExact": true
+    }
+  ],
+  "compressedRecords": [
+    {
+      "sourceRelativeToQA": "public/input-test.json",
+      "packaged": "native-input-test.json.gz",
+      "originalBytes": 176819,
+      "compressedBytes": 14894,
+      "decompressedBytes": 176819,
+      "originalSHA256": "22ba9854f7e22e72dd2da142fd7c5d2f7ed8396ca892538866ea3f0abb0d8779",
+      "compressedSHA256": "37baaba3640cf7039c7c15340a2bb79e03377e013500b14c1e3a70fad80b3dee",
+      "decompressedSHA256": "22ba9854f7e22e72dd2da142fd7c5d2f7ed8396ca892538866ea3f0abb0d8779",
+      "lossless": true,
+      "gzipMtime": 0
+    },
+    {
+      "sourceRelativeToQA": "composite-local-validation.json",
+      "packaged": "composite-local-validation.json.gz",
+      "originalBytes": 2758,
+      "compressedBytes": 1042,
+      "decompressedBytes": 2758,
+      "originalSHA256": "31530e9da48c4a858e184d7237c57d73c4da0f08afc8a045fcad4610bebc071d",
+      "compressedSHA256": "f36ea0b475c2866762aa6db84b7918970dfba5c06df72b2b36e24e7c7531bdcb",
+      "decompressedSHA256": "31530e9da48c4a858e184d7237c57d73c4da0f08afc8a045fcad4610bebc071d",
+      "lossless": true,
+      "gzipMtime": 0
+    },
+    {
+      "sourceRelativeToQA": "local/input-test.json",
+      "packaged": "diagnostics/local-first-session.json.gz",
+      "originalBytes": 505953,
+      "compressedBytes": 36309,
+      "decompressedBytes": 505953,
+      "originalSHA256": "8a4a11530ecc3fcbd7b6a45109c435ddaeb071b2620d2a4c27e4953f20248a68",
+      "compressedSHA256": "febcc7a01ac1a2cfffe4961e84b03e9edcbc3af953b2bf6321160124ba6071ad",
+      "decompressedSHA256": "8a4a11530ecc3fcbd7b6a45109c435ddaeb071b2620d2a4c27e4953f20248a68",
+      "lossless": true,
+      "gzipMtime": 0
+    },
+    {
+      "sourceRelativeToQA": "local-twofinger-corrected/input-test.json",
+      "packaged": "diagnostics/twofinger-corrected-session.json.gz",
+      "originalBytes": 18658,
+      "compressedBytes": 4248,
+      "decompressedBytes": 18658,
+      "originalSHA256": "f63d58e74b5459a83ded400070b24392e827554821276cffccd168064e3cbc62",
+      "compressedSHA256": "8102e850c175ef1191129fc5bcc8c9092746edef5f1a1d96874e21cc19dbd0d0",
+      "decompressedSHA256": "f63d58e74b5459a83ded400070b24392e827554821276cffccd168064e3cbc62",
+      "lossless": true,
+      "gzipMtime": 0
+    },
+    {
+      "sourceRelativeToQA": "baseline/offset-down.json",
+      "packaged": "baseline-offset-down.json.gz",
+      "originalBytes": 3401,
+      "compressedBytes": 1339,
+      "decompressedBytes": 3401,
+      "originalSHA256": "a13ae3d06541b1c8126a167ee2868615ab664c5283873af1f21303b80f848c43",
+      "compressedSHA256": "76cc25faa0ebca429b217e31a5ba6494441e8c94ab8a840493a9af9344257f9f",
+      "decompressedSHA256": "a13ae3d06541b1c8126a167ee2868615ab664c5283873af1f21303b80f848c43",
+      "lossless": true,
+      "gzipMtime": 0
+    },
+    {
+      "sourceRelativeToQA": "baseline/eight-directions.json",
+      "packaged": "baseline-eight-directions.json.gz",
+      "originalBytes": 9074,
+      "compressedBytes": 1464,
+      "decompressedBytes": 9074,
+      "originalSHA256": "89d055f6b8687222a74b446779182d115c14b628384cbe6b57332642b7bddec7",
+      "compressedSHA256": "3e7f90b1d86faf3e57cece9ab37556fcbc4189ee1a22e1815b663eddde161feb",
+      "decompressedSHA256": "89d055f6b8687222a74b446779182d115c14b628384cbe6b57332642b7bddec7",
+      "lossless": true,
+      "gzipMtime": 0
+    }
+  ],
+  "FPSMeasured": false,
+  "physicalIPhone": false,
+  "physicalWeChat": false
+}
