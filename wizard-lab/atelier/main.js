@@ -6,11 +6,11 @@ import {WizardBattle} from './simulation.js?v=w05';
 import {BATTLE_RULES,BATTLE_OBSTACLES} from './rules.js?v=w05';
 import {SPELLS,SPELL_LIST,compileSpellChain} from './spells.js?v=w05';
 import {createGarden} from './garden.js?v=w05';
-import {createCombatRenderer} from './combat-renderer.js?v=w05';
+import {createCombatRenderer} from './combat-renderer.js?v=w051';
 import {createBattleAudio} from './audio.js?v=w05';
 import {createHeroBook} from './hero-book.js?v=w05';
 import {RIGHT,DOWN,VIEW_HEIGHT,MIN_VIEW_WIDTH,toWorld,createBattleCamera,followBattleCamera} from './world.js?v=w05';
-const VERSION='怪诞小法师 · 万色魔法园 W.05',$=id=>document.getElementById(id),canvas=$('scene'),errors=[],frames=[];
+const VERSION='怪诞小法师 · 万色魔法园 W.05.1',$=id=>document.getElementById(id),canvas=$('scene'),errors=[],frames=[];
 const input={x:0,y:0,active:false},keys=new Set(),audio=createBattleAudio();
 const state={ready:false,started:false,paused:false,composing:false,returnToPause:false,softwareRendering:false,runId:0,visualTime:0,lastNow:0,renderFrameCounter:0,viewHeight:VIEW_HEIGHT,heading:Math.atan2(DOWN.x,DOWN.z),lastPhase:'start',inputLockUntil:0,resultReadyAt:0,sound:true};
 let renderer,scene,camera,cameraTarget,actor,model,animator,garden,combat,book,run,lastMotion,modelInfo,sun;
@@ -38,7 +38,7 @@ function setPaused(v){if(!state.started||run?.phase!=='play'||state.composing)re
 function newRun(edit=false){
  clearInput();state.runId++;state.started=true;state.paused=false;state.composing=false;state.visualTime=0;state.lastPhase='new';renderedEventId=animatedEventId=0;hurtStart=-99;noticeUntil=calloutUntil=0;
  run=new WizardBattle({seed:0x573035a1,obstacles:BATTLE_OBSTACLES});if(run.setSpellChain)run.setSpellChain(rememberedChain);audio.reset(state.runId);combat.reset();
- toWorld(run.player.x,run.player.y,-.01116,actor.position);state.heading=Math.atan2(DOWN.x,DOWN.z);actor.rotation.y=state.heading;actor.updateMatrixWorld(true);animator.reset();lastMotion=animator.update(0,{moving:false,speed:0,heading:state.heading});followBattleCamera(camera,cameraTarget,run.player,0,true);state.lastNow=performance.now();state.inputLockUntil=performance.now()+160;gateMenus();notice('法术会自动施放。点右下「编排」，试试把法术接起来。',4.5);if(edit)openWorkshop();
+ toWorld(run.player.x,run.player.y,-.01116,actor.position);state.heading=Math.atan2(DOWN.x,DOWN.z);actor.rotation.y=state.heading;actor.updateMatrixWorld(true);animator.reset();lastMotion=animator.update(0,{moving:false,speed:0,heading:state.heading});followBattleCamera(camera,cameraTarget,run.player,0,true);state.lastNow=performance.now();state.inputLockUntil=performance.now()+160;gateMenus();notice('法术会自动施放。点右下「魔法组合」，试试把法术接起来。',4.5);if(edit)openWorkshop();
 }
 const icons={ice:'<path d="M30 4 38 25 34 36 28 36 24 25Z" fill="currentColor" stroke="#eaffff" stroke-width="2"/><path d="M17 36 43 36 39 42 34 40 34 52 28 52 28 40 21 42Z" fill="#b29be4" stroke="#655082"/><path d="M30 9 30 32" stroke="white" stroke-width="2"/>',fire:'<path d="M34 4C39 19 51 22 49 36 48 54 16 56 14 37 12 25 24 22 25 11 28 20 33 24 34 4Z" fill="currentColor"/><path d="M32 28C39 37 42 39 36 46 24 52 21 40 32 28Z" fill="#ffe695"/>',lightning:'<path d="M38 3 13 34 29 34 22 56 50 23 34 23Z" fill="currentColor" stroke="#fff8c6" stroke-width="2"/>',wind:'<path d="M8 27C3 9 49 5 51 23 53 38 17 41 13 30 8 17 47 16 47 32 47 44 27 52 22 48" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M12 48C21 55 37 56 43 47" fill="none" stroke="#a7f7d5" stroke-width="3"/>',mirror:'<path d="M31 3 51 25 31 57 11 25Z" fill="currentColor" stroke="#ffe7ff" stroke-width="2"/><path d="M31 4 23 25 31 56 39 25Z" fill="#ffe8ff" opacity=".65"/><path d="M13 25 49 25" stroke="white" stroke-width="2"/>'};
 function tile(id){const s=SPELLS[id];return `<span class="spell-tile" style="--spell-color:${s.primaryColor};--spell-wash:${s.primaryColor}30" data-spell="${id}"><svg viewBox="0 0 64 64" aria-hidden="true">${icons[id]}</svg><span>${s.name}</span></span>`;}

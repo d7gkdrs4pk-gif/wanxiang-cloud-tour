@@ -1,0 +1,113 @@
+{
+  "version": "W.05",
+  "entry": "wizard-lab/spell-garden.html?v=w05",
+  "scope": "Five owned spells, free repeatable1-3node automatic composition, large colorful explorable garden with fixed-angle following camera.",
+  "runtimeFiles": [
+    {
+      "path": "wizard-lab/spell-garden.html",
+      "bytes": 5592,
+      "SHA256": "5efa33a43779ca7ba76562394ad2697267eb782bfb11da9fd5b0011d679c09db"
+    },
+    {
+      "path": "wizard-lab/atelier/main.js",
+      "bytes": 22292,
+      "SHA256": "002f742d2c291e561164ce24e0a76a1d542e6106fd87cfbc49d72378ec3cf33e"
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "bytes": 15254,
+      "SHA256": "3a00450db850214e95284bec342bb16a428038c20b6716205881d0def73c9e4b"
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604"
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "bytes": 6413,
+      "SHA256": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed"
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0"
+    },
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "bytes": 33742,
+      "SHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c"
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae"
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b"
+    },
+    {
+      "path": "wizard-lab/atelier/combat-renderer.js",
+      "bytes": 49231,
+      "SHA256": "5b7a72887cf5a5569e606377314c3b860c232656ab0fe153a06f36aea5155336"
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "bytes": 20751,
+      "SHA256": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63"
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa"
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "bytes": 361348,
+      "SHA256": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d"
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "bytes": 21702,
+      "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b"
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "bytes": 3823,
+      "SHA256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4"
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "bytes": 1314681,
+      "SHA256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "bytes": 110273,
+      "SHA256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "bytes": 31768,
+      "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    }
+  ],
+  "qualityProfiles": {
+    "software": "DPR0.75/MSAA4/baked contact AO and shadows",
+    "hardware": "DPR<=2/MSAA/dynamic shadow pass",
+    "effects": "16 fixed instance pools, actual simulation blades/projectiles/areas; saturated FX without bloom"
+  },
+  "map": {
+    "bounds": {
+      "minX": -18,
+      "maxX": 18,
+      "minY": -24,
+      "maxY": 24
+    },
+    "followsPlayer": true,
+    "viewHeight": 31,
+    "minViewWidth": 14.5
+  }
+}

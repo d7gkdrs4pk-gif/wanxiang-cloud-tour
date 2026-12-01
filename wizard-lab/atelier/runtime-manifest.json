@@ -1,22 +1,22 @@
 {
-  "version": "W.05",
-  "entry": "wizard-lab/spell-garden.html?v=w05",
-  "scope": "Five owned spells, free repeatable1-3node automatic composition, large colorful explorable garden with fixed-angle following camera.",
+  "version": "W.05.1",
+  "entry": "wizard-lab/spell-garden.html?v=w051",
+  "scope": "Reference-inspired irregular branching lightning and Magic Combination button rename; gameplay and world preserved.",
   "runtimeFiles": [
     {
       "path": "wizard-lab/spell-garden.html",
-      "bytes": 5592,
-      "SHA256": "5efa33a43779ca7ba76562394ad2697267eb782bfb11da9fd5b0011d679c09db"
+      "bytes": 5610,
+      "SHA256": "102d2f51a6690b87f86fe77fb8fcf5efdd13cb6f5d03083085ecc7f4ef0ff1b9"
     },
     {
       "path": "wizard-lab/atelier/main.js",
-      "bytes": 22292,
-      "SHA256": "002f742d2c291e561164ce24e0a76a1d542e6106fd87cfbc49d72378ec3cf33e"
+      "bytes": 22301,
+      "SHA256": "be469cbc5fdd8b5c73bb8c2d2918144726935b47a90f17902893f12ebc8c9702"
     },
     {
       "path": "wizard-lab/atelier/style.css",
-      "bytes": 15254,
-      "SHA256": "3a00450db850214e95284bec342bb16a428038c20b6716205881d0def73c9e4b"
+      "bytes": 15489,
+      "SHA256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07"
     },
     {
       "path": "wizard-lab/atelier/world.js",
@@ -50,8 +50,8 @@
     },
     {
       "path": "wizard-lab/atelier/combat-renderer.js",
-      "bytes": 49231,
-      "SHA256": "5b7a72887cf5a5569e606377314c3b860c232656ab0fe153a06f36aea5155336"
+      "bytes": 59009,
+      "SHA256": "19fe27cedd73c354cbe00514537bc6771feb89f69953ac4f9b157366b14f3404"
     },
     {
       "path": "wizard-lab/atelier/audio.js",
@@ -97,7 +97,7 @@
   "qualityProfiles": {
     "software": "DPR0.75/MSAA4/baked contact AO and shadows",
     "hardware": "DPR<=2/MSAA/dynamic shadow pass",
-    "effects": "16 fixed instance pools, actual simulation blades/projectiles/areas; saturated FX without bloom"
+    "effects": "16 original fixed instance pools plus1 bounded dynamic electric ribbon batch (36,864 vertices), natural tapered trunks/secondary forks/ground crawls, no bloom"
   },
   "map": {
     "bounds": {

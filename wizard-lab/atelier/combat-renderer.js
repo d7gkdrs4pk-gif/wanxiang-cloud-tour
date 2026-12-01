@@ -14,18 +14,130 @@ const C = {
   lightning: '#c9f5fa', coral: '#ef927e', warm: '#ffdcab', mist: '#d8eef5'
 };
 const SPELL_COLORS=Object.freeze({ice:'#45caff',fire:'#ff6c24',lightning:'#7f43ff',wind:'#3bd5a5',mirror:'#f16fb8'});
-const VISUAL_BUDGET=Object.freeze({version:'W.05',maxPools:16,fxToneMapped:false,bloom:false,
-  chainTrailSeconds:.78,chainOuterWorldWidth:.24,chainCoreWorldWidth:.082,
+const VISUAL_BUDGET=Object.freeze({version:'W.05.1',maxPools:17,instancedPools:16,electricRibbonBatches:1,fxToneMapped:false,bloom:false,
+  chainTrailSeconds:.78,chainOuterWorldWidth:.48,chainCoreWorldWidth:.055,
   projectileTrailSeconds:.3,hitFlowerSeconds:.45,steamSeconds:.95,
   referenceViewHeight:31,referenceCSSHeight:844,
-  referenceCSSPixels:{chainOuter:6.53,chainCore:2.23,swordFullLength:39.2},
+  referenceCSSPixels:{chainGlow:13.07,chainCore:1.5,swordFullLength:39.2},
+  electricity:{vertices:36864,maxTriangles:12288,requests:256,nodeCount:'12–16 uneven points',jitterSeconds:.05,glow:'procedural ribbon edge gradient; no bloom'},
   sword:{fullLength:1.44,geometry:'closed diamond cross-section, ridge, pointed blade, gold guard, purple grip and pommel',pools:2},
   tornado:{worldHeight:3.75,iceSwordFullLength:1.13,damageRadius:'snapshot area.r unchanged'},
   shapes:['sword','fireball','chain','tornado','mirror-bolts'],physicalCopies:'snapshot IDs only',
   steamDamageRadius:'event.r, fixed circle',steamCosmeticRadiusMultiplier:1.25});
 const COVERAGE_KEYS=['autoGather','manualGather','muzzle','projectileHeads','projectileTrailSegments',
   'iceFlowers','chainLinks','chainBranches','steamBursts','steamRings','steamPuffs','spawnRings','haloInstances',
-  'swordProjectiles','swordOrbitBlades','tornadoSwords','windupSwords','swordFittings','fireballProjectiles','fireOrbitBodies','tornadoAreas','windRibbons','mirrorProjectiles','mirrorOrbitBodies','lightningOrbitBodies','mirrorEchoes','orbitAreas','areaPulses','fireBursts'];
+  'swordProjectiles','swordOrbitBlades','tornadoSwords','windupSwords','swordFittings','fireballProjectiles','fireOrbitBodies','tornadoAreas','windRibbons','mirrorProjectiles','mirrorOrbitBodies','lightningOrbitBodies','mirrorEchoes','orbitAreas','areaPulses','fireBursts','electricMainArcs','electricAmbientArcs','electricBranches','electricSecondaryBranches','electricGroundCrawls','electricImpactNodes'];
+
+// One bounded, non-instanced ribbon draw contains every electrical filament.
+// Alpha is interpolated across the strip, providing soft optical glow without
+// a post-processing pass or additive washing-out of the bright garden floor.
+function createElectricRibbonBatch(group,cameraNormal,right,front){
+  const capacity=36864,requestCapacity=256,positions=new Float32Array(capacity*3),colors=new Float32Array(capacity*3),alphas=new Float32Array(capacity),edges=new Float32Array(capacity);
+  const geometry=new THREE.BufferGeometry();
+  for(const[name,array,size]of[['position',positions,3],['color',colors,3],['electricAlpha',alphas,1],['electricEdge',edges,1]])geometry.setAttribute(name,new THREE.BufferAttribute(array,size).setUsage(THREE.DynamicDrawUsage));
+  const material=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,depthTest:true,side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false});
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader='attribute float electricAlpha; attribute float electricEdge; varying float vElectricAlpha; varying float vElectricEdge;\n'+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvElectricAlpha=electricAlpha;vElectricEdge=electricEdge;');
+    shader.fragmentShader='varying float vElectricAlpha; varying float vElectricEdge;\n'+shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a*=vElectricAlpha*(1.0-smoothstep(0.42,1.0,abs(vElectricEdge)));');
+  };
+  material.customProgramCacheKey=()=> 'w051-electric-ribbon-soft-edges';
+  const mesh=new THREE.Mesh(geometry,material);mesh.name='W051-electric-fractal-ribbon';mesh.frustumCulled=false;mesh.renderOrder=10;mesh.visible=false;geometry.setDrawRange(0,0);group.add(mesh);
+  const requests=Array.from({length:requestCapacity},()=>({ax:0,ay:0,az:0,bx:0,by:0,bz:0,gx:0,gy:0,gz:0,seed:0,age:0,alpha:0,fire:false,ambient:false}));
+  const nodes=new Float64Array(51),sideVectors=new Float64Array(51),widths=new Float64Array(17),savedNodes=new Float64Array(51);
+  const A=new THREE.Vector3(),B=new THREE.Vector3(),tangent=new THREE.Vector3(),side=new THREE.Vector3(),perp=new THREE.Vector3(),tint=new THREE.Color();
+  const blue={glow:new THREE.Color('#0865f5'),mid:new THREE.Color('#2abfff'),core:new THREE.Color('#efffff')};
+  const gold={glow:new THREE.Color('#f97b1c'),mid:new THREE.Color('#ffcc4d'),core:new THREE.Color('#ffffe9')};
+  let count=0,n=0,frameDrops=0,totalDrops=0,peakVertices=0;
+  let counters={main:0,ambient:0,branches:0,secondary:0,ground:0};
+  const noise=(seed,i,tick=0)=>{let v=Math.imul((seed|0)^Math.imul(i+11,374761393)^Math.imul(tick+1,668265263),1274126177);v^=v>>>13;v=Math.imul(v,2246822519);return((v^(v>>>16))>>>0)/4294967295;};
+  function queue(a,b,{seed=0,age=0,alpha=1,fire=false,ambient=false,ground=null}={}){
+    if(count>=requestCapacity){frameDrops++;return;}
+    const r=requests[count++];r.ax=a.x;r.ay=a.y;r.az=a.z;r.bx=b.x;r.by=b.y;r.bz=b.z;r.seed=seed;r.age=age;r.alpha=alpha;r.fire=fire;r.ambient=ambient;
+    r.gx=ground?.x??b.x;r.gy=ground?.y??.045;r.gz=ground?.z??b.z;
+  }
+  function vertex(x,y,z,c,alpha,edge){const i=n++;positions[i*3]=x;positions[i*3+1]=y;positions[i*3+2]=z;colors[i*3]=c.r;colors[i*3+1]=c.g;colors[i*3+2]=c.b;alphas[i]=alpha;edges[i]=edge;}
+  function strip(points,N,width,c,alpha){
+    const needed=(N-1)*6;if(n+needed>capacity){frameDrops++;return false;}
+    for(let i=0;i<N;i++){
+      const lo=Math.max(0,i-1)*3,hi=Math.min(N-1,i+1)*3;
+      tangent.set(points[hi]-points[lo],points[hi+1]-points[lo+1],points[hi+2]-points[lo+2]);
+      side.crossVectors(cameraNormal,tangent);if(side.lengthSq()<1e-8)side.copy(right);else side.normalize();
+      side.multiplyScalar(width*widths[i]*.5);sideVectors[i*3]=side.x;sideVectors[i*3+1]=side.y;sideVectors[i*3+2]=side.z;
+    }
+    for(let i=0;i<N-1;i++){
+      const a=i*3,b=(i+1)*3;
+      for(let j=0;j<6;j++){const index=j===0||j===1||j===3?a:b,edge=j===0||j===3||j===5?-1:1;vertex(points[index]+sideVectors[index]*edge,points[index+1]+sideVectors[index+1]*edge,points[index+2]+sideVectors[index+2]*edge,c,alpha,edge);}
+    }
+    return true;
+  }
+  function path(r,N,seed,ax=r.ax,ay=r.ay,az=r.az,bx=r.bx,by=r.by,bz=r.bz,spread=1,arch=.35){
+    const tick=Math.floor(r.age/.05),dx=bx-ax,dy=by-ay,dz=bz-az,length=Math.hypot(dx,dy,dz);
+    tangent.set(dx,dy,dz);perp.crossVectors(cameraNormal,tangent);if(perp.lengthSq()<1e-8)perp.copy(right);else perp.normalize();
+    for(let i=0;i<N;i++){
+      const u=i===0?0:i===N-1?1:(i+(noise(seed,i,0)-.5)*.65)/(N-1),envelope=Math.sin(u*Math.PI);
+      const jitter=(noise(seed,i,tick)*2-1)*Math.min(.3,length*.15)*spread*envelope;
+      const micro=(noise(seed+731,i,tick)*2-1)*.14*spread*envelope;
+      const yJitter=(noise(seed+193,i,tick)*2-1)*.13*spread*envelope;
+      nodes[i*3]=ax+dx*u+perp.x*jitter+front.x*micro;
+      nodes[i*3+1]=ay+dy*u+perp.y*jitter+envelope*arch+yJitter;
+      nodes[i*3+2]=az+dz*u+perp.z*jitter+front.z*micro;
+      widths[i]=(i===0||i===N-1)?.6:.64+noise(seed+51,i,tick)*.74;
+    }
+  }
+  function main(r){
+    const N=r.ambient?9:12+Math.floor(noise(r.seed,71)*5),palette=r.fire?gold:blue;
+    const pulse=.72+.28*Math.exp(-((r.age/.045)**2))+.28*Math.exp(-(((r.age-.19)/.045)**2))+.12*Math.exp(-(((r.age-.37)/.05)**2));
+    const alpha=r.alpha*(r.ambient?1:1-smooth((r.age-.49)/.29));if(alpha<.01)return;
+    path(r,N,r.seed,undefined,undefined,undefined,undefined,undefined,undefined,r.ambient?.72:1,r.ambient?.08:.36);
+    const width=r.ambient?.63:1;
+    // Reserve the entire three-layer trunk together. Decorations cannot leave
+    // a white core or a valid hit's main filament partially missing.
+    if(n+(N-1)*18>capacity){frameDrops++;return;}
+    strip(nodes,N,.48*width,palette.glow,alpha*.3);
+    strip(nodes,N,.17*width,palette.mid,alpha*.91);
+    strip(nodes,N,.055*width,palette.core,alpha*Math.min(1,pulse));
+    if(r.ambient)counters.ambient++;else counters.main++;
+  }
+  function decorations(r){
+    if(r.ambient||r.age>.4)return;
+    const palette=r.fire?gold:blue,alpha=r.alpha*(1-smooth(r.age/.4));
+    const N=12+Math.floor(noise(r.seed,71)*5);path(r,N,r.seed);savedNodes.set(nodes);
+    for(let j=0;j<3;j++){
+      const idx=Math.min(N-2,2+j*Math.floor((N-4)/3)),i=idx*3,sign=j%2?-1:1;
+      const length=.38+noise(r.seed,j+91)*.5;
+      const ax=savedNodes[i],ay=savedNodes[i+1],az=savedNodes[i+2];
+      const bx=ax+right.x*sign*length+front.x*.17,by=ay+.16+noise(r.seed,j+122)*.27,bz=az+right.z*sign*length+front.z*.17;
+      path(r,6,r.seed+j*283,ax,ay,az,bx,by,bz,.72,.04);
+      if(n+60>capacity){frameDrops++;break;}strip(nodes,6,.092,palette.mid,alpha*.83);strip(nodes,6,.026,palette.core,alpha*.92);counters.branches++;
+      const sx=nodes[9],sy=nodes[10],sz=nodes[11];
+      path(r,4,r.seed+j*651+42,sx,sy,sz,sx+right.x*sign*.28,sy-.24,sz+right.z*sign*.28,.65,.02);
+      if(n+36<=capacity){strip(nodes,4,.054,palette.mid,alpha*.65);strip(nodes,4,.018,palette.core,alpha*.7);counters.secondary++;}else frameDrops++;
+    }
+    if(r.age>.28)return;
+    const groundAlpha=r.alpha*(1-smooth(r.age/.28));
+    for(let j=0;j<4;j++){
+      const angle=noise(r.seed,j+313)*TAU,reach=.45+noise(r.seed,j+417)*.48;
+      const bx=r.gx+(right.x*Math.cos(angle)+front.x*Math.sin(angle))*reach,bz=r.gz+(right.z*Math.cos(angle)+front.z*Math.sin(angle))*reach;
+      path(r,6,r.seed+j*151+974,r.gx,r.gy,r.gz,bx,r.gy+.012,bz,.5,0);
+      // Keep all ground crawls just above the ground, never underground.
+      for(let i=0;i<6;i++)nodes[i*3+1]=r.gy+.005+(i%2)*.012;
+      if(n+60>capacity){frameDrops++;break;}strip(nodes,6,.085,palette.mid,groundAlpha*.85);strip(nodes,6,.025,palette.core,groundAlpha*.94);counters.ground++;
+    }
+  }
+  function clear(){count=n=frameDrops=0;counters={main:0,ambient:0,branches:0,secondary:0,ground:0};geometry.setDrawRange(0,0);mesh.visible=false;}
+  function flush(){
+    for(let i=0;i<count;i++)if(!requests[i].ambient)main(requests[i]);
+    for(let i=0;i<count;i++)if(requests[i].ambient)main(requests[i]);
+    for(let i=0;i<count;i++)decorations(requests[i]);
+    geometry.setDrawRange(0,n);mesh.visible=n>0;if(n)for(const name of['position','color','electricAlpha','electricEdge']){const a=geometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
+    peakVertices=Math.max(peakVertices,n);totalDrops+=frameDrops;
+  }
+  function snapshot(){return{vertices:n,capacity,triangles:n/3,drawCalls:n?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,...counters};}
+  function reset(){clear();totalDrops=peakVertices=0;}
+  return{queue,flush,clear,snapshot,reset,dispose(){geometry.dispose();material.dispose();mesh.removeFromParent();}};
+}
 
 function swordBladeGeometry(){
   const p=[],c=[],cross=[[-.105,0],[0,.043],[.105,0],[0,-.043]];
@@ -113,15 +225,16 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   const floorQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,yaw,0,'YXZ'));
   const dummy=new THREE.Object3D(), color=new THREE.Color(), baseColor=new THREE.Color();
   const frozenColor=new THREE.Color('#79bfdf'), flashColor=new THREE.Color(C.cream);
-  const position=new THREE.Vector3(), aWorld=new THREE.Vector3(), bWorld=new THREE.Vector3();
+  const position=new THREE.Vector3(), aWorld=new THREE.Vector3(), bWorld=new THREE.Vector3(),electricGround=new THREE.Vector3();
   const liveStaffTip=new THREE.Vector3();let hasStaffTip=false;
   const v1=new THREE.Vector3(), v2=new THREE.Vector3(), q1=new THREE.Quaternion(), q2=new THREE.Quaternion();
   const weaponX=new THREE.Vector3(),weaponY=new THREE.Vector3(),weaponZ=new THREE.Vector3(),weaponMatrix=new THREE.Matrix4();
   const euler=new THREE.Euler(0,0,0,'YXZ'), cloudMap=softTexture(true), shadowMap=softTexture(false),spellMap=spellTexture();
   const pools=[], effects=[], history=new Map(), hurts=new Map(), launches=new Map(), seen=new Set();
-  let visualNow=0, runId=null, disposed=false, aliveMap=new Map(),lastMuzzle=-99,latestSpell=null;
+  const electricity=createElectricRibbonBatch(group,cameraNormal,right,front);
+  let visualNow=0, runId=null, disposed=false, aliveMap=new Map(),lastMuzzle=-99,latestSpell=null,latestConfigVersion=null;
   const coverage=Object.fromEntries(COVERAGE_KEYS.map(k=>[k,0])),peakCoverage={...coverage};
-  const stats={version:'W.05',softwareRendering,frames:0,eventCount:0,visibleEnemies:0,visibleModels:0,frozenEnemies:0,
+  const stats={version:'W.05.1',softwareRendering,frames:0,eventCount:0,visibleEnemies:0,visibleModels:0,frozenEnemies:0,
     activeEffects:0,drawCalls:0,triangles:0,peakDrawCalls:0,peakTriangles:0,poolOverflows:0,
     cosmeticBudgetDrops:0,cosmeticEventEvictions:0,lastActualHit:null,lastChainHit:null,lastSteam:null,lastEliteImpact:null,lastSpellHit:null,lastFireBurst:null};
 
@@ -360,6 +473,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         addFX(e.type,e,e.type==='freeze'?.5:.4);
         if(e.type==='spellHit')stats.lastSpellHit={id:e.id,enemyId:e.enemyId,projectileId:e.projectileId,areaId:e.areaId,bladeIndex:e.bladeIndex,carrier:carrierOf(e),time:e.time,hp:e.hp};
       }else if(e.type==='chainHit'){
+        if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
         let previous=null;
         for(let i=effects.length-1;i>=0;i--){
           const p=effects[i];
@@ -413,32 +527,19 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   function drawFX(f,age) {
     const e=f.event,k=clamp(age/f.duration);
     if(f.type==='chain'){
-      const lineBefore=lines.n;
       world(e.fromX??latestPlayer?.x??e.x,e.fromY??latestPlayer?.y??e.y,e.fromHeight||.98,aWorld);
       if((e.index||0)===0&&e.staffTip)aWorld.fromArray(e.staffTip);
       world(e.x,e.y,e.targetHeight||.98,bWorld);
-      const ax=aWorld.x,ay=aWorld.y,az=aWorld.z,bx=bWorld.x,by=bWorld.y,bz=bWorld.z;
-      const alpha=(.96-.35*k)*(1-smooth((k-.8)/.2));
-      const shell=(e.index||0)%2?'#5522d9':'#2f35db';
-      let px=ax,py=ay,pz=az;
-      for(let j=1;j<=6;j++){
-        const u=j/6,jitter=j===6?0:Math.sin((e.id||0)*3.7+j*5.1)*.19;
-        const x=ax+(bx-ax)*u+right.x*jitter,y=ay+(by-ay)*u+Math.sin(u*Math.PI)*.6+(j===6?0:j%2?.075:-.035),z=az+(bz-az)*u+right.z*jitter;
-        aWorld.set(px,py,pz);bWorld.set(x,y,z);
-        segment(aWorld,bWorld,.24,'#26218f',alpha*.96);
-        segment(aWorld,bWorld,.16,shell,alpha);
-        segment(aWorld,bWorld,.082,'#fff7ac',alpha*.98);
-        if((j===2||j===4)&&age<.3){
-          const side=j===2?-1:1;
-          aWorld.set(x,y,z);bWorld.set(x+(bx-ax)*.13+right.x*side*.43,y+.18,z+(bz-az)*.13+right.z*side*.43);
-          const branchAlpha=(1-age/.3)*.9;
-          const before=lines.n;segment(aWorld,bWorld,.1,shell,branchAlpha);segment(aWorld,bWorld,.035,'#fff7bb',branchAlpha);
-          if(lines.n>before)coverage.chainBranches++;
-        }
-        px=x;py=y;pz=z;
+      const fire=carrierOf(e)==='fire'||!!modsOf(e).fire;
+      world(e.x,e.y,.045,electricGround);
+      electricity.queue(aWorld,bWorld,{seed:e.id??e.sourceId??0,age,alpha:.96,fire,ground:electricGround});
+      if(age<.18){
+        const a=1-smooth(age/.18),glow=fire?'#ffaf35':'#2abfff',core=fire?'#fff8c7':'#efffff';
+        haloWorld(aWorld,.58,.58,glow,a*.72,.2);
+        haloWorld(bWorld,.9,.9,glow,a*.9,-.25);
+        haloWorld(bWorld,.37,.37,core,a*.98,.4);coverage.electricImpactNodes+=2;
       }
-      if(lines.n>lineBefore)coverage.chainLinks++;
-      if(age<.45){flower(e,age,.45,1.3);chipBurst(e,age,.45,hasIce(e)?7:5,hasIce(e)?C.iceWhite:'#fff07c',1.18);}
+      if(age<.36&&hasIce(e))chipBurst(e,age,.36,4,C.iceWhite,.9);
     }else if(f.type==='spellHit'){
       flower(e,age,f.duration,carrierOf(e)==='fire'?1.12:.98);
       chipBurst(e,age,f.duration,hasIce(e)?5:3,hasIce(e)?C.ice:primary(e),1);
@@ -592,7 +693,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     }
     if(mods.lightning&&carrier!=='lightning'){
       world(x-.22,y,h-.12,aWorld);world(x+.22,y,h+.21,bWorld);
-      segment(aWorld,bWorld,.07,'#8234ed',.9);segment(aWorld,bWorld,.025,'#fff39a',.95);
+      electricity.queue(aWorld,bWorld,{seed:(p.id||0)*37+5,age,alpha:.9,fire:carrier==='fire'||!!mods.fire,ambient:true});
     }
   }
   function areas(snapshot){
@@ -617,8 +718,8 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
             // A real lightning collider is an angular conductor, not an ice sword.
             put(orbs,aWorld.x,aWorld.y,aWorld.z,.15,.21,.15,'#6d27de',fade);
             world(b.x,b.y,h+.26,bWorld);needle(bWorld,up,.38,.1,'#ffe96f',fade);
-            world(b.x-dx*.28,b.y-dy*.28,h-.12,bWorld);segment(bWorld,aWorld,.12,'#8140f5',fade);
-            segment(bWorld,aWorld,.045,'#fff2a0',fade);
+            world(b.x-dx*.28,b.y-dy*.28,h-.12,bWorld);
+            electricity.queue(bWorld,aWorld,{seed:(a.id||0)*31+(b.index||0),age:a.age||0,alpha:fade,fire:!!mods.fire,ambient:true});
             coverage.lightningOrbitBodies++;
           }
           // Swept tail stays behind the actual blade, along its known orbit.
@@ -651,7 +752,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
           const angle=rot+j*TAU/3;
           world(a.x+Math.cos(angle)*r*.6,a.y+Math.sin(angle)*r*.6,worldHeight*(.1+j*.14),aWorld);
           world(a.x+Math.cos(angle+.4)*r*.85,a.y+Math.sin(angle+.4)*r*.85,worldHeight*(.48+j*.16),bWorld);
-          segment(aWorld,bWorld,.1,'#8d39ed',fade*.9);segment(aWorld,bWorld,.035,'#fff28c',fade);
+          electricity.queue(aWorld,bWorld,{seed:(a.id||0)*41+j,age:a.age||0,alpha:fade*.9,fire:carrier==='fire'||!!mods.fire,ambient:true});
         }
         if(carrier==='mirror'||mods.mirror)for(let j=0;j<3;j++){
           const angle=-rot+j*TAU/3;world(a.x+Math.cos(angle)*r*.85,a.y+Math.sin(angle)*r*.85,worldHeight*(.22+j*.27),aWorld);
@@ -662,7 +763,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   }
   function reset(nextRunId=null) {
     effects.length=0;history.clear();hurts.clear();launches.clear();seen.clear();runId=nextRunId;
-    hasStaffTip=false;lastMuzzle=-99;latestSpell=null;
+    hasStaffTip=false;lastMuzzle=-99;latestSpell=null;latestConfigVersion=null;electricity.reset();
     for(const p of pools){p.n=0;p.mesh.count=0;}
     stats.frames=stats.eventCount=stats.visibleEnemies=stats.visibleModels=stats.frozenEnemies=stats.activeEffects=0;
     stats.drawCalls=stats.triangles=stats.peakDrawCalls=stats.peakTriangles=stats.poolOverflows=0;
@@ -673,6 +774,11 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     if(disposed)return;
     if(options.runId!==undefined&&options.runId!==runId)reset(options.runId);
     latestSnapshotTime=snapshot.time??time??0;visualNow=snapshot.elapsedVisualTime??latestSnapshotTime;
+    if(snapshot.configVersion!==undefined&&snapshot.configVersion!==latestConfigVersion){
+      latestConfigVersion=snapshot.configVersion;
+      for(let i=effects.length-1;i>=0;i--)if(effects[i].type==='chain'&&effects[i].event.configVersion!==undefined&&effects[i].event.configVersion!==latestConfigVersion)effects.splice(i,1);
+    }
+    electricity.clear();
     hasStaffTip=!!options.staffTip;if(hasStaffTip)liveStaffTip.copy(options.staffTip);
     latestPlayer=snapshot.player;latestSpell=snapshot.spell||latestSpell;aliveMap.clear();for(const e of snapshot.enemies||[])aliveMap.set(e.id,e);
     for(const p of pools)p.n=0;stats.visibleEnemies=stats.visibleModels=stats.frozenEnemies=0;
@@ -693,6 +799,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       const f=effects[i],age=Math.max(0,visualNow-f.born);
       if(age>=f.duration){effects.splice(i,1);continue;}drawFX(f,age);
     }
+    electricity.flush();
     for(const e of snapshot.enemies||[]){
       const old=history.get(e.id)||{};Object.assign(old,e);history.set(e.id,old);
     }
@@ -701,13 +808,16 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     if(history.size>96)for(const id of history.keys()){if(!aliveMap.has(id))history.delete(id);if(history.size<=64)break;}
     stats.drawCalls=stats.triangles=0;
     for(const p of pools){p.mesh.count=p.n;if(p.n){p.mesh.instanceMatrix.needsUpdate=true;p.mesh.instanceColor.needsUpdate=true;if(p.faded)p.geometry.attributes.visualAlpha.needsUpdate=true;stats.drawCalls++;stats.triangles+=p.n*p.triangles;}}
+    const electric=electricity.snapshot();stats.drawCalls+=electric.drawCalls;stats.triangles+=electric.triangles;
+    coverage.chainLinks=coverage.electricMainArcs=electric.main;coverage.chainBranches=coverage.electricBranches=electric.branches;
+    coverage.electricAmbientArcs=electric.ambient;coverage.electricSecondaryBranches=electric.secondary;coverage.electricGroundCrawls=electric.ground;
     coverage.haloInstances=halos.n;for(const k of COVERAGE_KEYS)peakCoverage[k]=Math.max(peakCoverage[k],coverage[k]);
     stats.frames++;stats.activeEffects=effects.length;stats.peakDrawCalls=Math.max(stats.peakDrawCalls,stats.drawCalls);stats.peakTriangles=Math.max(stats.peakTriangles,stats.triangles);
   }
   function snapshot() {
     return {...stats,drawCalls:stats.drawCalls,triangles:Math.round(stats.triangles),
       visualBudget:{...VISUAL_BUDGET,referenceCSSPixels:{...VISUAL_BUDGET.referenceCSSPixels}},
-      visualCoverage:{...coverage},peakVisualCoverage:{...peakCoverage},
+      visualCoverage:{...coverage},peakVisualCoverage:{...peakCoverage},electricity:electricity.snapshot(),
       visualOpacity:Object.fromEntries(pools.filter(p=>p.faded).map(p=>{
         const a=p.geometry.attributes.visualAlpha.array;let min=1,max=0,sum=0;
         for(let i=0;i<p.n;i++){min=Math.min(min,a[i]);max=Math.max(max,a[i]);sum+=a[i];}
@@ -724,7 +834,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   function dispose() {
     if(disposed)return;disposed=true;group.removeFromParent();
     for(const p of pools){p.geometry.dispose();p.material.dispose();}
-    cloudMap.dispose();shadowMap.dispose();spellMap.dispose();reset();
+    electricity.dispose();cloudMap.dispose();shadowMap.dispose();spellMap.dispose();reset();
   }
   return {update,snapshot,reset,dispose};
 }
