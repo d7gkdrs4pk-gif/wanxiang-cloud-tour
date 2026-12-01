@@ -5,7 +5,7 @@
   "purpose": "Incremental geometric edge/silhouette polish of the accepted W01 weird wizard; same actual3D articulation and material identity. No post-render image editing.",
   "reference": "../model/odd-wizard.glb; user-approved extreme eccentric concept",
   "baseGLBSHA256": "b49abeccc3e164fa7d85fd50fdf9f54f404322d64881f333f44b85cbb66918a3",
-  "geometry": "Original project-authored Blender Python; shape-preserving cubic Bézier centreline samples and monotone radii on visible bent cloth/boots, parallel-transport cross-sections;96-segment thick brim with narrow rounded lip; denser skirt parametric surface and narrow edge bevel. Unrelated eyes/face/teeth/crystals not subdivided.",
+  "geometry": "Original project-authored Blender Python; shape-preserving cubic Bézier centreline samples and monotone radii on visible bent cloth/boots, parallel-transport cross-sections;96-segment thick brim with narrow rounded lip; 8x8 skirt parametric surface and narrow edge bevel.96 circumferential brim segments retained; radialbrim subdivisions reduced to6. Main curvedtubes24 radial sides/crown32; hookedhat/boots keep3 interpolation samples percontrol span. Straightlegs/tinyfingers/wand shaft retain original sampling. Unrelated eyes/face/teeth/crystals not subdivided.",
   "materials": "All16 glTF material definitions exactly matchW01 by name. No new texture downloads.",
   "authoringTool": "Blender4.3.2",
   "sourceScript": "build_wizard.py",
@@ -41,21 +41,21 @@
   ],
   "jointContractMatchesW01Exactly": true,
   "staffTipMatchesW01Exactly": true,
-  "triangles": 27492,
+  "triangles": 21956,
   "meshes": 18,
   "materialPrimitives": 33,
-  "bytes": 633244,
-  "SHA256": "af5235252e30c1f2f2b7c21e70db86404a92f24589dc56fc5f8f44895f7ad900",
+  "bytes": 515568,
+  "SHA256": "a71b5331d07600b36d98daad3936590675d8f35920eef14069713449fef85077",
   "bounds": {
     "min": [
-      -0.8187386673723872,
+      -0.8191490794412865,
       0.011160070339367334,
-      -0.45666162162811436
+      -0.4566767546520941
     ],
     "max": [
       0.6621600755193835,
       2.5283298144481243,
-      0.5585829536084217
+      0.5584740290994892
     ],
     "height": 2.517169744108757
   },
@@ -72,6 +72,12 @@
     ],
     "height": 2.511151346254395
   },
-  "diagnosticScope": "diagnostic-three-quarter.png is a Blender geometry shape check, not browser/iPhone/FPS proof. Viewed against W01: elbow/boot bends and hat hook visibly smoother, crooked silhouette retained.",
+  "diagnosticScope": "Optimized21956-triangle asset exported without a new offline render. Prior27492-triangle Blender diagnostic andGLB archived outside repository at/workspace/qa-wizard/model-w02-before-budget; not evidence of this optimized model. Actual browser visual/performance check belongs to root.",
+  "optimizationHistory": {
+    "previousTriangles": 27492,
+    "optimizedTriangles": 21956,
+    "previousGLBSHA256": "af5235252e30c1f2f2b7c21e70db86404a92f24589dc56fc5f8f44895f7ad900",
+    "scope": "Geometrybudget only; materials including doubleSided flags unchanged. No global decimation."
+  },
   "runtimeCaution": "KeepwizardRoot .93 rest scale, identity local rotations, root sole anchor and all22 exact existing joint/socket TRS. Existing motion.js may load unchanged."
 }

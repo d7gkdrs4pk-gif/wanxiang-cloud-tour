@@ -54,12 +54,12 @@ def shape_preserving_samples(pts,radii,steps):
  out.append(pts[-1]);rr.append(radii[-1]);return out,rr
 
 def tube(name,pts,radii,mat,node,sides=16,floor=None,ell=.95):
- fine=name in ['Lower tapered tunic','Upper coat continuous','Large upper sleeve','Oversized flared cuff','Slim right sleeve','Bare bent forearm','Long violet curl boot','Small saffron curl boot','Bent violet hat crown','Sharp crooked hat hook','Crooked wand shaft']
- steps=3 if fine else 2 if name.startswith(('Turned ankle cuff','Twig shin','Trouser upper','Left glove finger','Staff grasp digit')) else 1
+ fine=name in ['Lower tapered tunic','Upper coat continuous','Large upper sleeve','Oversized flared cuff','Slim right sleeve','Bare bent forearm','Long violet curl boot','Small saffron curl boot','Bent violet hat crown','Sharp crooked hat hook']
+ steps=3 if fine else 1
  if fine:
-  sides=max(sides,28)
-  if name=='Bent violet hat crown':sides=40
-  if name=='Sharp crooked hat hook':sides=32
+  sides=max(sides,24)
+  if name=='Bent violet hat crown':sides=32
+  if name=='Sharp crooked hat hook':sides=24
  if steps>1:pts,radii=shape_preserving_samples(pts,radii,steps)
  else:pts=[Vector(p)for p in pts]
  verts=[];faces=[];prevn=None
@@ -95,13 +95,13 @@ tube('Upper coat continuous',[(.02,0,1.17),(-.02,0,1.30),(-.035,0,1.43),(-.025,0
 # Irregular six-point coat skirts, curved panels with volume.
 for idx in range(3):
  a=idx*2*pi/3+.2;span=1.80;verts=[];faces=[]
- for k in range(10):
-  t=k/9;r=.15+.17*t;z=1.22-.36*t
-  for j in range(10):
-   u=j/9;ang=a+(u-.5)*span;zz=z-(.10+idx*.04)*sin(pi*u)**1.4*t
+ for k in range(8):
+  t=k/7;r=.15+.17*t;z=1.22-.36*t
+  for j in range(8):
+   u=j/7;ang=a+(u-.5)*span;zz=z-(.10+idx*.04)*sin(pi*u)**1.4*t
    verts.append((r*cos(ang),r*sin(ang),zz))
- for k in range(9):
-  for j in range(9):p=k*10+j;faces.append((p,p+1,p+11,p+10))
+ for k in range(7):
+  for j in range(7):p=k*8+j;faces.append((p,p+1,p+9,p+8))
  o=mesh('Asymmetric coat tail '+str(idx),verts,faces,plum,'spine');sol=o.modifiers.new('Cloth thickness','SOLIDIFY');sol.thickness=.018;bpy.context.view_layer.objects.active=o;bpy.ops.object.modifier_apply(modifier=sol.name)
  bev=o.modifiers.new('Soft cloth hem edge','BEVEL');bev.width=.004;bev.segments=2;bev.limit_method='ANGLE';bev.angle_limit=.65;bpy.ops.object.modifier_apply(modifier=bev.name)
 # Angular shoulder cape / collar flaps.
@@ -148,7 +148,7 @@ for i in range(7):
  x=-.172+i*.051;norm=(x+.005)/.21;z=1.612+.073*norm*norm+.018*norm
  bevelbox('Uneven ivory tooth '+str(i),(x,-.218+.035*norm*norm,z),(.039,.028,.061 if i%3==0 else .048),cream,'head',rotation=(0,0,(i-3)*.035),bev=.006)
 # Handcrafted thick wavy brim, closed solid cloth surface.
-verts=[];faces=[];N=96;R=12
+verts=[];faces=[];N=96;R=6
 for k in range(R):
  t=k/(R-1);r=.23+.42*t
  for j in range(N):
@@ -230,6 +230,7 @@ def area(name,p,power,size):
 area('Warm upper left',(-3,-4,6),560,4);area('Cool fill',(3,-2,4),170,3);area('Soft rim',(1,3,5),350,3)
 camd=bpy.data.cameras.new('Diagnostic camera');cam=bpy.data.objects.new('Diagnostic camera',camd);bpy.context.collection.objects.link(cam);cam.location=(3.4,-6.4,3.3);target=Vector((0,0,1.27));cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();camd.type='ORTHO';camd.ortho_scale=3.25;bpy.context.scene.camera=cam
 sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=48;sc.cycles.use_denoising=False;sc.render.resolution_x=900;sc.render.resolution_y=1000;sc.render.resolution_percentage=100;sc.view_settings.view_transform='AgX';sc.render.image_settings.file_format='PNG';sc.render.filepath=str(OUT/'diagnostic-three-quarter.png');sc.render.film_transparent=False
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'odd-wizard-source.blend'));bpy.ops.render.render(write_still=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'odd-wizard-source.blend'))
+if os.environ.get('WIZARD_RENDER_DIAGNOSTIC')=='1':bpy.ops.render.render(write_still=True)
 
 print('MODEL_DONE',len(parts),str(OUT/'odd-wizard.glb'))
