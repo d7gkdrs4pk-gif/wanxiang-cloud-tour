@@ -1,15 +1,16 @@
-import { LEVELS, normalizeLevelId, levelById } from './level-data.js?v=f3-1';
+import { LEVELS, normalizeLevelId, levelById } from './level-data.js?v=f3-2';
 import { createProgressStore } from './progress-store.js?v=f3-1';
 import { createRavineScene } from './ravine-scene.js?v=f3-1';
 import { RAVINE_PROPS, terrainLegal, routeDirection } from './ravine-map.js?v=f3-1';
-import { createRavineRenderer } from './ravine-render.js?v=f3-1';
-import { ForestRun } from './simulation.js?v=f3-1';
+import { createRavineRenderer } from './ravine-render.js?v=f3-2';
+import { ForestRun } from './simulation.js?v=f3-2';
 import { createJoystick } from './joystick.js?v=f1-1';
 import { createSkillVFX } from './skill-vfx.js?v=f2-5';
 import { createCombatRenderer } from './combat-render.js?v=f2-5';
 import { createCombatAudio } from './combat-audio.js?v=f2-5';
 import { createGuardianRenderer } from './guardian-render.js?v=f2-6';
 import { createGuardianAudio } from './guardian-audio.js?v=f2-6';
+import { createOgreAudio } from './ogre-audio.js?v=f3-2';
 import { createRelicRenderer } from './relic-render.js?v=f2-8';
 import { WEAPONS, weaponById } from './weapon-data.js?v=f2-9';
 import { createEquipmentStore } from './equipment-store.js?v=f3-1';
@@ -18,7 +19,7 @@ import { createGearRenderer } from './gear-render.js?v=f3-1';
 import { createWeaponRenderer } from './weapon-render.js?v=f2-10';
 
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
-const W=1536,VERSION='雾林试炼 F.3.1',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX(),combatRenderer=createCombatRenderer(),guardianRenderer=createGuardianRenderer(),relicRenderer=createRelicRenderer(),weaponRenderer=createWeaponRenderer(),gearRenderer=createGearRenderer(),equipmentStore=createEquipmentStore(),progressStore=createProgressStore(),ravineScene=createRavineScene(),ravineRenderer=createRavineRenderer();
+const W=1536,VERSION='雾林试炼 F.3.2',atlas={},keys=new Set(),input={x:0,y:0},skillVFX=createSkillVFX(),combatRenderer=createCombatRenderer(),guardianRenderer=createGuardianRenderer(),relicRenderer=createRelicRenderer(),weaponRenderer=createWeaponRenderer(),gearRenderer=createGearRenderer(),equipmentStore=createEquipmentStore(),progressStore=createProgressStore(),ravineScene=createRavineScene(),ravineRenderer=createRavineRenderer();
 let run,ready=false,paused=false,last=0,vw=390,vh=844,dpr=1,zoom=1,frame=0,shownPhase='',choiceKey='',previousHp=100,noticeUntil=0,lastSoundAt=0,heroBlocked=false,heroReveal=0,runId='',equipmentReturn='pause',equipmentTab='weapon',levelSelection='forest-1',levelReturn='pause',victorySynced=false;
 let seenRunLoot=new Set(),lootReceipts=new Map();
 // A pinned seed reproduces a report; normal retries vary waves and upgrades.
@@ -32,8 +33,8 @@ let levelId=lockedEntry?'forest-1':requestedLevel,relicTrial=guardianTrial&&entr
 function routeLabels(){
  const l=levelById(levelId),ravine=levelId==='ravine-2';document.title=l.title+(guardianTrial?' · 首领演练':' · 林砚');
  document.querySelector('#loading .eyebrow').textContent=guardianTrial?(ravine?'第二关演练 · 固定修行':'灵鹿试炼 · 固定修行'):(l.order===2?'第二关 · 约三分钟':'第一关 · 约三分钟');
- document.querySelector('#loading h2').textContent=guardianTrial?(ravine?'涧角灵鹿':'古木灵鹿'):l.title;
- $('trial-guide').textContent=guardianTrial?(ravine?'演练不计通关、不发流泉轻甲；越桥后迎战涧角':'七阶预设 · 通关此试炼可解锁第二关'):(ravine?'越过石桥、侧避水弹，击败涧角灵鹿':'拾取灵光，击破精英并迎战灵鹿');
+ document.querySelector('#loading h2').textContent=guardianTrial?l.rules.guardian.name:l.title;
+ $('trial-guide').textContent=guardianTrial?(ravine?'演练不计通关奖励 · 避重砸，趁露核反击':'七阶预设 · 通关此试炼可解锁第二关'):(ravine?'越过石桥 · 躲重砸、避推浪，趁破甲出剑':'拾取灵光，击破精英并迎战灵鹿');
  $('result-eyebrow').textContent=guardianTrial?(ravine?'第二关首领演练 · 不计通关':'灵鹿试炼 · 固定七阶'):(l.order===2?'第二关 · 山涧试炼':'第一关 · 雾林初试');
  $('restart').firstChild.textContent=guardianTrial?'再战首领':'再入此关';$('restart-pause').textContent='重新开始本关';
  for(const button of document.querySelectorAll('.mode-switch'))button.textContent=guardianTrial?'进入完整关卡':'首领演练';
@@ -99,7 +100,7 @@ function restart(options={}){
  if(!trial&&!progressStore.snapshot().unlocked.includes(wanted)){openLevels('pause','此关尚未解锁 · 先通关雾林或灵鹿试炼');return false;}
  levelId=wanted;guardianTrial=trial;if(Object.hasOwn(options,'relicChoice'))relicTrial=guardianTrial&&options.relicChoice===true;else if(!guardianTrial)relicTrial=false;
  if(!guardianTrial)progressStore.selectLevel(levelId);
- joyEnd();keys.clear();skillVFX.reset();combatRenderer.reset();combatAudio.reset();guardianRenderer.reset();guardianAudio.reset();relicRenderer.reset();weaponRenderer.reset();gearRenderer.reset();ravineRenderer.reset();ravineScene.reset?.();
+ joyEnd();keys.clear();skillVFX.reset();combatRenderer.reset();combatAudio.reset();guardianRenderer.reset();guardianAudio.reset();ogreAudio.reset();relicRenderer.reset();weaponRenderer.reset();gearRenderer.reset();ravineRenderer.reset();ravineScene.reset?.();
  runId=nextRunId();seenRunLoot=new Set();lootReceipts=new Map();victorySynced=false;heroReveal=0;heroBlocked=false;
  props=(levelId==='ravine-2'?RAVINE_PROPS:forestProps).map(p=>({...p,fade:1}));
  run=new ForestRun({seed:nextRunSeed(),levelId,mode:guardianTrial?'guardian-trial':'story',trialRelicChoice:relicTrial,weaponId:equipmentStore.snapshot().equipped,armorId:equipmentStore.snapshot().equippedArmor});
@@ -125,8 +126,10 @@ function captureAudioStream(){
 }
 const combatAudio=createCombatAudio({getContext:()=>audio,getOutput:audioOutput,isEnabled:()=>audioEnabled});
 const guardianAudio=createGuardianAudio({getContext:()=>audio,getOutput:audioOutput,isEnabled:()=>audioEnabled});
+const ogreAudio=createOgreAudio({getContext:()=>audio,getOutput:audioOutput,isEnabled:()=>audioEnabled});
 function consumeCombatAudio(){
- guardianAudio.observe(run.enemies.find(e=>e.type==='stag'&&e.hp>0&&e.variant!=='ravine'),run.time);
+ guardianAudio.observe(run.enemies.find(e=>e.type==='stag'&&e.hp>0&&!['ravine','ravine-ogre'].includes(e.variant)),run.time);
+ ogreAudio.observe(run.enemies.find(e=>e.type==='stag'&&e.hp>0&&e.variant==='ravine-ogre'),run.time);
  for(const e of run.effects)if(e.type==='slash'&&e.t>=.15&&!e.combatSounded){
   combatAudio.playSwing({...e,simTime:run.time});e.combatSounded=true;e.sounded=true;
  }
@@ -343,7 +346,7 @@ function drawMajorGuide(){
  const [x,y]=project(foe.x,foe.y),top=vh<550?88:138,bottom=vh-(vh<550?92:177);
  if(x>24&&x<vw-24&&y>top&&y<bottom)return;
  const px=Math.max(25,Math.min(vw-25,x)),py=Math.max(top,Math.min(bottom,y)),[hx,hy]=project(run.player.x,run.player.y),angle=Math.atan2(y-hy,x-hx);
- ctx.save();ctx.translate(px,py);ctx.fillStyle='#102d23dd';ctx.strokeStyle=foe.elite?'#d6b575':'#d0bf92';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.save();ctx.rotate(angle);ctx.fillStyle='#ebd7a2';ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-4,-4);ctx.lineTo(-2,0);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore();ctx.font='9px "Forest UI Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='top';ctx.lineWidth=3;ctx.strokeStyle='#102c24';const label=foe.elite?'精英':'灵鹿';ctx.strokeText(label,0,17);ctx.fillStyle='#e0d9b3';ctx.fillText(label,0,17);ctx.restore();
+ ctx.save();ctx.translate(px,py);ctx.fillStyle='#102d23dd';ctx.strokeStyle=foe.elite?'#d6b575':'#d0bf92';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.save();ctx.rotate(angle);ctx.fillStyle='#ebd7a2';ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-4,-4);ctx.lineTo(-2,0);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore();ctx.font='9px "Forest UI Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='top';ctx.lineWidth=3;ctx.strokeStyle='#102c24';const label=foe.elite?'精英':foe.variant==='ravine-ogre'?'河妖':'灵鹿';ctx.strokeText(label,0,17);ctx.fillStyle='#e0d9b3';ctx.fillText(label,0,17);ctx.restore();
 }
 
 function draw(now,dt){heroBlocked=false;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#314b34';ctx.fillRect(0,0,vw,vh);ctx.save();ctx.translate(vw/2-camera.x*zoom,vh*.53-camera.y*zoom);ctx.scale(zoom,zoom);if(levelId==='ravine-2')ravineScene.drawGround(ctx,run.time);else ctx.drawImage(ground,0,0,W,W);
@@ -371,5 +374,5 @@ function draw(now,dt){heroBlocked=false;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fi
  const g=ctx.createRadialGradient(vw*.5,vh*.5,Math.min(vw,vh)*.3,vw*.5,vh*.5,Math.max(vw,vh)*.65);g.addColorStop(0,'rgba(6,32,25,0)');g.addColorStop(1,'rgba(6,32,25,.17)');ctx.fillStyle=g;ctx.fillRect(0,0,vw,vh);drawMajorGuide();
 }
 function loop(now){requestAnimationFrame(loop);if(!ready||document.hidden){last=now;return;}const dt=Math.min(.15,Math.max(0,(now-last)/1000));last=now;try{if(!paused){const x=input.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0),y=input.y+(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);run.step(dt,{x,y});}syncWeaponLoot();syncVictory();const p=run.player;camera.x+=(p.x-camera.x)*(1-Math.exp(-dt*6));camera.y+=(p.y-camera.y)*(1-Math.exp(-dt*6));const halfX=vw/zoom/2,topY=vh*.53/zoom,bottomY=vh*.47/zoom;camera.x=halfX<W/2?Math.max(halfX,Math.min(W-halfX,camera.x)):W/2;camera.y=topY+bottomY<W?Math.max(topY,Math.min(W-bottomY,camera.y)):W/2;consumeCombatAudio();draw(now,dt);if(frame++%4===0)updateUI();telemetry.frames.push({time:performance.timeOrigin+now,runTime:run.time,enemies:run.enemies.length,phase:run.phase});if(telemetry.frames.length>18000)telemetry.frames.shift();}catch(e){fail(e.message)}}
-window.__FOREST={snapshot:()=>({version:VERSION,ready,paused,runId,menusReady:!['won','lost'].includes(run?.phase)||(performance.now()>=resultInputReadyAt&&!$('result-panel').classList.contains('input-settling')),equipment:equipmentStore.snapshot(),progress:progressStore.snapshot(),ravineVisual:ravineRenderer.snapshot(),sceneVisual:ravineScene.snapshot(),weaponVisual:weaponRenderer.snapshot(),gearVisual:gearRenderer.snapshot(),viewport:[vw,vh],DPR:dpr,zoom,joystick:joystick.snapshot(),vfx:skillVFX.snapshot(),combat:combatRenderer.snapshot(),combatAudio:combatAudio.snapshot(),guardian:guardianRenderer.snapshot(),guardianAudio:guardianAudio.snapshot(),relicFX:relicRenderer.snapshot(),camera:{...camera},...run?.snapshot(),telemetry:{...telemetry,frames:undefined}}),project,unproject,audioStream:captureAudioStream,get audioContext(){return audio},get audioCaptureNode(){return audioTap},audioState:()=>({enabled:audioEnabled,state:audio?.state||'locked',currentTime:audio?.currentTime||0,sampleRate:audio?.sampleRate||0,captureReady:!!audioTap,combat:combatAudio.snapshot(),guardian:guardianAudio.snapshot()}),frames:()=>telemetry.frames.slice(),get simulation(){return run},get props(){return props},terrainLegal:(x,y,r)=>levelId!=='ravine-2'||terrainLegal(x,y,r),routeDirection:routeTo,route:routeTo,pause:()=>{paused=true},resume:()=>{paused=false;last=performance.now()}};
+window.__FOREST={snapshot:()=>({version:VERSION,ready,paused,runId,menusReady:!['won','lost'].includes(run?.phase)||(performance.now()>=resultInputReadyAt&&!$('result-panel').classList.contains('input-settling')),equipment:equipmentStore.snapshot(),progress:progressStore.snapshot(),ravineVisual:ravineRenderer.snapshot(),sceneVisual:ravineScene.snapshot(),weaponVisual:weaponRenderer.snapshot(),gearVisual:gearRenderer.snapshot(),viewport:[vw,vh],DPR:dpr,zoom,joystick:joystick.snapshot(),vfx:skillVFX.snapshot(),combat:combatRenderer.snapshot(),combatAudio:combatAudio.snapshot(),guardian:guardianRenderer.snapshot(),guardianAudio:guardianAudio.snapshot(),ogreAudio:ogreAudio.snapshot(),relicFX:relicRenderer.snapshot(),camera:{...camera},...run?.snapshot(),telemetry:{...telemetry,frames:undefined}}),project,unproject,audioStream:captureAudioStream,get audioContext(){return audio},get audioCaptureNode(){return audioTap},audioState:()=>({enabled:audioEnabled,state:audio?.state||'locked',currentTime:audio?.currentTime||0,sampleRate:audio?.sampleRate||0,captureReady:!!audioTap,combat:combatAudio.snapshot(),guardian:guardianAudio.snapshot(),ogre:ogreAudio.snapshot()}),frames:()=>telemetry.frames.slice(),get simulation(){return run},get props(){return props},terrainLegal:(x,y,r)=>levelId!=='ravine-2'||terrainLegal(x,y,r),routeDirection:routeTo,route:routeTo,pause:()=>{paused=true},resume:()=>{paused=false;last=performance.now()}};
 boot();

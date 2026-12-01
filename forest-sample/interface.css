@@ -1,6 +1,6 @@
 /* Original forest UI. Both bundled Noto-derived subsets use the SIL OFL. */
-@font-face{font-family:"Forest UI Serif";src:url("assets/fonts/ui-serif.woff2?v=f3-1") format("woff2");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Forest UI Sans";src:url("assets/fonts/ui-sans.woff2?v=f3-1") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Forest UI Serif";src:url("assets/fonts/ui-serif.woff2?v=f3-2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Forest UI Sans";src:url("assets/fonts/ui-sans.woff2?v=f3-2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 :root{--ui-serif:"Forest UI Serif","Songti SC",serif;--ui-sans:"Forest UI Sans","PingFang SC",system-ui,sans-serif;--ui-ink:#29483b;--ui-paper:#eeeedd;--ui-soft:#bbcaaf}
 body{font-family:var(--ui-sans);font-synthesis:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{font-family:var(--ui-sans);font-weight:400}
@@ -101,3 +101,6 @@ button{font-family:var(--ui-sans);font-weight:400}
 
 /* Ignore the ending combat tap while the result controls settle. */
 #result-panel.input-settling button{pointer-events:none;opacity:.55}
+
+/* F3.2: expose the real stone-core counterattack window. */
+#boss[data-phase="exposed"] small{color:#b8eeea}#boss[data-phase="exposed"] .boss-track{border-color:#91d8cf}#boss[data-phase="exposed"] .boss-track i{background:linear-gradient(90deg,#5ca69e,#b8e1c9)}#boss[data-phase="slam"] small{color:#efb195}

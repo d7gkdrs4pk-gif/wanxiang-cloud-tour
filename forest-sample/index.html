@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#142c2a">
 <title>雾林试炼 · 第一关</title>
 <link rel="stylesheet" href="style.css?v=f1-3">
-<link rel="stylesheet" href="interface.css?v=f3-1">
-<link rel="preload" href="assets/fonts/ui-serif.woff2?v=f3-1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="interface.css?v=f3-2">
+<link rel="preload" href="assets/fonts/ui-serif.woff2?v=f3-2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <canvas id="scene" aria-label="雾林试炼可操作游戏场景"></canvas>
@@ -38,5 +38,5 @@
 // Recovery is available even if the entry module or one of its imports fails.
 (()=>{const recover=()=>{if(window.__FOREST?.snapshot().ready)return;document.getElementById('load-status').textContent='林间画卷载入较慢，请重试';document.getElementById('retry').hidden=false;};window.addEventListener('error',recover,true);setTimeout(recover,18000);})();
 </script>
-<script type="module" src="main.js?v=f3-1"></script>
+<script type="module" src="main.js?v=f3-2"></script>
 </body></html>

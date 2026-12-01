@@ -1,6 +1,6 @@
 import { weaponById, normalizeWeaponId, maxQuickRanks, MIN_ATTACK_INTERVAL } from './weapon-data.js?v=f2-9';
 import { armorById, normalizeArmorId, POTION } from './gear-data.js?v=f3-1';
-import { levelById, normalizeLevelId } from './level-data.js?v=f3-1';
+import { levelById, normalizeLevelId } from './level-data.js?v=f3-2';
 import { RAVINE_SPAWN, RAVINE_GUARDIAN, terrainLegal, projectToLand, routeDirection, ravineLineLegal } from './ravine-map.js?v=f3-1';
 
 // Original, dependency-free forest sample simulation. All x/y positions are
@@ -116,13 +116,13 @@ export class ForestRun {
     this._stageIndex = 4; this.stageHistory = [{ id: 'guardian', time: 0 }];
     // Initial healing has already been applied; no phantom pickups or rewards.
     this.effects = []; this.numbers = [];
-    this.notice = { text: this.levelId === 'ravine-2' ? '山涧演练 · 不计通关奖励 · 过桥侧避水刃' : '首领试炼 · 固定六次修行 · 横移躲冲锋，收势时出剑', t: 0, duration: 5 };
+    this.notice = { text: this.levelId === 'ravine-2' ? '山涧演练 · 不计通关奖励 · 侧避重臂，露核反击' : '首领试炼 · 固定六次修行 · 横移躲冲锋，收势时出剑', t: 0, duration: 5 };
     if (this.levelId === 'ravine-2') this._spawn('reed', { position: { x: RAVINE_GUARDIAN.x - 25, y: RAVINE_GUARDIAN.y + 155 } });
   }
 
   _trialPositions() {
     if (this.levelId === 'ravine-2') {
-      const player = { ...RAVINE_SPAWN, r: PLAYER_R }, guardian = { ...RAVINE_GUARDIAN, r: ENEMY.stag.r };
+      const player = { ...RAVINE_SPAWN, r: PLAYER_R }, guardian = { ...RAVINE_GUARDIAN, r: this.rules.guardian.r };
       this._pushOut(player); this._pushOut(guardian); return { player, guardian };
     }
     const candidates = [{ x: 800, y: 1120 }];
@@ -377,12 +377,33 @@ export class ForestRun {
   _damageEnemy(e, damage, dx = 0, dy = 0, source = 'melee', sourceId = null) {
     if (e.dead) return;
     const length = Math.hypot(dx, dy) || 1, ux = dx / length, uy = dy / length;
-    e.hp = Math.max(0, e.hp - damage); e.hurtT = HIT_REACTION;
+    let ogreHit = null;
+    if (e.variant === 'ravine-ogre') {
+      const rule = this.rules.guardian, baseDamage = damage;
+      // Only the committed latter portion of a raised heavy arm is breakable.
+      // A real in-range pulse cancels that exact pending strike before it fires.
+      if (source === 'pulse' && e.mode === 'windup' && e.attackKind === 'stone-slam' &&
+          e.attackT + 1e-9 >= e.windupDuration * rule.frostBreakThreshold) {
+        this.effects = this.effects.filter(f => f.type !== 'ogre-warning' ||
+          f.enemyId !== e.id || f.attackSerial !== e.attackSerial);
+        e.frostBreaks++; e.recoverDuration = rule.slamRecover;
+        this._guardianRecover(e); this._openOgreCore(e, rule.slamRecover, 'frost-interrupt');
+      }
+      const exposed = e.weakpointOpen && e.weakpointRemaining > 1e-9;
+      const multiplier = exposed ? rule.exposedMultiplier : rule.armoredMultiplier;
+      damage = Math.max(.1, Math.round(baseDamage * multiplier * 10) / 10);
+      const taken = Math.min(e.hp, damage); e.damageTaken = Math.round((e.damageTaken + taken) * 10) / 10;
+      if (exposed) { e.weakpointHits++; e.weakpointDamage = Math.round((e.weakpointDamage + taken) * 10) / 10; }
+      else { e.armoredHits++; e.armorMitigated = Math.round((e.armorMitigated + baseDamage - damage) * 10) / 10; }
+      ogreHit = { baseDamage, damageMultiplier:multiplier, weakpoint:exposed, armorState:e.armorState };
+    }
+    e.hp = e.variant === 'ravine-ogre' ? Math.max(0, Math.round((e.hp - damage) * 10) / 10) : Math.max(0, e.hp - damage);
+    e.hurtT = HIT_REACTION;
     e.hurtAge = 0; e.hurtDuration = HIT_REACTION; e.hurtSource = source;
     e.hurtDX = ux; e.hurtDY = uy;
     const hit = { source, enemyId: e.id, attackId: source === 'melee' ? sourceId : null,
       castId: source === 'pulse' ? sourceId : null, hitAt: this.time, damage,
-      dirX: ux, dirY: uy, dx: ux, dy: uy };
+      dirX: ux, dirY: uy, dx: ux, dy: uy, ...(ogreHit || {}) };
     this._number(e.x, e.y - 22, damage);
     this._effect('impact', e.x, e.y, e.r + 8, .2, { enemyType: e.type, variant:e.variant||null, levelId:this.levelId, ...hit });
     if (e.type !== 'stag' && !e.elite) {
@@ -394,7 +415,7 @@ export class ForestRun {
     if (e.hp > 0) return;
     e.dead = true; this.kills++;
     this.effects = this.effects.filter(fx => fx.enemyId !== e.id ||
-      (fx.type !== 'warning' && !fx.type.startsWith('guardian-') && fx.type!=='reed-warning' && fx.type!=='ravine-warning'));
+      (fx.type !== 'warning' && !fx.type.startsWith('guardian-') && fx.type!=='reed-warning' && fx.type!=='ravine-warning' && fx.type!=='ogre-warning'));
     if (e.type === 'stag') { e.mode = 'defeated'; e.moving = false; }
     this._effect('death', e.x, e.y, e.r * 1.6, .45,
       { enemyType: e.type, variant:e.variant||null, levelId:this.levelId, elite: e.elite, scale: e.scale,
@@ -469,7 +490,7 @@ export class ForestRun {
     const elite = options.elite === true, required = elite || type === 'stag';
     const cap = this.rules.enemyCap - (required ? 0 : 2);
     if (this.enemies.filter(e => !e.dead).length >= cap) return false;
-    const p = this.player, spec = elite ? this.rules.elite : type === 'stag' && this.levelId === 'ravine-2' ? { ...ENEMY.stag, name: this.rules.guardian.name, hp: this.rules.guardian.hp } : ENEMY[type];
+    const p = this.player, spec = elite ? this.rules.elite : type === 'stag' && this.levelId === 'ravine-2' ? { ...ENEMY.stag, name: this.rules.guardian.name, hp: this.rules.guardian.hp, r:this.rules.guardian.r, speed:this.rules.guardian.speed, damage:this.rules.guardian.damage } : ENEMY[type];
     if (!spec) return false;
     let position = options.position && this._legal(options.position.x, options.position.y, spec.r)
       ? { x: options.position.x, y: options.position.y } : null;
@@ -491,7 +512,7 @@ export class ForestRun {
     if (!position) return false;
     const tier = required ? 0 : this.time >= 100 ? 2 : this.time >= 30 ? 1 : 0;
     const hp = spec.hp + tier;
-    const e = { id: ++this._id, type, ...(this.levelId === 'ravine-2' && type === 'stag' ? { variant:'ravine' } : {}), name: spec.name, ...position, r: spec.r,
+    const e = { id: ++this._id, type, ...(this.levelId === 'ravine-2' && type === 'stag' ? { variant:'ravine-ogre' } : {}), name: spec.name, ...position, r: spec.r,
       hp, maxHp: hp, speed: spec.speed + tier * 3, damage: spec.damage, xp: spec.xp + Math.floor(tier / 2),
       elite, scale: elite ? spec.scale : 1, tier, dirX: 0, dirY: 1,
       moving: false, mode: 'chase', attackT: 0, attackCooldown: required ? 2 : 0,
@@ -499,9 +520,15 @@ export class ForestRun {
       hurtDX: 0, hurtDY: 0, staggerT: 0, knockT: 0, knockDX: 0, knockDY: 0,
       spawnT: .65, animT: this._random() * 5, dead: false };
     if (type === 'stag') Object.assign(e, { attackKind: null, nextAttackKind: 'charge', attackSerial: 0,
-      attackHit: false, phaseDuration: 0, attackRadius: this.rules.guardian.chargeRadius,
+      attackHit: false, phaseDuration: 0, attackRadius: this.rules.guardian.slamRadius ?? this.rules.guardian.chargeRadius,
       startX: e.x, startY: e.y, endX: e.x, endY: e.y, warnX: e.x, warnY: e.y });
-    if (e.variant === 'ravine') e.nextAttackKind = 'water-fan';
+    // 'stag' remains the legacy guardian plumbing; the second guardian has its
+    // own species, collision footprint, attacks, armour and render variant.
+    if (e.variant === 'ravine-ogre') Object.assign(e, { nextAttackKind:'stone-slam',
+      weakpointOpen:false, weakpointRemaining:0, weakpointDuration:0, armorState:'armored',
+      armorBreakSerial:0, lastBreakReason:null, armoredHits:0, armorMitigated:0,
+      weakpointHits:0, weakpointDamage:0, damageTaken:0, frostBreaks:0,
+      slamCount:0, surgeCount:0, slamHits:0, surgeHits:0 });
     if (type === 'reed') Object.assign(e,{ attackSerial:0, phaseDuration:0, attackCooldown:.8, warnX:e.x,warnY:e.y });
     this.enemies.push(e);
     this._effect('spawn', e.x, e.y, e.r + 12, .5, { enemyType: type, variant:e.variant||null, levelId:this.levelId, elite });
@@ -592,7 +619,7 @@ export class ForestRun {
 
   _updateGuardian(e, dt) {
     const rule = this.rules.guardian;
-    if (e.variant === 'ravine') { this._updateRavineGuardian(e,dt); return; }
+    if (e.variant === 'ravine-ogre') { this._updateRavineGuardian(e,dt); return; }
     if (e.mode === 'windup') {
       e.moving = false; e.attackT += dt;
       if (e.attackT + .000000001 < e.phaseDuration) return;
@@ -693,54 +720,104 @@ export class ForestRun {
     this._chase(e,dt);
   }
 
-  _ravineGeometry(e) {
-    if(e.attackKind==='water-fan')return this._fanGeometry(e,this.rules.guardian,true);
-    return {enemyId:e.id,variant:'ravine',levelId:this.levelId,boss:true,attackSerial:e.attackSerial,
-      attackKind:'tidal-ring',shape:'circle',warnX:e.warnX,warnY:e.warnY,startX:e.warnX,startY:e.warnY,
-      dirX:e.dirX,dirY:e.dirY,range:this.rules.guardian.attackRadius,innerRadius:0,
-      windup:this.rules.guardian.ringWindup,secondBeat:this.rules.guardian.ringSecondBeat};
+  _ogreGeometry(e) {
+    const rule = this.rules.guardian, surge = e.attackKind === 'river-surge';
+    const offset = surge ? e.r + rule.surgeRadius + 2 : rule.slamStart;
+    const reach = surge ? rule.surgeRange : rule.slamLength;
+    return { enemyId:e.id, variant:'ravine-ogre', levelId:this.levelId, boss:true,
+      attackSerial:e.attackSerial, attackKind:e.attackKind,
+      shape:surge?'wave-corridor':'capsule', warnX:e.warnX, warnY:e.warnY,
+      startX:e.warnX+e.dirX*offset, startY:e.warnY+e.dirY*offset,
+      endX:e.warnX+e.dirX*reach, endY:e.warnY+e.dirY*reach,
+      dirX:e.dirX, dirY:e.dirY, angle:Math.atan2(e.dirY,e.dirX),
+      attackRadius:surge?rule.surgeRadius:rule.slamRadius,
+      projectileRadius:surge?rule.surgeRadius:0, waveHalfWidth:surge?rule.surgeHalfWidth:0,
+      launchOffset:offset, range:reach, windup:e.windupDuration,
+      recoverDuration:e.recoverDuration };
   }
 
   _beginRavineAttack(e) {
-    const rule=this.rules.guardian,dx=this.player.x-e.x,dy=this.player.y-e.y,d=Math.hypot(dx,dy);
-    const kind=e.nextAttackKind||'water-fan';
-    if(d >= (kind==='water-fan'?rule.fanRange+50:rule.attackRadius+52))return false;
+    const rule=this.rules.guardian, dx=this.player.x-e.x,dy=this.player.y-e.y,d=Math.hypot(dx,dy);
+    const kind=e.nextAttackKind||'stone-slam';
+    if(d >= (kind==='stone-slam'?rule.slamLength+rule.slamRadius+this.player.r+24:rule.surgeRange+40))return false;
     e.dirX=d>1e-8?dx/d:0;e.dirY=d>1e-8?dy/d:1;
     e.warnX=e.startX=e.x;e.warnY=e.startY=e.y;e.endX=e.x;e.endY=e.y;
-    e.attackKind=kind;e.nextAttackKind=kind==='water-fan'?'tidal-ring':'water-fan';
+    e.attackKind=kind;e.nextAttackKind=kind==='stone-slam'?'river-surge':'stone-slam';
     e.attackSerial++;e.attackHit=false;e.attackT=0;e.mode='windup';e.moving=false;
-    e.attackRadius=kind==='water-fan'?rule.fanRadius:rule.attackRadius;
-    e.windupDuration=kind==='water-fan'?rule.fanWindup:rule.ringWindup;
-    e.recoverDuration=kind==='water-fan'?rule.fanRecover:rule.recover;e.phaseDuration=e.windupDuration;
-    this._effect('ravine-warning',e.x,e.y,kind==='water-fan'?rule.fanRange:rule.attackRadius,e.phaseDuration+(kind==='tidal-ring'?rule.ringSecondBeat+.05:0),this._ravineGeometry(e));return true;
+    e.attackRadius=kind==='stone-slam'?rule.slamRadius:rule.surgeRadius;
+    e.windupDuration=kind==='stone-slam'?rule.slamWindup:rule.surgeWindup;
+    e.recoverDuration=kind==='stone-slam'?rule.slamRecover:rule.surgeRecover;
+    e.phaseDuration=e.windupDuration;
+    this._effect('ogre-warning',e.x,e.y,e.attackRadius,e.windupDuration,this._ogreGeometry(e));return true;
   }
 
-  _ravineTidalBeat(e,beat) {
-    this._effect('ravine-impact',e.warnX,e.warnY,this.rules.guardian.attackRadius,.45,{...this._ravineGeometry(e),beat});
-    if(!e.attackHit&&Math.hypot(this.player.x-e.warnX,this.player.y-e.warnY)<=this.rules.guardian.attackRadius+this.player.r)
-      e.attackHit=this._damagePlayer(e.damage,e.warnX,e.warnY);
+  _openOgreCore(e,duration,reason) {
+    e.weakpointOpen=true;e.weakpointRemaining=duration;e.weakpointDuration=duration;
+    e.armorState='exposed';e.armorBreakSerial++;e.lastBreakReason=reason;
+    this._effect('ogre-break',e.x,e.y,e.r+12,.6,{ ...this._ogreGeometry(e),
+      armorBreakSerial:e.armorBreakSerial,reason,weakpointDuration:duration });
+    this.notice={text:reason==='frost-interrupt'?'清霜破断招 · 岩核显露，趁势反击':'重臂落地 · 岩核显露，贴近反击',t:0,duration:2};
+  }
+
+  _emitRiverSurge(e) {
+    const rule=this.rules.guardian,offset=e.r+rule.surgeRadius+2;
+    const x=e.warnX+e.dirX*offset,y=e.warnY+e.dirY*offset;
+    e.surgeCount++;
+    this.projectiles.push({id:++this._id,type:'river-surge',variant:'ravine-ogre',
+      enemyId:e.id,attackSerial:e.attackSerial,x,y,startX:x,startY:y,
+      dirX:e.dirX,dirY:e.dirY,vx:e.dirX*rule.surgeSpeed,vy:e.dirY*rule.surgeSpeed,
+      r:rule.surgeRadius,halfWidth:rule.surgeHalfWidth,t:0,
+      life:(rule.surgeRange-offset)/rule.surgeSpeed+.1,
+      originX:e.warnX,originY:e.warnY,maxTravel:rule.surgeRange,damage:e.damage,dead:false});
+    this._effect('ogre-release',e.warnX,e.warnY,rule.surgeRadius,.45,this._ogreGeometry(e));
   }
 
   _updateRavineGuardian(e,dt) {
     const rule=this.rules.guardian;
+    e.weakpointRemaining=Math.max(0,e.weakpointRemaining-dt);
+    if(e.weakpointRemaining<=1e-9){e.weakpointRemaining=0;e.weakpointOpen=false;e.armorState='armored';}
     if(e.mode==='windup') {
       e.moving=false;e.attackT+=dt;
       if(e.attackT+1e-9<e.phaseDuration)return;
-      if(e.attackKind==='water-fan')this.effects=this.effects.filter(f=>f.type!=='ravine-warning'||f.enemyId!==e.id||f.attackSerial!==e.attackSerial);
-      if(e.attackKind==='water-fan') {this._emitFan(e,rule,true);this._guardianRecover(e);}
-      else {this._ravineTidalBeat(e,0);e.mode='tidal';e.attackT=0;e.phaseDuration=rule.ringSecondBeat;}
+      this.effects=this.effects.filter(f=>f.type!=='ogre-warning'||f.enemyId!==e.id||f.attackSerial!==e.attackSerial);
+      e.attackT=0;
+      if(e.attackKind==='stone-slam') {
+        const q=this._ogreGeometry(e);e.mode='slam';e.phaseDuration=rule.slamDuration;e.slamCount++;
+        this._effect('ogre-slam',e.x,e.y,rule.slamRadius,.48,q);
+        if(this._segmentCircle(q.startX,q.startY,q.endX,q.endY,this.player.x,this.player.y,rule.slamRadius+this.player.r))
+          e.attackHit=this._damagePlayer(e.damage,e.x,e.y);
+        if(e.attackHit)e.slamHits++;
+        this._openOgreCore(e,rule.slamDuration+rule.slamRecover,'slam-recovery');
+      } else {
+        this._emitRiverSurge(e);e.mode='surge';e.phaseDuration=rule.surgeDuration;
+      }
       return;
     }
-    if(e.mode==='tidal') {
+    if(e.mode==='slam'||e.mode==='surge') {
       e.moving=false;e.attackT+=dt;
-      if(e.attackT+1e-9>=e.phaseDuration){this._ravineTidalBeat(e,1);this.effects=this.effects.filter(f=>f.type!=='ravine-warning'||f.enemyId!==e.id||f.attackSerial!==e.attackSerial);this._guardianRecover(e);}return;
+      if(e.attackT+1e-9>=e.phaseDuration)this._guardianRecover(e);
+      return;
     }
     if(e.mode==='recover') {
       e.moving=false;e.attackT+=dt;
-      if(e.attackT+1e-9>=e.phaseDuration){e.mode='chase';e.attackT=0;e.phaseDuration=0;}return;
+      if(e.attackT+1e-9>=e.phaseDuration){e.mode='chase';e.attackT=0;e.phaseDuration=0;
+        e.weakpointRemaining=0;e.weakpointOpen=false;e.armorState='armored';}return;
     }
     if(e.attackCooldown<=0&&this._beginRavineAttack(e))return;
     this._chase(e,dt);
+  }
+
+  // Minimum distance between two swept centre segments, including crossings.
+  // Used for the true wide wave: a moving sideways capsule, not a giant disc.
+  _segmentsWithin(ax,ay,bx,by,cx,cy,dx,dy,r) {
+    const cross=(ux,uy,vx,vy)=>ux*vy-uy*vx;
+    const ux=bx-ax,uy=by-ay,vx=dx-cx,vy=dy-cy,den=cross(ux,uy,vx,vy);
+    if(Math.abs(den)>1e-12) {
+      const qx=cx-ax,qy=cy-ay,t=cross(qx,qy,vx,vy)/den,u=cross(qx,qy,ux,uy)/den;
+      if(t>=0&&t<=1&&u>=0&&u<=1)return true;
+    }
+    return this._segmentCircle(ax,ay,bx,by,cx,cy,r)||this._segmentCircle(ax,ay,bx,by,dx,dy,r)||
+      this._segmentCircle(cx,cy,dx,dy,ax,ay,r)||this._segmentCircle(cx,cy,dx,dy,bx,by,r);
   }
 
   _segmentCircle(ax,ay,bx,by,cx,cy,r) {
@@ -758,11 +835,17 @@ export class ForestRun {
       if(rangeEnd){b.x=b.originX+b.dirX*b.maxTravel;b.y=b.originY+b.dirY*b.maxTravel;}
       // Water is intentionally traversable to a flying bolt; physical props
       // block it using the same circular collision footprints as player walking.
-      if(this.obstacles.some(o=>this._segmentCircle(ox,oy,b.x,b.y,o.x,o.y,b.r+o.r))){b.dead=true;continue;}
+      const wide=b.type==='river-surge',sideX=-b.dirY*(b.halfWidth||0),sideY=b.dirX*(b.halfWidth||0);
+      if(this.obstacles.some(o=>wide?
+        this._segmentsWithin(ox-o.x,oy-o.y,b.x-o.x,b.y-o.y,-sideX,-sideY,sideX,sideY,b.r+o.r):
+        this._segmentCircle(ox,oy,b.x,b.y,o.x,o.y,b.r+o.r))){b.dead=true;continue;}
       const key=b.enemyId+':'+b.attackSerial;
       if(this._projectileAttackHits.has(key)){b.dead=true;continue;}
-      if(this._segmentCircle(ox-sweep.x,oy-sweep.y,b.x-p.x,b.y-p.y,0,0,b.r+p.r)){
-        if(this._damagePlayer(b.damage,ox,oy))this._projectileAttackHits.add(key);
+      const hitsPlayer=wide?this._segmentsWithin(ox-sweep.x,oy-sweep.y,b.x-p.x,b.y-p.y,
+        -sideX,-sideY,sideX,sideY,b.r+p.r):
+        this._segmentCircle(ox-sweep.x,oy-sweep.y,b.x-p.x,b.y-p.y,0,0,b.r+p.r);
+      if(hitsPlayer){
+        if(this._damagePlayer(b.damage,ox,oy)){this._projectileAttackHits.add(key);if(wide){const owner=this.enemies.find(e=>e.id===b.enemyId);if(owner)owner.surgeHits++;}}
         b.dead=true;
         this._effect('water-hit',p.x,p.y,22,.22,{source:b.type,enemyId:b.enemyId,attackSerial:b.attackSerial,variant:b.variant});
       }
@@ -951,9 +1034,14 @@ export class ForestRun {
   }
 
   _finish(phase) {
+    const ogre = this.enemies.find(e => e.variant === 'ravine-ogre');
     this.phase = phase; this.player.moving = false;
     this.levelChoices = []; this.upgradeTitle = ''; this.upgradeSource = null;
-    this.result = { phase, levelId:this.levelId, levelTitle:this.levelDefinition.title, practice:this.practice, guardianDefeatedAt:this.encounters.guardianDefeatedAt, mode: this.mode, weaponId: this.weaponId, weapon: { ...this.weapon },
+    this.result = { ...(ogre ? {guardianCombat:{species:ogre.variant,armoredHits:ogre.armoredHits,
+      armorMitigated:ogre.armorMitigated,weakpointHits:ogre.weakpointHits,weakpointDamage:ogre.weakpointDamage,
+      damageTaken:ogre.damageTaken,frostBreaks:ogre.frostBreaks,armorBreakSerial:ogre.armorBreakSerial,
+      slamCount:ogre.slamCount,surgeCount:ogre.surgeCount,slamHits:ogre.slamHits,surgeHits:ogre.surgeHits}} : {}),
+      phase, levelId:this.levelId, levelTitle:this.levelDefinition.title, practice:this.practice, guardianDefeatedAt:this.encounters.guardianDefeatedAt, mode: this.mode, weaponId: this.weaponId, weapon: { ...this.weapon },
       armorId: this.armorId, armor: { ...this.armor }, consumables: { ...this.consumables },
       loot: this._lootSnapshot(), trialPreset: [...this.trialPreset], time: this.time, kills: this.kills, level: this.player.level, chestOpened: this.chestOpened, build: this._buildSnapshot(), chapterId: this.rules.id, chapterTitle: this.chapter.title, eliteDefeated: this.eliteDefeated };
     this.enemies = this.enemies.filter(e => !e.dead);

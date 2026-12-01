@@ -1,0 +1,156 @@
+{
+  "scope": "Technical atlas alpha/geometry/pixel packing only; no gameplay or device-FPS claim.",
+  "sourceDimensions": [
+    1536,
+    1024
+  ],
+  "runtimeDimensions": [
+    768,
+    512
+  ],
+  "frames": 6,
+  "commonSourceScale": 0.38,
+  "losslessWebPMatchesPNG": true,
+  "minimumEmptyGuardPixels": 13,
+  "allFootAnchorsEqual": true,
+  "checks": [
+    {
+      "pose": "ogre-idle",
+      "bounds": [
+        47,
+        69,
+        218,
+        216
+      ],
+      "footAnchor": [
+        128,
+        208
+      ],
+      "sourceFoot": [
+        238,
+        476
+      ],
+      "guardPixels": 38
+    },
+    {
+      "pose": "ogre-slam-windup",
+      "bounds": [
+        47,
+        31,
+        211,
+        211
+      ],
+      "footAnchor": [
+        128,
+        208
+      ],
+      "sourceFoot": [
+        244,
+        472
+      ],
+      "guardPixels": 31
+    },
+    {
+      "pose": "ogre-slam-impact",
+      "bounds": [
+        13,
+        89,
+        200,
+        227
+      ],
+      "footAnchor": [
+        128,
+        208
+      ],
+      "sourceFoot": [
+        316,
+        452
+      ],
+      "guardPixels": 13
+    },
+    {
+      "pose": "ogre-torrent",
+      "bounds": [
+        27,
+        57,
+        198,
+        209
+      ],
+      "footAnchor": [
+        128,
+        208
+      ],
+      "sourceFoot": [
+        274,
+        463
+      ],
+      "guardPixels": 27
+    },
+    {
+      "pose": "ogre-exposed",
+      "bounds": [
+        38,
+        57,
+        230,
+        216
+      ],
+      "footAnchor": [
+        128,
+        208
+      ],
+      "sourceFoot": [
+        245,
+        465
+      ],
+      "guardPixels": 26
+    },
+    {
+      "pose": "ogre-hurt",
+      "bounds": [
+        22,
+        45,
+        208,
+        210
+      ],
+      "footAnchor": [
+        128,
+        208
+      ],
+      "sourceFoot": [
+        300,
+        474
+      ],
+      "guardPixels": 22
+    }
+  ],
+  "files": {
+    "source.png": {
+      "bytes": 2523338,
+      "SHA256": "3d97174d1947007b3db5ea8ad1043a121655e88169301888ead3e621d3e7727e"
+    },
+    "atlas.png": {
+      "bytes": 314368,
+      "SHA256": "01b7db090b2c19a3af1cfc395186e2f89c61bae2238044d8d9e45dabf443dad4"
+    },
+    "atlas.webp": {
+      "bytes": 218180,
+      "SHA256": "13ce904e9b44712f7d3af158b3a725e6f9e2f9fb3d34550f612edc278c01e7f4"
+    },
+    "atlas.json": {
+      "bytes": 4622,
+      "SHA256": "a88c737bb205bd373ec990b5ef45629d79b19e26ab68569f69608e4fe5ec2c15"
+    }
+  },
+  "species": {
+    "idle": "ogre-idle",
+    "recommendedVisibleHeightCSS": 128,
+    "recommendedCellDrawHeightCSS": 222.9115646,
+    "nominalBodyHeightPixels": 147,
+    "groundAnchor": [
+      128,
+      208
+    ],
+    "mirrorForRight": true,
+    "oneScaleAllPoses": true
+  }
+}

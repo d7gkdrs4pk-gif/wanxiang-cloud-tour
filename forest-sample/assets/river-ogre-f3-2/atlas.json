@@ -1,0 +1,299 @@
+{
+  "version": "F.3.2",
+  "image": "atlas.webp",
+  "width": 768,
+  "height": 512,
+  "columns": 3,
+  "rows": 2,
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "alpha": true,
+  "frames": [
+    {
+      "name": "ogre-idle",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        208
+      ],
+      "alphaBounds": [
+        47,
+        69,
+        171,
+        147
+      ],
+      "core": [
+        126.1,
+        149.48
+      ],
+      "sourceCell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sourceTrim": [
+        25,
+        107,
+        477,
+        499
+      ],
+      "sourceFoot": [
+        238,
+        476
+      ],
+      "sourceCore": [
+        233,
+        322
+      ],
+      "sourceScale": 0.38,
+      "pose": "idle"
+    },
+    {
+      "name": "ogre-slam-windup",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        208
+      ],
+      "alphaBounds": [
+        47,
+        31,
+        164,
+        180
+      ],
+      "core": [
+        127.62,
+        144.92
+      ],
+      "sourceCell": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "sourceTrim": [
+        32,
+        6,
+        465,
+        482
+      ],
+      "sourceFoot": [
+        244,
+        472
+      ],
+      "sourceCore": [
+        243,
+        306
+      ],
+      "sourceScale": 0.38,
+      "pose": "slam-windup"
+    },
+    {
+      "name": "ogre-slam-impact",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        208
+      ],
+      "alphaBounds": [
+        13,
+        89,
+        187,
+        138
+      ],
+      "core": [
+        106.72,
+        160.88
+      ],
+      "sourceCell": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "sourceTrim": [
+        12,
+        138,
+        507,
+        500
+      ],
+      "sourceFoot": [
+        316,
+        452
+      ],
+      "sourceCore": [
+        260,
+        328
+      ],
+      "sourceScale": 0.38,
+      "pose": "slam-impact"
+    },
+    {
+      "name": "ogre-torrent",
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        208
+      ],
+      "alphaBounds": [
+        27,
+        57,
+        171,
+        152
+      ],
+      "core": [
+        118.12,
+        140.74
+      ],
+      "sourceCell": [
+        0,
+        512,
+        488,
+        1024
+      ],
+      "sourceTrim": [
+        9,
+        64,
+        459,
+        467
+      ],
+      "sourceFoot": [
+        274,
+        463
+      ],
+      "sourceCore": [
+        248,
+        286
+      ],
+      "sourceScale": 0.38,
+      "pose": "torrent"
+    },
+    {
+      "name": "ogre-exposed",
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        208
+      ],
+      "alphaBounds": [
+        38,
+        57,
+        192,
+        159
+      ],
+      "core": [
+        137.5,
+        139.22
+      ],
+      "sourceCell": [
+        488,
+        512,
+        1010,
+        1024
+      ],
+      "sourceTrim": [
+        7,
+        68,
+        511,
+        487
+      ],
+      "sourceFoot": [
+        245,
+        465
+      ],
+      "sourceCore": [
+        270,
+        284
+      ],
+      "sourceScale": 0.38,
+      "pose": "exposed"
+    },
+    {
+      "name": "ogre-hurt",
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        208
+      ],
+      "alphaBounds": [
+        22,
+        45,
+        186,
+        165
+      ],
+      "core": [
+        115.08,
+        141.88
+      ],
+      "sourceCell": [
+        1010,
+        512,
+        1536,
+        1024
+      ],
+      "sourceTrim": [
+        22,
+        44,
+        512,
+        478
+      ],
+      "sourceFoot": [
+        300,
+        474
+      ],
+      "sourceCore": [
+        266,
+        300
+      ],
+      "sourceScale": 0.38,
+      "pose": "hurt"
+    }
+  ],
+  "species": {
+    "ogre": {
+      "idle": "ogre-idle",
+      "recommendedVisibleHeightCSS": 128,
+      "recommendedCellDrawHeightCSS": 222.9115646,
+      "nominalBodyHeightPixels": 147,
+      "groundAnchor": [
+        128,
+        208
+      ],
+      "mirrorForRight": true,
+      "oneScaleAllPoses": true
+    }
+  },
+  "source": "Original OpenAI ImageGen six-pose River Rock Ogre, generated2026-12-01 for this project; no third-party creature art.",
+  "technicalProcessing": "RGBA crop with alpha<=12 noise discarded; fixed shared .38 scale; authored per-pose foot anchors, fixed atlas foot anchor128,208; lossless WebP; no repaint/chroma key."
+}
