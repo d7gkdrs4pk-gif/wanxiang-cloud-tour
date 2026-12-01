@@ -1,3 +1,19 @@
+# 怪诞小法师 W.05.2｜卷焰与流火
+
+当前试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w052
+
+W.05.1固定对照：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w051.html?v=w051
+
+[两段原速火焰实录与数据](evidence/w052/) · [玩法与实测范围](atelier/README.md) · [来源](atelier/SOURCES.md)
+
+“魔法组合”中把火球放第一格，可试卷焰尾迹与命中爆燃；接旋风可试火龙卷。按用户图片观察火焰形态，原创程序材质表现流动亮黄热区、饱满橙红火身、破口卷边、贴地流火、余烬与短暗烟。保留原伤害、自由组合、相机、世界、角色与上一轮分叉电弧，不增加持续灼烧判定。
+
+最终运行源65f6154，18项实际运行响应字节／SHA一致，11固定模块和原雷电函数保持，0错误。最终纯火球／火球→旋风各20秒真实触控窗口，21／47次法术命中、21／43次爆破；两段15.00／15.00秒原速静音影片。云端Chromium156／SwiftShader，390×844、DPR.75／MSAA4，25.622／25.001次绘制提交每秒、P95 83.3／83.4ms。非GPU呈现／视频编码／iPhone帧率，本轮无iPhone或微信真机成绩，不宣称稳定30／60。
+
+前阶段UI／四方向／独立暂停范围与最终两窗分开记录；前候选功能passed、艺术修订的状态保留，未冒称全局重测。无Runway或外部付费素材。旧W.05.1、W.05、W.04、森林、山门和本机进度保留。以下为历史记录，其中同路径版本参数跟随当前入口，固定旧版请用独立对照。
+
+---
+
 # 怪诞小法师 W.05.1｜分叉雷电与魔法组合
 
 当前试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w051

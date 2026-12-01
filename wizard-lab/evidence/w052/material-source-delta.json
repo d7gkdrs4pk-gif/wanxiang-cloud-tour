@@ -1,0 +1,13 @@
+{
+  "scope": "Material-only source delta review against8701 filled geometry candidate; not GPU compilation or raster validation. Geometry shapes/lobes/radius/lifetime/texturecount/capacity unchanged. Only advected heat/color/masking, terminalalpha and removal of burning-only inherited windhelix changed.",
+  "beforeSHA256": "1e25bcfc6570b60b68b5f762e5c17646f43d4439a12b0ab187e9ceed4bacbed8",
+  "finalSHA256": "1628e22bcea297dcbb9c869960668186619b823f472e2d6c656c6b1ad4b496a9",
+  "checks": {
+    "electricFunctionIdentical": true,
+    "fireGeometryDrawFunctionIdentical": true,
+    "originalNoiseGeneratorIdentical": true,
+    "shaderNoiseReads": 2,
+    "capacityUnchanged": true,
+    "burningInheritedHelixRemoved": true
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "scope": "Independent immutable-source and manifest check only. No game, CPU simulation, browser, raster, media or FPS test. Lifecycle/artsource review recorded separately.",
+  "baselineCommit": "1b6807cd85f09d388748bd9f1ce89917e71d0c65",
+  "currentCommit": "65f615432e659603d142ecc07292e8e9059ca4a8",
+  "rendererSHA256": "1628e22bcea297dcbb9c869960668186619b823f472e2d6c656c6b1ad4b496a9",
+  "immutableFiles": [
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "bytes": 33742,
+      "SHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "bytes": 6413,
+      "SHA256": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "bytes": 20751,
+      "SHA256": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "bytes": 361348,
+      "SHA256": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "bytes": 21702,
+      "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "bytes": 3823,
+      "SHA256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+      "matches": true
+    }
+  ],
+  "lightningFunction": {
+    "SHA256": "c39438b876a2baf196cb69d2bb6727c356f823c3122fe9e54f65593d3d444300",
+    "bytes": 8687,
+    "matches": true
+  },
+  "runtimeChecks": [
+    {
+      "path": "wizard-lab/spell-garden.html",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/main.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/combat-renderer.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "matches": true
+    }
+  ],
+  "sourceIntegrityPassed": true
+}

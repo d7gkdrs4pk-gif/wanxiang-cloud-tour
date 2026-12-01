@@ -1,0 +1,829 @@
+{
+  "sourceCommit": "65f6154",
+  "scope": "Two independent ordinary native UI runs linked by normal menu restart. Separate continuous originalspeed silent windows, no montage/interpolation/added glow. EncodedFPS is not render/iPhoneFPS.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "videos": [
+    {
+      "label": "purefire",
+      "file": "purefire-15s.mp4",
+      "chain": [
+        "fire"
+      ],
+      "independentRunId": 1,
+      "actualSeconds": 15.0,
+      "requestedSeconds": 15,
+      "width": 390,
+      "height": 844,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "silent": true,
+      "noSplicing": true,
+      "sourceRawPrivate": "/workspace/qa-wizard-w052/material-local/raw/page@161ed7f8a11eba94fe24cf18cf4da49a.webm",
+      "trimSeconds": 7.190999999994039,
+      "markerStartPTS": 6.92,
+      "markerLastPTS": 7.08,
+      "pageMarkerToWindowSeconds": 0.2709999999940392,
+      "markerExcluded": true,
+      "bytes": 1981546,
+      "SHA256": "86558a8528fd505e5f1a3cb9f9ca61c084797c0476ec69583ee13e6faff6911f",
+      "renderSubmissionFPS": 25.62241961716502,
+      "fireBurstWitnesses": [
+        {
+          "eventId": 24,
+          "type": "fireBurst",
+          "castId": 2,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 2.2812666666666637,
+          "movieSecondsEstimate": 0.5221666666756064,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 31,
+          "type": "fireBurst",
+          "castId": 3,
+          "r": 1.06,
+          "hitIds": [
+            8
+          ],
+          "simulationTime": 3.0145666666666604,
+          "movieSecondsEstimate": 1.2771666666756063,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 41,
+          "type": "fireBurst",
+          "castId": 4,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 4.064533333333325,
+          "movieSecondsEstimate": 2.2939333333363154,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 48,
+          "type": "fireBurst",
+          "castId": 5,
+          "r": 1.06,
+          "hitIds": [
+            11
+          ],
+          "simulationTime": 4.9144666666666605,
+          "movieSecondsEstimate": 3.1625666666785874,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 57,
+          "type": "fireBurst",
+          "castId": 6,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 5.947799999999993,
+          "movieSecondsEstimate": 4.1839000000119215,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 65,
+          "type": "fireBurst",
+          "castId": 7,
+          "r": 1.06,
+          "hitIds": [
+            15,
+            16
+          ],
+          "simulationTime": 6.88109999999999,
+          "movieSecondsEstimate": 5.13350000000894,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 74,
+          "type": "fireBurst",
+          "castId": 8,
+          "r": 1.06,
+          "hitIds": [
+            2,
+            6
+          ],
+          "simulationTime": 7.847733333333319,
+          "movieSecondsEstimate": 6.127533333342275,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 84,
+          "type": "fireBurst",
+          "castId": 9,
+          "r": 1.06,
+          "hitIds": [
+            16
+          ],
+          "simulationTime": 8.731033333333354,
+          "movieSecondsEstimate": 6.979533333336314,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 93,
+          "type": "fireBurst",
+          "castId": 10,
+          "r": 1.06,
+          "hitIds": [
+            13
+          ],
+          "simulationTime": 9.597600000000062,
+          "movieSecondsEstimate": 7.845700000008941,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 103,
+          "type": "fireBurst",
+          "castId": 11,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 10.530900000000102,
+          "movieSecondsEstimate": 8.78630000000596,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 111,
+          "type": "fireBurst",
+          "castId": 12,
+          "r": 1.06,
+          "hitIds": [
+            27
+          ],
+          "simulationTime": 11.647533333333488,
+          "movieSecondsEstimate": 9.92603333333929,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 119,
+          "type": "fireBurst",
+          "castId": 13,
+          "r": 1.06,
+          "hitIds": [
+            20
+          ],
+          "simulationTime": 12.664166666666873,
+          "movieSecondsEstimate": 10.924966666669649,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 128,
+          "type": "fireBurst",
+          "castId": 14,
+          "r": 1.06,
+          "hitIds": [
+            35
+          ],
+          "simulationTime": 13.714166666666925,
+          "movieSecondsEstimate": 11.974566666678589,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 137,
+          "type": "fireBurst",
+          "castId": 15,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 14.71413333333364,
+          "movieSecondsEstimate": 12.950433333333333,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 145,
+          "type": "fireBurst",
+          "castId": 16,
+          "r": 1.06,
+          "hitIds": [
+            38,
+            42
+          ],
+          "simulationTime": 15.747400000000354,
+          "movieSecondsEstimate": 13.97620000000894,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 154,
+          "type": "fireBurst",
+          "castId": 17,
+          "r": 1.06,
+          "hitIds": [
+            40
+          ],
+          "simulationTime": 16.497300000000347,
+          "movieSecondsEstimate": 14.763100000008942,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 163,
+          "type": "fireBurst",
+          "castId": 18,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 17.58066666666697,
+          "movieSecondsEstimate": 15.814966666672632,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 171,
+          "type": "fireBurst",
+          "castId": 19,
+          "r": 1.06,
+          "hitIds": [
+            38,
+            42
+          ],
+          "simulationTime": 18.53060000000026,
+          "movieSecondsEstimate": 16.77120000000894,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 182,
+          "type": "fireBurst",
+          "castId": 20,
+          "r": 1.06,
+          "hitIds": [
+            45
+          ],
+          "simulationTime": 19.41393333333355,
+          "movieSecondsEstimate": 17.61163333333929,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 192,
+          "type": "fireBurst",
+          "castId": 21,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 20.297200000000174,
+          "movieSecondsEstimate": 18.547900000008937,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 199,
+          "type": "fireBurst",
+          "castId": 22,
+          "r": 1.06,
+          "hitIds": [
+            50
+          ],
+          "simulationTime": 21.280566666666797,
+          "movieSecondsEstimate": 19.55406666667859,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        }
+      ],
+      "flameGeometryWitness": {
+        "movieSecondsEstimate": 1.2169000000119212,
+        "vertices": 4200,
+        "tongues": 11,
+        "groundFlows": 3,
+        "embers": 15,
+        "fireSmoke": 3,
+        "time": 2.947899999999994
+      }
+    },
+    {
+      "label": "firewind",
+      "file": "firewind-15s.mp4",
+      "chain": [
+        "fire",
+        "wind"
+      ],
+      "independentRunId": 2,
+      "actualSeconds": 15.0,
+      "requestedSeconds": 15,
+      "width": 390,
+      "height": 844,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "silent": true,
+      "noSplicing": true,
+      "sourceRawPrivate": "/workspace/qa-wizard-w052/material-local/raw/page@161ed7f8a11eba94fe24cf18cf4da49a.webm",
+      "trimSeconds": 31.51669999999702,
+      "markerStartPTS": 31.24,
+      "markerLastPTS": 31.36,
+      "pageMarkerToWindowSeconds": 0.2766999999970212,
+      "markerExcluded": true,
+      "bytes": 2276792,
+      "SHA256": "a3b1ab867baa95a753b664954064a082e681f99679532a58dae737bfba7b13a0",
+      "renderSubmissionFPS": 25.001000040001603,
+      "fireBurstWitnesses": [
+        {
+          "eventId": 23,
+          "type": "fireBurst",
+          "castId": 2,
+          "r": 1.06,
+          "hitIds": [
+            1
+          ],
+          "simulationTime": 2.697099999999998,
+          "movieSecondsEstimate": 1.4462000000089392,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 30,
+          "type": "fireBurst",
+          "castId": 2,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 3.0304666666666606,
+          "movieSecondsEstimate": 1.788466666669643,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 34,
+          "type": "fireBurst",
+          "castId": 3,
+          "r": 1.06,
+          "hitIds": [
+            6
+          ],
+          "simulationTime": 3.0304666666666606,
+          "movieSecondsEstimate": 1.788466666669643,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 45,
+          "type": "fireBurst",
+          "castId": 3,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 3.363799999999993,
+          "movieSecondsEstimate": 2.1239000000119193,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 50,
+          "type": "fireBurst",
+          "castId": 2,
+          "r": 1.06,
+          "hitIds": [
+            3
+          ],
+          "simulationTime": 3.697133333333325,
+          "movieSecondsEstimate": 2.4613333333363117,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 67,
+          "type": "fireBurst",
+          "castId": 3,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 4.697099999999991,
+          "movieSecondsEstimate": 3.4609000000059607,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 80,
+          "type": "fireBurst",
+          "castId": 5,
+          "r": 1.06,
+          "hitIds": [
+            9
+          ],
+          "simulationTime": 5.363699999999986,
+          "movieSecondsEstimate": 4.150300000002979,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 87,
+          "type": "fireBurst",
+          "castId": 4,
+          "r": 1.06,
+          "hitIds": [
+            9
+          ],
+          "simulationTime": 5.6969666666666505,
+          "movieSecondsEstimate": 4.475766666678581,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 104,
+          "type": "fireBurst",
+          "castId": 5,
+          "r": 1.06,
+          "hitIds": [
+            13,
+            15
+          ],
+          "simulationTime": 6.697033333333315,
+          "movieSecondsEstimate": 5.453433333345259,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 110,
+          "type": "fireBurst",
+          "castId": 6,
+          "r": 1.06,
+          "hitIds": [
+            13,
+            15
+          ],
+          "simulationTime": 6.697033333333315,
+          "movieSecondsEstimate": 5.453433333345259,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 119,
+          "type": "fireBurst",
+          "castId": 6,
+          "r": 1.06,
+          "hitIds": [
+            15
+          ],
+          "simulationTime": 7.030333333333309,
+          "movieSecondsEstimate": 5.762133333339291,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 142,
+          "type": "fireBurst",
+          "castId": 7,
+          "r": 1.06,
+          "hitIds": [
+            18
+          ],
+          "simulationTime": 8.363533333333326,
+          "movieSecondsEstimate": 7.095333333336319,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 147,
+          "type": "fireBurst",
+          "castId": 8,
+          "r": 1.06,
+          "hitIds": [
+            11
+          ],
+          "simulationTime": 8.363533333333326,
+          "movieSecondsEstimate": 7.095333333336319,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 153,
+          "type": "fireBurst",
+          "castId": 7,
+          "r": 1.06,
+          "hitIds": [
+            18
+          ],
+          "simulationTime": 8.697000000000003,
+          "movieSecondsEstimate": 7.475600000008933,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 160,
+          "type": "fireBurst",
+          "castId": 8,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 8.697000000000003,
+          "movieSecondsEstimate": 7.475600000008933,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 166,
+          "type": "fireBurst",
+          "castId": 8,
+          "r": 1.06,
+          "hitIds": [
+            23
+          ],
+          "simulationTime": 9.03026666666669,
+          "movieSecondsEstimate": 7.790866666675604,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 176,
+          "type": "fireBurst",
+          "castId": 8,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 9.363500000000032,
+          "movieSecondsEstimate": 8.114300000002979,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 183,
+          "type": "fireBurst",
+          "castId": 8,
+          "r": 1.06,
+          "hitIds": [
+            16
+          ],
+          "simulationTime": 9.69686666666672,
+          "movieSecondsEstimate": 8.438366666675604,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 196,
+          "type": "fireBurst",
+          "castId": 9,
+          "r": 1.06,
+          "hitIds": [
+            21
+          ],
+          "simulationTime": 10.36356666666675,
+          "movieSecondsEstimate": 9.126966666669643,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 203,
+          "type": "fireBurst",
+          "castId": 9,
+          "r": 1.06,
+          "hitIds": [
+            21
+          ],
+          "simulationTime": 10.69686666666677,
+          "movieSecondsEstimate": 9.474066666672625,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 221,
+          "type": "fireBurst",
+          "castId": 10,
+          "r": 1.06,
+          "hitIds": [
+            2,
+            4
+          ],
+          "simulationTime": 11.696800000000145,
+          "movieSecondsEstimate": 10.428200000008939,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 229,
+          "type": "fireBurst",
+          "castId": 11,
+          "r": 1.06,
+          "hitIds": [
+            2,
+            4
+          ],
+          "simulationTime": 12.030066666666823,
+          "movieSecondsEstimate": 10.761566666666658,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 241,
+          "type": "fireBurst",
+          "castId": 11,
+          "r": 1.06,
+          "hitIds": [
+            2,
+            31
+          ],
+          "simulationTime": 12.36350000000017,
+          "movieSecondsEstimate": 11.128200000011915,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 252,
+          "type": "fireBurst",
+          "castId": 11,
+          "r": 1.06,
+          "hitIds": [
+            31
+          ],
+          "simulationTime": 12.69683333333352,
+          "movieSecondsEstimate": 11.43573333333929,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 261,
+          "type": "fireBurst",
+          "castId": 12,
+          "r": 1.06,
+          "hitIds": [
+            28
+          ],
+          "simulationTime": 13.030100000000209,
+          "movieSecondsEstimate": 11.829000000008943,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 271,
+          "type": "fireBurst",
+          "castId": 12,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 13.363366666666888,
+          "movieSecondsEstimate": 12.119666666675606,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 290,
+          "type": "fireBurst",
+          "castId": 13,
+          "r": 1.06,
+          "hitIds": [
+            30
+          ],
+          "simulationTime": 14.696633333333619,
+          "movieSecondsEstimate": 13.444033333345258,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 295,
+          "type": "fireBurst",
+          "castId": 14,
+          "r": 1.06,
+          "hitIds": [
+            33
+          ],
+          "simulationTime": 14.696633333333619,
+          "movieSecondsEstimate": 13.444033333345258,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 303,
+          "type": "fireBurst",
+          "castId": 14,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 15.0300000000003,
+          "movieSecondsEstimate": 13.778499999999992,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 325,
+          "type": "fireBurst",
+          "castId": 16,
+          "r": 1.06,
+          "hitIds": [
+            36,
+            40
+          ],
+          "simulationTime": 16.36323333333366,
+          "movieSecondsEstimate": 15.114033333339291,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 333,
+          "type": "fireBurst",
+          "castId": 16,
+          "r": 1.06,
+          "hitIds": [
+            36,
+            40
+          ],
+          "simulationTime": 16.696566666666975,
+          "movieSecondsEstimate": 15.424066666666658,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 345,
+          "type": "fireBurst",
+          "castId": 16,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 17.02990000000029,
+          "movieSecondsEstimate": 15.796800000005955,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 357,
+          "type": "fireBurst",
+          "castId": 16,
+          "r": 1.06,
+          "hitIds": [
+            35
+          ],
+          "simulationTime": 17.69650000000025,
+          "movieSecondsEstimate": 16.444700000002975,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 363,
+          "type": "fireBurst",
+          "castId": 18,
+          "r": 1.06,
+          "hitIds": [
+            38
+          ],
+          "simulationTime": 17.69650000000025,
+          "movieSecondsEstimate": 16.444700000002975,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 368,
+          "type": "fireBurst",
+          "castId": 17,
+          "r": 1.06,
+          "hitIds": [
+            38
+          ],
+          "simulationTime": 18.029800000000236,
+          "movieSecondsEstimate": 16.736900000002976,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 386,
+          "type": "fireBurst",
+          "castId": 18,
+          "r": 1.06,
+          "hitIds": [
+            43
+          ],
+          "simulationTime": 19.02983333333352,
+          "movieSecondsEstimate": 17.804833333333328,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 391,
+          "type": "fireBurst",
+          "castId": 19,
+          "r": 1.06,
+          "hitIds": [
+            35
+          ],
+          "simulationTime": 19.02983333333352,
+          "movieSecondsEstimate": 17.804833333333328,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 401,
+          "type": "fireBurst",
+          "castId": 18,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 19.363166666666835,
+          "movieSecondsEstimate": 18.128666666672622,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 411,
+          "type": "fireBurst",
+          "castId": 19,
+          "r": 1.06,
+          "hitIds": [
+            8
+          ],
+          "simulationTime": 20.029766666666816,
+          "movieSecondsEstimate": 18.78876666667263,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 423,
+          "type": "fireBurst",
+          "castId": 19,
+          "r": 1.06,
+          "hitIds": [
+            8,
+            20
+          ],
+          "simulationTime": 20.363166666666793,
+          "movieSecondsEstimate": 19.1136666666756,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 435,
+          "type": "fireBurst",
+          "castId": 19,
+          "r": 1.06,
+          "hitIds": [
+            26
+          ],
+          "simulationTime": 20.69643333333345,
+          "movieSecondsEstimate": 19.45133333333632,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 440,
+          "type": "fireBurst",
+          "castId": 20,
+          "r": 1.06,
+          "hitIds": [
+            48
+          ],
+          "simulationTime": 20.69643333333345,
+          "movieSecondsEstimate": 19.45133333333632,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        },
+        {
+          "eventId": 448,
+          "type": "fireBurst",
+          "castId": 20,
+          "r": 1.06,
+          "hitIds": [],
+          "simulationTime": 21.029700000000094,
+          "movieSecondsEstimate": 19.79900000001192,
+          "scope": "Real fireBurst event. Approximate movie timestamp, not exact damage-to-picture synchronization."
+        }
+      ],
+      "flameGeometryWitness": {
+        "movieSecondsEstimate": 2.1239000000119193,
+        "vertices": 18312,
+        "tongues": 35,
+        "groundFlows": 21,
+        "embers": 63,
+        "fireSmoke": 9,
+        "time": 3.363799999999993
+      }
+    }
+  ]
+}

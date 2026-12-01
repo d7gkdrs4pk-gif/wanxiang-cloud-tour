@@ -1,0 +1,74 @@
+{
+  "scope": "Node actualsimulation finite fireattributes/boundedgeometry/shader-hook/reset/config/staleevent/dispose checks only; not GPU shader compilation, raster, performance, touch or physical device.",
+  "sourceSHA256": "1e25bcfc6570b60b68b5f762e5c17646f43d4439a12b0ab187e9ceed4bacbed8",
+  "electricFunctionByteUnchanged": true,
+  "checkedAttributeValues": 166924032,
+  "shaderHookChecks": 5,
+  "results": [
+    {
+      "chain": "fire",
+      "seconds": 10,
+      "actualFireBursts": 10,
+      "actualSpellHits": 10,
+      "peakFireVertices": 6144,
+      "peakRequests": 35,
+      "peakTongues": 17,
+      "peakFlows": 6,
+      "peakEmbers": 15,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "fire>wind",
+      "seconds": 10,
+      "actualFireBursts": 19,
+      "actualSpellHits": 22,
+      "peakFireVertices": 21144,
+      "peakRequests": 139,
+      "peakTongues": 40,
+      "peakFlows": 24,
+      "peakEmbers": 75,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "ice>fire",
+      "seconds": 10,
+      "actualFireBursts": 21,
+      "actualSpellHits": 15,
+      "peakFireVertices": 8688,
+      "peakRequests": 61,
+      "peakTongues": 16,
+      "peakFlows": 9,
+      "peakEmbers": 36,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "lightning>fire",
+      "seconds": 10,
+      "actualFireBursts": 13,
+      "actualSpellHits": 0,
+      "peakFireVertices": 8496,
+      "peakRequests": 60,
+      "peakTongues": 15,
+      "peakFlows": 9,
+      "peakEmbers": 36,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "fire>mirror",
+      "seconds": 10,
+      "actualFireBursts": 19,
+      "actualSpellHits": 14,
+      "peakFireVertices": 10152,
+      "peakRequests": 70,
+      "peakTongues": 30,
+      "peakFlows": 9,
+      "peakEmbers": 39,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    }
+  ]
+}

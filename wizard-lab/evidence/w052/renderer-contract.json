@@ -1,0 +1,35 @@
+{
+  "scope": "Material-only delta small sanity: two3s actualsimulation finite fireattributes/boundedcapacity/shader-hook/reset/config/staleevent/dispose checks only; original five10s geometry run retained separately; not GPU shader compilation, raster, performance, touch or physical device.",
+  "sourceSHA256": "1628e22bcea297dcbb9c869960668186619b823f472e2d6c656c6b1ad4b496a9",
+  "electricFunctionByteUnchanged": true,
+  "checkedAttributeValues": 11985864,
+  "shaderHookChecks": 2,
+  "results": [
+    {
+      "chain": "fire",
+      "seconds": 3,
+      "actualFireBursts": 2,
+      "actualSpellHits": 2,
+      "peakFireVertices": 4968,
+      "peakRequests": 33,
+      "peakTongues": 15,
+      "peakFlows": 3,
+      "peakEmbers": 15,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "fire>wind",
+      "seconds": 3,
+      "actualFireBursts": 2,
+      "actualSpellHits": 2,
+      "peakFireVertices": 12648,
+      "peakRequests": 79,
+      "peakTongues": 25,
+      "peakFlows": 15,
+      "peakEmbers": 39,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    }
+  ]
+}

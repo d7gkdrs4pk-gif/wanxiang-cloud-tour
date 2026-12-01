@@ -1,0 +1,217 @@
+{
+  "scope": "Independent final65f6154 material-delta source/author-report review. Reused lifecycle review from600b365 and unchanged filled-geometry review from8701bf8; rechecked final immutable/hash/archive/manifest and exact geometry/noise code. No new game, CPU sweep, browser, GPU compile, raster, media or performance test.",
+  "sourceCommit": "65f6154",
+  "rendererSHA256": "1628e22bcea297dcbb9c869960668186619b823f472e2d6c656c6b1ad4b496a9",
+  "sourceIntegrityReport": "contracts-source-integrity.json",
+  "checks": {
+    "immutable11": true,
+    "runtime18": true,
+    "electricFunctionByteExact": true,
+    "oldW05Archive": true,
+    "oldW051Archive": true,
+    "authorSourceMatches": true,
+    "fixedRequestAndVertexBuffers": true,
+    "prewriteCapacityChecked": true,
+    "resetAndPerFrameClearReviewed": true,
+    "fireLaunchConfigPruneReviewed": true,
+    "staleBurstSteamGuardReviewed": true,
+    "geometryMaterialNoiseDisposeReviewed": true,
+    "eventRadiusAndTargetsOwnedByImmutableSimulation": true,
+    "noNewExternalAssetOrRuntimeImport": true,
+    "deltaLimitedToFireAppearanceCacheAndManifest": true,
+    "fireGeometryDrawIdenticalTo8701bf8": true,
+    "noiseGeneratorExactTo8701bf8": true,
+    "shaderNoiseReadsStillTwo": true
+  },
+  "archives": [
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/main.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/style.css",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/world.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/spells.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/rules.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/simulation.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/garden-layout.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/garden.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/combat-renderer.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/audio.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/hero-book.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05",
+      "path": "wizard-lab/atelier-w05/runtime-manifest.json",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/main.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/style.css",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/world.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/spells.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/rules.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/simulation.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/garden-layout.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/garden.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/combat-renderer.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/audio.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/hero-book.js",
+      "matches": true
+    },
+    {
+      "stage": "W.05.1",
+      "path": "wizard-lab/atelier-w051/runtime-manifest.json",
+      "matches": true
+    }
+  ],
+  "budget": {
+    "additionalFireDrawCallsAtMost": 1,
+    "fireVertexCapacity": 32768,
+    "requestCapacity": 256,
+    "dynamicAttributeBytes": 1441792,
+    "noiseTextureBytes": 65536,
+    "authorPeakFireVertices": 12648,
+    "authorPeakRequests": 79,
+    "authorMaxOptionalDrops": 0,
+    "authorPeakScope": "Final material sanity, two3s families only.",
+    "inheritedGeometryPeakFireVertices": 21144,
+    "inheritedGeometryPeakRequests": 139,
+    "inheritedGeometryPeakScope": "8701bf8 five10s families; exact geometrydraw code retained, not final whole-renderer rerun."
+  },
+  "authorReport": {
+    "path": "fire-render-material-delta-check.json",
+    "SHA256": "567c4191fdcaa50264b72f94cf52ce9dfeb3d120b9c05a8a30bd4b03715654e6",
+    "families": [
+      "fire",
+      "fire>wind"
+    ],
+    "secondsPerFamily": 3,
+    "checkedAttributeValues": 11985864,
+    "shaderHookScope": "String hook insertion only, not actual GPU shader compile."
+  },
+  "reviewNotes": [
+    "Main fireball starts at existing real projectile visual tip, tail extends backward cosmetically.",
+    "FireBurst position and r come from original actual instant-hit event. Ragged short groundarcs, tongues, smoke and embers are decorative .85sec; they do not create ongoing ground damage.",
+    "Groundflow/tongue/ember width may extend beyond the simulation radius; do not describe visible edge as exact damage boundary.",
+    "Config switches drop obsolete fire trails and burst/steam/bulge effects; stale fire/steam events are guarded. Simulation clears event list and entities using original setSpellChain.",
+    "Single128x128 original deterministic noise texture, two samples per fragment; actual software performance must come from native windows."
+  ],
+  "limitations": [
+    "This source review cannot judge flame appearance or mobile legibility. Parent must inspect actual normal-camera phoneframe.",
+    "No native performance or physical iPhone/WeChat claim, no all155 replay or fullgame victory."
+  ],
+  "passed": true,
+  "stageComparison": {
+    "previousSource": "8701bf8",
+    "preservedReview": "stage-8701bf8/contracts-review.json",
+    "previousNativeStatus": "Filled silhouette improved but parent/QA rejected plastic fixed yellowridge; not final art approval.",
+    "currentSource": "65f6154",
+    "changedPaths": [
+      "wizard-lab/atelier/combat-renderer.js",
+      "wizard-lab/atelier/main.js",
+      "wizard-lab/atelier/runtime-manifest.json",
+      "wizard-lab/spell-garden.html"
+    ],
+    "sourceDiff": "material-delta-source.diff",
+    "diffSHA256": "ba4c3a82b0cb235c83205b542a981d109d4ec8c30572b5a0bde80b179f714e7a",
+    "reviewedChanges": [
+      "Existing2noise samples now drive warped advection heatfield, color and tornupperedge.",
+      "Vertex terminal alpha changed .74/.26 to .9/.1; positions and geometrydraw exact.",
+      "Burning-only inherited brownwindhelix removed; nonfirewind retains original3ribbons and arguments.",
+      "Only main/HTMLcachekey w052b→w052c and generatedmanifesthashes changed outside fireauthoring."
+    ],
+    "unchanged": [
+      "Lightning function exact bytes",
+      "All11gameplay/model/input modules",
+      "Firegeometrydraw and original128x128noise generator",
+      "Firebatch capacities/queue/lifecycle/dispose/configguards",
+      "Actual hit/targets/radii/simulation"
+    ]
+  },
+  "inheritedGeometryReport": {
+    "sourceCommit": "8701bf8",
+    "path": "prefinish-filled/fire-render-check.json",
+    "scope": "Preserved five10s CPU geometry report; not whole finalsource retest."
+  }
+}

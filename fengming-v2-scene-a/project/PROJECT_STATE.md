@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.65
+
+怪诞小法师W.05.2（2026-12-01）：最新可操作试玩 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w052 ，W.05.1固定对照 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w051.html?v=w051 。用户指定火焰形态参考，本轮只升级火球／爆燃／火龙卷的实时表现；原山门正式入口、森林、已有装备进度、W.05与W.04对照保持。
+
+原创卷焰网格＋128²程序噪声，用上卷热区形成亮黄火丝、橙红火身、碎边流火、余烬与短暗烟。固定32,768顶点／256请求单火批次，与原16实例池＋单电弧批次并用，不加bloom。火球前沿、实际fireBurst与移动tornado仍来自原模拟；余焰不加持续伤害。11项固定模块、原电弧8687B函数、24项旧版归档保持；本轮未调用Runway或取用参考图中的商店素材。
+
+最终源65f6154，18实际响应字节／SHA匹配、源码前后一致，0script／console／failedrequest／contextloss。最终两个独立原生触控20秒窗纯火／火风：21／47法术命中、21／43爆破，纯火球HP80→76实际受伤4点、火风HP80未受伤／火焰0溢出丢弃。25.622／25.001次绘制提交每秒，P95 83.3／83.4ms；云端Chromium156／SwiftShader软件WebGL2、390×844 CSS／DPR.75／292×633／MSAA4，模拟原速。不是GPU呈现率、25编码FPS或实体iPhone／微信真机结果，未达稳定30／60宣称，本轮无真机成绩。
+
+影片15.00／15.00秒、390×844／25编码FPS、连续原速静音、无变速插帧拼接或后补火焰，游戏内仍有音效；选帧与数据 https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w052/ 。首次600b365功能通过但美术返修，8701bf8填厚后再做材质差异；最终两新窗口独立记录，四方向和独立暂停等同UI旧探针明确沿用600b，未重跑全局或155。CPU前同几何五族10秒及最终材质两族3秒检查范围分列，不冒充栅格。详细来源、实际范围见wizard-lab/atelier/README.md。以下V1.64及历史保持；旧同路径版本参数现随当前入口更新，固定W.05.1请用独立对照。
+
 # 凤鸣山门｜项目状态 V1.64
 
 怪诞小法师W.05.1（2026-12-01）：最新可操作试玩 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w051 ，新增W.05独立对照 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w05.html?v=w05 。原山门正式入口、森林、W.04与旧装备进度保持。用户本轮指定自然分叉雷电参考，并要求“编排”入口改名“魔法组合”。
