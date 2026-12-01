@@ -1,0 +1,97 @@
+{
+  "source": "/workspace/qa-wizard-motion/public/raw/page@f3e5760b35a366cc028b970f0d15ddae.webm",
+  "trimSeconds": 4.13129999999702,
+  "takeSeconds": 12,
+  "poses": {
+    "idle": {
+      "pagePerformanceNow": 6592.1,
+      "simulationTime": 5.049799999999995,
+      "mode": "idle",
+      "cast": {
+        "active": false,
+        "time": 0,
+        "duration": 0.84,
+        "progress": 0,
+        "phase": "none",
+        "phaseTime": 0,
+        "serial": 0,
+        "releaseSerial": 0
+      },
+      "atDeliveredVideoSeconds": 1.9166000000000003,
+      "sourceVideoPTS": 6.0478999999970195,
+      "scope": "Normal full390x844 actual encoded source frame, no repaint or zoom."
+    },
+    "walk": {
+      "pagePerformanceNow": 9675.4,
+      "simulationTime": 8.1331,
+      "mode": "walk",
+      "cast": {
+        "active": false,
+        "time": 0,
+        "duration": 0.84,
+        "progress": 0,
+        "phase": "none",
+        "phaseTime": 0,
+        "serial": 0,
+        "releaseSerial": 0
+      },
+      "atDeliveredVideoSeconds": 4.999899999999999,
+      "sourceVideoPTS": 9.131199999997019,
+      "scope": "Normal full390x844 actual encoded source frame, no repaint or zoom."
+    },
+    "anticipation": {
+      "pagePerformanceNow": 14691.8,
+      "simulationTime": 13.149500000000232,
+      "mode": "cast",
+      "cast": {
+        "active": true,
+        "time": 0.19999999999999998,
+        "duration": 0.84,
+        "progress": 0.23809523809523808,
+        "phase": "anticipation",
+        "phaseTime": 0.19999999999999998,
+        "serial": 2,
+        "releaseSerial": 1
+      },
+      "atDeliveredVideoSeconds": 10.0163,
+      "sourceVideoPTS": 14.14759999999702,
+      "scope": "Normal full390x844 actual encoded source frame, no repaint or zoom."
+    },
+    "release": {
+      "pagePerformanceNow": 14875.1,
+      "simulationTime": 13.33280000000024,
+      "mode": "cast",
+      "cast": {
+        "active": true,
+        "time": 0.38330000000000103,
+        "duration": 0.84,
+        "progress": 0.45630952380952505,
+        "phase": "release",
+        "phaseTime": 0.07330000000000103,
+        "serial": 2,
+        "releaseSerial": 2
+      },
+      "atDeliveredVideoSeconds": 10.1996,
+      "sourceVideoPTS": 14.330899999997019,
+      "scope": "Normal full390x844 actual encoded source frame, no repaint or zoom."
+    },
+    "recover": {
+      "pagePerformanceNow": 15108.5,
+      "simulationTime": 13.56620000000025,
+      "mode": "cast",
+      "cast": {
+        "active": true,
+        "time": 0.616700000000001,
+        "duration": 0.84,
+        "progress": 0.734166666666668,
+        "phase": "recover",
+        "phaseTime": 0.18670000000000103,
+        "serial": 2,
+        "releaseSerial": 2
+      },
+      "atDeliveredVideoSeconds": 10.433,
+      "sourceVideoPTS": 14.564299999997019,
+      "scope": "Normal full390x844 actual encoded source frame, no repaint or zoom."
+    }
+  }
+}

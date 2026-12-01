@@ -1,0 +1,138 @@
+{
+  "version": "W.01",
+  "sourceCommit": "28cbd82fd747f3fe2b889c0a0f2f11ffbb32eea1",
+  "file": "character-motion-12s.mp4",
+  "bytes": 1166561,
+  "SHA256": "501147a17d69e4afd0be1a7d0031af58ca9325dd3c3106117015f1faa096f3df",
+  "durationSeconds": 11.96,
+  "originalSpeed": true,
+  "singleContinuousTake": true,
+  "noSpeedChanges": true,
+  "noSplicing": true,
+  "audioCaptured": false,
+  "silent": true,
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "environment": "Cloud Chromium156 SwiftShader WebGL2,390x844 CSS viewport, actual renderDPR.85, AAoff/contact shadows; not hardware phone result",
+  "scope": "Interactive 3D character motion study, not a full combat level. Idle, walking, native joystick with two-finger cast, release to idle and planted cast. Separate game-size/pause tests are outside this12s take.",
+  "gameSizeScreenshotScope": "Separate paused scale diagnostic after the take, not from the12s clip. About70CSS px visible hero.",
+  "videoTrimSeconds": 4.13129999999702,
+  "markerScope": "Marker/frame encoding quantization only, not a bound on all GPU-present or page-time-to-picture latency. Animation-clock progression is independently measured from actual snapshots.",
+  "encodingFPS": 25,
+  "screenshots": [
+    {
+      "file": "pose-idle.png",
+      "atDeliveredVideoSeconds": 1.9166000000000003,
+      "source": "actual full390x844 encoded frame, no repaint or zoom"
+    },
+    {
+      "file": "pose-walk.png",
+      "atDeliveredVideoSeconds": 4.999899999999999,
+      "source": "actual full390x844 encoded frame, no repaint or zoom"
+    },
+    {
+      "file": "pose-anticipation.png",
+      "atDeliveredVideoSeconds": 10.0163,
+      "source": "actual full390x844 encoded frame, no repaint or zoom"
+    },
+    {
+      "file": "pose-release.png",
+      "atDeliveredVideoSeconds": 10.1996,
+      "source": "actual full390x844 encoded frame, no repaint or zoom"
+    },
+    {
+      "file": "pose-recover.png",
+      "atDeliveredVideoSeconds": 10.433,
+      "source": "actual full390x844 encoded frame, no repaint or zoom"
+    }
+  ],
+  "probe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 390,
+        "height": 844,
+        "coded_width": 390,
+        "coded_height": 844,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "195:422",
+        "pix_fmt": "yuv420p",
+        "level": 30,
+        "color_range": "tv",
+        "color_space": "bt470bg",
+        "chroma_location": "center",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "25/1",
+        "avg_frame_rate": "25/1",
+        "time_base": "1/12800",
+        "start_pts": 512,
+        "start_time": "0.040000",
+        "duration_ts": 153088,
+        "duration": "11.960000",
+        "bit_rate": "777314",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "299",
+        "extradata_size": 52,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "eng",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc61.19.101 libx264"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/workspace/wanxiang-cloud-tour/wizard-lab/evidence/w01/character-motion-12s.mp4",
+      "nb_streams": 1,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.040000",
+      "duration": "11.960000",
+      "size": "1166561",
+      "bit_rate": "780308",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf61.7.103"
+      }
+    }
+  }
+}

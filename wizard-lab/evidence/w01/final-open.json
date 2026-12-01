@@ -1,0 +1,2005 @@
+{
+  "URL": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/?v=w01",
+  "version": "怪诞小法师 · 动作试验 W.01",
+  "sourceCommit": "28cbd82fd747f3fe2b889c0a0f2f11ffbb32eea1",
+  "status": "passed",
+  "scope": "Independent root final public re-open with native touches, not a new FPS measurement or full combat level",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "requestedDeviceScaleFactor": 3,
+  "initial": {
+    "version": "怪诞小法师 · 动作试验 W.01",
+    "renderFrameCounter": 7,
+    "ready": true,
+    "paused": false,
+    "time": 0.4667,
+    "mode": "idle",
+    "demoMode": "idle",
+    "rootPosition": [
+      0,
+      -0.01116,
+      0
+    ],
+    "heading": 0,
+    "input": {
+      "x": 0,
+      "y": 0,
+      "active": false
+    },
+    "view": "showcase",
+    "gameSizeTargetCSS": 68,
+    "softwareRendering": true,
+    "quality": {
+      "antialias": false,
+      "shadows": "foot-contact-blobs",
+      "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+    },
+    "groundY": 0,
+    "meshSoleRestOffset": 0.01116,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 0.85,
+    "motion": {
+      "version": "W.0.1",
+      "mode": "auto",
+      "time": 0.4667,
+      "walking": false,
+      "walkingInPlace": false,
+      "effectiveSpeed": 0,
+      "locomotionPhase": 0,
+      "walkWeight": 0,
+      "heading": 0,
+      "reducedMotion": false,
+      "dt": 6.666666666675647e-05,
+      "cast": {
+        "active": false,
+        "time": 0,
+        "duration": 0.84,
+        "progress": 0,
+        "phase": "none",
+        "phaseTime": 0,
+        "serial": 0,
+        "releaseSerial": 0
+      },
+      "joints": {
+        "hips": [
+          0,
+          0.12872688419983205,
+          0.03218172104995801
+        ],
+        "spine": [
+          -0.011033732931414174,
+          0.08275299698560631,
+          -0.07373334213729428
+        ],
+        "chest": [
+          -0.0,
+          -0.312622433056735,
+          0.05494193736661616
+        ],
+        "head": [
+          0.019279535509896195,
+          0.11935104747362295,
+          0.029562202137639427
+        ],
+        "hatTip": [
+          0.031499041121787356,
+          0.0058092408751972665,
+          0.04360718454891022
+        ],
+        "scarf": [
+          0.0030015199308920247,
+          0.01317988890577768,
+          -0.003989264841576856
+        ],
+        "upperArm_L": [
+          -0.04364575039681664,
+          -0.03458554083675155,
+          0.10677214219758441
+        ],
+        "upperArm_R": [
+          0.044066460411522,
+          0.020813950697926416,
+          -0.05999971347708164
+        ],
+        "foreArm_L": [
+          -0.06598605896598153,
+          0.03218172104995801,
+          0.019769833358666517
+        ],
+        "foreArm_R": [
+          -0.055699685197757615,
+          0,
+          0.008964586591152384
+        ],
+        "hand_L": [
+          0.02699917810438916,
+          -0.017131393929929014,
+          0.0011724451741805706
+        ],
+        "hand_R": [
+          0,
+          0.00658994445288884,
+          0
+        ],
+        "thigh_L": [
+          -0.2048048050750058,
+          0.038699693450061017,
+          -0.059079074554375076
+        ],
+        "thigh_R": [
+          -0.25279101992575453,
+          -0.016878202926086164,
+          -0.07712261410452029
+        ],
+        "shin_L": [
+          0.4685525766115247,
+          -0.05416440114435226,
+          0.026444123236081384
+        ],
+        "shin_R": [
+          0.41345985002383207,
+          0.05063869547464579,
+          0.025812596732221613
+        ],
+        "foot_L": [
+          -0.25815735580101384,
+          -0.09535151711455973,
+          0.022098941867560666
+        ],
+        "foot_R": [
+          -0.1621994853987535,
+          -0.1389473317674621,
+          0.004687406523478075
+        ]
+      },
+      "feet": {
+        "L": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            -0.2278500339031222,
+            0.13764008096695013,
+            0.013950000661611561
+          ],
+          "actual": [
+            -0.2278500339031222,
+            0.1376400809669503,
+            0.013950000661611492
+          ],
+          "sole": [
+            -0.2278500339031222,
+            -0.011159999999999837,
+            0.013950000661611492
+          ],
+          "local": [
+            -0.2278500339031222,
+            0.1488000809669503,
+            0.013950000661611492
+          ],
+          "error": 1.8041124150158794e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0
+        },
+        "R": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.19995003257989907,
+            0.13764008096695013,
+            0.013950000661611561
+          ],
+          "actual": [
+            0.19995003257989907,
+            0.13764008096695024,
+            0.013950000661611554
+          ],
+          "sole": [
+            0.19995003257989907,
+            -0.011159999999999892,
+            0.013950000661611554
+          ],
+          "local": [
+            0.19995003257989907,
+            0.14880008096695024,
+            0.013950000661611554
+          ],
+          "error": 1.1123893155135927e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0
+        }
+      },
+      "rootWorld": [
+        0,
+        -0.01116,
+        0
+      ],
+      "rootLocal": [
+        0,
+        0,
+        0
+      ],
+      "missingNodes": [],
+      "teleportResets": 0,
+      "correctiveSteps": 0,
+      "swingReachClips": 0,
+      "maxSwingReachClip": 0,
+      "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+    },
+    "renderer": {
+      "calls": 59,
+      "triangles": 19510,
+      "geometries": 59,
+      "textures": 1,
+      "isWebGL2": true,
+      "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "model": {
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+      "loaded": true,
+      "meshes": 33,
+      "triangles": 15896
+    },
+    "camera": {
+      "viewHeight": 6.2,
+      "position": [
+        3.5,
+        4.6,
+        6.2
+      ],
+      "target": [
+        0,
+        1.2,
+        0
+      ]
+    },
+    "releaseSerial": 0,
+    "errors": []
+  },
+  "afterIdle": {
+    "version": "怪诞小法师 · 动作试验 W.01",
+    "renderFrameCounter": 33,
+    "ready": true,
+    "paused": false,
+    "time": 1.3166000000000004,
+    "mode": "idle",
+    "demoMode": "idle",
+    "rootPosition": [
+      0,
+      -0.01116,
+      0
+    ],
+    "heading": 0,
+    "input": {
+      "x": 0,
+      "y": 0,
+      "active": false
+    },
+    "view": "showcase",
+    "gameSizeTargetCSS": 68,
+    "softwareRendering": true,
+    "quality": {
+      "antialias": false,
+      "shadows": "foot-contact-blobs",
+      "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+    },
+    "groundY": 0,
+    "meshSoleRestOffset": 0.01116,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 0.85,
+    "motion": {
+      "version": "W.0.1",
+      "mode": "auto",
+      "time": 1.3166000000000004,
+      "walking": false,
+      "walkingInPlace": false,
+      "effectiveSpeed": 0,
+      "locomotionPhase": 0,
+      "walkWeight": 0,
+      "heading": 0,
+      "reducedMotion": false,
+      "dt": 3.333333333360722e-05,
+      "cast": {
+        "active": false,
+        "time": 0,
+        "duration": 0.84,
+        "progress": 0,
+        "phase": "none",
+        "phaseTime": 0,
+        "serial": 0,
+        "releaseSerial": 0
+      },
+      "joints": {
+        "hips": [
+          0,
+          -0.02090851260994117,
+          -0.005227128152485293
+        ],
+        "spine": [
+          0.001792158223709243,
+          -0.013441186677819322,
+          0.027114678520310707
+        ],
+        "chest": [
+          -0.0,
+          0.05077781633842856,
+          -0.03105113003652003
+        ],
+        "head": [
+          0.03490173009033611,
+          -0.05218585231054521,
+          0.01330239243365621
+        ],
+        "hatTip": [
+          0.03659363513010434,
+          0.026296954310309203,
+          0.09020039697853274
+        ],
+        "scarf": [
+          0.0366061228345889,
+          0.03408532753488607,
+          0.10409631883373234
+        ],
+        "upperArm_L": [
+          0.03227811909492702,
+          0.013626655036041012,
+          0.060005095947431274
+        ],
+        "upperArm_R": [
+          -0.015426484637838415,
+          0.00742481194219552,
+          -0.006708711696954757
+        ],
+        "foreArm_L": [
+          -0.08113583367693808,
+          -0.005227128152485293,
+          0.0511279913023291
+        ],
+        "foreArm_R": [
+          -0.08327116147401532,
+          0,
+          0.01513150407899942
+        ],
+        "hand_L": [
+          0.03136597296866086,
+          -0.035435870241566435,
+          0.05890647295009077
+        ],
+        "hand_R": [
+          0,
+          0.017042663767443036,
+          0
+        ],
+        "thigh_L": [
+          -0.243730989574286,
+          0.034090203649310695,
+          0.03660372922300574
+        ],
+        "thigh_R": [
+          -0.2383464703798649,
+          -0.027526583436910144,
+          0.019140984055631423
+        ],
+        "shin_L": [
+          0.4465932002602658,
+          -0.06748034588455164,
+          -0.03334498523039995
+        ],
+        "shin_R": [
+          0.4596810878157914,
+          0.04101560256741672,
+          -0.03056902529932232
+        ],
+        "foot_L": [
+          -0.20512394191047545,
+          0.03832179047392201,
+          0.02424696011949527
+        ],
+        "foot_R": [
+          -0.22016199320354923,
+          -0.003573854301301171,
+          0.0009766138998818688
+        ]
+      },
+      "feet": {
+        "L": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            -0.2278500339031222,
+            0.13764008096695013,
+            0.013950000661611561
+          ],
+          "actual": [
+            -0.22785003390312222,
+            0.1376400809669499,
+            0.013950000661611478
+          ],
+          "sole": [
+            -0.22785003390312222,
+            -0.011160000000000225,
+            0.013950000661611478
+          ],
+          "local": [
+            -0.22785003390312222,
+            0.1488000809669499,
+            0.013950000661611478
+          ],
+          "error": 2.387624894196368e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0
+        },
+        "R": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.19995003257989907,
+            0.13764008096695013,
+            0.013950000661611561
+          ],
+          "actual": [
+            0.19995003257989907,
+            0.13764008096695002,
+            0.013950000661611325
+          ],
+          "sole": [
+            0.19995003257989907,
+            -0.011160000000000114,
+            0.013950000661611325
+          ],
+          "local": [
+            0.19995003257989907,
+            0.14880008096695002,
+            0.013950000661611325
+          ],
+          "error": 2.607399605677454e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0
+        }
+      },
+      "rootWorld": [
+        0,
+        -0.01116,
+        0
+      ],
+      "rootLocal": [
+        0,
+        0,
+        0
+      ],
+      "missingNodes": [],
+      "teleportResets": 0,
+      "correctiveSteps": 0,
+      "swingReachClips": 0,
+      "maxSwingReachClip": 0,
+      "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+    },
+    "renderer": {
+      "calls": 59,
+      "triangles": 19510,
+      "geometries": 59,
+      "textures": 1,
+      "isWebGL2": true,
+      "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "model": {
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+      "loaded": true,
+      "meshes": 33,
+      "triangles": 15896
+    },
+    "camera": {
+      "viewHeight": 6.2,
+      "position": [
+        3.5,
+        4.6,
+        6.2
+      ],
+      "target": [
+        0,
+        1.2,
+        0
+      ]
+    },
+    "releaseSerial": 0,
+    "errors": []
+  },
+  "afterMoveAndCast": {
+    "version": "怪诞小法师 · 动作试验 W.01",
+    "renderFrameCounter": 113,
+    "ready": true,
+    "paused": false,
+    "time": 3.8831999999999907,
+    "mode": "idle",
+    "demoMode": "idle",
+    "rootPosition": [
+      0.29686694603400676,
+      -0.01116,
+      -0.612478068080879
+    ],
+    "heading": 2.689906295317528,
+    "input": {
+      "x": 0,
+      "y": 0,
+      "active": false
+    },
+    "view": "showcase",
+    "gameSizeTargetCSS": 68,
+    "softwareRendering": true,
+    "quality": {
+      "antialias": false,
+      "shadows": "foot-contact-blobs",
+      "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+    },
+    "groundY": 0,
+    "meshSoleRestOffset": 0.01116,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 0.85,
+    "motion": {
+      "version": "W.0.1",
+      "mode": "auto",
+      "time": 3.8831999999999907,
+      "walking": false,
+      "walkingInPlace": false,
+      "effectiveSpeed": 0,
+      "locomotionPhase": 0.31350274925956234,
+      "walkWeight": 6.848368207324563e-09,
+      "heading": 2.689906295317528,
+      "reducedMotion": false,
+      "dt": 6.666666666630544e-05,
+      "cast": {
+        "active": false,
+        "time": 0.84,
+        "duration": 0.84,
+        "progress": 1,
+        "phase": "none",
+        "phaseTime": 0,
+        "serial": 1,
+        "releaseSerial": 1
+      },
+      "joints": {
+        "hips": [
+          0,
+          -0.0391231069305659,
+          -0.009780776688442086
+        ],
+        "spine": [
+          0.003353409204412399,
+          -0.025150569033092988,
+          0.036168798792707964
+        ],
+        "chest": [
+          -8.218041848789475e-11,
+          0.09501325979269719,
+          -0.036809692990480605
+        ],
+        "head": [
+          -0.03464964666169337,
+          -0.0660859443526463,
+          0.007470264761634943
+        ],
+        "hatTip": [
+          0.028337143606222144,
+          0.022993561706482996,
+          0.07516832629338864
+        ],
+        "scarf": [
+          0.03280247526739644,
+          0.028920490037099508,
+          0.09523746257619849
+        ],
+        "upperArm_L": [
+          0.036159389496991316,
+          0.017790874868205336,
+          0.05269444264680306
+        ],
+        "upperArm_R": [
+          -0.02090856057319571,
+          0.003495381691583284,
+          -0.002904670604984873
+        ],
+        "foreArm_L": [
+          -0.08817037362680823,
+          -0.00978077684620283,
+          0.04338073505564926
+        ],
+        "foreArm_R": [
+          -0.08924502718734387,
+          0,
+          0.012352035401307805
+        ],
+        "hand_L": [
+          0.0242889799905024,
+          -0.02953041378950906,
+          0.05335731217160266
+        ],
+        "hand_R": [
+          0,
+          0.014460245018549754,
+          0
+        ],
+        "thigh_L": [
+          -0.2469935289761347,
+          0.03306874178331941,
+          0.04833151710069949
+        ],
+        "thigh_R": [
+          -0.23503395451358683,
+          -0.02855722411544613,
+          0.030978533327022134
+        ],
+        "shin_L": [
+          0.4420921361802569,
+          -0.06863475558041345,
+          -0.04028891368890264
+        ],
+        "shin_R": [
+          0.4634501321878829,
+          0.039328029342171535,
+          -0.03802479760967851
+        ],
+        "foot_L": [
+          -0.19831969471165975,
+          0.0546899210392172,
+          0.0239216961521791
+        ],
+        "foot_R": [
+          -0.22681249237315027,
+          0.012787224691437445,
+          0.0011798627374176038
+        ]
+      },
+      "feet": {
+        "L": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.5079553710225679,
+            0.13764008096695013,
+            -0.5255762999517929
+          ],
+          "actual": [
+            0.5079553710225679,
+            0.13764008096695007,
+            -0.5255762999517928
+          ],
+          "sole": [
+            0.5079553710225679,
+            -0.011160000000000059,
+            -0.5255762999517928
+          ],
+          "local": [
+            -0.2278500339031222,
+            0.14880008096695008,
+            0.01395000066161145
+          ],
+          "error": 1.2412670766236366e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.5662076115913434
+        },
+        "R": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.12305838300979927,
+            0.13764008096695013,
+            -0.712303923782805
+          ],
+          "actual": [
+            0.12305838300979931,
+            0.13764008096695013,
+            -0.712303923782805
+          ],
+          "sole": [
+            0.12305838300979931,
+            -0.011160000000000003,
+            -0.712303923782805
+          ],
+          "local": [
+            0.19995003257989902,
+            0.14880008096695013,
+            0.013950000661611561
+          ],
+          "error": 4.163336342344337e-17,
+          "correctiveStep": false,
+          "requestedDistance": 0.6849811114761448
+        }
+      },
+      "rootWorld": [
+        0.29686694603400676,
+        -0.01116,
+        -0.612478068080879
+      ],
+      "rootLocal": [
+        0,
+        0,
+        0
+      ],
+      "missingNodes": [],
+      "teleportResets": 0,
+      "correctiveSteps": 2,
+      "swingReachClips": 0,
+      "maxSwingReachClip": 0,
+      "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+    },
+    "renderer": {
+      "calls": 57,
+      "triangles": 19486,
+      "geometries": 59,
+      "textures": 1,
+      "isWebGL2": true,
+      "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "model": {
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+      "loaded": true,
+      "meshes": 33,
+      "triangles": 15896
+    },
+    "camera": {
+      "viewHeight": 6.2,
+      "position": [
+        3.7968669460340068,
+        4.6,
+        5.587521931919121
+      ],
+      "target": [
+        0.29686694603400676,
+        1.2,
+        -0.612478068080879
+      ]
+    },
+    "releaseSerial": 1,
+    "errors": []
+  },
+  "pauseBefore": {
+    "version": "怪诞小法师 · 动作试验 W.01",
+    "renderFrameCounter": 134,
+    "ready": true,
+    "paused": true,
+    "time": 4.516499999999992,
+    "mode": "idle",
+    "demoMode": "idle",
+    "rootPosition": [
+      0.29686694603400676,
+      -0.01116,
+      -0.612478068080879
+    ],
+    "heading": 2.689906295317528,
+    "input": {
+      "x": 0,
+      "y": 0,
+      "active": false
+    },
+    "view": "showcase",
+    "gameSizeTargetCSS": 68,
+    "softwareRendering": true,
+    "quality": {
+      "antialias": false,
+      "shadows": "foot-contact-blobs",
+      "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+    },
+    "groundY": 0,
+    "meshSoleRestOffset": 0.01116,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 0.85,
+    "motion": {
+      "version": "W.0.1",
+      "mode": "auto",
+      "time": 4.516499999999992,
+      "walking": false,
+      "walkingInPlace": false,
+      "effectiveSpeed": 0,
+      "locomotionPhase": 0.31350274925956234,
+      "walkWeight": 3.428646870577718e-12,
+      "heading": 2.689906295317528,
+      "reducedMotion": false,
+      "dt": 0.016599999999999455,
+      "cast": {
+        "active": false,
+        "time": 0.84,
+        "duration": 0.84,
+        "progress": 1,
+        "phase": "none",
+        "phaseTime": 0,
+        "serial": 1,
+        "releaseSerial": 1
+      },
+      "joints": {
+        "hips": [
+          0,
+          -0.13392476543169984,
+          -0.03348119135793533
+        ],
+        "spine": [
+          0.01147926560846205,
+          -0.08609449206346537,
+          0.06524697837889405
+        ],
+        "chest": [
+          -4.1143762446932617e-14,
+          0.32524585890559304,
+          -0.040404629133788936
+        ],
+        "head": [
+          -0.020833287956562294,
+          -0.09933234804859689,
+          -0.04446520297931115
+        ],
+        "hatTip": [
+          -0.0643557901486175,
+          -0.026671724183126435,
+          -0.11903588316980013
+        ],
+        "scarf": [
+          -0.031211916794163172,
+          -0.041144311471951085,
+          -0.07418602033609814
+        ],
+        "upperArm_L": [
+          0.02633377871093036,
+          0.02991718779127467,
+          0.0055825575442335
+        ],
+        "upperArm_R": [
+          -0.039584138587286204,
+          -0.02983689465642331,
+          0.001866728352733063
+        ],
+        "foreArm_L": [
+          -0.15385590726214002,
+          -0.03348119135801431,
+          -0.061716467207926624
+        ],
+        "foreArm_R": [
+          -0.1349995792627395,
+          0,
+          -0.02188752973271177
+        ],
+        "hand_L": [
+          -0.05516210584179399,
+          0.04676409695962014,
+          -0.04597097629887981
+        ],
+        "hand_R": [
+          0,
+          -0.020572155735975543,
+          0
+        ],
+        "thigh_L": [
+          -0.2586597663941011,
+          0.026675852448150326,
+          0.10879545822960524
+        ],
+        "thigh_R": [
+          -0.2125380438002034,
+          -0.03244979309857282,
+          0.0921630428895799
+        ],
+        "shin_L": [
+          0.41254193953077295,
+          -0.07247562190621407,
+          -0.07413057115248498
+        ],
+        "shin_R": [
+          0.47643444479313896,
+          0.029324546395934337,
+          -0.07783546195675993
+        ],
+        "foot_L": [
+          -0.161311157691894,
+          0.14035712142509862,
+          0.019792498736393976
+        ],
+        "foot_R": [
+          -0.26041430198566806,
+          0.09768196325482095,
+          0.004200177655821022
+        ]
+      },
+      "feet": {
+        "L": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.5079553710225679,
+            0.13764008096695013,
+            -0.5255762999517929
+          ],
+          "actual": [
+            0.5079553710225678,
+            0.1376400809669503,
+            -0.5255762999517928
+          ],
+          "sole": [
+            0.5079553710225678,
+            -0.011159999999999837,
+            -0.5255762999517928
+          ],
+          "local": [
+            -0.22785003390312208,
+            0.1488000809669503,
+            0.01395000066161134
+          ],
+          "error": 2.2887833992611187e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.5662076115913434
+        },
+        "R": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.12305838300979927,
+            0.13764008096695013,
+            -0.712303923782805
+          ],
+          "actual": [
+            0.12305838300979927,
+            0.13764008096695024,
+            -0.712303923782805
+          ],
+          "sole": [
+            0.12305838300979927,
+            -0.011159999999999892,
+            -0.712303923782805
+          ],
+          "local": [
+            0.19995003257989905,
+            0.14880008096695024,
+            0.01395000066161145
+          ],
+          "error": 1.1102230246251565e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.6849811114761448
+        }
+      },
+      "rootWorld": [
+        0.29686694603400676,
+        -0.01116,
+        -0.612478068080879
+      ],
+      "rootLocal": [
+        0,
+        0,
+        0
+      ],
+      "missingNodes": [],
+      "teleportResets": 0,
+      "correctiveSteps": 2,
+      "swingReachClips": 0,
+      "maxSwingReachClip": 0,
+      "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+    },
+    "renderer": {
+      "calls": 57,
+      "triangles": 19486,
+      "geometries": 59,
+      "textures": 1,
+      "isWebGL2": true,
+      "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "model": {
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+      "loaded": true,
+      "meshes": 33,
+      "triangles": 15896
+    },
+    "camera": {
+      "viewHeight": 6.2,
+      "position": [
+        3.7968669460340068,
+        4.6,
+        5.587521931919121
+      ],
+      "target": [
+        0.29686694603400676,
+        1.2,
+        -0.612478068080879
+      ]
+    },
+    "releaseSerial": 1,
+    "errors": []
+  },
+  "pauseAfter": {
+    "version": "怪诞小法师 · 动作试验 W.01",
+    "renderFrameCounter": 140,
+    "ready": true,
+    "paused": true,
+    "time": 4.516499999999992,
+    "mode": "idle",
+    "demoMode": "idle",
+    "rootPosition": [
+      0.29686694603400676,
+      -0.01116,
+      -0.612478068080879
+    ],
+    "heading": 2.689906295317528,
+    "input": {
+      "x": 0,
+      "y": 0,
+      "active": false
+    },
+    "view": "showcase",
+    "gameSizeTargetCSS": 68,
+    "softwareRendering": true,
+    "quality": {
+      "antialias": false,
+      "shadows": "foot-contact-blobs",
+      "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+    },
+    "groundY": 0,
+    "meshSoleRestOffset": 0.01116,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 0.85,
+    "motion": {
+      "version": "W.0.1",
+      "mode": "auto",
+      "time": 4.516499999999992,
+      "walking": false,
+      "walkingInPlace": false,
+      "effectiveSpeed": 0,
+      "locomotionPhase": 0.31350274925956234,
+      "walkWeight": 3.428646870577718e-12,
+      "heading": 2.689906295317528,
+      "reducedMotion": false,
+      "dt": 0.016599999999999455,
+      "cast": {
+        "active": false,
+        "time": 0.84,
+        "duration": 0.84,
+        "progress": 1,
+        "phase": "none",
+        "phaseTime": 0,
+        "serial": 1,
+        "releaseSerial": 1
+      },
+      "joints": {
+        "hips": [
+          0,
+          -0.13392476543169984,
+          -0.03348119135793533
+        ],
+        "spine": [
+          0.01147926560846205,
+          -0.08609449206346537,
+          0.06524697837889405
+        ],
+        "chest": [
+          -4.1143762446932617e-14,
+          0.32524585890559304,
+          -0.040404629133788936
+        ],
+        "head": [
+          -0.020833287956562294,
+          -0.09933234804859689,
+          -0.04446520297931115
+        ],
+        "hatTip": [
+          -0.0643557901486175,
+          -0.026671724183126435,
+          -0.11903588316980013
+        ],
+        "scarf": [
+          -0.031211916794163172,
+          -0.041144311471951085,
+          -0.07418602033609814
+        ],
+        "upperArm_L": [
+          0.02633377871093036,
+          0.02991718779127467,
+          0.0055825575442335
+        ],
+        "upperArm_R": [
+          -0.039584138587286204,
+          -0.02983689465642331,
+          0.001866728352733063
+        ],
+        "foreArm_L": [
+          -0.15385590726214002,
+          -0.03348119135801431,
+          -0.061716467207926624
+        ],
+        "foreArm_R": [
+          -0.1349995792627395,
+          0,
+          -0.02188752973271177
+        ],
+        "hand_L": [
+          -0.05516210584179399,
+          0.04676409695962014,
+          -0.04597097629887981
+        ],
+        "hand_R": [
+          0,
+          -0.020572155735975543,
+          0
+        ],
+        "thigh_L": [
+          -0.2586597663941011,
+          0.026675852448150326,
+          0.10879545822960524
+        ],
+        "thigh_R": [
+          -0.2125380438002034,
+          -0.03244979309857282,
+          0.0921630428895799
+        ],
+        "shin_L": [
+          0.41254193953077295,
+          -0.07247562190621407,
+          -0.07413057115248498
+        ],
+        "shin_R": [
+          0.47643444479313896,
+          0.029324546395934337,
+          -0.07783546195675993
+        ],
+        "foot_L": [
+          -0.161311157691894,
+          0.14035712142509862,
+          0.019792498736393976
+        ],
+        "foot_R": [
+          -0.26041430198566806,
+          0.09768196325482095,
+          0.004200177655821022
+        ]
+      },
+      "feet": {
+        "L": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.5079553710225679,
+            0.13764008096695013,
+            -0.5255762999517929
+          ],
+          "actual": [
+            0.5079553710225678,
+            0.1376400809669503,
+            -0.5255762999517928
+          ],
+          "sole": [
+            0.5079553710225678,
+            -0.011159999999999837,
+            -0.5255762999517928
+          ],
+          "local": [
+            -0.22785003390312208,
+            0.1488000809669503,
+            0.01395000066161134
+          ],
+          "error": 2.2887833992611187e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.5662076115913434
+        },
+        "R": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.12305838300979927,
+            0.13764008096695013,
+            -0.712303923782805
+          ],
+          "actual": [
+            0.12305838300979927,
+            0.13764008096695024,
+            -0.712303923782805
+          ],
+          "sole": [
+            0.12305838300979927,
+            -0.011159999999999892,
+            -0.712303923782805
+          ],
+          "local": [
+            0.19995003257989905,
+            0.14880008096695024,
+            0.01395000066161145
+          ],
+          "error": 1.1102230246251565e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.6849811114761448
+        }
+      },
+      "rootWorld": [
+        0.29686694603400676,
+        -0.01116,
+        -0.612478068080879
+      ],
+      "rootLocal": [
+        0,
+        0,
+        0
+      ],
+      "missingNodes": [],
+      "teleportResets": 0,
+      "correctiveSteps": 2,
+      "swingReachClips": 0,
+      "maxSwingReachClip": 0,
+      "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+    },
+    "renderer": {
+      "calls": 57,
+      "triangles": 19486,
+      "geometries": 59,
+      "textures": 1,
+      "isWebGL2": true,
+      "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "model": {
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+      "loaded": true,
+      "meshes": 33,
+      "triangles": 15896
+    },
+    "camera": {
+      "viewHeight": 6.2,
+      "position": [
+        3.7968669460340068,
+        4.6,
+        5.587521931919121
+      ],
+      "target": [
+        0.29686694603400676,
+        1.2,
+        -0.612478068080879
+      ]
+    },
+    "releaseSerial": 1,
+    "errors": []
+  },
+  "gameView": {
+    "version": "怪诞小法师 · 动作试验 W.01",
+    "renderFrameCounter": 175,
+    "ready": true,
+    "paused": true,
+    "time": 4.516499999999992,
+    "mode": "idle",
+    "demoMode": "idle",
+    "rootPosition": [
+      0.29686694603400676,
+      -0.01116,
+      -0.612478068080879
+    ],
+    "heading": 2.689906295317528,
+    "input": {
+      "x": 0,
+      "y": 0,
+      "active": false
+    },
+    "view": "game",
+    "gameSizeTargetCSS": 68,
+    "softwareRendering": true,
+    "quality": {
+      "antialias": false,
+      "shadows": "foot-contact-blobs",
+      "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+    },
+    "groundY": 0,
+    "meshSoleRestOffset": 0.01116,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 0.85,
+    "motion": {
+      "version": "W.0.1",
+      "mode": "auto",
+      "time": 4.516499999999992,
+      "walking": false,
+      "walkingInPlace": false,
+      "effectiveSpeed": 0,
+      "locomotionPhase": 0.31350274925956234,
+      "walkWeight": 3.428646870577718e-12,
+      "heading": 2.689906295317528,
+      "reducedMotion": false,
+      "dt": 0.016599999999999455,
+      "cast": {
+        "active": false,
+        "time": 0.84,
+        "duration": 0.84,
+        "progress": 1,
+        "phase": "none",
+        "phaseTime": 0,
+        "serial": 1,
+        "releaseSerial": 1
+      },
+      "joints": {
+        "hips": [
+          0,
+          -0.13392476543169984,
+          -0.03348119135793533
+        ],
+        "spine": [
+          0.01147926560846205,
+          -0.08609449206346537,
+          0.06524697837889405
+        ],
+        "chest": [
+          -4.1143762446932617e-14,
+          0.32524585890559304,
+          -0.040404629133788936
+        ],
+        "head": [
+          -0.020833287956562294,
+          -0.09933234804859689,
+          -0.04446520297931115
+        ],
+        "hatTip": [
+          -0.0643557901486175,
+          -0.026671724183126435,
+          -0.11903588316980013
+        ],
+        "scarf": [
+          -0.031211916794163172,
+          -0.041144311471951085,
+          -0.07418602033609814
+        ],
+        "upperArm_L": [
+          0.02633377871093036,
+          0.02991718779127467,
+          0.0055825575442335
+        ],
+        "upperArm_R": [
+          -0.039584138587286204,
+          -0.02983689465642331,
+          0.001866728352733063
+        ],
+        "foreArm_L": [
+          -0.15385590726214002,
+          -0.03348119135801431,
+          -0.061716467207926624
+        ],
+        "foreArm_R": [
+          -0.1349995792627395,
+          0,
+          -0.02188752973271177
+        ],
+        "hand_L": [
+          -0.05516210584179399,
+          0.04676409695962014,
+          -0.04597097629887981
+        ],
+        "hand_R": [
+          0,
+          -0.020572155735975543,
+          0
+        ],
+        "thigh_L": [
+          -0.2586597663941011,
+          0.026675852448150326,
+          0.10879545822960524
+        ],
+        "thigh_R": [
+          -0.2125380438002034,
+          -0.03244979309857282,
+          0.0921630428895799
+        ],
+        "shin_L": [
+          0.41254193953077295,
+          -0.07247562190621407,
+          -0.07413057115248498
+        ],
+        "shin_R": [
+          0.47643444479313896,
+          0.029324546395934337,
+          -0.07783546195675993
+        ],
+        "foot_L": [
+          -0.161311157691894,
+          0.14035712142509862,
+          0.019792498736393976
+        ],
+        "foot_R": [
+          -0.26041430198566806,
+          0.09768196325482095,
+          0.004200177655821022
+        ]
+      },
+      "feet": {
+        "L": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.5079553710225679,
+            0.13764008096695013,
+            -0.5255762999517929
+          ],
+          "actual": [
+            0.5079553710225678,
+            0.1376400809669503,
+            -0.5255762999517928
+          ],
+          "sole": [
+            0.5079553710225678,
+            -0.011159999999999837,
+            -0.5255762999517928
+          ],
+          "local": [
+            -0.22785003390312208,
+            0.1488000809669503,
+            0.01395000066161134
+          ],
+          "error": 2.2887833992611187e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.5662076115913434
+        },
+        "R": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.12305838300979927,
+            0.13764008096695013,
+            -0.712303923782805
+          ],
+          "actual": [
+            0.12305838300979927,
+            0.13764008096695024,
+            -0.712303923782805
+          ],
+          "sole": [
+            0.12305838300979927,
+            -0.011159999999999892,
+            -0.712303923782805
+          ],
+          "local": [
+            0.19995003257989905,
+            0.14880008096695024,
+            0.01395000066161145
+          ],
+          "error": 1.1102230246251565e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.6849811114761448
+        }
+      },
+      "rootWorld": [
+        0.29686694603400676,
+        -0.01116,
+        -0.612478068080879
+      ],
+      "rootLocal": [
+        0,
+        0,
+        0
+      ],
+      "missingNodes": [],
+      "teleportResets": 0,
+      "correctiveSteps": 2,
+      "swingReachClips": 0,
+      "maxSwingReachClip": 0,
+      "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+    },
+    "renderer": {
+      "calls": 59,
+      "triangles": 19510,
+      "geometries": 59,
+      "textures": 1,
+      "isWebGL2": true,
+      "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "model": {
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+      "loaded": true,
+      "meshes": 33,
+      "triangles": 15896
+    },
+    "camera": {
+      "viewHeight": 27.372917447443907,
+      "position": [
+        3.7968669460340068,
+        4.6,
+        5.587521931919121
+      ],
+      "target": [
+        0.29686694603400676,
+        1.2,
+        -0.612478068080879
+      ]
+    },
+    "releaseSerial": 1,
+    "errors": []
+  },
+  "final": {
+    "version": "怪诞小法师 · 动作试验 W.01",
+    "renderFrameCounter": 221,
+    "ready": true,
+    "paused": false,
+    "time": 4.675299999997012,
+    "mode": "idle",
+    "demoMode": "idle",
+    "rootPosition": [
+      0.29686694603400676,
+      -0.01116,
+      -0.612478068080879
+    ],
+    "heading": 2.689906295317528,
+    "input": {
+      "x": 0,
+      "y": 0,
+      "active": false
+    },
+    "view": "showcase",
+    "gameSizeTargetCSS": 68,
+    "softwareRendering": true,
+    "quality": {
+      "antialias": false,
+      "shadows": "foot-contact-blobs",
+      "clock": "wall-time with60Hz motion substeps, .25s interruption cap"
+    },
+    "groundY": 0,
+    "meshSoleRestOffset": 0.01116,
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 0.85,
+    "motion": {
+      "version": "W.0.1",
+      "mode": "auto",
+      "time": 4.675299999997012,
+      "walking": false,
+      "walkingInPlace": false,
+      "effectiveSpeed": 0,
+      "locomotionPhase": 0.31350274925956234,
+      "walkWeight": 5.099542235714915e-13,
+      "heading": 2.689906295317528,
+      "reducedMotion": false,
+      "dt": 3.333333333315272e-05,
+      "cast": {
+        "active": false,
+        "time": 0.84,
+        "duration": 0.84,
+        "progress": 1,
+        "phase": "none",
+        "phaseTime": 0,
+        "serial": 1,
+        "releaseSerial": 1
+      },
+      "joints": {
+        "hips": [
+          0,
+          -0.10773560920326136,
+          -0.026933902300815545
+        ],
+        "spine": [
+          0.009234480788855071,
+          -0.06925860591641303,
+          0.045872330250402486
+        ],
+        "chest": [
+          -6.1194506828578975e-15,
+          0.26164362235078364,
+          -0.022833897352797446
+        ],
+        "head": [
+          -0.014878118097333588,
+          -0.06557411207945567,
+          -0.043681431358113976
+        ],
+        "hatTip": [
+          -0.06999812242677726,
+          -0.03336012431543916,
+          -0.13827100540100884
+        ],
+        "scarf": [
+          -0.041318284609999284,
+          -0.048929259586506305,
+          -0.10488571246028255
+        ],
+        "upperArm_L": [
+          0.010176625231068043,
+          0.020566879308143198,
+          0.012901853707612772
+        ],
+        "upperArm_R": [
+          -0.028229874993165913,
+          -0.028724259607853818,
+          -0.008896102558009645
+        ],
+        "foreArm_L": [
+          -0.15398224635821314,
+          -0.026933902300827293,
+          -0.07339388937975945
+        ],
+        "foreArm_R": [
+          -0.13157498138812407,
+          0,
+          -0.024856156867229865
+        ],
+        "hand_L": [
+          -0.05999839065154149,
+          0.054320752121833196,
+          -0.06280660161731359
+        ],
+        "hand_R": [
+          0,
+          -0.024464629793253152,
+          0
+        ],
+        "thigh_L": [
+          -0.2563341987121861,
+          0.02859142845872795,
+          0.09223563805894018
+        ],
+        "thigh_R": [
+          -0.21962132142378843,
+          -0.03164931620944206,
+          0.07538009661283732
+        ],
+        "shin_L": [
+          0.4217170287576297,
+          -0.0718041122747833,
+          -0.06523512415999538
+        ],
+        "shin_R": [
+          0.4739665058082214,
+          0.032257521036481836,
+          -0.06672449614607293
+        ],
+        "foot_L": [
+          -0.1718291302301393,
+          0.11660647962214256,
+          0.02136776716653965
+        ],
+        "foot_R": [
+          -0.25128380643025605,
+          0.07426284343267489,
+          0.003051025330800577
+        ]
+      },
+      "feet": {
+        "L": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.5079553710225679,
+            0.13764008096695013,
+            -0.5255762999517929
+          ],
+          "actual": [
+            0.5079553710225679,
+            0.13764008096695002,
+            -0.5255762999517928
+          ],
+          "sole": [
+            0.5079553710225679,
+            -0.011160000000000114,
+            -0.5255762999517928
+          ],
+          "local": [
+            -0.2278500339031222,
+            0.14880008096695002,
+            0.01395000066161145
+          ],
+          "error": 1.5700924586837752e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.5662076115913434
+        },
+        "R": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            0.12305838300979927,
+            0.13764008096695013,
+            -0.712303923782805
+          ],
+          "actual": [
+            0.12305838300979921,
+            0.13764008096694985,
+            -0.712303923782805
+          ],
+          "sole": [
+            0.12305838300979921,
+            -0.01116000000000028,
+            -0.712303923782805
+          ],
+          "local": [
+            0.19995003257989907,
+            0.14880008096694985,
+            0.01395000066161145
+          ],
+          "error": 2.830524433501838e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.6849811114761448
+        }
+      },
+      "rootWorld": [
+        0.29686694603400676,
+        -0.01116,
+        -0.612478068080879
+      ],
+      "rootLocal": [
+        0,
+        0,
+        0
+      ],
+      "missingNodes": [],
+      "teleportResets": 0,
+      "correctiveSteps": 2,
+      "swingReachClips": 0,
+      "maxSwingReachClip": 0,
+      "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+    },
+    "renderer": {
+      "calls": 57,
+      "triangles": 19486,
+      "geometries": 59,
+      "textures": 1,
+      "isWebGL2": true,
+      "GLVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "model": {
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+      "loaded": true,
+      "meshes": 33,
+      "triangles": 15896
+    },
+    "camera": {
+      "viewHeight": 6.20354097909921,
+      "position": [
+        3.7968669460340068,
+        4.6,
+        5.587521931919121
+      ],
+      "target": [
+        0.29686694603400676,
+        1.2,
+        -0.612478068080879
+      ]
+    },
+    "releaseSerial": 1,
+    "errors": []
+  },
+  "sources": [
+    {
+      "path": "/wizard-lab/",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/?v=w01",
+      "status": 200,
+      "bytes": 2195,
+      "SHA256": "2208cf2072544b0e86bd9a955c27a3915dd38df755f26db2558fb9444ef6021b"
+    },
+    {
+      "path": "/wizard-lab/style.css",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/style.css?v=w01",
+      "status": 200,
+      "bytes": 5207,
+      "SHA256": "c248e9993b95bf91dd41e41efa966e2bb2899adaa0d76ad3077fbfa4dc754bd0"
+    },
+    {
+      "path": "/wizard-lab/main.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/main.js?v=w01",
+      "status": 200,
+      "bytes": 16494,
+      "SHA256": "bfedd790545f1b6380b3fe9a2f68f58c03a04e043b3f9f5c85b02ed6e1681996"
+    },
+    {
+      "path": "/wizard-lab/motion.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/motion.js?v=w01",
+      "status": 200,
+      "bytes": 21702,
+      "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b"
+    },
+    {
+      "path": "/fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "status": 200,
+      "bytes": 110273,
+      "SHA256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+    },
+    {
+      "path": "/fengming-v2-scene-a/vendor/three/three.module.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/three.module.js",
+      "status": 200,
+      "bytes": 1314681,
+      "SHA256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    {
+      "path": "/fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "status": 200,
+      "bytes": 31768,
+      "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    },
+    {
+      "path": "/wizard-lab/assets/model/odd-wizard.glb",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/assets/model/odd-wizard.glb?v=w01",
+      "status": 200,
+      "bytes": 408480,
+      "SHA256": "b49abeccc3e164fa7d85fd50fdf9f54f404322d64881f333f44b85cbb66918a3"
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "actions": [
+    {
+      "reason": "root-idle",
+      "selector": "#mode-idle",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "before": {
+        "time": 0.6000000000000001,
+        "mode": "idle",
+        "cast": {
+          "active": false,
+          "time": 0,
+          "duration": 0.84,
+          "progress": 0,
+          "phase": "none",
+          "phaseTime": 0,
+          "serial": 0,
+          "releaseSerial": 0
+        }
+      },
+      "after": {
+        "time": 0.8000000000000004,
+        "mode": "idle"
+      }
+    },
+    {
+      "reason": "root-held-multi-touch-cast",
+      "selector": "#cast",
+      "nativeTouch": true,
+      "leftFingerHeld": true,
+      "before": {
+        "time": 2.0498999999999974,
+        "mode": "walk",
+        "cast": {
+          "active": false,
+          "time": 0,
+          "duration": 0.84,
+          "progress": 0,
+          "phase": "none",
+          "phaseTime": 0,
+          "serial": 0,
+          "releaseSerial": 0
+        }
+      },
+      "after": {
+        "time": 2.3165999999999967,
+        "mode": "idle"
+      }
+    },
+    {
+      "reason": "root-stop",
+      "selector": "#mode-idle",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "before": {
+        "time": 3.9997999999999907,
+        "mode": "idle",
+        "cast": {
+          "active": false,
+          "time": 0.84,
+          "duration": 0.84,
+          "progress": 1,
+          "phase": "none",
+          "phaseTime": 0,
+          "serial": 1,
+          "releaseSerial": 1
+        }
+      },
+      "after": {
+        "time": 4.21649999999999,
+        "mode": "idle"
+      }
+    },
+    {
+      "reason": "root-pause",
+      "selector": "#pause",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "before": {
+        "time": 4.316499999999991,
+        "mode": "idle",
+        "cast": {
+          "active": false,
+          "time": 0.84,
+          "duration": 0.84,
+          "progress": 1,
+          "phase": "none",
+          "phaseTime": 0,
+          "serial": 1,
+          "releaseSerial": 1
+        }
+      },
+      "after": {
+        "time": 4.516499999999992,
+        "mode": "idle"
+      }
+    },
+    {
+      "reason": "root-game-size",
+      "selector": "#game-size",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "before": {
+        "time": 4.516499999999992,
+        "mode": "idle",
+        "cast": {
+          "active": false,
+          "time": 0.84,
+          "duration": 0.84,
+          "progress": 1,
+          "phase": "none",
+          "phaseTime": 0,
+          "serial": 1,
+          "releaseSerial": 1
+        }
+      },
+      "after": {
+        "time": 4.516499999999992,
+        "mode": "idle"
+      }
+    },
+    {
+      "reason": "root-back-to-close",
+      "selector": "#game-size",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "before": {
+        "time": 4.516499999999992,
+        "mode": "idle",
+        "cast": {
+          "active": false,
+          "time": 0.84,
+          "duration": 0.84,
+          "progress": 1,
+          "phase": "none",
+          "phaseTime": 0,
+          "serial": 1,
+          "releaseSerial": 1
+        }
+      },
+      "after": {
+        "time": 4.516499999999992,
+        "mode": "idle"
+      }
+    },
+    {
+      "reason": "root-resume",
+      "selector": "#pause",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "before": {
+        "time": 4.516499999999992,
+        "mode": "idle",
+        "cast": {
+          "active": false,
+          "time": 0.84,
+          "duration": 0.84,
+          "progress": 1,
+          "phase": "none",
+          "phaseTime": 0,
+          "serial": 1,
+          "releaseSerial": 1
+        }
+      },
+      "after": {
+        "time": 4.516499999999992,
+        "mode": "idle"
+      }
+    }
+  ],
+  "rawVideo": "/workspace/qa-wizard-motion/final-open/raw/page@468ac27ddec1d69c37fd23d3df0a966e.webm"
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "Read-only native snapshot geometry/motion analysis, not a subjective visual-fidelity or physical-device claim.",
+  "sourceSHA256": "81accba9a248fb43aad14f61999d3a963b0689e2a5ccd8b1efc6921c5ff27d28",
+  "nativeStatus": "passed",
+  "sampleRows": 388,
+  "longestIdleSegmentRows": 112,
+  "idleRootMaxDrift": 0.0,
+  "idleSoleMaxDrift": {
+    "L": 4.47545209131181e-16,
+    "R": 5.102800490722269e-16
+  },
+  "stanceFootMaxError": {
+    "L": 4.041272810440265e-16,
+    "R": 4.783309287441108e-16
+  },
+  "allFootMaxError": 6.030054506389723e-16,
+  "hipsChestLocalYawCorrelation": -1.0,
+  "hipsYawSpan": 0.27984230728508386,
+  "chestYawSpan": 0.6796170319780608,
+  "observedCastPhases": [
+    "anticipation",
+    "recover",
+    "release"
+  ],
+  "releaseSerialRange": [
+    0,
+    2
+  ],
+  "allMissingNodes": [],
+  "nativeJoystickAndCast": true,
+  "inputActiveSamples": 45,
+  "viewAfterNativeToggle": "game",
+  "pauseFreezesSimulation": true,
+  "rendererInfoObservedRanges": {
+    "calls": {
+      "max": 59,
+      "min": 56
+    },
+    "triangles": {
+      "max": 19510,
+      "min": 19474
+    },
+    "geometries": {
+      "max": 59,
+      "min": 59
+    },
+    "textures": {
+      "max": 1,
+      "min": 1
+    }
+  },
+  "performance": {
+    "activeIntervals": 387,
+    "fps": 32.295752315780696,
+    "p95Ms": 66.60000000000036,
+    "maxMs": 83.5,
+    "scope": "Only observed active RAF intervals in this12s original-time window, cloud SwiftShader software WebGL2; not physical iPhone, and not encoded video FPS.",
+    "observedRenderCallAdvances": 387,
+    "renderSubmissionFPS": 32.295752315780696,
+    "renderCounterScope": "Number of renderer.render submissions observed between snapshots; not a GPU-present clock.",
+    "animationClockElapsedSeconds": 11.983000000000331
+  },
+  "GL": {
+    "webgl2": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "lost": false
+  },
+  "errors": [],
+  "failedRequests": [],
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "checks": {
+    "nativeScriptPassed": true,
+    "actualWebGL2": true,
+    "noMissingRigNodes": true,
+    "twoOpposingTorsoJoints": true,
+    "idleExternalRootStable": true,
+    "threeCastStages": true,
+    "nativeTwoFingerCast": true,
+    "pauseFreezes": true,
+    "gameProportionToggle": true,
+    "noErrorsOrFailedRequests": true
+  },
+  "allCoreChecksPassed": true,
+  "animationTimeRatioToWallWindow": 0.9985833333333609,
+  "animationClockNearOriginalWallSpeed": true,
+  "performanceNeedsReview": false,
+  "deliveryReady": true,
+  "qualityScope": "Functional assertions passing do not establish fluent animation. FPS and animation-clock progression must be reviewed separately; software-driver results are not physical phone results."
+}

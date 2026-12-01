@@ -1,0 +1,112 @@
+{
+  "scope": "Lossless packaging of existing read-only W.01 QA records; no new browser test, no source/runtime mutation. Runtime source hash comparisons were taken before this evidence directory was added.",
+  "sourceCommit": "28cbd82fd747f3fe2b889c0a0f2f11ffbb32eea1",
+  "sourceRootDescription": "sourceRelativeToQA paths refer to /workspace/qa-wizard-motion; absolute original capture paths and original relative references inside untouched reports identify source artifacts, not all packaged destinations.",
+  "runtimePublicResponseHashScope": "Public run actual loaded 8 runtime responses matched frozen runtime-manifest.json; runtime source stayed frozen during test.",
+  "performanceScope": "Cloud Linux Chromium156 WebGL2 CPU SwiftShader,390x844,actual software DPR0.85,AAfalse,foot-contact shadows.32.29575 is observed RAF/render submission rate, not GPU-present FPS. Animation clock11.983/12s; not physical iPhone/WeChat.",
+  "notIncluded": [
+    "browser profiles",
+    "NSS",
+    "cookies",
+    "credentials",
+    "CA",
+    "complete raw video"
+  ],
+  "compressedRecords": [
+    {
+      "sourceRelativeToQA": "public/test.json",
+      "packaged": "native-session.json.gz",
+      "originalBytes": 3090501,
+      "compressedBytes": 309683,
+      "decompressedBytes": 3090501,
+      "originalSHA256": "81accba9a248fb43aad14f61999d3a963b0689e2a5ccd8b1efc6921c5ff27d28",
+      "compressedSHA256": "ef106042a801db60b32b48063ee3c16148dcbae8bd29eaab41105d7e760a928b",
+      "decompressedSHA256": "81accba9a248fb43aad14f61999d3a963b0689e2a5ccd8b1efc6921c5ff27d28",
+      "lossless": true,
+      "gzipMtime": 0
+    },
+    {
+      "sourceRelativeToQA": "local/test.json",
+      "packaged": "diagnostics/first-slow-session.json.gz",
+      "originalBytes": 1181303,
+      "compressedBytes": 124911,
+      "decompressedBytes": 1181303,
+      "originalSHA256": "353e3c4e75ad81ff32885385366b096b8d56b1423a6386bf4ef93429f802bd1d",
+      "compressedSHA256": "afa6671d127354b48aa52c94e2d01961ebf5114daabcf443a053a9473c040dc6",
+      "decompressedSHA256": "353e3c4e75ad81ff32885385366b096b8d56b1423a6386bf4ef93429f802bd1d",
+      "lossless": true,
+      "gzipMtime": 0
+    },
+    {
+      "sourceRelativeToQA": "local-optimized/test.json",
+      "packaged": "diagnostics/local-optimized-session.json.gz",
+      "originalBytes": 3055856,
+      "compressedBytes": 307693,
+      "decompressedBytes": 3055856,
+      "originalSHA256": "c0ac93440590e262237885bdf26cf0002f5f2be876a217224679ef9e42264c21",
+      "compressedSHA256": "47001005ff2831f6aadf383765d8a7bc66e10705de282faa9b6b53a02e5f26b8",
+      "decompressedSHA256": "c0ac93440590e262237885bdf26cf0002f5f2be876a217224679ef9e42264c21",
+      "lossless": true,
+      "gzipMtime": 0
+    }
+  ],
+  "byteExactCopies": [
+    {
+      "sourceRelativeToQA": "public/summary.json",
+      "packaged": "public-test.json",
+      "bytes": 7319,
+      "SHA256": "ba415ebc726ecaf00e0e79030678b7465e0f52e9537a4562226941f73fe8703c",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "public/analysis.json",
+      "packaged": "analysis.json",
+      "bytes": 2951,
+      "SHA256": "c83b2acf8364ab4462b5c9aaaceacbbc319aeb186fdedd20051507fd8d4a5de5",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "public/video-calibration.json",
+      "packaged": "video-calibration.json",
+      "bytes": 1050,
+      "SHA256": "fa4f2fe8228fa060691e30f069c07befb5f8edcd07ca86903cac96b264571eb1",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "public/pose-extraction.json",
+      "packaged": "pose-extraction.json",
+      "bytes": 2907,
+      "SHA256": "70525d16832688c80fc28291b09584956c9e693214bb16197ec9a0b7e69a01a8",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "contracts.json",
+      "packaged": "motion-contracts.json",
+      "bytes": 3278,
+      "SHA256": "a03eee5a50329924fdf2dd587e788e3801562bd72858ad1a2ea1bc4d3742c9ea",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "local/analysis.json",
+      "packaged": "diagnostics/first-slow-analysis.json",
+      "bytes": 2981,
+      "SHA256": "ea0515f73fbe726aee2d59d666582c788a6c7bb3d080dd01b516752f9fd20daa",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "final-open/final-open.json",
+      "packaged": "final-open.json",
+      "bytes": 50468,
+      "SHA256": "753701a18e69542dc749c274d7693f2a492a4aa9dbe37f561b34195dd1019f58",
+      "byteExact": true
+    },
+    {
+      "sourceRelativeToQA": "forest-baseline.json",
+      "packaged": "forest-baseline.json",
+      "bytes": 11309,
+      "SHA256": "f55081d8d68ee6987d1a3535fdab34a7cf8ac0a8a9a866e2e307383abf521652",
+      "byteExact": true
+    }
+  ],
+  "imageAndMovieOwnership": "Root packages images/MP4/video-info/index independently; this manifest only inventories these JSON and gzip records."
+}
