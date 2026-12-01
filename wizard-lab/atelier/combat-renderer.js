@@ -14,19 +14,20 @@ const C = {
   lightning: '#c9f5fa', coral: '#ef927e', warm: '#ffdcab', mist: '#d8eef5'
 };
 const SPELL_COLORS=Object.freeze({ice:'#45caff',fire:'#ff6c24',lightning:'#7f43ff',wind:'#3bd5a5',mirror:'#f16fb8'});
-const VISUAL_BUDGET=Object.freeze({version:'W.05.1',maxPools:17,instancedPools:16,electricRibbonBatches:1,fxToneMapped:false,bloom:false,
+const VISUAL_BUDGET=Object.freeze({version:'W.05.2',maxPools:18,instancedPools:16,electricRibbonBatches:1,fireRibbonBatches:1,fxToneMapped:false,bloom:false,
   chainTrailSeconds:.78,chainOuterWorldWidth:.48,chainCoreWorldWidth:.055,
   projectileTrailSeconds:.3,hitFlowerSeconds:.45,steamSeconds:.95,
   referenceViewHeight:31,referenceCSSHeight:844,
   referenceCSSPixels:{chainGlow:13.07,chainCore:1.5,swordFullLength:39.2},
   electricity:{vertices:36864,maxTriangles:12288,requests:256,nodeCount:'12–16 uneven points',jitterSeconds:.05,glow:'procedural ribbon edge gradient; no bloom'},
+  fire:{vertices:32768,maxTriangles:10922,requests:256,noiseTexture:[128,128],burstVisualSeconds:.85,groundFlow:'cosmetic only; original event radius',shape:'curled hot-core tongues, ragged spiral groundflow, embers and short smoke',bloom:false},
   sword:{fullLength:1.44,geometry:'closed diamond cross-section, ridge, pointed blade, gold guard, purple grip and pommel',pools:2},
   tornado:{worldHeight:3.75,iceSwordFullLength:1.13,damageRadius:'snapshot area.r unchanged'},
   shapes:['sword','fireball','chain','tornado','mirror-bolts'],physicalCopies:'snapshot IDs only',
   steamDamageRadius:'event.r, fixed circle',steamCosmeticRadiusMultiplier:1.25});
 const COVERAGE_KEYS=['autoGather','manualGather','muzzle','projectileHeads','projectileTrailSegments',
   'iceFlowers','chainLinks','chainBranches','steamBursts','steamRings','steamPuffs','spawnRings','haloInstances',
-  'swordProjectiles','swordOrbitBlades','tornadoSwords','windupSwords','swordFittings','fireballProjectiles','fireOrbitBodies','tornadoAreas','windRibbons','mirrorProjectiles','mirrorOrbitBodies','lightningOrbitBodies','mirrorEchoes','orbitAreas','areaPulses','fireBursts','electricMainArcs','electricAmbientArcs','electricBranches','electricSecondaryBranches','electricGroundCrawls','electricImpactNodes'];
+  'swordProjectiles','swordOrbitBlades','tornadoSwords','windupSwords','swordFittings','fireballProjectiles','fireOrbitBodies','tornadoAreas','windRibbons','mirrorProjectiles','mirrorOrbitBodies','lightningOrbitBodies','mirrorEchoes','orbitAreas','areaPulses','fireBursts','electricMainArcs','electricAmbientArcs','electricBranches','electricSecondaryBranches','electricGroundCrawls','electricImpactNodes','fireTongues','fireGroundFlows','fireEmbers','fireSmoke'];
 
 // One bounded, non-instanced ribbon draw contains every electrical filament.
 // Alpha is interpolated across the strip, providing soft optical glow without
@@ -139,6 +140,97 @@ function createElectricRibbonBatch(group,cameraNormal,right,front){
   return{queue,flush,clear,snapshot,reset,dispose(){geometry.dispose();material.dispose();mesh.removeFromParent();}};
 }
 
+// W05.2 original fire art: one bounded transparent mesh, no bloom or image asset.
+// Curved strips carry a hot centre, orange body and red edge; a tiny repeating
+// value-noise texture tears the tips and advects upward through every tongue.
+function createFireRibbonBatch(group,cameraNormal,right,front){
+  const capacity=32768,requestCapacity=256,positions=new Float32Array(capacity*3),colors=new Float32Array(capacity*3),alphas=new Float32Array(capacity),uvs=new Float32Array(capacity*2),seeds=new Float32Array(capacity),modes=new Float32Array(capacity);
+  const geometry=new THREE.BufferGeometry();
+  for(const[name,array,size]of[['position',positions,3],['color',colors,3],['fireAlpha',alphas,1],['fireUV',uvs,2],['fireSeed',seeds,1],['fireMode',modes,1]])geometry.setAttribute(name,new THREE.BufferAttribute(array,size).setUsage(THREE.DynamicDrawUsage));
+  const size=128,noiseBytes=new Uint8Array(size*size*4);
+  const hash=(x,y)=>{let k=Math.imul(x+31,374761393)^Math.imul(y+73,668265263);k=Math.imul(k^(k>>>13),1274126177);return((k^(k>>>16))>>>0)/4294967295;};
+  const value=(x,y,scale)=>{x/=scale;y/=scale;const ix=Math.floor(x),iy=Math.floor(y),u=smooth(x-ix),v=smooth(y-iy),a=hash(ix,iy),b=hash(ix+1,iy),c=hash(ix,iy+1),d=hash(ix+1,iy+1);return(a+(b-a)*u)*(1-v)+(c+(d-c)*u)*v;};
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){const n=.56*value(x,y,18)+.29*value(x,y,7)+.15*value(x,y,3),i=(y*size+x)*4;noiseBytes[i]=noiseBytes[i+1]=noiseBytes[i+2]=Math.round(n*255);noiseBytes[i+3]=255;}
+  const noiseMap=new THREE.DataTexture(noiseBytes,size,size,THREE.RGBAFormat);noiseMap.wrapS=noiseMap.wrapT=THREE.RepeatWrapping;noiseMap.magFilter=noiseMap.minFilter=THREE.LinearFilter;noiseMap.needsUpdate=true;
+  const material=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,depthTest:true,side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false});
+  const timeUniform={value:0};
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.fireNoise={value:noiseMap};shader.uniforms.fireTime=timeUniform;
+    shader.vertexShader='attribute float fireAlpha; attribute vec2 fireUV; attribute float fireSeed; attribute float fireMode; varying float vFireAlpha; varying vec2 vFireUV; varying float vFireSeed; varying float vFireMode;\n'+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFireAlpha=fireAlpha;vFireUV=fireUV;vFireSeed=fireSeed;vFireMode=fireMode;');
+    shader.fragmentShader='uniform sampler2D fireNoise; uniform float fireTime; varying float vFireAlpha; varying vec2 vFireUV; varying float vFireSeed; varying float vFireMode;\n'+shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      vec2 fireP=vec2(vFireUV.x*.34+vFireSeed,vFireUV.y*.79-fireTime*.67+vFireSeed*.37);
+      float fireN=texture2D(fireNoise,fireP).r;
+      float fireFine=texture2D(fireNoise,fireP*2.7+vec2(fireTime*.11,0.)).r;
+      float fireEdge=1.-smoothstep(.38+fireN*.19,1.,abs(vFireUV.x)+fireFine*.08);
+      float fireTear=smoothstep(.18,.5,fireN+(1.-vFireUV.y)*.4);
+      float fireMask=mix(fireEdge*fireTear,fireEdge,step(1.5,vFireMode)*step(vFireMode,2.5));
+      diffuseColor.a*=vFireAlpha*fireMask;
+      diffuseColor.rgb*=.79+fireN*.35+fireFine*.12;
+    `);
+  };
+  material.customProgramCacheKey=()=> 'w052-flowing-fire-noise-v1';
+  const mesh=new THREE.Mesh(geometry,material);mesh.name='W052-curled-flame-flow-batch';mesh.frustumCulled=false;mesh.renderOrder=9;mesh.visible=false;geometry.setDrawRange(0,0);group.add(mesh);
+  const requests=Array.from({length:requestCapacity},()=>({x:0,y:0,z:0,dx:0,dy:1,dz:0,length:1,width:1,seed:0,phase:0,alpha:1,mode:0}));
+  const points=new Float64Array(45),sideVectors=new Float64Array(45),widths=new Float64Array(15),cross=[-1,-.55,0,.55,1];
+  const edge=new THREE.Color('#c8320d'),body=new THREE.Color('#ff7413'),hot=new THREE.Color('#fff1a1'),tint=new THREE.Color();
+  const tangent=new THREE.Vector3(),side=new THREE.Vector3();
+  let n=0,count=0,frameDrops=0,totalDrops=0,peakVertices=0,tongues=0,groundFlows=0,embers=0;
+  function queue(x,y,z,dx,dy,dz,length,width,seed,phase,alpha=1,mode=0){
+    if(alpha<=.005||length<=.001||width<=.001)return;
+    if(count>=requestCapacity){frameDrops++;return;}
+    const r=requests[count++];r.x=x;r.y=y;r.z=z;r.dx=dx;r.dy=dy;r.dz=dz;r.length=length;r.width=width;r.seed=seed;r.phase=phase;r.alpha=clamp(alpha);r.mode=mode;
+  }
+  function vertex(index,j,r,N){
+    const u=index/(N-1),c=cross[j],i=n++,p=index*3,s=sideVectors[p]*c,sy=sideVectors[p+1]*c,sz=sideVectors[p+2]*c;
+    positions[i*3]=points[p]+s;positions[i*3+1]=points[p+1]+sy;positions[i*3+2]=points[p+2]+sz;
+    const heat=(1-Math.abs(c))*(1-u*.8);
+    tint.copy(edge).lerp(body,clamp(1-Math.abs(c)*.65));tint.lerp(hot,smooth((heat-.1)/.73));
+    if(r.mode===2)tint.copy(hot);
+    colors[i*3]=tint.r;colors[i*3+1]=tint.g;colors[i*3+2]=tint.b;
+    alphas[i]=r.alpha*(r.mode===2?1:1-smooth((u-.74)/.26));uvs[i*2]=c;uvs[i*2+1]=u;seeds[i]=r.seed*.173;modes[i]=r.mode;
+  }
+  function draw(r){
+    const N=r.mode===1?15:r.mode===2?4:9,needed=(N-1)*24;
+    if(n+needed>capacity){frameDrops++;return;}
+    const norm=Math.hypot(r.dx,r.dy,r.dz)||1,ax=r.dx/norm,ay=r.dy/norm,az=r.dz/norm;
+    for(let i=0;i<N;i++){
+      const u=i/(N-1),p=i*3;
+      if(r.mode===1){
+        const angle=r.phase+u*TAU*.76,radius=r.length*(.37+.63*u),wave=Math.sin(u*17+r.seed+r.phase*2)*r.width*.23;
+        points[p]=r.x+(right.x*Math.cos(angle)+front.x*Math.sin(angle))*(radius+wave);
+        points[p+1]=r.y+.012+Math.sin(u*12+r.phase)*.014;
+        points[p+2]=r.z+(right.z*Math.cos(angle)+front.z*Math.sin(angle))*(radius+wave);
+        widths[i]=r.width*(.18+.82*Math.sin(u*Math.PI)**.55);
+      }else{
+        const wiggle=(Math.sin(u*6.1-r.phase*7+r.seed)*u*u*.77+Math.sin(u*11-r.phase*9+r.seed*2)*u*.17)*r.width;
+        const depth=Math.sin(u*5-r.phase*5+r.seed)*u*u*r.width*.18;
+        points[p]=r.x+ax*r.length*u+right.x*wiggle+front.x*depth;
+        points[p+1]=r.y+ay*r.length*u+Math.sin(u*Math.PI)*r.width*.12;
+        points[p+2]=r.z+az*r.length*u+right.z*wiggle+front.z*depth;
+        const shape=r.mode===3?Math.sin(Math.PI*u)**.54*(1-u*.55):(.22+.78*Math.sin(Math.PI*u)**.65)*(1-u*.83);
+        widths[i]=r.width*(r.mode===2?.6:Math.max(.008,shape));
+      }
+    }
+    for(let i=0;i<N;i++){
+      const lo=Math.max(0,i-1)*3,hi=Math.min(N-1,i+1)*3;tangent.set(points[hi]-points[lo],points[hi+1]-points[lo+1],points[hi+2]-points[lo+2]);
+      if(r.mode===1)side.set(-tangent.z,0,tangent.x);else side.crossVectors(cameraNormal,tangent);
+      if(side.lengthSq()<1e-8)side.copy(right);else side.normalize();side.multiplyScalar(widths[i]*.5);sideVectors[i*3]=side.x;sideVectors[i*3+1]=side.y;sideVectors[i*3+2]=side.z;
+    }
+    for(let i=0;i<N-1;i++)for(let j=0;j<4;j++){vertex(i,j,r,N);vertex(i,j+1,r,N);vertex(i+1,j+1,r,N);vertex(i,j,r,N);vertex(i+1,j+1,r,N);vertex(i+1,j,r,N);}
+    if(r.mode===1)groundFlows++;else if(r.mode===2)embers++;else tongues++;
+  }
+  function clear(){count=n=frameDrops=tongues=groundFlows=embers=0;geometry.setDrawRange(0,0);mesh.visible=false;}
+  function flush(time){timeUniform.value=time;for(let i=0;i<count;i++)draw(requests[i]);geometry.setDrawRange(0,n);mesh.visible=n>0;
+    if(n)for(const name of['position','color','fireAlpha','fireUV','fireSeed','fireMode']){const a=geometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
+    peakVertices=Math.max(peakVertices,n);totalDrops+=frameDrops;
+  }
+  function snapshot(){return{vertices:n,capacity,triangles:n/3,drawCalls:n?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,tongues,groundFlows,embers,noiseTexture:[size,size],noiseBytes:noiseBytes.byteLength};}
+  function reset(){clear();peakVertices=totalDrops=0;}
+  return{queue,clear,flush,snapshot,reset,dispose(){geometry.dispose();material.dispose();noiseMap.dispose();mesh.removeFromParent();}};
+}
+
 function swordBladeGeometry(){
   const p=[],c=[],cross=[[-.105,0],[0,.043],[.105,0],[0,-.043]];
   const shades=['#3a95dc','#e4fcff','#84e6ff','#287fc5'].map(x=>new THREE.Color(x));
@@ -232,9 +324,10 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   const euler=new THREE.Euler(0,0,0,'YXZ'), cloudMap=softTexture(true), shadowMap=softTexture(false),spellMap=spellTexture();
   const pools=[], effects=[], history=new Map(), hurts=new Map(), launches=new Map(), seen=new Set();
   const electricity=createElectricRibbonBatch(group,cameraNormal,right,front);
+  const flames=createFireRibbonBatch(group,cameraNormal,right,front);
   let visualNow=0, runId=null, disposed=false, aliveMap=new Map(),lastMuzzle=-99,latestSpell=null,latestConfigVersion=null;
   const coverage=Object.fromEntries(COVERAGE_KEYS.map(k=>[k,0])),peakCoverage={...coverage};
-  const stats={version:'W.05.1',softwareRendering,frames:0,eventCount:0,visibleEnemies:0,visibleModels:0,frozenEnemies:0,
+  const stats={version:'W.05.2',softwareRendering,frames:0,eventCount:0,visibleEnemies:0,visibleModels:0,frozenEnemies:0,
     activeEffects:0,drawCalls:0,triangles:0,peakDrawCalls:0,peakTriangles:0,poolOverflows:0,
     cosmeticBudgetDrops:0,cosmeticEventEvictions:0,lastActualHit:null,lastChainHit:null,lastSteam:null,lastEliteImpact:null,lastSpellHit:null,lastFireBurst:null};
 
@@ -329,17 +422,18 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     const before=fittings.n;put(fittings,at.x,at.y,at.z,length,length,length,'#ffffff',alpha,q2);
     coverage.swordFittings+=fittings.n-before;
   }
-  function fireball(at,direction,size=.29,alpha=1){
-    weaponY.copy(direction);
-    put(orbs,at.x,at.y,at.z,size,size,size,'#e84217',alpha);
-    bWorld.copy(at).addScaledVector(cameraNormal,size*.32);
-    put(orbs,bWorld.x,bWorld.y,bWorld.z,size*.69,size*.69,size*.69,'#ffb42b',alpha);
-    bWorld.copy(at).addScaledVector(cameraNormal,size*.69);
-    put(orbs,bWorld.x,bWorld.y,bWorld.z,size*.35,size*.35,size*.35,'#fff5be',alpha);
+  function fireball(at,direction,size=.29,alpha=1,seed=0){
+    const scale=size/.29,dx=-direction.x,dy=-direction.y+.13,dz=-direction.z,phase=visualNow+seed*.13;
+    // The pointed front is registered to the actual projectile; every flame
+    // behind it is decoration, not a second projectile or collision body.
+    flames.queue(at.x,at.y,at.z,dx,dy,dz,1.8*scale,.85*scale,seed,phase,alpha,3);
     for(let j=0;j<3;j++){
-      bWorld.copy(at).addScaledVector(weaponY,-size*(.8+j*.56)).addScaledVector(up,Math.sin(visualNow*16+j*2)*size*.18);
-      v2.copy(weaponY).negate().addScaledVector(up,.1+j*.04).normalize();
-      needle(bWorld,v2,size*(2-j*.35),size*(.6-j*.1),j%2?'#ffdb54':'#ff6726',alpha*.94);
+      const back=(.2+j*.2)*scale,side=(j-1)*.16*scale;
+      flames.queue(at.x+dx*back+right.x*side,at.y+.06,at.z+dz*back+right.z*side,dx*.34,.82,dz*.34,(.7+j*.19)*scale,(.42-j*.035)*scale,seed+j*2.7,phase+j*.31,alpha*.93);
+    }
+    for(let j=0;j<3;j++){
+      const u=(phase*(.8+j*.17)+j*.37)%1,back=(.35+u*1.6)*scale;
+      flames.queue(at.x+dx*back+right.x*Math.sin(seed+j*7)*u*.23,at.y+u*.35,at.z+dz*back+right.z*Math.sin(seed+j*7)*u*.23,0,1,0,.08*scale,.045*scale,seed+j,phase,alpha*(1-u),2);
     }
   }
   function mirrorBolt(at,direction,size=.78,alpha=1){
@@ -381,8 +475,13 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         const age=visualNow-l.times[to],alpha=(1-clamp(age/.3))*.85;if(alpha<=.02)continue;
         aWorld.fromArray(l.points,from*3);bWorld.fromArray(l.points,to*3);
         const theme=l.carrier||'ice';
-        segment(aWorld,bWorld,theme==='fire'?.13:.1,theme==='ice'?'#6034db':SPELL_COLORS[theme],alpha);
-        segment(aWorld,bWorld,.038,theme==='fire'?'#ffe07c':theme==='mirror'?'#fff0fa':theme==='wind'?'#e1fff6':'#8eeaff',alpha*.88);coverage.projectileTrailSegments++;
+        if(theme==='fire'){
+          v2.subVectors(aWorld,bWorld);const length=v2.length();
+          flames.queue(bWorld.x,bWorld.y,bWorld.z,v2.x,v2.y+.07,v2.z,length+.14,.2,(i+l.born)*3,visualNow,alpha*.76,3);
+        }else{
+          segment(aWorld,bWorld,.1,theme==='ice'?'#6034db':SPELL_COLORS[theme],alpha);
+          segment(aWorld,bWorld,.038,theme==='mirror'?'#fff0fa':theme==='wind'?'#e1fff6':'#8eeaff',alpha*.88);
+        }coverage.projectileTrailSegments++;
       }
     }
   }
@@ -461,7 +560,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       }else if(e.type==='enemySpawn'&&e.entry==='growth'){
         addFX('spawn',e,.5);
       }else if(e.type==='spellShot'&&e.projectileId!==undefined){
-        const launch={born:visualNow,carrier:carrierOf(e),tip:staffTip?[staffTip.x,staffTip.y,staffTip.z]:null};
+        const launch={born:visualNow,carrier:carrierOf(e),configVersion:e.configVersion,tip:staffTip?[staffTip.x,staffTip.y,staffTip.z]:null};
         launches.set(e.projectileId,launch);
         if(staffTip)sampleTrail(launch,staffTip.x,staffTip.y,staffTip.z,visualNow-(e.age||0));
         if(visualNow-lastMuzzle>.045){addFX('muzzle',e,.2);lastMuzzle=visualNow;}
@@ -486,6 +585,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         stats.lastActualHit={kind:'chain',id:e.id,enemyId:e.enemyId,index:e.index,time:e.time};
         stats.lastChainHit={id:e.id,enemyId:e.enemyId,index:e.index,time:e.time,fromX:e.fromX,fromY:e.fromY,x:e.x,y:e.y};
       }else if(e.type==='fireBurst'){
+        if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
         addFX('burst',e,.85);stats.lastFireBurst={id:e.id,x:e.x,y:e.y,r:e.r,time:e.time,hitIds:[...(e.hitIds||[])]};
       }else if(e.type==='areaPulse'){
         if((e.hitIds||e.targetIds||[]).length)addFX('areaPulse',e,.22);
@@ -494,6 +594,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       }else if(e.type==='steamBulge'){
         addFX('bulge',e,.16);stats.lastSteam={phase:'bulge',x:e.x,y:e.y,time:e.time};
       }else if(e.type==='steamBurst'){
+        if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
         addFX('steam',e,.95);stats.lastSteam={phase:'burst',x:e.x,y:e.y,r:e.r||2,time:e.time,hitIds:[...(e.hitIds||[])]};
       }else if(e.type==='enemyHurt'){
         const dx=e.dirX??(e.x-(latestPlayer?.x||0)),dy=e.dirY??(e.y-(latestPlayer?.y||0)),n=Math.hypot(dx,dy)||1;
@@ -553,30 +654,32 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       if(k>.35){const warm=.08+.18*smooth((k-.35)/.65);part(orbs,e,0,h,.04,warm,warm,warm,'#ffce72',0,0,0,.98);}
       halo(e.x,e.y,h,1.25-k*.35,'#3025c8',.7,-k*.6);
     }else if(f.type==='burst'){
-      const r=e.r||1,icy=hasIce(e),shock=1-smooth(age/.4),fade=1-smooth(age/.85);
-      const before=rings.n+orbs.n+halos.n+mist.n;
-      // The inner orange rim is exactly the simulation hit radius. The expanding
-      // outer corona is explicitly cosmetic; it never invents a damage event.
-      floor(rings,e.x,e.y,.035,r,r,'#ff681f',shock);
-      floor(rings,e.x,e.y,.038,r*.87,r*.87,'#ffd844',shock*.96);
-      const corona=r*(1+.24*ease(age/.25));
-      floor(rings,e.x,e.y,.031,corona,corona,icy?'#22cfff':'#ef6b40',shock*.78);
-      if(age<.24){
-        const a=1-smooth(age/.24),size=(.22+ease(age/.13)*r*.35);
-        part(orbs,e,0,.42,0,size,size*.84,size,'#ff6120',0,0,0,a);
-        part(orbs,e,0,.46,.035,size*.64,size*.72,size*.64,'#ffe16d',0,0,0,a);
-        halo(e.x,e.y,.6,Math.max(.8,r*1.7),icy?'#47d2ff':'#ff9d28',a*.9,.2);
+      const r=e.r||1,seed=e.id||0,fade=1-smooth((age-.32)/.53),grow=.22+.78*ease(age/.12);
+      const before=flames.snapshot().requests;
+      // This is the one real, instantaneous fireBurst event. The torn spiral
+      // and rising tongues last .85s as decoration, never a persistent hazard.
+      for(let j=0;j<5;j++){
+        world(e.x,e.y,.04,aWorld);
+        flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*(.66+j*.085),r*(.24+(j%2)*.05),seed+j*3.1,seed*.13+j*1.25+age*(j%2?1.8:-1.7),fade*.94,1);
       }
-      const fog=smooth(age/.065)*fade;
-      for(let i=0;i<6;i++){
-        const a=i*TAU/6+(e.id||0)*.17,rr=(.12+ease(age/.34)*.88)*r;
-        const x=e.x+Math.cos(a)*rr,y=e.y+Math.sin(a)*rr,h=.2+Math.sin(k*Math.PI)*(.5+(i%2)*.35);
-        const size=(.65+ease(age/.38)*.65)*Math.min(1.6,r);
-        if(mist.n+2<=mist.capacity){puff(x,y,h,size,size*.83,icy?'#369cda':'#ef8a43',fog*.78,Math.sin(i+age*3)*.35);puff(x,y,h+.12,size*.56,size*.7,icy?'#e4fbff':'#fff2c9',fog*.83,-.2);}
-        else stats.cosmeticBudgetDrops+=2;
+      for(let j=0;j<7;j++){
+        const angle=j*TAU/7+seed*.37,rr=r*(.15+(j%3)*.19)*grow;
+        world(e.x+Math.cos(angle)*rr,e.y+Math.sin(angle)*rr,.055,aWorld);
+        const length=r*(1.35+(j%3)*.32)*grow*(1-age*.35);
+        flames.queue(aWorld.x,aWorld.y,aWorld.z,(right.x*Math.cos(angle)+front.x*Math.sin(angle))*.24,1,(right.z*Math.cos(angle)+front.z*Math.sin(angle))*.24,length,r*(.53+(j%2)*.11),seed+j*1.9,age+j*.17,fade*.97);
       }
-      if(age<.5)chipBurst(e,age,.5,icy?8:6,icy?C.ice:'#ffbd3f',1.15);
-      if(rings.n+orbs.n+halos.n+mist.n>before)coverage.fireBursts++;
+      for(let j=0;j<12;j++){
+        const u=clamp((age-.025*(j%3))/.75),angle=j*2.399+seed*.21,rr=(.12+u*(.8+(j%3)*.3))*r;
+        world(e.x+Math.cos(angle)*rr,e.y+Math.sin(angle)*rr,.2+(u*2.9-u*u*1.6)*r,aWorld);
+        flames.queue(aWorld.x,aWorld.y,aWorld.z,(right.x*Math.cos(angle)+front.x*Math.sin(angle))*.4,1,(right.z*Math.cos(angle)+front.z*Math.sin(angle))*.4,.11+(j%3)*.025,.035+(j%2)*.012,seed+j,age,(1-u)**1.4,2);
+      }
+      const smoke=smooth(age/.12)*(1-smooth((age-.45)/.4));
+      for(let j=0;j<3;j++){
+        const angle=j*TAU/3+seed*.3,rr=r*(.23+age*.25),size=r*(.58+age*.7);
+        const beforeSmoke=mist.n;puff(e.x+Math.cos(angle)*rr,e.y+Math.sin(angle)*rr,.5+age*1.7,size,size*1.13,j%2?'#67564b':'#4b4141',smoke*.3,Math.sin(age*3+j)*.25);coverage.fireSmoke+=mist.n-beforeSmoke;
+      }
+      if(age<.16)halo(e.x,e.y,.08,r*1.25,'#ff7d16',(1-smooth(age/.16))*.72,.2);
+      if(flames.snapshot().requests>before)coverage.fireBursts++;
     }else if(f.type==='areaBorn'||f.type==='areaPulse'){
       // Orbit collision happens only at its real blade roots, so no filled
       // disk suggests that the empty middle is dealing damage.
@@ -668,7 +771,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         const length=1.06*birth;v1.copy(aWorld).addScaledVector(v2,-length+.17);
         sword(v1,v2,length,1,true);coverage.swordProjectiles++;
       }else if(p.kind==='fireball'||theme==='fire'){
-        fireball(aWorld,v2,.29*birth);coverage.fireballProjectiles++;
+        fireball(aWorld,v2,.29*birth,1,p.id||0);coverage.fireballProjectiles++;
       }else{
         mirrorBolt(aWorld,v2,.83*birth);coverage.mirrorProjectiles++;
         // Cosmetic afterimages follow one actual ID. They have no targets/hits.
@@ -684,8 +787,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   function bodyModifiers(p,x,y,h,age){
     const mods=modsOf(p),carrier=carrierOf(p);
     if(mods.fire&&carrier!=='fire'){
-      part(orbs,{x,y},0,h,.025,.11,.14,.11,'#ff9d29',0,0,0,.94);
-      if((Math.floor(age*10)+(p.id||0))%2===0)halo(x,y,h,.48,'#ff6a29',.45);
+      world(x,y,h,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,.6,.34,p.id||0,age,.86);
     }
     if(mods.ice&&carrier!=='ice')for(let j=0;j<2;j++){
       const a=age*4+j*Math.PI;world(x+Math.cos(a)*.2,y+Math.sin(a)*.2,h+.07,aWorld);
@@ -711,7 +813,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
           if(carrier==='ice'){
             v1.copy(aWorld).addScaledVector(v2,-.4);sword(v1,v2,1.02,fade);coverage.swordOrbitBlades++;
           }else if(carrier==='fire'){
-            fireball(aWorld,v2,.27,fade);coverage.fireOrbitBodies++;
+            fireball(aWorld,v2,.27,fade,(a.id||0)+(b.index||0)*11);coverage.fireOrbitBodies++;
           }else if(carrier==='mirror'){
             mirrorBolt(aWorld,v2,.86,fade);coverage.mirrorOrbitBodies++;
           }else{
@@ -733,14 +835,20 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         // The shared helix is 1.5m tall before scaling: keep its visible world
         // height explicit, while the real ground collision radius remains a.r.
         const r=a.r||1,worldHeight=3.75+Math.sin((a.age||0)*8)*.07,height=worldHeight/1.5;
-        ribbon(a.x,a.y,.07,r,height,'#159b79',fade*.84,rot);
-        ribbon(a.x,a.y,.12,r*.82,height*.97,'#83ffe0',fade*.9,rot+2.1);
-        ribbon(a.x,a.y,.06,r*.68,height*.94,'#ddfff1',fade*.72,rot+4.2);
+        const burning=carrier==='fire'||!!mods.fire;
+        ribbon(a.x,a.y,.07,r,height,burning?'#c64215':'#159b79',fade*(burning?.37:.84),rot);
+        if(!burning){ribbon(a.x,a.y,.12,r*.82,height*.97,'#83ffe0',fade*.9,rot+2.1);ribbon(a.x,a.y,.06,r*.68,height*.94,'#ddfff1',fade*.72,rot+4.2);}
         floor(shadows,a.x,a.y,.012,r*.8,r*.54,'#245f56',fade*.16);
         if(carrier==='fire'||mods.fire){
-          ribbon(a.x,a.y,.18,r*.81,height*.83,'#ff7b25',fade*.94,-rot*.8);ribbon(a.x,a.y,.12,r*.66,height*.9,'#ffe074',fade*.88,-rot*.8+Math.PI);
-          part(orbs,a,0,worldHeight*.4,0,.25,worldHeight*.28,.25,'#ff8b26',0,0,0,fade*.96);
-          part(orbs,a,0,worldHeight*.45,.06,.13,worldHeight*.2,.13,'#ffe785',0,0,0,fade);
+          for(let j=0;j<8;j++){
+            const angle=rot+j*TAU/8,rr=r*(.32+(j%3)*.2),h=.08+(j%3)*.4;
+            world(a.x+Math.cos(angle)*rr,a.y+Math.sin(angle)*rr,h,aWorld);
+            const dx=-Math.sin(angle)*right.x+Math.cos(angle)*front.x,dz=-Math.sin(angle)*right.z+Math.cos(angle)*front.z;
+            flames.queue(aWorld.x,aWorld.y,aWorld.z,dx*.3,1,dz*.3,worldHeight*(.65+(j%2)*.18),r*(.56+(j%2)*.14),(a.id||0)+j*3.7,a.age||0,fade*.95);
+          }
+          world(a.x,a.y,.05,aWorld);for(let j=0;j<3;j++)flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*.98,r*.23,(a.id||0)+j,rot+j*2.1,fade*.9,1);
+          for(let j=0;j<5;j++){const u=((a.age||0)*.7+j*.21)%1,angle=rot+j*2.399;world(a.x+Math.cos(angle)*r*(.35+u*.7),a.y+Math.sin(angle)*r*(.35+u*.7),.4+u*worldHeight,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,.13,.045,j,rot,fade*(1-u),2);}
+
         }
         if(carrier==='ice'||mods.ice)for(let j=0;j<5;j++){
           const angle=rot+j*TAU/5,rr=r*(.48+(j%2)*.2),h=worldHeight*(.2+j*.16);
@@ -763,7 +871,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   }
   function reset(nextRunId=null) {
     effects.length=0;history.clear();hurts.clear();launches.clear();seen.clear();runId=nextRunId;
-    hasStaffTip=false;lastMuzzle=-99;latestSpell=null;latestConfigVersion=null;electricity.reset();
+    hasStaffTip=false;lastMuzzle=-99;latestSpell=null;latestConfigVersion=null;electricity.reset();flames.reset();
     for(const p of pools){p.n=0;p.mesh.count=0;}
     stats.frames=stats.eventCount=stats.visibleEnemies=stats.visibleModels=stats.frozenEnemies=stats.activeEffects=0;
     stats.drawCalls=stats.triangles=stats.peakDrawCalls=stats.peakTriangles=stats.poolOverflows=0;
@@ -776,9 +884,10 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     latestSnapshotTime=snapshot.time??time??0;visualNow=snapshot.elapsedVisualTime??latestSnapshotTime;
     if(snapshot.configVersion!==undefined&&snapshot.configVersion!==latestConfigVersion){
       latestConfigVersion=snapshot.configVersion;
-      for(let i=effects.length-1;i>=0;i--)if(effects[i].type==='chain'&&effects[i].event.configVersion!==undefined&&effects[i].event.configVersion!==latestConfigVersion)effects.splice(i,1);
+      for(let i=effects.length-1;i>=0;i--)if((effects[i].type==='chain'||effects[i].type==='burst'||effects[i].type==='steam'||effects[i].type==='bulge')&&effects[i].event.configVersion!==undefined&&effects[i].event.configVersion!==latestConfigVersion)effects.splice(i,1);
+      for(const[id,l]of launches)if(l.carrier==='fire'&&l.configVersion!==undefined&&l.configVersion!==latestConfigVersion)launches.delete(id);
     }
-    electricity.clear();
+    electricity.clear();flames.clear();
     hasStaffTip=!!options.staffTip;if(hasStaffTip)liveStaffTip.copy(options.staffTip);
     latestPlayer=snapshot.player;latestSpell=snapshot.spell||latestSpell;aliveMap.clear();for(const e of snapshot.enemies||[])aliveMap.set(e.id,e);
     for(const p of pools)p.n=0;stats.visibleEnemies=stats.visibleModels=stats.frozenEnemies=0;
@@ -799,7 +908,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       const f=effects[i],age=Math.max(0,visualNow-f.born);
       if(age>=f.duration){effects.splice(i,1);continue;}drawFX(f,age);
     }
-    electricity.flush();
+    electricity.flush();flames.flush(visualNow);
     for(const e of snapshot.enemies||[]){
       const old=history.get(e.id)||{};Object.assign(old,e);history.set(e.id,old);
     }
@@ -808,7 +917,8 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     if(history.size>96)for(const id of history.keys()){if(!aliveMap.has(id))history.delete(id);if(history.size<=64)break;}
     stats.drawCalls=stats.triangles=0;
     for(const p of pools){p.mesh.count=p.n;if(p.n){p.mesh.instanceMatrix.needsUpdate=true;p.mesh.instanceColor.needsUpdate=true;if(p.faded)p.geometry.attributes.visualAlpha.needsUpdate=true;stats.drawCalls++;stats.triangles+=p.n*p.triangles;}}
-    const electric=electricity.snapshot();stats.drawCalls+=electric.drawCalls;stats.triangles+=electric.triangles;
+    const electric=electricity.snapshot(),fire=flames.snapshot();stats.drawCalls+=electric.drawCalls+fire.drawCalls;stats.triangles+=electric.triangles+fire.triangles;
+    coverage.fireTongues=fire.tongues;coverage.fireGroundFlows=fire.groundFlows;coverage.fireEmbers=fire.embers;
     coverage.chainLinks=coverage.electricMainArcs=electric.main;coverage.chainBranches=coverage.electricBranches=electric.branches;
     coverage.electricAmbientArcs=electric.ambient;coverage.electricSecondaryBranches=electric.secondary;coverage.electricGroundCrawls=electric.ground;
     coverage.haloInstances=halos.n;for(const k of COVERAGE_KEYS)peakCoverage[k]=Math.max(peakCoverage[k],coverage[k]);
@@ -817,7 +927,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   function snapshot() {
     return {...stats,drawCalls:stats.drawCalls,triangles:Math.round(stats.triangles),
       visualBudget:{...VISUAL_BUDGET,referenceCSSPixels:{...VISUAL_BUDGET.referenceCSSPixels}},
-      visualCoverage:{...coverage},peakVisualCoverage:{...peakCoverage},electricity:electricity.snapshot(),
+      visualCoverage:{...coverage},peakVisualCoverage:{...peakCoverage},electricity:electricity.snapshot(),fire:flames.snapshot(),
       visualOpacity:Object.fromEntries(pools.filter(p=>p.faded).map(p=>{
         const a=p.geometry.attributes.visualAlpha.array;let min=1,max=0,sum=0;
         for(let i=0;i<p.n;i++){min=Math.min(min,a[i]);max=Math.max(max,a[i]);sum+=a[i];}
@@ -834,7 +944,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   function dispose() {
     if(disposed)return;disposed=true;group.removeFromParent();
     for(const p of pools){p.geometry.dispose();p.material.dispose();}
-    electricity.dispose();cloudMap.dispose();shadowMap.dispose();spellMap.dispose();reset();
+    electricity.dispose();flames.dispose();cloudMap.dispose();shadowMap.dispose();spellMap.dispose();reset();
   }
   return {update,snapshot,reset,dispose};
 }

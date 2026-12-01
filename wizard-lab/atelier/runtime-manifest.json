@@ -1,17 +1,17 @@
 {
-  "version": "W.05.1",
-  "entry": "wizard-lab/spell-garden.html?v=w051",
-  "scope": "Reference-inspired irregular branching lightning and Magic Combination button rename; gameplay and world preserved.",
+  "version": "W.05.2",
+  "entry": "wizard-lab/spell-garden.html?v=w052",
+  "scope": "Reference-inspired curling fire projectile, ragged groundflows, rising tongues/embers/short smoke and flame tornado; branchingelectricity/gameplay/world preserved.",
   "runtimeFiles": [
     {
       "path": "wizard-lab/spell-garden.html",
       "bytes": 5611,
-      "SHA256": "23a8b7cd8c89bcd3fc6b5c16842a719e8445c9ea7dbada5a7c5b6c4dbe4ffe9c"
+      "SHA256": "38f4ac4400a500484e4069ba87d422ec0fe71e3a22d5bbe885f37808ba0a103c"
     },
     {
       "path": "wizard-lab/atelier/main.js",
       "bytes": 22302,
-      "SHA256": "ca33a5e13cd78d07e0a986df353ed25d9d3cc4adc7ece73cf4681c8f095cf037"
+      "SHA256": "a6a1bccc78a63c6ecb27058c4faa54fe4c8f006dc45c3faf66bd87c5695b155a"
     },
     {
       "path": "wizard-lab/atelier/style.css",
@@ -50,8 +50,8 @@
     },
     {
       "path": "wizard-lab/atelier/combat-renderer.js",
-      "bytes": 59018,
-      "SHA256": "ac3e790d0eadbd045647551b08f0ac3fb0c800c67e81940276c5eaf0a40c151e"
+      "bytes": 69646,
+      "SHA256": "cf931b2e69fe29a8d1dd6feda1437e506399a0adb316393ba8d957626a0ebc7b"
     },
     {
       "path": "wizard-lab/atelier/audio.js",
@@ -97,8 +97,9 @@
   "qualityProfiles": {
     "software": "DPR0.75/MSAA4/baked contact AO and shadows",
     "hardware": "DPR<=2/MSAA/dynamic shadow pass",
-    "effects": "16 original fixed instance pools plus1 bounded dynamic electric ribbon batch (36,864 vertices), natural tapered trunks/secondary forks/ground crawls, no bloom",
-    "electricDecor": "Phone-readable fine fork cores and sustained first.2s brightness; root actual-capture correction, fixed geometry budget unchanged"
+    "effects": "16 original fixed instance pools +1 bounded electric ribbon batch (36,864 vertices) +1 bounded fire batch (32,768 vertices/256 requests); original128x128 programnoise texture; no bloom",
+    "electricDecor": "Phone-readable fine fork cores and sustained first.2s brightness; root actual-capture correction, fixed geometry budget unchanged",
+    "fire": "Yellow hot core/orangebody/rededge, curling advected tongues, tapered fiery projectile/trail, ragged groundflows, embers and briefdarksmoke at actual existing fireBurst events; cosmetic residuals do not deal damage"
   },
   "map": {
     "bounds": {
