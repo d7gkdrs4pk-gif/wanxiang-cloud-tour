@@ -101,8 +101,8 @@ function createElectricRibbonBatch(group,cameraNormal,right,front){
     if(r.ambient)counters.ambient++;else counters.main++;
   }
   function decorations(r){
-    if(r.ambient||r.age>.4)return;
-    const palette=r.fire?gold:blue,alpha=r.alpha*(1-smooth(r.age/.4));
+    if(r.ambient||r.age>.52)return;
+    const palette=r.fire?gold:blue,alpha=r.alpha*(1-smooth((r.age-.2)/.32));
     const N=12+Math.floor(noise(r.seed,71)*5);path(r,N,r.seed);savedNodes.set(nodes);
     for(let j=0;j<3;j++){
       const idx=Math.min(N-2,2+j*Math.floor((N-4)/3)),i=idx*3,sign=j%2?-1:1;
@@ -110,20 +110,20 @@ function createElectricRibbonBatch(group,cameraNormal,right,front){
       const ax=savedNodes[i],ay=savedNodes[i+1],az=savedNodes[i+2];
       const bx=ax+right.x*sign*length+front.x*.17,by=ay+.16+noise(r.seed,j+122)*.27,bz=az+right.z*sign*length+front.z*.17;
       path(r,6,r.seed+j*283,ax,ay,az,bx,by,bz,.72,.04);
-      if(n+60>capacity){frameDrops++;break;}strip(nodes,6,.092,palette.mid,alpha*.83);strip(nodes,6,.026,palette.core,alpha*.92);counters.branches++;
+      if(n+60>capacity){frameDrops++;break;}strip(nodes,6,.13,palette.mid,alpha*.9);strip(nodes,6,.052,palette.core,alpha*.98);counters.branches++;
       const sx=nodes[9],sy=nodes[10],sz=nodes[11];
       path(r,4,r.seed+j*651+42,sx,sy,sz,sx+right.x*sign*.28,sy-.24,sz+right.z*sign*.28,.65,.02);
-      if(n+36<=capacity){strip(nodes,4,.054,palette.mid,alpha*.65);strip(nodes,4,.018,palette.core,alpha*.7);counters.secondary++;}else frameDrops++;
+      if(n+36<=capacity){strip(nodes,4,.054,palette.mid,alpha*.9);strip(nodes,4,.034,palette.core,alpha*.94);counters.secondary++;}else frameDrops++;
     }
-    if(r.age>.28)return;
-    const groundAlpha=r.alpha*(1-smooth(r.age/.28));
+    if(r.age>.38)return;
+    const groundAlpha=r.alpha*(1-smooth((r.age-.12)/.26));
     for(let j=0;j<4;j++){
       const angle=noise(r.seed,j+313)*TAU,reach=.45+noise(r.seed,j+417)*.48;
       const bx=r.gx+(right.x*Math.cos(angle)+front.x*Math.sin(angle))*reach,bz=r.gz+(right.z*Math.cos(angle)+front.z*Math.sin(angle))*reach;
       path(r,6,r.seed+j*151+974,r.gx,r.gy,r.gz,bx,r.gy+.012,bz,.5,0);
       // Keep all ground crawls just above the ground, never underground.
       for(let i=0;i<6;i++)nodes[i*3+1]=r.gy+.005+(i%2)*.012;
-      if(n+60>capacity){frameDrops++;break;}strip(nodes,6,.085,palette.mid,groundAlpha*.85);strip(nodes,6,.025,palette.core,groundAlpha*.94);counters.ground++;
+      if(n+60>capacity){frameDrops++;break;}strip(nodes,6,.085,palette.mid,groundAlpha*.9);strip(nodes,6,.04,palette.core,groundAlpha*.98);counters.ground++;
     }
   }
   function clear(){count=n=frameDrops=0;counters={main:0,ambient:0,branches:0,secondary:0,ground:0};geometry.setDrawRange(0,0);mesh.visible=false;}
