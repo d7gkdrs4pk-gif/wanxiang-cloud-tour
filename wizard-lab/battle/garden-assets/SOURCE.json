@@ -20,9 +20,10 @@
     "scope": "Actual CPU Three.js geometry construction, not browser rendering or a device FPS claim."
   },
   "qualityProfiles": {
-    "softwareGround": "MeshLambertMaterial with identical original DataTexture; direct/hemi diffuse light remains, no per-pixel PBR floor BRDF",
+    "softwareGround": "MeshLambertMaterial with identical original DataTexture and baked contact-AO",
+    "softwareStaticBatches": "MeshLambertMaterial vertexColors for solid/glass/brass; glass retains DoubleSide, all normals and color factors unchanged; no transparency passes",
     "hardwareGround": "Original MeshStandardMaterial roughness.97, metalness0, receives dynamic shadows",
-    "otherMaterials": "Original Standard solid/glass/brass material batches unchanged",
-    "scope": "A static shading-cost choice; no browser FPS or visual equivalence claim until root native validation. Texture colors, geometry, composition and collisions unchanged."
+    "hardwareStaticBatches": "Original Standard solid roughness.87/metalness0, glass roughness.43/metalness.08/DoubleSide, brass roughness.47/metalness.30",
+    "scope": "Static shading-cost profiles only; geometry, texture, vertex colors, light positions, composition and collisions unchanged. Actual FPS and visual result require root native validation."
   }
 }

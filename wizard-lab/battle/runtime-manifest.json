@@ -10,8 +10,8 @@
     },
     {
       "path": "wizard-lab/battle/style.css",
-      "bytes": 11253,
-      "SHA256": "5e45ad2a221fda49684cbd1c395eb12061815d855d7b629e40aea24dbd0b835a"
+      "bytes": 11201,
+      "SHA256": "e1bfda287a7ec9a1d0f8735485b6b62ae0aba91b8df431a42ace083649a270ac"
     },
     {
       "path": "wizard-lab/battle/main.js",
@@ -30,8 +30,8 @@
     },
     {
       "path": "wizard-lab/battle/garden.js",
-      "bytes": 21147,
-      "SHA256": "ae9667511da4bb3ba23cfbe33fd6dcb14877c2f0d71336bae96ac7e521a66de0"
+      "bytes": 21840,
+      "SHA256": "404ffbe59a4de2ed60f4c702b77d60aea19579f0789e769a1517b8923530073b"
     },
     {
       "path": "wizard-lab/battle/combat-renderer.js",
@@ -83,5 +83,9 @@
       "bytes": 31768,
       "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
     }
-  ]
+  ],
+  "qualityProfiles": {
+    "software": "DPR.75/MSAA4; all static garden diffuse Lambert with baked contactAO; live HUD without backdrop filtering",
+    "hardware": "DPR<=2/MSAA; garden and hero PBR with shadow pass"
+  }
 }

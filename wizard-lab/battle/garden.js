@@ -239,10 +239,19 @@ export function createGarden({ scene, softwareRendering = false, toWorld = (x, y
   groundGeometry.rotateX(-Math.PI / 2);
   const uv = groundGeometry.attributes.uv, gp = groundGeometry.attributes.position; for (let i = 0; i < uv.count; i++) { uv.setX(i, gp.getX(i) / 12.2 + .5); uv.setY(i, (gp.getZ(i) - .45) / 18 + .5); }
   const ground = new THREE.Mesh(groundGeometry, groundMaterial); ground.name = 'original_soft_courtyard_floor'; ground.position.set(0, -.018, -.45); ground.receiveShadow = !softwareRendering; ground.castShadow = false; group.add(ground); resources.push(groundGeometry, groundMaterial, texture);
+  // The software profile uses diffuse lighting for static scene batches.
+  // Geometry, normals, vertex colors and sidedness stay identical. Physical
+  // GPU rendering retains the authored roughness/metalness PBR materials.
   const materials = {
-    solid: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .87, metalness: 0 }),
-    glass: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .43, metalness: .08, side: THREE.DoubleSide }),
-    brass: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .47, metalness: .30 })
+    solid: softwareRendering
+      ? new THREE.MeshLambertMaterial({ vertexColors: true })
+      : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .87, metalness: 0 }),
+    glass: softwareRendering
+      ? new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })
+      : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .43, metalness: .08, side: THREE.DoubleSide }),
+    brass: softwareRendering
+      ? new THREE.MeshLambertMaterial({ vertexColors: true })
+      : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .47, metalness: .30 })
   };
   let totalTriangles = (groundGeometry.index?.count || groundGeometry.attributes.position.count) / 3, drawCalls = 1;
   for (const [name, list] of bins) {
@@ -251,7 +260,7 @@ export function createGarden({ scene, softwareRendering = false, toWorld = (x, y
     if (!g) throw Error('Garden geometry merge failed: ' + name); g.computeBoundingBox(); g.computeBoundingSphere();
     const mesh = new THREE.Mesh(g, materials[name]); mesh.name = 'original_garden_' + name; mesh.castShadow = !softwareRendering; mesh.receiveShadow = !softwareRendering; group.add(mesh); resources.push(g, materials[name]); totalTriangles += (g.index?.count || g.attributes.position.count) / 3; drawCalls++;
   }
-  const stats = { version: 'W.03', original: true, geometry: 'project-authored beveled/lathed/curved meshes merged by three material families', texture: 'original low-frequency color and static contact-AO DataTexture384x576', staticDrawCalls: drawCalls, triangles: totalTriangles, softwareRendering: !!softwareRendering, groundLighting: softwareRendering ? 'Lambert diffuse with original baked contact-AO' : 'Standard roughness.97 with dynamic shadows', objects: { ...objectCounts }, activeObstacleFootprints: supplied.map(o => ({ x: o.x, y: o.y, r: o.r })), bounds: { ...bounds }, worldBasis: { right: r.toArray(), down: d.toArray(), origin: origin.toArray() }, greenhouse: { center: { x: 0, y: gz }, width: 5.48, depth: 1.96, height: 3.62, opaqueGlass: true }, extraActiveCollisionObstacles: 0 };
+  const stats = { version: 'W.03', original: true, geometry: 'project-authored beveled/lathed/curved meshes merged by three material families', texture: 'original low-frequency color and static contact-AO DataTexture384x576', staticDrawCalls: drawCalls, triangles: totalTriangles, softwareRendering: !!softwareRendering, groundLighting: softwareRendering ? 'Lambert diffuse with original baked contact-AO' : 'Standard roughness.97 with dynamic shadows', staticLighting: softwareRendering ? 'Lambert diffuse for floor/solid/glass/brass; original normals and colors' : 'Standard PBR authored roughness/metalness with dynamic shadows', objects: { ...objectCounts }, activeObstacleFootprints: supplied.map(o => ({ x: o.x, y: o.y, r: o.r })), bounds: { ...bounds }, worldBasis: { right: r.toArray(), down: d.toArray(), origin: origin.toArray() }, greenhouse: { center: { x: 0, y: gz }, width: 5.48, depth: 1.96, height: 3.62, opaqueGlass: true }, extraActiveCollisionObstacles: 0 };
   return {
     update(time = 0) { if (!disposed && Number.isFinite(time)) lastTime = time; },
     snapshot() { return { ...stats, objects: { ...stats.objects }, activeObstacleFootprints: stats.activeObstacleFootprints.map(o => ({ ...o })), bounds: { ...stats.bounds }, lastTime, disposed }; },
