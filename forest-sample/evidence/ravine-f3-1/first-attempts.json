@@ -1,0 +1,910 @@
+{
+  "scope": "Static archive/index of early QA attempts and narrower diagnostic passes. No browsers or tests were run to create this index; no original report/raw bytes were modified.",
+  "originalStatusesAndMessagesPreserved": true,
+  "rawMediaPublished": false,
+  "rawPathScope": "Original workspace raw paths are provenance strings, not published downloadable assets. Hashes identify currently retained files/copies.",
+  "privacy": "No cookies, browser storage_state, or persistent profile contents are included. Actual-earned profile paths may appear only as original provenance references inside source records.",
+  "attempts": [
+    {
+      "id": "initial-held-choice-timeout",
+      "sourceReport": {
+        "path": "/workspace/qa-forest/ravine-f3-1/local/test.json",
+        "bytes": 1347957,
+        "SHA256": "cb10a2cde0774010bba9a84daa766fcb78fcfd4e4d6900fbd8213bed0dd3ad02"
+      },
+      "originalResultFields": {
+        "status": "failed",
+        "failure": "Actual second story lost before boss delivery window",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/qa-forest/ravine-f3-1/native-flow.py\", line 84, in <module>\n    s=n.s();wall=time.monotonic()-begin;assert wall<300 and s['phase']!='lost','Actual second story lost before boss delivery window'\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Actual second story lost before boss delivery window\n",
+        "sourceCommit": "working-frozen-f3-1",
+        "sourceFrozenDuringRun": true
+      },
+      "originalErrorFields": {
+        "failurePageErrors": [],
+        "failureRequests": []
+      },
+      "retainedSnapshots": {
+        "failureSnapshot": {
+          "phase": "upgrade",
+          "time": 18.782466666666938,
+          "levelId": "ravine-2",
+          "mode": "story",
+          "practice": false,
+          "paused": false,
+          "menusReady": null,
+          "runId": "14148666-66bd-4809-9940-6d253a99a1e0",
+          "HP": 100,
+          "maxHP": 100,
+          "rank": 3,
+          "equippedArmor": "bamboo",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        },
+        "actualForestTrialVictory": {
+          "phase": "won",
+          "time": 28.048866666666783,
+          "levelId": "forest-1",
+          "mode": "guardian-trial",
+          "practice": false,
+          "paused": false,
+          "menusReady": null,
+          "runId": "3d0d7322-2051-4692-af65-f43b1e8fa9a2",
+          "HP": 118,
+          "maxHP": 118,
+          "rank": 7,
+          "equippedArmor": "cloth",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        }
+      },
+      "rawMedia": [
+        {
+          "originalRawPath": "/workspace/qa-forest/ravine-f3-1/local/raw/page@59227620e8f93250109e2cdaa60e3295.webm",
+          "references": [
+            "$.failureRawVideo"
+          ],
+          "originalPathExists": true,
+          "retainedCopies": [
+            {
+              "path": "/workspace/qa-forest/ravine-f3-1/local/raw/page@59227620e8f93250109e2cdaa60e3295.webm",
+              "bytes": 10574728,
+              "SHA256": "911e351c361a5109af70a27c6ed6e560cc270a7e20dcee01ee9f830da3a48a88"
+            }
+          ],
+          "identityScope": "hash of existing original-path file",
+          "published": false
+        }
+      ],
+      "publishedReport": "diagnostics/first-held-choice-session.json.gz",
+      "aliases": [
+        {
+          "path": "/workspace/qa-forest/ravine-f3-1/local-first-held-choice/test.json",
+          "bytes": 1347957,
+          "SHA256": "cb10a2cde0774010bba9a84daa766fcb78fcfd4e4d6900fbd8213bed0dd3ad02"
+        }
+      ],
+      "recordedInvestigatorExplanation": {
+        "source": {
+          "path": "/workspace/qa-forest/ravine-f3-1/local-first-held-choice/explanation.json",
+          "bytes": 907,
+          "SHA256": "6b3a3d691ea4764540652537c70329fedc8fe20f3632216191f3d5d1d4b1eec2"
+        },
+        "content": {
+          "scope": "Initial native harness failure, not runtime death",
+          "actualPhase": "upgrade",
+          "actualHP": 100,
+          "actualTime": 18.782466666666938,
+          "rootCause": "Observed two-hand touch UX defect: an onclick upgrade card did not activate from a non-primary right touch while the primary movement touch remained down. Separately, the harness counted attempts as success and used a misleading loss message for a 300s wall timeout.",
+          "preservedOriginalReport": "test.json",
+          "originalRawPathsStillUnder": "/workspace/qa-forest/ravine-f3-1/local/",
+          "correction": "Runtime now adds guarded non-primary touch pointerup activation and releases movement when upgrade UI opens. QA waits for visible cards, lifts for ordinary menu navigation, and asserts actual rank/relic change. A separate genuine held-left/right-nonprimary reproduction verifies the runtime fix without XP/HP/position/time assignments."
+        }
+      },
+      "observedFacts": [
+        "The original failure message says lost, but the retained snapshot is phase=upgrade, HP100, time18.782466666666938.",
+        "The traceback combines a300s wall limit and phase!=lost in one assertion; the snapshot does not show death.",
+        "The event list recorded repeated choice attempts at unchanged simulation times; such entries are not proof of successful rank changes."
+      ],
+      "causalAssessment": {
+        "confirmedUXIssueFromRetainedInvestigation": "An onclick-only upgrade card did not activate from a non-primary right touch while the primary left movement touch stayed down. The recorded investigation separates this real input UX issue from the misleading helper failure text.",
+        "harnessIssue": "The helper recorded attempted choices as successful and used a loss message for a wall-limit failure.",
+        "laterVerification": "A later strict held-primary trace verifies the corrected input path; it is recorded separately below."
+      }
+    },
+    {
+      "id": "local-result-menu-state-timeout",
+      "sourceReport": {
+        "path": "/workspace/qa-forest/ravine-f3-1/local-corrected/test.json",
+        "bytes": 269550,
+        "SHA256": "c30813a51d7f0e7007d5b28329bdf191418e7ffb5b40f13814e5dc01f7fb9257"
+      },
+      "originalResultFields": {
+        "status": "failed",
+        "failure": "Locator.wait_for: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"#equipment-open-result\") to be visible\n    24 × locator resolved to hidden <button class=\"secondary\" id=\"equipment-open-result\">比较装备 · 装备下局</button>\n",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/qa-forest/ravine-f3-1/native-flow.py\", line 79, in <module>\n    see_tap(n,'#equipment-open-result','equip-earned-first-rewards');see_tap(n,'button[data-equip-weapon=\"xuantie\"]','select-earned-xuantie');see_tap(n,'#equipment-tab-armor','open-earned-armor-tab');see_tap(n,'button[data-equip-armor=\"bamboo\"]','select-earned-bamboo');see_tap(n,'#equipment-close-top','return-to-real-trial-result');r['equippedBeforeSecond']=n.s();assert r['equippedBeforeSecond']['weaponId']=='qingfeng'and r['equippedBeforeSecond']['armorId']=='cloth';see_tap(n,'#next-level','enter-actually-unlocked-second-story');q.wait_for_function('()=>{const s=__FOREST.snapshot();return s.ready&&s.levelId===\"ravine-2\"&&s.mode===\"story\"&&!s.practice}',timeout=60000);s=n.s();assert_run(s,'ravine-2','bamboo');assert s['weaponId']=='xuantie'and s['player']['level']==1;r['actualSecondEntry']=s;q.screenshot(path=str(OUT/'second-entry.png'));r['checks']['actualEarnedEquipmentCarriedIntoSecond']=True\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/qa-forest/ravine-f3-1/native-flow.py\", line 22, in see_tap\n    n.move(0,0);n.q.locator(selector).wait_for(state='visible',timeout=10000)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 20539, in wait_for\n    self._sync(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py\", line 748, in wait_for\n    await self._frame.wait_for_selector(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 394, in wait_for_selector\n    await self._channel.send(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"#equipment-open-result\") to be visible\n    24 × locator resolved to hidden <button class=\"secondary\" id=\"equipment-open-result\">比较装备 · 装备下局</button>\n\n",
+        "sourceCommit": "working-frozen-f3-1-b7814aa",
+        "sourceFrozenDuringRun": true
+      },
+      "originalErrorFields": {
+        "failurePageErrors": [],
+        "failureRequests": []
+      },
+      "retainedSnapshots": {
+        "failureSnapshot": {
+          "phase": "won",
+          "time": 29.63206666666677,
+          "levelId": "forest-1",
+          "mode": "guardian-trial",
+          "practice": false,
+          "paused": true,
+          "menusReady": null,
+          "runId": "53ef8c07-bf79-4144-9dab-5be1ae90bb8a",
+          "HP": 118,
+          "maxHP": 118,
+          "rank": 7,
+          "equippedArmor": "cloth",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        },
+        "actualForestTrialVictory": {
+          "phase": "won",
+          "time": 29.63206666666677,
+          "levelId": "forest-1",
+          "mode": "guardian-trial",
+          "practice": false,
+          "paused": true,
+          "menusReady": null,
+          "runId": "53ef8c07-bf79-4144-9dab-5be1ae90bb8a",
+          "HP": 118,
+          "maxHP": 118,
+          "rank": 7,
+          "equippedArmor": "cloth",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        }
+      },
+      "rawMedia": [
+        {
+          "originalRawPath": "/workspace/qa-forest/ravine-f3-1/local-corrected/raw/page@a91080f04104ee068965696286a8227e.webm",
+          "references": [
+            "$.failureRawVideo"
+          ],
+          "originalPathExists": true,
+          "retainedCopies": [
+            {
+              "path": "/workspace/qa-forest/ravine-f3-1/local-corrected/raw/page@a91080f04104ee068965696286a8227e.webm",
+              "bytes": 3972030,
+              "SHA256": "10f991a24a2762d3ce54bbb2360ec859f97cad3cc27f63613406181864bb282f"
+            }
+          ],
+          "identityScope": "hash of existing original-path file",
+          "published": false
+        }
+      ],
+      "publishedReport": "diagnostics/local-result-menu-session.json.gz",
+      "observedFacts": [
+        "The real first-trial victory exists at29.63206666666677s, HP118, won.",
+        "The helper timed out waiting for visible #equipment-open-result while phase remained won and paused=true.",
+        "The retained failure.png shows the level-selection panel, not the expected result panel."
+      ],
+      "causalAssessment": {
+        "supportedAssessment": "The helper crossed a gameplay/result/menu boundary without establishing the expected visible panel before waiting for a result-only control.",
+        "notEstablished": "The exact event that opened the level panel is not established by this record. Do not call it spontaneous engine opening or an engine-caused result failure.",
+        "laterVerification": "Later result input settling and explicit menu-state handling were tested separately; no original status is rewritten."
+      },
+      "failureScreenshot": {
+        "path": "/workspace/qa-forest/ravine-f3-1/local-corrected/failure.png",
+        "bytes": 270422,
+        "SHA256": "50389d1489771dcf1cbfeff268274ac54c1934c60d8e615e31dade81b05ef34c"
+      }
+    },
+    {
+      "id": "held-proof-released-primary-too-early",
+      "sourceReport": {
+        "path": "/workspace/qa-forest/ravine-f3-1/held-choice-check-first-release-left/test.json",
+        "bytes": 91727,
+        "SHA256": "3738ebd2bf82242268260f696a6ded6bfcc3726c6835e3d29084a1a28c492c9e"
+      },
+      "originalResultFields": {
+        "passed": true,
+        "scope": "Real held-primary-left/non-primary-right tap on a naturally reached upgrade card. Profile ownership/unlock earned in the retained prior native attempt. No XP/HP/position/phase/clock/ownership edits."
+      },
+      "originalErrorFields": {
+        "errors": [],
+        "failedRequests": []
+      },
+      "retainedSnapshots": {
+        "before": {
+          "phase": "upgrade",
+          "time": 14.016166666666978,
+          "levelId": "ravine-2",
+          "mode": "story",
+          "practice": false,
+          "paused": false,
+          "menusReady": null,
+          "runId": "ca244d3d-ce7b-42f1-8406-efbf840151e2",
+          "HP": 90,
+          "maxHP": 100,
+          "rank": 2,
+          "equippedArmor": "bamboo",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        },
+        "after": {
+          "phase": "play",
+          "time": 14.099566666666982,
+          "levelId": "ravine-2",
+          "mode": "story",
+          "practice": false,
+          "paused": false,
+          "menusReady": null,
+          "runId": "ca244d3d-ce7b-42f1-8406-efbf840151e2",
+          "HP": 100,
+          "maxHP": 100,
+          "rank": 2,
+          "equippedArmor": "bamboo",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        }
+      },
+      "rawMedia": [
+        {
+          "originalRawPath": "/workspace/qa-forest/ravine-f3-1/held-choice-check/raw/page@4ce0e0ef78a2a47bcad196314917d196.webm",
+          "references": [
+            "$.rawVideo"
+          ],
+          "originalPathExists": true,
+          "retainedCopies": [
+            {
+              "path": "/workspace/qa-forest/ravine-f3-1/held-choice-check/raw/page@4ce0e0ef78a2a47bcad196314917d196.webm",
+              "bytes": 1991508,
+              "SHA256": "2610b7cb68937f649298ff3ffc8ef0f2f2e1d195054388932df45f347e4068e1"
+            }
+          ],
+          "identityScope": "hash of existing original-path file",
+          "published": false
+        }
+      ],
+      "publishedReport": "diagnostics/first-held-proof-incomplete.json.gz",
+      "originalNativeTouchProtocol": "touchStart primary left, touchStart both, touchEnd with retained primary, final touchEnd empty",
+      "originalPointerTrace": [
+        {
+          "type": "pointerdown",
+          "primary": true,
+          "pointerType": "touch",
+          "pointerId": 19,
+          "target": "choice-panel"
+        },
+        {
+          "type": "pointerdown",
+          "primary": false,
+          "pointerType": "touch",
+          "pointerId": 20,
+          "target": "生息，每秒恢复 0→0.55 · 本次回血 10"
+        },
+        {
+          "type": "pointerup",
+          "primary": true,
+          "pointerType": "touch",
+          "pointerId": 19,
+          "target": "choice-panel"
+        },
+        {
+          "type": "click",
+          "primary": false,
+          "pointerType": "",
+          "pointerId": -1,
+          "target": "生息，每秒恢复 0→0.55 · 本次回血 10"
+        },
+        {
+          "type": "pointerup",
+          "primary": false,
+          "pointerType": "touch",
+          "pointerId": 20,
+          "target": "生息，每秒恢复 0→0.55 · 本次回血 10"
+        }
+      ],
+      "observedFacts": [
+        "Original passed=true is retained: the choice did activate and phase returned to play.",
+        "Its pointerTrace shows primary pointerup before non-primary pointerup, so this attempt did not prove the left primary remained held through right release."
+      ],
+      "causalAssessment": {
+        "scopeCorrection": "This is an incomplete reproduction protocol, not a failed gameplay choice and not sufficient proof of the stricter two-finger condition.",
+        "laterVerification": "held-choice-check/test.json explicitly records primaryHeldThroughNonPrimaryUp=true and the correct release order."
+      }
+    },
+    {
+      "id": "menu-helper-cross-phase-loop-race",
+      "sourceReport": {
+        "path": "/workspace/qa-forest/ravine-f3-1/result-menu-check-first-loop-race/test.json",
+        "bytes": 192775,
+        "SHA256": "32dfe234803920b3d4da2b297ffbb29e3d033d675e29e795cf0d92fcefb11332"
+      },
+      "originalResultFields": {
+        "passed": false,
+        "failure": "",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/qa-forest/ravine-f3-1/result-menu-check.py\", line 29, in <module>\n    s=n.s();assert s['phase']=='play'and time.monotonic()-t<60;ctl.step(s,time.monotonic()-t);q.wait_for_timeout(45)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+        "scope": "Final-source real win/menu/next-level and genuine held-left upgrade, on a profile whose unlock/equipment were actually earned in a retained previous native attempt. No state writes."
+      },
+      "originalErrorFields": {},
+      "retainedSnapshots": {
+        "snapshot": {
+          "phase": "upgrade",
+          "time": 10.982900000000104,
+          "levelId": "ravine-2",
+          "mode": "story",
+          "practice": false,
+          "paused": false,
+          "menusReady": true,
+          "runId": "15c2fc02-725a-4d5f-9697-704184380e3c",
+          "HP": 100,
+          "maxHP": 100,
+          "rank": 2,
+          "equippedArmor": "bamboo",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        },
+        "equipmentOpen": {
+          "phase": "won",
+          "time": 30.432100000000087,
+          "levelId": "forest-1",
+          "mode": "guardian-trial",
+          "practice": false,
+          "paused": true,
+          "menusReady": true,
+          "runId": "4e03e71e-efe9-4fa3-acb8-a6ad44fcc089",
+          "HP": 118,
+          "maxHP": 118,
+          "rank": 7,
+          "equippedArmor": "cloth",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        },
+        "secondEntry": {
+          "phase": "play",
+          "time": 0.18340000000000142,
+          "levelId": "ravine-2",
+          "mode": "story",
+          "practice": false,
+          "paused": false,
+          "menusReady": true,
+          "runId": "15c2fc02-725a-4d5f-9697-704184380e3c",
+          "HP": 100,
+          "maxHP": 100,
+          "rank": 1,
+          "equippedArmor": "bamboo",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        }
+      },
+      "rawMedia": [
+        {
+          "originalRawPath": "/workspace/qa-forest/ravine-f3-1/result-menu-check/raw/page@abd52566b6eec6f2e8a52ad8f9f05fae.webm",
+          "references": [
+            "$.rawVideo"
+          ],
+          "originalPathExists": true,
+          "retainedCopies": [
+            {
+              "path": "/workspace/qa-forest/ravine-f3-1/result-menu-check/raw/page@abd52566b6eec6f2e8a52ad8f9f05fae.webm",
+              "bytes": 5579330,
+              "SHA256": "9b812b0363bfe9c90edc178f601ba4907735a7a1c67fbca48d75c24d1b90a16d"
+            }
+          ],
+          "identityScope": "hash of existing original-path file",
+          "published": false
+        }
+      ],
+      "publishedReport": "diagnostics/menu-helper-loop-race.json.gz",
+      "aliases": [
+        {
+          "path": "/workspace/qa-forest/ravine-f3-1/result-menu-check/test.json",
+          "bytes": 192775,
+          "SHA256": "32dfe234803920b3d4da2b297ffbb29e3d033d675e29e795cf0d92fcefb11332"
+        }
+      ],
+      "publishedAliases": [
+        "result-menu-check.json"
+      ],
+      "observedFacts": [
+        "The original passed=false and empty failure string are preserved.",
+        "The same record already contains an actual first-trial win, equipmentOpen, and successful second-level entry.",
+        "The later assertion required phase=play, but its final snapshot is a natural upgrade phase at10.982900000000104s with HP100."
+      ],
+      "causalAssessment": {
+        "supportedAssessment": "A helper loop assumed play at a phase boundary and encountered the next natural upgrade; this is a harness race after menu/next-level success.",
+        "notEstablished": "This record does not demonstrate an engine result-menu failure or spontaneous menu opening."
+      }
+    },
+    {
+      "id": "public-earned-story-then-first-equip-tap-assertion",
+      "sourceReport": {
+        "path": "/workspace/qa-forest/ravine-f3-1/public/test.json",
+        "bytes": 881094,
+        "SHA256": "bc69da80c7b9b447d1342721809915359172f0c33d72b10d040487033646228c"
+      },
+      "originalResultFields": {
+        "status": "failed",
+        "failure": "",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/qa-forest/ravine-f3-1/native-flow.py\", line 111, in <module>\n    see_tap(n,'#equipment-open-result','compare-actually-earned-flowcoat');see_tap(n,'#equipment-tab-armor','flowcoat-armor-tab');q.screenshot(path=str(OUT/'flowcoat-comparison.png'));before=n.s();see_tap(n,'button[data-equip-armor=\"flowcoat\"]','select-flowcoat-for-next-run');after=n.s();assert before['armorId']==after['armorId']=='bamboo';assert before['runId']==after['runId'];assert before['consumables']==after['consumables'];assert before['stats']==after['stats'];assert after['equipment']['equippedArmor']=='flowcoat';r['coatSelectionCurrentUnchanged']={'before':before,'after':after};q.screenshot(path=str(OUT/'flowcoat-next-selected.png'));selected=True\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+        "sourceCommit": "dd4769b0fc15bb5ddf54b407ad6e8820d3e8c205",
+        "sourceFrozenDuringRun": true
+      },
+      "originalErrorFields": {
+        "failurePageErrors": [],
+        "failureRequests": []
+      },
+      "retainedSnapshots": {
+        "failureSnapshot": {
+          "phase": "won",
+          "time": 184.44596666668508,
+          "levelId": "ravine-2",
+          "mode": "story",
+          "practice": false,
+          "paused": true,
+          "menusReady": true,
+          "runId": "cc6d51cb-04c9-4b3d-ade8-84aae7324d07",
+          "HP": 100,
+          "maxHP": 100,
+          "rank": 8,
+          "equippedArmor": "bamboo",
+          "ownedArmor": [
+            "cloth",
+            "bamboo",
+            "flowcoat"
+          ],
+          "progressCleared": [
+            "forest-1",
+            "ravine-2"
+          ]
+        },
+        "actualForestTrialVictory": {
+          "phase": "won",
+          "time": 27.73226666666677,
+          "levelId": "forest-1",
+          "mode": "guardian-trial",
+          "practice": false,
+          "paused": false,
+          "menusReady": false,
+          "runId": "a13e3531-ede2-4144-8da6-8d01e6d786a1",
+          "HP": 118,
+          "maxHP": 118,
+          "rank": 7,
+          "equippedArmor": "cloth",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        },
+        "actualSecondVictory": {
+          "phase": "won",
+          "time": 184.44596666668508,
+          "levelId": "ravine-2",
+          "mode": "story",
+          "practice": false,
+          "paused": false,
+          "menusReady": false,
+          "runId": "cc6d51cb-04c9-4b3d-ade8-84aae7324d07",
+          "HP": 100,
+          "maxHP": 100,
+          "rank": 8,
+          "equippedArmor": "bamboo",
+          "ownedArmor": [
+            "cloth",
+            "bamboo",
+            "flowcoat"
+          ],
+          "progressCleared": [
+            "forest-1",
+            "ravine-2"
+          ]
+        }
+      },
+      "rawMedia": [
+        {
+          "originalRawPath": "/workspace/qa-forest/ravine-f3-1/public/raw/page@8d014354e5782cdaf03db9782b4d8fec.webm",
+          "references": [
+            "$.failureRawVideo"
+          ],
+          "originalPathExists": true,
+          "retainedCopies": [
+            {
+              "path": "/workspace/qa-forest/ravine-f3-1/public/raw/page@8d014354e5782cdaf03db9782b4d8fec.webm",
+              "bytes": 27972468,
+              "SHA256": "6261d503d5398e99259e37bd7739471a660323097ba7fe3f5c5fc84fbabaf459"
+            }
+          ],
+          "identityScope": "hash of existing original-path file",
+          "published": false
+        }
+      ],
+      "publishedReport": "public-native-session.json.gz",
+      "observedFacts": [
+        "The original status=failed, empty failure string and original assertion traceback remain unchanged.",
+        "Before that assertion, actualSecondVictory records ravine-2/story/won at184.44596666668508s, HP100, real flowcoat loot and saved story-clear progress.",
+        "The helper then performed a native equipment-panel scroll and one flowcoat tap; the saved selected armor was still bamboo, causing the equippedArmor assertion.",
+        "There were no page errors or failed requests in the retained failure fields."
+      ],
+      "laterContinuationObservation": {
+        "sourceReport": {
+          "path": "/workspace/qa-forest/ravine-f3-1/public-earned-continuation/test.json",
+          "bytes": 195319,
+          "SHA256": "8f3e57a422f497b66ac277501b02b0278a4b4a64c38be281de63c87ee9300672"
+        },
+        "status": "passed",
+        "scope": "Separate native continuation in the same actual-earned on-disk public profile after earlier UI-helper assertion; not a continuous continuation of the boss movie. Ownership/progress are never assigned.",
+        "scrollStability": [
+          {
+            "modal": "#equipment-panel",
+            "positions": [
+              502,
+              553,
+              553,
+              553,
+              553,
+              553
+            ],
+            "elapsed": 0.6032754829939222,
+            "stable": true
+          }
+        ]
+      },
+      "causalAssessment": {
+        "supportedAssessment": "The subsequent same-profile continuation waited for the native scroll to settle, then selected flowcoat and verified next-run/reopen effects. This supports an input-helper timing/scroll-settling issue.",
+        "scopeLimit": "The first record alone does not prove the exact browser click-cancellation mechanism. It is not relabelled passed, and the continuation is a separate real browser session, not spliced into the boss film."
+      }
+    },
+    {
+      "id": "observational-win-touch-trace",
+      "sourceReport": {
+        "path": "/workspace/qa-forest/ravine-f3-1/win-touch-trace/test.json",
+        "bytes": 145339,
+        "SHA256": "e6a7416d67bb968c213293b94f2c867e595f46fd2dfbd94305d4685c642cf9bd"
+      },
+      "originalResultFields": {
+        "completed": true,
+        "scope": "Normal first-trial win input/event trace on actually earned profile; observations only, no state writes."
+      },
+      "originalErrorFields": {
+        "errors": [],
+        "failedRequests": []
+      },
+      "retainedSnapshots": {
+        "beforeRelease": {
+          "phase": "won",
+          "time": 29.665400000000137,
+          "levelId": "forest-1",
+          "mode": "guardian-trial",
+          "practice": false,
+          "paused": false,
+          "menusReady": null,
+          "runId": "7b313abb-1d2e-4acc-8b32-3dd8b89155ac",
+          "HP": 118,
+          "maxHP": 118,
+          "rank": 7,
+          "equippedArmor": "cloth",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        },
+        "afterRelease": {
+          "phase": "won",
+          "time": 29.665400000000137,
+          "levelId": "forest-1",
+          "mode": "guardian-trial",
+          "practice": false,
+          "paused": false,
+          "menusReady": null,
+          "runId": "7b313abb-1d2e-4acc-8b32-3dd8b89155ac",
+          "HP": 118,
+          "maxHP": 118,
+          "rank": 7,
+          "equippedArmor": "cloth",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        }
+      },
+      "rawMedia": [
+        {
+          "originalRawPath": "/workspace/qa-forest/ravine-f3-1/win-touch-trace/raw/page@47395901fbdf16fbee46a3179cdf8fa5.webm",
+          "references": [
+            "$.rawVideo"
+          ],
+          "originalPathExists": true,
+          "retainedCopies": [
+            {
+              "path": "/workspace/qa-forest/ravine-f3-1/win-touch-trace/raw/page@47395901fbdf16fbee46a3179cdf8fa5.webm",
+              "bytes": 3870936,
+              "SHA256": "1494aea41923f83bf5faf1ac794c41f2552e4c0971df9b52c8f5cb6f235d9221"
+            }
+          ],
+          "identityScope": "hash of existing original-path file",
+          "published": false
+        }
+      ],
+      "observedFacts": [
+        "The trace completed on an actually earned profile.",
+        "beforeRelease and afterRelease both remain won; visible records result-panel=true, level-panel=false, equipment-panel=false.",
+        "The trace is observational support, not proof that every earlier menu state arose from the same cause."
+      ],
+      "visible": {
+        "result-panel": true,
+        "level-panel": false,
+        "equipment-panel": false
+      },
+      "tailEvents": [
+        {
+          "now": 29661.09999999404,
+          "kind": "pointerup",
+          "phase": "play",
+          "primary": true,
+          "trusted": true,
+          "pointerId": 72,
+          "pointerType": "touch",
+          "x": 46.73674774169922,
+          "y": 742.6355590820312,
+          "target": "joystick"
+        },
+        {
+          "now": 30523.09999999404,
+          "kind": "pointerdown",
+          "phase": "play",
+          "primary": true,
+          "trusted": true,
+          "pointerId": 73,
+          "pointerType": "touch",
+          "x": 78,
+          "y": 756,
+          "target": "joystick"
+        },
+        {
+          "now": 30840.89999999106,
+          "kind": "pointerdown",
+          "phase": "play",
+          "primary": false,
+          "trusted": true,
+          "pointerId": 74,
+          "pointerType": "touch",
+          "x": 329,
+          "y": 768,
+          "target": "attack"
+        },
+        {
+          "now": 30860.19999998808,
+          "kind": "pointerup",
+          "phase": "play",
+          "primary": true,
+          "trusted": true,
+          "pointerId": 73,
+          "pointerType": "touch",
+          "x": 110.59200286865234,
+          "y": 746.3169555664062,
+          "target": "joystick"
+        },
+        {
+          "now": 30860.59999999404,
+          "kind": "pointerup",
+          "phase": "play",
+          "primary": false,
+          "trusted": true,
+          "pointerId": 74,
+          "pointerType": "touch",
+          "x": 329,
+          "y": 768,
+          "target": "attack"
+        },
+        {
+          "now": 30919.5,
+          "kind": "modal-hidden-change",
+          "target": "result-panel",
+          "hidden": false,
+          "phase": "won"
+        }
+      ]
+    },
+    {
+      "id": "strict-held-primary-correction-pass",
+      "sourceReport": {
+        "path": "/workspace/qa-forest/ravine-f3-1/held-choice-check/test.json",
+        "bytes": 75878,
+        "SHA256": "0867cf572180a8f3e6b8c34a131f8e5580c1288a8884833d24dff3a45e4c7116"
+      },
+      "originalResultFields": {
+        "passed": true,
+        "scope": "Real held-primary-left/non-primary-right tap on a naturally reached upgrade card. Profile ownership/unlock earned in the retained prior native attempt. No XP/HP/position/phase/clock/ownership edits."
+      },
+      "originalErrorFields": {
+        "errors": [],
+        "failedRequests": []
+      },
+      "retainedSnapshots": {
+        "before": {
+          "phase": "upgrade",
+          "time": 16.349366666667045,
+          "levelId": "ravine-2",
+          "mode": "story",
+          "practice": false,
+          "paused": false,
+          "menusReady": true,
+          "runId": "b2a220df-c7ad-4d36-b351-72598a2771cf",
+          "HP": 100,
+          "maxHP": 100,
+          "rank": 2,
+          "equippedArmor": "bamboo",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        },
+        "after": {
+          "phase": "play",
+          "time": 16.599366666667034,
+          "levelId": "ravine-2",
+          "mode": "story",
+          "practice": false,
+          "paused": false,
+          "menusReady": true,
+          "runId": "b2a220df-c7ad-4d36-b351-72598a2771cf",
+          "HP": 100,
+          "maxHP": 100,
+          "rank": 2,
+          "equippedArmor": "bamboo",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "progressCleared": [
+            "forest-1"
+          ]
+        }
+      },
+      "rawMedia": [
+        {
+          "originalRawPath": "/workspace/qa-forest/ravine-f3-1/held-choice-check/raw/page@ee1ba608818cc5b8b61b8c44179cc0e5.webm",
+          "references": [
+            "$.rawVideo"
+          ],
+          "originalPathExists": true,
+          "retainedCopies": [
+            {
+              "path": "/workspace/qa-forest/ravine-f3-1/held-choice-check/raw/page@ee1ba608818cc5b8b61b8c44179cc0e5.webm",
+              "bytes": 2318638,
+              "SHA256": "0ae00115bf50c9c5ecf8d82d4f66a17baed377071de5abeeaf0e418bc437da85"
+            }
+          ],
+          "identityScope": "hash of existing original-path file",
+          "published": false
+        }
+      ],
+      "publishedReport": "held-choice-check.json",
+      "primaryHeldThroughNonPrimaryUp": true,
+      "originalNativeTouchProtocol": "touchStart primary left, touchStart both, touchEnd targets right pointer only while primary remains held, final touchEnd empty",
+      "originalPointerTrace": [
+        {
+          "type": "pointerdown",
+          "primary": true,
+          "pointerType": "touch",
+          "pointerId": 8,
+          "target": "choice-panel"
+        },
+        {
+          "type": "pointerdown",
+          "primary": false,
+          "pointerType": "touch",
+          "pointerId": 9,
+          "target": "生息，每秒恢复 0→0.55 · 本次回血 0"
+        },
+        {
+          "type": "click",
+          "primary": false,
+          "pointerType": "",
+          "pointerId": -1,
+          "target": "生息，每秒恢复 0→0.55 · 本次回血 0"
+        },
+        {
+          "type": "pointerup",
+          "primary": false,
+          "pointerType": "touch",
+          "pointerId": 9,
+          "target": "生息，每秒恢复 0→0.55 · 本次回血 0"
+        },
+        {
+          "type": "pointerup",
+          "primary": true,
+          "pointerType": "touch",
+          "pointerId": 8,
+          "target": "choice-panel"
+        }
+      ],
+      "observedFacts": [
+        "Original passed=true is retained.",
+        "The retained trace releases the non-primary right pointer before the primary left pointer; primaryHeldThroughNonPrimaryUp=true.",
+        "This establishes the strict input condition that the earlier released-left-first reproduction did not cover."
+      ]
+    }
+  ],
+  "finalValidation": {
+    "sourceReport": {
+      "path": "/workspace/qa-forest/ravine-f3-1/native-validation.json",
+      "bytes": 27964,
+      "SHA256": "eeee4782b7d4f53a9efc86dcec79a77f3921bb5101d075f9e7d03334d2190019"
+    },
+    "publishedReport": "public-validation.json",
+    "compositePassed": true,
+    "originalAttemptStatus": "failed",
+    "originalAttemptFailure": "UI-helper tapped third armor while native scroll inertia was still active; tap did not select. Original record remains unmodified. Actual full story victory/reward occurred before that failure.",
+    "continuationStatus": "passed",
+    "continuationScope": "Separate native continuation in the same actual-earned on-disk public profile after earlier UI-helper assertion; not a continuous continuation of the boss movie. Ownership/progress are never assigned.",
+    "sourceCommit": "dd4769b0fc15bb5ddf54b407ad6e8820d3e8c205",
+    "actualSecondVictoryTime": 184.44596666668508,
+    "actualSecondVictoryHP": 100,
+    "realSecondProcessProgressAndEquipmentRestore": true,
+    "scope": "A composite validation of the retained actual public run plus its separately recorded same-earned-profile continuation. It does not overwrite the original public failed status or imply one uninterrupted post-win session."
+  },
+  "interpretationRules": [
+    "A failed helper report is not automatically a runtime defeat. Read phase/HP/UI evidence and the original assertion.",
+    "A diagnostic passed=true is kept even where its proof scope is narrower than its title; it is not silently promoted to a stronger held-touch claim.",
+    "The real held-touch UX defect was fixed and then tested with strict pointer ordering. Other menu anomalies are described as helper phase/state races unless direct evidence establishes more.",
+    "Final composite pass and original public failed status are both retained; separate windows and continuation are not spliced into a single continuous-play claim."
+  ]
+}
