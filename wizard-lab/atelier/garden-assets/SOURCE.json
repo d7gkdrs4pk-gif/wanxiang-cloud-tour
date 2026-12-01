@@ -1,0 +1,26 @@
+{
+  "version": "W.05",
+  "date": "2026-12-01",
+  "authoring": "Original project-authored real Three.js geometry, inherited W04 beveled/curved geometry helpers, expanded and recolored as a connected garden world",
+  "runtime": "../garden.js",
+  "layout": "../garden-layout.js",
+  "visualDirection": "User-approved Chinese free-spell concept sheet informs multicolored frosted glass, flowers, crystals and miniature garden forms. The concept image is not used as a scene background or runtime texture.",
+  "externalArtAssets": false,
+  "RunwayGenerationUsed": false,
+  "ground": "Original 512x640 low-frequency traversable grass/path field with wide smoothly blended, warped Gaussian lawn colours and static contact-AO; region labels do not create hard-colour boundaries",
+  "geometry": "Three rainbow/frosted glasshouses with real open door frames and shelves, 40 five-petal flowers, 12 colored mushrooms, 27 faceted crystals, two thick curved garden arches, 50 near-flush paving slabs and perimeter retaining walls",
+  "materials": "Spatially merged vertex-color solid and opaque-frosted-glass material families; Lambert software profile, Standard hardware profile",
+  "world": "36x48m walkable boundary, 44x58m organic ground; the viewport only shows part of the world as the fixed-angle camera follows the character",
+  "collision": "Eight visible world footprints shared with the simulation: two unchanged planters, three circles beneath the main glasshouse, one circle beneath each smaller glasshouse and the crystal fountain. Glasshouses are non-enterable set dressing. Three small optional crystal-bed footprints are metadata only until explicitly connected.",
+  "budget": {
+    "triangles": 26756,
+    "staticMeshesWholeWorld": 14,
+    "spatialCells": [
+      3,
+      3
+    ],
+    "frustumCulling": true
+  },
+  "validation": "CPU finite vertices/colors, nine ground-ray samples including all walkable corners, region lookup and disposal verified after smooth lawn blending / denser flowerbeds. Formal phone visual/FPS review remains separate.",
+  "license": "Project-original art/code. Existing Three.js and BufferGeometryUtils retain their MIT licenses. No external network asset requests."
+}
