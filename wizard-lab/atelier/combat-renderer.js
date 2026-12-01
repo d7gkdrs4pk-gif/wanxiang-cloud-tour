@@ -160,17 +160,27 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFireAlpha=fireAlpha;vFireUV=fireUV;vFireSeed=fireSeed;vFireMode=fireMode;');
     shader.fragmentShader='uniform sampler2D fireNoise; uniform float fireTime; varying float vFireAlpha; varying vec2 vFireUV; varying float vFireSeed; varying float vFireMode;\n'+shader.fragmentShader;
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      vec2 fireP=vec2(vFireUV.x*.34+vFireSeed,vFireUV.y*.79-fireTime*.67+vFireSeed*.37);
+      // Both existing noise reads advect upward. Their warped heat field,
+      // rather than a fixed white centre stripe, makes yellow fire wisps.
+      vec2 fireP=vec2(vFireUV.x*.75+vFireSeed,vFireUV.y*.36-fireTime*.5+vFireSeed*.37);
       float fireN=texture2D(fireNoise,fireP).r;
-      float fireFine=texture2D(fireNoise,fireP*2.7+vec2(fireTime*.11,0.)).r;
-      float fireEdge=1.-smoothstep(.79+fireN*.09,1.,abs(vFireUV.x)+fireFine*.035);
-      float fireTear=mix(1.,smoothstep(.2,.51,fireN+.12),smoothstep(.52,.94,vFireUV.y));
-      float fireMask=mix(fireEdge*fireTear,fireEdge,step(1.5,vFireMode)*step(vFireMode,2.5));
+      float fireFine=texture2D(fireNoise,fireP*vec2(2.3,1.65)+vec2(fireN*.27+fireTime*.07,0.)).r;
+      float fireField=fireN*.7+fireFine*.3;
+      float fireEdge=1.-smoothstep(.64+fireN*.13,1.,abs(vFireUV.x)+fireFine*.035);
+      float fireTear=mix(1.,smoothstep(.29,.55,fireField+.15*(1.-vFireUV.y)),smoothstep(.48,.96,vFireUV.y));
+      float fireEmber=step(1.5,vFireMode)*step(vFireMode,2.5);
+      float fireMask=mix(fireEdge*fireTear,fireEdge,fireEmber);
+      float fireHeat=smoothstep(.36,.64,fireField+.045*(1.-vFireUV.y));
+      fireHeat*=1.-smoothstep(.68,.99,abs(vFireUV.x));
+      vec3 fireCool=mix(vec3(.47,.009,.001),vec3(1.,.13,.002),smoothstep(.22,.61,fireField));
+      vec3 fireHot=mix(vec3(1.,.55,.025),vec3(1.,.83,.16),smoothstep(.58,.76,fireField));
+      vec3 fireColor=mix(fireCool,fireHot,fireHeat);
+      diffuseColor.rgb=mix(fireColor,vec3(1.,.82,.18),fireEmber);
       diffuseColor.a*=vFireAlpha*fireMask;
-      diffuseColor.rgb*=.79+fireN*.35+fireFine*.12;
+
     `);
   };
-  material.customProgramCacheKey=()=> 'w052-filled-fire-body-v2';
+  material.customProgramCacheKey=()=> 'w052-advected-fire-heat-v3';
   const mesh=new THREE.Mesh(geometry,material);mesh.name='W052-curled-flame-flow-batch';mesh.frustumCulled=false;mesh.renderOrder=9;mesh.visible=false;geometry.setDrawRange(0,0);group.add(mesh);
   const requests=Array.from({length:requestCapacity},()=>({x:0,y:0,z:0,dx:0,dy:1,dz:0,length:1,width:1,seed:0,phase:0,alpha:1,mode:0}));
   const points=new Float64Array(45),sideVectors=new Float64Array(45),widths=new Float64Array(15),cross=[-1,-.55,0,.55,1];
@@ -189,7 +199,7 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
     tint.copy(edge).lerp(body,clamp(1-Math.abs(c)*.8));tint.lerp(hot,smooth((heat-.42)/.54));
     if(r.mode===2)tint.copy(hot);
     colors[i*3]=tint.r;colors[i*3+1]=tint.g;colors[i*3+2]=tint.b;
-    alphas[i]=r.alpha*(r.mode===2?1:1-smooth((u-.74)/.26));uvs[i*2]=c;uvs[i*2+1]=u;seeds[i]=r.seed*.173;modes[i]=r.mode;
+    alphas[i]=r.alpha*(r.mode===2?1:1-smooth((u-.9)/.1));uvs[i*2]=c;uvs[i*2+1]=u;seeds[i]=r.seed*.173;modes[i]=r.mode;
   }
   function draw(r){
     const N=r.mode===1?15:r.mode===2?4:9,needed=(N-1)*24;
@@ -837,8 +847,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         // height explicit, while the real ground collision radius remains a.r.
         const r=a.r||1,worldHeight=3.75+Math.sin((a.age||0)*8)*.07,height=worldHeight/1.5;
         const burning=carrier==='fire'||!!mods.fire;
-        ribbon(a.x,a.y,.07,r,height,burning?'#c64215':'#159b79',fade*(burning?.37:.84),rot);
-        if(!burning){ribbon(a.x,a.y,.12,r*.82,height*.97,'#83ffe0',fade*.9,rot+2.1);ribbon(a.x,a.y,.06,r*.68,height*.94,'#ddfff1',fade*.72,rot+4.2);}
+        if(!burning){ribbon(a.x,a.y,.07,r,height,'#159b79',fade*.84,rot);ribbon(a.x,a.y,.12,r*.82,height*.97,'#83ffe0',fade*.9,rot+2.1);ribbon(a.x,a.y,.06,r*.68,height*.94,'#ddfff1',fade*.72,rot+4.2);}
         floor(shadows,a.x,a.y,.012,r*.8,r*.54,'#245f56',fade*.16);
         if(carrier==='fire'||mods.fire){
           world(a.x,a.y,.06,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,worldHeight*.9,r*1.65,(a.id||0)+29,a.age||0,fade*.99);
