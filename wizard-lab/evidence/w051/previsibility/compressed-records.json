@@ -1,0 +1,35 @@
+{
+  "scope": "Original failed statuses retained; each JSON is losslessly compressed without rewriting original bytes.",
+  "records": [
+    {
+      "file": "diagnostics/first-native-failed.json.gz",
+      "originalPrivate": "/workspace/qa-wizard-w051/first-attempt-failed/test.json",
+      "originalStatus": "failed",
+      "originalBytes": 1859424,
+      "originalSHA256": "1362df4de3abf64e92f7e9fd144b969da5b30cbfe383b597c466dfe4f6796a28",
+      "gzipBytes": 105480,
+      "gzipSHA256": "51eb3e30a3edfc0cf9f70f4f30bd75fcdfd5cbfe7066b09318353f83e500a55b",
+      "decompressedSHA256": "1362df4de3abf64e92f7e9fd144b969da5b30cbfe383b597c466dfe4f6796a28"
+    },
+    {
+      "file": "diagnostics/second-native-failed.json.gz",
+      "originalPrivate": "/workspace/qa-wizard-w051/second-attempt-failed/test.json",
+      "originalStatus": "failed",
+      "originalBytes": 1935591,
+      "originalSHA256": "c69ee0958d1cba4f03d07a6fcaade85b0656c912d1a19ba79080c3e016d947de",
+      "gzipBytes": 104337,
+      "gzipSHA256": "da9d84d4444d1d0a0f1f5281ac5069246804fce6b70bcae16428b57fbbcde5eb",
+      "decompressedSHA256": "c69ee0958d1cba4f03d07a6fcaade85b0656c912d1a19ba79080c3e016d947de"
+    },
+    {
+      "file": "local-gold-session.json.gz",
+      "originalPrivate": "/workspace/qa-wizard-w051/local/test.json",
+      "originalStatus": "passed-golden-lightning-continuation",
+      "originalBytes": 1938927,
+      "originalSHA256": "3f6d7a6e3bfbaa2ff75f349ac155b572c680acbcd8b63f1ca2174885cd73a9a5",
+      "gzipBytes": 104161,
+      "gzipSHA256": "b62d9a8b9ba5ff73145dedd13b7af48640cd7a88dbfb41f2df9d2b548ddbcf3d",
+      "decompressedSHA256": "3f6d7a6e3bfbaa2ff75f349ac155b572c680acbcd8b63f1ca2174885cd73a9a5"
+    }
+  ]
+}

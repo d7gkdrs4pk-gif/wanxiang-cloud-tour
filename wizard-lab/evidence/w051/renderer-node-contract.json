@@ -1,0 +1,103 @@
+{
+  "kind": "Node actual simulation event/finite buffer/endpoint/reset/config contract check; NOT browser, raster, FPS or touch validation",
+  "rendererSHA256": "19fe27cedd73c354cbe00514537bc6771feb89f69953ac4f9b157366b14f3404",
+  "simulationSHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+  "rulesSHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+  "checkedAttributeValues": 44523456,
+  "endpointChecks": 3028,
+  "maxEndpointError": 2.8983336963392786e-7,
+  "jitterTransitions": 436,
+  "results": [
+    {
+      "chain": "lightning",
+      "seconds": 15,
+      "actualChainHits": 30,
+      "peakElectricVertices": 2376,
+      "peakMainArcs": 3,
+      "peakBranches": 18,
+      "peakGround": 12,
+      "peakAllHelperTriangles": 5490,
+      "peakNonemptyHelperDraws": 10,
+      "optionalElectricDrops": 0,
+      "poolOverflow": 0
+    },
+    {
+      "chain": "ice>lightning",
+      "seconds": 15,
+      "actualChainHits": 22,
+      "peakElectricVertices": 3300,
+      "peakMainArcs": 5,
+      "peakBranches": 24,
+      "peakGround": 16,
+      "peakAllHelperTriangles": 5558,
+      "peakNonemptyHelperDraws": 14,
+      "optionalElectricDrops": 0,
+      "poolOverflow": 0
+    },
+    {
+      "chain": "lightning>fire",
+      "seconds": 15,
+      "actualChainHits": 21,
+      "peakElectricVertices": 2322,
+      "peakMainArcs": 3,
+      "peakBranches": 18,
+      "peakGround": 12,
+      "peakAllHelperTriangles": 4926,
+      "peakNonemptyHelperDraws": 11,
+      "optionalElectricDrops": 0,
+      "poolOverflow": 0
+    },
+    {
+      "chain": "fire>lightning>ice",
+      "seconds": 15,
+      "actualChainHits": 8,
+      "peakElectricVertices": 1524,
+      "peakMainArcs": 2,
+      "peakBranches": 12,
+      "peakGround": 8,
+      "peakAllHelperTriangles": 5410,
+      "peakNonemptyHelperDraws": 13,
+      "optionalElectricDrops": 0,
+      "poolOverflow": 0
+    },
+    {
+      "chain": "wind>lightning>ice",
+      "seconds": 15,
+      "actualChainHits": 43,
+      "peakElectricVertices": 5820,
+      "peakMainArcs": 10,
+      "peakBranches": 36,
+      "peakGround": 16,
+      "peakAllHelperTriangles": 8220,
+      "peakNonemptyHelperDraws": 14,
+      "optionalElectricDrops": 0,
+      "poolOverflow": 0
+    },
+    {
+      "chain": "ice>wind>lightning",
+      "seconds": 15,
+      "actualChainHits": 27,
+      "peakElectricVertices": 6792,
+      "peakMainArcs": 9,
+      "peakBranches": 42,
+      "peakGround": 16,
+      "peakAllHelperTriangles": 8188,
+      "peakNonemptyHelperDraws": 15,
+      "optionalElectricDrops": 0,
+      "poolOverflow": 0
+    },
+    {
+      "chain": "mirror>lightning>fire",
+      "seconds": 15,
+      "actualChainHits": 2,
+      "peakElectricVertices": 888,
+      "peakMainArcs": 1,
+      "peakBranches": 6,
+      "peakGround": 4,
+      "peakAllHelperTriangles": 4070,
+      "peakNonemptyHelperDraws": 13,
+      "optionalElectricDrops": 0,
+      "poolOverflow": 0
+    }
+  ]
+}

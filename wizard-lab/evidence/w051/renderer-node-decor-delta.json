@@ -1,0 +1,51 @@
+{
+  "kind": "Node actual simulation event/finite buffer/endpoint/reset/config contract check; NOT browser, raster, FPS or touch validation",
+  "rendererSHA256": "ac3e790d0eadbd045647551b08f0ac3fb0c800c67e81940276c5eaf0a40c151e",
+  "simulationSHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+  "rulesSHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+  "checkedAttributeValues": 7670016,
+  "endpointChecks": 1106,
+  "maxEndpointError": 2.8983336963392786e-7,
+  "jitterTransitions": 198,
+  "results": [
+    {
+      "chain": "lightning",
+      "seconds": 10,
+      "actualChainHits": 15,
+      "peakElectricVertices": 2376,
+      "peakMainArcs": 3,
+      "peakBranches": 18,
+      "peakGround": 12,
+      "peakAllHelperTriangles": 4668,
+      "peakNonemptyHelperDraws": 10,
+      "optionalElectricDrops": 0,
+      "poolOverflow": 0
+    },
+    {
+      "chain": "ice>lightning",
+      "seconds": 10,
+      "actualChainHits": 8,
+      "peakElectricVertices": 3048,
+      "peakMainArcs": 4,
+      "peakBranches": 24,
+      "peakGround": 16,
+      "peakAllHelperTriangles": 5082,
+      "peakNonemptyHelperDraws": 14,
+      "optionalElectricDrops": 0,
+      "poolOverflow": 0
+    },
+    {
+      "chain": "lightning>fire",
+      "seconds": 10,
+      "actualChainHits": 13,
+      "peakElectricVertices": 2268,
+      "peakMainArcs": 3,
+      "peakBranches": 18,
+      "peakGround": 12,
+      "peakAllHelperTriangles": 4272,
+      "peakNonemptyHelperDraws": 11,
+      "optionalElectricDrops": 0,
+      "poolOverflow": 0
+    }
+  ]
+}

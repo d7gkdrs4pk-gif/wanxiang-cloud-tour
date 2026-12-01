@@ -1,0 +1,27 @@
+{
+  "scope": "Read-only source-diff and existing-author-report audit of final W05.1 decoration-only visibility delta. No new CPU game, render test, browser, media decode or performance run.",
+  "passed": true,
+  "checks": {
+    "onlyDecorationFunctionChanged": true,
+    "oldRendererMatchesOriginalAuthor": true,
+    "finalRendererMatchesDeltaAuthor": true,
+    "wizard-lab/atelier/main.jsOnlyCacheKey": true,
+    "wizard-lab/spell-garden.htmlOnlyCacheKey": true,
+    "immutableFiles": true,
+    "archiveFiles": true,
+    "authorThreeCasesFiniteAndBounded": true
+  },
+  "sourceCommit": "ab9b37a",
+  "finalRendererSHA256": "ac3e790d0eadbd045647551b08f0ac3fb0c800c67e81940276c5eaf0a40c151e",
+  "originalReport": "renderer-node-contract.json",
+  "originalScope": "Seven representative chains\u00d715s on19fe27, retained as predecessor evidence.",
+  "finalReport": "renderer-node-decor-delta.json",
+  "finalScope": "Three representative chains\u00d710s onac3e790, not a rerun of original seven or old155.",
+  "fixedVertexCapacity": 36864,
+  "newDrawBatchCount": 1,
+  "authorFinalPeakVertices": 3048,
+  "authorFinalEndpointChecks": 1106,
+  "authorMaxEndpointPlanarErrorMetres": 2.8983336963392786e-07,
+  "endpointScope": "Author script verifies worldX/Z coordinates, while rendererY uses staff/impact-height anchors. Not fullXYZerror proof.",
+  "packagingStatus": "pending final native media/manifests; earlier full UI evidence must retain6d44source scope."
+}

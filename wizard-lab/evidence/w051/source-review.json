@@ -1,0 +1,29 @@
+{
+  "scope": "Read-only source/author-report review while native performance recording is active. No Node, game, browser, geometry recalculation or media decode executed by this review. Final delivery/link/media audit pending packaging.",
+  "passed": true,
+  "checks": {
+    "immutable8": true,
+    "archive12": true,
+    "rendererSourceMatchesAuthorReport": true,
+    "simulationAndRulesMatchAuthorReport": true,
+    "fixedSingleRibbonBatchInSource": true,
+    "capacityBeforeWrites": true,
+    "resetConfigDisposeReviewed": true,
+    "authorAllSevenWithinBudget": true
+  },
+  "rendererSHA256": "19fe27cedd73c354cbe00514537bc6771feb89f69953ac4f9b157366b14f3404",
+  "authorReport": "renderer-node-contract.json",
+  "authorReportSHA256": "cb8cc6612f451cb166fedb8c30189c27d299505185f263f28ee9afbaae1531ea",
+  "authorScriptPrivate": "/tmp/w051-render-check.mjs",
+  "authorScriptSHA256": "f3a6ad254f5f8fc92142ef21b636808786a45482508215b806eb5f6df1365585",
+  "fixedRibbonVertexCapacity": 36864,
+  "fixedRequestCapacity": 256,
+  "authorPeakVertices": 6792,
+  "authorEndpointChecks": 3028,
+  "authorMaxEndpointPlanarErrorMetres": 2.8983336963392786e-07,
+  "endpointScope": "Author script checks world X/Z coordinates for real chain endpoints. Rendering Y anchor uses authored impact height/staff tip. Not a fullXYZerror claim.",
+  "limitations": [
+    "Report validates CPU finite buffers/event bindings/reset only, not GPU pixels, raster appearance, FPS, native input or real hardware.",
+    "No old155 or complete gameplay CPU suites rerun for this visual-only change."
+  ]
+}

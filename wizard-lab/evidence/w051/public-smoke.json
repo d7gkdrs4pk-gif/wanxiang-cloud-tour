@@ -1,0 +1,820 @@
+{
+  "sourceCommit": "ab9b37a",
+  "scope": "Actual public native start, Magic Combination label/menu, pure lightning and fire-infused lightning automatic hits, pause/resume and frozen runtime bytes; not public full-run or performance or physical iPhone testing.",
+  "lightning": {
+    "stats": {
+      "kills": 0,
+      "casts": 2,
+      "spellShots": 2,
+      "spellHits": 0,
+      "areaPulses": 0,
+      "fireBursts": 0,
+      "fireHits": 0,
+      "frostShots": 2,
+      "frostHits": 0,
+      "freezes": 0,
+      "comboCasts": 0,
+      "comboFizzes": 0,
+      "comboReleases": 0,
+      "chainCasts": 1,
+      "chainHits": 2,
+      "steamCasts": 0,
+      "steamBursts": 0,
+      "steamHits": 0,
+      "consumedFreezes": 0,
+      "actualDamage": 4.6,
+      "playerHits": 0,
+      "playerDamage": 0,
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "eliteDamage": 0,
+      "eliteWindups": 0,
+      "eliteImpacts": 0,
+      "maxEnemies": 4,
+      "maxProjectiles": 2,
+      "maxAreas": 0,
+      "maxOrbitBlades": 0,
+      "configChanges": 2,
+      "carrierCasts": {
+        "ice": 1,
+        "fire": 0,
+        "lightning": 1,
+        "wind": 0,
+        "mirror": 0
+      }
+    },
+    "electricity": {
+      "vertices": 1542,
+      "capacity": 36864,
+      "triangles": 514,
+      "drawCalls": 1,
+      "requests": 2,
+      "requestCapacity": 256,
+      "peakVertices": 1542,
+      "optionalBudgetDrops": 0,
+      "totalOptionalBudgetDrops": 0,
+      "overflow": 0,
+      "main": 2,
+      "ambient": 0,
+      "branches": 6,
+      "secondary": 6,
+      "ground": 8
+    }
+  },
+  "fireLightning": {
+    "stats": {
+      "kills": 3,
+      "casts": 4,
+      "spellShots": 2,
+      "spellHits": 0,
+      "areaPulses": 0,
+      "fireBursts": 3,
+      "fireHits": 3,
+      "frostShots": 2,
+      "frostHits": 0,
+      "freezes": 0,
+      "comboCasts": 0,
+      "comboFizzes": 0,
+      "comboReleases": 0,
+      "chainCasts": 3,
+      "chainHits": 5,
+      "steamCasts": 0,
+      "steamBursts": 3,
+      "steamHits": 3,
+      "consumedFreezes": 0,
+      "actualDamage": 14,
+      "playerHits": 0,
+      "playerDamage": 0,
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "eliteDamage": 0,
+      "eliteWindups": 0,
+      "eliteImpacts": 0,
+      "maxEnemies": 6,
+      "maxProjectiles": 2,
+      "maxAreas": 0,
+      "maxOrbitBlades": 0,
+      "configChanges": 3,
+      "carrierCasts": {
+        "ice": 1,
+        "fire": 0,
+        "lightning": 3,
+        "wind": 0,
+        "mirror": 0
+      }
+    },
+    "electricity": {
+      "vertices": 798,
+      "capacity": 36864,
+      "triangles": 266,
+      "drawCalls": 1,
+      "requests": 1,
+      "requestCapacity": 256,
+      "peakVertices": 1452,
+      "optionalBudgetDrops": 0,
+      "totalOptionalBudgetDrops": 0,
+      "overflow": 0,
+      "main": 1,
+      "ambient": 0,
+      "branches": 3,
+      "secondary": 3,
+      "ground": 4
+    }
+  },
+  "runtimeChecks": [
+    {
+      "path": "wizard-lab/spell-garden.html",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/main.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/combat-renderer.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "passed": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "passed": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "passed": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "passed": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "contextLoss": [],
+  "sources": [
+    {
+      "path": "/wizard-lab/spell-garden.html",
+      "status": 308,
+      "redirect": true
+    },
+    {
+      "path": "/wizard-lab/spell-garden.html",
+      "actualPath": "/wizard-lab/spell-garden",
+      "status": 200,
+      "bytes": 5611,
+      "SHA256": "23a8b7cd8c89bcd3fc6b5c16842a719e8445c9ea7dbada5a7c5b6c4dbe4ffe9c"
+    },
+    {
+      "path": "/wizard-lab/atelier/style.css",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/style.css?v=w051",
+      "status": 200,
+      "bytes": 15489,
+      "SHA256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07"
+    },
+    {
+      "path": "/wizard-lab/atelier/main.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/main.js?v=w051b",
+      "status": 200,
+      "bytes": 22302,
+      "SHA256": "ca33a5e13cd78d07e0a986df353ed25d9d3cc4adc7ece73cf4681c8f095cf037"
+    },
+    {
+      "path": "/wizard-lab/atelier/spells.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/spells.js?v=w05",
+      "status": 200,
+      "bytes": 6413,
+      "SHA256": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed"
+    },
+    {
+      "path": "/fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "status": 200,
+      "bytes": 110273,
+      "SHA256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+    },
+    {
+      "path": "/wizard-lab/atelier/hero-book.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/hero-book.js?v=w05",
+      "status": 200,
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa"
+    },
+    {
+      "path": "/wizard-lab/motion.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/motion.js?v=w01",
+      "status": 200,
+      "bytes": 21702,
+      "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b"
+    },
+    {
+      "path": "/wizard-lab/joystick.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/joystick.js?v=w021",
+      "status": 200,
+      "bytes": 3823,
+      "SHA256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4"
+    },
+    {
+      "path": "/wizard-lab/atelier/audio.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/audio.js?v=w05",
+      "status": 200,
+      "bytes": 20751,
+      "SHA256": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63"
+    },
+    {
+      "path": "/wizard-lab/atelier/simulation.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/simulation.js?v=w05",
+      "status": 200,
+      "bytes": 33742,
+      "SHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c"
+    },
+    {
+      "path": "/fengming-v2-scene-a/vendor/three/three.module.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/three.module.js",
+      "status": 200,
+      "bytes": 1314681,
+      "SHA256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    {
+      "path": "/wizard-lab/atelier/rules.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/rules.js?v=w05",
+      "status": 200,
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0"
+    },
+    {
+      "path": "/wizard-lab/atelier/world.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/world.js?v=w05",
+      "status": 200,
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604"
+    },
+    {
+      "path": "/wizard-lab/atelier/garden.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/garden.js?v=w05",
+      "status": 200,
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b"
+    },
+    {
+      "path": "/fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "status": 200,
+      "bytes": 31768,
+      "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    },
+    {
+      "path": "/wizard-lab/atelier/combat-renderer.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/combat-renderer.js?v=w051b",
+      "status": 200,
+      "bytes": 59018,
+      "SHA256": "ac3e790d0eadbd045647551b08f0ac3fb0c800c67e81940276c5eaf0a40c151e"
+    },
+    {
+      "path": "/wizard-lab/atelier/garden-layout.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/garden-layout.js?v=w05",
+      "status": 200,
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae"
+    },
+    {
+      "path": "/wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/battle/hero-lod/odd-wizard-lod.glb?v=w05",
+      "status": 200,
+      "bytes": 361348,
+      "SHA256": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d"
+    }
+  ],
+  "actions": [
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        195.0,
+        512.984375
+      ],
+      "reason": "",
+      "hostSentMonotonic": 124469.409626473,
+      "lastSnapshotPerformanceNow": 3424.5
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 195.0,
+          "y": 512.984375,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124469.717558513,
+      "lastSnapshotPerformanceNow": 3424.5
+    },
+    {
+      "type": "button",
+      "selector": "#start",
+      "reason": "",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "start",
+      "afterPhase": "play",
+      "beforeTime": 0,
+      "afterTime": 0.11669999999999983,
+      "hostSentMonotonic": 124469.864461653,
+      "lastSnapshotPerformanceNow": 3975.9000000059605
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        315.0,
+        708.5
+      ],
+      "reason": "",
+      "hostSentMonotonic": 124470.288254932,
+      "lastSnapshotPerformanceNow": 4350.5
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 315.0,
+          "y": 708.5,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124470.412753734,
+      "lastSnapshotPerformanceNow": 4350.5
+    },
+    {
+      "type": "button",
+      "selector": "#combo",
+      "reason": "",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "play",
+      "afterPhase": "compose",
+      "beforeTime": 0.4833999999999996,
+      "afterTime": 0.7833000000000009,
+      "hostSentMonotonic": 124470.603944859,
+      "lastSnapshotPerformanceNow": 4711.5
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        194.9921875,
+        257.09375
+      ],
+      "reason": "",
+      "hostSentMonotonic": 124471.323857846,
+      "lastSnapshotPerformanceNow": 5434.4000000059605
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 194.9921875,
+          "y": 257.09375,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124471.377323136,
+      "lastSnapshotPerformanceNow": 5434.4000000059605
+    },
+    {
+      "type": "button",
+      "selector": "[data-library=\"lightning\"]",
+      "reason": "",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "compose",
+      "afterPhase": "compose",
+      "beforeTime": 0.7833000000000009,
+      "afterTime": 0.7833000000000009,
+      "hostSentMonotonic": 124471.391572562,
+      "lastSnapshotPerformanceNow": 5512.20000000298
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        115.15625,
+        329.90625
+      ],
+      "reason": "",
+      "hostSentMonotonic": 124471.696772942,
+      "lastSnapshotPerformanceNow": 5802
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 115.15625,
+          "y": 329.90625,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124471.872338355,
+      "lastSnapshotPerformanceNow": 5802
+    },
+    {
+      "type": "button",
+      "selector": "[data-remove=\"0\"]",
+      "reason": "",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "compose",
+      "afterPhase": "compose",
+      "beforeTime": 0.7833000000000009,
+      "afterTime": 0.7833000000000009,
+      "hostSentMonotonic": 124472.02015476,
+      "lastSnapshotPerformanceNow": 6136.100000008941
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        195.0,
+        676.984375
+      ],
+      "reason": "",
+      "hostSentMonotonic": 124472.073096563,
+      "lastSnapshotPerformanceNow": 6165.600000008941
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 195.0,
+          "y": 676.984375,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124472.125691099,
+      "lastSnapshotPerformanceNow": 6165.600000008941
+    },
+    {
+      "type": "button",
+      "selector": "#apply-chain",
+      "reason": "",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "compose",
+      "afterPhase": "play",
+      "beforeTime": 0.7833000000000009,
+      "afterTime": 0.7833000000000009,
+      "hostSentMonotonic": 124472.138635791,
+      "lastSnapshotPerformanceNow": 6259.70000000298
+    },
+    {
+      "type": "touchStart",
+      "finger": 1,
+      "point": [
+        102.0,
+        728.0
+      ],
+      "reason": "public-real-kiting",
+      "hostSentMonotonic": 124472.465043468,
+      "lastSnapshotPerformanceNow": 6485.4000000059605
+    },
+    {
+      "type": "touchMove",
+      "finger": 1,
+      "point": [
+        137.4,
+        680.8
+      ],
+      "reason": "public-real-kiting",
+      "hostSentMonotonic": 124472.560362725,
+      "lastSnapshotPerformanceNow": 6485.4000000059605
+    },
+    {
+      "type": "touchMove",
+      "finger": 1,
+      "point": [
+        137.4,
+        680.8
+      ],
+      "reason": "public-real-kiting",
+      "hostSentMonotonic": 124472.775105815,
+      "lastSnapshotPerformanceNow": 6886.79999999702
+    },
+    {
+      "type": "touchMove",
+      "finger": 1,
+      "point": [
+        137.4,
+        680.8
+      ],
+      "reason": "public-real-kiting",
+      "hostSentMonotonic": 124473.020093442,
+      "lastSnapshotPerformanceNow": 7125.4000000059605
+    },
+    {
+      "type": "touchEnd",
+      "finger": 1,
+      "endedTouchPoints": [
+        {
+          "id": 1,
+          "x": 137.4,
+          "y": 680.8,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124473.312867766,
+      "lastSnapshotPerformanceNow": 7358.4000000059605
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        315.0,
+        708.5
+      ],
+      "reason": "",
+      "hostSentMonotonic": 124473.568475425,
+      "lastSnapshotPerformanceNow": 7566.5
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 315.0,
+          "y": 708.5,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124473.669772374,
+      "lastSnapshotPerformanceNow": 7566.5
+    },
+    {
+      "type": "button",
+      "selector": "#combo",
+      "reason": "",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "play",
+      "afterPhase": "compose",
+      "beforeTime": 1.9644999999910573,
+      "afterTime": 2.3144999999910563,
+      "hostSentMonotonic": 124473.774709212,
+      "lastSnapshotPerformanceNow": 7891.4000000059605
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        129.59375,
+        257.09375
+      ],
+      "reason": "",
+      "hostSentMonotonic": 124474.224393492,
+      "lastSnapshotPerformanceNow": 8326.70000000298
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 129.59375,
+          "y": 257.09375,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124474.279125784,
+      "lastSnapshotPerformanceNow": 8326.70000000298
+    },
+    {
+      "type": "button",
+      "selector": "[data-library=\"fire\"]",
+      "reason": "",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "compose",
+      "afterPhase": "compose",
+      "beforeTime": 2.3144999999910563,
+      "afterTime": 2.3144999999910563,
+      "hostSentMonotonic": 124474.305501314,
+      "lastSnapshotPerformanceNow": 8413.40000000596
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        195.0,
+        687.1875
+      ],
+      "reason": "",
+      "hostSentMonotonic": 124474.658265363,
+      "lastSnapshotPerformanceNow": 8751.20000000298
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 195.0,
+          "y": 687.1875,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124474.725111573,
+      "lastSnapshotPerformanceNow": 8751.20000000298
+    },
+    {
+      "type": "button",
+      "selector": "#apply-chain",
+      "reason": "",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "compose",
+      "afterPhase": "play",
+      "beforeTime": 2.3144999999910563,
+      "afterTime": 2.3144999999910563,
+      "hostSentMonotonic": 124474.740100798,
+      "lastSnapshotPerformanceNow": 8859.29999999702
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        352.0,
+        37.5
+      ],
+      "reason": "",
+      "hostSentMonotonic": 124477.167386486,
+      "lastSnapshotPerformanceNow": 11196.70000000298
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 352.0,
+          "y": 37.5,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124477.287582414,
+      "lastSnapshotPerformanceNow": 11196.70000000298
+    },
+    {
+      "type": "button",
+      "selector": "#pause",
+      "reason": "",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "play",
+      "afterPhase": "play",
+      "beforeTime": 4.5294999999910495,
+      "afterTime": 4.862899999991049,
+      "hostSentMonotonic": 124477.395918181,
+      "lastSnapshotPerformanceNow": 11500.60000000894
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        195.0,
+        425.4375
+      ],
+      "reason": "",
+      "hostSentMonotonic": 124477.822705561,
+      "lastSnapshotPerformanceNow": 11922.20000000298
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 195.0,
+          "y": 425.4375,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "",
+      "hostSentMonotonic": 124477.873548195,
+      "lastSnapshotPerformanceNow": 11922.20000000298
+    },
+    {
+      "type": "button",
+      "selector": "#resume",
+      "reason": "",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "play",
+      "afterPhase": "play",
+      "beforeTime": 4.862899999991049,
+      "afterTime": 4.862899999991049,
+      "hostSentMonotonic": 124477.897034046,
+      "lastSnapshotPerformanceNow": 12007.5
+    }
+  ],
+  "status": "passed"
+}

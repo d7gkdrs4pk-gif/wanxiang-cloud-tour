@@ -1,3 +1,21 @@
+# 怪诞小法师 W.05.1｜分叉雷电与魔法组合
+
+当前试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w051
+
+W.05独立对照：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w05.html?v=w05
+
+[青蓝／橙金原速实录与数据](evidence/w051/) · [玩法与测试范围](atelier/README.md) · [资源来源](atelier/SOURCES.md)
+
+右下“编排”改为“魔法组合”。按用户提供的放电形态参考，雷电采用不规则明亮主干、白芯、蓝色／橙金辉光、二级分叉、短促抖动和地面散电；不移植参考照片。把雷电放第一格可直接试青蓝长电弧，后接火球变为橙金并触发原有爆破。次跳保持1.9米合法邻距，装饰叉电不另加伤害。相机、移动、世界、法术组合规则与人物保持W.05。
+
+最终运行源ab9b37a；18实际加载响应字节／SHA匹配，0脚本／console／请求失败／上下文丢失。最终纯雷与雷→火分别用原生触控完成两独立20秒窗口及15.00／14.96秒连续原速静音影片；35／23次真实链命中，后者23爆破。公开HTTPS另实际进入、编辑、自动施放命中与暂停恢复通过。旧W.05独立归档，原W.04、角色预览、山门、森林及本机进度保留。
+
+云端Chromium156／SwiftShader软件WebGL2，390×844 CSS、DPR.75／292×633／MSAA4：22.288／24.592次绘制提交每秒、P95均83.4ms。模拟原速，未达稳定30／60；不是25编码FPS、GPU呈现率或实体iPhone／微信真机结果。前阶段6d44f23的UI／冰雷功能和两份原始failed记录独立保留，最终只重测电弧差异，不冒称整局或全组合重跑。本轮无iPhone／微信真机成绩，未调用Runway。
+
+以下保留W.05及历史记录，其中旧同路径?v=w05现随当前入口更新；固定旧版请使用上面的独立W.05对照。
+
+---
+
 # 怪诞小法师 W.05｜万色魔法园与自由法术链
 
 当前试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w05

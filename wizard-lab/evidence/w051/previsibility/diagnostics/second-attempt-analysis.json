@@ -1,0 +1,133 @@
+{
+  "status": "original-failed-retained",
+  "scope": "Original helper required an immediate hop during a5-second ice/lightning probe. Actual projectile hits/damage succeeded; no legal neighbouring target produced a chain during that interval. This supplement does not change original status.",
+  "pureCyan20sPassed": {
+    "seconds": 20,
+    "startPerformanceNow": 11869.3,
+    "markerPerformanceNow": 11618,
+    "hostStart": 123672.97156079,
+    "hostEstimatedVideoTrimSeconds": 11.99360755100497,
+    "clockMappingUncertaintySeconds": 0.004650386006687768,
+    "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS.",
+    "label": "cyan-lightning",
+    "runId": 1,
+    "endPerformanceNow": 31869.3,
+    "deliverSeconds": 15,
+    "sampleRows": 486,
+    "activeIntervals": 485,
+    "observedActiveWallSeconds": 19.999200000000002,
+    "renderSubmissions": 485,
+    "renderSubmissionFPS": 24.25097003880155,
+    "rafSampleFPS": 24.25097003880155,
+    "p95Ms": 83.39999999999782,
+    "maxMs": 100.10000000000218,
+    "simulationClockElapsed": 19.999199999999895,
+    "simulationClockRatioToObservedActiveWall": 0.9999999999999947,
+    "enemyCount": {
+      "min": 7,
+      "max": 23,
+      "mean": 17.28395061728395
+    },
+    "rendererRanges": {
+      "calls": {
+        "min": 36,
+        "max": 42
+      },
+      "triangles": {
+        "min": 38807,
+        "max": 47471
+      }
+    }
+  },
+  "iceLightningProbe": {
+    "chain": [
+      "ice",
+      "lightning"
+    ],
+    "time": 6.3298999999940175,
+    "HP": 80,
+    "casts": 6,
+    "spellHits": 10,
+    "chainHits": 1,
+    "actualDamage": 19.8,
+    "appErrors": []
+  },
+  "actualRuntimeResponseChecks": [
+    {
+      "path": "wizard-lab/spell-garden.html",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/main.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/combat-renderer.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "matches": true
+    }
+  ],
+  "sourceBeforeStillMatchesCurrent": true,
+  "relocatedRawVideo": "/workspace/qa-wizard-w051/second-attempt-failed/raw/page@1aa740baaf1f40e6b1a94930f94b43b5.webm",
+  "rawVideoExists": true,
+  "consoleLogsUnavailableInFailedOriginal": true
+}

@@ -1,0 +1,28 @@
+{
+  "compositePassed": true,
+  "sourceCommit": "6d44f23",
+  "scope": "Narrow native check assembled from a completed blue window, actual ice/lightning probe and independently passed gold continuation. Original two failed records stay failed. No full-run victory or single-life three-chain completion claim.",
+  "records": [
+    {
+      "file": "diagnostics/first-native-failed.json.gz",
+      "originalStatus": "failed",
+      "reason": "Natural HP0 after initial tiny-circle route; its completed blue window retained but not selected for final movie."
+    },
+    {
+      "file": "diagnostics/second-native-failed.json.gz",
+      "originalStatus": "failed",
+      "validCoverage": "Completed wide-route blue20s window, button/native editor and ice/lightning actual projectile hits.",
+      "stopReason": "Over-strict immediate hop assertion in5-second ice probe despite real damage."
+    },
+    {
+      "file": "local-gold-session.json.gz",
+      "originalStatus": "passed-golden-lightning-continuation",
+      "validCoverage": "Independent ordinary new run with lightning→fire, golden20s window, live fork capture, unchanged source18checks and zero errors."
+    }
+  ],
+  "allSourceDependenciesMatch": true,
+  "allImmutableChecksMatch": true,
+  "noOriginalStatusesRewritten": true,
+  "separateMoviesNotSpliced": true,
+  "noApplicationStateAssignments": true
+}

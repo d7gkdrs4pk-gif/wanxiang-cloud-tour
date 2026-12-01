@@ -1,0 +1,117 @@
+{
+  "sourceCommit": "6d44f23",
+  "scope": "Two independent ordinary UI runs from unchanged source. Blue20s window completed before a later over-strict optional ice-hop QA assertion; that originalfailed status remains unchanged. Gold continuation independently passed. Two standalone silent original-speed clips, no montage, interpolation, soundtrack or resampling. Encoding FPS is not rendered/iPhone FPS.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "videos": [
+    {
+      "label": "cyan-lightning",
+      "chain": [
+        "lightning"
+      ],
+      "independentSession": "second-attempt-failed",
+      "runId": 1,
+      "originalRecordStatus": "failed",
+      "file": "cyan-lightning-15s.mp4",
+      "actualSeconds": 14.96,
+      "requestedSeconds": 15,
+      "width": 390,
+      "height": 844,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "silent": true,
+      "noSplicing": true,
+      "sourceRawPrivate": "/workspace/qa-wizard-w051/second-attempt-failed/raw/page@1aa740baaf1f40e6b1a94930f94b43b5.webm",
+      "trimSeconds": 11.531299999999998,
+      "markerStartPTS": 11.28,
+      "markerLastPTS": 11.44,
+      "pageMarkerToWindowSeconds": 0.25129999999999925,
+      "markerExcluded": true,
+      "bytes": 1833181,
+      "SHA256": "3a7f8dcc4cb6da3d40ae2717cef88b865a8c143d27ea4343c9d57eb3536c010b",
+      "renderSubmissionFPS": 24.25097003880155,
+      "longThreeTargetWitnesses": [
+        {
+          "castId": 11,
+          "trunkMetres": 2.506577647641997,
+          "targetCount": 3,
+          "simulationTime": 11.480866666666822,
+          "movieSecondsEstimate": 4.675666666657726,
+          "scope": "Actual gameplay endpoints/target IDs. Estimate only; not precise event-to-raster synchronization."
+        },
+        {
+          "castId": 14,
+          "trunkMetres": 2.692444533791579,
+          "targetCount": 3,
+          "simulationTime": 14.680700000000302,
+          "movieSecondsEstimate": 7.825900000002981,
+          "scope": "Actual gameplay endpoints/target IDs. Estimate only; not precise event-to-raster synchronization."
+        },
+        {
+          "castId": 21,
+          "trunkMetres": 2.3941005952532413,
+          "targetCount": 3,
+          "simulationTime": 22.147100000000105,
+          "movieSecondsEstimate": 15.35179999999702,
+          "scope": "Actual gameplay endpoints/target IDs. Estimate only; not precise event-to-raster synchronization."
+        },
+        {
+          "castId": 23,
+          "trunkMetres": 2.1466376478405635,
+          "targetCount": 3,
+          "simulationTime": 24.28040000000001,
+          "movieSecondsEstimate": 17.50209999999404,
+          "scope": "Actual gameplay endpoints/target IDs. Estimate only; not precise event-to-raster synchronization."
+        }
+      ]
+    },
+    {
+      "label": "gold-lightning",
+      "chain": [
+        "lightning",
+        "fire"
+      ],
+      "independentSession": "local",
+      "runId": 1,
+      "originalRecordStatus": "passed-golden-lightning-continuation",
+      "file": "gold-lightning-15s.mp4",
+      "actualSeconds": 15.0,
+      "requestedSeconds": 15,
+      "width": 390,
+      "height": 844,
+      "encodingFPS": 25.0,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "silent": true,
+      "noSplicing": true,
+      "sourceRawPrivate": "/workspace/qa-wizard-w051/local/raw/page@d1d838edc0c5c1f9b99a1115baa510a3.webm",
+      "trimSeconds": 8.8,
+      "markerStartPTS": 8.52,
+      "markerLastPTS": 8.72,
+      "pageMarkerToWindowSeconds": 0.27960000000297985,
+      "markerExcluded": true,
+      "bytes": 1838088,
+      "SHA256": "86fda0ad4a250fd01be8de6285539a072ba9c43427beae9924e97dc49dab42ee",
+      "renderSubmissionFPS": 25.351014040561626,
+      "longThreeTargetWitnesses": [
+        {
+          "castId": 12,
+          "trunkMetres": 4.889231044487051,
+          "targetCount": 3,
+          "simulationTime": 12.830933333339507,
+          "movieSecondsEstimate": 9.594533333327371,
+          "scope": "Actual gameplay endpoints/target IDs. Estimate only; not precise event-to-raster synchronization."
+        },
+        {
+          "castId": 19,
+          "trunkMetres": 2.2753906033821023,
+          "targetCount": 3,
+          "simulationTime": 20.5307000000061,
+          "movieSecondsEstimate": 17.308099999997022,
+          "scope": "Actual gameplay endpoints/target IDs. Estimate only; not precise event-to-raster synchronization."
+        }
+      ]
+    }
+  ]
+}
