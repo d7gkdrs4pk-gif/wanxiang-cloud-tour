@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createWizardAnimator } from './motion.js?v=w01';
+import { createJoystick } from './joystick.js?v=w021';
 
-const VERSION='怪诞小法师 · 轮廓打磨 W.02';
+const VERSION='怪诞小法师 · 摇杆修复 W.02.1';
 const $=id=>document.getElementById(id),canvas=$('scene'),errors=[],frames=[];
-const state={ready:false,paused:false,time:0,mode:'idle',view:'showcase',heading:0,moving:false,speed:0,softwareRendering:false,input:{x:0,y:0,active:false},modelURL:new URL('./assets/model-w02/odd-wizard.glb?v=w02',import.meta.url).href};
-let renderer,scene,camera,actor,model,animator,book,lastMotion=null,lastNow=0,renderFrameCounter=0,modelInfo=null,viewHeight=6.2,releaseSerial=0,pulseAge=99,pointerId=null,walkOrigin=new THREE.Vector3(),walkStart=0;
+const state={ready:false,paused:false,time:0,mode:'idle',view:'showcase',heading:0,moving:false,speed:0,blocked:false,softwareRendering:false,input:{x:0,y:0,active:false},modelURL:new URL('./assets/model-w02/odd-wizard.glb?v=w02',import.meta.url).href};
+let renderer,scene,camera,actor,model,animator,book,lastMotion=null,lastNow=0,renderFrameCounter=0,modelInfo=null,viewHeight=6.2,releaseSerial=0,pulseAge=99,walkOrigin=new THREE.Vector3(),walkStart=0;
 const footShadows=[];
 const castPosition=new THREE.Vector3(),right=new THREE.Vector3(),forward=new THREE.Vector3(),direction=new THREE.Vector3(),target=new THREE.Vector3(),offset=new THREE.Vector3(3.5,3.4,6.2),tmp=new THREE.Vector3();
 const keys=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -50,7 +51,7 @@ function makeCastCue(){
 function projectCamera(){const ratio=innerWidth/innerHeight;camera.left=-viewHeight*ratio/2;camera.right=viewHeight*ratio/2;camera.top=viewHeight/2;camera.bottom=-viewHeight/2;camera.updateProjectionMatrix();}
 function resize(){if(!renderer)return;renderer.setPixelRatio(state.softwareRendering?.75:Math.min(2,devicePixelRatio||1));renderer.setSize(innerWidth,innerHeight,false);projectCamera();}
 function button(id,action){let touched=-1000;const b=$(id);b.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;e.preventDefault();touched=performance.now();action();});b.addEventListener('click',()=>{if(performance.now()-touched<400)return;action();});}
-function clearInput(){pointerId=null;Object.assign(state.input,{x:0,y:0,active:false});$('knob').style.transform='translate(0px,0px)';$('joystick').classList.remove('active');keys.clear();}
+function clearInput(){joystick.release();keys.clear();}
 function updateButtons(){
  for(const mode of['idle','walk']){$('mode-'+mode).classList.toggle('selected',state.mode===mode);$('mode-'+mode).setAttribute('aria-pressed',String(state.mode===mode));}
  $('pause').textContent=state.paused?'继续':'暂停';$('pause').setAttribute('aria-label',state.paused?'继续动作':'暂停动作');$('pause').setAttribute('aria-pressed',String(state.paused));$('game-size').setAttribute('aria-pressed',String(state.view==='game'));$('game-size').textContent=state.view==='game'?'放大看动作':'游戏比例';
@@ -61,11 +62,11 @@ button('cast',()=>{if(state.ready&&!state.paused)animator.triggerCast();});
 button('pause',()=>{if(!state.ready)return;state.paused=!state.paused;lastNow=performance.now();clearInput();updateButtons();});
 button('game-size',()=>{state.view=state.view==='game'?'showcase':'game';updateButtons();});
 $('retry').onclick=()=>location.reload();
-function moveStick(e){const b=$('joystick').getBoundingClientRect(),dx=e.clientX-(b.x+b.width/2),dy=e.clientY-(b.y+b.height/2),d=Math.hypot(dx,dy),r=36,k=d>r?r/d:1;state.input.x=dx*k/r;state.input.y=dy*k/r;state.input.active=true;$('knob').style.transform=`translate(${dx*k}px,${dy*k}px)`;}
-$('joystick').addEventListener('pointerdown',e=>{if(!state.ready||state.paused||pointerId!==null)return;e.preventDefault();pointerId=e.pointerId;$('joystick').setPointerCapture(pointerId);$('joystick').classList.add('active');moveStick(e);});
-$('joystick').addEventListener('pointermove',e=>{if(e.pointerId===pointerId){e.preventDefault();moveStick(e);}});
-for(const name of['pointerup','pointercancel','lostpointercapture'])$('joystick').addEventListener(name,e=>{if(e.pointerId===pointerId)clearInput();});
-addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','a','s','d'].includes(e.key)){e.preventDefault();keys.add(e.key);if(e.key===' '&&state.ready&&!state.paused&&!e.repeat)animator.triggerCast();}});addEventListener('keyup',e=>keys.delete(e.key));addEventListener('blur',clearInput);
+// Manual input takes ownership of movement, including release back to idle.
+const joystick=createJoystick({element:$('joystick'),knob:$('knob'),input:state.input,canStart:()=>state.ready&&!state.paused,onStart:()=>{state.mode='idle';state.blocked=false;keys.clear();updateButtons();}});
+function syncControlViewport(){const v=window.visualViewport;const hidden=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;document.documentElement.style.setProperty('--visual-bottom',hidden+'px');}
+window.visualViewport?.addEventListener('resize',syncControlViewport);window.visualViewport?.addEventListener('scroll',syncControlViewport);addEventListener('resize',syncControlViewport);syncControlViewport();
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','a','s','d'].includes(e.key)){e.preventDefault();keys.add(e.key);if(e.key===' '&&state.ready&&!state.paused&&!e.repeat)animator.triggerCast();else if(e.key!==' '&&state.ready){state.mode='idle';updateButtons();}}});addEventListener('keyup',e=>keys.delete(e.key));addEventListener('blur',clearInput);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.ready){state.paused=true;clearInput();updateButtons();}});
 function fail(message){errors.push(String(message));state.ready=false;$('loading').hidden=false;$('load-copy').textContent='这位怪家伙暂时没能出来：'+String(message);$('retry').hidden=false;}
 addEventListener('error',e=>fail(e.message));addEventListener('unhandledrejection',e=>fail(e.reason?.message||String(e.reason)));canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('图形连接中断，请重新载入');});
@@ -76,7 +77,8 @@ function advance(dt){
   if(Math.hypot(ix,iy)>.08){right.setFromMatrixColumn(camera.matrixWorld,0);right.y=0;right.normalize();forward.set(right.z,0,-right.x);direction.copy(right).multiplyScalar(ix).addScaledVector(forward,-iy).normalize();speed=1.1*Math.min(1,Math.hypot(ix,iy));}
   else if(state.mode==='walk'&&!lastMotion?.cast?.active){const t=state.time-walkStart;const tx=walkOrigin.x+Math.sin(t*.6)*.85,tz=walkOrigin.z+Math.sin(t*1.2)*.4;direction.set(tx-actor.position.x,0,tz-actor.position.z);const d=direction.length();if(d>.002){direction.normalize();speed=Math.min(1.05,d*7);}}
   if(lastMotion?.cast?.active&&!state.input.active&&!keys.size)speed=0;
-  if(speed>0){actor.position.addScaledVector(direction,speed*dt);const radius=Math.hypot(actor.position.x,actor.position.z);if(radius>2.5){actor.position.x*=2.5/radius;actor.position.z*=2.5/radius;}const h=Math.atan2(direction.x,direction.z);state.heading+=angleDelta(state.heading,h)*Math.min(1,dt*10);}
+  state.blocked=false;
+  if(speed>0){tmp.copy(actor.position);actor.position.addScaledVector(direction,speed*dt);const radius=Math.hypot(actor.position.x,actor.position.z);if(radius>2.5){actor.position.x*=2.5/radius;actor.position.z*=2.5/radius;}const actual=actor.position.distanceTo(tmp)/dt;state.blocked=actual<.02&&speed>.02;speed=actual;if(speed>.02){const h=Math.atan2(direction.x,direction.z);state.heading+=angleDelta(state.heading,h)*Math.min(1,dt*10);}}
   actor.rotation.y=state.heading;state.speed=speed;state.moving=speed>.02;
   lastMotion=animator.update(dt,{moving:state.moving,speed:speed/1.3,heading:state.heading});
   if(book){book.rotation.z=-.15+Math.sin(state.time*2.1)*.06;book.position.y=Math.sin(state.time*2.1+.4)*.028;}
@@ -90,10 +92,10 @@ function draw(now){
  const desired=state.view==='game'?27.5:6.2;const previousHeight=viewHeight;viewHeight+=(desired-viewHeight)*Math.min(1,elapsed*8);if(Math.abs(viewHeight-previousHeight)>.0001)projectCamera();
  target.copy(actor.position);target.y=1.2;camera.position.copy(target).add(offset);camera.lookAt(target);camera.updateMatrixWorld();
  renderer.render(scene,camera);renderFrameCounter++;
- const phase=lastMotion?.cast?.phase||'none',casting=!!lastMotion?.cast?.active;$('cast').classList.toggle('active',casting);$('cast-label').classList.toggle('show',phase==='anticipation'||phase==='release');$('cast-label').textContent=phase==='anticipation'?'拧一拧…':phase==='release'?'放出来！':'';$('state-label').textContent=state.paused?'暂停 · 姿态保持':casting?'蓄扭 → 施放 → 回弹':state.view==='game'?'正常游戏比例示意':state.moving?'肩胯反摆 · 怪步行走':'脚下站稳 · 身体扭动';
+ const phase=lastMotion?.cast?.phase||'none',casting=!!lastMotion?.cast?.active;$('cast').classList.toggle('active',casting);$('cast-label').classList.toggle('show',phase==='anticipation'||phase==='release');$('cast-label').textContent=phase==='anticipation'?'拧一拧…':phase==='release'?'放出来！':'';$('state-label').textContent=state.paused?'暂停 · 姿态保持':casting?'蓄扭 → 施放 → 回弹':state.blocked?'地台边缘 · 换个方向走':state.view==='game'?'正常游戏比例示意':state.moving?'肩胯反摆 · 怪步行走':'脚下站稳 · 身体扭动';
  frames.push({now,renderFrameCounter,time:state.time,paused:state.paused,mode:casting?'cast':state.moving?'walk':'idle',root:[actor.position.x,actor.position.y,actor.position.z],heading:state.heading,castPhase:phase,releaseSerial,view:state.view,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles});if(frames.length>3600)frames.shift();
 }
-function snapshot(){const gl=renderer?.getContext(),d=gl?.getExtension('WEBGL_debug_renderer_info');return{version:VERSION,renderFrameCounter,ready:state.ready,paused:state.paused,time:state.time,mode:lastMotion?.cast?.active?'cast':state.moving?'walk':'idle',demoMode:state.mode,rootPosition:actor?[actor.position.x,actor.position.y,actor.position.z]:null,heading:state.heading,input:{...state.input},view:state.view,gameSizeTargetCSS:68,softwareRendering:state.softwareRendering,quality:{surfaceCulling:'closed-surface front faces',antialias:gl?.getContextAttributes()?.antialias||false,samples:gl?.getParameter(gl.SAMPLES)||0,framebuffer:[canvas.width,canvas.height],shadows:state.softwareRendering?'foot-contact-blobs':'dynamic-PCFSoft',clock:'wall-time with60Hz motion substeps, .25s interruption cap'},groundY:0,meshSoleRestOffset:.01116,viewport:[innerWidth,innerHeight],DPR:renderer?.getPixelRatio(),motion:animator?.snapshot(),renderer:renderer?{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,isWebGL2:typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext,GLVersion:gl.getParameter(gl.VERSION),unmaskedRenderer:d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):null}:null,model:{url:state.modelURL,loaded:!!model,...modelInfo},camera:camera?{viewHeight,position:camera.position.toArray(),target:target.toArray()}:null,releaseSerial,errors:[...errors]};}
+function snapshot(){const gl=renderer?.getContext(),d=gl?.getExtension('WEBGL_debug_renderer_info');return{version:VERSION,renderFrameCounter,ready:state.ready,paused:state.paused,time:state.time,mode:lastMotion?.cast?.active?'cast':state.moving?'walk':'idle',demoMode:state.mode,rootPosition:actor?[actor.position.x,actor.position.y,actor.position.z]:null,heading:state.heading,input:{...state.input},joystick:joystick.snapshot(),blocked:state.blocked,view:state.view,gameSizeTargetCSS:68,softwareRendering:state.softwareRendering,quality:{surfaceCulling:'closed-surface front faces',antialias:gl?.getContextAttributes()?.antialias||false,samples:gl?.getParameter(gl.SAMPLES)||0,framebuffer:[canvas.width,canvas.height],shadows:state.softwareRendering?'foot-contact-blobs':'dynamic-PCFSoft',clock:'wall-time with60Hz motion substeps, .25s interruption cap'},groundY:0,meshSoleRestOffset:.01116,viewport:[innerWidth,innerHeight],DPR:renderer?.getPixelRatio(),motion:animator?.snapshot(),renderer:renderer?{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,isWebGL2:typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext,GLVersion:gl.getParameter(gl.VERSION),unmaskedRenderer:d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):null}:null,model:{url:state.modelURL,loaded:!!model,...modelInfo},camera:camera?{viewHeight,position:camera.position.toArray(),target:target.toArray()}:null,releaseSerial,errors:[...errors]};}
 window.__WIZARD_LAB={snapshot,frames:()=>frames.slice()};
 async function boot(){
  const slow=setTimeout(()=>{$('load-copy').textContent='还在等小法师整理帽子，可重新载入';$('retry').hidden=false;},20000);

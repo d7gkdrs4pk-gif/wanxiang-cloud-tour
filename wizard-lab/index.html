@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f4eddf">
-  <title>怪诞小法师 · 轮廓打磨</title>
-  <link rel="stylesheet" href="style.css?v=w01">
+  <title>怪诞小法师 · 摇杆修复</title>
+  <link id="lab-style" rel="stylesheet">
+  <script>document.getElementById('lab-style').href=['w01','w02-original'].includes(new URLSearchParams(location.search).get('v'))?'style-w02.css?v=w02':'style.css?v=w021';</script>
   <script type="importmap">{"imports":{"three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
 </head>
 <body>
   <canvas id="scene" aria-label="可实时操作的三维小法师动作预览"></canvas>
   <header class="heading">
-    <div class="eyebrow"><span class="eye-mark" aria-hidden="true"></span> 怪诞小法师 <span class="edition">轮廓打磨 W.02</span></div>
+    <div class="eyebrow"><span class="eye-mark" aria-hidden="true"></span> 怪诞小法师 <span class="edition">摇杆修复 W.02.1</span></div>
     <h1>他有点坐不住。</h1>
     <p>歪帽、独眼、坏脾气。先看他怎样扭动。</p>
   </header>
@@ -19,17 +20,23 @@
   <div id="state-label" role="status">正在召唤小法师…</div>
   <div id="cast-label" aria-live="polite"></div>
   <footer class="controls">
-    <div class="mode-row"><button id="mode-idle" class="selected" type="button" aria-pressed="true">扭动待机</button><button id="mode-walk" type="button" aria-pressed="false">怪步行走</button><button id="cast" class="cast" type="button">拧身施法 <span>↗</span></button></div>
     <div class="bottom-row">
-      <div id="joystick" role="application" aria-label="拖动摇杆移动法师"><span class="stick-cross"></span><span id="knob"></span><small>拖动走位</small></div>
-      <p class="instructions">左手走位，右手施法。<br><span>此页为角色动作预览，尚非完整战斗关卡。</span></p>
+      <div id="joystick" role="application" aria-label="按住区域内任意位置拖动，可向八个方向移动法师"><span class="stick-cross"></span><span id="knob"></span><small>按住任意处拖动</small></div>
+    </div>
+    <div class="control-actions">
+      <div class="mode-row"><button id="mode-idle" class="selected" type="button" aria-pressed="true">扭动待机</button><button id="mode-walk" type="button" aria-pressed="false">怪步行走</button><button id="cast" class="cast" type="button">拧身施法 <span>↗</span></button></div>
+      <p class="instructions">左手走位，右手施法。<br><span>角色动作预览，尚非完整战斗关卡。</span></p>
     </div>
   </footer>
   <section id="loading" aria-live="polite"><div class="loading-eye" aria-hidden="true">◉</div><h2>召唤一位怪家伙</h2><p id="load-copy">正在读取三维模型与动作…</p><button id="retry" type="button" hidden>重新载入</button></section>
   <script type="module">
-    const previous=new URLSearchParams(location.search).get('v')==='w01';
-    if(previous){document.querySelector('.edition').textContent='动作试验 W.01';document.title='怪诞小法师 · 扭动试验 W.01';}
-    import(previous?'./main-w01.js?v=w01':'./main.js?v=w02').catch(error=>{
+    const variant=new URLSearchParams(location.search).get('v'),previous=variant==='w01',original=variant==='w02-original';
+    if(previous||original){
+      const edition=previous?'动作试验 W.01':'轮廓打磨 W.02';document.querySelector('.edition').textContent=edition;document.title='怪诞小法师 · '+edition;
+      const footer=document.querySelector('.controls'),row=footer.querySelector('.mode-row'),bottom=footer.querySelector('.bottom-row'),instructions=footer.querySelector('.instructions');footer.append(row,bottom);bottom.append(instructions);footer.querySelector('.control-actions').remove();
+      document.querySelector('#joystick small').textContent='拖动走位';
+    }
+    import(previous?'./main-w01.js?v=w01':original?'./main-w02.js?v=w02':'./main.js?v=w021').catch(error=>{
       document.getElementById('load-copy').textContent='动作程序暂时未能读取，请重新载入';
       const retry=document.getElementById('retry');retry.hidden=false;retry.onclick=()=>location.reload();
       console.error(error);

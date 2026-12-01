@@ -1,21 +1,21 @@
 {
-  "version": "W.02",
-  "scope": "Interactive character motion lab; refined contours, native MSAA, closed-surface culling,21,956tri budget. Not a combat level.",
+  "version": "W.02.1",
+  "scope": "Joystick relative-first-touch fix, larger safe-area controls, manual movement ownership and stage-edge feedback. Model/motion/render quality unchanged from W02.",
   "runtimeFiles": [
     {
       "path": "wizard-lab/index.html",
-      "bytes": 2718,
-      "SHA256": "c11e374aca344250beb0483bca73fd5d885c10bf95b3c3e8dc52098a1c1d1b29"
+      "bytes": 3497,
+      "SHA256": "81bab36c459b0433c7b71c17f727b48a2365192be4d45a8398811a8c2d962ead"
     },
     {
       "path": "wizard-lab/style.css",
-      "bytes": 5207,
-      "SHA256": "c248e9993b95bf91dd41e41efa966e2bb2899adaa0d76ad3077fbfa4dc754bd0"
+      "bytes": 5843,
+      "SHA256": "4681aca4d57cf360aae6b3924b23cd18bcfcc28e02d96df2045b0381522813a1"
     },
     {
       "path": "wizard-lab/main.js",
-      "bytes": 17103,
-      "SHA256": "768d7eed2c15f90078f3f02e4909754a26689143a73922e3171a8b48295f7419"
+      "bytes": 17249,
+      "SHA256": "e0a4d4b11f8090677434d784e55db162866589adaf04f394af5b7e8b3fb333c4"
     },
     {
       "path": "wizard-lab/motion.js",
@@ -41,6 +41,11 @@
       "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
       "bytes": 31768,
       "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "bytes": 3823,
+      "SHA256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4"
     }
   ],
   "comparisonFiles": [
@@ -53,7 +58,19 @@
       "path": "wizard-lab/assets/model/odd-wizard.glb",
       "bytes": 408480,
       "SHA256": "b49abeccc3e164fa7d85fd50fdf9f54f404322d64881f333f44b85cbb66918a3"
+    },
+    {
+      "path": "wizard-lab/main-w02.js",
+      "bytes": 17103,
+      "SHA256": "768d7eed2c15f90078f3f02e4909754a26689143a73922e3171a8b48295f7419"
+    },
+    {
+      "path": "wizard-lab/style-w02.css",
+      "bytes": 5207,
+      "SHA256": "c248e9993b95bf91dd41e41efa966e2bb2899adaa0d76ad3077fbfa4dc754bd0"
     }
   ],
-  "previousEntry": "./?v=w01"
+  "previousEntry": "./?v=w02-original",
+  "originalW01Entry": "./?v=w01",
+  "updatedExistingEntry": "./?v=w02"
 }
