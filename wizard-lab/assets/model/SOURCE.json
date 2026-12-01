@@ -1,0 +1,60 @@
+{
+  "version": "W.0.1",
+  "date": "2026-12-01",
+  "asset": "odd-wizard.glb",
+  "purpose": "Actual volumetric real-time character; procedural articulation rig, not a flat illustration or pre-rendered screenshot",
+  "reference": "../../../fengming-v2-scene-a/assets/odd-wizard-002/character-extremes.png LEFT user-selected extreme eccentric candidate",
+  "geometry": "Original project-authored Blender Python surface meshes, closed sculpted shapes and simple PBR colors; no third-party character or texture import",
+  "materials": "Input art colors converted from sRGB to linear for glTF factors; matte violet cloth, saffron scarf, single amber eye, mismatched curl boots, frost staff",
+  "authoringTool": "Blender 4.3.2",
+  "sourceScript": "build_wizard.py",
+  "editableSource": "odd-wizard-source.blend",
+  "rig": "rig.json",
+  "front": "+Z in Three/glTF",
+  "up": "+Y",
+  "groundAnchor": "wizardRoot origin; source root has uniform .93 rest scale, retain it",
+  "namedJoints": [
+    "wizardRoot",
+    "hips",
+    "spine",
+    "chest",
+    "head",
+    "hatTip",
+    "scarf",
+    "upperArm_L",
+    "foreArm_L",
+    "hand_L",
+    "upperArm_R",
+    "foreArm_R",
+    "hand_R",
+    "staffSocket_R",
+    "bookSocket",
+    "staffTip",
+    "thigh_L",
+    "shin_L",
+    "foot_L",
+    "thigh_R",
+    "shin_R",
+    "foot_R"
+  ],
+  "triangles": 15896,
+  "meshes": 18,
+  "materialPrimitives": 33,
+  "bytes": 408480,
+  "SHA256": "b49abeccc3e164fa7d85fd50fdf9f54f404322d64881f333f44b85cbb66918a3",
+  "bounds": {
+    "min": [
+      -0.819149682544988,
+      0.011160070339367334,
+      -0.4584900368225583
+    ],
+    "max": [
+      0.6621600755193835,
+      2.5223114165937623,
+      0.5583712021457641
+    ],
+    "height": 2.511151346254395
+  },
+  "diagnosticScope": "diagnostic-three-quarter.png and diagnostic-twist20.png are Blender renders only; no browser/iPhone/FPS claims. hips20 degrees/chest counter40/head8/hatTip12 tested visually for major open gaps; all main body seams remained covered.",
+  "rigValidation": "All22 named empty joints have identity local rest rotations in actual GLB; positions finite, expected Y-up/front+Z. staffTip is actual crystal endpoint attached under staffSocket_R."
+}

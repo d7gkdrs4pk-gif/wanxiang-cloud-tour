@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4eddf">
+  <title>怪诞小法师 · 扭动试验</title>
+  <link rel="stylesheet" href="style.css?v=w01">
+  <script type="importmap">{"imports":{"three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
+</head>
+<body>
+  <canvas id="scene" aria-label="可实时操作的三维小法师动作预览"></canvas>
+  <header class="heading">
+    <div class="eyebrow"><span class="eye-mark" aria-hidden="true"></span> 怪诞小法师 <span class="edition">动作试验 W.01</span></div>
+    <h1>他有点坐不住。</h1>
+    <p>歪帽、独眼、坏脾气。先看他怎样扭动。</p>
+  </header>
+  <div class="utilities"><button id="game-size" type="button" aria-pressed="false">游戏比例</button><button id="pause" type="button" aria-label="暂停动作" aria-pressed="false">暂停</button></div>
+  <div id="state-label" role="status">正在召唤小法师…</div>
+  <div id="cast-label" aria-live="polite"></div>
+  <footer class="controls">
+    <div class="mode-row"><button id="mode-idle" class="selected" type="button" aria-pressed="true">扭动待机</button><button id="mode-walk" type="button" aria-pressed="false">怪步行走</button><button id="cast" class="cast" type="button">拧身施法 <span>↗</span></button></div>
+    <div class="bottom-row">
+      <div id="joystick" role="application" aria-label="拖动摇杆移动法师"><span class="stick-cross"></span><span id="knob"></span><small>拖动走位</small></div>
+      <p class="instructions">左手走位，右手施法。<br><span>此页为角色动作预览，尚非完整战斗关卡。</span></p>
+    </div>
+  </footer>
+  <section id="loading" aria-live="polite"><div class="loading-eye" aria-hidden="true">◉</div><h2>召唤一位怪家伙</h2><p id="load-copy">正在读取三维模型与动作…</p><button id="retry" type="button" hidden>重新载入</button></section>
+  <script type="module" src="main.js?v=w01"></script>
+</body>
+</html>
