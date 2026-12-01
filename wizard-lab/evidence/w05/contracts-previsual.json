@@ -1,0 +1,4784 @@
+{
+  "scope": "Independent W05 CPU-only contracts. Static compilation and labelled synthetic boundary fixtures are separate from complete normal API-only automatic play. No browser/native touch/rendering FPS/physical iPhone/WeChat claim. No runtime edits.",
+  "createdUTC": "2026-12-01T13:25:44.313Z",
+  "source": {
+    "simulation.js": "0d79837b77a7b72a1a0d49e21c23ab621018554df49d23ab706a639a74ceb318",
+    "rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae"
+  },
+  "checks": [
+    {
+      "name": "155 arbitrary ordered one-to-three-node chains compile without mutation, including repeats; invalid input is rejected",
+      "scope": "static grammar",
+      "passed": true,
+      "legalCount": 155,
+      "uniqueOrderedKeys": 155,
+      "note": "155 legal keys do not claim 155 unique numeric abilities; later modifier slots may commute."
+    },
+    {
+      "name": "all 155 compiled chains produce actual first-cast damage through step, with physical carrier entities and matching configuration metadata",
+      "scope": "synthetic isolated targets; no direct damage calls",
+      "passed": true,
+      "count": 155,
+      "rows": [
+        {
+          "chain": [
+            "ice"
+          ],
+          "damage": 3.6,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "ice"
+          ],
+          "damage": 3.9,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "ice",
+            "ice"
+          ],
+          "damage": 4.2,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "ice",
+            "fire"
+          ],
+          "damage": 14.034,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 6,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "ice",
+            "lightning"
+          ],
+          "damage": 9.36,
+          "spellHits": 2,
+          "chainHits": 4,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "ice",
+            "wind"
+          ],
+          "damage": 5.4,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 5
+        },
+        {
+          "chain": [
+            "ice",
+            "ice",
+            "mirror"
+          ],
+          "damage": 5.85,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "fire"
+          ],
+          "damage": 13.356,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 6,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "fire",
+            "ice"
+          ],
+          "damage": 14.034,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 6,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "fire",
+            "fire"
+          ],
+          "damage": 16.522,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 7,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "fire",
+            "lightning"
+          ],
+          "damage": 37.982,
+          "spellHits": 2,
+          "chainHits": 4,
+          "fireHits": 20,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "fire",
+            "wind"
+          ],
+          "damage": 21.288,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 5
+        },
+        {
+          "chain": [
+            "ice",
+            "fire",
+            "mirror"
+          ],
+          "damage": 20.034,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 9,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "lightning"
+          ],
+          "damage": 8.64,
+          "spellHits": 2,
+          "chainHits": 4,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "lightning",
+            "ice"
+          ],
+          "damage": 9.36,
+          "spellHits": 2,
+          "chainHits": 4,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "lightning",
+            "fire"
+          ],
+          "damage": 37.982,
+          "spellHits": 2,
+          "chainHits": 4,
+          "fireHits": 20,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "lightning",
+            "lightning"
+          ],
+          "damage": 11.16,
+          "spellHits": 2,
+          "chainHits": 6,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "lightning",
+            "wind"
+          ],
+          "damage": 11,
+          "spellHits": 5,
+          "chainHits": 7,
+          "fireHits": 0,
+          "areaPulses": 5
+        },
+        {
+          "chain": [
+            "ice",
+            "lightning",
+            "mirror"
+          ],
+          "damage": 12.96,
+          "spellHits": 3,
+          "chainHits": 6,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "wind"
+          ],
+          "damage": 5.4,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 5
+        },
+        {
+          "chain": [
+            "ice",
+            "wind",
+            "ice"
+          ],
+          "damage": 5.4,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 5
+        },
+        {
+          "chain": [
+            "ice",
+            "wind",
+            "fire"
+          ],
+          "damage": 21.288,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 5
+        },
+        {
+          "chain": [
+            "ice",
+            "wind",
+            "lightning"
+          ],
+          "damage": 11,
+          "spellHits": 5,
+          "chainHits": 7,
+          "fireHits": 0,
+          "areaPulses": 5
+        },
+        {
+          "chain": [
+            "ice",
+            "wind",
+            "wind"
+          ],
+          "damage": 4.32,
+          "spellHits": 4,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "ice",
+            "wind",
+            "mirror"
+          ],
+          "damage": 5.4,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 5
+        },
+        {
+          "chain": [
+            "ice",
+            "mirror"
+          ],
+          "damage": 5.4,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "mirror",
+            "ice"
+          ],
+          "damage": 5.85,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "mirror",
+            "fire"
+          ],
+          "damage": 20.034,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 9,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "mirror",
+            "lightning"
+          ],
+          "damage": 12.96,
+          "spellHits": 3,
+          "chainHits": 6,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "ice",
+            "mirror",
+            "wind"
+          ],
+          "damage": 5.4,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 5
+        },
+        {
+          "chain": [
+            "ice",
+            "mirror",
+            "mirror"
+          ],
+          "damage": 7.2,
+          "spellHits": 4,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire"
+          ],
+          "damage": 7.582,
+          "spellHits": 1,
+          "chainHits": 0,
+          "fireHits": 3,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "ice"
+          ],
+          "damage": 7.921,
+          "spellHits": 1,
+          "chainHits": 0,
+          "fireHits": 3,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "ice",
+            "ice"
+          ],
+          "damage": 8.26,
+          "spellHits": 1,
+          "chainHits": 0,
+          "fireHits": 3,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "ice",
+            "fire"
+          ],
+          "damage": 8.581,
+          "spellHits": 1,
+          "chainHits": 0,
+          "fireHits": 3,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "ice",
+            "lightning"
+          ],
+          "damage": 22.138,
+          "spellHits": 1,
+          "chainHits": 2,
+          "fireHits": 10,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "ice",
+            "wind"
+          ],
+          "damage": 28.968,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "fire",
+            "ice",
+            "mirror"
+          ],
+          "damage": 15.842,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 6,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "fire"
+          ],
+          "damage": 8.242,
+          "spellHits": 1,
+          "chainHits": 0,
+          "fireHits": 3,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "fire",
+            "ice"
+          ],
+          "damage": 8.581,
+          "spellHits": 1,
+          "chainHits": 0,
+          "fireHits": 3,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "fire",
+            "fire"
+          ],
+          "damage": 8.902,
+          "spellHits": 1,
+          "chainHits": 0,
+          "fireHits": 3,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "fire",
+            "lightning"
+          ],
+          "damage": 25.218,
+          "spellHits": 1,
+          "chainHits": 2,
+          "fireHits": 11,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "fire",
+            "wind"
+          ],
+          "damage": 31.608,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "fire",
+            "fire",
+            "mirror"
+          ],
+          "damage": 18.498,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 7,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "lightning"
+          ],
+          "damage": 21.281,
+          "spellHits": 1,
+          "chainHits": 2,
+          "fireHits": 10,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "lightning",
+            "ice"
+          ],
+          "damage": 22.138,
+          "spellHits": 1,
+          "chainHits": 2,
+          "fireHits": 10,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "lightning",
+            "fire"
+          ],
+          "damage": 25.218,
+          "spellHits": 1,
+          "chainHits": 2,
+          "fireHits": 11,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "lightning",
+            "lightning"
+          ],
+          "damage": 25.855,
+          "spellHits": 1,
+          "chainHits": 3,
+          "fireHits": 12,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "lightning",
+            "wind"
+          ],
+          "damage": 36.36,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "fire",
+            "lightning",
+            "mirror"
+          ],
+          "damage": 42.562,
+          "spellHits": 2,
+          "chainHits": 4,
+          "fireHits": 20,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "wind"
+          ],
+          "damage": 28.968,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "fire",
+            "wind",
+            "ice"
+          ],
+          "damage": 28.968,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "fire",
+            "wind",
+            "fire"
+          ],
+          "damage": 31.608,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "fire",
+            "wind",
+            "lightning"
+          ],
+          "damage": 36.36,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "fire",
+            "wind",
+            "wind"
+          ],
+          "damage": 28.968,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "damage": 56.616,
+          "spellHits": 17,
+          "chainHits": 0,
+          "fireHits": 24,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "fire",
+            "mirror"
+          ],
+          "damage": 15.164,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 6,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "mirror",
+            "ice"
+          ],
+          "damage": 15.842,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 6,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "mirror",
+            "fire"
+          ],
+          "damage": 18.498,
+          "spellHits": 2,
+          "chainHits": 0,
+          "fireHits": 7,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "mirror",
+            "lightning"
+          ],
+          "damage": 42.562,
+          "spellHits": 2,
+          "chainHits": 4,
+          "fireHits": 20,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "fire",
+            "mirror",
+            "wind"
+          ],
+          "damage": 56.616,
+          "spellHits": 17,
+          "chainHits": 0,
+          "fireHits": 24,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "fire",
+            "mirror",
+            "mirror"
+          ],
+          "damage": 22.746,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 9,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning"
+          ],
+          "damage": 6.9,
+          "spellHits": 0,
+          "chainHits": 3,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "ice"
+          ],
+          "damage": 6.9,
+          "spellHits": 0,
+          "chainHits": 3,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "ice",
+            "ice"
+          ],
+          "damage": 6.9,
+          "spellHits": 0,
+          "chainHits": 3,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "ice",
+            "fire"
+          ],
+          "damage": 25.26,
+          "spellHits": 0,
+          "chainHits": 3,
+          "fireHits": 10,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "ice",
+            "lightning"
+          ],
+          "damage": 9.2,
+          "spellHits": 0,
+          "chainHits": 4,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "ice",
+            "wind"
+          ],
+          "damage": 20.148,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "lightning",
+            "ice",
+            "mirror"
+          ],
+          "damage": 13.8,
+          "spellHits": 0,
+          "chainHits": 6,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "fire"
+          ],
+          "damage": 25.26,
+          "spellHits": 0,
+          "chainHits": 3,
+          "fireHits": 10,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "fire",
+            "ice"
+          ],
+          "damage": 25.26,
+          "spellHits": 0,
+          "chainHits": 3,
+          "fireHits": 10,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "fire",
+            "fire"
+          ],
+          "damage": 29.516,
+          "spellHits": 0,
+          "chainHits": 3,
+          "fireHits": 11,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "fire",
+            "lightning"
+          ],
+          "damage": 31.232,
+          "spellHits": 0,
+          "chainHits": 4,
+          "fireHits": 12,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "fire",
+            "wind"
+          ],
+          "damage": 37.548,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "lightning",
+            "fire",
+            "mirror"
+          ],
+          "damage": 50.52,
+          "spellHits": 0,
+          "chainHits": 6,
+          "fireHits": 20,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "lightning"
+          ],
+          "damage": 9.2,
+          "spellHits": 0,
+          "chainHits": 4,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "lightning",
+            "ice"
+          ],
+          "damage": 9.2,
+          "spellHits": 0,
+          "chainHits": 4,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "lightning",
+            "fire"
+          ],
+          "damage": 31.232,
+          "spellHits": 0,
+          "chainHits": 4,
+          "fireHits": 12,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "lightning",
+            "lightning"
+          ],
+          "damage": 9.2,
+          "spellHits": 0,
+          "chainHits": 4,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "lightning",
+            "wind"
+          ],
+          "damage": 24.012,
+          "spellHits": 9,
+          "chainHits": 12,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "lightning",
+            "lightning",
+            "mirror"
+          ],
+          "damage": 18.4,
+          "spellHits": 0,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "wind"
+          ],
+          "damage": 20.148,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "lightning",
+            "wind",
+            "ice"
+          ],
+          "damage": 20.148,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "lightning",
+            "wind",
+            "fire"
+          ],
+          "damage": 37.548,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "lightning",
+            "wind",
+            "lightning"
+          ],
+          "damage": 24.012,
+          "spellHits": 9,
+          "chainHits": 12,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "lightning",
+            "wind",
+            "wind"
+          ],
+          "damage": 20.148,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "lightning",
+            "wind",
+            "mirror"
+          ],
+          "damage": 38.916,
+          "spellHits": 17,
+          "chainHits": 16,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "lightning",
+            "mirror"
+          ],
+          "damage": 13.8,
+          "spellHits": 0,
+          "chainHits": 6,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "mirror",
+            "ice"
+          ],
+          "damage": 13.8,
+          "spellHits": 0,
+          "chainHits": 6,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "mirror",
+            "fire"
+          ],
+          "damage": 50.52,
+          "spellHits": 0,
+          "chainHits": 6,
+          "fireHits": 20,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "mirror",
+            "lightning"
+          ],
+          "damage": 18.4,
+          "spellHits": 0,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "lightning",
+            "mirror",
+            "wind"
+          ],
+          "damage": 38.916,
+          "spellHits": 17,
+          "chainHits": 16,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "lightning",
+            "mirror",
+            "mirror"
+          ],
+          "damage": 20.7,
+          "spellHits": 0,
+          "chainHits": 9,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "wind"
+          ],
+          "damage": 6.8,
+          "spellHits": 8,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "ice"
+          ],
+          "damage": 6.8,
+          "spellHits": 8,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "ice",
+            "ice"
+          ],
+          "damage": 6.8,
+          "spellHits": 8,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "ice",
+            "fire"
+          ],
+          "damage": 21.524,
+          "spellHits": 8,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "ice",
+            "lightning"
+          ],
+          "damage": 13.2,
+          "spellHits": 8,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "ice",
+            "wind"
+          ],
+          "damage": 7.65,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "ice",
+            "mirror"
+          ],
+          "damage": 13.6,
+          "spellHits": 16,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "wind",
+            "fire"
+          ],
+          "damage": 21.524,
+          "spellHits": 8,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "fire",
+            "ice"
+          ],
+          "damage": 21.524,
+          "spellHits": 8,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "fire",
+            "fire"
+          ],
+          "damage": 24.164,
+          "spellHits": 8,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "fire",
+            "lightning"
+          ],
+          "damage": 27.924,
+          "spellHits": 8,
+          "chainHits": 8,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "fire",
+            "wind"
+          ],
+          "damage": 22.374,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "fire",
+            "mirror"
+          ],
+          "damage": 43.048,
+          "spellHits": 16,
+          "chainHits": 0,
+          "fireHits": 24,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "wind",
+            "lightning"
+          ],
+          "damage": 13.2,
+          "spellHits": 8,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "lightning",
+            "ice"
+          ],
+          "damage": 13.2,
+          "spellHits": 8,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "lightning",
+            "fire"
+          ],
+          "damage": 27.924,
+          "spellHits": 8,
+          "chainHits": 8,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "lightning",
+            "lightning"
+          ],
+          "damage": 16.4,
+          "spellHits": 8,
+          "chainHits": 12,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "lightning",
+            "wind"
+          ],
+          "damage": 14.05,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "lightning",
+            "mirror"
+          ],
+          "damage": 26.4,
+          "spellHits": 16,
+          "chainHits": 16,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "wind",
+            "wind"
+          ],
+          "damage": 7.65,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "wind",
+            "ice"
+          ],
+          "damage": 7.65,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "wind",
+            "fire"
+          ],
+          "damage": 22.374,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "wind",
+            "lightning"
+          ],
+          "damage": 14.05,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "wind",
+            "wind"
+          ],
+          "damage": 7.65,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "wind",
+            "wind",
+            "mirror"
+          ],
+          "damage": 14.45,
+          "spellHits": 17,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "wind",
+            "mirror"
+          ],
+          "damage": 13.6,
+          "spellHits": 16,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "wind",
+            "mirror",
+            "ice"
+          ],
+          "damage": 13.6,
+          "spellHits": 16,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "wind",
+            "mirror",
+            "fire"
+          ],
+          "damage": 43.048,
+          "spellHits": 16,
+          "chainHits": 0,
+          "fireHits": 24,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "wind",
+            "mirror",
+            "lightning"
+          ],
+          "damage": 26.4,
+          "spellHits": 16,
+          "chainHits": 16,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "wind",
+            "mirror",
+            "wind"
+          ],
+          "damage": 14.45,
+          "spellHits": 17,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "wind",
+            "mirror",
+            "mirror"
+          ],
+          "damage": 20.4,
+          "spellHits": 24,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 12
+        },
+        {
+          "chain": [
+            "mirror"
+          ],
+          "damage": 3,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "ice"
+          ],
+          "damage": 3.45,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "ice",
+            "ice"
+          ],
+          "damage": 3.9,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "ice",
+            "fire"
+          ],
+          "damage": 15.627,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 9,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "ice",
+            "lightning"
+          ],
+          "damage": 8.28,
+          "spellHits": 3,
+          "chainHits": 6,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "ice",
+            "wind"
+          ],
+          "damage": 5.85,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "mirror",
+            "ice",
+            "mirror"
+          ],
+          "damage": 5.75,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "fire"
+          ],
+          "damage": 14.61,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 9,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "fire",
+            "ice"
+          ],
+          "damage": 15.627,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 9,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "fire",
+            "fire"
+          ],
+          "damage": 18.1,
+          "spellHits": 3,
+          "chainHits": 0,
+          "fireHits": 10,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "fire",
+            "lightning"
+          ],
+          "damage": 44.736,
+          "spellHits": 3,
+          "chainHits": 6,
+          "fireHits": 30,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "fire",
+            "wind"
+          ],
+          "damage": 19.566,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "mirror",
+            "fire",
+            "mirror"
+          ],
+          "damage": 24.35,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 15,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "lightning"
+          ],
+          "damage": 7.8,
+          "spellHits": 3,
+          "chainHits": 6,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "lightning",
+            "ice"
+          ],
+          "damage": 8.28,
+          "spellHits": 3,
+          "chainHits": 6,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "lightning",
+            "fire"
+          ],
+          "damage": 44.736,
+          "spellHits": 3,
+          "chainHits": 6,
+          "fireHits": 30,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "lightning",
+            "lightning"
+          ],
+          "damage": 10.2,
+          "spellHits": 3,
+          "chainHits": 9,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "lightning",
+            "wind"
+          ],
+          "damage": 12.25,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "mirror",
+            "lightning",
+            "mirror"
+          ],
+          "damage": 13,
+          "spellHits": 5,
+          "chainHits": 10,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "wind"
+          ],
+          "damage": 5.85,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "mirror",
+            "wind",
+            "ice"
+          ],
+          "damage": 5.85,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "mirror",
+            "wind",
+            "fire"
+          ],
+          "damage": 19.566,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 12,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "mirror",
+            "wind",
+            "lightning"
+          ],
+          "damage": 12.25,
+          "spellHits": 9,
+          "chainHits": 8,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "mirror",
+            "wind",
+            "wind"
+          ],
+          "damage": 5.85,
+          "spellHits": 9,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 4
+        },
+        {
+          "chain": [
+            "mirror",
+            "wind",
+            "mirror"
+          ],
+          "damage": 11.05,
+          "spellHits": 17,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "mirror",
+            "mirror"
+          ],
+          "damage": 5,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "mirror",
+            "ice"
+          ],
+          "damage": 5.75,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "mirror",
+            "fire"
+          ],
+          "damage": 24.35,
+          "spellHits": 5,
+          "chainHits": 0,
+          "fireHits": 15,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "mirror",
+            "lightning"
+          ],
+          "damage": 13,
+          "spellHits": 5,
+          "chainHits": 10,
+          "fireHits": 0,
+          "areaPulses": 0
+        },
+        {
+          "chain": [
+            "mirror",
+            "mirror",
+            "wind"
+          ],
+          "damage": 11.05,
+          "spellHits": 17,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 8
+        },
+        {
+          "chain": [
+            "mirror",
+            "mirror",
+            "mirror"
+          ],
+          "damage": 7,
+          "spellHits": 7,
+          "chainHits": 0,
+          "fireHits": 0,
+          "areaPulses": 0
+        }
+      ]
+    },
+    {
+      "name": "base ice requires real projectile arrival, tracks changed target, and only then damages/freezes; range rejects distant targets",
+      "scope": "synthetic isolated distant moving target",
+      "passed": true,
+      "releaseAt": 10.311666666666715,
+      "firstHitAt": 10.845000000000132,
+      "firstHitId": 10,
+      "targetHP": 96.4,
+      "outsideRangeHP": 100
+    },
+    {
+      "name": "projectiles respect the first real intervening enemy and scenery intersection, rather than damaging selected targets through objects",
+      "scope": "synthetic obstacle and newly intervening enemy fixtures",
+      "passed": true,
+      "rows": [
+        {
+          "blocked": false,
+          "farHP": 100,
+          "nearHP": 96.4,
+          "blockedEvents": 0
+        },
+        {
+          "blocked": true,
+          "farHP": 100,
+          "blockedEvents": 2
+        }
+      ]
+    },
+    {
+      "name": "wind changes real geometry: ice blades hit their moving ring, not its empty centre or outside, and other carriers create travelling tornadoes",
+      "scope": "synthetic ring targets; natural step creates every area",
+      "passed": true,
+      "centreHP": 100,
+      "ringHP": 96.76,
+      "outsideHP": 100,
+      "rows": [
+        {
+          "carrier": "fire",
+          "kind": "tornado",
+          "moved": 0.5999999999999982
+        },
+        {
+          "carrier": "lightning",
+          "kind": "tornado",
+          "moved": 0.5999999999999982
+        },
+        {
+          "carrier": "wind",
+          "kind": "tornado",
+          "moved": 0.5999999999999982
+        },
+        {
+          "carrier": "mirror",
+          "kind": "tornado",
+          "moved": 0.5999999999999982
+        }
+      ]
+    },
+    {
+      "name": "tornado damage uses its actual area radius and per-pulse hit IDs, with a single bounded secondary fire/chain per pulse",
+      "scope": "synthetic frozen stationary targets and area speed suppression to isolate exact boundary",
+      "passed": true,
+      "radius": 1.05,
+      "insideHP": 97.923,
+      "outsideHP": 100,
+      "firePulseKeys": [
+        [
+          "5:1",
+          1
+        ]
+      ],
+      "chainPulseKeys": [
+        [
+          "5:1",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "repeated owned modifiers have real measured effects, and first slot changes the actual delivery instead of selecting two fixed recipes",
+      "scope": "synthetic matched first-cast comparisons",
+      "passed": true,
+      "rows": [
+        {
+          "base": [
+            "ice"
+          ],
+          "repeat": [
+            "ice",
+            "ice",
+            "ice"
+          ],
+          "measured": [
+            0.6133333333333212,
+            1.2133333333333214
+          ]
+        },
+        {
+          "base": [
+            "fire"
+          ],
+          "repeat": [
+            "fire",
+            "fire",
+            "fire"
+          ],
+          "measured": [
+            1.06,
+            1.54
+          ]
+        },
+        {
+          "base": [
+            "lightning"
+          ],
+          "repeat": [
+            "lightning",
+            "lightning",
+            "lightning"
+          ],
+          "measured": [
+            3,
+            5
+          ]
+        },
+        {
+          "base": [
+            "ice",
+            "wind"
+          ],
+          "repeat": [
+            "ice",
+            "wind",
+            "wind"
+          ],
+          "measured": [
+            5,
+            6
+          ]
+        },
+        {
+          "base": [
+            "mirror"
+          ],
+          "repeat": [
+            "mirror",
+            "mirror",
+            "mirror"
+          ],
+          "measured": [
+            3,
+            7
+          ]
+        }
+      ],
+      "orderKinds": [
+        "sword",
+        "fireball"
+      ]
+    },
+    {
+      "name": "switching clears old configuration entities and events, preserves world state, rejects malformed chains, and imposes a real recovery gap",
+      "scope": "synthetic existing live projectile/area/chain state generated via automatic stepping",
+      "passed": true,
+      "rows": [
+        {
+          "old": [
+            "ice"
+          ],
+          "new": [
+            "fire",
+            "mirror"
+          ],
+          "oldVersion": 2,
+          "newVersion": 3,
+          "worldTime": 10.651666666666769
+        },
+        {
+          "old": [
+            "ice",
+            "wind"
+          ],
+          "new": [
+            "fire",
+            "mirror"
+          ],
+          "oldVersion": 2,
+          "newVersion": 3,
+          "worldTime": 10.651666666666769
+        },
+        {
+          "old": [
+            "lightning",
+            "mirror"
+          ],
+          "new": [
+            "fire",
+            "mirror"
+          ],
+          "oldVersion": 2,
+          "newVersion": 3,
+          "worldTime": 10.651666666666769
+        }
+      ]
+    },
+    {
+      "name": "eight-way movement is normalized, the full new world is reachable, all authored obstacles block stepping, and bad inputs remain finite",
+      "scope": "synthetic combat suppression; actual step motion only",
+      "passed": true,
+      "dirs": [
+        [
+          1,
+          0,
+          0.9600000000000007,
+          0
+        ],
+        [
+          -1,
+          0,
+          -0.9600000000000007,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0.9600000000000007
+        ],
+        [
+          0,
+          -1,
+          0,
+          -0.9600000000000007
+        ],
+        [
+          1,
+          1,
+          0.6788225099390838,
+          0.6788225099390838
+        ],
+        [
+          1,
+          -1,
+          0.6788225099390838,
+          -0.6788225099390838
+        ],
+        [
+          -1,
+          1,
+          -0.6788225099390838,
+          0.6788225099390838
+        ],
+        [
+          -1,
+          -1,
+          -0.6788225099390838,
+          -0.6788225099390838
+        ]
+      ],
+      "bounds": {
+        "minX": -18,
+        "maxX": 18,
+        "minY": -24,
+        "maxY": 24
+      },
+      "obstacles": [
+        {
+          "id": "west-planter",
+          "gap": 0.0010000000000000009
+        },
+        {
+          "id": "east-planter",
+          "gap": 0.0010000000000000009
+        },
+        {
+          "id": "rainbow-house-west",
+          "gap": 0.001000000000000112
+        },
+        {
+          "id": "rainbow-house-middle",
+          "gap": 0.0009999999999998899
+        },
+        {
+          "id": "rainbow-house-east",
+          "gap": 0.001000000000000112
+        },
+        {
+          "id": "northern-glasshouse",
+          "gap": 0.0009999999999990017
+        },
+        {
+          "id": "rose-glasshouse",
+          "gap": 0.001000000000000112
+        },
+        {
+          "id": "crystal-fountain",
+          "gap": 0.001000000000001
+        }
+      ]
+    },
+    {
+      "name": "several freely configured automatic builds defeat a real guardian through normal API-only play",
+      "scope": "normal complete automatic combat, production default seed",
+      "passed": true,
+      "rows": [
+        {
+          "chain": [
+            "lightning"
+          ],
+          "seed": 1462777249,
+          "time": 80.78333333333003,
+          "phase": "won",
+          "hp": 68,
+          "frames": 4847,
+          "stats": {
+            "kills": 51,
+            "casts": 76,
+            "spellShots": 0,
+            "spellHits": 0,
+            "areaPulses": 0,
+            "fireBursts": 0,
+            "fireHits": 0,
+            "frostShots": 0,
+            "frostHits": 0,
+            "freezes": 0,
+            "comboCasts": 0,
+            "comboFizzes": 0,
+            "comboReleases": 0,
+            "chainCasts": 76,
+            "chainHits": 160,
+            "steamCasts": 0,
+            "steamBursts": 0,
+            "steamHits": 0,
+            "consumedFreezes": 0,
+            "actualDamage": 300,
+            "playerHits": 3,
+            "playerDamage": 12,
+            "eliteSpawned": true,
+            "eliteDefeated": true,
+            "eliteDamage": 45,
+            "eliteWindups": 0,
+            "eliteImpacts": 0,
+            "maxEnemies": 24,
+            "maxProjectiles": 0,
+            "maxAreas": 0,
+            "maxOrbitBlades": 0,
+            "configChanges": 1,
+            "carrierCasts": {
+              "ice": 0,
+              "fire": 0,
+              "lightning": 76,
+              "wind": 0,
+              "mirror": 0
+            }
+          },
+          "scope": "Normal public constructor/setSpellChain/step only; no manual attack or HP/time/position/target-state override."
+        },
+        {
+          "chain": [
+            "ice",
+            "wind",
+            "lightning"
+          ],
+          "seed": 1462777249,
+          "time": 67.2833333333308,
+          "phase": "won",
+          "hp": 80,
+          "frames": 4037,
+          "stats": {
+            "kills": 99,
+            "casts": 71,
+            "spellShots": 0,
+            "spellHits": 380,
+            "areaPulses": 373,
+            "fireBursts": 0,
+            "fireHits": 0,
+            "frostShots": 0,
+            "frostHits": 380,
+            "freezes": 119,
+            "comboCasts": 0,
+            "comboFizzes": 0,
+            "comboReleases": 0,
+            "chainCasts": 138,
+            "chainHits": 220,
+            "steamCasts": 0,
+            "steamBursts": 0,
+            "steamHits": 0,
+            "consumedFreezes": 0,
+            "actualDamage": 545.92,
+            "playerHits": 0,
+            "playerDamage": 0,
+            "eliteSpawned": true,
+            "eliteDefeated": true,
+            "eliteDamage": 45,
+            "eliteWindups": 2,
+            "eliteImpacts": 2,
+            "maxEnemies": 20,
+            "maxProjectiles": 0,
+            "maxAreas": 3,
+            "maxOrbitBlades": 15,
+            "configChanges": 1,
+            "carrierCasts": {
+              "ice": 71,
+              "fire": 0,
+              "lightning": 0,
+              "wind": 0,
+              "mirror": 0
+            }
+          },
+          "scope": "Normal public constructor/setSpellChain/step only; no manual attack or HP/time/position/target-state override."
+        },
+        {
+          "chain": [
+            "fire",
+            "mirror",
+            "fire"
+          ],
+          "seed": 1462777249,
+          "time": 74.46666666666373,
+          "phase": "won",
+          "hp": 72,
+          "frames": 4468,
+          "stats": {
+            "kills": 114,
+            "casts": 71,
+            "spellShots": 142,
+            "spellHits": 139,
+            "areaPulses": 0,
+            "fireBursts": 142,
+            "fireHits": 196,
+            "frostShots": 0,
+            "frostHits": 0,
+            "freezes": 0,
+            "comboCasts": 0,
+            "comboFizzes": 0,
+            "comboReleases": 0,
+            "chainCasts": 0,
+            "chainHits": 0,
+            "steamCasts": 0,
+            "steamBursts": 142,
+            "steamHits": 196,
+            "consumedFreezes": 0,
+            "actualDamage": 620.056,
+            "playerHits": 2,
+            "playerDamage": 8,
+            "eliteSpawned": true,
+            "eliteDefeated": true,
+            "eliteDamage": 45,
+            "eliteWindups": 0,
+            "eliteImpacts": 0,
+            "maxEnemies": 19,
+            "maxProjectiles": 2,
+            "maxAreas": 0,
+            "maxOrbitBlades": 0,
+            "configChanges": 1,
+            "carrierCasts": {
+              "ice": 0,
+              "fire": 71,
+              "lightning": 0,
+              "wind": 0,
+              "mirror": 0
+            }
+          },
+          "scope": "Normal public constructor/setSpellChain/step only; no manual attack or HP/time/position/target-state override."
+        }
+      ]
+    },
+    {
+      "name": "normal idle can lose and restart clears a completed run while preserving or explicitly resetting its free build",
+      "scope": "normal public API failure/restart",
+      "passed": true,
+      "lossTime": 27.8499999999997,
+      "lossHP": 0,
+      "restarted": {
+        "version": "W.05",
+        "seed": 412,
+        "time": 0,
+        "elapsedVisualTime": 0,
+        "phase": "play",
+        "route": "ice",
+        "choiceOffered": false,
+        "choiceMadeAt": null,
+        "configVersion": 1,
+        "ownedSpells": [
+          "ice",
+          "fire",
+          "lightning",
+          "wind",
+          "mirror"
+        ],
+        "spellChain": [
+          "ice"
+        ],
+        "spell": {
+          "version": "W.05",
+          "key": "ice",
+          "nodes": [
+            "ice"
+          ],
+          "chain": [
+            "ice"
+          ],
+          "carrier": "ice",
+          "name": "\u51b0\u5251",
+          "chainLabel": "\u51b0\u5251",
+          "description": "\u6709\u5251\u683c\u3001\u5203\u810a\u548c\u5251\u5c16\u7684\u5bd2\u51b0\u957f\u5251\uff0c\u81ea\u52a8\u98de\u5411\u654c\u4eba\u3002",
+          "counts": {
+            "ice": 1,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "modifiers": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "effects": {
+            "freeze": 1,
+            "explosion": 0,
+            "chain": 0,
+            "wind": 0,
+            "mirror": 0,
+            "orbitBlades": false,
+            "chainOnHit": false,
+            "explode": false,
+            "copyLevel": 0,
+            "mirrorCarrier": false
+          },
+          "primaryColor": "#45caff",
+          "accentColor": "#f2fcff",
+          "color": "#45caff",
+          "colors": [
+            "#45caff",
+            "#f2fcff"
+          ],
+          "delivery": {
+            "kind": "ice",
+            "shape": "sword"
+          },
+          "visual": {
+            "shape": "sword",
+            "topology": "sword",
+            "colors": [
+              "#45caff",
+              "#f2fcff"
+            ],
+            "fxkey": "ice",
+            "palette": {
+              "ice": "#45caff",
+              "fire": "#ff6c24",
+              "lightning": "#7f43ff",
+              "wind": "#3bd5a5",
+              "mirror": "#f16fb8"
+            }
+          }
+        },
+        "bounds": {
+          "minX": -18,
+          "maxX": 18,
+          "minY": -24,
+          "maxY": 24
+        },
+        "obstacles": [
+          {
+            "id": "west-planter",
+            "x": -2.4,
+            "y": -0.8,
+            "r": 0.48
+          },
+          {
+            "id": "east-planter",
+            "x": 2.4,
+            "y": 1,
+            "r": 0.48
+          },
+          {
+            "id": "rainbow-house-west",
+            "x": -1.65,
+            "y": -6.5,
+            "r": 1.1
+          },
+          {
+            "id": "rainbow-house-middle",
+            "x": 0,
+            "y": -6.5,
+            "r": 1.1
+          },
+          {
+            "id": "rainbow-house-east",
+            "x": 1.65,
+            "y": -6.5,
+            "r": 1.1
+          },
+          {
+            "id": "northern-glasshouse",
+            "x": 12,
+            "y": -16,
+            "r": 1.65
+          },
+          {
+            "id": "rose-glasshouse",
+            "x": -12,
+            "y": 15,
+            "r": 1.65
+          },
+          {
+            "id": "crystal-fountain",
+            "x": 11.5,
+            "y": -3.8,
+            "r": 1.5
+          }
+        ],
+        "rules": {
+          "version": "W.05",
+          "bounds": {
+            "minX": -18,
+            "maxX": 18,
+            "minY": -24,
+            "maxY": 24
+          },
+          "player": {
+            "x": 0,
+            "y": 2.3,
+            "r": 0.25,
+            "speed": 2.4,
+            "hp": 80,
+            "iframe": 0.75
+          },
+          "auto": {
+            "initialCooldown": 0.45,
+            "interval": 0.85,
+            "windup": 0.31,
+            "castDuration": 0.84,
+            "range": 6.8,
+            "reconfigureDelay": 0.35
+          },
+          "carriers": {
+            "ice": {
+              "interval": 0.85,
+              "speed": 12,
+              "damage": 1.8,
+              "r": 0.09,
+              "life": 1.4
+            },
+            "fire": {
+              "interval": 0.95,
+              "speed": 7.5,
+              "damage": 2.2,
+              "r": 0.17,
+              "life": 1.7
+            },
+            "lightning": {
+              "interval": 1.05,
+              "speed": 0,
+              "damage": 2.3,
+              "r": 0.1,
+              "life": 0.4
+            },
+            "wind": {
+              "interval": 1.25,
+              "speed": 1.5,
+              "damage": 0.85,
+              "r": 1.05,
+              "life": 2.5
+            },
+            "mirror": {
+              "interval": 0.85,
+              "speed": 10,
+              "damage": 1,
+              "r": 0.095,
+              "life": 1.6
+            }
+          },
+          "combo": {
+            "windup": 0.31,
+            "castDuration": 0.84,
+            "cooldown": 3.2,
+            "range": 6.8,
+            "chainRange": 1.9,
+            "chainCadence": 0.075
+          },
+          "mobs": {
+            "initialCap": 24,
+            "eliteCap": 23,
+            "contactDamage": 4,
+            "spawnMinDistance": 3.8,
+            "spawnMaxDistance": 6.2,
+            "firstSpawnAt": 1.15,
+            "initialInterval": 0.72,
+            "finalInterval": 0.55
+          },
+          "elite": {
+            "at": 60,
+            "hp": 45,
+            "r": 0.55,
+            "speed": 0.82,
+            "spawnMinDistance": 5,
+            "spawnMaxDistance": 6.2,
+            "windup": 0.9,
+            "radius": 1.05,
+            "damage": 12,
+            "recovery": 1.2,
+            "cooldown": 2.3
+          },
+          "maxStep": 0.016666666666666666,
+          "maxInputDt": 0.25,
+          "maxEvents": 256,
+          "eventRetention": 2.4,
+          "maxProjectiles": 48,
+          "maxAreas": 8,
+          "maxChains": 24,
+          "maxOrbitBlades": 48
+        },
+        "player": {
+          "x": 0,
+          "y": 2.3,
+          "r": 0.25,
+          "speed": 2.4,
+          "hp": 80,
+          "maxHp": 80,
+          "dirX": 0,
+          "dirY": 1,
+          "moving": false,
+          "invulnT": 0,
+          "hurtT": 0,
+          "autoWindupT": 0,
+          "lastShotAt": -1,
+          "lastComboAt": -1
+        },
+        "enemies": [
+          {
+            "id": 1,
+            "type": "mote",
+            "elite": false,
+            "x": 4.908665732748198,
+            "y": 3.0607212535504744,
+            "r": 0.22,
+            "hp": 4,
+            "maxHp": 4,
+            "speed": 0.76,
+            "damage": 4,
+            "frozenT": 0,
+            "hurtT": 0,
+            "dead": false,
+            "mode": "chase",
+            "attackT": 0,
+            "phaseDuration": 0,
+            "warnX": 4.908665732748198,
+            "warnY": 3.0607212535504744,
+            "attackRadius": 0,
+            "spawnT": 0.32,
+            "dirX": 0,
+            "dirY": 1,
+            "scale": 1
+          },
+          {
+            "id": 2,
+            "type": "sprout",
+            "elite": false,
+            "x": -4.5481575124875455,
+            "y": 1.9774652068361283,
+            "r": 0.24,
+            "hp": 5,
+            "maxHp": 5,
+            "speed": 0.65,
+            "damage": 4,
+            "frozenT": 0,
+            "hurtT": 0,
+            "dead": false,
+            "mode": "chase",
+            "attackT": 0,
+            "phaseDuration": 0,
+            "warnX": -4.5481575124875455,
+            "warnY": 1.9774652068361283,
+            "attackRadius": 0,
+            "spawnT": 0.32,
+            "dirX": 0,
+            "dirY": 1,
+            "scale": 1
+          },
+          {
+            "id": 3,
+            "type": "mote",
+            "elite": false,
+            "x": -3.9049649891105815,
+            "y": -0.037892777465884375,
+            "r": 0.22,
+            "hp": 4,
+            "maxHp": 4,
+            "speed": 0.76,
+            "damage": 4,
+            "frozenT": 0,
+            "hurtT": 0,
+            "dead": false,
+            "mode": "chase",
+            "attackT": 0,
+            "phaseDuration": 0,
+            "warnX": -3.9049649891105815,
+            "warnY": -0.037892777465884375,
+            "attackRadius": 0,
+            "spawnT": 0.32,
+            "dirX": 0,
+            "dirY": 1,
+            "scale": 1
+          }
+        ],
+        "projectiles": [],
+        "areas": [],
+        "events": [
+          {
+            "id": 1,
+            "type": "enemySpawn",
+            "time": 0,
+            "age": 0,
+            "duration": 0.32,
+            "ttl": 0.32,
+            "enemyId": 1,
+            "enemyType": "mote",
+            "x": 4.908665732748198,
+            "y": 3.0607212535504744,
+            "r": 0.22,
+            "elite": false,
+            "entry": "growth",
+            "spawnDistance": 4.967262435331942
+          },
+          {
+            "id": 2,
+            "type": "enemySpawn",
+            "time": 0,
+            "age": 0,
+            "duration": 0.32,
+            "ttl": 0.32,
+            "enemyId": 2,
+            "enemyType": "sprout",
+            "x": -4.5481575124875455,
+            "y": 1.9774652068361283,
+            "r": 0.24,
+            "elite": false,
+            "entry": "growth",
+            "spawnDistance": 4.559579525701703
+          },
+          {
+            "id": 3,
+            "type": "enemySpawn",
+            "time": 0,
+            "age": 0,
+            "duration": 0.32,
+            "ttl": 0.32,
+            "enemyId": 3,
+            "enemyType": "mote",
+            "x": -3.9049649891105815,
+            "y": -0.037892777465884375,
+            "r": 0.22,
+            "elite": false,
+            "entry": "growth",
+            "spawnDistance": 4.551317853666842
+          }
+        ],
+        "combo": {
+          "cooldown": 0,
+          "windup": 0,
+          "casting": 0,
+          "canCast": true,
+          "targetId": 3,
+          "targetX": -3.9049649891105815,
+          "targetY": -0.037892777465884375,
+          "route": "ice",
+          "reason": ""
+        },
+        "lastRejectReason": "",
+        "stats": {
+          "kills": 0,
+          "casts": 0,
+          "spellShots": 0,
+          "spellHits": 0,
+          "areaPulses": 0,
+          "fireBursts": 0,
+          "fireHits": 0,
+          "frostShots": 0,
+          "frostHits": 0,
+          "freezes": 0,
+          "comboCasts": 0,
+          "comboFizzes": 0,
+          "comboReleases": 0,
+          "chainCasts": 0,
+          "chainHits": 0,
+          "steamCasts": 0,
+          "steamBursts": 0,
+          "steamHits": 0,
+          "consumedFreezes": 0,
+          "actualDamage": 0,
+          "playerHits": 0,
+          "playerDamage": 0,
+          "eliteSpawned": false,
+          "eliteDefeated": false,
+          "eliteDamage": 0,
+          "eliteWindups": 0,
+          "eliteImpacts": 0,
+          "maxEnemies": 3,
+          "maxProjectiles": 0,
+          "maxAreas": 0,
+          "maxOrbitBlades": 0,
+          "configChanges": 0,
+          "carrierCasts": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          }
+        },
+        "elite": {
+          "spawned": false,
+          "id": null,
+          "defeated": false,
+          "spawnedAt": null,
+          "defeatedAt": null
+        },
+        "result": null
+      }
+    }
+  ],
+  "normalRuns": [
+    {
+      "chain": [
+        "lightning"
+      ],
+      "seed": 1462777249,
+      "time": 80.78333333333003,
+      "phase": "won",
+      "hp": 68,
+      "frames": 4847,
+      "stats": {
+        "kills": 51,
+        "casts": 76,
+        "spellShots": 0,
+        "spellHits": 0,
+        "areaPulses": 0,
+        "fireBursts": 0,
+        "fireHits": 0,
+        "frostShots": 0,
+        "frostHits": 0,
+        "freezes": 0,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 76,
+        "chainHits": 160,
+        "steamCasts": 0,
+        "steamBursts": 0,
+        "steamHits": 0,
+        "consumedFreezes": 0,
+        "actualDamage": 300,
+        "playerHits": 3,
+        "playerDamage": 12,
+        "eliteSpawned": true,
+        "eliteDefeated": true,
+        "eliteDamage": 45,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 24,
+        "maxProjectiles": 0,
+        "maxAreas": 0,
+        "maxOrbitBlades": 0,
+        "configChanges": 1,
+        "carrierCasts": {
+          "ice": 0,
+          "fire": 0,
+          "lightning": 76,
+          "wind": 0,
+          "mirror": 0
+        }
+      },
+      "log": [
+        {
+          "time": 0.016666666666666666,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 0
+        },
+        {
+          "time": 1.0000000000000013,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 2.3
+        },
+        {
+          "time": 2.0166666666666644,
+          "hp": 80,
+          "enemies": 4,
+          "eliteHP": null,
+          "damage": 4
+        },
+        {
+          "time": 3.016666666666661,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 6.3
+        },
+        {
+          "time": 4.016666666666658,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 8
+        },
+        {
+          "time": 5.016666666666654,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 8
+        },
+        {
+          "time": 6.016666666666651,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 10.3
+        },
+        {
+          "time": 7.016666666666647,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 14.9
+        },
+        {
+          "time": 8.016666666666644,
+          "hp": 80,
+          "enemies": 11,
+          "eliteHP": null,
+          "damage": 17.2
+        },
+        {
+          "time": 9.000000000000027,
+          "hp": 80,
+          "enemies": 13,
+          "eliteHP": null,
+          "damage": 21.8
+        },
+        {
+          "time": 10.000000000000076,
+          "hp": 80,
+          "enemies": 14,
+          "eliteHP": null,
+          "damage": 28.7
+        },
+        {
+          "time": 11.000000000000126,
+          "hp": 80,
+          "enemies": 15,
+          "eliteHP": null,
+          "damage": 31.4
+        },
+        {
+          "time": 12.000000000000176,
+          "hp": 80,
+          "enemies": 14,
+          "eliteHP": null,
+          "damage": 37.1
+        },
+        {
+          "time": 13.000000000000226,
+          "hp": 80,
+          "enemies": 14,
+          "eliteHP": null,
+          "damage": 40.2
+        },
+        {
+          "time": 14.000000000000275,
+          "hp": 76,
+          "enemies": 14,
+          "eliteHP": null,
+          "damage": 45.2
+        },
+        {
+          "time": 15.000000000000325,
+          "hp": 72,
+          "enemies": 14,
+          "eliteHP": null,
+          "damage": 49.6
+        },
+        {
+          "time": 16.000000000000373,
+          "hp": 72,
+          "enemies": 14,
+          "eliteHP": null,
+          "damage": 54.6
+        },
+        {
+          "time": 17.000000000000316,
+          "hp": 72,
+          "enemies": 15,
+          "eliteHP": null,
+          "damage": 60.9
+        },
+        {
+          "time": 18.00000000000026,
+          "hp": 72,
+          "enemies": 16,
+          "eliteHP": null,
+          "damage": 63.2
+        },
+        {
+          "time": 19.000000000000203,
+          "hp": 72,
+          "enemies": 18,
+          "eliteHP": null,
+          "damage": 65.5
+        },
+        {
+          "time": 20.000000000000146,
+          "hp": 72,
+          "enemies": 18,
+          "eliteHP": null,
+          "damage": 67.2
+        },
+        {
+          "time": 21.00000000000009,
+          "hp": 72,
+          "enemies": 19,
+          "eliteHP": null,
+          "damage": 71.2
+        },
+        {
+          "time": 22.000000000000032,
+          "hp": 72,
+          "enemies": 19,
+          "eliteHP": null,
+          "damage": 76.2
+        },
+        {
+          "time": 23.01666666666664,
+          "hp": 72,
+          "enemies": 21,
+          "eliteHP": null,
+          "damage": 83.1
+        },
+        {
+          "time": 24.016666666666584,
+          "hp": 72,
+          "enemies": 22,
+          "eliteHP": null,
+          "damage": 85.4
+        },
+        {
+          "time": 25.016666666666527,
+          "hp": 72,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 87.1
+        },
+        {
+          "time": 26.01666666666647,
+          "hp": 72,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 89.4
+        },
+        {
+          "time": 27.016666666666413,
+          "hp": 72,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 95.7
+        },
+        {
+          "time": 28.016666666666357,
+          "hp": 72,
+          "enemies": 22,
+          "eliteHP": null,
+          "damage": 100.1
+        },
+        {
+          "time": 29.0166666666663,
+          "hp": 72,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 104.7
+        },
+        {
+          "time": 30.016666666666243,
+          "hp": 68,
+          "enemies": 22,
+          "eliteHP": null,
+          "damage": 111
+        },
+        {
+          "time": 31.016666666666186,
+          "hp": 68,
+          "enemies": 22,
+          "eliteHP": null,
+          "damage": 115.4
+        },
+        {
+          "time": 32.01666666666613,
+          "hp": 68,
+          "enemies": 22,
+          "eliteHP": null,
+          "damage": 120.4
+        },
+        {
+          "time": 33.016666666666076,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 122.7
+        },
+        {
+          "time": 34.01666666666602,
+          "hp": 68,
+          "enemies": 20,
+          "eliteHP": null,
+          "damage": 126.5
+        },
+        {
+          "time": 35.01666666666596,
+          "hp": 68,
+          "enemies": 21,
+          "eliteHP": null,
+          "damage": 130.5
+        },
+        {
+          "time": 36.016666666665905,
+          "hp": 68,
+          "enemies": 21,
+          "eliteHP": null,
+          "damage": 133.2
+        },
+        {
+          "time": 37.01666666666585,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 137.8
+        },
+        {
+          "time": 38.01666666666579,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 143.5
+        },
+        {
+          "time": 39.016666666665735,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 150.4
+        },
+        {
+          "time": 40.01666666666568,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 152.7
+        },
+        {
+          "time": 41.01666666666562,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 155
+        },
+        {
+          "time": 42.016666666665564,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 155.4
+        },
+        {
+          "time": 43.01666666666551,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 157.7
+        },
+        {
+          "time": 44.01666666666545,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 160
+        },
+        {
+          "time": 45.016666666665394,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 160.4
+        },
+        {
+          "time": 46.01666666666534,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 167.3
+        },
+        {
+          "time": 47.01666666666528,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 169.6
+        },
+        {
+          "time": 48.01666666666522,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 171.9
+        },
+        {
+          "time": 49.01666666666517,
+          "hp": 68,
+          "enemies": 22,
+          "eliteHP": null,
+          "damage": 173.3
+        },
+        {
+          "time": 50.01666666666511,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 175.6
+        },
+        {
+          "time": 51.01666666666505,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 177.9
+        },
+        {
+          "time": 52.016666666664996,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 180.2
+        },
+        {
+          "time": 53.01666666666494,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 180.2
+        },
+        {
+          "time": 54.01666666666488,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 181.6
+        },
+        {
+          "time": 55.016666666664825,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 182
+        },
+        {
+          "time": 56.01666666666477,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 188.9
+        },
+        {
+          "time": 57.01666666666471,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 195.8
+        },
+        {
+          "time": 58.016666666664655,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 200.8
+        },
+        {
+          "time": 59.0166666666646,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 207.7
+        },
+        {
+          "time": 60.01666666666454,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 45,
+          "damage": 214.6
+        },
+        {
+          "time": 61.016666666664484,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 42.7,
+          "damage": 216.9
+        },
+        {
+          "time": 62.01666666666443,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 40.4,
+          "damage": 219.2
+        },
+        {
+          "time": 63.01666666666437,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 38.1,
+          "damage": 221.5
+        },
+        {
+          "time": 64.01666666666432,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 35.8,
+          "damage": 223.8
+        },
+        {
+          "time": 65.01666666666426,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 33.5,
+          "damage": 226.1
+        },
+        {
+          "time": 66.01666666666421,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": 31.2,
+          "damage": 231.1
+        },
+        {
+          "time": 67.01666666666415,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 28.9,
+          "damage": 235.7
+        },
+        {
+          "time": 68.0166666666641,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 26.6,
+          "damage": 240.3
+        },
+        {
+          "time": 69.01666666666404,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 26.6,
+          "damage": 241.1
+        },
+        {
+          "time": 70.01666666666398,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 24.3,
+          "damage": 247.4
+        },
+        {
+          "time": 71.01666666666392,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 22,
+          "damage": 252.4
+        },
+        {
+          "time": 72.01666666666387,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 19.7,
+          "damage": 257.4
+        },
+        {
+          "time": 73.01666666666381,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 17.4,
+          "damage": 262.4
+        },
+        {
+          "time": 74.01666666666375,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 15.1,
+          "damage": 267.4
+        },
+        {
+          "time": 75.0166666666637,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 12.8,
+          "damage": 274.3
+        },
+        {
+          "time": 76.01666666666364,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": 10.5,
+          "damage": 279.3
+        },
+        {
+          "time": 77.01666666666358,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": 8.2,
+          "damage": 285.6
+        },
+        {
+          "time": 78.01666666666353,
+          "hp": 68,
+          "enemies": 24,
+          "eliteHP": 5.9,
+          "damage": 292.5
+        },
+        {
+          "time": 79.01666666666347,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": 3.6,
+          "damage": 295.6
+        },
+        {
+          "time": 80.01666666666341,
+          "hp": 68,
+          "enemies": 23,
+          "eliteHP": 1.3,
+          "damage": 298.7
+        }
+      ],
+      "scope": "Normal public constructor/setSpellChain/step only; no manual attack or HP/time/position/target-state override."
+    },
+    {
+      "chain": [
+        "ice",
+        "wind",
+        "lightning"
+      ],
+      "seed": 1462777249,
+      "time": 67.2833333333308,
+      "phase": "won",
+      "hp": 80,
+      "frames": 4037,
+      "stats": {
+        "kills": 99,
+        "casts": 71,
+        "spellShots": 0,
+        "spellHits": 380,
+        "areaPulses": 373,
+        "fireBursts": 0,
+        "fireHits": 0,
+        "frostShots": 0,
+        "frostHits": 380,
+        "freezes": 119,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 138,
+        "chainHits": 220,
+        "steamCasts": 0,
+        "steamBursts": 0,
+        "steamHits": 0,
+        "consumedFreezes": 0,
+        "actualDamage": 545.92,
+        "playerHits": 0,
+        "playerDamage": 0,
+        "eliteSpawned": true,
+        "eliteDefeated": true,
+        "eliteDamage": 45,
+        "eliteWindups": 2,
+        "eliteImpacts": 2,
+        "maxEnemies": 20,
+        "maxProjectiles": 0,
+        "maxAreas": 3,
+        "maxOrbitBlades": 15,
+        "configChanges": 1,
+        "carrierCasts": {
+          "ice": 71,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 0
+        }
+      },
+      "log": [
+        {
+          "time": 0.016666666666666666,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 0
+        },
+        {
+          "time": 1.0000000000000013,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 0
+        },
+        {
+          "time": 2.0166666666666644,
+          "hp": 80,
+          "enemies": 4,
+          "eliteHP": null,
+          "damage": 4
+        },
+        {
+          "time": 3.016666666666661,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 7.24
+        },
+        {
+          "time": 4.016666666666658,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 8
+        },
+        {
+          "time": 5.016666666666654,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 12
+        },
+        {
+          "time": 6.016666666666651,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 17.36
+        },
+        {
+          "time": 7.016666666666647,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 28.24
+        },
+        {
+          "time": 8.016666666666644,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 30
+        },
+        {
+          "time": 9.000000000000027,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 35
+        },
+        {
+          "time": 10.000000000000076,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 39.32
+        },
+        {
+          "time": 11.000000000000126,
+          "hp": 80,
+          "enemies": 11,
+          "eliteHP": null,
+          "damage": 45.36
+        },
+        {
+          "time": 12.000000000000176,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 52
+        },
+        {
+          "time": 13.000000000000226,
+          "hp": 80,
+          "enemies": 11,
+          "eliteHP": null,
+          "damage": 59.48
+        },
+        {
+          "time": 14.000000000000275,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 72.08
+        },
+        {
+          "time": 15.000000000000325,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 81.88
+        },
+        {
+          "time": 16.000000000000373,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 83.2
+        },
+        {
+          "time": 17.000000000000316,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 90.84
+        },
+        {
+          "time": 18.00000000000026,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 95
+        },
+        {
+          "time": 19.000000000000203,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 100
+        },
+        {
+          "time": 20.000000000000146,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 105.64
+        },
+        {
+          "time": 21.00000000000009,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 110
+        },
+        {
+          "time": 22.000000000000032,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 119.8
+        },
+        {
+          "time": 23.01666666666664,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 126.48
+        },
+        {
+          "time": 24.016666666666584,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 132
+        },
+        {
+          "time": 25.016666666666527,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 139.2
+        },
+        {
+          "time": 26.01666666666647,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 149.32
+        },
+        {
+          "time": 27.016666666666413,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 159.6
+        },
+        {
+          "time": 28.016666666666357,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 164.16
+        },
+        {
+          "time": 29.0166666666663,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 178.68
+        },
+        {
+          "time": 30.016666666666243,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 187
+        },
+        {
+          "time": 31.016666666666186,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 195
+        },
+        {
+          "time": 32.01666666666613,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 203.28
+        },
+        {
+          "time": 33.016666666666076,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 207
+        },
+        {
+          "time": 34.01666666666602,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 211
+        },
+        {
+          "time": 35.01666666666596,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 215.32
+        },
+        {
+          "time": 36.016666666665905,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 227.16
+        },
+        {
+          "time": 37.01666666666585,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 242.84
+        },
+        {
+          "time": 38.01666666666579,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 247.8
+        },
+        {
+          "time": 39.016666666665735,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 252.8
+        },
+        {
+          "time": 40.01666666666568,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 264.84
+        },
+        {
+          "time": 41.01666666666562,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 273.64
+        },
+        {
+          "time": 42.016666666665564,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 280.16
+        },
+        {
+          "time": 43.01666666666551,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 283
+        },
+        {
+          "time": 44.01666666666545,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 292.84
+        },
+        {
+          "time": 45.016666666665394,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 302.2
+        },
+        {
+          "time": 46.01666666666534,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 310.68
+        },
+        {
+          "time": 47.01666666666528,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 321.36
+        },
+        {
+          "time": 48.01666666666522,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 334
+        },
+        {
+          "time": 49.01666666666517,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 338.84
+        },
+        {
+          "time": 50.01666666666511,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 345.96
+        },
+        {
+          "time": 51.01666666666505,
+          "hp": 80,
+          "enemies": 11,
+          "eliteHP": null,
+          "damage": 351.96
+        },
+        {
+          "time": 52.016666666664996,
+          "hp": 80,
+          "enemies": 12,
+          "eliteHP": null,
+          "damage": 359.56
+        },
+        {
+          "time": 53.01666666666494,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 379.52
+        },
+        {
+          "time": 54.01666666666488,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 385.76
+        },
+        {
+          "time": 55.016666666664825,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 396.68
+        },
+        {
+          "time": 56.01666666666477,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 401.6
+        },
+        {
+          "time": 57.01666666666471,
+          "hp": 80,
+          "enemies": 12,
+          "eliteHP": null,
+          "damage": 407
+        },
+        {
+          "time": 58.016666666664655,
+          "hp": 80,
+          "enemies": 13,
+          "eliteHP": null,
+          "damage": 417.8
+        },
+        {
+          "time": 59.0166666666646,
+          "hp": 80,
+          "enemies": 12,
+          "eliteHP": null,
+          "damage": 437.52
+        },
+        {
+          "time": 60.01666666666454,
+          "hp": 80,
+          "enemies": 12,
+          "eliteHP": 45,
+          "damage": 447.16
+        },
+        {
+          "time": 61.016666666664484,
+          "hp": 80,
+          "enemies": 13,
+          "eliteHP": 45,
+          "damage": 449.4
+        },
+        {
+          "time": 62.01666666666443,
+          "hp": 80,
+          "enemies": 15,
+          "eliteHP": 38.52,
+          "damage": 455.88
+        },
+        {
+          "time": 63.01666666666437,
+          "hp": 80,
+          "enemies": 17,
+          "eliteHP": 32.04,
+          "damage": 465.56
+        },
+        {
+          "time": 64.01666666666432,
+          "hp": 80,
+          "enemies": 17,
+          "eliteHP": 24.48,
+          "damage": 478.52
+        },
+        {
+          "time": 65.01666666666426,
+          "hp": 80,
+          "enemies": 18,
+          "eliteHP": 16.92,
+          "damage": 486.08
+        },
+        {
+          "time": 66.01666666666421,
+          "hp": 80,
+          "enemies": 19,
+          "eliteHP": 9.36,
+          "damage": 499.16
+        },
+        {
+          "time": 67.01666666666415,
+          "hp": 80,
+          "enemies": 16,
+          "eliteHP": 0.72,
+          "damage": 540.88
+        }
+      ],
+      "scope": "Normal public constructor/setSpellChain/step only; no manual attack or HP/time/position/target-state override."
+    },
+    {
+      "chain": [
+        "fire",
+        "mirror",
+        "fire"
+      ],
+      "seed": 1462777249,
+      "time": 74.46666666666373,
+      "phase": "won",
+      "hp": 72,
+      "frames": 4468,
+      "stats": {
+        "kills": 114,
+        "casts": 71,
+        "spellShots": 142,
+        "spellHits": 139,
+        "areaPulses": 0,
+        "fireBursts": 142,
+        "fireHits": 196,
+        "frostShots": 0,
+        "frostHits": 0,
+        "freezes": 0,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 0,
+        "chainHits": 0,
+        "steamCasts": 0,
+        "steamBursts": 142,
+        "steamHits": 196,
+        "consumedFreezes": 0,
+        "actualDamage": 620.056,
+        "playerHits": 2,
+        "playerDamage": 8,
+        "eliteSpawned": true,
+        "eliteDefeated": true,
+        "eliteDamage": 45,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 19,
+        "maxProjectiles": 2,
+        "maxAreas": 0,
+        "maxOrbitBlades": 0,
+        "configChanges": 1,
+        "carrierCasts": {
+          "ice": 0,
+          "fire": 71,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 0
+        }
+      },
+      "log": [
+        {
+          "time": 0.016666666666666666,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 0
+        },
+        {
+          "time": 1.0000000000000013,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 0
+        },
+        {
+          "time": 2.0166666666666644,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 8
+        },
+        {
+          "time": 3.016666666666661,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 15.014
+        },
+        {
+          "time": 4.016666666666658,
+          "hp": 80,
+          "enemies": 4,
+          "eliteHP": null,
+          "damage": 21.028
+        },
+        {
+          "time": 5.016666666666654,
+          "hp": 80,
+          "enemies": 4,
+          "eliteHP": null,
+          "damage": 26.214
+        },
+        {
+          "time": 6.016666666666651,
+          "hp": 80,
+          "enemies": 4,
+          "eliteHP": null,
+          "damage": 34.428
+        },
+        {
+          "time": 7.016666666666647,
+          "hp": 80,
+          "enemies": 4,
+          "eliteHP": null,
+          "damage": 38.014
+        },
+        {
+          "time": 8.016666666666644,
+          "hp": 80,
+          "enemies": 4,
+          "eliteHP": null,
+          "damage": 45.214
+        },
+        {
+          "time": 9.000000000000027,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 49.214
+        },
+        {
+          "time": 10.000000000000076,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 57.642
+        },
+        {
+          "time": 11.000000000000126,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 59.214
+        },
+        {
+          "time": 12.000000000000176,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 67.214
+        },
+        {
+          "time": 13.000000000000226,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 74.014
+        },
+        {
+          "time": 14.000000000000275,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 82.228
+        },
+        {
+          "time": 15.000000000000325,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 89.028
+        },
+        {
+          "time": 16.000000000000373,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 94.214
+        },
+        {
+          "time": 17.000000000000316,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 98.428
+        },
+        {
+          "time": 18.00000000000026,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 107.428
+        },
+        {
+          "time": 19.000000000000203,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 108.214
+        },
+        {
+          "time": 20.000000000000146,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 112.214
+        },
+        {
+          "time": 21.00000000000009,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 120.642
+        },
+        {
+          "time": 22.000000000000032,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 125.642
+        },
+        {
+          "time": 23.01666666666664,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 127.214
+        },
+        {
+          "time": 24.016666666666584,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 137.228
+        },
+        {
+          "time": 25.016666666666527,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 140
+        },
+        {
+          "time": 26.01666666666647,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 154.042
+        },
+        {
+          "time": 27.016666666666413,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 159.014
+        },
+        {
+          "time": 28.016666666666357,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 167.228
+        },
+        {
+          "time": 29.0166666666663,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 177.456
+        },
+        {
+          "time": 30.016666666666243,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 184.228
+        },
+        {
+          "time": 31.016666666666186,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 192
+        },
+        {
+          "time": 32.01666666666613,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 202.014
+        },
+        {
+          "time": 33.016666666666076,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 214.256
+        },
+        {
+          "time": 34.01666666666602,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 221.014
+        },
+        {
+          "time": 35.01666666666596,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 232.242
+        },
+        {
+          "time": 36.016666666665905,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 243.014
+        },
+        {
+          "time": 37.01666666666585,
+          "hp": 80,
+          "enemies": 4,
+          "eliteHP": null,
+          "damage": 251.228
+        },
+        {
+          "time": 38.01666666666579,
+          "hp": 80,
+          "enemies": 4,
+          "eliteHP": null,
+          "damage": 255
+        },
+        {
+          "time": 39.016666666665735,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 263.428
+        },
+        {
+          "time": 40.01666666666568,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 273.87
+        },
+        {
+          "time": 41.01666666666562,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 278.456
+        },
+        {
+          "time": 42.016666666665564,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 282.67
+        },
+        {
+          "time": 43.01666666666551,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 283.642
+        },
+        {
+          "time": 44.01666666666545,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 289.228
+        },
+        {
+          "time": 45.016666666665394,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 297.428
+        },
+        {
+          "time": 46.01666666666534,
+          "hp": 80,
+          "enemies": 11,
+          "eliteHP": null,
+          "damage": 304.442
+        },
+        {
+          "time": 47.01666666666528,
+          "hp": 80,
+          "enemies": 11,
+          "eliteHP": null,
+          "damage": 312.042
+        },
+        {
+          "time": 48.01666666666522,
+          "hp": 80,
+          "enemies": 12,
+          "eliteHP": null,
+          "damage": 324.27
+        },
+        {
+          "time": 49.01666666666517,
+          "hp": 80,
+          "enemies": 11,
+          "eliteHP": null,
+          "damage": 331.056
+        },
+        {
+          "time": 50.01666666666511,
+          "hp": 80,
+          "enemies": 11,
+          "eliteHP": null,
+          "damage": 337.028
+        },
+        {
+          "time": 51.01666666666505,
+          "hp": 80,
+          "enemies": 12,
+          "eliteHP": null,
+          "damage": 352.284
+        },
+        {
+          "time": 52.016666666664996,
+          "hp": 80,
+          "enemies": 12,
+          "eliteHP": null,
+          "damage": 361.084
+        },
+        {
+          "time": 53.01666666666494,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 370
+        },
+        {
+          "time": 54.01666666666488,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 385.028
+        },
+        {
+          "time": 55.016666666664825,
+          "hp": 80,
+          "enemies": 11,
+          "eliteHP": null,
+          "damage": 393.456
+        },
+        {
+          "time": 56.01666666666477,
+          "hp": 80,
+          "enemies": 11,
+          "eliteHP": null,
+          "damage": 397.214
+        },
+        {
+          "time": 57.01666666666471,
+          "hp": 80,
+          "enemies": 13,
+          "eliteHP": null,
+          "damage": 407.656
+        },
+        {
+          "time": 58.016666666664655,
+          "hp": 76,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 426.042
+        },
+        {
+          "time": 59.0166666666646,
+          "hp": 76,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 438.228
+        },
+        {
+          "time": 60.01666666666454,
+          "hp": 76,
+          "enemies": 11,
+          "eliteHP": 45,
+          "damage": 446.242
+        },
+        {
+          "time": 61.016666666664484,
+          "hp": 72,
+          "enemies": 12,
+          "eliteHP": 40.786,
+          "damage": 458.47
+        },
+        {
+          "time": 62.01666666666443,
+          "hp": 72,
+          "enemies": 12,
+          "eliteHP": 36.572,
+          "damage": 471.67
+        },
+        {
+          "time": 63.01666666666437,
+          "hp": 72,
+          "enemies": 12,
+          "eliteHP": 32.358,
+          "damage": 480.656
+        },
+        {
+          "time": 64.01666666666432,
+          "hp": 72,
+          "enemies": 14,
+          "eliteHP": 32.358,
+          "damage": 480.656
+        },
+        {
+          "time": 65.01666666666426,
+          "hp": 72,
+          "enemies": 15,
+          "eliteHP": 28.144,
+          "damage": 495.312
+        },
+        {
+          "time": 66.01666666666421,
+          "hp": 72,
+          "enemies": 16,
+          "eliteHP": 23.93,
+          "damage": 505.34
+        },
+        {
+          "time": 67.01666666666415,
+          "hp": 72,
+          "enemies": 17,
+          "eliteHP": 19.716,
+          "damage": 515.554
+        },
+        {
+          "time": 68.0166666666641,
+          "hp": 72,
+          "enemies": 18,
+          "eliteHP": 15.502,
+          "damage": 525.768
+        },
+        {
+          "time": 69.01666666666404,
+          "hp": 72,
+          "enemies": 18,
+          "eliteHP": 15.502,
+          "damage": 533.74
+        },
+        {
+          "time": 70.01666666666398,
+          "hp": 72,
+          "enemies": 18,
+          "eliteHP": 11.474,
+          "damage": 551.782
+        },
+        {
+          "time": 71.01666666666392,
+          "hp": 72,
+          "enemies": 18,
+          "eliteHP": 9.46,
+          "damage": 563.01
+        },
+        {
+          "time": 72.01666666666387,
+          "hp": 72,
+          "enemies": 16,
+          "eliteHP": 9.46,
+          "damage": 586.838
+        },
+        {
+          "time": 73.01666666666381,
+          "hp": 72,
+          "enemies": 15,
+          "eliteHP": 5.246,
+          "damage": 597.982
+        },
+        {
+          "time": 74.01666666666375,
+          "hp": 72,
+          "enemies": 16,
+          "eliteHP": 1.032,
+          "damage": 611.224
+        }
+      ],
+      "scope": "Normal public constructor/setSpellChain/step only; no manual attack or HP/time/position/target-state override."
+    },
+    {
+      "chain": [
+        "ice"
+      ],
+      "seed": 412,
+      "time": 27.8499999999997,
+      "phase": "lost",
+      "hp": 0,
+      "frames": 1671,
+      "stats": {
+        "kills": 20,
+        "casts": 32,
+        "spellShots": 64,
+        "spellHits": 64,
+        "areaPulses": 0,
+        "fireBursts": 0,
+        "fireHits": 0,
+        "frostShots": 64,
+        "frostHits": 64,
+        "freezes": 30,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 0,
+        "chainHits": 0,
+        "steamCasts": 0,
+        "steamBursts": 0,
+        "steamHits": 0,
+        "consumedFreezes": 0,
+        "actualDamage": 100.2,
+        "playerHits": 20,
+        "playerDamage": 80,
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "eliteDamage": 0,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 23,
+        "maxProjectiles": 2,
+        "maxAreas": 0,
+        "maxOrbitBlades": 0,
+        "configChanges": 2,
+        "carrierCasts": {
+          "ice": 32,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 0
+        }
+      },
+      "log": [
+        {
+          "time": 0.016666666666666666,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 0
+        },
+        {
+          "time": 1.0000000000000013,
+          "hp": 80,
+          "enemies": 3,
+          "eliteHP": null,
+          "damage": 0
+        },
+        {
+          "time": 2.0166666666666644,
+          "hp": 80,
+          "enemies": 5,
+          "eliteHP": null,
+          "damage": 7.2
+        },
+        {
+          "time": 3.016666666666661,
+          "hp": 80,
+          "enemies": 6,
+          "eliteHP": null,
+          "damage": 10.8
+        },
+        {
+          "time": 4.016666666666658,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 14
+        },
+        {
+          "time": 5.016666666666654,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 16.2
+        },
+        {
+          "time": 6.016666666666651,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 18.4
+        },
+        {
+          "time": 7.016666666666647,
+          "hp": 80,
+          "enemies": 8,
+          "eliteHP": null,
+          "damage": 24.2
+        },
+        {
+          "time": 8.016666666666644,
+          "hp": 80,
+          "enemies": 7,
+          "eliteHP": null,
+          "damage": 26
+        },
+        {
+          "time": 9.000000000000027,
+          "hp": 80,
+          "enemies": 9,
+          "eliteHP": null,
+          "damage": 29.6
+        },
+        {
+          "time": 10.000000000000076,
+          "hp": 80,
+          "enemies": 10,
+          "eliteHP": null,
+          "damage": 33.2
+        },
+        {
+          "time": 11.000000000000126,
+          "hp": 80,
+          "enemies": 12,
+          "eliteHP": null,
+          "damage": 36.8
+        },
+        {
+          "time": 12.000000000000176,
+          "hp": 80,
+          "enemies": 13,
+          "eliteHP": null,
+          "damage": 40.4
+        },
+        {
+          "time": 13.000000000000226,
+          "hp": 80,
+          "enemies": 12,
+          "eliteHP": null,
+          "damage": 45.4
+        },
+        {
+          "time": 14.000000000000275,
+          "hp": 76,
+          "enemies": 12,
+          "eliteHP": null,
+          "damage": 48.6
+        },
+        {
+          "time": 15.000000000000325,
+          "hp": 72,
+          "enemies": 14,
+          "eliteHP": null,
+          "damage": 52.2
+        },
+        {
+          "time": 16.000000000000373,
+          "hp": 64,
+          "enemies": 14,
+          "eliteHP": null,
+          "damage": 54.4
+        },
+        {
+          "time": 17.000000000000316,
+          "hp": 60,
+          "enemies": 16,
+          "eliteHP": null,
+          "damage": 58
+        },
+        {
+          "time": 18.00000000000026,
+          "hp": 56,
+          "enemies": 16,
+          "eliteHP": null,
+          "damage": 61.2
+        },
+        {
+          "time": 19.000000000000203,
+          "hp": 48,
+          "enemies": 16,
+          "eliteHP": null,
+          "damage": 66.6
+        },
+        {
+          "time": 20.000000000000146,
+          "hp": 44,
+          "enemies": 16,
+          "eliteHP": null,
+          "damage": 69.8
+        },
+        {
+          "time": 21.00000000000009,
+          "hp": 40,
+          "enemies": 18,
+          "eliteHP": null,
+          "damage": 73.4
+        },
+        {
+          "time": 22.000000000000032,
+          "hp": 32,
+          "enemies": 18,
+          "eliteHP": null,
+          "damage": 76.6
+        },
+        {
+          "time": 23.01666666666664,
+          "hp": 28,
+          "enemies": 19,
+          "eliteHP": null,
+          "damage": 79.8
+        },
+        {
+          "time": 24.016666666666584,
+          "hp": 24,
+          "enemies": 19,
+          "eliteHP": null,
+          "damage": 83
+        },
+        {
+          "time": 25.016666666666527,
+          "hp": 16,
+          "enemies": 21,
+          "eliteHP": null,
+          "damage": 86.6
+        },
+        {
+          "time": 26.01666666666647,
+          "hp": 12,
+          "enemies": 22,
+          "eliteHP": null,
+          "damage": 93.4
+        },
+        {
+          "time": 27.016666666666413,
+          "hp": 8,
+          "enemies": 23,
+          "eliteHP": null,
+          "damage": 97
+        }
+      ],
+      "scope": "Normal public constructor/setSpellChain/step only; no manual attack or HP/time/position/target-state override."
+    }
+  ],
+  "physicalIPhone": false,
+  "sourceUnchanged": true,
+  "passed": true,
+  "verificationPasses": [
+    {
+      "file": "contracts-first-pass.json",
+      "note": "Initial full run: ten groups passed; area-secondary chain-positive fixture omitted a close neighbour and was corrected. Not a runtime defect."
+    },
+    {
+      "file": "contracts-retest.json",
+      "note": "Only the failed area boundary/secondary-budget group was rerun after adding a surviving neighbour inside real 1.9m hop range. Other original passed checks and complete normal runs were preserved."
+    }
+  ]
+}

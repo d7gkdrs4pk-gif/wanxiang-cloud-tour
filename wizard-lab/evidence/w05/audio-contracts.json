@@ -1,0 +1,73 @@
+{
+  "scope": "W05 procedural five-carrier mapping and scheduling mock. No browser listening, recording quality or physical-device claim.",
+  "checks": [
+    {
+      "name": "gesture-only creation and silent pre-unlock IDs never backfill",
+      "passed": true,
+      "oneContext": true,
+      "noLateLaunch": true
+    },
+    {
+      "name": "five carriers create distinct actual emission and impact oscillator signatures",
+      "passed": true,
+      "shots": {
+        "ice": 980,
+        "fire": 370,
+        "lightning": 680,
+        "wind": 493.88,
+        "mirror": 1244.51
+      },
+      "hits": {
+        "ice": 1880,
+        "fire": 185,
+        "lightning": 1245,
+        "wind": 392,
+        "mirror": 932.33
+      }
+    },
+    {
+      "name": "one cast plus multiple real projectiles/areas makes one launch cue",
+      "passed": true,
+      "oneLaunch": true
+    },
+    {
+      "name": "windup follows real releaseAt rather than event TTL",
+      "passed": true,
+      "duration": 0.2
+    },
+    {
+      "name": "persistent area pulses stay low/short and are rate limited per area",
+      "passed": true,
+      "played": 3,
+      "suppressed": 3
+    },
+    {
+      "name": "configuration confirms while sim time is paused, using audio clock",
+      "passed": true,
+      "confirms": 2,
+      "simTime": 0
+    },
+    {
+      "name": "same-run config reset preserves IDs and stream; new run accepts reused IDs",
+      "passed": true,
+      "cacheContextAndStreamReused": true
+    },
+    {
+      "name": "volume/mute consume events and only affect the real shared master",
+      "passed": true,
+      "volumePreserved": 0.5
+    },
+    {
+      "name": "polyphony/trace remain bounded and completed sources are disconnected",
+      "passed": true,
+      "maxVoices": 8,
+      "cues": 120
+    },
+    {
+      "name": "five-chain cue snapshots do not expose mutable internal chain arrays",
+      "passed": true,
+      "readOnlyConsumer": true
+    }
+  ],
+  "passed": true
+}

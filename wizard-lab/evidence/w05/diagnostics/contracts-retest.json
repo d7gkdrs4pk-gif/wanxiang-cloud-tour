@@ -1,0 +1,36 @@
+{
+  "scope": "Independent W05 CPU-only contracts. Static compilation and labelled synthetic boundary fixtures are separate from complete normal API-only automatic play. No browser/native touch/rendering FPS/physical iPhone/WeChat claim. No runtime edits.",
+  "createdUTC": "2026-12-01T13:26:19.771Z",
+  "source": {
+    "simulation.js": "0d79837b77a7b72a1a0d49e21c23ab621018554df49d23ab706a639a74ceb318",
+    "rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae"
+  },
+  "checks": [
+    {
+      "name": "tornado damage uses its actual area radius and per-pulse hit IDs, with a single bounded secondary fire/chain per pulse",
+      "scope": "synthetic frozen stationary targets and area speed suppression to isolate exact boundary",
+      "passed": true,
+      "radius": 1.05,
+      "insideHP": 97.923,
+      "outsideHP": 100,
+      "firePulseKeys": [
+        [
+          "5:1",
+          1
+        ]
+      ],
+      "chainPulseKeys": [
+        [
+          "5:1",
+          1
+        ]
+      ]
+    }
+  ],
+  "normalRuns": [],
+  "physicalIPhone": false,
+  "sourceUnchanged": true,
+  "passed": true
+}

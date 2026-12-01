@@ -1,0 +1,92 @@
+{
+  "scope": "Pure compiler static validation only: no browser, rendering, damage, performance or physical-device claims.",
+  "status": "passed",
+  "sourcePath": "/workspace/wanxiang-cloud-tour/wizard-lab/atelier/spells.js",
+  "sourceSHA256": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+  "sourceUnchanged": true,
+  "legalOrderedChains": 155,
+  "uniqueOrderedKeys": 155,
+  "topologyFamilies": 17,
+  "invalidCasesRejected": 12,
+  "allFiveCarriers": true,
+  "defaultIce": true,
+  "deepFreeze": true,
+  "inputUnchanged": true,
+  "repeatedNodes": true,
+  "laterModifierOrderMayCommute": true,
+  "examples": [
+    {
+      "nodes": [
+        "ice",
+        "wind"
+      ],
+      "key": "ice>wind",
+      "carrier": "ice",
+      "name": "旋霜剑轮",
+      "shape": "sword",
+      "topology": "sword-wheel",
+      "mods": {
+        "ice": 0,
+        "fire": 0,
+        "lightning": 0,
+        "wind": 1,
+        "mirror": 0
+      }
+    },
+    {
+      "nodes": [
+        "ice",
+        "lightning"
+      ],
+      "key": "ice>lightning",
+      "carrier": "ice",
+      "name": "霜刃雷网",
+      "shape": "sword",
+      "topology": "sword-network",
+      "mods": {
+        "ice": 0,
+        "fire": 0,
+        "lightning": 1,
+        "wind": 0,
+        "mirror": 0
+      }
+    },
+    {
+      "nodes": [
+        "ice",
+        "fire"
+      ],
+      "key": "ice>fire",
+      "carrier": "ice",
+      "name": "熔心冰爆",
+      "shape": "sword",
+      "topology": "sword-burst",
+      "mods": {
+        "ice": 0,
+        "fire": 1,
+        "lightning": 0,
+        "wind": 0,
+        "mirror": 0
+      }
+    },
+    {
+      "nodes": [
+        "fire",
+        "wind",
+        "ice"
+      ],
+      "key": "fire>wind>ice",
+      "carrier": "fire",
+      "name": "熔霜龙卷",
+      "shape": "fireball",
+      "topology": "frostfire-vortex",
+      "mods": {
+        "ice": 1,
+        "fire": 0,
+        "lightning": 0,
+        "wind": 1,
+        "mirror": 0
+      }
+    }
+  ]
+}

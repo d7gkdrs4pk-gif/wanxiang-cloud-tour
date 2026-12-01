@@ -1,0 +1,798 @@
+{
+  "sourceCommit": "b866e96",
+  "status": "passed-native-free-composition",
+  "scope": "Actual local native touch W05 free composition/workbench/auto spells/moving-camera exploration. No game, entity, HP, seed, bone, configuration or clock assignments. Gameplay changes only through real UI. Movies explicitly silent.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "environment": {
+    "viewport": [
+      390,
+      844
+    ],
+    "GL": {
+      "webgl2": true,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "samples": 4,
+      "contextAttributes": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      },
+      "drawingBuffer": [
+        292,
+        633
+      ],
+      "canvasCSS": [
+        390,
+        844
+      ],
+      "devicePixelRatio": 1,
+      "lost": false
+    },
+    "actualDPR": 0.75,
+    "quality": {
+      "framebuffer": [
+        292,
+        633
+      ],
+      "antialias": true,
+      "samples": 4
+    }
+  },
+  "runtimeResponseChecks": [
+    {
+      "path": "wizard-lab/spell-garden.html",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/main.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/combat-renderer.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "matches": true
+    }
+  ],
+  "sourceUnchangedDuringNativeSession": true,
+  "oldW04Files": {
+    "files": 10,
+    "passed": true
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "contextLoss": [],
+  "allBrowsersClosed": true,
+  "workbench": {
+    "openWhileLeftHeld": true,
+    "inputCleared": true,
+    "editingNoGameplayProgress": true,
+    "tapAdd": true,
+    "nativeCardDrag": true,
+    "nativeSlotSwap": true,
+    "rotate": true,
+    "split": true,
+    "repeat": true,
+    "remove": true,
+    "saved": [
+      "ice",
+      "wind",
+      "lightning"
+    ],
+    "configBefore": 2,
+    "configAfter": 3,
+    "noOldEntities": true
+  },
+  "exploration": {
+    "before": {
+      "player": {
+        "x": 1.9454553471641625,
+        "y": 1.994678249049221,
+        "r": 0.25,
+        "speed": 2.4,
+        "hp": 80,
+        "maxHp": 80,
+        "dirX": -0.6300308371269496,
+        "dirY": -0.7765701154880447,
+        "moving": false,
+        "invulnT": 0,
+        "hurtT": 0,
+        "autoWindupT": 0.24329999999999927,
+        "lastShotAt": 4.249866666666659,
+        "lastComboAt": -1
+      },
+      "camera": {
+        "position": [
+          8.012932923189801,
+          10.4,
+          10.198201322294462
+        ],
+        "target": [
+          2.11380226802589,
+          0.8,
+          -0.2516913811406031
+        ],
+        "viewHeight": 31.379487179487178,
+        "mapWidth": 14.5,
+        "right": [
+          0.870824391952922,
+          0,
+          -0.49159422126365915
+        ],
+        "down": [
+          0.49159422126365915,
+          0,
+          0.870824391952922
+        ],
+        "fixedAngle": true,
+        "followsPlayer": true
+      },
+      "zone": {
+        "id": "rainbow",
+        "name": "虹彩温室",
+        "x": 0,
+        "y": -5,
+        "color": "#8c67b2"
+      }
+    },
+    "after": {
+      "player": {
+        "x": 7.065375347164172,
+        "y": 1.994678249049221,
+        "r": 0.25,
+        "speed": 2.4,
+        "hp": 80,
+        "maxHp": 80,
+        "dirX": 1,
+        "dirY": 0,
+        "moving": true,
+        "invulnT": 0,
+        "hurtT": 0,
+        "autoWindupT": 0,
+        "lastShotAt": 6.8497333333333215,
+        "lastComboAt": -1
+      },
+      "camera": {
+        "position": [
+          12.225185153987532,
+          10.4,
+          7.791292867122084
+        ],
+        "target": [
+          6.326054498823622,
+          0.8,
+          -2.6585998363129812
+        ],
+        "viewHeight": 31.379487179487178,
+        "mapWidth": 14.5,
+        "right": [
+          0.870824391952922,
+          0,
+          -0.49159422126365915
+        ],
+        "down": [
+          0.49159422126365915,
+          0,
+          0.870824391952922
+        ],
+        "fixedAngle": true,
+        "followsPlayer": true
+      },
+      "zone": {
+        "id": "crystal",
+        "name": "青晶水庭",
+        "x": 11.5,
+        "y": -3.8,
+        "color": "#46aea7"
+      }
+    },
+    "xBeyondOldBound5_4": 7.065375347164172,
+    "cameraTargetWorldDelta": 4.85142011862926,
+    "downWorldDelta": 0.5700599999999982,
+    "scope": "Actual native joystick world movement with following camera; foot CSS is intentionally not treated as a fixed-camera displacement."
+  },
+  "configurations": [
+    {
+      "label": "fire-wind-ice",
+      "chain": [
+        "fire",
+        "wind",
+        "ice"
+      ],
+      "time": 31.26199999999961,
+      "configVersion": 4,
+      "HP": 72
+    },
+    {
+      "label": "mirrored-prisms",
+      "chain": [
+        "mirror",
+        "mirror",
+        "lightning"
+      ],
+      "time": 53.625500000004294,
+      "configVersion": 5,
+      "HP": 68
+    },
+    {
+      "label": "try-natural-guardian",
+      "chain": [
+        "ice",
+        "fire",
+        "lightning"
+      ],
+      "time": 59.92400000000692,
+      "configVersion": 6,
+      "HP": 60
+    }
+  ],
+  "segments": [
+    {
+      "label": "automatic-ice-swords",
+      "chain": [
+        "ice"
+      ],
+      "outcome": "continuous-demo-complete",
+      "statsDelta": {
+        "casts": 4,
+        "spellShots": 8,
+        "spellHits": 10,
+        "areaPulses": 0,
+        "chainHits": 0,
+        "fireBursts": 0,
+        "fireHits": 0,
+        "actualDamage": 16.6,
+        "kills": 1,
+        "playerDamage": 0
+      },
+      "gameSeconds": 4.616499999999993,
+      "HP": 80,
+      "kills": 1,
+      "carrierCasts": {
+        "ice": 5,
+        "fire": 0,
+        "lightning": 0,
+        "wind": 0,
+        "mirror": 0
+      },
+      "finalStats": {
+        "kills": 1,
+        "casts": 5,
+        "spellShots": 10,
+        "spellHits": 10,
+        "areaPulses": 0,
+        "fireBursts": 0,
+        "fireHits": 0,
+        "frostShots": 10,
+        "frostHits": 10,
+        "freezes": 5,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 0,
+        "chainHits": 0,
+        "steamCasts": 0,
+        "steamBursts": 0,
+        "steamHits": 0,
+        "consumedFreezes": 0,
+        "actualDamage": 16.6,
+        "playerHits": 0,
+        "playerDamage": 0,
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "eliteDamage": 0,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 7,
+        "maxProjectiles": 2,
+        "maxAreas": 0,
+        "maxOrbitBlades": 0,
+        "configChanges": 1,
+        "carrierCasts": {
+          "ice": 5,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 0
+        }
+      }
+    },
+    {
+      "label": "sword-wheel-lightning",
+      "chain": [
+        "ice",
+        "wind",
+        "lightning"
+      ],
+      "outcome": "continuous-demo-complete",
+      "statsDelta": {
+        "casts": 22,
+        "spellShots": 0,
+        "spellHits": 99,
+        "areaPulses": 97,
+        "chainHits": 61,
+        "fireBursts": 0,
+        "fireHits": 0,
+        "actualDamage": 140.79999999999998,
+        "kills": 34,
+        "playerDamage": 8
+      },
+      "gameSeconds": 29.947199999996695,
+      "HP": 72,
+      "kills": 38,
+      "carrierCasts": {
+        "ice": 32,
+        "fire": 0,
+        "lightning": 0,
+        "wind": 0,
+        "mirror": 0
+      },
+      "finalStats": {
+        "kills": 38,
+        "casts": 32,
+        "spellShots": 20,
+        "spellHits": 119,
+        "areaPulses": 97,
+        "fireBursts": 0,
+        "fireHits": 0,
+        "frostShots": 20,
+        "frostHits": 119,
+        "freezes": 54,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 38,
+        "chainHits": 61,
+        "steamCasts": 0,
+        "steamBursts": 0,
+        "steamHits": 0,
+        "consumedFreezes": 0,
+        "actualDamage": 174.2,
+        "playerHits": 2,
+        "playerDamage": 8,
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "eliteDamage": 0,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 14,
+        "maxProjectiles": 2,
+        "maxAreas": 3,
+        "maxOrbitBlades": 15,
+        "configChanges": 2,
+        "carrierCasts": {
+          "ice": 32,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 0
+        }
+      },
+      "performance": {
+        "seconds": 20,
+        "startPerformanceNow": 18097.2,
+        "markerPerformanceNow": 17825.5,
+        "hostStart": 120851.9665721305,
+        "hostEstimatedVideoTrimSeconds": 18.321758103513275,
+        "clockMappingUncertaintySeconds": 0.021329816496290732,
+        "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS.",
+        "label": "sword-wheel-lightning",
+        "runId": 1,
+        "configVersion": 3,
+        "endPerformanceNow": 38097.2,
+        "deliverSeconds": 15,
+        "sampleRows": 423,
+        "activeIntervals": 422,
+        "observedActiveWallSeconds": 19.982499999999995,
+        "renderSubmissions": 422,
+        "renderSubmissionFPS": 21.118478668835237,
+        "rafSampleFPS": 21.118478668835237,
+        "p95Ms": 100.0,
+        "maxMs": 183.29999999999927,
+        "simulationClockElapsed": 19.982499999999625,
+        "simulationClockRatioToObservedActiveWall": 0.9999999999999815,
+        "enemyCount": {
+          "min": 7,
+          "max": 14,
+          "mean": 10.210401891252955
+        },
+        "rendererRanges": {
+          "calls": {
+            "min": 41,
+            "max": 45
+          },
+          "triangles": {
+            "min": 36837,
+            "max": 43263
+          }
+        }
+      }
+    },
+    {
+      "label": "frostfire-vortex",
+      "chain": [
+        "fire",
+        "wind",
+        "ice"
+      ],
+      "outcome": "continuous-demo-complete",
+      "statsDelta": {
+        "casts": 20,
+        "spellShots": 0,
+        "spellHits": 78,
+        "areaPulses": 151,
+        "chainHits": 0,
+        "fireBursts": 64,
+        "fireHits": 83,
+        "actualDamage": 198.64,
+        "kills": 42,
+        "playerDamage": 4
+      },
+      "gameSeconds": 52.277899999998404,
+      "HP": 68,
+      "kills": 80,
+      "carrierCasts": {
+        "ice": 33,
+        "fire": 20,
+        "lightning": 0,
+        "wind": 0,
+        "mirror": 0
+      },
+      "finalStats": {
+        "kills": 80,
+        "casts": 53,
+        "spellShots": 20,
+        "spellHits": 204,
+        "areaPulses": 255,
+        "fireBursts": 64,
+        "fireHits": 83,
+        "frostShots": 20,
+        "frostHits": 126,
+        "freezes": 103,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 40,
+        "chainHits": 63,
+        "steamCasts": 0,
+        "steamBursts": 64,
+        "steamHits": 83,
+        "consumedFreezes": 0,
+        "actualDamage": 382,
+        "playerHits": 3,
+        "playerDamage": 12,
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "eliteDamage": 0,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 14,
+        "maxProjectiles": 2,
+        "maxAreas": 3,
+        "maxOrbitBlades": 15,
+        "configChanges": 3,
+        "carrierCasts": {
+          "ice": 33,
+          "fire": 20,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 0
+        }
+      },
+      "performance": {
+        "seconds": 20,
+        "startPerformanceNow": 42796.2,
+        "markerPerformanceNow": 42481.70000000298,
+        "hostStart": 120876.64211515701,
+        "hostEstimatedVideoTrimSeconds": 42.99730113001715,
+        "clockMappingUncertaintySeconds": 0.03260435199626954,
+        "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS.",
+        "label": "frostfire-vortex",
+        "runId": 1,
+        "configVersion": 4,
+        "endPerformanceNow": 62796.2,
+        "deliverSeconds": 15,
+        "sampleRows": 439,
+        "activeIntervals": 438,
+        "observedActiveWallSeconds": 19.9659,
+        "renderSubmissions": 438,
+        "renderSubmissionFPS": 21.937403272579747,
+        "rafSampleFPS": 21.937403272579747,
+        "p95Ms": 100.0,
+        "maxMs": 133.3000000000029,
+        "simulationClockElapsed": 19.965899999998843,
+        "simulationClockRatioToObservedActiveWall": 0.999999999999942,
+        "enemyCount": {
+          "min": 4,
+          "max": 14,
+          "mean": 8.305239179954443
+        },
+        "rendererRanges": {
+          "calls": {
+            "min": 41,
+            "max": 45
+          },
+          "triangles": {
+            "min": 35667,
+            "max": 41641
+          }
+        }
+      }
+    },
+    {
+      "label": "mirror-copy",
+      "chain": [
+        "mirror",
+        "mirror",
+        "lightning"
+      ],
+      "outcome": "continuous-demo-complete",
+      "statsDelta": {
+        "casts": 6,
+        "spellShots": 30,
+        "spellHits": 24,
+        "areaPulses": 0,
+        "chainHits": 28,
+        "fireBursts": 0,
+        "fireHits": 0,
+        "actualDamage": 45,
+        "kills": 5,
+        "playerDamage": 0
+      },
+      "gameSeconds": 58.892000000004025,
+      "HP": 68,
+      "kills": 86,
+      "carrierCasts": {
+        "ice": 33,
+        "fire": 21,
+        "lightning": 0,
+        "wind": 0,
+        "mirror": 6
+      },
+      "finalStats": {
+        "kills": 86,
+        "casts": 60,
+        "spellShots": 50,
+        "spellHits": 231,
+        "areaPulses": 265,
+        "fireBursts": 67,
+        "fireHits": 85,
+        "frostShots": 20,
+        "frostHits": 126,
+        "freezes": 104,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 57,
+        "chainHits": 91,
+        "steamCasts": 0,
+        "steamBursts": 67,
+        "steamHits": 85,
+        "consumedFreezes": 0,
+        "actualDamage": 433,
+        "playerHits": 3,
+        "playerDamage": 12,
+        "eliteSpawned": false,
+        "eliteDefeated": false,
+        "eliteDamage": 0,
+        "eliteWindups": 0,
+        "eliteImpacts": 0,
+        "maxEnemies": 14,
+        "maxProjectiles": 5,
+        "maxAreas": 3,
+        "maxOrbitBlades": 15,
+        "configChanges": 4,
+        "carrierCasts": {
+          "ice": 33,
+          "fire": 21,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 6
+        }
+      }
+    },
+    {
+      "label": "natural-guardian-attempt",
+      "chain": [
+        "ice",
+        "fire",
+        "lightning"
+      ],
+      "outcome": "won",
+      "statsDelta": {
+        "casts": 11,
+        "spellShots": 22,
+        "spellHits": 22,
+        "areaPulses": 0,
+        "chainHits": 16,
+        "fireBursts": 37,
+        "fireHits": 66,
+        "actualDamage": 142.05000000000007,
+        "kills": 19,
+        "playerDamage": 4
+      },
+      "gameSeconds": 70.04030000000635,
+      "HP": 56,
+      "kills": 106,
+      "carrierCasts": {
+        "ice": 44,
+        "fire": 21,
+        "lightning": 0,
+        "wind": 0,
+        "mirror": 6
+      },
+      "finalStats": {
+        "kills": 106,
+        "casts": 71,
+        "spellShots": 72,
+        "spellHits": 258,
+        "areaPulses": 265,
+        "fireBursts": 104,
+        "fireHits": 151,
+        "frostShots": 42,
+        "frostHits": 148,
+        "freezes": 143,
+        "comboCasts": 0,
+        "comboFizzes": 0,
+        "comboReleases": 0,
+        "chainCasts": 71,
+        "chainHits": 114,
+        "steamCasts": 0,
+        "steamBursts": 104,
+        "steamHits": 151,
+        "consumedFreezes": 0,
+        "actualDamage": 585.45,
+        "playerHits": 6,
+        "playerDamage": 24,
+        "eliteSpawned": true,
+        "eliteDefeated": true,
+        "eliteDamage": 45,
+        "eliteWindups": 3,
+        "eliteImpacts": 3,
+        "maxEnemies": 21,
+        "maxProjectiles": 5,
+        "maxAreas": 3,
+        "maxOrbitBlades": 15,
+        "configChanges": 5,
+        "carrierCasts": {
+          "ice": 44,
+          "fire": 21,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 6
+        }
+      }
+    }
+  ],
+  "naturalWinObserved": true,
+  "final": {
+    "time": 70.04030000000635,
+    "phase": "won",
+    "HP": 56,
+    "stats": {
+      "kills": 106,
+      "casts": 71,
+      "spellShots": 72,
+      "spellHits": 258,
+      "areaPulses": 265,
+      "fireBursts": 104,
+      "fireHits": 151,
+      "frostShots": 42,
+      "frostHits": 148,
+      "freezes": 143,
+      "comboCasts": 0,
+      "comboFizzes": 0,
+      "comboReleases": 0,
+      "chainCasts": 71,
+      "chainHits": 114,
+      "steamCasts": 0,
+      "steamBursts": 104,
+      "steamHits": 151,
+      "consumedFreezes": 0,
+      "actualDamage": 585.45,
+      "playerHits": 6,
+      "playerDamage": 24,
+      "eliteSpawned": true,
+      "eliteDefeated": true,
+      "eliteDamage": 45,
+      "eliteWindups": 3,
+      "eliteImpacts": 3,
+      "maxEnemies": 21,
+      "maxProjectiles": 5,
+      "maxAreas": 3,
+      "maxOrbitBlades": 15,
+      "configChanges": 5,
+      "carrierCasts": {
+        "ice": 44,
+        "fire": 21,
+        "lightning": 0,
+        "wind": 0,
+        "mirror": 6
+      }
+    },
+    "elite": {
+      "spawned": true,
+      "id": 300,
+      "defeated": true,
+      "spawnedAt": 60.00733333334025,
+      "defeatedAt": 70.04030000000635
+    },
+    "spellChain": [
+      "ice",
+      "fire",
+      "lightning"
+    ]
+  },
+  "audio": "Movie clips explicitly silent. Game audio remains enabled/running after native unlock; no audio recording/synchronization claim.",
+  "performanceNeedsReview": true,
+  "performanceLimitations": "Cloud SwiftShader render submissions under live video/native control, not GPU-present, encoded-video FPS or physical iPhone/WeChat FPS. Not stable30/60.",
+  "videos": "video-info.json"
+}

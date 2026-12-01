@@ -1,0 +1,302 @@
+{
+  "version": "W.05",
+  "original": true,
+  "triangles": 26756,
+  "staticDrawCalls": 14,
+  "partitionedBatches": true,
+  "cellGrid": [
+    3,
+    3
+  ],
+  "frustumCulling": true,
+  "softwareRendering": true,
+  "texture": "original low-frequency 512x640 color and baked contactAO DataTexture",
+  "staticLighting": "Lambert vertex colors / baked contactAO",
+  "bounds": {
+    "minX": -18,
+    "maxX": 18,
+    "minY": -24,
+    "maxY": 24
+  },
+  "floor": {
+    "width": 44,
+    "depth": 58,
+    "continuousWorld": true,
+    "organicOutline": true
+  },
+  "objects": {
+    "greenhouses": 3,
+    "activeObstaclePlanters": 2,
+    "decorativePlanters": 4,
+    "flowers": 40,
+    "leafBlades": 89,
+    "mushrooms": 12,
+    "crystals": 27,
+    "arches": 2,
+    "pavingSlabs": 50,
+    "lowWalls": 4
+  },
+  "worldBasis": {
+    "right": [
+      1,
+      0,
+      0
+    ],
+    "down": [
+      0,
+      0,
+      1
+    ],
+    "origin": [
+      0,
+      0,
+      0
+    ]
+  },
+  "activeObstacleFootprints": [
+    {
+      "id": "west-planter",
+      "x": -2.4,
+      "y": -0.8,
+      "r": 0.48
+    },
+    {
+      "id": "east-planter",
+      "x": 2.4,
+      "y": 1,
+      "r": 0.48
+    },
+    {
+      "id": "rainbow-house-west",
+      "x": -1.65,
+      "y": -6.5,
+      "r": 1.1
+    },
+    {
+      "id": "rainbow-house-middle",
+      "x": 0,
+      "y": -6.5,
+      "r": 1.1
+    },
+    {
+      "id": "rainbow-house-east",
+      "x": 1.65,
+      "y": -6.5,
+      "r": 1.1
+    },
+    {
+      "id": "northern-glasshouse",
+      "x": 12,
+      "y": -16,
+      "r": 1.65
+    },
+    {
+      "id": "rose-glasshouse",
+      "x": -12,
+      "y": 15,
+      "r": 1.65
+    },
+    {
+      "id": "crystal-fountain",
+      "x": 11.5,
+      "y": -3.8,
+      "r": 1.5
+    }
+  ],
+  "recommendedWorldObstacles": [
+    {
+      "id": "west-planter",
+      "x": -2.4,
+      "y": -0.8,
+      "r": 0.48
+    },
+    {
+      "id": "east-planter",
+      "x": 2.4,
+      "y": 1,
+      "r": 0.48
+    },
+    {
+      "id": "rainbow-house-west",
+      "x": -1.65,
+      "y": -6.5,
+      "r": 1.1
+    },
+    {
+      "id": "rainbow-house-middle",
+      "x": 0,
+      "y": -6.5,
+      "r": 1.1
+    },
+    {
+      "id": "rainbow-house-east",
+      "x": 1.65,
+      "y": -6.5,
+      "r": 1.1
+    },
+    {
+      "id": "northern-glasshouse",
+      "x": 12,
+      "y": -16,
+      "r": 1.65
+    },
+    {
+      "id": "rose-glasshouse",
+      "x": -12,
+      "y": 15,
+      "r": 1.65
+    },
+    {
+      "id": "crystal-fountain",
+      "x": 11.5,
+      "y": -3.8,
+      "r": 1.5
+    }
+  ],
+  "zones": [
+    {
+      "id": "rainbow",
+      "name": "虹彩温室",
+      "x": 0,
+      "y": -5,
+      "color": "#8c67b2"
+    },
+    {
+      "id": "blossom",
+      "name": "绯花回廊",
+      "x": -11,
+      "y": -9,
+      "color": "#dd6f9e"
+    },
+    {
+      "id": "crystal",
+      "name": "青晶水庭",
+      "x": 11.5,
+      "y": -3.8,
+      "color": "#46aea7"
+    },
+    {
+      "id": "mushroom",
+      "name": "金伞蘑径",
+      "x": 2.5,
+      "y": 13,
+      "color": "#d4a349"
+    }
+  ],
+  "extraActiveCollisionObstacles": 6,
+  "greenhouses": [
+    {
+      "x": 0,
+      "y": -6.5,
+      "scale": 1,
+      "enterable": false
+    },
+    {
+      "x": 12,
+      "y": -16,
+      "scale": 0.6,
+      "enterable": false
+    },
+    {
+      "x": -12,
+      "y": 15,
+      "scale": 0.6,
+      "enterable": false
+    }
+  ],
+  "decorativeFootprintCandidates": [
+    {
+      "id": "eastern-crystal-bed",
+      "x": 14.7,
+      "y": -0.7,
+      "r": 0.55
+    },
+    {
+      "id": "north-crystal-bed",
+      "x": 9.2,
+      "y": -7.4,
+      "r": 0.45
+    },
+    {
+      "id": "rose-crystal-bed",
+      "x": -15.1,
+      "y": 3.7,
+      "r": 0.5
+    }
+  ],
+  "manuallyVisibleStaticMeshes": 14,
+  "visibilityScope": "horizontal geometry bounds plus1.75m shadow margin; actual draw calls depend on Three frustum",
+  "zone": {
+    "id": "crystal",
+    "name": "青晶水庭",
+    "x": 11.5,
+    "y": -3.8,
+    "color": "#46aea7"
+  },
+  "focus": {
+    "x": 12,
+    "y": 0
+  },
+  "lastTime": 4,
+  "disposed": true,
+  "actualMeshes": 14,
+  "actualTriangles": 26756,
+  "finitePositions": true,
+  "finiteNonnegativeColors": true,
+  "cornerCoverage": [
+    {
+      "x": -17.75,
+      "z": -23.75,
+      "covered": true
+    },
+    {
+      "x": -17.75,
+      "z": 0,
+      "covered": true
+    },
+    {
+      "x": -17.75,
+      "z": 23.75,
+      "covered": true
+    },
+    {
+      "x": 0,
+      "z": -23.75,
+      "covered": true
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "covered": true
+    },
+    {
+      "x": 0,
+      "z": 23.75,
+      "covered": true
+    },
+    {
+      "x": 17.75,
+      "z": -23.75,
+      "covered": true
+    },
+    {
+      "x": 17.75,
+      "z": 0,
+      "covered": true
+    },
+    {
+      "x": 17.75,
+      "z": 23.75,
+      "covered": true
+    }
+  ],
+  "zoneAtEast": {
+    "id": "crystal",
+    "name": "青晶水庭",
+    "x": 11.5,
+    "y": -3.8,
+    "color": "#46aea7"
+  },
+  "disposedSceneChildren": 0,
+  "scope": "CPU geometry/ray-boundary/contract construction only, no browser or performance claim"
+}

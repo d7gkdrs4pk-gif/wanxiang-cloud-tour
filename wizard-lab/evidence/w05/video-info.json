@@ -1,0 +1,59 @@
+{
+  "sourceCommit": "b866e96",
+  "sourcePrivate": "/workspace/qa-wizard-w05/native/local/raw/page@a926471664ab4d283c62ca2db0b7f03a.webm",
+  "scope": "Actual native-input continuous windows, explicitly silent. Encoding FPS is separate from render submissions. No audio capture, resampling, interpolation, time scaling or cross-take montage. Marker quantization is not an exact GPU/event-to-image timing bound.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "videos": [
+    {
+      "label": "sword-wheel-lightning",
+      "chain": [
+        "ice",
+        "wind",
+        "lightning"
+      ],
+      "file": "sword-wheel-lightning-15s.mp4",
+      "trimSeconds": 16.52,
+      "requestedSeconds": 15,
+      "actualSeconds": 15.0,
+      "encodingFPS": 25.0,
+      "markerStartPTS": 16.24,
+      "markerLastPTS": 16.44,
+      "pageMarkerToWindowSeconds": 0.2717000000000007,
+      "markerExcluded": true,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "silent": true,
+      "bytes": 1833174,
+      "SHA256": "7e299a8f5487544ecf6d0206dbd296f2390cab58ac467ea01e4ac0850c8e3328",
+      "sourceRenderSubmissionFPS": 21.118478668835237,
+      "width": 390,
+      "height": 844
+    },
+    {
+      "label": "frostfire-vortex",
+      "chain": [
+        "fire",
+        "wind",
+        "ice"
+      ],
+      "file": "frostfire-vortex-15s.mp4",
+      "trimSeconds": 41.23449999999702,
+      "requestedSeconds": 15,
+      "actualSeconds": 15.0,
+      "encodingFPS": 25.0,
+      "markerStartPTS": 40.92,
+      "markerLastPTS": 41.12,
+      "pageMarkerToWindowSeconds": 0.31449999999701683,
+      "markerExcluded": true,
+      "originalSpeed": true,
+      "singleContinuousWindow": true,
+      "silent": true,
+      "bytes": 1906130,
+      "SHA256": "48a362fadf983891dc2b283025edd9c1a06193be9ba320a6e7912d765d4e0735",
+      "sourceRenderSubmissionFPS": 21.937403272579747,
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "scope": "W05 narrow orbit-radius delta only. No rerun of 155 grammar/action cases or complete normal battles. All action fixtures below are synthetic isolated boundary/geometry fixtures, not browser/native gameplay or performance.",
+  "source": {
+    "simulation.js": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+    "rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae"
+  },
+  "previousSource": {
+    "simulation.js": "0d79837b77a7b72a1a0d49e21c23ab621018554df49d23ab706a639a74ceb318",
+    "rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae"
+  },
+  "checks": [
+    {
+      "name": "exact source delta is only the approved orbit radius expression; other rules/grammar/layout hashes remain frozen",
+      "passed": true,
+      "oldExpression": "r:kind==='orbit'?.94+.14*payload.mods.wind",
+      "newExpression": "r:kind==='orbit'?2.2+.20*payload.mods.wind",
+      "reconstructedPreviousSHA256": "0d79837b77a7b72a1a0d49e21c23ab621018554df49d23ab706a639a74ceb318"
+    },
+    {
+      "name": "every actual blade follows the new radius, new inner/outer ring targets take damage, empty old ring and outside do not",
+      "passed": true,
+      "rows": [
+        {
+          "chain": [
+            "ice",
+            "wind"
+          ],
+          "radius": 2.4000000000000004,
+          "bladeCount": 5,
+          "bladeSamples": 2400,
+          "innerHP": 96.76,
+          "outerHP": 96.76,
+          "centreHP": 100,
+          "oldRingHP": 100,
+          "outsideHP": 100
+        },
+        {
+          "chain": [
+            "ice",
+            "wind",
+            "wind"
+          ],
+          "radius": 2.6,
+          "bladeCount": 6,
+          "bladeSamples": 2880,
+          "innerHP": 97.84,
+          "outerHP": 97.84,
+          "centreHP": 100,
+          "oldRingHP": 100,
+          "outsideHP": 100
+        }
+      ]
+    },
+    {
+      "name": "near world edges and authored scenery all actual orbit hits still come from legal blade circles and all actors remain legal",
+      "passed": true,
+      "rows": [
+        {
+          "nearWall": false,
+          "hits": 36,
+          "illegalBladeSamples": 204,
+          "scope": "Blades may extend visually beyond boundary, but illegal circles cannot apply hits; no player/enemy foot crosses terrain."
+        },
+        {
+          "nearWall": true,
+          "hits": 23,
+          "illegalBladeSamples": 1639,
+          "scope": "Blades may extend visually beyond boundary, but illegal circles cannot apply hits; no player/enemy foot crosses terrain."
+        }
+      ]
+    },
+    {
+      "name": "reconfiguration still removes enlarged old orbit and old event payloads with no extra damage during recovery",
+      "passed": true,
+      "oldVersion": 2,
+      "newVersion": 3,
+      "oldDamage": 1.08,
+      "afterRecoveryDamage": 1.08
+    }
+  ],
+  "sourceUnchanged": true,
+  "passed": true
+}
