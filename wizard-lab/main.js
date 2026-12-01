@@ -48,7 +48,7 @@ function makeCastCue(){
  castRing=mesh(new THREE.TorusGeometry(.1,.009,5,24),new THREE.MeshBasicMaterial({color:'#ba8de3',transparent:true,opacity:0,depthWrite:false}));castRing.castShadow=false;
 }
 function projectCamera(){const ratio=innerWidth/innerHeight;camera.left=-viewHeight*ratio/2;camera.right=viewHeight*ratio/2;camera.top=viewHeight/2;camera.bottom=-viewHeight/2;camera.updateProjectionMatrix();}
-function resize(){if(!renderer)return;renderer.setPixelRatio(state.softwareRendering?.85:Math.min(2,devicePixelRatio||1));renderer.setSize(innerWidth,innerHeight,false);projectCamera();}
+function resize(){if(!renderer)return;renderer.setPixelRatio(state.softwareRendering?.75:Math.min(2,devicePixelRatio||1));renderer.setSize(innerWidth,innerHeight,false);projectCamera();}
 function button(id,action){let touched=-1000;const b=$(id);b.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;e.preventDefault();touched=performance.now();action();});b.addEventListener('click',()=>{if(performance.now()-touched<400)return;action();});}
 function clearInput(){pointerId=null;Object.assign(state.input,{x:0,y:0,active:false});$('knob').style.transform='translate(0px,0px)';$('joystick').classList.remove('active');keys.clear();}
 function updateButtons(){
