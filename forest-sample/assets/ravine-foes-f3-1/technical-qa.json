@@ -1,0 +1,173 @@
+{
+  "scope": "Technical atlas checks on original RGBA artwork; no browser/gameplay/FPS test.",
+  "sourceDimensions": [
+    1254,
+    1254
+  ],
+  "runtimeDimensions": [
+    512,
+    512
+  ],
+  "frames": 4,
+  "sourceRowSplitY": 560,
+  "sourceCells": [
+    {
+      "cellRect": [
+        0,
+        0,
+        627,
+        560
+      ],
+      "trimRect": [
+        101,
+        14,
+        478,
+        541
+      ]
+    },
+    {
+      "cellRect": [
+        627,
+        0,
+        627,
+        560
+      ],
+      "trimRect": [
+        26,
+        19,
+        509,
+        540
+      ]
+    },
+    {
+      "cellRect": [
+        0,
+        560,
+        627,
+        694
+      ],
+      "trimRect": [
+        50,
+        21,
+        545,
+        666
+      ]
+    },
+    {
+      "cellRect": [
+        627,
+        560,
+        627,
+        694
+      ],
+      "trimRect": [
+        4,
+        49,
+        595,
+        665
+      ]
+    }
+  ],
+  "lowAlphaThreshold": 12,
+  "lowAlphaNonzeroSourcePixelsRemoved": 179889,
+  "survivingAlphaUnmodified": true,
+  "emptyGuardPixels": 8,
+  "allSpritesCompleteInsideSourceCells": true,
+  "allCellsUnclipped": true,
+  "sameSourceScalePerSpecies": true,
+  "losslessWebPMatchesPNG": true,
+  "checks": [
+    {
+      "name": "reed-idle",
+      "emptyGuardPixels": 8,
+      "bounds": {
+        "x": 52,
+        "y": 21,
+        "w": 152,
+        "h": 211
+      },
+      "scale": 0.40227703984819735
+    },
+    {
+      "name": "reed-attack",
+      "emptyGuardPixels": 8,
+      "bounds": {
+        "x": 32,
+        "y": 23,
+        "w": 193,
+        "h": 209
+      },
+      "scale": 0.40227703984819735
+    },
+    {
+      "name": "boss-idle",
+      "emptyGuardPixels": 8,
+      "bounds": {
+        "x": 46,
+        "y": 20,
+        "w": 163,
+        "h": 212
+      },
+      "scale": 0.32868217054263565
+    },
+    {
+      "name": "boss-attack",
+      "emptyGuardPixels": 8,
+      "bounds": {
+        "x": 31,
+        "y": 30,
+        "w": 194,
+        "h": 202
+      },
+      "scale": 0.32868217054263565
+    }
+  ],
+  "files": {
+    "source.png": {
+      "bytes": 1746361,
+      "SHA256": "c73bfb381b6ec6e3d1116ca43c17b99ddeea4d93adc3c0ffecd090c60c34f9c5"
+    },
+    "atlas.png": {
+      "bytes": 233712,
+      "SHA256": "6faaba5247198f7e9853778d5986bbb2e3b53e60f344767f32a9636d1d741077"
+    },
+    "atlas.webp": {
+      "bytes": 167640,
+      "SHA256": "262b6f2b66300ec323e6e249400f5160cac1e227dca384225d15c238d2605596"
+    },
+    "atlas.json": {
+      "bytes": 4653,
+      "SHA256": "508ad44937ee9c7d1ea0f4dfd0caf695f48325232a9c52fb52dc3a9714550b4d"
+    }
+  },
+  "species": {
+    "reed": {
+      "idle": "reed-idle",
+      "attack": "reed-attack",
+      "nominalBodyHeightPixels": 211,
+      "recommendedVisibleHeightCSS": 56,
+      "recommendedCellDrawHeightCSS": 67.943128,
+      "groundAnchor": {
+        "x": 128,
+        "y": 232
+      },
+      "mirrorForRight": true,
+      "flying": false,
+      "animationScaleRule": "One shared source scale and runtime cell draw scale per species; never normalize each pose independently."
+    },
+    "boss": {
+      "idle": "boss-idle",
+      "attack": "boss-attack",
+      "nominalBodyHeightPixels": 212,
+      "recommendedVisibleHeightCSS": 120,
+      "recommendedCellDrawHeightCSS": 144.90566,
+      "groundAnchor": {
+        "x": 128,
+        "y": 232
+      },
+      "mirrorForRight": true,
+      "flying": false,
+      "animationScaleRule": "One shared source scale and runtime cell draw scale per species; never normalize each pose independently."
+    }
+  }
+}

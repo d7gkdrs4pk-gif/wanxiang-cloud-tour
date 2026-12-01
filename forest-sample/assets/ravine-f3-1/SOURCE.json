@@ -1,0 +1,71 @@
+{
+  "version": "F.3.1",
+  "generation": "Original ImageGen texture atlas, generated 2026-12-01 using project-owned forest ground as art direction reference",
+  "reference": "../ground/forest-ground.webp",
+  "generatedOriginalWorkspacePath": "/workspace/generated_images/exec-1edcfec5-bd8a-4f91-859a-10f2b8db29a5.png",
+  "generatedOriginalSHA256": "d6e886caab7bc7fa74539a46d98483930524e9b407531e15988ca3a3a3503816",
+  "generatedOriginalSize": [
+    1536,
+    1024
+  ],
+  "transformation": "Technical crop of two equal horizontal panels, Lanczos resize to1024x341, WebP quality90. No painted or recolored source sprite replacement.",
+  "runtimeAssets": [
+    {
+      "file": "water-bed.webp",
+      "sourceCrop": [
+        0,
+        0,
+        1536,
+        512
+      ],
+      "width": 1024,
+      "height": 341,
+      "bytes": 53934,
+      "SHA256": "f2cf667b2d72f288a25604b771c655ef373386ad34857b7c0d03ed7810d44336"
+    },
+    {
+      "file": "bridge-stone.webp",
+      "sourceCrop": [
+        0,
+        512,
+        1536,
+        1024
+      ],
+      "width": 1024,
+      "height": 341,
+      "bytes": 84172,
+      "SHA256": "e1f8a6374d35447bfd389ad142cb8bb3535ed997b173c44adda93cc31b7c228f"
+    }
+  ],
+  "mapGeometrySource": "../../ravine-map.js",
+  "copyright": "New original project asset generated for this game; no third-party stock texture.",
+  "referenceSHA256": "80f53295610078d8b843402dbabd44d7927f9757522d276acb759d4bebc1bf96",
+  "runtimeGeometry": "../../ravine-map.js",
+  "runtimeMaterialRenderer": "../../ravine-scene.js",
+  "reusedAtlas": "../props/atlas.webp",
+  "reusedAtlasSHA256": "2baeb1dd89882a8932e7dbd3693db7f00858c40b24d511a4c3d3ce5b3b71f7c1",
+  "bankFragments": [
+    {
+      "frame": "rock",
+      "rectWithinFrame": "complete original frame"
+    },
+    {
+      "frame": "rock",
+      "rectWithinFrame": [
+        58,
+        166,
+        244,
+        184
+      ]
+    },
+    {
+      "frame": "rock",
+      "rectWithinFrame": [
+        211,
+        287,
+        128,
+        74
+      ]
+    }
+  ]
+}

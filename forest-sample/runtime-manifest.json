@@ -1,10 +1,10 @@
 {
-  "version": "F.2.10",
+  "version": "F.3.1",
   "runtimeFiles": [
     {
       "path": "index.html",
-      "bytes": 8099,
-      "SHA256": "5806a056697e1b021df04316133591ad1796364b197311536cd1ec27565e7b30"
+      "bytes": 9126,
+      "SHA256": "261a782eb3ef9c53d540aa12a99fd0b79e9c1f0bd4d6e930075902c571dbc066"
     },
     {
       "path": "style.css",
@@ -13,13 +13,13 @@
     },
     {
       "path": "main.js",
-      "bytes": 48070,
-      "SHA256": "a7dbe26d0d63aeb82269c4c17f9c0f3b0a3f370ffafc6aa114f43a021ba74a6b"
+      "bytes": 58196,
+      "SHA256": "1523986b7f986423286aff2da778950dbe511a423b740b993a2522c010e64ad2"
     },
     {
       "path": "simulation.js",
-      "bytes": 49126,
-      "SHA256": "495adffab9d64d807e4ab977debdfa74876e82334fef165778fd4f71debdd658"
+      "bytes": 59942,
+      "SHA256": "1b32611ea835fbfb29084998e855c1559c583241bc11f23b6efd9c8e7c4da45d"
     },
     {
       "path": "joystick.js",
@@ -78,18 +78,18 @@
     },
     {
       "path": "interface.css",
-      "bytes": 19317,
-      "SHA256": "046ffc6521a4d5a00d9ca79b4d98824709a1d6c0e4fd454a590e1e123cb65a6e"
+      "bytes": 20453,
+      "SHA256": "342e1fae3a638890cdf422c1089bb3204218c6810150fcded13aa71d633bce00"
     },
     {
       "path": "assets/fonts/ui-serif.woff2",
-      "bytes": 167336,
-      "SHA256": "1216c2016eb94bfae1cba43fcbbe34ec38dd6ae5089e00b575fc8ca3de66cf97"
+      "bytes": 179624,
+      "SHA256": "eba05837f19f2b450b3f5befa228a06f78384d472bd699297d0cbd7fc9ae338d"
     },
     {
       "path": "assets/fonts/ui-sans.woff2",
-      "bytes": 118052,
-      "SHA256": "135808f7f33ff5470f1b0a3584ad06eaad3494fc2e221b419d38b64822d23511"
+      "bytes": 127348,
+      "SHA256": "b29499dc778f06d7183ca22dc27ed3f5c174ebea157ebc240c49e50e5262d721"
     },
     {
       "path": "assets/skills/frost-f2-4/atlas.json",
@@ -148,8 +148,8 @@
     },
     {
       "path": "equipment-store.js",
-      "bytes": 8816,
-      "SHA256": "2df7b5b2f0169831f2a515160c06d849f5c5bf07208b99f1627841811e635200"
+      "bytes": 9032,
+      "SHA256": "97c71b7ca6e82dd63b82fa24702c28ec58489c9488ee0cdc08fff2eac0d576d3"
     },
     {
       "path": "weapon-render.js",
@@ -158,13 +158,58 @@
     },
     {
       "path": "gear-data.js",
-      "bytes": 1011,
-      "SHA256": "52f2a7a4f17815d0ccd19a58a9fc4ddb89b1bac4f8c86150c6d9ef75835ba18d"
+      "bytes": 1234,
+      "SHA256": "d3cd7f99a20b1eb6c05ed37a2eb7359d3f930a2261c662cb9a7ae13571d8747b"
     },
     {
       "path": "gear-render.js",
-      "bytes": 17857,
-      "SHA256": "7e74d3d1de6a9881f57dcb6d49c239b5ea093ae58b6ed836f1f6b3141e0c175c"
+      "bytes": 21133,
+      "SHA256": "cb6a648c936f47de076fc30ac8bb5d303a9128ee96d94011b861f0025c1076c0"
+    },
+    {
+      "path": "level-data.js",
+      "bytes": 3446,
+      "SHA256": "26657a23b8a4e475e09785a06882f1a97f128fff166787a939de85f5104aac4a"
+    },
+    {
+      "path": "progress-store.js",
+      "bytes": 6500,
+      "SHA256": "0bc48dccaa003045ca51f36fc62977722b0ebdc08959754fc6fabbddfa83a8fc"
+    },
+    {
+      "path": "ravine-map.js",
+      "bytes": 7041,
+      "SHA256": "eac4d6d8f5a9d43d7e7ac26f734d0d1a43121cafe5fb864ab91f209af30bb678"
+    },
+    {
+      "path": "ravine-scene.js",
+      "bytes": 12955,
+      "SHA256": "dafddbcdf7edcb93b41cfaf0f769efb8c5b4288cb1051ee3772f8941308d2ae0"
+    },
+    {
+      "path": "ravine-render.js",
+      "bytes": 17214,
+      "SHA256": "e47c30dc86adc4211c323c193375e0ebff80478be7157f8b6743617ad04c2e93"
+    },
+    {
+      "path": "assets/ravine-foes-f3-1/atlas.json",
+      "bytes": 4653,
+      "SHA256": "508ad44937ee9c7d1ea0f4dfd0caf695f48325232a9c52fb52dc3a9714550b4d"
+    },
+    {
+      "path": "assets/ravine-foes-f3-1/atlas.webp",
+      "bytes": 167640,
+      "SHA256": "262b6f2b66300ec323e6e249400f5160cac1e227dca384225d15c238d2605596"
+    },
+    {
+      "path": "assets/ravine-f3-1/water-bed.webp",
+      "bytes": 53934,
+      "SHA256": "f2cf667b2d72f288a25604b771c655ef373386ad34857b7c0d03ed7810d44336"
+    },
+    {
+      "path": "assets/ravine-f3-1/bridge-stone.webp",
+      "bytes": 84172,
+      "SHA256": "e1f8a6374d35447bfd389ad142cb8bb3535ed997b173c44adda93cc31b7c228f"
     }
   ],
   "privateReferenceIncluded": false,

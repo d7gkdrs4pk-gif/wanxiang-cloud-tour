@@ -9,3 +9,10 @@ The runtime draws the armour inside the same body transform as the hero, after t
 The medicine drop uses the same glazed-bottle icon above a fixed floor contact shadow. A successful `potion-use` draws a small rear floor ring and three foreground leaves; these two layers consume the same real event and do not create a persistent shield, change health, or advance any timer. Simulation owns all healing, counts, cooldowns and equipment values.
 
 The actual Canvas contact sheet and enlarged idle diagnostic are technical art checks. They do not replace final normal-gameplay camera screenshots, touch operation, or performance verification. The enlarged diagnostic is explicitly not proof of mobile viewing quality.
+
+
+## F.3.1 Flowing Spring armour
+
+`flowcoat` (流泉轻甲) is original procedural artwork derived from the same 28 authored torso masks. Its cool blue-grey lamellae, cold silver bindings and three-wave crest are painted in the original body coordinate system, before the independent sword and restored hand. Original bamboo and cloth drawing paths are retained. Each new flowcoat cache is tightly cropped to its alpha bounds, adding torso-sized surfaces instead of another set of full-source-resolution sprites. The flowcoat icon is a separately cached material/crest variation of the original armour design.
+
+No third-party equipment image, new character atlas, downloaded model, Runway generation, gameplay-state mutation, or per-frame pixel readback is used. The gameplay effect (armour 1; medicine recovery cooldown 6 seconds) is defined by the shared catalogue and simulation rather than the artwork. The unique item is awarded only by a real, non-practice second-chapter boss victory.

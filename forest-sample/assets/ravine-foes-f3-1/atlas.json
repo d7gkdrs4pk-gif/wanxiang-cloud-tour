@@ -1,0 +1,235 @@
+{
+  "version": "F.3.1",
+  "image": "atlas.webp",
+  "png": "atlas.png",
+  "width": 512,
+  "height": 512,
+  "columns": 2,
+  "rows": 2,
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "coordinates": "top-left source texture pixels; anchor/bounds relative to cell",
+  "alpha": true,
+  "frames": [
+    {
+      "name": "reed-idle",
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "anchor": {
+        "x": 128,
+        "y": 232
+      },
+      "bounds": {
+        "x": 52,
+        "y": 21,
+        "w": 152,
+        "h": 211
+      },
+      "facing": "down-left",
+      "pose": "idle",
+      "source": {
+        "cellRect": [
+          0,
+          0,
+          627,
+          560
+        ],
+        "trimRect": [
+          101,
+          14,
+          478,
+          541
+        ]
+      },
+      "sourceAlphaBounds": [
+        103,
+        16,
+        476,
+        539
+      ],
+      "sourceScale": 0.40227703984819735
+    },
+    {
+      "name": "reed-attack",
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256,
+      "rect": {
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "anchor": {
+        "x": 128,
+        "y": 232
+      },
+      "bounds": {
+        "x": 32,
+        "y": 23,
+        "w": 193,
+        "h": 209
+      },
+      "facing": "down-left",
+      "pose": "attack",
+      "source": {
+        "cellRect": [
+          627,
+          0,
+          627,
+          560
+        ],
+        "trimRect": [
+          26,
+          19,
+          509,
+          540
+        ]
+      },
+      "sourceAlphaBounds": [
+        28,
+        21,
+        507,
+        538
+      ],
+      "sourceScale": 0.40227703984819735
+    },
+    {
+      "name": "boss-idle",
+      "x": 0,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "rect": {
+        "x": 0,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "anchor": {
+        "x": 128,
+        "y": 232
+      },
+      "bounds": {
+        "x": 46,
+        "y": 20,
+        "w": 163,
+        "h": 212
+      },
+      "facing": "down-left",
+      "pose": "idle",
+      "source": {
+        "cellRect": [
+          0,
+          560,
+          627,
+          694
+        ],
+        "trimRect": [
+          50,
+          21,
+          545,
+          666
+        ]
+      },
+      "sourceAlphaBounds": [
+        52,
+        23,
+        543,
+        664
+      ],
+      "sourceScale": 0.32868217054263565
+    },
+    {
+      "name": "boss-attack",
+      "x": 256,
+      "y": 256,
+      "w": 256,
+      "h": 256,
+      "rect": {
+        "x": 256,
+        "y": 256,
+        "w": 256,
+        "h": 256
+      },
+      "anchor": {
+        "x": 128,
+        "y": 232
+      },
+      "bounds": {
+        "x": 31,
+        "y": 30,
+        "w": 194,
+        "h": 202
+      },
+      "facing": "down-left",
+      "pose": "attack",
+      "source": {
+        "cellRect": [
+          627,
+          560,
+          627,
+          694
+        ],
+        "trimRect": [
+          4,
+          49,
+          595,
+          665
+        ]
+      },
+      "sourceAlphaBounds": [
+        6,
+        51,
+        593,
+        663
+      ],
+      "sourceScale": 0.32868217054263565
+    }
+  ],
+  "species": {
+    "reed": {
+      "idle": "reed-idle",
+      "attack": "reed-attack",
+      "nominalBodyHeightPixels": 211,
+      "recommendedVisibleHeightCSS": 56,
+      "recommendedCellDrawHeightCSS": 67.943128,
+      "groundAnchor": {
+        "x": 128,
+        "y": 232
+      },
+      "mirrorForRight": true,
+      "flying": false,
+      "animationScaleRule": "One shared source scale and runtime cell draw scale per species; never normalize each pose independently."
+    },
+    "boss": {
+      "idle": "boss-idle",
+      "attack": "boss-attack",
+      "nominalBodyHeightPixels": 212,
+      "recommendedVisibleHeightCSS": 120,
+      "recommendedCellDrawHeightCSS": 144.90566,
+      "groundAnchor": {
+        "x": 128,
+        "y": 232
+      },
+      "mirrorForRight": true,
+      "flying": false,
+      "animationScaleRule": "One shared source scale and runtime cell draw scale per species; never normalize each pose independently."
+    }
+  },
+  "aliases": {
+    "reed-walk": "reed-attack",
+    "boss-walk": "boss-attack"
+  },
+  "source": "Original OpenAI ImageGen creature artwork generated for this project. No third-party game creatures.",
+  "technicalProcessing": "Nonuniform source row cells follow the actual empty gutter; trim alpha bounds with margin, discard alpha <=12 noise only, use one scale per species, pack at fixed foot baseline, lossless encode. No repaint or chroma key."
+}

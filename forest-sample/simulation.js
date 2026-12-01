@@ -1,5 +1,7 @@
 import { weaponById, normalizeWeaponId, maxQuickRanks, MIN_ATTACK_INTERVAL } from './weapon-data.js?v=f2-9';
-import { armorById, normalizeArmorId, POTION } from './gear-data.js?v=f2-10';
+import { armorById, normalizeArmorId, POTION } from './gear-data.js?v=f3-1';
+import { levelById, normalizeLevelId } from './level-data.js?v=f3-1';
+import { RAVINE_SPAWN, RAVINE_GUARDIAN, terrainLegal, projectToLand, routeDirection, ravineLineLegal } from './ravine-map.js?v=f3-1';
 
 // Original, dependency-free forest sample simulation. All x/y positions are
 // ground/foot coordinates. Call step with real elapsed seconds; menus pause it.
@@ -18,32 +20,25 @@ const ENEMY = {
   seed: { name: '苔芽', hp: 2, r: 13, speed: 61, damage: 10, xp: 2 },
   moth: { name: '月蛾', hp: 2, r: 11, speed: 94, damage: 8, xp: 3 },
   shroom: { name: '伞灵', hp: 4, r: 18, speed: 44, damage: 14, xp: 4 },
+  reed: { name: '苇灯妖', hp: 5, r: 16, speed: 56, damage: 11, xp: 5 },
   stag: { name: '古木灵鹿', hp: 130, r: 32, speed: 69, damage: 23, xp: 0 }
 };
 
 
 // Five authored beats share the same traversable forest. Timers open encounters,
 // but victory still requires defeating the guardian; no timer grants a free win.
-export const LEVEL_RULES = Object.freeze({
-  id: 'forest-1', title: '雾林初试', targetDuration: 180,
-  eliteAt: 65, guardianAt: 150, finalWaveEndsAt: 144, enemyCap: 28,
-  elite: Object.freeze({ name: '苔甲伞将', hp: 44, r: 25, speed: 56, damage: 18,
-    scale: 1.35, xp: 12, windup: .82, attackRadius: 118, recover: .8, cooldown: 3 }),
-  guardian: Object.freeze({ windup: .9, attackRadius: 155, recover: 1.05, cooldown: 2.5,
-    chargeWindup: .9, chargeLength: 240, chargeRadius: 34, chargeDuration: .55, chargeRecover: 1.1 })
-});
-const STAGES = [
-  { id: 'trail', title: '入林试锋', objective: '沿古径前行 · 斩妖凝聚灵光' },
-  { id: 'gathering', title: '群妖渐起', objective: '留意疾行月蛾 · 借清霜破突围' },
-  { id: 'elite', title: '苔甲拦路', objective: '留意孢息蓄力 · 击败苔甲伞将' },
-  { id: 'surge', title: '林海围攻', objective: '借升级稳住阵脚 · 迎接古木守关' },
-  { id: 'guardian', title: '古木守关', objective: '横移避开鹿角冲锋 · 趁收势回身出剑' }
-];
+export const LEVEL_RULES = levelById('forest-1').rules;
 
 export class ForestRun {
   constructor(options = {}) {
     this.seed = ((typeof options === 'number' ? options : options.seed) ?? 0xF01736) >>> 0;
     this.mode = options.mode === 'guardian-trial' ? 'guardian-trial' : 'story';
+    const levelId = normalizeLevelId(options.levelId);
+    Object.defineProperty(this, 'levelId', { value: levelId, enumerable: true });
+    Object.defineProperty(this, 'levelDefinition', { value: levelById(levelId), enumerable: true });
+    Object.defineProperty(this, 'rules', { value: this.levelDefinition.rules, enumerable: true });
+    Object.defineProperty(this, 'stages', { value: this.levelDefinition.stages, enumerable: true });
+    Object.defineProperty(this, 'practice', { value: options.preview === true || (levelId === 'ravine-2' && this.mode === 'guardian-trial'), enumerable: true });
     this.trialRelicChoice = this.mode === 'guardian-trial' && options.trialRelicChoice === true;
     // Equipment is chosen when constructing the next run, never mid-combat.
     // Catalogue values are authoritative; caller-supplied weapon stats/loot are ignored.
@@ -71,13 +66,13 @@ export class ForestRun {
     this.phase = 'play'; this.bossSpawned = false; this.chestSpawned = false;
     this.eliteSpawned = false; this.eliteDefeated = false; this._stageIndex = 0;
     this.encounters = { eliteSpawnedAt: null, eliteDefeatedAt: null, guardianSpawnedAt: null, guardianDefeatedAt: null };
-    this.stageHistory = [{ id: STAGES[0].id, time: 0 }];
+    this.stageHistory = [{ id: this.stages[0].id, time: 0 }];
     this.chestOpened = false; this.levelChoices = []; this.upgradeTitle = '';
     this.trialPreset = []; this.loot = [];
     this.consumables = { potionCount: POTION.startingCount, potionMax: POTION.capacity,
-      potionHeal: POTION.heal, potionCooldown: 0, potionCooldownMax: POTION.cooldown,
+      potionHeal: POTION.heal, potionCooldown: 0, potionCooldownMax: this.armor.potionCooldown ?? POTION.cooldown,
       potionsUsed: 0, potionsPickedUp: 0, potionHealing: 0 };
-    this._ordinaryPotionKills = 0;
+    this._ordinaryPotionKills = 0; this._projectileAttackHits = new Set();
     this._upgradeCounts = Object.fromEntries(UPGRADE_IDS.map(id => [id, 0]));
     this.relic = null; this._pendingUpgrades = [];
     this.relicState = { effectiveMelee: 0, windStrikes: 0, windProcs: 0,
@@ -96,9 +91,11 @@ export class ForestRun {
     this.enemies = []; this.projectiles = []; this.drops = [];
     this.effects = []; this.numbers = [];
     this.notice = { text: '左侧拖动走位，靠近敌人自动出剑', t: 0, duration: 6 };
+    if (this.levelId === 'ravine-2') { this.player.x = RAVINE_SPAWN.x; this.player.y = RAVINE_SPAWN.y; }
     this._pushOut(this.player);
     if (this.mode === 'guardian-trial') { this._setupGuardianTrial(); if (this.trialRelicChoice) this._openUpgrade('relic-trial'); }
     this._placeStartingPotion();
+    if (this.levelId === 'ravine-2' && this.mode === 'story') this._spawn('reed',{position:{x:935,y:1005}});
     return this._ui();
   }
 
@@ -119,10 +116,15 @@ export class ForestRun {
     this._stageIndex = 4; this.stageHistory = [{ id: 'guardian', time: 0 }];
     // Initial healing has already been applied; no phantom pickups or rewards.
     this.effects = []; this.numbers = [];
-    this.notice = { text: '首领试炼 · 固定六次修行 · 横移躲冲锋，收势时出剑', t: 0, duration: 5 };
+    this.notice = { text: this.levelId === 'ravine-2' ? '山涧演练 · 不计通关奖励 · 过桥侧避水刃' : '首领试炼 · 固定六次修行 · 横移躲冲锋，收势时出剑', t: 0, duration: 5 };
+    if (this.levelId === 'ravine-2') this._spawn('reed', { position: { x: RAVINE_GUARDIAN.x - 25, y: RAVINE_GUARDIAN.y + 155 } });
   }
 
   _trialPositions() {
+    if (this.levelId === 'ravine-2') {
+      const player = { ...RAVINE_SPAWN, r: PLAYER_R }, guardian = { ...RAVINE_GUARDIAN, r: ENEMY.stag.r };
+      this._pushOut(player); this._pushOut(guardian); return { player, guardian };
+    }
     const candidates = [{ x: 800, y: 1120 }];
     for (let ring = 1; ring <= 9; ring++) for (let i = 0; i < 16; i++) {
       const angle = i * Math.PI / 8;
@@ -148,31 +150,31 @@ export class ForestRun {
   _chapterIndex() {
     if (this.bossSpawned) return 4;
     if (this.eliteDefeated) return 3;
-    if (this.time >= LEVEL_RULES.eliteAt) return 2;
+    if (this.time >= this.rules.eliteAt) return 2;
     return this.time >= 30 ? 1 : 0;
   }
 
   get chapter() {
-    const index = this._chapterIndex(), stage = STAGES[index];
+    const index = this._chapterIndex(), stage = this.stages[index];
     const major = this.enemies.find(e => !e.dead && (index === 2 ? e.elite : e.type === 'stag'));
     const start = index === 0 ? 0 : index === 1 ? 30 : this.encounters.eliteDefeatedAt ?? 90;
-    const end = index === 0 ? 30 : index === 1 ? LEVEL_RULES.eliteAt : LEVEL_RULES.guardianAt;
+    const end = index === 0 ? 30 : index === 1 ? this.rules.eliteAt : this.rules.guardianAt;
     const progress = index === 2 || index === 4 ? major ? 1 - major.hp / major.maxHp : this.phase === 'won' ? 1 : 0
       : (this.time - start) / Math.max(1, end - start);
-    return { id: LEVEL_RULES.id, title: this.mode === 'guardian-trial' ? '首领试炼' : LEVEL_RULES.title, stageId: stage.id, stageTitle: stage.title,
-      stageIndex: index, totalStages: STAGES.length, stageProgress: clamp(progress, 0, 1),
-      objective: index === 3 && !this.chestOpened ? '拾取精英宝箱 · 备战古木灵鹿' : stage.objective,
+    return { id: this.rules.id, title: this.mode === 'guardian-trial' ? this.levelId === 'ravine-2' ? '山涧演练' : '首领试炼' : this.rules.title, stageId: stage.id, stageTitle: stage.title,
+      stageIndex: index, totalStages: this.stages.length, stageProgress: clamp(progress, 0, 1),
+      objective: index === 3 && !this.chestOpened ? '拾取精英宝箱 · 备战' + this.rules.guardian.name : stage.objective,
       eliteSpawned: this.eliteSpawned, eliteDefeated: this.eliteDefeated, bossSpawned: this.bossSpawned,
-      elapsed: this.time, targetDuration: LEVEL_RULES.targetDuration };
+      elapsed: this.time, targetDuration: this.rules.targetDuration };
   }
 
   _updateChapter() {
     const index = this._chapterIndex();
     if (index === this._stageIndex) return;
     this._stageIndex = index;
-    this.stageHistory.push({ id: STAGES[index].id, time: this.time });
-    if (this.stageHistory.length > STAGES.length) this.stageHistory.shift();
-    this.notice = { text: STAGES[index].title + ' · ' + STAGES[index].objective, t: 0, duration: 4 };
+    this.stageHistory.push({ id: this.stages[index].id, time: this.time });
+    if (this.stageHistory.length > this.stages.length) this.stageHistory.shift();
+    this.notice = { text: this.stages[index].title + ' · ' + this.stages[index].objective, t: 0, duration: 4 };
   }
 
   setObstacles(obstacles = []) {
@@ -210,6 +212,7 @@ export class ForestRun {
 
   _legal(x, y, r) {
     if (x < r + 8 || y < r + 8 || x > WORLD - r - 8 || y > WORLD - r - 8) return false;
+    if (this.levelId === 'ravine-2' && !terrainLegal(x, y, r)) return false;
     return !this.obstacles.some(o => (x - o.x) ** 2 + (y - o.y) ** 2 < (r + o.r) ** 2);
   }
 
@@ -232,13 +235,18 @@ export class ForestRun {
     }
     a.x = clamp(a.x, r + 8, WORLD - r - 8);
     a.y = clamp(a.y, r + 8, WORLD - r - 8);
+    if (this.levelId === 'ravine-2' && !terrainLegal(a.x, a.y, r)) { const q = projectToLand(a.x, a.y, r); a.x = q.x; a.y = q.y; }
+    if (this.levelId === 'ravine-2' && !this._legal(a.x,a.y,r)) {
+      for (let reach=4;reach<=100;reach+=4) for(let i=0;i<16;i++){const angle=i*Math.PI/8,x=a.x+Math.cos(angle)*reach,y=a.y+Math.sin(angle)*reach;if(this._legal(x,y,r)){a.x=x;a.y=y;return;}}
+    }
   }
 
   _move(a, dx, dy) {
     const r = a.r || 5;
-    if (this._legal(a.x + dx, a.y + dy, r)) { a.x += dx; a.y += dy; return; }
-    if (this._legal(a.x + dx, a.y, r)) a.x += dx;
-    if (this._legal(a.x, a.y + dy, r)) a.y += dy;
+    const can=(x,y)=>this._legal(x,y,r)&&(this.levelId!=='ravine-2'||ravineLineLegal(a,{x,y},r));
+    if (can(a.x + dx, a.y + dy)) { a.x += dx; a.y += dy; return; }
+    if (can(a.x + dx, a.y)) a.x += dx;
+    if (can(a.x, a.y + dy)) a.y += dy;
   }
 
   _effect(type, x, y, r, duration, extra = {}) {
@@ -357,7 +365,7 @@ export class ForestRun {
         c.potionCount <= 0 || c.potionCooldown > 1e-9) return false;
     const healed = Math.min(POTION.heal, p.maxHp - p.hp);
     if (!(healed > 0)) return false;
-    p.hp += healed; c.potionCount--; c.potionCooldown = POTION.cooldown;
+    p.hp += healed; c.potionCount--; c.potionCooldown = c.potionCooldownMax;
     c.potionsUsed++; c.potionHealing += healed;
     this._number(p.x, p.y - 28, '+' + Math.round(healed), '#a9ecc3');
     this._effect('potion-use', p.x, p.y, 26, .7,
@@ -376,7 +384,7 @@ export class ForestRun {
       castId: source === 'pulse' ? sourceId : null, hitAt: this.time, damage,
       dirX: ux, dirY: uy, dx: ux, dy: uy };
     this._number(e.x, e.y - 22, damage);
-    this._effect('impact', e.x, e.y, e.r + 8, .2, { enemyType: e.type, ...hit });
+    this._effect('impact', e.x, e.y, e.r + 8, .2, { enemyType: e.type, variant:e.variant||null, levelId:this.levelId, ...hit });
     if (e.type !== 'stag' && !e.elite) {
       if (source === 'melee') {
         e.staggerT = MELEE_STAGGER;
@@ -386,10 +394,10 @@ export class ForestRun {
     if (e.hp > 0) return;
     e.dead = true; this.kills++;
     this.effects = this.effects.filter(fx => fx.enemyId !== e.id ||
-      (fx.type !== 'warning' && !fx.type.startsWith('guardian-')));
+      (fx.type !== 'warning' && !fx.type.startsWith('guardian-') && fx.type!=='reed-warning' && fx.type!=='ravine-warning'));
     if (e.type === 'stag') { e.mode = 'defeated'; e.moving = false; }
     this._effect('death', e.x, e.y, e.r * 1.6, .45,
-      { enemyType: e.type, elite: e.elite, scale: e.scale,
+      { enemyType: e.type, variant:e.variant||null, levelId:this.levelId, elite: e.elite, scale: e.scale,
         facingX: e.dirX || 0, facingY: e.dirY ?? 1, wasMoving: e.moving === true, ...hit });
     if (e.type === 'stag') { this._awardWeaponLoot(e, 'guardian'); this.encounters.guardianDefeatedAt = this.time; this._finish('won'); return; }
     if (e.elite) {
@@ -397,10 +405,10 @@ export class ForestRun {
       this.eliteDefeated = true; this.encounters.eliteDefeatedAt = this.time;
       this._spawnIn = Math.max(this._spawnIn, 6);
       this.chestSpawned = true; this._drop('chest', e.x + 30, e.y + 16, 1);
-      this._drop('xp', e.x, e.y, LEVEL_RULES.elite.xp); this._heal(24);
+      this._drop('xp', e.x, e.y, this.rules.elite.xp); this._heal(24);
       this._effect('chest', e.x, e.y, 64, .7, { elite: true });
       this._updateChapter();
-      this.notice = { text: '苔甲伞将已破 · 宝箱与灵光落在身旁', t: 0, duration: 4 };
+      this.notice = { text: this.rules.elite.name + '已破 · 宝箱与灵光落在身旁', t: 0, duration: 4 };
       return;
     }
     this._drop('xp', e.x, e.y, e.xp ?? ENEMY[e.type].xp);
@@ -418,11 +426,14 @@ export class ForestRun {
         (source !== 'elite' && source !== 'guardian') ||
         (source === 'elite' && !enemy.elite) ||
         (source === 'guardian' && enemy.type !== 'stag')) return false;
+    if (this.practice) return false;
     let awarded = false;
-    for (const [id, category] of [['xuantie', 'weapon'], ['bamboo', 'armor']]) {
+    const rewards = [['xuantie','weapon'],['bamboo','armor']];
+    if (this.levelId === 'ravine-2' && this.mode === 'story' && source === 'guardian') rewards.push(['flowcoat','armor']);
+    for (const [id, category] of rewards) {
       if (this.loot.some(item => item.id === id)) continue;
-      const item = { id, itemId: id, category,
-        dropId: `${this.mode}:${this.seed}:${source}:${enemy.id}:${id}`,
+      const item = { id, itemId: id, category, levelId:this.levelId, practice:this.practice,
+        dropId: `${this.levelId==='forest-1'?'':this.levelId+':'}${this.mode}:${this.seed}:${source}:${enemy.id}:${id}`,
         source, mode: this.mode, enemyId: enemy.id, obtainedAt: this.time };
       this.loot.push(item);
       this._effect('weapon-loot', enemy.x + (category === 'armor' ? 20 : -20), enemy.y, enemy.r + 12, .95,
@@ -456,9 +467,9 @@ export class ForestRun {
 
   _spawn(type, options = {}) {
     const elite = options.elite === true, required = elite || type === 'stag';
-    const cap = LEVEL_RULES.enemyCap - (required ? 0 : 2);
+    const cap = this.rules.enemyCap - (required ? 0 : 2);
     if (this.enemies.filter(e => !e.dead).length >= cap) return false;
-    const p = this.player, spec = elite ? LEVEL_RULES.elite : ENEMY[type];
+    const p = this.player, spec = elite ? this.rules.elite : type === 'stag' && this.levelId === 'ravine-2' ? { ...ENEMY.stag, name: this.rules.guardian.name, hp: this.rules.guardian.hp } : ENEMY[type];
     if (!spec) return false;
     let position = options.position && this._legal(options.position.x, options.position.y, spec.r)
       ? { x: options.position.x, y: options.position.y } : null;
@@ -480,7 +491,7 @@ export class ForestRun {
     if (!position) return false;
     const tier = required ? 0 : this.time >= 100 ? 2 : this.time >= 30 ? 1 : 0;
     const hp = spec.hp + tier;
-    const e = { id: ++this._id, type, name: spec.name, ...position, r: spec.r,
+    const e = { id: ++this._id, type, ...(this.levelId === 'ravine-2' && type === 'stag' ? { variant:'ravine' } : {}), name: spec.name, ...position, r: spec.r,
       hp, maxHp: hp, speed: spec.speed + tier * 3, damage: spec.damage, xp: spec.xp + Math.floor(tier / 2),
       elite, scale: elite ? spec.scale : 1, tier, dirX: 0, dirY: 1,
       moving: false, mode: 'chase', attackT: 0, attackCooldown: required ? 2 : 0,
@@ -488,16 +499,19 @@ export class ForestRun {
       hurtDX: 0, hurtDY: 0, staggerT: 0, knockT: 0, knockDX: 0, knockDY: 0,
       spawnT: .65, animT: this._random() * 5, dead: false };
     if (type === 'stag') Object.assign(e, { attackKind: null, nextAttackKind: 'charge', attackSerial: 0,
-      attackHit: false, phaseDuration: 0, attackRadius: LEVEL_RULES.guardian.chargeRadius,
+      attackHit: false, phaseDuration: 0, attackRadius: this.rules.guardian.chargeRadius,
       startX: e.x, startY: e.y, endX: e.x, endY: e.y, warnX: e.x, warnY: e.y });
+    if (e.variant === 'ravine') e.nextAttackKind = 'water-fan';
+    if (type === 'reed') Object.assign(e,{ attackSerial:0, phaseDuration:0, attackCooldown:.8, warnX:e.x,warnY:e.y });
     this.enemies.push(e);
-    this._effect('spawn', e.x, e.y, e.r + 12, .5, { enemyType: type, elite });
+    this._effect('spawn', e.x, e.y, e.r + 12, .5, { enemyType: type, variant:e.variant||null, levelId:this.levelId, elite });
     return true;
   }
 
   _chase(e, dt) {
     const p = this.player, dx = p.x - e.x, dy = p.y - e.y, d = Math.hypot(dx, dy) || 1;
-    let vx = dx / d, vy = dy / d;
+    const route = this.levelId === 'ravine-2' ? routeDirection(e,p) : null;
+    let vx = route ? route.x : dx / d, vy = route ? route.y : dy / d;
     for (const o of this.obstacles) {
       const ax = e.x - o.x, ay = e.y - o.y, ad = Math.hypot(ax, ay) || .01;
       const reach = o.r + e.r + 44;
@@ -516,7 +530,7 @@ export class ForestRun {
   _guardianChargeDistance(e, dx, dy) {
     // Clip the authored straight corridor before drawing it. The boss then
     // follows this exact segment, never the sliding movement helper.
-    let distance = LEVEL_RULES.guardian.chargeLength;
+    let distance = this.rules.guardian.chargeLength;
     const edge = e.r + 8;
     if (dx > .000001) distance = Math.min(distance, (WORLD - edge - e.x) / dx);
     if (dx < -.000001) distance = Math.min(distance, (edge - e.x) / dx);
@@ -538,12 +552,12 @@ export class ForestRun {
       shape: e.attackKind === 'charge' ? 'capsule' : 'circle',
       startX: e.startX, startY: e.startY, endX: e.endX, endY: e.endY,
       warnX: e.warnX, warnY: e.warnY, dirX: e.dirX, dirY: e.dirY,
-      windup: e.windupDuration, chargeDuration: LEVEL_RULES.guardian.chargeDuration,
+      windup: e.windupDuration, chargeDuration: this.rules.guardian.chargeDuration,
       recoverDuration: e.recoverDuration };
   }
 
   _beginGuardianAttack(e) {
-    const p = this.player, rule = LEVEL_RULES.guardian;
+    const p = this.player, rule = this.rules.guardian;
     const dx = p.x - e.x, dy = p.y - e.y, distance = Math.hypot(dx, dy);
     let ux = distance > .000001 ? dx / distance : e.dirX || 0;
     let uy = distance > .000001 ? dy / distance : e.dirY || 1;
@@ -573,11 +587,12 @@ export class ForestRun {
 
   _guardianRecover(e) {
     e.mode = 'recover'; e.attackT = 0; e.phaseDuration = e.recoverDuration;
-    e.attackCooldown = LEVEL_RULES.guardian.cooldown; e.moving = false;
+    e.attackCooldown = this.rules.guardian.cooldown; e.moving = false;
   }
 
   _updateGuardian(e, dt) {
-    const rule = LEVEL_RULES.guardian;
+    const rule = this.rules.guardian;
+    if (e.variant === 'ravine') { this._updateRavineGuardian(e,dt); return; }
     if (e.mode === 'windup') {
       e.moving = false; e.attackT += dt;
       if (e.attackT + .000000001 < e.phaseDuration) return;
@@ -625,6 +640,140 @@ export class ForestRun {
     this._chase(e, dt);
   }
 
+  _fanGeometry(e, rule, boss = false) {
+    return { enemyId:e.id, variant:boss?'ravine':null, levelId:this.levelId,
+      boss, attackSerial:e.attackSerial, attackKind:e.attackKind || 'reed-fan',
+      shape:'fan', warnX:e.warnX, warnY:e.warnY, startX:e.warnX, startY:e.warnY,
+      dirX:e.dirX, dirY:e.dirY, angle:Math.atan2(e.dirY,e.dirX),
+      windup:boss?rule.fanWindup:rule.windup,fanAngles:[...rule.fanAngles], range:boss?rule.fanRange:rule.range,
+      speed:boss?rule.fanSpeed:rule.speed, projectileRadius:boss?rule.fanRadius:rule.projectileRadius,
+      life:boss?1.8:rule.projectileLife, launchOffset:e.r+(boss?rule.fanRadius:rule.projectileRadius)+2, maxTravel:boss?rule.fanRange:rule.range };
+  }
+
+  _emitFan(e, rule, boss = false) {
+    const angle = Math.atan2(e.dirY,e.dirX), radius = boss ? rule.fanRadius : rule.projectileRadius;
+    for (const offset of rule.fanAngles) {
+      const ux = Math.cos(angle+offset), uy = Math.sin(angle+offset), speed = boss?rule.fanSpeed:rule.speed;
+      const x = e.warnX + ux * (e.r + radius + 2), y = e.warnY + uy * (e.r + radius + 2);
+      this.projectiles.push({ id:++this._id,type:boss?'water-blade':'reed-bolt',variant:boss?'ravine':null,
+        enemyId:e.id, attackSerial:e.attackSerial, x,y,startX:x,startY:y,dirX:ux,dirY:uy,
+        vx:ux*speed,vy:uy*speed,r:radius,t:0,life:boss?1.8:rule.projectileLife,
+        originX:e.warnX,originY:e.warnY,maxTravel:boss?rule.fanRange:rule.range,
+        damage:e.damage,dead:false });
+    }
+    if (this.projectiles.length>90) this.projectiles.splice(0,this.projectiles.length-90);
+    this._effect(boss?'ravine-release':'reed-release',e.warnX,e.warnY,40,.3,this._fanGeometry(e,rule,boss));
+  }
+
+  _updateReed(e,dt) {
+    const rule = this.rules.reed;
+    if (e.spawnT>0) { e.moving=false; return; }
+    if (e.mode==='windup') {
+      e.moving=false;e.attackT+=dt;
+      if (e.attackT+1e-9>=rule.windup) {
+        this.effects=this.effects.filter(f=>f.type!=='reed-warning'||f.enemyId!==e.id||f.attackSerial!==e.attackSerial);
+        this._emitFan(e,rule);e.mode='recover';e.attackT=0;e.phaseDuration=rule.recover;e.attackCooldown=rule.cooldown;
+      }
+      return;
+    }
+    if (e.mode==='recover') {
+      e.moving=false;e.attackT+=dt;
+      if (e.attackT+1e-9>=rule.recover) {e.mode='chase';e.attackT=0;e.phaseDuration=0;}
+      return;
+    }
+    const dx=this.player.x-e.x,dy=this.player.y-e.y,d=Math.hypot(dx,dy);
+    if (e.attackCooldown<=0&&d<rule.range) {
+      const length=d||1;e.dirX=dx/length;e.dirY=dy/length;e.warnX=e.x;e.warnY=e.y;
+      e.attackSerial++;e.mode='windup';e.attackT=0;e.phaseDuration=rule.windup;e.moving=false;
+      this._effect('reed-warning',e.x,e.y,rule.range,rule.windup,this._fanGeometry(e,rule));return;
+    }
+    // Stop between bursts when already at a readable ranged spacing. If on the
+    // other bank, still follow bridge navigation rather than clustering in water.
+    if (d<230 && e.attackCooldown>0) {e.moving=false;return;}
+    this._chase(e,dt);
+  }
+
+  _ravineGeometry(e) {
+    if(e.attackKind==='water-fan')return this._fanGeometry(e,this.rules.guardian,true);
+    return {enemyId:e.id,variant:'ravine',levelId:this.levelId,boss:true,attackSerial:e.attackSerial,
+      attackKind:'tidal-ring',shape:'circle',warnX:e.warnX,warnY:e.warnY,startX:e.warnX,startY:e.warnY,
+      dirX:e.dirX,dirY:e.dirY,range:this.rules.guardian.attackRadius,innerRadius:0,
+      windup:this.rules.guardian.ringWindup,secondBeat:this.rules.guardian.ringSecondBeat};
+  }
+
+  _beginRavineAttack(e) {
+    const rule=this.rules.guardian,dx=this.player.x-e.x,dy=this.player.y-e.y,d=Math.hypot(dx,dy);
+    const kind=e.nextAttackKind||'water-fan';
+    if(d >= (kind==='water-fan'?rule.fanRange+50:rule.attackRadius+52))return false;
+    e.dirX=d>1e-8?dx/d:0;e.dirY=d>1e-8?dy/d:1;
+    e.warnX=e.startX=e.x;e.warnY=e.startY=e.y;e.endX=e.x;e.endY=e.y;
+    e.attackKind=kind;e.nextAttackKind=kind==='water-fan'?'tidal-ring':'water-fan';
+    e.attackSerial++;e.attackHit=false;e.attackT=0;e.mode='windup';e.moving=false;
+    e.attackRadius=kind==='water-fan'?rule.fanRadius:rule.attackRadius;
+    e.windupDuration=kind==='water-fan'?rule.fanWindup:rule.ringWindup;
+    e.recoverDuration=kind==='water-fan'?rule.fanRecover:rule.recover;e.phaseDuration=e.windupDuration;
+    this._effect('ravine-warning',e.x,e.y,kind==='water-fan'?rule.fanRange:rule.attackRadius,e.phaseDuration+(kind==='tidal-ring'?rule.ringSecondBeat+.05:0),this._ravineGeometry(e));return true;
+  }
+
+  _ravineTidalBeat(e,beat) {
+    this._effect('ravine-impact',e.warnX,e.warnY,this.rules.guardian.attackRadius,.45,{...this._ravineGeometry(e),beat});
+    if(!e.attackHit&&Math.hypot(this.player.x-e.warnX,this.player.y-e.warnY)<=this.rules.guardian.attackRadius+this.player.r)
+      e.attackHit=this._damagePlayer(e.damage,e.warnX,e.warnY);
+  }
+
+  _updateRavineGuardian(e,dt) {
+    const rule=this.rules.guardian;
+    if(e.mode==='windup') {
+      e.moving=false;e.attackT+=dt;
+      if(e.attackT+1e-9<e.phaseDuration)return;
+      if(e.attackKind==='water-fan')this.effects=this.effects.filter(f=>f.type!=='ravine-warning'||f.enemyId!==e.id||f.attackSerial!==e.attackSerial);
+      if(e.attackKind==='water-fan') {this._emitFan(e,rule,true);this._guardianRecover(e);}
+      else {this._ravineTidalBeat(e,0);e.mode='tidal';e.attackT=0;e.phaseDuration=rule.ringSecondBeat;}
+      return;
+    }
+    if(e.mode==='tidal') {
+      e.moving=false;e.attackT+=dt;
+      if(e.attackT+1e-9>=e.phaseDuration){this._ravineTidalBeat(e,1);this.effects=this.effects.filter(f=>f.type!=='ravine-warning'||f.enemyId!==e.id||f.attackSerial!==e.attackSerial);this._guardianRecover(e);}return;
+    }
+    if(e.mode==='recover') {
+      e.moving=false;e.attackT+=dt;
+      if(e.attackT+1e-9>=e.phaseDuration){e.mode='chase';e.attackT=0;e.phaseDuration=0;}return;
+    }
+    if(e.attackCooldown<=0&&this._beginRavineAttack(e))return;
+    this._chase(e,dt);
+  }
+
+  _segmentCircle(ax,ay,bx,by,cx,cy,r) {
+    const dx=bx-ax,dy=by-ay,n=dx*dx+dy*dy,t=n>0?clamp(((cx-ax)*dx+(cy-ay)*dy)/n,0,1):0;
+    return (ax+dx*t-cx)**2+(ay+dy*t-cy)**2<=r*r;
+  }
+
+  _updateProjectiles(dt) {
+    if(!this.projectiles.length)return;
+    const p=this.player,sweep=this._playerSweep||p;
+    for(const b of this.projectiles) {
+      if(b.dead)continue;
+      const ox=b.x,oy=b.y,amount=Math.min(dt,Math.max(0,b.life-b.t));b.t+=dt;b.x+=b.vx*amount;b.y+=b.vy*amount;
+      const rangeEnd=Math.hypot(b.x-b.originX,b.y-b.originY)>=b.maxTravel;
+      if(rangeEnd){b.x=b.originX+b.dirX*b.maxTravel;b.y=b.originY+b.dirY*b.maxTravel;}
+      // Water is intentionally traversable to a flying bolt; physical props
+      // block it using the same circular collision footprints as player walking.
+      if(this.obstacles.some(o=>this._segmentCircle(ox,oy,b.x,b.y,o.x,o.y,b.r+o.r))){b.dead=true;continue;}
+      const key=b.enemyId+':'+b.attackSerial;
+      if(this._projectileAttackHits.has(key)){b.dead=true;continue;}
+      if(this._segmentCircle(ox-sweep.x,oy-sweep.y,b.x-p.x,b.y-p.y,0,0,b.r+p.r)){
+        if(this._damagePlayer(b.damage,ox,oy))this._projectileAttackHits.add(key);
+        b.dead=true;
+        this._effect('water-hit',p.x,p.y,22,.22,{source:b.type,enemyId:b.enemyId,attackSerial:b.attackSerial,variant:b.variant});
+      }
+      if(rangeEnd||b.t>=b.life||b.x<b.r||b.y<b.r||b.x>WORLD-b.r||b.y>WORLD-b.r)b.dead=true;
+    }
+    this.projectiles=this.projectiles.filter(b=>!b.dead);
+    // All live projectile burst keys fit within this bound; trimming old keys
+    // cannot make a still-live burst hit a second time.
+    if(this._projectileAttackHits.size>180){const live=new Set(this.projectiles.map(b=>b.enemyId+':'+b.attackSerial));this._projectileAttackHits=new Set([...this._projectileAttackHits].filter(k=>live.has(k)));}
+  }
+
   _updateEnemy(e, dt) {
     e.animT += dt; e.hurtT = Math.max(0, e.hurtT - dt);
     e.hurtAge = Math.min(e.hurtDuration || HIT_REACTION, (e.hurtAge ?? HIT_REACTION) + dt);
@@ -641,6 +790,7 @@ export class ForestRun {
         if (e.knockT < .000001) e.knockT = 0;
       }
       if (staggered) { e.moving = false; return; }
+      if (e.type === 'reed') { this._updateReed(e,dt); return; }
       this._chase(e, dt);
       if (e.spawnT <= 0 && Math.hypot(e.x - this.player.x, e.y - this.player.y) < e.r + this.player.r + 3)
         this._damagePlayer(e.damage ?? ENEMY[e.type].damage, e.x, e.y);
@@ -648,7 +798,7 @@ export class ForestRun {
     }
     // Neither major enemy inflicts passive body-contact damage. During a tell,
     // its real damaging centre stays exactly where the visible warning began.
-    const rule = e.elite ? LEVEL_RULES.elite : LEVEL_RULES.guardian;
+    const rule = e.elite ? this.rules.elite : this.rules.guardian;
     if (e.spawnT > 0) { e.moving = false; return; }
     if (e.type === 'stag') { this._updateGuardian(e, dt); return; }
     if (e.mode === 'windup') {
@@ -678,8 +828,8 @@ export class ForestRun {
       if (d >= min || d < .001) continue;
       const amount = Math.min(1.1, (min - d) * .12), ux = dx / d * amount, uy = dy / d * amount;
       // Preserve the guardian's telegraphed center instead of moving its circle.
-      if (a.type !== 'stag' && !a.elite) this._move(a, -ux, -uy);
-      if (b.type !== 'stag' && !b.elite) this._move(b, ux, uy);
+      if (a.type !== 'stag' && !a.elite && !(a.type==='reed'&&a.mode==='windup')) this._move(a, -ux, -uy);
+      if (b.type !== 'stag' && !b.elite && !(b.type==='reed'&&b.mode==='windup')) this._move(b, ux, uy);
     }
   }
 
@@ -803,9 +953,9 @@ export class ForestRun {
   _finish(phase) {
     this.phase = phase; this.player.moving = false;
     this.levelChoices = []; this.upgradeTitle = ''; this.upgradeSource = null;
-    this.result = { mode: this.mode, weaponId: this.weaponId, weapon: { ...this.weapon },
+    this.result = { phase, levelId:this.levelId, levelTitle:this.levelDefinition.title, practice:this.practice, guardianDefeatedAt:this.encounters.guardianDefeatedAt, mode: this.mode, weaponId: this.weaponId, weapon: { ...this.weapon },
       armorId: this.armorId, armor: { ...this.armor }, consumables: { ...this.consumables },
-      loot: this._lootSnapshot(), trialPreset: [...this.trialPreset], time: this.time, kills: this.kills, level: this.player.level, chestOpened: this.chestOpened, build: this._buildSnapshot(), chapterId: LEVEL_RULES.id, chapterTitle: this.chapter.title, eliteDefeated: this.eliteDefeated };
+      loot: this._lootSnapshot(), trialPreset: [...this.trialPreset], time: this.time, kills: this.kills, level: this.player.level, chestOpened: this.chestOpened, build: this._buildSnapshot(), chapterId: this.rules.id, chapterTitle: this.chapter.title, eliteDefeated: this.eliteDefeated };
     this.enemies = this.enemies.filter(e => !e.dead);
   }
 
@@ -847,20 +997,20 @@ export class ForestRun {
       if (p.attackT >= ATTACK_END) { p.attackT = -1; p.attackPhase = 'idle'; }
       if (this.phase !== 'play') return;
     }
-    if (this.mode === 'story' && !this.eliteSpawned && this.time >= LEVEL_RULES.eliteAt && this._spawn('shroom', { elite: true })) {
+    if (this.mode === 'story' && !this.eliteSpawned && this.time >= this.rules.eliteAt && this._spawn('shroom', { elite: true, ...(this.levelId==='ravine-2'?{position:{x:990,y:1100}}:{}) })) {
       this.eliteSpawned = true; this.encounters.eliteSpawnedAt = this.time;
     }
-    if (this.mode === 'story' && !this.bossSpawned && this.eliteDefeated && this.time >= LEVEL_RULES.guardianAt && this._spawn('stag')) {
+    if (this.mode === 'story' && !this.bossSpawned && this.eliteDefeated && this.time >= this.rules.guardianAt && this._spawn('stag',this.levelId==='ravine-2'?{position:RAVINE_GUARDIAN}:{})) {
       this.bossSpawned = true; this.encounters.guardianSpawnedAt = this.time;
     }
     this._updateChapter();
-    if (this.mode === 'story' && !this.bossSpawned && this.time < LEVEL_RULES.finalWaveEndsAt) {
+    if (this.mode === 'story' && !this.bossSpawned && this.time < this.rules.finalWaveEndsAt) {
       this._spawnIn -= dt;
       if (this._spawnIn <= 0) {
         const eliteActive = this.eliteSpawned && !this.eliteDefeated;
         this._spawnIn = eliteActive ? 3.6 : this.time < 30 ? 2.1 : this.time < 65 ? 1.65 : this.time < 120 ? 1.2 : .95;
         const r = this._random();
-        this._spawn(eliteActive ? r < .72 ? 'seed' : 'moth' : this.time < 15 ? 'seed'
+        this._spawn(this.levelId === 'ravine-2' ? this.time < 12 ? 'reed' : r < .36 ? 'reed' : r < .67 ? 'seed' : r < .85 ? 'moth' : 'shroom' : eliteActive ? r < .72 ? 'seed' : 'moth' : this.time < 15 ? 'seed'
           : r < (this.time < 30 ? .62 : .43) ? 'seed' : r < .76 ? 'moth' : 'shroom');
         if (!eliteActive && this.time > 45 && this._random() < (this.time > 120 ? .4 : .22))
           this._spawn(this._random() < .55 ? 'seed' : 'moth');
@@ -869,6 +1019,8 @@ export class ForestRun {
 
     for (const e of this.enemies) { if (!e.dead) this._updateEnemy(e, dt); if (this.phase !== 'play') break; }
     this.enemies = this.enemies.filter(e => !e.dead);
+    if (this.phase !== 'play') return;
+    this._updateProjectiles(dt);
     if (this.phase !== 'play') return;
     this._separateEnemies(); this._updateDrops(dt);
     if (this.phase !== 'play') return;
@@ -898,7 +1050,7 @@ export class ForestRun {
 
   _ui() {
     const boss = this.enemies.find(e => !e.dead && (e.type === 'stag' || e.elite));
-    return { mode: this.mode, weaponId: this.weaponId, weapon: { ...this.weapon },
+    return { levelId:this.levelId, levelTitle:this.levelDefinition.title, practice:this.practice, mode: this.mode, weaponId: this.weaponId, weapon: { ...this.weapon },
       armorId: this.armorId, armor: { ...this.armor }, consumables: { ...this.consumables },
       loot: this._lootSnapshot(), trialRelicChoice: this.trialRelicChoice, build: this._buildSnapshot(), trialPreset: [...this.trialPreset],
       trialConfig: this.mode === 'guardian-trial' ? { title: '首领试炼 · 固定修行', preset: [...this.trialPreset], startLevel: 7, relicSelection: this.trialRelicChoice ? 'choose-one' : 'none' } : null,
@@ -908,7 +1060,7 @@ export class ForestRun {
       levelChoices: this.levelChoices.map(c => ({ ...c })), upgradeTitle: this.upgradeTitle,
       upgradeSource: this.upgradeSource, chestOpened: this.chestOpened,
       cooldowns: { attack: this.player.attackCooldown, pulse: this.player.pulseCooldown, pulseMax: this.stats.pulseInterval,
-        potion: this.consumables.potionCooldown, potionMax: POTION.cooldown },
+        potion: this.consumables.potionCooldown, potionMax: this.consumables.potionCooldownMax },
       notice: this.notice ? { ...this.notice } : null,
       result: this.result ? { ...this.result, weapon: { ...this.result.weapon }, armor: { ...this.result.armor },
         consumables: { ...this.result.consumables }, loot: this.result.loot.map(item => ({ ...item })) } : null };
@@ -917,7 +1069,7 @@ export class ForestRun {
   snapshot() {
     // JSON round-trip prevents a QA consumer from mutating live state.
     return JSON.parse(JSON.stringify({ ...this._ui(), seed: this.seed, rngState: this._rng,
-      world: { width: WORLD, height: WORLD }, stats: this.stats, chestSpawned: this.chestSpawned,
+      rules:this.rules,world: { width: WORLD, height: WORLD }, stats: this.stats, chestSpawned: this.chestSpawned,
       enemies: this.enemies, projectiles: this.projectiles, drops: this.drops,
       effects: this.effects, numbers: this.numbers, obstacles: this.obstacles }));
   }

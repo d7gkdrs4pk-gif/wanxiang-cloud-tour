@@ -13,7 +13,7 @@ from fontTools.ttLib import TTFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-INPUTS = ['index.html', 'main.js', 'simulation.js', 'style.css', 'guardian-render.js', 'relic-render.js', 'weapon-data.js', 'equipment-store.js', 'gear-data.js']
+INPUTS = ['index.html', 'main.js', 'simulation.js', 'style.css', 'guardian-render.js', 'relic-render.js', 'weapon-data.js', 'equipment-store.js', 'gear-data.js', 'level-data.js', 'progress-store.js', 'ravine-render.js']
 SOURCES = [
     ('serif', '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc', 'Noto Serif CJK SC'),
     ('sans', '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc', 'Noto Sans CJK SC'),

@@ -1,5 +1,5 @@
 {
-  "version": "F.2.10",
+  "version": "F.3.1",
   "author": "Project original procedural equipment artwork",
   "licensedExternalEquipmentAssets": [],
   "runwayGenerationUsed": false,
@@ -15,10 +15,19 @@
   "sourceHeroAtlasesModified": false,
   "attachmentLayerOrder": [
     "original-body",
-    "bamboo-armour-if-equipped",
+    "selected-armour-if-equipped",
     "independent-sword",
     "original-restored-hand"
   ],
-  "sourceSHA256": "7e74d3d1de6a9881f57dcb6d49c239b5ea093ae58b6ed836f1f6b3141e0c175c",
-  "weaponHookSHA256": "43a959e959f7153a831636e243af4bb5c81d85b526baced69dc4e2103fd61fb7"
+  "sourceSHA256": "cb6a648c936f47de076fc30ac8bb5d303a9128ee96d94011b861f0025c1076c0",
+  "weaponHookSHA256": "43a959e959f7153a831636e243af4bb5c81d85b526baced69dc4e2103fd61fb7",
+  "baseF210RendererSHA256": "7e74d3d1de6a9881f57dcb6d49c239b5ea093ae58b6ed836f1f6b3141e0c175c",
+  "flowcoat": {
+    "originalProceduralMaterial": true,
+    "reusesAuthoredTorsoPoses": 28,
+    "newCroppedCaches": 28,
+    "newCachedIcon": true,
+    "perFramePixelReadback": false,
+    "palette": "cool blue grey, cold silver, three-wave crest"
+  }
 }

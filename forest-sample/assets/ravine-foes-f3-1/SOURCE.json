@@ -1,0 +1,24 @@
+{
+  "version": "F.3.1",
+  "provider": "OpenAI ImageGen",
+  "generationType": "New original text-to-image RGBA sprites, not an edit of third-party artwork",
+  "generatedSourcePath": "/workspace/generated_images/exec-6e57973a-361a-43c9-954b-a5bdf638f442.png",
+  "projectSourcePath": "assets/ravine-foes-f3-1/source.png",
+  "sourceSHA256": "c73bfb381b6ec6e3d1116ca43c17b99ddeea4d93adc3c0ffecd090c60c34f9c5",
+  "sourceByteIdenticalToGeneratedOriginal": true,
+  "brief": "Four isolated painted fantasy sprites: reed/celadon lantern river spirit idle and firing; slate/jade antlered moss/riverstone deer idle and stomp; fixed oblique top-down daylight, transparent background without ground shadow.",
+  "styleReference": "Existing project-owned forest-sample/assets/enemies/atlas.webp was viewed for consistency. No external game artwork was used.",
+  "thirdPartyMedia": [],
+  "runtimeFiles": [
+    "assets/ravine-foes-f3-1/atlas.json",
+    "assets/ravine-foes-f3-1/atlas.webp"
+  ],
+  "technicalProcessing": "Nonuniform source row cells follow the actual empty gutter; trim alpha bounds with margin, discard alpha <=12 noise only, use one scale per species, pack at fixed foot baseline, lossless encode. No repaint or chroma key.",
+  "runtimeSHA256": {
+    "atlas.json": "508ad44937ee9c7d1ea0f4dfd0caf695f48325232a9c52fb52dc3a9714550b4d",
+    "atlas.webp": "262b6f2b66300ec323e6e249400f5160cac1e227dca384225d15c238d2605596"
+  },
+  "technicalEvidence": "technical-qa.json",
+  "diagnosticEvidence": "preview-css.png",
+  "isGameplayOrPerformanceEvidence": false
+}

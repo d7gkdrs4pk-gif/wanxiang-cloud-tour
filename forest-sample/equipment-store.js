@@ -1,7 +1,7 @@
-// F.2.10 local equipment ownership. No combat state, damage, consumables,
+// F.3.1 local equipment ownership. No combat state, damage, consumables,
 // currencies or numeric bonuses are stored here. The game supplies real loot.
 import { WEAPONS, DEFAULT_WEAPON_ID, STARTER_WEAPON_IDS } from './weapon-data.js?v=f2-9';
-import { ARMORS, DEFAULT_ARMOR_ID } from './gear-data.js?v=f2-10';
+import { ARMORS, DEFAULT_ARMOR_ID } from './gear-data.js?v=f3-1';
 
 export const EQUIPMENT_STORAGE_KEY = 'fengming-forest-equipment-v1';
 const VERSION = 2, MAX_SEEN = 128, MAX_SAVE_CHARS = 96000;
@@ -133,13 +133,14 @@ export function createEquipmentStore(options = {}) {
     // as well so an accidental large list cannot stall a mobile frame.
     const limit = Math.min(loot.length, 128); result.ignored = loot.length - limit;
     for (let i = 0; i < limit; i++) {
-      let id, dropId, source;
+      let id, dropId, source, levelId, mode, practice;
       try { const row = loot[i]; if (!plain(row)) { result.ignored++; continue; }
-        id = row.id; dropId = token(row.dropId); source = row.source;
+        id = row.id; dropId = token(row.dropId); source = row.source; levelId = row.levelId; mode = row.mode; practice = row.practice;
       } catch { result.ignored++; continue; }
       const inventory = typeof id === 'string' && weaponIds.has(id) ? owned
         : typeof id === 'string' && armorIds.has(id) ? ownedArmor : null;
-      if (!inventory || starterIds.has(id) || starterArmorIds.has(id) || !dropId || !sources.has(source)) {
+      if (!inventory || starterIds.has(id) || starterArmorIds.has(id) || !dropId || !sources.has(source) ||
+          (id === 'flowcoat' && (source !== 'guardian' || levelId !== 'ravine-2' || mode !== 'story' || practice !== false))) {
         result.ignored++; continue;
       }
       if (seen.has(pairKey(runId, dropId))) { result.duplicates.push(dropId); continue; }
