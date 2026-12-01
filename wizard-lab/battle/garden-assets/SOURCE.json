@@ -1,5 +1,5 @@
 {
-  "version": "W.03",
+  "version": "W.04",
   "date": "2026-12-01",
   "authoring": "Original project-authored procedural Three.js volumetric geometry and low-frequency ground-color/contact-AO texture",
   "implementation": "../garden.js",
@@ -8,22 +8,42 @@
   "geometry": "Beveled extruded stone panels, lathed ceramic planters, closed curved leaves, curved arch tubes, recessed opaque-frosted greenhouse panes and original copper vent",
   "texture": "384x576 RGBA DataTexture generated once at construction, with deterministic broad color fields and baked static contact shading; not a whole-scene background image",
   "license": "Project-original scene/art code; Three.js and BufferGeometryUtils retain their existing MIT license",
-  "simulationContract": "Only supplied circle obstacles are visually represented inside active walk bounds; foreground pot bases stay outside x+-3.55. Garden does not own collisions, lights, camera or gameplay state.",
+  "simulationContract": "Garden dimensions and border placement derive from supplied minX/maxX/minY/maxY. Only supplied circles remain active obstacle planters; all other decorative bases/low walls are outside the walk bounds. Flat grass color islands remain traversable. Garden does not own collisions, lights, camera or gameplay state.",
   "performanceIntent": "Four static material draw calls; merged opaque geometry, no transparent multipass glass, no per-frame texture generation. Actual geometry count is exposed by snapshot().triangles.",
-  "normalPhoneReview": "Polish informed by actual390x844 local play/wave screenshots; camera, obstacles and gameplay are unchanged.",
+  "normalPhoneReview": "Existing W03 surface polish was informed by actual390x844 local play/wave screenshots. W04 expands physical garden geometry for new bounds; the wider-camera result awaits root normal-phone validation.",
   "polish": "Stronger opaque mint roof and plum curved ribs; actual hollow extruded door frame with inset door; original physical window shelves and six potion bottles; stronger flat sage lawn islands and static pot/foundation contact-AO.",
   "CPUConstruction": {
     "initialTriangles": 7436,
     "polishedTriangles": 8704,
     "meshes": 4,
     "allPositionsFinite": true,
-    "scope": "Actual CPU Three.js geometry construction, not browser rendering or a device FPS claim."
+    "scope": "Actual CPU Three.js geometry construction, with W03 initial/polished and W04 expanded counts separated; no browser rendering or device FPS claim.",
+    "expandedTriangles": 10094
   },
   "qualityProfiles": {
     "softwareGround": "MeshLambertMaterial with identical original DataTexture and baked contact-AO",
     "softwareStaticBatches": "MeshLambertMaterial vertexColors for solid/glass/brass; glass retains DoubleSide, all normals and color factors unchanged; no transparency passes",
     "hardwareGround": "Original MeshStandardMaterial roughness.97, metalness0, receives dynamic shadows",
     "hardwareStaticBatches": "Original Standard solid roughness.87/metalness0, glass roughness.43/metalness.08/DoubleSide, brass roughness.47/metalness.30",
-    "scope": "Static shading-cost profiles only; geometry, texture, vertex colors, light positions, composition and collisions unchanged. Actual FPS and visual result require root native validation."
+    "scope": "Software/hardware profiles share W04 geometry, texture colors, layout and footprint data; only static lighting material cost differs. No browser FPS claim until root native validation."
+  },
+  "W04Expansion": {
+    "walkBounds": {
+      "minX": -5.4,
+      "maxX": 5.4,
+      "minY": -9.2,
+      "maxY": 9.2
+    },
+    "walkArea": 198.72,
+    "floorWidth": 14.15,
+    "floorDepth": 24.85,
+    "floorOutline": "gentle organic contour, not a rectangular white platform",
+    "ground": "broad sage walkable lawns, wide curving cream route/plaza and flat cross-path color field",
+    "pavingSlabs": 13,
+    "outerLowWalls": 5,
+    "greenhouseCenterY": -11,
+    "greenhouseScale": 1.1,
+    "greenhouseWidth": 6.028,
+    "sourceGeometry": "The W03 original greenhouse/pots/leaves are retained and redistributed; camera/model/rig/rules remain root-owned."
   }
 }

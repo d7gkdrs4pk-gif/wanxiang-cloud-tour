@@ -1,4 +1,4 @@
-import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w03';
+import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w04';
 
 const EPS = 1e-9;
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
@@ -101,12 +101,17 @@ export class WizardBattle {
     const r = type === 'sprout' ? .24 : .22;
     let q = position && this._legalPoint(position.x, position.y, r);
     if (!q) {
-      for (let attempt = 0; attempt < 16; attempt++) {
-        const b = this.bounds, side = Math.floor(this._random() * 4), t = this._random();
-        const x = side === 0 ? b.minX + r + .035 : side === 1 ? b.maxX - r - .035 : b.minX + r + t * (b.maxX - b.minX - 2 * r);
-        const y = side === 2 ? b.minY + r + .035 : side === 3 ? b.maxY - r - .035 : b.minY + r + t * (b.maxY - b.minY - 2 * r);
-        const candidate = this._legalPoint(x, y, r);
-        if (distance(candidate, this.player) > 1.8 && this.enemies.every(e => e.dead || distance(e, candidate) > e.r + r + .05)) { q = candidate; break; }
+      // Real garden growth sites around the current player keep the larger
+      // world active. They are spawn positions, never a hidden walking limit.
+      const rule = this.rules.mobs;
+      for (let attempt = 0; attempt < 32; attempt++) {
+        const angle = this._random() * Math.PI * 2;
+        const range = rule.spawnMinDistance + this._random() * (rule.spawnMaxDistance - rule.spawnMinDistance);
+        const candidate = this._legalPoint(this.player.x + Math.cos(angle) * range,
+          this.player.y + Math.sin(angle) * range, r);
+        const actualRange = distance(candidate, this.player);
+        if (actualRange >= rule.spawnMinDistance - EPS && actualRange <= rule.spawnMaxDistance + EPS &&
+            this.enemies.every(e => e.dead || distance(e, candidate) > e.r + r + .05)) { q = candidate; break; }
       }
     }
     if (!q) return false;
@@ -118,15 +123,27 @@ export class WizardBattle {
       mode: 'chase', attackT: 0, phaseDuration: 0, warnX: q.x, warnY: q.y,
       attackRadius: 0, spawnT: .32, dirX: 0, dirY: 1, scale: 1 };
     this.enemies.push(e); this.stats.maxEnemies = Math.max(this.stats.maxEnemies, this.enemies.length);
-    this._event('enemySpawn', { enemyId: e.id, enemyType: e.type, x: e.x, y: e.y, r: e.r, elite: false }, .32);
+    this._event('enemySpawn', { enemyId: e.id, enemyType: e.type, x: e.x, y: e.y, r: e.r, elite: false,
+      entry: position ? 'initial' : 'growth', spawnDistance: distance(e, this.player) }, .32);
     return e;
   }
 
   _spawnElite() {
     if (this.elite.spawned) return false;
     const rule = this.rules.elite;
-    const positions = [{ x: 0, y: -3.75 }, { x: 2.7, y: -2.2 }, { x: -2.7, y: -2.2 }];
-    const q = positions.map(p => this._legalPoint(p.x, p.y, rule.r)).sort((a, b) => distance(b, this.player) - distance(a, this.player))[0];
+    let q = null;
+    // The elite appears at a legal, visible approach distance on this expanded
+    // field. No old-arena coordinate or arbitrary post-spawn teleport is used.
+    for (let attempt = 0; attempt < 48; attempt++) {
+      const angle = this._random() * Math.PI * 2;
+      const range = rule.spawnMinDistance + this._random() * (rule.spawnMaxDistance - rule.spawnMinDistance);
+      const candidate = this._legalPoint(this.player.x + Math.cos(angle) * range,
+        this.player.y + Math.sin(angle) * range, rule.r);
+      const actualRange = distance(candidate, this.player);
+      if (actualRange >= rule.spawnMinDistance - EPS && actualRange <= rule.spawnMaxDistance + EPS &&
+          this.enemies.every(e => e.dead || distance(e, candidate) >= e.r + rule.r + .02)) { q = candidate; break; }
+    }
+    if (!q) return false;
     const e = { id: ++this._id, type: 'elite', elite: true, ...q,
       r: rule.r, hp: rule.hp, maxHp: rule.hp, speed: rule.speed, damage: rule.damage,
       frozenT: 0, hurtT: 0, dead: false, mode: 'chase', attackT: 0,
@@ -135,7 +152,8 @@ export class WizardBattle {
     this.enemies.push(e); this.stats.eliteSpawned = true;
     this.elite = { spawned: true, id: e.id, defeated: false, spawnedAt: this.time, defeatedAt: null };
     this.stats.maxEnemies = Math.max(this.stats.maxEnemies, this.enemies.length);
-    this._event('eliteSpawn', { enemyId: e.id, enemyType: 'elite', x: e.x, y: e.y, r: e.r }, .8);
+    this._event('eliteSpawn', { enemyId: e.id, enemyType: 'elite', x: e.x, y: e.y, r: e.r,
+      entry: 'growth', spawnDistance: distance(e, this.player) }, .8);
     return true;
   }
 

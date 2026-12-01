@@ -1,12 +1,12 @@
 {
-  "version": "W.03",
-  "scope": "One-screen original greenhouse spell-combination combat sample, actual ice projectiles/two routes/elite win-loss/restart",
-  "entry": "wizard-lab/play.html?v=w03",
+  "version": "W.04",
+  "scope": "Expanded walkable garden (2.8854x boundary area), smaller hero on fixed phone camera, vivid real-event spell effects",
+  "entry": "wizard-lab/play.html?v=w04",
   "runtimeFiles": [
     {
       "path": "wizard-lab/play.html",
-      "bytes": 5592,
-      "SHA256": "c9f18640386f3ba64fc6322a14cba78fd6c3ba8d9ee1b12810a2a7551ff026d1"
+      "bytes": 5741,
+      "SHA256": "cf1ba2b318feff2f35dfeca2c950358c26f2530cc81e6f7a5aa17858d91da183"
     },
     {
       "path": "wizard-lab/battle/style.css",
@@ -15,28 +15,28 @@
     },
     {
       "path": "wizard-lab/battle/main.js",
-      "bytes": 20819,
-      "SHA256": "66763f7ea0e4a1ac94d4734f4cf64d0070beea3a33cc80838918967b893a62b2"
+      "bytes": 20929,
+      "SHA256": "8ca6a1c9b9685a8e053e195e32f40f6bcccf52f8fcc2abb0f3bccc8d989eb3af"
     },
     {
       "path": "wizard-lab/battle/simulation.js",
-      "bytes": 28096,
-      "SHA256": "3473a967efd1235675a1258e803e2766fdd673dfc36a97fe1699751f41662570"
+      "bytes": 29080,
+      "SHA256": "34025560bcda2a194e74d2248d873edeac8214a559a7d9b733058b6641cef11d"
     },
     {
       "path": "wizard-lab/battle/rules.js",
-      "bytes": 1298,
-      "SHA256": "0c1f9562fcb2c74a6e26c7b1cd3f8b3255a86e1d9da976f325ba99aef20916bc"
+      "bytes": 1389,
+      "SHA256": "e392c0190b80fe060dab84c119accd82192353f84af6bb7ee69d5ceb90364301"
     },
     {
       "path": "wizard-lab/battle/garden.js",
-      "bytes": 21840,
-      "SHA256": "404ffbe59a4de2ed60f4c702b77d60aea19579f0789e769a1517b8923530073b"
+      "bytes": 27859,
+      "SHA256": "2b5ec34e553524defe39030f0d0c740d853239160c722b9ee9a55c0c88a6f0de"
     },
     {
       "path": "wizard-lab/battle/combat-renderer.js",
-      "bytes": 23604,
-      "SHA256": "1e434fa4b4c1cb7d5224bb946d7ce59ab317826fbfa7e37f8fc59a863f87e2c4"
+      "bytes": 31448,
+      "SHA256": "a42d00754754f61e72371b264445b064f923a228102ffe1fbd3a5daf5afe296b"
     },
     {
       "path": "wizard-lab/battle/audio.js",
@@ -45,8 +45,8 @@
     },
     {
       "path": "wizard-lab/battle/world.js",
-      "bytes": 638,
-      "SHA256": "eced77bc191b1b015850f0a384a8bd4239a246fa378a2b44a0bf5d45bf152e28"
+      "bytes": 642,
+      "SHA256": "7f0d2db6cbaa78c8c10b5a61d95a77255107ffb2f7a1e706436c4840d785f3b4"
     },
     {
       "path": "wizard-lab/battle/hero-book.js",
@@ -86,6 +86,7 @@
   ],
   "qualityProfiles": {
     "software": "DPR.75/MSAA4; all static garden diffuse Lambert with baked contactAO; live HUD without backdrop filtering",
-    "hardware": "DPR<=2/MSAA; garden and hero PBR with shadow pass"
+    "hardware": "DPR<=2/MSAA; garden and hero PBR with shadow pass",
+    "effects": "12 fixed instance pools, saturated untoneMapped FX, no bloom; actual damaging ring distinguished from cosmetic aftershock"
   }
 }

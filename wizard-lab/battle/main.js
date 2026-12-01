@@ -2,15 +2,15 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createWizardAnimator } from '../motion.js?v=w01';
 import { createJoystick } from '../joystick.js?v=w021';
-import { WizardBattle } from './simulation.js?v=w03';
-import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w03';
-import { createGarden } from './garden.js?v=w03';
-import { createCombatRenderer } from './combat-renderer.js?v=w03';
-import { createBattleAudio } from './audio.js?v=w03';
-import { createHeroBook } from './hero-book.js?v=w03';
-import { RIGHT, DOWN, VIEW_HEIGHT, toWorld, createBattleCamera } from './world.js?v=w03';
+import { WizardBattle } from './simulation.js?v=w04';
+import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w04';
+import { createGarden } from './garden.js?v=w04';
+import { createCombatRenderer } from './combat-renderer.js?v=w04';
+import { createBattleAudio } from './audio.js?v=w04';
+import { createHeroBook } from './hero-book.js?v=w04';
+import { RIGHT, DOWN, VIEW_HEIGHT, toWorld, createBattleCamera } from './world.js?v=w04';
 
-const VERSION='怪诞小法师 · 温室试炼 W.03';
+const VERSION='怪诞小法师 · 魔法庭院 W.04';
 const $=id=>document.getElementById(id),canvas=$('scene'),errors=[],frames=[];
 const input={x:0,y:0,active:false},keys=new Set();
 const audio=createBattleAudio(),seed=0x573033a1;
@@ -18,7 +18,7 @@ const state={ready:false,started:false,paused:false,softwareRendering:false,runI
 let renderer,scene,camera,cameraTarget,actor,model,animator,garden,combat,book,run,lastMotion=null,modelInfo=null;
 let renderedEventId=0,animatedEventId=0,autoStart=-99,hurtStart=-99,noticeUntil=0,calloutUntil=0;
 let lastComboAim=null,latestSnapshot=null;
-const modelURL=new URL('./hero-lod/odd-wizard-lod.glb?v=w03',import.meta.url).href;
+const modelURL=new URL('./hero-lod/odd-wizard-lod.glb?v=w04',import.meta.url).href;
 const scratch=new THREE.Vector3(),previousActor=new THREE.Vector3(),worldDirection=new THREE.Vector3(),tipWorld=new THREE.Vector3();
 const footShadows=[];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -111,7 +111,7 @@ function resize(){
   document.documentElement.style.setProperty('--visual-bottom',hidden+'px');
   if(!renderer||!camera)return;
   renderer.setPixelRatio(state.softwareRendering?.75:Math.min(2,devicePixelRatio||1));renderer.setSize(innerWidth,innerHeight,false);
-  const ratio=innerWidth/innerHeight;state.viewHeight=Math.max(VIEW_HEIGHT,8.55/ratio);
+  const ratio=innerWidth/innerHeight;state.viewHeight=Math.max(VIEW_HEIGHT,12.5/ratio);
   camera.left=-state.viewHeight*ratio/2;camera.right=state.viewHeight*ratio/2;camera.top=state.viewHeight/2;camera.bottom=-state.viewHeight/2;camera.updateProjectionMatrix();
 }
 addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);window.visualViewport?.addEventListener('scroll',resize);
@@ -119,7 +119,7 @@ function makeLights(){
   scene.background=new THREE.Color('#e6e8d9');
   scene.add(new THREE.HemisphereLight('#f2f4ff','#b6ada0',2.0));
   const sun=new THREE.DirectionalLight('#fff1d4',3.3);toWorld(-3.5,-4,8,sun.position);sun.castShadow=!state.softwareRendering;sun.shadow.mapSize.set(1024,1024);
-  Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.5,far:30});sun.shadow.bias=-.0003;sun.shadow.normalBias=.018;sun.shadow.radius=3;sun.target.position.set(0,.6,0);scene.add(sun,sun.target);
+  Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:.5,far:30});sun.shadow.bias=-.0003;sun.shadow.normalBias=.018;sun.shadow.radius=3;sun.target.position.set(0,.6,0);scene.add(sun,sun.target);
   const fill=new THREE.DirectionalLight('#d8d5f0',.55);toWorld(4,1,4,fill.position);scene.add(fill);
 }
 function makeFootShadows(){
@@ -208,7 +208,7 @@ function snapshot(){
   const foot=actor?actor.getWorldPosition(new THREE.Vector3()):null,screen=foot&&camera?foot.clone().project(camera):null;
   return {...game,version:VERSION,ready:state.ready,started:state.started,paused:state.paused,runId:state.runId,phase:state.started?game?.phase:'start',simulationPhase:game?.phase,viewport:[innerWidth,innerHeight],DPR:renderer?.getPixelRatio(),renderFrameCounter:state.renderFrameCounter,
     input:{...input},joystick:joystick.snapshot(),actorWorld:foot?.toArray()||null,footCSS:screen?[(screen.x*.5+.5)*innerWidth,(-screen.y*.5+.5)*innerHeight]:null,staffTipWorld:tipWorld.toArray(),heading:state.heading,
-    camera:camera?{position:camera.position.toArray(),target:cameraTarget.toArray(),viewHeight:state.viewHeight,right:RIGHT.toArray(),down:DOWN.toArray(),fixed:true}:null,
+    camera:camera?{mapWidth:state.viewHeight*innerWidth/innerHeight,actorScale:1,framing:'larger-garden-smaller-screen-hero',position:camera.position.toArray(),target:cameraTarget.toArray(),viewHeight:state.viewHeight,right:RIGHT.toArray(),down:DOWN.toArray(),fixed:true}:null,
     model:{url:modelURL,loaded:!!model,...modelInfo},motion:animator?.snapshot(),garden:garden?.snapshot(),combat:combat?.snapshot(),audio:audio.snapshot(),softwareRendering:state.softwareRendering,
     quality:{antialias:gl?.getContextAttributes()?.antialias||false,samples:gl?.getParameter(gl.SAMPLES)||0,framebuffer:[canvas.width,canvas.height],shadows:state.softwareRendering?'baked-contact':'PCFSoft-and-contact',surfaceCulling:'closed front faces',clock:'wall-time60Hzsubsteps,.25s interruptioncap'},
     renderer:renderer?{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,GLVersion:gl.getParameter(gl.VERSION),unmaskedRenderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null,isWebGL2:typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext}:null,errors:[...errors]};
