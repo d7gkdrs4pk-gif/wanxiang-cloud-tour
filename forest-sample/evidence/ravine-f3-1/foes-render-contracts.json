@@ -1,0 +1,116 @@
+{
+  "scope": "Non-raster Canvas/loader boundary contracts. No pixels, actual movement, gameplay, FPS or physical-device claim.",
+  "sourceSHA256": "e47c30dc86adc4211c323c193375e0ebff80478be7157f8b6743617ad04c2e93",
+  "checks": [
+    {
+      "name": "loader requires actual four authored poses and prepare is idempotent",
+      "passed": true,
+      "evidence": {
+        "frames": 4,
+        "caches": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "unknown forest foes and events remain handled by original renderer",
+      "passed": true,
+      "evidence": {
+        "forestUntouched": true
+      }
+    },
+    {
+      "name": "normal actor states keep exact foot coordinates and caller data immutable",
+      "passed": true,
+      "evidence": {
+        "states": 8,
+        "majorOcclusionCallbacks": 4,
+        "stableFeet": true
+      }
+    },
+    {
+      "name": "fan lanes begin at true launch offset and end at exact locked maxTravel",
+      "passed": true,
+      "evidence": {
+        "origin": [
+          100,
+          200
+        ],
+        "launchOffset": 26,
+        "maxTravel": 310,
+        "radius": 8,
+        "lanes": [
+          {
+            "offset": -0.22,
+            "angle": -0.22,
+            "startX": 125.37333368259574,
+            "startY": 194.32602979989738,
+            "endX": 402.5282092924877,
+            "endY": 132.34881684493052,
+            "r": 8
+          },
+          {
+            "offset": 0,
+            "angle": 0,
+            "startX": 126,
+            "startY": 200,
+            "endX": 410,
+            "endY": 200,
+            "r": 8
+          },
+          {
+            "offset": 0.22,
+            "angle": 0.22,
+            "startX": 125.37333368259574,
+            "startY": 205.67397020010262,
+            "endX": 402.5282092924877,
+            "endY": 267.6511831550695,
+            "r": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-beat tidal warning has a full inner area and first-beat progress remains full",
+      "passed": true,
+      "evidence": {
+        "fullCircle": true,
+        "radius": 165,
+        "innerRadius": 0,
+        "firstBeatProgress": 1,
+        "secondBeat": 0.35
+      }
+    },
+    {
+      "name": "actual projectile feet/radii are used without changing caller or timing",
+      "passed": true,
+      "evidence": {
+        "radii": [
+          8,
+          11
+        ],
+        "footCoordinatesUnmodified": true
+      }
+    },
+    {
+      "name": "death and recovery remain local to new species and contexts stay balanced",
+      "passed": true,
+      "evidence": {
+        "deaths": 1,
+        "recoveryFrames": 1,
+        "balancedContext": true
+      }
+    },
+    {
+      "name": "snapshot arrays are detached and reset preserves prepared asset caches",
+      "passed": true,
+      "evidence": {
+        "preparedCachesRemain": true,
+        "resetCounters": true
+      }
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

@@ -1,0 +1,99 @@
+{
+  "scope": "Non-raster Canvas API and mocked Image load contracts only; actual pixel/normal-phone diagnosis is separately static-diagnostic.json. This is not FPS, gameplay or hardware testing.",
+  "checks": [
+    {
+      "name": "creation lazy-loads no images and unready renderer never claims prepared",
+      "passed": true,
+      "evidence": {
+        "imageRequests": 0,
+        "unreadyPrepare": false,
+        "unreadyDraw": false
+      }
+    },
+    {
+      "name": "ready loads and decodes exact two local textures once, repeated reads share promise",
+      "passed": true,
+      "evidence": {
+        "requests": 2,
+        "URLs": [
+          "file:///workspace/wanxiang-cloud-tour/forest-sample/assets/ravine-f3-1/water-bed.webp",
+          "file:///workspace/wanxiang-cloud-tour/forest-sample/assets/ravine-f3-1/bridge-stone.webp"
+        ],
+        "textureDimensions": {
+          "water": [
+            1024,
+            341
+          ],
+          "bridge": [
+            1024,
+            341
+          ]
+        }
+      }
+    },
+    {
+      "name": "prepare caches one floor plus14 overlays and is idempotent for same sources",
+      "passed": true,
+      "evidence": {
+        "allocatedCanvases": 15,
+        "floor": 1,
+        "overlays": 14
+      }
+    },
+    {
+      "name": "rendered bridge rectangles exactly match shared geometry and rail sort encloses bridge floor",
+      "passed": true,
+      "evidence": {
+        "bridgeRects": [
+          {
+            "id": "upper-ford",
+            "x": 650,
+            "y": 402,
+            "w": 350,
+            "h": 136,
+            "cx": 825,
+            "cy": 470,
+            "type": "stone"
+          },
+          {
+            "id": "lower-bridge",
+            "x": 605,
+            "y": 914,
+            "w": 340,
+            "h": 132,
+            "cx": 775,
+            "cy": 980,
+            "type": "stone"
+          }
+        ],
+        "waterPieces": 3
+      }
+    },
+    {
+      "name": "draw-time creates no canvases/images, finite transforms and no shared-map mutation",
+      "passed": true,
+      "evidence": {
+        "renderCalls": 218,
+        "extraFrameCanvases": 0,
+        "extraFrameImages": 0,
+        "flowStrokes": 37,
+        "resetRetainsReady": true
+      }
+    },
+    {
+      "name": "a failed local texture rejects readiness and never becomes a silent flat fallback",
+      "passed": true,
+      "evidence": {
+        "rejected": true,
+        "ready": false,
+        "prepare": false
+      }
+    }
+  ],
+  "sourceSHA256": {
+    "ravine-map.js": "eac4d6d8f5a9d43d7e7ac26f734d0d1a43121cafe5fb864ab91f209af30bb678",
+    "ravine-scene.js": "dafddbcdf7edcb93b41cfaf0f769efb8c5b4288cb1051ee3772f8941308d2ae0"
+  },
+  "passed": 6,
+  "failed": 0
+}

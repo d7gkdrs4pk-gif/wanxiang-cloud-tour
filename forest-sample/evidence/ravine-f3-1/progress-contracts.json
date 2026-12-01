@@ -1,0 +1,348 @@
+{
+  "scope": "Synthetic result and Storage boundaries; not real native gameplay or physical device. Real simulation completion is tested separately by simulation/browser QA.",
+  "sourceSHA256": {
+    "progress-store.js": "0bc48dccaa003045ca51f36fc62977722b0ebdc08959754fc6fabbddfa83a8fc",
+    "gear-data.js": "d3cd7f99a20b1eb6c05ed37a2eb7359d3f930a2261c662cb9a7ae13571d8747b",
+    "equipment-store.js": "97c71b7ca6e82dd63b82fa24702c28ec58489c9488ee0cdc08fff2eac0d576d3"
+  },
+  "checks": [
+    {
+      "name": "fresh progress has one selectable chapter and no inferred equipment unlock",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 1,
+        "cleared": [],
+        "clearModes": {},
+        "unlocked": [
+          "forest-1"
+        ],
+        "selectedLevel": "forest-1",
+        "lastLevel": "forest-1",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 0,
+        "seenVictoryCount": 0
+      }
+    },
+    {
+      "name": "actual-shaped first trial victory unlocks second chapter and preserves trial attribution",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 1,
+        "cleared": [
+          "forest-1"
+        ],
+        "clearModes": {
+          "forest-1": "guardian-trial"
+        },
+        "unlocked": [
+          "forest-1",
+          "ravine-2"
+        ],
+        "selectedLevel": "ravine-2",
+        "lastLevel": "ravine-2",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "loaded",
+        "revision": 0,
+        "seenVictoryCount": 1
+      }
+    },
+    {
+      "name": "story completion supersedes trial label and later trials never downgrade it",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 1,
+        "cleared": [
+          "forest-1"
+        ],
+        "clearModes": {
+          "forest-1": "story"
+        },
+        "unlocked": [
+          "forest-1",
+          "ravine-2"
+        ],
+        "selectedLevel": "forest-1",
+        "lastLevel": "forest-1",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 3,
+        "seenVictoryCount": 3
+      }
+    },
+    {
+      "name": "preview, losing, query-like and missing completion proofs cannot grant progress",
+      "passed": true,
+      "evidence": {
+        "rejected": 13,
+        "revision": 0
+      }
+    },
+    {
+      "name": "second chapter accepts only unlocked nonpractice story completion",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 1,
+        "cleared": [
+          "forest-1",
+          "ravine-2"
+        ],
+        "clearModes": {
+          "forest-1": "story",
+          "ravine-2": "story"
+        },
+        "unlocked": [
+          "forest-1",
+          "ravine-2"
+        ],
+        "selectedLevel": "forest-1",
+        "lastLevel": "forest-1",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 2,
+        "seenVictoryCount": 2
+      }
+    },
+    {
+      "name": "victory ids deduplicate across process-style store reconstruction",
+      "passed": true,
+      "evidence": {
+        "ok": true,
+        "changed": false,
+        "reason": "already-recorded",
+        "unlocked": [
+          "forest-1",
+          "ravine-2"
+        ],
+        "newlyUnlocked": [],
+        "cleared": [
+          "forest-1"
+        ],
+        "clearModes": {
+          "forest-1": "story"
+        },
+        "selectedLevel": "forest-1",
+        "saveStatus": "saved",
+        "saveReason": null
+      }
+    },
+    {
+      "name": "canonical progress and method receipts are detached",
+      "passed": true,
+      "evidence": {
+        "detached": true
+      }
+    },
+    {
+      "name": "saved unlocked array and contradictory second-only clear are ignored",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 1,
+        "cleared": [],
+        "clearModes": {},
+        "unlocked": [
+          "forest-1"
+        ],
+        "selectedLevel": "forest-1",
+        "lastLevel": "forest-1",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "repaired",
+        "revision": 0,
+        "seenVictoryCount": 1
+      }
+    },
+    {
+      "name": "corrupt JSON repairs to safe defaults and legacy schema migrates whitelisted ids",
+      "passed": true,
+      "evidence": {
+        "bad": {
+          "schemaVersion": 1,
+          "cleared": [],
+          "clearModes": {},
+          "unlocked": [
+            "forest-1"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "reset-invalid",
+          "revision": 0,
+          "seenVictoryCount": 0
+        },
+        "legacy": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1"
+          ],
+          "clearModes": {
+            "forest-1": "story"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "ravine-2",
+          "lastLevel": "ravine-2",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "migrated",
+          "revision": 0,
+          "seenVictoryCount": 0
+        }
+      }
+    },
+    {
+      "name": "future schema bytes remain untouched while memory progress stays usable",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 1,
+        "cleared": [
+          "forest-1"
+        ],
+        "clearModes": {
+          "forest-1": "story"
+        },
+        "unlocked": [
+          "forest-1",
+          "ravine-2"
+        ],
+        "selectedLevel": "ravine-2",
+        "lastLevel": "ravine-2",
+        "saveStatus": "memory-only",
+        "saveReason": "unsupported-schema",
+        "recovery": "unsupported-schema",
+        "revision": 2,
+        "seenVictoryCount": 1
+      }
+    },
+    {
+      "name": "unavailable/read/write/no-op Storage never produces a false saved status",
+      "passed": true,
+      "evidence": {
+        "cases": 4
+      }
+    },
+    {
+      "name": "victory dedup storage is bounded, preserving canonical level progress",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 1,
+        "cleared": [
+          "forest-1"
+        ],
+        "clearModes": {
+          "forest-1": "story"
+        },
+        "unlocked": [
+          "forest-1",
+          "ravine-2"
+        ],
+        "selectedLevel": "forest-1",
+        "lastLevel": "forest-1",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "new",
+        "revision": 150,
+        "seenVictoryCount": 128
+      }
+    },
+    {
+      "name": "new armor catalogue is frozen and fallback uses cloth without caller stats",
+      "passed": true,
+      "evidence": {
+        "ids": [
+          "cloth",
+          "bamboo",
+          "flowcoat"
+        ],
+        "flowcoat": {
+          "id": "flowcoat",
+          "title": "流泉轻甲",
+          "category": "armor",
+          "armor": 1,
+          "potionCooldown": 6,
+          "description": "冷银泉纹护甲，额外减伤1；回春露回气缩短至6秒。山涧正式通关获得。"
+        }
+      }
+    },
+    {
+      "name": "old schema1 weapon selection migrates without granting the new reward",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "xuantie",
+        "ownedArmor": [
+          "cloth"
+        ],
+        "equippedArmor": "cloth",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "migrated",
+        "revision": 0,
+        "seenLootCount": 1
+      }
+    },
+    {
+      "name": "old schema2 bamboo ownership/selection and weapon slot survive catalogue expansion",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng",
+          "xuantie"
+        ],
+        "equipped": "xuantie",
+        "ownedArmor": [
+          "cloth",
+          "bamboo"
+        ],
+        "equippedArmor": "bamboo",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "loaded",
+        "revision": 0,
+        "seenLootCount": 0
+      }
+    },
+    {
+      "name": "flowcoat rejects incorrect level, mode, source and preview reward envelopes",
+      "passed": true,
+      "evidence": {
+        "rejected": 7
+      }
+    },
+    {
+      "name": "legitimate-shaped second chapter reward is unique and separately equips armor",
+      "passed": true,
+      "evidence": {
+        "schemaVersion": 2,
+        "owned": [
+          "qingfeng"
+        ],
+        "equipped": "qingfeng",
+        "ownedArmor": [
+          "cloth",
+          "flowcoat"
+        ],
+        "equippedArmor": "flowcoat",
+        "saveStatus": "saved",
+        "saveReason": null,
+        "recovery": "loaded",
+        "revision": 0,
+        "seenLootCount": 1
+      }
+    }
+  ],
+  "passed": 17,
+  "failed": 0
+}

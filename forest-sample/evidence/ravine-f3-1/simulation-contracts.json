@@ -1,0 +1,359 @@
+{
+  "scope": "F3.1 own CPU contracts. Explicit fixed state/enemy positions and direct private-method calls are synthetic boundary fixtures, never native browser/earned reward/FPS claims. Actual-map normal-API complete victories are in separate story-bot.json.",
+  "sourceHashes": {
+    "simulation.js": "1b32611ea835fbfb29084998e855c1559c583241bc11f23b6efd9c8e7c4da45d",
+    "level-data.js": "26657a23b8a4e475e09785a06882f1a97f128fff166787a939de85f5104aac4a",
+    "ravine-map.js": "eac4d6d8f5a9d43d7e7ac26f734d0d1a43121cafe5fb864ab91f209af30bb678",
+    "gear-data.js": "d3cd7f99a20b1eb6c05ed37a2eb7359d3f930a2261c662cb9a7ae13571d8747b"
+  },
+  "checks": [
+    {
+      "name": "two immutable level ids select authored rules; unknown ids cannot inject numbers",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": {
+        "levels": [
+          "forest-1",
+          "ravine-2"
+        ],
+        "default": "forest-1"
+      }
+    },
+    {
+      "name": "ravine starts on authored land with immediate visible reed and legal bottle",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": {
+        "spawn": {
+          "x": 620,
+          "y": 1060
+        },
+        "reed": {
+          "id": 2,
+          "type": "reed",
+          "name": "苇灯妖",
+          "x": 935,
+          "y": 1005,
+          "r": 16,
+          "hp": 5,
+          "maxHp": 5,
+          "speed": 56,
+          "damage": 11,
+          "xp": 5,
+          "elite": false,
+          "scale": 1,
+          "tier": 0,
+          "dirX": 0,
+          "dirY": 1,
+          "moving": false,
+          "mode": "chase",
+          "attackT": 0,
+          "attackCooldown": 0.8,
+          "hurtT": 0,
+          "hurtAge": 0.16,
+          "hurtDuration": 0.16,
+          "hurtSource": null,
+          "hurtDX": 0,
+          "hurtDY": 0,
+          "staggerT": 0,
+          "knockT": 0,
+          "knockDX": 0,
+          "knockDY": 0,
+          "spawnT": 0.65,
+          "animT": 4.7807923424988985,
+          "dead": false,
+          "attackSerial": 0,
+          "phaseDuration": 0,
+          "warnX": 935,
+          "warnY": 1005
+        }
+      }
+    },
+    {
+      "name": "first trial remains real completion path; ravine trial and explicit preview are practice",
+      "passed": true,
+      "syntheticFixture": false,
+      "evidence": {
+        "forestTrial": false,
+        "ravineTrial": true,
+        "preview": true
+      }
+    },
+    {
+      "name": "flowcoat supplies composed armor and real six-second potion cooldown",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "armor": 1,
+        "cooldown": 6,
+        "heal": 32
+      }
+    },
+    {
+      "name": "walking, instant knockback and diagonal movement cannot tunnel across bank",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "foot": {
+          "x": 643.8666666666666,
+          "y": 700
+        }
+      }
+    },
+    {
+      "name": "normal input walks across actual main bridge without changing feet/clock",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "foot": {
+          "x": 1064.3333333333337,
+          "y": 980
+        },
+        "time": 2.416666666666663
+      }
+    },
+    {
+      "name": "enemy chase uses bridge waypoints and remains legal on both banks",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "enemyFoot": {
+          "x": 1000.8520007016778,
+          "y": 1060.2092635155052
+        }
+      }
+    },
+    {
+      "name": "reed tell locks direction and actual fan emits only after .65 seconds",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "mode": "recover",
+        "lockedDirection": [
+          -1,
+          0
+        ],
+        "projectiles": [
+          {
+            "r": 8,
+            "maxTravel": 310,
+            "vx": -204.93846435942714,
+            "vy": 45.828220846982624
+          },
+          {
+            "r": 8,
+            "maxTravel": 310,
+            "vx": -210,
+            "vy": 2.5717582782094416e-14
+          },
+          {
+            "r": 8,
+            "maxTravel": 310,
+            "vx": -204.93846435942717,
+            "vy": -45.82822084698257
+          }
+        ]
+      }
+    },
+    {
+      "name": "new boss fan locks aim and emits five exact-range water blades after .9",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "attackKind": "water-fan",
+        "count": 5,
+        "recover": 1.15
+      }
+    },
+    {
+      "name": "full-circle tidal boundary includes player radius; no imaginary safe inner hole",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "atMinusEpsilonAtEdgeAtPlusEpsilon": [
+          23,
+          23,
+          0
+        ]
+      }
+    },
+    {
+      "name": "two tidal beats in one serial can cause at most one effective hit",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "hp": 77,
+        "beats": 2,
+        "effectiveHits": 1
+      }
+    },
+    {
+      "name": "projectiles cross water but are stopped by actual circular props",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "throughWater": true,
+        "stoppedByRock": true
+      }
+    },
+    {
+      "name": "swept projectile collision catches fast crossing and a burst only hits once",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "hp": 89,
+        "damage": 11,
+        "burstHits": 1
+      }
+    },
+    {
+      "name": "last projectile segment clips to exact source-range cap before deletion",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "lastX": 1310,
+        "maxTravel": 310
+      }
+    },
+    {
+      "name": "death cancels new warnings, actual elite keeps old chest and two equipment rewards",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "loot": [
+          "xuantie",
+          "bamboo"
+        ],
+        "chest": true
+      }
+    },
+    {
+      "name": "actual second-story guardian death grants one flowcoat and signed victory fields",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "result": {
+          "phase": "won",
+          "levelId": "ravine-2",
+          "practice": false,
+          "guardianDefeatedAt": 0
+        },
+        "loot": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:36:guardian:4:xuantie",
+            "source": "guardian",
+            "mode": "story",
+            "enemyId": 4,
+            "obtainedAt": 0
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:36:guardian:4:bamboo",
+            "source": "guardian",
+            "mode": "story",
+            "enemyId": 4,
+            "obtainedAt": 0
+          },
+          {
+            "id": "flowcoat",
+            "itemId": "flowcoat",
+            "category": "armor",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:36:guardian:4:flowcoat",
+            "source": "guardian",
+            "mode": "story",
+            "enemyId": 4,
+            "obtainedAt": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "practice wins never grant permanent equipment; forest trial keeps its two old rewards",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "practiceLoot": 0,
+        "forestTrialLoot": 2
+      }
+    },
+    {
+      "name": "lost result is explicit, has no guardian victory proof, and carries selected level",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "phase": "lost",
+        "guardianDefeatedAt": null
+      }
+    },
+    {
+      "name": "upgrade phase freezes new bullets, enemy tells, potion cooldown and game time",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "time": 0,
+        "potionCooldown": 8
+      }
+    },
+    {
+      "name": "snapshot/result arrays are detached from running loot/rules/enemies",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "detached": true
+      }
+    },
+    {
+      "name": "tidal danger boundary survives first beat and leaves exactly on recovery",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "firstBeat": 1,
+        "secondBeat": 1.35,
+        "boundaryHeldUntilSecond": true
+      }
+    },
+    {
+      "name": "both level paths keep physical sword hit .22 and recovery .56",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": [
+        {
+          "levelId": "forest-1",
+          "hitHP": 8,
+          "hitThreshold": 0.22,
+          "endThreshold": 0.56
+        },
+        {
+          "levelId": "ravine-2",
+          "hitHP": 8,
+          "hitThreshold": 0.22,
+          "endThreshold": 0.56
+        }
+      ]
+    },
+    {
+      "name": "approved frost remains instant one hit and original1.35s duration",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "instantDamage": 3,
+        "duration": 1.35,
+        "noSecondPulseHit": true
+      }
+    }
+  ],
+  "sourceFrozenDuringRun": true,
+  "passed": 23,
+  "failed": 0
+}

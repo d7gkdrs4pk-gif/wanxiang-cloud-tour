@@ -1,0 +1,419 @@
+{
+  "scope": "Independent CPU integration with direct setup/envelopes/HP/enemy fixtures explicitly synthetic. No native browser, actual earned ownership, FPS or physical-device claim.",
+  "sourceHashes": {
+    "simulation.js": "1b32611ea835fbfb29084998e855c1559c583241bc11f23b6efd9c8e7c4da45d",
+    "level-data.js": "26657a23b8a4e475e09785a06882f1a97f128fff166787a939de85f5104aac4a",
+    "ravine-map.js": "eac4d6d8f5a9d43d7e7ac26f734d0d1a43121cafe5fb864ab91f209af30bb678",
+    "progress-store.js": "0bc48dccaa003045ca51f36fc62977722b0ebdc08959754fc6fabbddfa83a8fc",
+    "equipment-store.js": "97c71b7ca6e82dd63b82fa24702c28ec58489c9488ee0cdc08fff2eac0d576d3",
+    "gear-data.js": "d3cd7f99a20b1eb6c05ed37a2eb7359d3f930a2261c662cb9a7ae13571d8747b"
+  },
+  "sourceFrozenDuringRun": true,
+  "tests": [
+    {
+      "name": "A URL-like selection or owned equipment cannot unlock chapter two",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "progress": {
+          "schemaVersion": 1,
+          "cleared": [],
+          "clearModes": {},
+          "unlocked": [
+            "forest-1"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 0,
+          "seenVictoryCount": 0
+        },
+        "owned": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 1,
+          "seenLootCount": 2
+        }
+      }
+    },
+    {
+      "name": "Actual-shaped forest trial outcome unlocks without pretending it is a story clear; story can supersede it",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "result": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1"
+          ],
+          "clearModes": {
+            "forest-1": "story"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "ravine-2",
+          "lastLevel": "ravine-2",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 3,
+          "seenVictoryCount": 2
+        },
+        "reload": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1"
+          ],
+          "clearModes": {
+            "forest-1": "story"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "ravine-2",
+          "lastLevel": "ravine-2",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "loaded",
+          "revision": 0,
+          "seenVictoryCount": 2
+        }
+      }
+    },
+    {
+      "name": "Ravine guardian practice has no permanent loot, progress or flowcoat reward",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "afterPractice": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1"
+          ],
+          "clearModes": {
+            "forest-1": "guardian-trial"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 1,
+          "seenVictoryCount": 1
+        }
+      }
+    },
+    {
+      "name": "Flowcoat requires real-shaped ravine story boss loot; gear and potion cadence apply next construction only",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "store": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "flowcoat"
+          ],
+          "equippedArmor": "flowcoat",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "loaded",
+          "revision": 0,
+          "seenLootCount": 1
+        },
+        "nextStats": {
+          "weaponDamage": 2,
+          "baseInterval": 0.9,
+          "damage": 2,
+          "interval": 0.9,
+          "range": 106,
+          "pulseDamage": 3,
+          "pulseRadius": 188,
+          "pulseInterval": 8,
+          "gearArmor": 1,
+          "guardArmor": 0,
+          "armor": 1,
+          "regen": 0,
+          "magnet": 124
+        },
+        "medicine": {
+          "potionCount": 1,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 6,
+          "potionCooldownMax": 6,
+          "potionsUsed": 1,
+          "potionsPickedUp": 0,
+          "potionHealing": 32
+        }
+      }
+    },
+    {
+      "name": "Cold saved numeric values and borrowed result snapshots cannot mutate catalogue or run",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "snapshotIsDetached": true,
+        "catalogue": [
+          {
+            "id": "cloth",
+            "title": "布衣",
+            "category": "armor",
+            "armor": 0,
+            "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+          },
+          {
+            "id": "bamboo",
+            "title": "竹纹护甲",
+            "category": "armor",
+            "armor": 1,
+            "description": "竹青护肩与胸甲，每次受到的伤害减少1点；与护身修行叠加。"
+          },
+          {
+            "id": "flowcoat",
+            "title": "流泉轻甲",
+            "category": "armor",
+            "armor": 1,
+            "potionCooldown": 6,
+            "description": "冷银泉纹护甲，额外减伤1；回春露回气缩短至6秒。山涧正式通关获得。"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Projectile swept disk contact honors tangent epsilon and props block before a player hit",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "rows": [
+          {
+            "offset": 22.999,
+            "damage": 10
+          },
+          {
+            "offset": 23,
+            "damage": 10
+          },
+          {
+            "offset": 23.001,
+            "damage": 0
+          }
+        ],
+        "propBlocks": true
+      }
+    },
+    {
+      "name": "One fan burst cannot hit twice even if invulnerability is manually cleared; a new serial can",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "syntheticInvulnerabilityResetToIsolateDedup": true,
+        "totalDamage": 20
+      }
+    },
+    {
+      "name": "Second chapter full story boss callback grants exactly one unique coat alongside old elite equipment and clear proof",
+      "passed": true,
+      "syntheticFixture": true,
+      "evidence": {
+        "syntheticLethalCallbacksNotRealPlay": true,
+        "loot": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:elite:4:xuantie",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 4,
+            "obtainedAt": 0
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:elite:4:bamboo",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 4,
+            "obtainedAt": 0
+          },
+          {
+            "id": "flowcoat",
+            "itemId": "flowcoat",
+            "category": "armor",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:guardian:14:flowcoat",
+            "source": "guardian",
+            "mode": "story",
+            "enemyId": 14,
+            "obtainedAt": 0
+          }
+        ],
+        "result": {
+          "phase": "won",
+          "levelId": "ravine-2",
+          "levelTitle": "山涧试炼",
+          "practice": false,
+          "guardianDefeatedAt": 0,
+          "mode": "story",
+          "weaponId": "qingfeng",
+          "weapon": {
+            "id": "qingfeng",
+            "title": "青锋剑",
+            "category": "weapon",
+            "style": "轻快",
+            "damage": 2,
+            "interval": 0.9,
+            "description": "青银细刃，出剑轻快；适合连续追击。"
+          },
+          "armorId": "cloth",
+          "armor": {
+            "id": "cloth",
+            "title": "布衣",
+            "category": "armor",
+            "armor": 0,
+            "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+          },
+          "consumables": {
+            "potionCount": 2,
+            "potionMax": 3,
+            "potionHeal": 32,
+            "potionCooldown": 0,
+            "potionCooldownMax": 8,
+            "potionsUsed": 0,
+            "potionsPickedUp": 0,
+            "potionHealing": 0
+          },
+          "loot": [
+            {
+              "id": "xuantie",
+              "itemId": "xuantie",
+              "category": "weapon",
+              "levelId": "ravine-2",
+              "practice": false,
+              "dropId": "ravine-2:story:15734582:elite:4:xuantie",
+              "source": "elite",
+              "mode": "story",
+              "enemyId": 4,
+              "obtainedAt": 0
+            },
+            {
+              "id": "bamboo",
+              "itemId": "bamboo",
+              "category": "armor",
+              "levelId": "ravine-2",
+              "practice": false,
+              "dropId": "ravine-2:story:15734582:elite:4:bamboo",
+              "source": "elite",
+              "mode": "story",
+              "enemyId": 4,
+              "obtainedAt": 0
+            },
+            {
+              "id": "flowcoat",
+              "itemId": "flowcoat",
+              "category": "armor",
+              "levelId": "ravine-2",
+              "practice": false,
+              "dropId": "ravine-2:story:15734582:guardian:14:flowcoat",
+              "source": "guardian",
+              "mode": "story",
+              "enemyId": 14,
+              "obtainedAt": 0
+            }
+          ],
+          "trialPreset": [],
+          "time": 0,
+          "kills": 2,
+          "level": 1,
+          "chestOpened": false,
+          "build": {
+            "upgradeCounts": {
+              "power": 0,
+              "quick": 0,
+              "guard": 0,
+              "renew": 0,
+              "vitality": 0,
+              "flow": 0
+            },
+            "activeRelic": null,
+            "counters": {
+              "effectiveMelee": 0,
+              "windStrikes": 0,
+              "windProcs": 0,
+              "frostProcs": 0,
+              "frostSecondsSaved": 0,
+              "shieldRefreshes": 0,
+              "shieldAbsorbed": 0
+            },
+            "shield": {
+              "current": 0,
+              "max": 12
+            },
+            "cooldown": {
+              "shield": 0
+            }
+          },
+          "chapterId": "ravine-2",
+          "chapterTitle": "山涧试炼",
+          "eliteDefeated": true
+        },
+        "progress": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "clearModes": {
+            "forest-1": "guardian-trial",
+            "ravine-2": "story"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 2,
+          "seenVictoryCount": 2
+        }
+      }
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

@@ -1,0 +1,1350 @@
+{
+  "scope": "F3.1 own normal API stories/practice; no gameplay state assignments. Starting armour/weapon selected by the authored constructor catalogue, not a claim of earned ownership. CPU only; both runs use normal constructor/setObstacles/step/attack/pulse/choose/read APIs. No HP, enemy, clock or position edits; not browser or physical-device evidence.",
+  "physicalIPhone": false,
+  "source": {
+    "simulationSHA256": "1b32611ea835fbfb29084998e855c1559c583241bc11f23b6efd9c8e7c4da45d",
+    "mainSHA256": "a7dbe26d0d63aeb82269c4c17f9c0f3b0a3f370ffafc6aa114f43a021ba74a6b"
+  },
+  "obstacles": [
+    {
+      "x": 430,
+      "y": 480,
+      "r": 23
+    },
+    {
+      "x": 800,
+      "y": 470,
+      "r": 23
+    },
+    {
+      "x": 1240,
+      "y": 460,
+      "r": 23
+    },
+    {
+      "x": 1120,
+      "y": 680,
+      "r": 23
+    },
+    {
+      "x": 465,
+      "y": 800,
+      "r": 23
+    },
+    {
+      "x": 1055,
+      "y": 1000,
+      "r": 23
+    },
+    {
+      "x": 520,
+      "y": 1195,
+      "r": 23
+    },
+    {
+      "x": 1130,
+      "y": 1380,
+      "r": 23
+    },
+    {
+      "x": 265,
+      "y": 1355,
+      "r": 23
+    },
+    {
+      "x": 275,
+      "y": 390,
+      "r": 23
+    },
+    {
+      "x": 1395,
+      "y": 1080,
+      "r": 23
+    },
+    {
+      "x": 1385,
+      "y": 740,
+      "r": 23
+    },
+    {
+      "x": 631,
+      "y": 778,
+      "r": 20
+    },
+    {
+      "x": 950,
+      "y": 500,
+      "r": 18
+    },
+    {
+      "x": 357,
+      "y": 1030,
+      "r": 21
+    },
+    {
+      "x": 1095,
+      "y": 1210,
+      "r": 17
+    },
+    {
+      "x": 865,
+      "y": 1190,
+      "r": 17
+    },
+    {
+      "x": 1245,
+      "y": 560,
+      "r": 17
+    },
+    {
+      "x": 1050,
+      "y": 275,
+      "r": 21
+    },
+    {
+      "x": 1480,
+      "y": 80,
+      "r": 200
+    }
+  ],
+  "checks": [
+    {
+      "name": "normal API forest-1 qingfeng guardian-trial",
+      "passed": true,
+      "wallMs": 33.002806,
+      "levelId": "forest-1",
+      "mode": "guardian-trial",
+      "weaponId": "qingfeng",
+      "armorId": "cloth",
+      "result": {
+        "phase": "won",
+        "levelId": "forest-1",
+        "levelTitle": "雾林初试",
+        "practice": false,
+        "guardianDefeatedAt": 26.183333333333128,
+        "mode": "guardian-trial",
+        "weaponId": "qingfeng",
+        "weapon": {
+          "id": "qingfeng",
+          "title": "青锋剑",
+          "category": "weapon",
+          "style": "轻快",
+          "damage": 2,
+          "interval": 0.9,
+          "description": "青银细刃，出剑轻快；适合连续追击。"
+        },
+        "armorId": "cloth",
+        "armor": {
+          "id": "cloth",
+          "title": "布衣",
+          "category": "armor",
+          "armor": 0,
+          "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+        },
+        "consumables": {
+          "potionCount": 3,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 0,
+          "potionCooldownMax": 8,
+          "potionsUsed": 0,
+          "potionsPickedUp": 1,
+          "potionHealing": 0
+        },
+        "loot": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "levelId": "forest-1",
+            "practice": false,
+            "dropId": "guardian-trial:15734582:guardian:3:xuantie",
+            "source": "guardian",
+            "mode": "guardian-trial",
+            "enemyId": 3,
+            "obtainedAt": 26.183333333333128
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "levelId": "forest-1",
+            "practice": false,
+            "dropId": "guardian-trial:15734582:guardian:3:bamboo",
+            "source": "guardian",
+            "mode": "guardian-trial",
+            "enemyId": 3,
+            "obtainedAt": 26.183333333333128
+          }
+        ],
+        "trialPreset": [
+          "power",
+          "power",
+          "quick",
+          "guard",
+          "vitality",
+          "flow"
+        ],
+        "time": 26.183333333333128,
+        "kills": 1,
+        "level": 7,
+        "chestOpened": false,
+        "build": {
+          "upgradeCounts": {
+            "power": 2,
+            "quick": 1,
+            "guard": 1,
+            "renew": 0,
+            "vitality": 1,
+            "flow": 1
+          },
+          "activeRelic": null,
+          "counters": {
+            "effectiveMelee": 28,
+            "windStrikes": 0,
+            "windProcs": 0,
+            "frostProcs": 0,
+            "frostSecondsSaved": 0,
+            "shieldRefreshes": 0,
+            "shieldAbsorbed": 0
+          },
+          "shield": {
+            "current": 0,
+            "max": 12
+          },
+          "cooldown": {
+            "shield": 0
+          }
+        },
+        "chapterId": "forest-1",
+        "chapterTitle": "首领试炼",
+        "eliteDefeated": false
+      },
+      "producerConsumer": {
+        "victory": {
+          "ok": true,
+          "changed": true,
+          "reason": null,
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "newlyUnlocked": [
+            "ravine-2"
+          ],
+          "cleared": [
+            "forest-1"
+          ],
+          "clearModes": {
+            "forest-1": "guardian-trial"
+          },
+          "selectedLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "receipt": {
+          "ok": true,
+          "granted": [
+            "xuantie",
+            "bamboo"
+          ],
+          "alreadyOwned": [],
+          "duplicates": [],
+          "ignored": 0,
+          "changed": true,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "progress": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1"
+          ],
+          "clearModes": {
+            "forest-1": "guardian-trial"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 1,
+          "seenVictoryCount": 1
+        },
+        "equipment": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 1,
+          "seenLootCount": 2
+        }
+      },
+      "consumables": {
+        "potionCount": 3,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 1,
+        "potionHealing": 0
+      },
+      "time": 26.183333333333128,
+      "hp": 118,
+      "kills": 1,
+      "level": 7,
+      "loot": [
+        {
+          "id": "xuantie",
+          "itemId": "xuantie",
+          "category": "weapon",
+          "levelId": "forest-1",
+          "practice": false,
+          "dropId": "guardian-trial:15734582:guardian:3:xuantie",
+          "source": "guardian",
+          "mode": "guardian-trial",
+          "enemyId": 3,
+          "obtainedAt": 26.183333333333128
+        },
+        {
+          "id": "bamboo",
+          "itemId": "bamboo",
+          "category": "armor",
+          "levelId": "forest-1",
+          "practice": false,
+          "dropId": "guardian-trial:15734582:guardian:3:bamboo",
+          "source": "guardian",
+          "mode": "guardian-trial",
+          "enemyId": 3,
+          "obtainedAt": 26.183333333333128
+        }
+      ],
+      "stageIndices": [
+        4
+      ],
+      "choices": [],
+      "foot": {
+        "samples": 1571,
+        "minRootClearance": 16.50997602662276,
+        "maxEnemies": 1
+      }
+    },
+    {
+      "name": "normal API forest-1 qingfeng story",
+      "passed": true,
+      "wallMs": 107.79758000000001,
+      "levelId": "forest-1",
+      "mode": "story",
+      "weaponId": "qingfeng",
+      "armorId": "cloth",
+      "result": {
+        "phase": "won",
+        "levelId": "forest-1",
+        "levelTitle": "雾林初试",
+        "practice": false,
+        "guardianDefeatedAt": 167.1166666666918,
+        "mode": "story",
+        "weaponId": "qingfeng",
+        "weapon": {
+          "id": "qingfeng",
+          "title": "青锋剑",
+          "category": "weapon",
+          "style": "轻快",
+          "damage": 2,
+          "interval": 0.9,
+          "description": "青银细刃，出剑轻快；适合连续追击。"
+        },
+        "armorId": "cloth",
+        "armor": {
+          "id": "cloth",
+          "title": "布衣",
+          "category": "armor",
+          "armor": 0,
+          "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+        },
+        "consumables": {
+          "potionCount": 3,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 0,
+          "potionCooldownMax": 8,
+          "potionsUsed": 0,
+          "potionsPickedUp": 1,
+          "potionHealing": 0
+        },
+        "loot": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "levelId": "forest-1",
+            "practice": false,
+            "dropId": "story:15734582:elite:282:xuantie",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 282,
+            "obtainedAt": 74.16666666666374
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "levelId": "forest-1",
+            "practice": false,
+            "dropId": "story:15734582:elite:282:bamboo",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 282,
+            "obtainedAt": 74.16666666666374
+          }
+        ],
+        "trialPreset": [],
+        "time": 167.1166666666918,
+        "kills": 117,
+        "level": 8,
+        "chestOpened": true,
+        "build": {
+          "upgradeCounts": {
+            "power": 4,
+            "quick": 1,
+            "guard": 0,
+            "renew": 2,
+            "vitality": 0,
+            "flow": 0
+          },
+          "activeRelic": {
+            "id": "wind",
+            "title": "回风剑穗",
+            "category": "relic",
+            "kind": "sword",
+            "description": "每第三次有效普攻，本剑伤害加2；空挥不计数"
+          },
+          "counters": {
+            "effectiveMelee": 123,
+            "windStrikes": 2,
+            "windProcs": 25,
+            "frostProcs": 0,
+            "frostSecondsSaved": 0,
+            "shieldRefreshes": 0,
+            "shieldAbsorbed": 0
+          },
+          "shield": {
+            "current": 0,
+            "max": 12
+          },
+          "cooldown": {
+            "shield": 0
+          }
+        },
+        "chapterId": "forest-1",
+        "chapterTitle": "雾林初试",
+        "eliteDefeated": true
+      },
+      "producerConsumer": {
+        "victory": {
+          "ok": true,
+          "changed": true,
+          "reason": null,
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "newlyUnlocked": [],
+          "cleared": [
+            "forest-1"
+          ],
+          "clearModes": {
+            "forest-1": "story"
+          },
+          "selectedLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "receipt": {
+          "ok": true,
+          "granted": [],
+          "alreadyOwned": [
+            "xuantie",
+            "bamboo"
+          ],
+          "duplicates": [],
+          "ignored": 0,
+          "changed": true,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "progress": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1"
+          ],
+          "clearModes": {
+            "forest-1": "story"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 2,
+          "seenVictoryCount": 2
+        },
+        "equipment": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo"
+          ],
+          "equippedArmor": "cloth",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 2,
+          "seenLootCount": 4
+        }
+      },
+      "consumables": {
+        "potionCount": 3,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 1,
+        "potionHealing": 0
+      },
+      "time": 167.1166666666918,
+      "hp": 100,
+      "kills": 117,
+      "level": 8,
+      "loot": [
+        {
+          "id": "xuantie",
+          "itemId": "xuantie",
+          "category": "weapon",
+          "levelId": "forest-1",
+          "practice": false,
+          "dropId": "story:15734582:elite:282:xuantie",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 282,
+          "obtainedAt": 74.16666666666374
+        },
+        {
+          "id": "bamboo",
+          "itemId": "bamboo",
+          "category": "armor",
+          "levelId": "forest-1",
+          "practice": false,
+          "dropId": "story:15734582:elite:282:bamboo",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 282,
+          "obtainedAt": 74.16666666666374
+        }
+      ],
+      "stageIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "choices": [
+        {
+          "time": 9.450000000000049,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 24.38333333333323,
+          "id": "renew",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 39.49999999999904,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 60.14999999999787,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 74.73333333333038,
+          "id": "wind",
+          "source": "chest",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 87.06666666666301,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 112.21666666666158,
+          "id": "renew",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 136.70000000000093,
+          "id": "quick",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        }
+      ],
+      "foot": {
+        "samples": 10027,
+        "minRootClearance": 0.23975977541955018,
+        "maxEnemies": 9
+      }
+    },
+    {
+      "name": "normal API ravine-2 xuantie story",
+      "passed": true,
+      "wallMs": 1798.128033,
+      "levelId": "ravine-2",
+      "mode": "story",
+      "weaponId": "xuantie",
+      "armorId": "bamboo",
+      "result": {
+        "phase": "won",
+        "levelId": "ravine-2",
+        "levelTitle": "山涧试炼",
+        "practice": false,
+        "guardianDefeatedAt": 170.2666666666943,
+        "mode": "story",
+        "weaponId": "xuantie",
+        "weapon": {
+          "id": "xuantie",
+          "title": "玄铁剑",
+          "category": "weapon",
+          "style": "沉稳",
+          "damage": 3,
+          "interval": 1.15,
+          "description": "宽厚铁刃，单剑更重；出剑间隔较长。"
+        },
+        "armorId": "bamboo",
+        "armor": {
+          "id": "bamboo",
+          "title": "竹纹护甲",
+          "category": "armor",
+          "armor": 1,
+          "description": "竹青护肩与胸甲，每次受到的伤害减少1点；与护身修行叠加。"
+        },
+        "consumables": {
+          "potionCount": 3,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 0,
+          "potionCooldownMax": 8,
+          "potionsUsed": 2,
+          "potionsPickedUp": 3,
+          "potionHealing": 64
+        },
+        "loot": [
+          {
+            "id": "xuantie",
+            "itemId": "xuantie",
+            "category": "weapon",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:elite:410:xuantie",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 410,
+            "obtainedAt": 83.43333333332988
+          },
+          {
+            "id": "bamboo",
+            "itemId": "bamboo",
+            "category": "armor",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:elite:410:bamboo",
+            "source": "elite",
+            "mode": "story",
+            "enemyId": 410,
+            "obtainedAt": 83.43333333332988
+          },
+          {
+            "id": "flowcoat",
+            "itemId": "flowcoat",
+            "category": "armor",
+            "levelId": "ravine-2",
+            "practice": false,
+            "dropId": "ravine-2:story:15734582:guardian:1540:flowcoat",
+            "source": "guardian",
+            "mode": "story",
+            "enemyId": 1540,
+            "obtainedAt": 170.2666666666943
+          }
+        ],
+        "trialPreset": [],
+        "time": 170.2666666666943,
+        "kills": 117,
+        "level": 9,
+        "chestOpened": true,
+        "build": {
+          "upgradeCounts": {
+            "power": 2,
+            "quick": 4,
+            "guard": 0,
+            "renew": 2,
+            "vitality": 0,
+            "flow": 0
+          },
+          "activeRelic": {
+            "id": "wind",
+            "title": "回风剑穗",
+            "category": "relic",
+            "kind": "sword",
+            "description": "每第三次有效普攻，本剑伤害加2；空挥不计数"
+          },
+          "counters": {
+            "effectiveMelee": 137,
+            "windStrikes": 1,
+            "windProcs": 28,
+            "frostProcs": 0,
+            "frostSecondsSaved": 0,
+            "shieldRefreshes": 0,
+            "shieldAbsorbed": 0
+          },
+          "shield": {
+            "current": 0,
+            "max": 12
+          },
+          "cooldown": {
+            "shield": 0
+          }
+        },
+        "chapterId": "ravine-2",
+        "chapterTitle": "山涧试炼",
+        "eliteDefeated": true
+      },
+      "producerConsumer": {
+        "victory": {
+          "ok": true,
+          "changed": true,
+          "reason": null,
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "newlyUnlocked": [],
+          "cleared": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "clearModes": {
+            "forest-1": "story",
+            "ravine-2": "story"
+          },
+          "selectedLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "receipt": {
+          "ok": true,
+          "granted": [
+            "flowcoat"
+          ],
+          "alreadyOwned": [
+            "xuantie",
+            "bamboo"
+          ],
+          "duplicates": [],
+          "ignored": 0,
+          "changed": true,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "progress": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "clearModes": {
+            "forest-1": "story",
+            "ravine-2": "story"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 3,
+          "seenVictoryCount": 3
+        },
+        "equipment": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo",
+            "flowcoat"
+          ],
+          "equippedArmor": "flowcoat",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 4,
+          "seenLootCount": 7
+        }
+      },
+      "consumables": {
+        "potionCount": 3,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 2,
+        "potionsPickedUp": 3,
+        "potionHealing": 64
+      },
+      "time": 170.2666666666943,
+      "hp": 100,
+      "kills": 117,
+      "level": 9,
+      "loot": [
+        {
+          "id": "xuantie",
+          "itemId": "xuantie",
+          "category": "weapon",
+          "levelId": "ravine-2",
+          "practice": false,
+          "dropId": "ravine-2:story:15734582:elite:410:xuantie",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 410,
+          "obtainedAt": 83.43333333332988
+        },
+        {
+          "id": "bamboo",
+          "itemId": "bamboo",
+          "category": "armor",
+          "levelId": "ravine-2",
+          "practice": false,
+          "dropId": "ravine-2:story:15734582:elite:410:bamboo",
+          "source": "elite",
+          "mode": "story",
+          "enemyId": 410,
+          "obtainedAt": 83.43333333332988
+        },
+        {
+          "id": "flowcoat",
+          "itemId": "flowcoat",
+          "category": "armor",
+          "levelId": "ravine-2",
+          "practice": false,
+          "dropId": "ravine-2:story:15734582:guardian:1540:flowcoat",
+          "source": "guardian",
+          "mode": "story",
+          "enemyId": 1540,
+          "obtainedAt": 170.2666666666943
+        }
+      ],
+      "stageIndices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "choices": [
+        {
+          "time": 6.9999999999999805,
+          "id": "renew",
+          "source": "level",
+          "hpBefore": 90,
+          "hpAfter": 100
+        },
+        {
+          "time": 13.616666666666923,
+          "id": "quick",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 23.433333333333284,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 41.03333333333229,
+          "id": "power",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 60.09999999999787,
+          "id": "quick",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 83.84999999999653,
+          "id": "wind",
+          "source": "chest",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 96.14999999999583,
+          "id": "renew",
+          "source": "level",
+          "hpBefore": 84.89500000000314,
+          "hpAfter": 100
+        },
+        {
+          "time": 122.48333333332766,
+          "id": "quick",
+          "source": "level",
+          "hpBefore": 100,
+          "hpAfter": 100
+        },
+        {
+          "time": 147.65000000000964,
+          "id": "quick",
+          "source": "level",
+          "hpBefore": 72.05666666666545,
+          "hpAfter": 72.05666666666545
+        }
+      ],
+      "foot": {
+        "samples": 10216,
+        "minRootClearance": 0.2961129886841576,
+        "maxEnemies": 20
+      }
+    },
+    {
+      "name": "normal API ravine-2 qingfeng guardian-trial",
+      "passed": true,
+      "wallMs": 140.08153599999991,
+      "levelId": "ravine-2",
+      "mode": "guardian-trial",
+      "weaponId": "qingfeng",
+      "armorId": "cloth",
+      "result": {
+        "phase": "won",
+        "levelId": "ravine-2",
+        "levelTitle": "山涧试炼",
+        "practice": true,
+        "guardianDefeatedAt": 33.61666666666604,
+        "mode": "guardian-trial",
+        "weaponId": "qingfeng",
+        "weapon": {
+          "id": "qingfeng",
+          "title": "青锋剑",
+          "category": "weapon",
+          "style": "轻快",
+          "damage": 2,
+          "interval": 0.9,
+          "description": "青银细刃，出剑轻快；适合连续追击。"
+        },
+        "armorId": "cloth",
+        "armor": {
+          "id": "cloth",
+          "title": "布衣",
+          "category": "armor",
+          "armor": 0,
+          "description": "粗布束袖，素衣轻装；不提供额外减伤。"
+        },
+        "consumables": {
+          "potionCount": 3,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 0,
+          "potionCooldownMax": 8,
+          "potionsUsed": 0,
+          "potionsPickedUp": 1,
+          "potionHealing": 0
+        },
+        "loot": [],
+        "trialPreset": [
+          "power",
+          "power",
+          "quick",
+          "guard",
+          "vitality",
+          "flow"
+        ],
+        "time": 33.61666666666604,
+        "kills": 2,
+        "level": 7,
+        "chestOpened": false,
+        "build": {
+          "upgradeCounts": {
+            "power": 2,
+            "quick": 1,
+            "guard": 1,
+            "renew": 0,
+            "vitality": 1,
+            "flow": 1
+          },
+          "activeRelic": null,
+          "counters": {
+            "effectiveMelee": 32,
+            "windStrikes": 0,
+            "windProcs": 0,
+            "frostProcs": 0,
+            "frostSecondsSaved": 0,
+            "shieldRefreshes": 0,
+            "shieldAbsorbed": 0
+          },
+          "shield": {
+            "current": 0,
+            "max": 12
+          },
+          "cooldown": {
+            "shield": 0
+          }
+        },
+        "chapterId": "ravine-2",
+        "chapterTitle": "山涧演练",
+        "eliteDefeated": false
+      },
+      "producerConsumer": {
+        "victory": {
+          "ok": false,
+          "changed": false,
+          "reason": "not-a-completed-run",
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "newlyUnlocked": [],
+          "cleared": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "clearModes": {
+            "forest-1": "story",
+            "ravine-2": "story"
+          },
+          "selectedLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "receipt": {
+          "ok": true,
+          "granted": [],
+          "alreadyOwned": [],
+          "duplicates": [],
+          "ignored": 0,
+          "changed": false,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "progress": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "clearModes": {
+            "forest-1": "story",
+            "ravine-2": "story"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 3,
+          "seenVictoryCount": 3
+        },
+        "equipment": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo",
+            "flowcoat"
+          ],
+          "equippedArmor": "flowcoat",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 4,
+          "seenLootCount": 7
+        }
+      },
+      "consumables": {
+        "potionCount": 3,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 8,
+        "potionsUsed": 0,
+        "potionsPickedUp": 1,
+        "potionHealing": 0
+      },
+      "time": 33.61666666666604,
+      "hp": 118,
+      "kills": 2,
+      "level": 7,
+      "loot": [],
+      "stageIndices": [
+        4
+      ],
+      "choices": [],
+      "foot": {
+        "samples": 2017,
+        "minRootClearance": 0.12620787699688663,
+        "maxEnemies": 2
+      }
+    },
+    {
+      "name": "normal API ravine-2 xuantie guardian-trial",
+      "passed": true,
+      "wallMs": 141.84892499999978,
+      "levelId": "ravine-2",
+      "mode": "guardian-trial",
+      "weaponId": "xuantie",
+      "armorId": "flowcoat",
+      "result": {
+        "phase": "won",
+        "levelId": "ravine-2",
+        "levelTitle": "山涧试炼",
+        "practice": true,
+        "guardianDefeatedAt": 35.24999999999928,
+        "mode": "guardian-trial",
+        "weaponId": "xuantie",
+        "weapon": {
+          "id": "xuantie",
+          "title": "玄铁剑",
+          "category": "weapon",
+          "style": "沉稳",
+          "damage": 3,
+          "interval": 1.15,
+          "description": "宽厚铁刃，单剑更重；出剑间隔较长。"
+        },
+        "armorId": "flowcoat",
+        "armor": {
+          "id": "flowcoat",
+          "title": "流泉轻甲",
+          "category": "armor",
+          "armor": 1,
+          "potionCooldown": 6,
+          "description": "冷银泉纹护甲，额外减伤1；回春露回气缩短至6秒。山涧正式通关获得。"
+        },
+        "consumables": {
+          "potionCount": 2,
+          "potionMax": 3,
+          "potionHeal": 32,
+          "potionCooldown": 0,
+          "potionCooldownMax": 6,
+          "potionsUsed": 0,
+          "potionsPickedUp": 0,
+          "potionHealing": 0
+        },
+        "loot": [],
+        "trialPreset": [
+          "power",
+          "power",
+          "quick",
+          "guard",
+          "vitality",
+          "flow"
+        ],
+        "time": 35.24999999999928,
+        "kills": 2,
+        "level": 7,
+        "chestOpened": false,
+        "build": {
+          "upgradeCounts": {
+            "power": 2,
+            "quick": 1,
+            "guard": 1,
+            "renew": 0,
+            "vitality": 1,
+            "flow": 1
+          },
+          "activeRelic": null,
+          "counters": {
+            "effectiveMelee": 25,
+            "windStrikes": 0,
+            "windProcs": 0,
+            "frostProcs": 0,
+            "frostSecondsSaved": 0,
+            "shieldRefreshes": 0,
+            "shieldAbsorbed": 0
+          },
+          "shield": {
+            "current": 0,
+            "max": 12
+          },
+          "cooldown": {
+            "shield": 0
+          }
+        },
+        "chapterId": "ravine-2",
+        "chapterTitle": "山涧演练",
+        "eliteDefeated": false
+      },
+      "producerConsumer": {
+        "victory": {
+          "ok": false,
+          "changed": false,
+          "reason": "not-a-completed-run",
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "newlyUnlocked": [],
+          "cleared": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "clearModes": {
+            "forest-1": "story",
+            "ravine-2": "story"
+          },
+          "selectedLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "receipt": {
+          "ok": true,
+          "granted": [],
+          "alreadyOwned": [],
+          "duplicates": [],
+          "ignored": 0,
+          "changed": false,
+          "saveStatus": "saved",
+          "saveReason": null
+        },
+        "progress": {
+          "schemaVersion": 1,
+          "cleared": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "clearModes": {
+            "forest-1": "story",
+            "ravine-2": "story"
+          },
+          "unlocked": [
+            "forest-1",
+            "ravine-2"
+          ],
+          "selectedLevel": "forest-1",
+          "lastLevel": "forest-1",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 3,
+          "seenVictoryCount": 3
+        },
+        "equipment": {
+          "schemaVersion": 2,
+          "owned": [
+            "qingfeng",
+            "xuantie"
+          ],
+          "equipped": "qingfeng",
+          "ownedArmor": [
+            "cloth",
+            "bamboo",
+            "flowcoat"
+          ],
+          "equippedArmor": "flowcoat",
+          "saveStatus": "saved",
+          "saveReason": null,
+          "recovery": "new",
+          "revision": 4,
+          "seenLootCount": 7
+        }
+      },
+      "consumables": {
+        "potionCount": 2,
+        "potionMax": 3,
+        "potionHeal": 32,
+        "potionCooldown": 0,
+        "potionCooldownMax": 6,
+        "potionsUsed": 0,
+        "potionsPickedUp": 0,
+        "potionHealing": 0
+      },
+      "time": 35.24999999999928,
+      "hp": 118,
+      "kills": 2,
+      "level": 7,
+      "loot": [],
+      "stageIndices": [
+        4
+      ],
+      "choices": [],
+      "foot": {
+        "samples": 2115,
+        "minRootClearance": 4.1670516547860075,
+        "maxEnemies": 2
+      }
+    }
+  ],
+  "sourceUnchanged": true,
+  "passed": 5,
+  "failed": 0
+}

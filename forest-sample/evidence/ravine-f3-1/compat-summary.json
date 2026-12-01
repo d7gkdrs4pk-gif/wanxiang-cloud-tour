@@ -1,0 +1,160 @@
+{
+  "sourceCommit": "dd4769b0fc15bb5ddf54b407ad6e8820d3e8c205",
+  "environment": "Cloud Linux Playwright WebKit390x844 DPR2,844x390 and568x320 layouts",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "performanceMeasurement": false,
+  "nativeButtonTaps": true,
+  "scrollMethod": "locator assistance, not native modal pan",
+  "joystickMethod": "not tested here; separate Chromium native route",
+  "errors": [],
+  "failedRequests": [],
+  "importedEarnedFixture": {
+    "file": "/workspace/qa-forest/ravine-f3-1/public-earned-continuation/actual-earned-storage-state.json",
+    "SHA256": "0c66a8e06c7304dfa602caa1a488d9415ede6aba555604a94c65905a3910935b",
+    "sourceNativeReport": [
+      "/workspace/qa-forest/ravine-f3-1/public/test.json",
+      "/workspace/qa-forest/ravine-f3-1/public-earned-continuation/test.json"
+    ],
+    "claim": "Actual native unlock and reward imported for compatibility, not a fresh WebKit completion."
+  },
+  "passed": true,
+  "status": "passed",
+  "tests": [
+    {
+      "name": "fresh_progress_keeps_second_level_locked",
+      "passed": true
+    },
+    {
+      "name": "direct_locked_url_does_not_create_unlock",
+      "passed": true
+    },
+    {
+      "name": "explicit_practice_does_not_unlock_or_grant_reward_on_entry",
+      "passed": true,
+      "scope": "Entry and short operation only; no claim of a natural WebKit practice victory."
+    },
+    {
+      "name": "legacy_equipment_migration_does_not_invent_clear_progress",
+      "passed": true,
+      "syntheticCompatibilityFixture": true
+    },
+    {
+      "name": "earned_native_progress_is_accessible_in_webkit",
+      "passed": true
+    },
+    {
+      "name": "earned_flowcoat_is_next_run_only_with_six_second_recovery",
+      "passed": true
+    },
+    {
+      "name": "reload_keeps_progress_and_equipment_but_resets_run_items",
+      "passed": true
+    },
+    {
+      "name": "ice_and_paused_items_remain_usable_without_clock_mutation",
+      "passed": true
+    },
+    {
+      "name": "both_landscape_level_layouts_are_reachable",
+      "passed": true,
+      "layouts": [
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "controls": [
+            {
+              "selector": "button[data-level-id=\"forest-1\"]",
+              "box": {
+                "x": 244,
+                "y": 255.03125,
+                "width": 356,
+                "height": 45.1875
+              }
+            },
+            {
+              "selector": "button[data-level-id=\"ravine-2\"]",
+              "box": {
+                "x": 244,
+                "y": 172.015625,
+                "width": 356,
+                "height": 45.1875
+              }
+            },
+            {
+              "selector": "#level-start",
+              "box": {
+                "x": 228,
+                "y": 330.203125,
+                "width": 388,
+                "height": 48
+              }
+            },
+            {
+              "selector": "#level-close",
+              "box": {
+                "x": 589,
+                "y": 24,
+                "width": 44,
+                "height": 44
+              }
+            }
+          ]
+        },
+        {
+          "viewport": [
+            568,
+            320
+          ],
+          "controls": [
+            {
+              "selector": "button[data-level-id=\"forest-1\"]",
+              "box": {
+                "x": 105,
+                "y": 240.484375,
+                "width": 358,
+                "height": 44
+              }
+            },
+            {
+              "selector": "button[data-level-id=\"ravine-2\"]",
+              "box": {
+                "x": 105,
+                "y": 137.28125,
+                "width": 358,
+                "height": 44
+              }
+            },
+            {
+              "selector": "#level-start",
+              "box": {
+                "x": 89,
+                "y": 276.28125,
+                "width": 390,
+                "height": 43
+              }
+            },
+            {
+              "selector": "#level-close",
+              "box": {
+                "x": 451,
+                "y": 21,
+                "width": 44,
+                "height": 44
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "storage_denial_is_explicit_and_keeps_game_playable",
+      "passed": true,
+      "syntheticBrowserFault": true,
+      "statusText": "行程仅本次打开有效 · 通关雾林或灵鹿试炼，解锁第二关"
+    }
+  ],
+  "testCount": 10
+}

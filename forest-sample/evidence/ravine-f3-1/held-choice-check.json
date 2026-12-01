@@ -1,0 +1,3169 @@
+{
+  "scope": "Real held-primary-left/non-primary-right tap on a naturally reached upgrade card. Profile ownership/unlock earned in the retained prior native attempt. No XP/HP/position/phase/clock/ownership edits.",
+  "sourceOfActualEarnedProfile": "/workspace/qa-forest/ravine-f3-1/local/test.json",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "noStateInjection": true,
+  "before": {
+    "version": "雾林试炼 F.3.1",
+    "ready": true,
+    "paused": false,
+    "runId": "b2a220df-c7ad-4d36-b351-72598a2771cf",
+    "menusReady": true,
+    "equipment": {
+      "schemaVersion": 2,
+      "owned": [
+        "qingfeng",
+        "xuantie"
+      ],
+      "equipped": "xuantie",
+      "ownedArmor": [
+        "cloth",
+        "bamboo"
+      ],
+      "equippedArmor": "bamboo",
+      "saveStatus": "saved",
+      "saveReason": null,
+      "recovery": "loaded",
+      "revision": 0,
+      "seenLootCount": 2
+    },
+    "progress": {
+      "schemaVersion": 1,
+      "cleared": [
+        "forest-1"
+      ],
+      "clearModes": {
+        "forest-1": "guardian-trial"
+      },
+      "unlocked": [
+        "forest-1",
+        "ravine-2"
+      ],
+      "selectedLevel": "ravine-2",
+      "lastLevel": "ravine-2",
+      "saveStatus": "saved",
+      "saveReason": null,
+      "recovery": "loaded",
+      "revision": 0,
+      "seenVictoryCount": 1
+    },
+    "ravineVisual": {
+      "version": "F.3.1",
+      "ready": true,
+      "assetReady": true,
+      "sourcePaths": {
+        "metadata": "http://127.0.0.1:3000/forest-sample/assets/ravine-foes-f3-1/atlas.json",
+        "image": "http://127.0.0.1:3000/forest-sample/assets/ravine-foes-f3-1/atlas.webp"
+      },
+      "atlasDimensions": [
+        512,
+        512
+      ],
+      "frameCount": 4,
+      "cachedSpriteCanvases": 4,
+      "cachedFlashCanvases": 4,
+      "enemyDraws": 1328,
+      "byEnemy": {
+        "reed": 1328,
+        "ravineStag": 0
+      },
+      "phaseFrames": {
+        "windup": 183,
+        "recover": 74,
+        "chase": 1071
+      },
+      "projectileDraws": 874,
+      "warningDraws": 215,
+      "warningEdgeDraws": 215,
+      "warningCounts": {
+        "reed": 6,
+        "fan": 0,
+        "ring": 0
+      },
+      "releaseCount": 6,
+      "impactCount": 0,
+      "hitFrames": 16,
+      "deathFrames": 41,
+      "recoveryFrames": 0,
+      "fallbacks": 0,
+      "lastEnemyPose": {
+        "enemyId": 43,
+        "type": "reed",
+        "variant": null,
+        "frameName": "reed-idle",
+        "phase": "chase",
+        "attackKind": null,
+        "attackSerial": 1,
+        "progress": 0,
+        "footX": 126.71397541976678,
+        "footY": 1232.5243695134745,
+        "visibleHeightCSS": 56,
+        "sourceRect": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "anchor": [
+          128,
+          232
+        ],
+        "alpha": 1,
+        "flip": true,
+        "bob": 0,
+        "scale": 0.26540284375,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": -0.0
+      },
+      "lastWarning": {
+        "effectId": 55,
+        "enemyId": 36,
+        "attackSerial": 2,
+        "attackKind": "reed-fan",
+        "shape": "fan",
+        "originX": 250.6824772543069,
+        "originY": 1295.1596156980204,
+        "radius": 310,
+        "range": 310,
+        "innerRadius": 0,
+        "angle": 1.0532876631190322,
+        "fanAngles": [
+          -0.22,
+          0,
+          0.22
+        ],
+        "projectileRadius": 8,
+        "launchOffset": 26,
+        "lanes": [
+          {
+            "offset": -0.22,
+            "angle": 0.8332876631190322,
+            "startX": 268.1660744871568,
+            "startY": 1314.4034154215542,
+            "endX": 459.1407519536708,
+            "endY": 1524.6049200940017,
+            "r": 8
+          },
+          {
+            "offset": 0,
+            "angle": 1.0532876631190322,
+            "startX": 263.54510803865816,
+            "startY": 1317.7550295978688,
+            "endX": 404.04461352926455,
+            "endY": 1564.5664737346733,
+            "r": 8
+          },
+          {
+            "offset": 0.22,
+            "angle": 1.2732876631190322,
+            "startX": 258.3040971697165,
+            "startY": 1320.017429557349,
+            "endX": 341.5556377841907,
+            "endY": 1591.5412424823235,
+            "r": 8
+          }
+        ],
+        "eventTime": 0.6333333333333317,
+        "duration": 0.65,
+        "windup": 0.65,
+        "secondBeat": null,
+        "progress": 0.9743589743589719,
+        "frontEdge": true,
+        "observedAt": 0
+      },
+      "lastProjectile": {
+        "id": 57,
+        "enemyId": 36,
+        "attackSerial": 2,
+        "type": "reed-bolt",
+        "x": 383.0087703145942,
+        "y": 1527.6134124102314,
+        "radius": 8,
+        "dirX": 0.49471656862889557,
+        "dirY": 0.8690543807633969,
+        "originX": 250.6824772543069,
+        "originY": 1295.1596156980204,
+        "maxTravel": 310,
+        "filledBodyInsideActualDisc": true
+      },
+      "lastImpact": null,
+      "geometryPolicy": "Firing lanes use the exact locked origin/offset/directions/range/projectile radius. Tidal warning is a full unsquashed world circle with innerRadius0; no safe inner hole. Actual projectiles use actual foot position/radius. Source actor scale remains fixed."
+    },
+    "sceneVisual": {
+      "version": "F.3.1",
+      "ready": true,
+      "world": 1536,
+      "staticFloorCanvases": 1,
+      "smallOverlayCanvases": 14,
+      "draws": 891,
+      "overlayDraws": 12474,
+      "flowStrokes": 37,
+      "lastTime": 16.349366666667045,
+      "bridgeCount": 2,
+      "terrainShared": true,
+      "externalImages": 2,
+      "textureReady": true,
+      "textureDimensions": {
+        "water": [
+          1024,
+          341
+        ],
+        "bridge": [
+          1024,
+          341
+        ]
+      },
+      "textureBytes": 138106,
+      "sourcePaths": [
+        "assets/ground/forest-ground.webp",
+        "assets/props/atlas.json",
+        "assets/props/atlas.webp",
+        "assets/ravine-f3-1/water-bed.webp",
+        "assets/ravine-f3-1/bridge-stone.webp"
+      ],
+      "bridgeRects": [
+        {
+          "id": "upper-ford",
+          "x": 650,
+          "y": 402,
+          "w": 350,
+          "h": 136,
+          "cx": 825,
+          "cy": 470,
+          "type": "stone"
+        },
+        {
+          "id": "lower-bridge",
+          "x": 605,
+          "y": 914,
+          "w": 340,
+          "h": 132,
+          "cx": 775,
+          "cy": 980,
+          "type": "stone"
+        }
+      ],
+      "overlayObjects": [
+        {
+          "id": "upper-ford-rear",
+          "x": 650,
+          "y": 411,
+          "kind": "rail"
+        },
+        {
+          "id": "upper-ford-front",
+          "x": 650,
+          "y": 533,
+          "kind": "rail"
+        },
+        {
+          "id": "lower-bridge-rear",
+          "x": 605,
+          "y": 923,
+          "kind": "rail"
+        },
+        {
+          "id": "lower-bridge-front",
+          "x": 605,
+          "y": 1041,
+          "kind": "rail"
+        },
+        {
+          "id": "reeds-0",
+          "x": 663,
+          "y": 1115,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-1",
+          "x": 915,
+          "y": 1138,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-2",
+          "x": 640,
+          "y": 865,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-3",
+          "x": 906,
+          "y": 842,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-4",
+          "x": 708,
+          "y": 600,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-5",
+          "x": 945,
+          "y": 590,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-6",
+          "x": 704,
+          "y": 365,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-7",
+          "x": 969,
+          "y": 342,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-8",
+          "x": 659,
+          "y": 1390,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-9",
+          "x": 920,
+          "y": 1365,
+          "kind": "reeds"
+        }
+      ],
+      "newNetworkImages": 2
+    },
+    "weaponVisual": {
+      "version": "F.2.9",
+      "ready": true,
+      "poseCount": 28,
+      "bodyCanvases": 28,
+      "handCanvases": 28,
+      "weaponCanvases": 2,
+      "clearedMetalPixels": 26765,
+      "clothRepairPixels": 1831,
+      "drawnLayers": 897,
+      "byWeapon": {
+        "qingfeng": 0,
+        "xuantie": 897
+      },
+      "frameNames": {
+        "idle-front": 88,
+        "idle-back": 35,
+        "walk-back": 28,
+        "walk-right": 56,
+        "idle-right": 112,
+        "walk-opposite-right": 52,
+        "walk-opposite-back": 15,
+        "windup-right": 9,
+        "release-right": 5,
+        "attack-right": 3,
+        "followthrough-right": 13,
+        "windup-left": 19,
+        "release-left": 9,
+        "attack-left": 5,
+        "followthrough-left": 22,
+        "idle-left": 173,
+        "walk-left": 69,
+        "walk-opposite-left": 84,
+        "walk-opposite-front": 34,
+        "walk-front": 36,
+        "windup-back": 9,
+        "release-back": 4,
+        "attack-back": 2,
+        "followthrough-back": 15
+      },
+      "fallbacks": 0,
+      "lastLayer": {
+        "weaponId": "xuantie",
+        "frameName": "followthrough-back",
+        "alpha": 1,
+        "footX": 220.84842226359848,
+        "footY": 1361.4223446475119,
+        "layerX": 0,
+        "layerY": 0,
+        "gripX": 236.73983640501262,
+        "gripY": 1334.8061830313502,
+        "guardX": 238.30549297066918,
+        "guardY": 1336.9981022232694,
+        "tipX": 255.10154317664117,
+        "tipY": 1358.1379389652707,
+        "bladeLengthCSS": 27,
+        "bladeWidthCSS": 4.5,
+        "guardWidthCSS": 8.2,
+        "oldMetalRemoved": true
+      },
+      "canonicalCacheDPR": 2
+    },
+    "gearVisual": {
+      "version": "F.3.1",
+      "ready": true,
+      "poseCount": 28,
+      "armorCanvases": 56,
+      "flowcoatCanvases": 28,
+      "flowcoatCachePixels": 28425,
+      "iconCanvases": 4,
+      "armorLayers": 897,
+      "clothLayers": 0,
+      "fallbacks": 0,
+      "byFrame": {
+        "idle-front": 88,
+        "idle-back": 35,
+        "walk-back": 28,
+        "walk-right": 56,
+        "idle-right": 112,
+        "walk-opposite-right": 52,
+        "walk-opposite-back": 15,
+        "windup-right": 9,
+        "release-right": 5,
+        "attack-right": 3,
+        "followthrough-right": 13,
+        "windup-left": 19,
+        "release-left": 9,
+        "attack-left": 5,
+        "followthrough-left": 22,
+        "idle-left": 173,
+        "walk-left": 69,
+        "walk-opposite-left": 84,
+        "walk-opposite-front": 34,
+        "walk-front": 36,
+        "windup-back": 9,
+        "release-back": 4,
+        "attack-back": 2,
+        "followthrough-back": 15
+      },
+      "dropDraws": 159,
+      "potionUses": 0,
+      "effectRearFrames": 0,
+      "effectFrontFrames": 0,
+      "lastArmor": {
+        "armorId": "bamboo",
+        "active": true,
+        "frameName": "followthrough-back",
+        "surface": "back",
+        "footX": 220.84842226359848,
+        "footY": 1361.4223446475119,
+        "sourceTorsoCenter": [
+          222.5,
+          190
+        ],
+        "localTorsoCenter": [
+          0.15656565656565657,
+          -36.01010101010101
+        ],
+        "worldTorsoCenter": [
+          221.00498792016413,
+          1325.412243637411
+        ],
+        "layerX": 0,
+        "layerY": 0,
+        "alpha": 1,
+        "bodyOverlayBeforeSword": true
+      },
+      "lastDrop": {
+        "id": 1,
+        "footX": 559.203998107163,
+        "footY": 1072.1592003785674,
+        "drawX": 559.203998107163,
+        "drawY": 1071.5318352902036,
+        "shadowY": 1073.9592003785674
+      },
+      "lastPotion": null,
+      "canonicalCacheDPR": 2
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 1,
+    "zoom": 1,
+    "joystick": {
+      "active": false,
+      "backend": null,
+      "id": null,
+      "x": 0,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 127,
+        "pulse": 0,
+        "impact": 50
+      },
+      "phases": {
+        "slash:gather": 37,
+        "slash:sweep": 42,
+        "impact:melee-contact": 13,
+        "impact:melee-scatter": 37,
+        "slash:recover": 48
+      },
+      "maxParticlesPerEvent": 8,
+      "cachedStamps": 4,
+      "externalAtlasImages": 2,
+      "cachedImages": 6,
+      "groundAuraStamps": 1,
+      "sourceFrameCount": 6,
+      "primaryIceChunks": 0,
+      "primarySpikes": 0,
+      "clusterCount": 8,
+      "groundAnchored": true,
+      "rootChips": 0,
+      "mistPuffs": 10,
+      "secondaryFragments": 8,
+      "orbitingSwords": 0,
+      "dynamicPlayerCutout": true,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.2.5",
+      "pulseVersion": "F.2.4",
+      "lastMeleeSlash": {
+        "attackId": 4,
+        "age": 0.35,
+        "phase": "recover",
+        "aimAngle": -1.152774735450716,
+        "headAngle": 0.047225264549283885,
+        "contactTime": 0.22,
+        "originX": 220.84842226359848,
+        "originY": 1334.4223446475119,
+        "radius": 99.64
+      },
+      "lastMeleeImpact": {
+        "attackId": 4,
+        "enemyId": 36,
+        "source": "melee",
+        "age": 0.11666666666666667,
+        "rootX": 250.6824772543069,
+        "rootY": 1295.1596156980204,
+        "axisAngle": -0.12277473545071604
+      },
+      "meleeImpactFragments": 6,
+      "atlasReady": true,
+      "sourcePaths": {
+        "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+        "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+        "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+      },
+      "atlasDimensions": {
+        "clusters": [
+          1536,
+          1024
+        ],
+        "ground": [
+          1254,
+          1254
+        ]
+      },
+      "lastPulseGeometry": null
+    },
+    "combat": {
+      "version": "F.2.5",
+      "heroFrames": {
+        "idle-front": 88,
+        "idle-back": 35,
+        "walk-back": 28,
+        "walk-right": 56,
+        "idle-right": 112,
+        "walk-opposite-right": 52,
+        "walk-opposite-back": 15,
+        "windup-right": 9,
+        "release-right": 5,
+        "attack-right": 3,
+        "followthrough-right": 13,
+        "windup-left": 19,
+        "release-left": 9,
+        "attack-left": 5,
+        "followthrough-left": 22,
+        "idle-left": 173,
+        "walk-left": 69,
+        "walk-opposite-left": 84,
+        "walk-opposite-front": 34,
+        "walk-front": 36,
+        "windup-back": 9,
+        "release-back": 4,
+        "attack-back": 2,
+        "followthrough-back": 15
+      },
+      "heroPhases": {
+        "idle": 32,
+        "walk": 732,
+        "windup": 37,
+        "release": 18,
+        "strike": 10,
+        "followthrough": 44,
+        "recover": 18
+      },
+      "heroFallbackFrames": 0,
+      "enemyHitFrames": 0,
+      "meleeHitFrames": 0,
+      "pulseHitFrames": 0,
+      "deathFrames": 0,
+      "cachedMasks": 16,
+      "cachedSpriteCrops": 8,
+      "lastHero": {
+        "phase": "followthrough",
+        "dir": "back",
+        "frameNames": [
+          "followthrough-back"
+        ],
+        "attackT": 0.35,
+        "attackId": 4,
+        "footX": 220.84842226359848,
+        "footY": 1361.4223446475119,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "lastEnemyReaction": null,
+      "globalHitstop": false,
+      "cameraShake": false,
+      "cameraZoom": false
+    },
+    "combatAudio": {
+      "counts": {
+        "swing": 4,
+        "hit": 2,
+        "kill": 2
+      },
+      "consumed": {
+        "swing": 4,
+        "impact": 4
+      },
+      "deduped": 0,
+      "ignoredSource": 0,
+      "unavailable": 0,
+      "buffersCreated": 1,
+      "maxDuration": 0.185,
+      "maxScheduledPeak": 0.036,
+      "cues": [
+        {
+          "type": "swing",
+          "attackId": 1,
+          "enemyId": null,
+          "eventId": 11,
+          "hitAt": null,
+          "simTime": 2.4332999999999965,
+          "eventAge": 0.15,
+          "audioTime": 1.6602267573696146,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "hit",
+          "attackId": 1,
+          "enemyId": 2,
+          "eventId": 13,
+          "hitAt": 2.516566666666663,
+          "simTime": 2.516599999999996,
+          "eventAge": 3.333333333315272e-05,
+          "audioTime": 1.7414965986394557,
+          "duration": 0.115,
+          "peak": 0.031
+        },
+        {
+          "type": "swing",
+          "attackId": 2,
+          "enemyId": null,
+          "eventId": 14,
+          "hitAt": null,
+          "simTime": 3.5998999999999923,
+          "eventAge": 0.15003333333333313,
+          "audioTime": 2.8212244897959184,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "kill",
+          "attackId": 2,
+          "enemyId": 2,
+          "eventId": 16,
+          "hitAt": 3.6831999999999923,
+          "simTime": 3.6831999999999923,
+          "eventAge": 0,
+          "audioTime": 2.9024943310657596,
+          "duration": 0.185,
+          "peak": 0.036
+        },
+        {
+          "type": "swing",
+          "attackId": 3,
+          "enemyId": null,
+          "eventId": 45,
+          "hitAt": null,
+          "simTime": 13.58280000000028,
+          "eventAge": 0.16663333333333444,
+          "audioTime": 12.472018140589569,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "hit",
+          "attackId": 3,
+          "enemyId": 36,
+          "eventId": 48,
+          "hitAt": 13.649566666666951,
+          "simTime": 13.666100000000283,
+          "eventAge": 0.016533333333332245,
+          "audioTime": 12.550385487528345,
+          "duration": 0.115,
+          "peak": 0.031
+        },
+        {
+          "type": "swing",
+          "attackId": 4,
+          "enemyId": null,
+          "eventId": 60,
+          "hitAt": null,
+          "simTime": 16.14940000000039,
+          "eventAge": 0.15003333333333407,
+          "audioTime": 14.88108843537415,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "kill",
+          "attackId": 4,
+          "enemyId": 36,
+          "eventId": 62,
+          "hitAt": 16.232700000000385,
+          "simTime": 16.232700000000385,
+          "eventAge": 0,
+          "audioTime": 14.950748299319727,
+          "duration": 0.185,
+          "peak": 0.036
+        }
+      ],
+      "errors": [],
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 1,
+      "independentSwingImpactChannels": true,
+      "usesGameClockMutation": false
+    },
+    "guardian": {
+      "version": "F.2.6",
+      "phaseFrames": {},
+      "warningCounts": {
+        "circle": 0,
+        "capsule": 0
+      },
+      "impactCounts": {
+        "stomp": 0,
+        "charge": 0
+      },
+      "warningDraws": 0,
+      "warningEdgeDraws": 0,
+      "chargeTrailFrames": 0,
+      "recoveryFrames": 0,
+      "cachedCanvases": 1,
+      "lastPose": null,
+      "lastWarning": null,
+      "lastImpact": null,
+      "geometryPolicy": "Exact world-space simulation circle/capsule; no squash, camera zoom or motion shake"
+    },
+    "guardianAudio": {
+      "version": "F.2.6",
+      "observations": 891,
+      "counts": {
+        "windup": 0,
+        "charge": 0,
+        "stomp": 0,
+        "skid": 0
+      },
+      "transitions": 0,
+      "repeatedObservations": 0,
+      "unavailable": 0,
+      "lateTransitions": 0,
+      "unwitnessedTransitions": 0,
+      "voiceEvictions": 0,
+      "buffersCreated": 0,
+      "maxActiveVoices": 0,
+      "maxDuration": 0,
+      "maxScheduledPeak": 0,
+      "trace": [],
+      "errors": [],
+      "lastObservation": null,
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 0,
+      "maxVoiceLimit": 3,
+      "freshPhaseLimit": 0.16,
+      "usesGameClockMutation": false
+    },
+    "relicFX": {
+      "version": "F.2.8",
+      "cachedCanvases": 3,
+      "draws": 0,
+      "shieldFrames": 0,
+      "shieldBodyFrontFrames": 0,
+      "shieldBodyRearFrames": 0,
+      "lastShieldBody": {
+        "active": false,
+        "shield": 0,
+        "footX": 220.84842226359848,
+        "footY": 1361.4223446475119,
+        "centerX": 220.84842226359848,
+        "centerY": 1330.4223446475119,
+        "rx": 28,
+        "ry": 38,
+        "front": true
+      },
+      "suppressedShieldGainFrames": 0,
+      "lastGainSuppressed": null,
+      "events": {
+        "wind": 0,
+        "frost": 0,
+        "shield": 0,
+        "break": 0
+      },
+      "lastEvent": null
+    },
+    "camera": {
+      "x": 219.94883072690575,
+      "y": 1139.3200000000002
+    },
+    "levelId": "ravine-2",
+    "levelTitle": "山涧试炼",
+    "practice": false,
+    "mode": "story",
+    "weaponId": "xuantie",
+    "weapon": {
+      "id": "xuantie",
+      "title": "玄铁剑",
+      "category": "weapon",
+      "style": "沉稳",
+      "damage": 3,
+      "interval": 1.15,
+      "description": "宽厚铁刃，单剑更重；出剑间隔较长。"
+    },
+    "armorId": "bamboo",
+    "armor": {
+      "id": "bamboo",
+      "title": "竹纹护甲",
+      "category": "armor",
+      "armor": 1,
+      "description": "竹青护肩与胸甲，每次受到的伤害减少1点；与护身修行叠加。"
+    },
+    "consumables": {
+      "potionCount": 3,
+      "potionMax": 3,
+      "potionHeal": 32,
+      "potionCooldown": 0,
+      "potionCooldownMax": 8,
+      "potionsUsed": 0,
+      "potionsPickedUp": 1,
+      "potionHealing": 0
+    },
+    "loot": [],
+    "trialRelicChoice": false,
+    "build": {
+      "upgradeCounts": {
+        "power": 0,
+        "quick": 0,
+        "guard": 0,
+        "renew": 0,
+        "vitality": 0,
+        "flow": 0
+      },
+      "activeRelic": null,
+      "counters": {
+        "effectiveMelee": 4,
+        "windStrikes": 0,
+        "windProcs": 0,
+        "frostProcs": 0,
+        "frostSecondsSaved": 0,
+        "shieldRefreshes": 0,
+        "shieldAbsorbed": 0
+      },
+      "shield": {
+        "current": 0,
+        "max": 12
+      },
+      "cooldown": {
+        "shield": 0
+      }
+    },
+    "trialPreset": [],
+    "trialConfig": null,
+    "chapter": {
+      "id": "ravine-2",
+      "title": "山涧试炼",
+      "stageId": "trail",
+      "stageTitle": "临涧试锋",
+      "stageIndex": 0,
+      "totalStages": 5,
+      "stageProgress": 0.5449788888889014,
+      "objective": "沿石桥过涧 · 水道两岸不可踏水",
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "bossSpawned": false,
+      "elapsed": 16.349366666667045,
+      "targetDuration": 180
+    },
+    "encounters": {
+      "eliteSpawnedAt": null,
+      "eliteDefeatedAt": null,
+      "guardianSpawnedAt": null,
+      "guardianDefeatedAt": null
+    },
+    "stageHistory": [
+      {
+        "id": "trail",
+        "time": 0
+      }
+    ],
+    "phase": "upgrade",
+    "time": 16.349366666667045,
+    "kills": 2,
+    "level": 2,
+    "player": {
+      "x": 220.84842226359848,
+      "y": 1361.4223446475119,
+      "r": 15,
+      "hp": 100,
+      "maxHp": 100,
+      "level": 2,
+      "xp": 2,
+      "nextXp": 14,
+      "dirX": 0.40595319316747,
+      "dirY": -0.9138938696353831,
+      "moving": false,
+      "attackT": 0.35,
+      "attackPhase": "recover",
+      "attackDirX": 0.40595319316747,
+      "attackDirY": -0.9138938696353831,
+      "attackId": 4,
+      "attackCooldown": 0.7999999999999998,
+      "pulseT": 0,
+      "pulseCooldown": 0,
+      "invuln": 0,
+      "hurtT": 0,
+      "speed": 188,
+      "walkT": 15.249433333333696
+    },
+    "bossSpawned": false,
+    "boss": null,
+    "levelChoices": [
+      {
+        "id": "renew",
+        "title": "生息",
+        "kind": "recovery",
+        "maxRank": 4,
+        "description": "每秒恢复 0→0.55 · 本次回血 0",
+        "preview": {
+          "regen": {
+            "before": 0,
+            "after": 0.55
+          }
+        },
+        "category": "upgrade",
+        "count": 0,
+        "rank": 1
+      },
+      {
+        "id": "vitality",
+        "title": "壮心",
+        "kind": "health",
+        "description": "生命上限 100→118 · 本次回血 18",
+        "preview": {
+          "maxHp": {
+            "before": 100,
+            "after": 118
+          }
+        },
+        "category": "upgrade",
+        "count": 0,
+        "rank": 1,
+        "maxRank": null
+      },
+      {
+        "id": "guard",
+        "title": "护身",
+        "kind": "armor",
+        "maxRank": 5,
+        "description": "减伤 1→2 · 本次回血 0 · 修行上限5，护具另计",
+        "preview": {
+          "armor": {
+            "before": 1,
+            "after": 2
+          }
+        },
+        "category": "upgrade",
+        "count": 0,
+        "rank": 1
+      }
+    ],
+    "upgradeTitle": "林间赐福",
+    "upgradeSource": "level",
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0.7999999999999998,
+      "pulse": 0,
+      "pulseMax": 8,
+      "potion": 0,
+      "potionMax": 8
+    },
+    "notice": null,
+    "result": null,
+    "seed": 1568694077,
+    "rngState": 1816882565,
+    "rules": {
+      "id": "ravine-2",
+      "title": "山涧试炼",
+      "targetDuration": 180,
+      "eliteAt": 65,
+      "guardianAt": 150,
+      "finalWaveEndsAt": 144,
+      "enemyCap": 25,
+      "elite": {
+        "name": "苇甲守桥者",
+        "hp": 50,
+        "r": 25,
+        "speed": 55,
+        "damage": 19,
+        "scale": 1.35,
+        "xp": 14,
+        "windup": 0.86,
+        "attackRadius": 115,
+        "recover": 0.9,
+        "cooldown": 3
+      },
+      "guardian": {
+        "name": "涧角灵鹿",
+        "hp": 150,
+        "windup": 0.9,
+        "attackRadius": 165,
+        "recover": 1.25,
+        "cooldown": 2.8,
+        "fanWindup": 0.9,
+        "fanRecover": 1.15,
+        "fanRange": 330,
+        "fanSpeed": 245,
+        "fanRadius": 11,
+        "fanAngles": [
+          -0.48,
+          -0.24,
+          0,
+          0.24,
+          0.48
+        ],
+        "ringWindup": 1,
+        "ringSecondBeat": 0.35,
+        "chargeWindup": 0.9,
+        "chargeLength": 240,
+        "chargeRadius": 34,
+        "chargeDuration": 0.55,
+        "chargeRecover": 1.1
+      },
+      "reed": {
+        "windup": 0.65,
+        "recover": 0.28,
+        "cooldown": 2.8,
+        "range": 310,
+        "speed": 210,
+        "projectileRadius": 8,
+        "projectileLife": 3.2,
+        "fanAngles": [
+          -0.22,
+          0,
+          0.22
+        ]
+      }
+    },
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "weaponDamage": 3,
+      "baseInterval": 1.15,
+      "damage": 3,
+      "interval": 1.15,
+      "range": 106,
+      "pulseDamage": 3,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "gearArmor": 1,
+      "guardArmor": 0,
+      "armor": 1,
+      "regen": 0,
+      "magnet": 124
+    },
+    "chestSpawned": false,
+    "enemies": [
+      {
+        "id": 9,
+        "type": "reed",
+        "name": "苇灯妖",
+        "x": 616.1996993299114,
+        "y": 668.6556649500719,
+        "r": 16,
+        "hp": 5,
+        "maxHp": 5,
+        "speed": 56,
+        "damage": 11,
+        "xp": 5,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.49565176024979235,
+        "dirY": 0.8685213483624236,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 19.111017251956913,
+        "dead": false,
+        "attackSerial": 0,
+        "phaseDuration": 0,
+        "warnX": 615.678166157855,
+        "warnY": 638.1776535744962
+      },
+      {
+        "id": 19,
+        "type": "reed",
+        "name": "苇灯妖",
+        "x": 736.9218794086827,
+        "y": 1007.3163388642943,
+        "r": 16,
+        "hp": 5,
+        "maxHp": 5,
+        "speed": 56,
+        "damage": 11,
+        "xp": 5,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -1,
+        "dirY": 0,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 15.281608426818496,
+        "dead": false,
+        "attackSerial": 1,
+        "phaseDuration": 0,
+        "warnX": 1133.3259959754637,
+        "warnY": 1232.020186617114
+      },
+      {
+        "id": 21,
+        "type": "reed",
+        "name": "苇灯妖",
+        "x": 845.8993049321083,
+        "y": 1012.3386524038577,
+        "r": 16,
+        "hp": 5,
+        "maxHp": 5,
+        "speed": 56,
+        "damage": 11,
+        "xp": 5,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.9882387464199679,
+        "dirY": -0.15291886762035048,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 13.196641581540332,
+        "dead": false,
+        "attackSerial": 1,
+        "phaseDuration": 0,
+        "warnX": 1313.4876342727175,
+        "warnY": 1060.0130601907451
+      },
+      {
+        "id": 33,
+        "type": "reed",
+        "name": "苇灯妖",
+        "x": 828.4733039684668,
+        "y": 992.4734413842954,
+        "r": 16,
+        "hp": 5,
+        "maxHp": 5,
+        "speed": 56,
+        "damage": 11,
+        "xp": 5,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.9978797218021253,
+        "dirY": -0.06508502758786627,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 8.923554398727477,
+        "dead": false,
+        "attackSerial": 0,
+        "phaseDuration": 0,
+        "warnX": 1270.250313501176,
+        "warnY": 1046.332500688421
+      },
+      {
+        "id": 43,
+        "type": "reed",
+        "name": "苇灯妖",
+        "x": 126.71397541976678,
+        "y": 1232.5243695134745,
+        "r": 16,
+        "hp": 5,
+        "maxHp": 5,
+        "speed": 56,
+        "damage": 11,
+        "xp": 5,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": 0.24558949200421917,
+        "dirY": 0.9693739223937837,
+        "moving": false,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0.5667000000000051,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 5.9220182098100524,
+        "dead": false,
+        "attackSerial": 1,
+        "phaseDuration": 0,
+        "warnX": 95.47636323252824,
+        "warnY": 1164.9482519116186
+      },
+      {
+        "id": 53,
+        "type": "moth",
+        "name": "月蛾",
+        "x": 332.0354720806221,
+        "y": 1164.008726287174,
+        "r": 11,
+        "hp": 2,
+        "maxHp": 2,
+        "speed": 94,
+        "damage": 8,
+        "xp": 3,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.10514367635389693,
+        "dirY": 0.9944570414667427,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 2.25349854881341,
+        "dead": false
+      }
+    ],
+    "projectiles": [],
+    "drops": [],
+    "effects": [
+      {
+        "id": 60,
+        "type": "slash",
+        "x": 220.84842226359848,
+        "y": 1361.4223446475119,
+        "r": 106,
+        "t": 0.35,
+        "duration": 0.56,
+        "dirX": 0.40595319316747,
+        "dirY": -0.9138938696353831,
+        "angle": -1.152774735450716,
+        "followPlayer": true,
+        "attackId": 4,
+        "combatSounded": true,
+        "sounded": true
+      },
+      {
+        "id": 62,
+        "type": "impact",
+        "x": 250.6824772543069,
+        "y": 1295.1596156980204,
+        "r": 24,
+        "t": 0.11666666666666667,
+        "duration": 0.2,
+        "enemyType": "reed",
+        "variant": null,
+        "levelId": "ravine-2",
+        "source": "melee",
+        "enemyId": 36,
+        "attackId": 4,
+        "castId": null,
+        "hitAt": 16.232700000000385,
+        "damage": 3,
+        "dirX": 0.40595319316747003,
+        "dirY": -0.9138938696353832,
+        "dx": 0.40595319316747003,
+        "dy": -0.9138938696353832,
+        "combatSounded": true,
+        "sounded": true
+      },
+      {
+        "id": 63,
+        "type": "death",
+        "x": 250.6824772543069,
+        "y": 1295.1596156980204,
+        "r": 25.6,
+        "t": 0.11666666666666667,
+        "duration": 0.45,
+        "enemyType": "reed",
+        "variant": null,
+        "levelId": "ravine-2",
+        "elite": false,
+        "scale": 1,
+        "facingX": 0.4947165686288956,
+        "facingY": 0.8690543807633969,
+        "wasMoving": false,
+        "source": "melee",
+        "enemyId": 36,
+        "attackId": 4,
+        "castId": null,
+        "hitAt": 16.232700000000385,
+        "damage": 3,
+        "dirX": 0.40595319316747003,
+        "dirY": -0.9138938696353832,
+        "dx": 0.40595319316747003,
+        "dy": -0.9138938696353832
+      },
+      {
+        "id": 65,
+        "type": "level",
+        "x": 220.84842226359848,
+        "y": 1361.4223446475119,
+        "r": 70,
+        "t": 0,
+        "duration": 0.75
+      }
+    ],
+    "numbers": [
+      {
+        "id": 61,
+        "x": 250.6824772543069,
+        "y": 1273.1596156980204,
+        "text": "3",
+        "color": "#fff0c9",
+        "t": 0.11666666666666667,
+        "duration": 0.72
+      }
+    ],
+    "obstacles": [
+      {
+        "x": 350,
+        "y": 760,
+        "r": 23
+      },
+      {
+        "x": 460,
+        "y": 510,
+        "r": 23
+      },
+      {
+        "x": 270,
+        "y": 1140,
+        "r": 23
+      },
+      {
+        "x": 430,
+        "y": 1310,
+        "r": 23
+      },
+      {
+        "x": 340,
+        "y": 310,
+        "r": 23
+      },
+      {
+        "x": 1100,
+        "y": 660,
+        "r": 23
+      },
+      {
+        "x": 1315,
+        "y": 970,
+        "r": 23
+      },
+      {
+        "x": 1280,
+        "y": 1270,
+        "r": 23
+      },
+      {
+        "x": 1150,
+        "y": 1470,
+        "r": 23
+      },
+      {
+        "x": 1180,
+        "y": 350,
+        "r": 23
+      },
+      {
+        "x": 1390,
+        "y": 530,
+        "r": 23
+      },
+      {
+        "x": 485,
+        "y": 875,
+        "r": 20
+      },
+      {
+        "x": 1120,
+        "y": 260,
+        "r": 18
+      },
+      {
+        "x": 385,
+        "y": 1050,
+        "r": 21
+      },
+      {
+        "x": 535,
+        "y": 1230,
+        "r": 17
+      },
+      {
+        "x": 1090,
+        "y": 1180,
+        "r": 17
+      },
+      {
+        "x": 1080,
+        "y": 750,
+        "r": 17
+      },
+      {
+        "x": 510,
+        "y": 660,
+        "r": 17
+      },
+      {
+        "x": 430,
+        "y": 1470,
+        "r": 17
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.3.1",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 6,
+      "assets": {
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "heroCombat": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 202,
+      "solidOcclusionFrames": 30,
+      "heroRevealFrames": 359,
+      "heroFrames": {
+        "idle-front": 88,
+        "idle-back": 35,
+        "walk-back": 28,
+        "walk-right": 56,
+        "idle-right": 112,
+        "walk-opposite-right": 52,
+        "walk-opposite-back": 15,
+        "windup-right": 9,
+        "release-right": 5,
+        "attack-right": 3,
+        "followthrough-right": 13,
+        "windup-left": 19,
+        "release-left": 9,
+        "attack-left": 5,
+        "followthrough-left": 22,
+        "idle-left": 173,
+        "walk-left": 69,
+        "walk-opposite-left": 84,
+        "walk-opposite-front": 34,
+        "walk-front": 36,
+        "windup-back": 9,
+        "release-back": 4,
+        "attack-back": 2,
+        "followthrough-back": 15
+      },
+      "started": 154.30000001192093,
+      "language": "zh-CN",
+      "runStarted": 1621.6000000089407,
+      "loadedAt": 1623.800000011921
+    }
+  },
+  "after": {
+    "version": "雾林试炼 F.3.1",
+    "ready": true,
+    "paused": false,
+    "runId": "b2a220df-c7ad-4d36-b351-72598a2771cf",
+    "menusReady": true,
+    "equipment": {
+      "schemaVersion": 2,
+      "owned": [
+        "qingfeng",
+        "xuantie"
+      ],
+      "equipped": "xuantie",
+      "ownedArmor": [
+        "cloth",
+        "bamboo"
+      ],
+      "equippedArmor": "bamboo",
+      "saveStatus": "saved",
+      "saveReason": null,
+      "recovery": "loaded",
+      "revision": 0,
+      "seenLootCount": 2
+    },
+    "progress": {
+      "schemaVersion": 1,
+      "cleared": [
+        "forest-1"
+      ],
+      "clearModes": {
+        "forest-1": "guardian-trial"
+      },
+      "unlocked": [
+        "forest-1",
+        "ravine-2"
+      ],
+      "selectedLevel": "ravine-2",
+      "lastLevel": "ravine-2",
+      "saveStatus": "saved",
+      "saveReason": null,
+      "recovery": "loaded",
+      "revision": 0,
+      "seenVictoryCount": 1
+    },
+    "ravineVisual": {
+      "version": "F.3.1",
+      "ready": true,
+      "assetReady": true,
+      "sourcePaths": {
+        "metadata": "http://127.0.0.1:3000/forest-sample/assets/ravine-foes-f3-1/atlas.json",
+        "image": "http://127.0.0.1:3000/forest-sample/assets/ravine-foes-f3-1/atlas.webp"
+      },
+      "atlasDimensions": [
+        512,
+        512
+      ],
+      "frameCount": 4,
+      "cachedSpriteCanvases": 4,
+      "cachedFlashCanvases": 4,
+      "enemyDraws": 1351,
+      "byEnemy": {
+        "reed": 1351,
+        "ravineStag": 0
+      },
+      "phaseFrames": {
+        "windup": 183,
+        "recover": 74,
+        "chase": 1094
+      },
+      "projectileDraws": 874,
+      "warningDraws": 215,
+      "warningEdgeDraws": 215,
+      "warningCounts": {
+        "reed": 6,
+        "fan": 0,
+        "ring": 0
+      },
+      "releaseCount": 6,
+      "impactCount": 0,
+      "hitFrames": 16,
+      "deathFrames": 64,
+      "recoveryFrames": 0,
+      "fallbacks": 0,
+      "lastEnemyPose": {
+        "enemyId": 43,
+        "type": "reed",
+        "variant": null,
+        "frameName": "reed-idle",
+        "phase": "chase",
+        "attackKind": null,
+        "attackSerial": 1,
+        "progress": 0,
+        "footX": 126.71397541976678,
+        "footY": 1232.5243695134745,
+        "visibleHeightCSS": 56,
+        "sourceRect": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "anchor": [
+          128,
+          232
+        ],
+        "alpha": 1,
+        "flip": true,
+        "bob": 0,
+        "scale": 0.26540284375,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": -0.0
+      },
+      "lastWarning": {
+        "effectId": 55,
+        "enemyId": 36,
+        "attackSerial": 2,
+        "attackKind": "reed-fan",
+        "shape": "fan",
+        "originX": 250.6824772543069,
+        "originY": 1295.1596156980204,
+        "radius": 310,
+        "range": 310,
+        "innerRadius": 0,
+        "angle": 1.0532876631190322,
+        "fanAngles": [
+          -0.22,
+          0,
+          0.22
+        ],
+        "projectileRadius": 8,
+        "launchOffset": 26,
+        "lanes": [
+          {
+            "offset": -0.22,
+            "angle": 0.8332876631190322,
+            "startX": 268.1660744871568,
+            "startY": 1314.4034154215542,
+            "endX": 459.1407519536708,
+            "endY": 1524.6049200940017,
+            "r": 8
+          },
+          {
+            "offset": 0,
+            "angle": 1.0532876631190322,
+            "startX": 263.54510803865816,
+            "startY": 1317.7550295978688,
+            "endX": 404.04461352926455,
+            "endY": 1564.5664737346733,
+            "r": 8
+          },
+          {
+            "offset": 0.22,
+            "angle": 1.2732876631190322,
+            "startX": 258.3040971697165,
+            "startY": 1320.017429557349,
+            "endX": 341.5556377841907,
+            "endY": 1591.5412424823235,
+            "r": 8
+          }
+        ],
+        "eventTime": 0.6333333333333317,
+        "duration": 0.65,
+        "windup": 0.65,
+        "secondBeat": null,
+        "progress": 0.9743589743589719,
+        "frontEdge": true,
+        "observedAt": 0
+      },
+      "lastProjectile": {
+        "id": 57,
+        "enemyId": 36,
+        "attackSerial": 2,
+        "type": "reed-bolt",
+        "x": 383.0087703145942,
+        "y": 1527.6134124102314,
+        "radius": 8,
+        "dirX": 0.49471656862889557,
+        "dirY": 0.8690543807633969,
+        "originX": 250.6824772543069,
+        "originY": 1295.1596156980204,
+        "maxTravel": 310,
+        "filledBodyInsideActualDisc": true
+      },
+      "lastImpact": null,
+      "geometryPolicy": "Firing lanes use the exact locked origin/offset/directions/range/projectile radius. Tidal warning is a full unsquashed world circle with innerRadius0; no safe inner hole. Actual projectiles use actual foot position/radius. Source actor scale remains fixed."
+    },
+    "sceneVisual": {
+      "version": "F.3.1",
+      "ready": true,
+      "world": 1536,
+      "staticFloorCanvases": 1,
+      "smallOverlayCanvases": 14,
+      "draws": 914,
+      "overlayDraws": 12796,
+      "flowStrokes": 37,
+      "lastTime": 16.599366666667034,
+      "bridgeCount": 2,
+      "terrainShared": true,
+      "externalImages": 2,
+      "textureReady": true,
+      "textureDimensions": {
+        "water": [
+          1024,
+          341
+        ],
+        "bridge": [
+          1024,
+          341
+        ]
+      },
+      "textureBytes": 138106,
+      "sourcePaths": [
+        "assets/ground/forest-ground.webp",
+        "assets/props/atlas.json",
+        "assets/props/atlas.webp",
+        "assets/ravine-f3-1/water-bed.webp",
+        "assets/ravine-f3-1/bridge-stone.webp"
+      ],
+      "bridgeRects": [
+        {
+          "id": "upper-ford",
+          "x": 650,
+          "y": 402,
+          "w": 350,
+          "h": 136,
+          "cx": 825,
+          "cy": 470,
+          "type": "stone"
+        },
+        {
+          "id": "lower-bridge",
+          "x": 605,
+          "y": 914,
+          "w": 340,
+          "h": 132,
+          "cx": 775,
+          "cy": 980,
+          "type": "stone"
+        }
+      ],
+      "overlayObjects": [
+        {
+          "id": "upper-ford-rear",
+          "x": 650,
+          "y": 411,
+          "kind": "rail"
+        },
+        {
+          "id": "upper-ford-front",
+          "x": 650,
+          "y": 533,
+          "kind": "rail"
+        },
+        {
+          "id": "lower-bridge-rear",
+          "x": 605,
+          "y": 923,
+          "kind": "rail"
+        },
+        {
+          "id": "lower-bridge-front",
+          "x": 605,
+          "y": 1041,
+          "kind": "rail"
+        },
+        {
+          "id": "reeds-0",
+          "x": 663,
+          "y": 1115,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-1",
+          "x": 915,
+          "y": 1138,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-2",
+          "x": 640,
+          "y": 865,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-3",
+          "x": 906,
+          "y": 842,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-4",
+          "x": 708,
+          "y": 600,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-5",
+          "x": 945,
+          "y": 590,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-6",
+          "x": 704,
+          "y": 365,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-7",
+          "x": 969,
+          "y": 342,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-8",
+          "x": 659,
+          "y": 1390,
+          "kind": "reeds"
+        },
+        {
+          "id": "reeds-9",
+          "x": 920,
+          "y": 1365,
+          "kind": "reeds"
+        }
+      ],
+      "newNetworkImages": 2
+    },
+    "weaponVisual": {
+      "version": "F.2.9",
+      "ready": true,
+      "poseCount": 28,
+      "bodyCanvases": 28,
+      "handCanvases": 28,
+      "weaponCanvases": 2,
+      "clearedMetalPixels": 26765,
+      "clothRepairPixels": 1831,
+      "drawnLayers": 922,
+      "byWeapon": {
+        "qingfeng": 0,
+        "xuantie": 922
+      },
+      "frameNames": {
+        "idle-front": 88,
+        "idle-back": 42,
+        "walk-back": 28,
+        "walk-right": 56,
+        "idle-right": 112,
+        "walk-opposite-right": 52,
+        "walk-opposite-back": 15,
+        "windup-right": 9,
+        "release-right": 5,
+        "attack-right": 3,
+        "followthrough-right": 13,
+        "windup-left": 19,
+        "release-left": 9,
+        "attack-left": 5,
+        "followthrough-left": 22,
+        "idle-left": 173,
+        "walk-left": 69,
+        "walk-opposite-left": 84,
+        "walk-opposite-front": 34,
+        "walk-front": 36,
+        "windup-back": 9,
+        "release-back": 4,
+        "attack-back": 2,
+        "followthrough-back": 33
+      },
+      "fallbacks": 0,
+      "lastLayer": {
+        "weaponId": "xuantie",
+        "frameName": "idle-back",
+        "alpha": 1,
+        "footX": 220.84842226359848,
+        "footY": 1361.4223446475119,
+        "layerX": 0,
+        "layerY": 0,
+        "gripX": 231.21466430181505,
+        "gripY": 1334.371389233499,
+        "guardX": 232.79428213620994,
+        "guardY": 1337.1357204436902,
+        "tipX": 250.47741489683852,
+        "tipY": 1357.5393185521118,
+        "bladeLengthCSS": 27,
+        "bladeWidthCSS": 4.5,
+        "guardWidthCSS": 8.2,
+        "oldMetalRemoved": true
+      },
+      "canonicalCacheDPR": 2
+    },
+    "gearVisual": {
+      "version": "F.3.1",
+      "ready": true,
+      "poseCount": 28,
+      "armorCanvases": 56,
+      "flowcoatCanvases": 28,
+      "flowcoatCachePixels": 28425,
+      "iconCanvases": 4,
+      "armorLayers": 922,
+      "clothLayers": 0,
+      "fallbacks": 0,
+      "byFrame": {
+        "idle-front": 88,
+        "idle-back": 42,
+        "walk-back": 28,
+        "walk-right": 56,
+        "idle-right": 112,
+        "walk-opposite-right": 52,
+        "walk-opposite-back": 15,
+        "windup-right": 9,
+        "release-right": 5,
+        "attack-right": 3,
+        "followthrough-right": 13,
+        "windup-left": 19,
+        "release-left": 9,
+        "attack-left": 5,
+        "followthrough-left": 22,
+        "idle-left": 173,
+        "walk-left": 69,
+        "walk-opposite-left": 84,
+        "walk-opposite-front": 34,
+        "walk-front": 36,
+        "windup-back": 9,
+        "release-back": 4,
+        "attack-back": 2,
+        "followthrough-back": 33
+      },
+      "dropDraws": 159,
+      "potionUses": 0,
+      "effectRearFrames": 0,
+      "effectFrontFrames": 0,
+      "lastArmor": {
+        "armorId": "bamboo",
+        "active": true,
+        "frameName": "idle-back",
+        "surface": "back",
+        "footX": 220.84842226359848,
+        "footY": 1361.4223446475119,
+        "sourceTorsoCenter": [
+          182,
+          138.5
+        ],
+        "localTorsoCenter": [
+          -0.09872611464968153,
+          -39.78662420382166
+        ],
+        "worldTorsoCenter": [
+          220.7496961489488,
+          1321.6357204436902
+        ],
+        "layerX": 0,
+        "layerY": 0,
+        "alpha": 1,
+        "bodyOverlayBeforeSword": true
+      },
+      "lastDrop": {
+        "id": 1,
+        "footX": 559.203998107163,
+        "footY": 1072.1592003785674,
+        "drawX": 559.203998107163,
+        "drawY": 1071.5318352902036,
+        "shadowY": 1073.9592003785674
+      },
+      "lastPotion": null,
+      "canonicalCacheDPR": 2
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "DPR": 1,
+    "zoom": 1,
+    "joystick": {
+      "active": false,
+      "backend": null,
+      "id": null,
+      "x": 0,
+      "y": 0
+    },
+    "vfx": {
+      "draws": {
+        "slash": 147,
+        "pulse": 0,
+        "impact": 65
+      },
+      "phases": {
+        "slash:gather": 37,
+        "slash:sweep": 42,
+        "impact:melee-contact": 13,
+        "impact:melee-scatter": 52,
+        "slash:recover": 68
+      },
+      "maxParticlesPerEvent": 8,
+      "cachedStamps": 4,
+      "externalAtlasImages": 2,
+      "cachedImages": 6,
+      "groundAuraStamps": 1,
+      "sourceFrameCount": 6,
+      "primaryIceChunks": 0,
+      "primarySpikes": 0,
+      "clusterCount": 8,
+      "groundAnchored": true,
+      "rootChips": 0,
+      "mistPuffs": 10,
+      "secondaryFragments": 8,
+      "orbitingSwords": 0,
+      "dynamicPlayerCutout": true,
+      "fullscreenFlash": false,
+      "cameraShake": false,
+      "effectVersion": "F.2.5",
+      "pulseVersion": "F.2.4",
+      "lastMeleeSlash": {
+        "attackId": 4,
+        "age": 0.5334000000000015,
+        "phase": "recover",
+        "aimAngle": -1.152774735450716,
+        "headAngle": 0.047225264549283885,
+        "contactTime": 0.22,
+        "originX": 220.84842226359848,
+        "originY": 1334.4223446475119,
+        "radius": 99.64
+      },
+      "lastMeleeImpact": {
+        "attackId": 4,
+        "enemyId": 36,
+        "source": "melee",
+        "age": 0.19996666666666957,
+        "rootX": 250.6824772543069,
+        "rootY": 1295.1596156980204,
+        "axisAngle": -0.12277473545071604
+      },
+      "meleeImpactFragments": 6,
+      "atlasReady": true,
+      "sourcePaths": {
+        "metadata": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/atlas.json",
+        "clusters": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+        "ground": "http://127.0.0.1:3000/forest-sample/assets/skills/frost-f2-4/frost-ground.webp"
+      },
+      "atlasDimensions": {
+        "clusters": [
+          1536,
+          1024
+        ],
+        "ground": [
+          1254,
+          1254
+        ]
+      },
+      "lastPulseGeometry": null
+    },
+    "combat": {
+      "version": "F.2.5",
+      "heroFrames": {
+        "idle-front": 88,
+        "idle-back": 42,
+        "walk-back": 28,
+        "walk-right": 56,
+        "idle-right": 112,
+        "walk-opposite-right": 52,
+        "walk-opposite-back": 15,
+        "windup-right": 9,
+        "release-right": 5,
+        "attack-right": 3,
+        "followthrough-right": 13,
+        "windup-left": 19,
+        "release-left": 9,
+        "attack-left": 5,
+        "followthrough-left": 22,
+        "idle-left": 173,
+        "walk-left": 69,
+        "walk-opposite-left": 84,
+        "walk-opposite-front": 34,
+        "walk-front": 36,
+        "windup-back": 9,
+        "release-back": 4,
+        "attack-back": 2,
+        "followthrough-back": 33
+      },
+      "heroPhases": {
+        "idle": 35,
+        "walk": 732,
+        "windup": 37,
+        "release": 18,
+        "strike": 10,
+        "followthrough": 60,
+        "recover": 22
+      },
+      "heroFallbackFrames": 0,
+      "enemyHitFrames": 0,
+      "meleeHitFrames": 0,
+      "pulseHitFrames": 0,
+      "deathFrames": 0,
+      "cachedMasks": 16,
+      "cachedSpriteCrops": 8,
+      "lastHero": {
+        "phase": "idle",
+        "dir": "back",
+        "frameNames": [
+          "idle-back"
+        ],
+        "attackT": -1,
+        "attackId": 4,
+        "footX": 220.84842226359848,
+        "footY": 1361.4223446475119,
+        "layerOffsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "fallback": false
+      },
+      "lastEnemyReaction": null,
+      "globalHitstop": false,
+      "cameraShake": false,
+      "cameraZoom": false
+    },
+    "combatAudio": {
+      "counts": {
+        "swing": 4,
+        "hit": 2,
+        "kill": 2
+      },
+      "consumed": {
+        "swing": 4,
+        "impact": 4
+      },
+      "deduped": 0,
+      "ignoredSource": 0,
+      "unavailable": 0,
+      "buffersCreated": 1,
+      "maxDuration": 0.185,
+      "maxScheduledPeak": 0.036,
+      "cues": [
+        {
+          "type": "swing",
+          "attackId": 1,
+          "enemyId": null,
+          "eventId": 11,
+          "hitAt": null,
+          "simTime": 2.4332999999999965,
+          "eventAge": 0.15,
+          "audioTime": 1.6602267573696146,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "hit",
+          "attackId": 1,
+          "enemyId": 2,
+          "eventId": 13,
+          "hitAt": 2.516566666666663,
+          "simTime": 2.516599999999996,
+          "eventAge": 3.333333333315272e-05,
+          "audioTime": 1.7414965986394557,
+          "duration": 0.115,
+          "peak": 0.031
+        },
+        {
+          "type": "swing",
+          "attackId": 2,
+          "enemyId": null,
+          "eventId": 14,
+          "hitAt": null,
+          "simTime": 3.5998999999999923,
+          "eventAge": 0.15003333333333313,
+          "audioTime": 2.8212244897959184,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "kill",
+          "attackId": 2,
+          "enemyId": 2,
+          "eventId": 16,
+          "hitAt": 3.6831999999999923,
+          "simTime": 3.6831999999999923,
+          "eventAge": 0,
+          "audioTime": 2.9024943310657596,
+          "duration": 0.185,
+          "peak": 0.036
+        },
+        {
+          "type": "swing",
+          "attackId": 3,
+          "enemyId": null,
+          "eventId": 45,
+          "hitAt": null,
+          "simTime": 13.58280000000028,
+          "eventAge": 0.16663333333333444,
+          "audioTime": 12.472018140589569,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "hit",
+          "attackId": 3,
+          "enemyId": 36,
+          "eventId": 48,
+          "hitAt": 13.649566666666951,
+          "simTime": 13.666100000000283,
+          "eventAge": 0.016533333333332245,
+          "audioTime": 12.550385487528345,
+          "duration": 0.115,
+          "peak": 0.031
+        },
+        {
+          "type": "swing",
+          "attackId": 4,
+          "enemyId": null,
+          "eventId": 60,
+          "hitAt": null,
+          "simTime": 16.14940000000039,
+          "eventAge": 0.15003333333333407,
+          "audioTime": 14.88108843537415,
+          "duration": 0.115,
+          "peak": 0.021
+        },
+        {
+          "type": "kill",
+          "attackId": 4,
+          "enemyId": 36,
+          "eventId": 62,
+          "hitAt": 16.232700000000385,
+          "simTime": 16.232700000000385,
+          "eventAge": 0,
+          "audioTime": 14.950748299319727,
+          "duration": 0.185,
+          "peak": 0.036
+        }
+      ],
+      "errors": [],
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 1,
+      "independentSwingImpactChannels": true,
+      "usesGameClockMutation": false
+    },
+    "guardian": {
+      "version": "F.2.6",
+      "phaseFrames": {},
+      "warningCounts": {
+        "circle": 0,
+        "capsule": 0
+      },
+      "impactCounts": {
+        "stomp": 0,
+        "charge": 0
+      },
+      "warningDraws": 0,
+      "warningEdgeDraws": 0,
+      "chargeTrailFrames": 0,
+      "recoveryFrames": 0,
+      "cachedCanvases": 1,
+      "lastPose": null,
+      "lastWarning": null,
+      "lastImpact": null,
+      "geometryPolicy": "Exact world-space simulation circle/capsule; no squash, camera zoom or motion shake"
+    },
+    "guardianAudio": {
+      "version": "F.2.6",
+      "observations": 914,
+      "counts": {
+        "windup": 0,
+        "charge": 0,
+        "stomp": 0,
+        "skid": 0
+      },
+      "transitions": 0,
+      "repeatedObservations": 0,
+      "unavailable": 0,
+      "lateTransitions": 0,
+      "unwitnessedTransitions": 0,
+      "voiceEvictions": 0,
+      "buffersCreated": 0,
+      "maxActiveVoices": 0,
+      "maxDuration": 0,
+      "maxScheduledPeak": 0,
+      "trace": [],
+      "errors": [],
+      "lastObservation": null,
+      "activeVoices": 0,
+      "cachedNoiseBuffers": 0,
+      "maxVoiceLimit": 3,
+      "freshPhaseLimit": 0.16,
+      "usesGameClockMutation": false
+    },
+    "relicFX": {
+      "version": "F.2.8",
+      "cachedCanvases": 3,
+      "draws": 0,
+      "shieldFrames": 0,
+      "shieldBodyFrontFrames": 0,
+      "shieldBodyRearFrames": 0,
+      "lastShieldBody": {
+        "active": false,
+        "shield": 0,
+        "footX": 220.84842226359848,
+        "footY": 1361.4223446475119,
+        "centerX": 220.84842226359848,
+        "centerY": 1330.4223446475119,
+        "rx": 28,
+        "ry": 38,
+        "front": true
+      },
+      "suppressedShieldGainFrames": 0,
+      "lastGainSuppressed": null,
+      "events": {
+        "wind": 0,
+        "frost": 0,
+        "shield": 0,
+        "break": 0
+      },
+      "lastEvent": null
+    },
+    "camera": {
+      "x": 220.8078801687955,
+      "y": 1139.3200000000002
+    },
+    "levelId": "ravine-2",
+    "levelTitle": "山涧试炼",
+    "practice": false,
+    "mode": "story",
+    "weaponId": "xuantie",
+    "weapon": {
+      "id": "xuantie",
+      "title": "玄铁剑",
+      "category": "weapon",
+      "style": "沉稳",
+      "damage": 3,
+      "interval": 1.15,
+      "description": "宽厚铁刃，单剑更重；出剑间隔较长。"
+    },
+    "armorId": "bamboo",
+    "armor": {
+      "id": "bamboo",
+      "title": "竹纹护甲",
+      "category": "armor",
+      "armor": 1,
+      "description": "竹青护肩与胸甲，每次受到的伤害减少1点；与护身修行叠加。"
+    },
+    "consumables": {
+      "potionCount": 3,
+      "potionMax": 3,
+      "potionHeal": 32,
+      "potionCooldown": 0,
+      "potionCooldownMax": 8,
+      "potionsUsed": 0,
+      "potionsPickedUp": 1,
+      "potionHealing": 0
+    },
+    "loot": [],
+    "trialRelicChoice": false,
+    "build": {
+      "upgradeCounts": {
+        "power": 0,
+        "quick": 0,
+        "guard": 0,
+        "renew": 1,
+        "vitality": 0,
+        "flow": 0
+      },
+      "activeRelic": null,
+      "counters": {
+        "effectiveMelee": 4,
+        "windStrikes": 0,
+        "windProcs": 0,
+        "frostProcs": 0,
+        "frostSecondsSaved": 0,
+        "shieldRefreshes": 0,
+        "shieldAbsorbed": 0
+      },
+      "shield": {
+        "current": 0,
+        "max": 12
+      },
+      "cooldown": {
+        "shield": 0
+      }
+    },
+    "trialPreset": [],
+    "trialConfig": null,
+    "chapter": {
+      "id": "ravine-2",
+      "title": "山涧试炼",
+      "stageId": "trail",
+      "stageTitle": "临涧试锋",
+      "stageIndex": 0,
+      "totalStages": 5,
+      "stageProgress": 0.5533122222222345,
+      "objective": "沿石桥过涧 · 水道两岸不可踏水",
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "bossSpawned": false,
+      "elapsed": 16.599366666667034,
+      "targetDuration": 180
+    },
+    "encounters": {
+      "eliteSpawnedAt": null,
+      "eliteDefeatedAt": null,
+      "guardianSpawnedAt": null,
+      "guardianDefeatedAt": null
+    },
+    "stageHistory": [
+      {
+        "id": "trail",
+        "time": 0
+      }
+    ],
+    "phase": "play",
+    "time": 16.599366666667034,
+    "kills": 2,
+    "level": 2,
+    "player": {
+      "x": 220.84842226359848,
+      "y": 1361.4223446475119,
+      "r": 15,
+      "hp": 100,
+      "maxHp": 100,
+      "level": 2,
+      "xp": 2,
+      "nextXp": 14,
+      "dirX": 0.40595319316747,
+      "dirY": -0.9138938696353831,
+      "moving": false,
+      "attackT": -1,
+      "attackPhase": "idle",
+      "attackDirX": 0.40595319316747,
+      "attackDirY": -0.9138938696353831,
+      "attackId": 4,
+      "attackCooldown": 0.5499999999999992,
+      "pulseT": 0,
+      "pulseCooldown": 0,
+      "invuln": 0.4499999999999994,
+      "hurtT": 0,
+      "speed": 188,
+      "walkT": 15.249433333333696
+    },
+    "bossSpawned": false,
+    "boss": null,
+    "levelChoices": [],
+    "upgradeTitle": "",
+    "upgradeSource": null,
+    "chestOpened": false,
+    "cooldowns": {
+      "attack": 0.5499999999999992,
+      "pulse": 0,
+      "pulseMax": 8,
+      "potion": 0,
+      "potionMax": 8
+    },
+    "notice": null,
+    "result": null,
+    "seed": 1568694077,
+    "rngState": 553211225,
+    "rules": {
+      "id": "ravine-2",
+      "title": "山涧试炼",
+      "targetDuration": 180,
+      "eliteAt": 65,
+      "guardianAt": 150,
+      "finalWaveEndsAt": 144,
+      "enemyCap": 25,
+      "elite": {
+        "name": "苇甲守桥者",
+        "hp": 50,
+        "r": 25,
+        "speed": 55,
+        "damage": 19,
+        "scale": 1.35,
+        "xp": 14,
+        "windup": 0.86,
+        "attackRadius": 115,
+        "recover": 0.9,
+        "cooldown": 3
+      },
+      "guardian": {
+        "name": "涧角灵鹿",
+        "hp": 150,
+        "windup": 0.9,
+        "attackRadius": 165,
+        "recover": 1.25,
+        "cooldown": 2.8,
+        "fanWindup": 0.9,
+        "fanRecover": 1.15,
+        "fanRange": 330,
+        "fanSpeed": 245,
+        "fanRadius": 11,
+        "fanAngles": [
+          -0.48,
+          -0.24,
+          0,
+          0.24,
+          0.48
+        ],
+        "ringWindup": 1,
+        "ringSecondBeat": 0.35,
+        "chargeWindup": 0.9,
+        "chargeLength": 240,
+        "chargeRadius": 34,
+        "chargeDuration": 0.55,
+        "chargeRecover": 1.1
+      },
+      "reed": {
+        "windup": 0.65,
+        "recover": 0.28,
+        "cooldown": 2.8,
+        "range": 310,
+        "speed": 210,
+        "projectileRadius": 8,
+        "projectileLife": 3.2,
+        "fanAngles": [
+          -0.22,
+          0,
+          0.22
+        ]
+      }
+    },
+    "world": {
+      "width": 1536,
+      "height": 1536
+    },
+    "stats": {
+      "weaponDamage": 3,
+      "baseInterval": 1.15,
+      "damage": 3,
+      "interval": 1.15,
+      "range": 106,
+      "pulseDamage": 3,
+      "pulseRadius": 188,
+      "pulseInterval": 8,
+      "gearArmor": 1,
+      "guardArmor": 0,
+      "armor": 1,
+      "regen": 0.55,
+      "magnet": 124
+    },
+    "chestSpawned": false,
+    "enemies": [
+      {
+        "id": 9,
+        "type": "reed",
+        "name": "苇灯妖",
+        "x": 609.2605746864143,
+        "y": 680.8149638271457,
+        "r": 16,
+        "hp": 5,
+        "maxHp": 5,
+        "speed": 56,
+        "damage": 11,
+        "xp": 5,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.49565176024979235,
+        "dirY": 0.8685213483624236,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 19.361017251956902,
+        "dead": false,
+        "attackSerial": 0,
+        "phaseDuration": 0,
+        "warnX": 615.678166157855,
+        "warnY": 638.1776535744962
+      },
+      {
+        "id": 19,
+        "type": "reed",
+        "name": "苇灯妖",
+        "x": 722.9218794086829,
+        "y": 1007.3163388642943,
+        "r": 16,
+        "hp": 5,
+        "maxHp": 5,
+        "speed": 56,
+        "damage": 11,
+        "xp": 5,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -1,
+        "dirY": 0,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 15.531608426818506,
+        "dead": false,
+        "attackSerial": 1,
+        "phaseDuration": 0,
+        "warnX": 1133.3259959754637,
+        "warnY": 1232.020186617114
+      },
+      {
+        "id": 21,
+        "type": "reed",
+        "name": "苇灯妖",
+        "x": 832.3486398843752,
+        "y": 1010.4994741580132,
+        "r": 16,
+        "hp": 5,
+        "maxHp": 5,
+        "speed": 56,
+        "damage": 11,
+        "xp": 5,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.9880398985099847,
+        "dirY": -0.15419844017492235,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 13.446641581540343,
+        "dead": false,
+        "attackSerial": 1,
+        "phaseDuration": 0,
+        "warnX": 1313.4876342727175,
+        "warnY": 1060.0130601907451
+      },
+      {
+        "id": 33,
+        "type": "reed",
+        "name": "苇灯妖",
+        "x": 814.219021314401,
+        "y": 991.2627645657484,
+        "r": 16,
+        "hp": 5,
+        "maxHp": 5,
+        "speed": 56,
+        "damage": 11,
+        "xp": 5,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.9979817474890338,
+        "dirY": -0.06350143052510192,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 9.173554398727488,
+        "dead": false,
+        "attackSerial": 0,
+        "phaseDuration": 0,
+        "warnX": 1270.250313501176,
+        "warnY": 1046.332500688421
+      },
+      {
+        "id": 43,
+        "type": "reed",
+        "name": "苇灯妖",
+        "x": 126.71397541976678,
+        "y": 1232.5243695134745,
+        "r": 16,
+        "hp": 5,
+        "maxHp": 5,
+        "speed": 56,
+        "damage": 11,
+        "xp": 5,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": 0.24558949200421917,
+        "dirY": 0.9693739223937837,
+        "moving": false,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0.31670000000000487,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 6.1720182098100524,
+        "dead": false,
+        "attackSerial": 1,
+        "phaseDuration": 0,
+        "warnX": 95.47636323252824,
+        "warnY": 1164.9482519116186
+      },
+      {
+        "id": 53,
+        "type": "moth",
+        "name": "月蛾",
+        "x": 326.25795474167916,
+        "y": 1186.7162537500328,
+        "r": 11,
+        "hp": 2,
+        "maxHp": 2,
+        "speed": 94,
+        "damage": 8,
+        "xp": 3,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.3635642428748344,
+        "dirY": 0.9315691285690227,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0,
+        "animT": 2.503498548813409,
+        "dead": false
+      },
+      {
+        "id": 66,
+        "type": "seed",
+        "name": "苔芽",
+        "x": 496.9294013771454,
+        "y": 1059.4490453725175,
+        "r": 13,
+        "hp": 2,
+        "maxHp": 2,
+        "speed": 61,
+        "damage": 10,
+        "xp": 2,
+        "elite": false,
+        "scale": 1,
+        "tier": 0,
+        "dirX": -0.6747573586928685,
+        "dirY": 0.7380396377497781,
+        "moving": true,
+        "mode": "chase",
+        "attackT": 0,
+        "attackCooldown": 0,
+        "hurtT": 0,
+        "hurtAge": 0.16,
+        "hurtDuration": 0.16,
+        "hurtSource": null,
+        "hurtDX": 0,
+        "hurtDY": 0,
+        "staggerT": 0,
+        "knockT": 0,
+        "knockDX": 0,
+        "knockDY": 0,
+        "spawnT": 0.5500666666666679,
+        "animT": 3.5602561008294407,
+        "dead": false
+      }
+    ],
+    "projectiles": [],
+    "drops": [],
+    "effects": [
+      {
+        "id": 63,
+        "type": "death",
+        "x": 250.6824772543069,
+        "y": 1295.1596156980204,
+        "r": 25.6,
+        "t": 0.36666666666666664,
+        "duration": 0.45,
+        "enemyType": "reed",
+        "variant": null,
+        "levelId": "ravine-2",
+        "elite": false,
+        "scale": 1,
+        "facingX": 0.4947165686288956,
+        "facingY": 0.8690543807633969,
+        "wasMoving": false,
+        "source": "melee",
+        "enemyId": 36,
+        "attackId": 4,
+        "castId": null,
+        "hitAt": 16.232700000000385,
+        "damage": 3,
+        "dirX": 0.40595319316747003,
+        "dirY": -0.9138938696353832,
+        "dx": 0.40595319316747003,
+        "dy": -0.9138938696353832
+      },
+      {
+        "id": 65,
+        "type": "level",
+        "x": 220.84842226359848,
+        "y": 1361.4223446475119,
+        "r": 70,
+        "t": 0.25,
+        "duration": 0.75
+      },
+      {
+        "id": 67,
+        "type": "spawn",
+        "x": 501.04267725191323,
+        "y": 1054.9500049434378,
+        "r": 25,
+        "t": 0.08329999999999928,
+        "duration": 0.5,
+        "enemyType": "seed",
+        "variant": null,
+        "levelId": "ravine-2",
+        "elite": false
+      }
+    ],
+    "numbers": [
+      {
+        "id": 61,
+        "x": 250.6824772543069,
+        "y": 1273.1596156980204,
+        "text": "3",
+        "color": "#fff0c9",
+        "t": 0.36666666666666664,
+        "duration": 0.72
+      }
+    ],
+    "obstacles": [
+      {
+        "x": 350,
+        "y": 760,
+        "r": 23
+      },
+      {
+        "x": 460,
+        "y": 510,
+        "r": 23
+      },
+      {
+        "x": 270,
+        "y": 1140,
+        "r": 23
+      },
+      {
+        "x": 430,
+        "y": 1310,
+        "r": 23
+      },
+      {
+        "x": 340,
+        "y": 310,
+        "r": 23
+      },
+      {
+        "x": 1100,
+        "y": 660,
+        "r": 23
+      },
+      {
+        "x": 1315,
+        "y": 970,
+        "r": 23
+      },
+      {
+        "x": 1280,
+        "y": 1270,
+        "r": 23
+      },
+      {
+        "x": 1150,
+        "y": 1470,
+        "r": 23
+      },
+      {
+        "x": 1180,
+        "y": 350,
+        "r": 23
+      },
+      {
+        "x": 1390,
+        "y": 530,
+        "r": 23
+      },
+      {
+        "x": 485,
+        "y": 875,
+        "r": 20
+      },
+      {
+        "x": 1120,
+        "y": 260,
+        "r": 18
+      },
+      {
+        "x": 385,
+        "y": 1050,
+        "r": 21
+      },
+      {
+        "x": 535,
+        "y": 1230,
+        "r": 17
+      },
+      {
+        "x": 1090,
+        "y": 1180,
+        "r": 17
+      },
+      {
+        "x": 1080,
+        "y": 750,
+        "r": 17
+      },
+      {
+        "x": 510,
+        "y": 660,
+        "r": 17
+      },
+      {
+        "x": 430,
+        "y": 1470,
+        "r": 17
+      }
+    ],
+    "telemetry": {
+      "version": "雾林试炼 F.3.1",
+      "ready": true,
+      "errors": [],
+      "inputEvents": 7,
+      "assets": {
+        "enemies": {
+          "width": 1024,
+          "height": 512,
+          "frames": 8
+        },
+        "heroCombat": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "hero": {
+          "width": 1448,
+          "height": 1086,
+          "frames": 12
+        },
+        "heroExtra": {
+          "width": 1776,
+          "height": 888,
+          "frames": 8
+        },
+        "props": {
+          "width": 1774,
+          "height": 887,
+          "frames": 8
+        },
+        "ground": {
+          "width": 1254,
+          "height": 1254
+        }
+      },
+      "frames": null,
+      "occlusionFrames": 202,
+      "solidOcclusionFrames": 30,
+      "heroRevealFrames": 359,
+      "heroFrames": {
+        "idle-front": 88,
+        "idle-back": 42,
+        "walk-back": 28,
+        "walk-right": 56,
+        "idle-right": 112,
+        "walk-opposite-right": 52,
+        "walk-opposite-back": 15,
+        "windup-right": 9,
+        "release-right": 5,
+        "attack-right": 3,
+        "followthrough-right": 13,
+        "windup-left": 19,
+        "release-left": 9,
+        "attack-left": 5,
+        "followthrough-left": 22,
+        "idle-left": 173,
+        "walk-left": 69,
+        "walk-opposite-left": 84,
+        "walk-opposite-front": 34,
+        "walk-front": 36,
+        "windup-back": 9,
+        "release-back": 4,
+        "attack-back": 2,
+        "followthrough-back": 33
+      },
+      "started": 154.30000001192093,
+      "language": "zh-CN",
+      "runStarted": 1621.6000000089407,
+      "loadedAt": 1623.800000011921,
+      "secondaryMenuTaps": 1
+    }
+  },
+  "pointerTrace": [
+    {
+      "type": "pointerdown",
+      "primary": true,
+      "pointerType": "touch",
+      "pointerId": 8,
+      "target": "choice-panel"
+    },
+    {
+      "type": "pointerdown",
+      "primary": false,
+      "pointerType": "touch",
+      "pointerId": 9,
+      "target": "生息，每秒恢复 0→0.55 · 本次回血 0"
+    },
+    {
+      "type": "click",
+      "primary": false,
+      "pointerType": "",
+      "pointerId": -1,
+      "target": "生息，每秒恢复 0→0.55 · 本次回血 0"
+    },
+    {
+      "type": "pointerup",
+      "primary": false,
+      "pointerType": "touch",
+      "pointerId": 9,
+      "target": "生息，每秒恢复 0→0.55 · 本次回血 0"
+    },
+    {
+      "type": "pointerup",
+      "primary": true,
+      "pointerType": "touch",
+      "pointerId": 8,
+      "target": "choice-panel"
+    }
+  ],
+  "selectedId": "renew",
+  "nativeTouchProtocol": "touchStart primary left, touchStart both, touchEnd targets right pointer only while primary remains held, final touchEnd empty",
+  "primaryHeldThroughNonPrimaryUp": true,
+  "errors": [],
+  "failedRequests": [],
+  "rawVideo": "/workspace/qa-forest/ravine-f3-1/held-choice-check/raw/page@ee1ba608818cc5b8b61b8c44179cc0e5.webm",
+  "passed": true
+}

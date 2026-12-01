@@ -1,0 +1,139 @@
+{
+  "version": "F.3.1",
+  "sourceCommit": "dd4769b0fc15bb5ddf54b407ad6e8820d3e8c205",
+  "status": "composite-verified",
+  "allBrowsersClosed": true,
+  "runtimeUnmodifiedByQA": true,
+  "environment": "Cloud Linux Chromium software Canvas2D390x844 DPR1, real CDP touch in a fresh persistent profile",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "normalDeviceScope": "Cloud phone-sized browser simulation only; no physical iPhone or WeChat claims.",
+  "publicURLs": {
+    "firstTrial": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f3-1&level=forest-1&mode=guardian&seed=15734582",
+    "savedProfileEntry": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f3-1",
+    "secondPractice": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f3-1&level=ravine-2&mode=guardian"
+  },
+  "native": {
+    "originalAttemptStatus": "failed",
+    "originalFailureScope": "UI-helper tapped third armor while native scroll inertia was still active; tap did not select. Original record remains unmodified. Actual full story victory/reward occurred before that failure.",
+    "continuationStatus": "passed",
+    "sameActuallyEarnedProfile": true,
+    "firstTrialVictorySeconds": 27.73226666666677,
+    "firstClearMode": "guardian-trial",
+    "actualSecondFullStoryVictorySeconds": 184.44596666668508,
+    "secondClearMode": "story",
+    "actualSecondFullStoryFinalHP": 100,
+    "reward": "flowcoat",
+    "nextRunOnlySelectionVerified": true,
+    "secondProcessRestoreVerified": true,
+    "naturalHitAndMedicineVerified": {
+      "hpBefore": 90,
+      "hpAfter": 100,
+      "cooldown": 5.7999
+    },
+    "bridge": {
+      "leftRow": 0,
+      "onBridgeRow": 39,
+      "rightRow": 126,
+      "bridgeId": "lower-bridge",
+      "legalFootRows": 1799
+    },
+    "actualReedSideDodgeProofs": 11,
+    "visibleGeometry": {
+      "samples": 1799,
+      "enemyPoseMatches": 1229,
+      "projectileMatches": 664,
+      "warningMatches": 400,
+      "maxEnemyFootDrift": 0,
+      "maxProjectileDrift": 0,
+      "maxWarningOriginDrift": 0,
+      "offscreenStaleProjectileSnapshots": 8,
+      "maxOffscreenStaleProjectileDrift": 21.000000000000366
+    },
+    "performance": {
+      "bridge": {
+        "frames": 1735,
+        "fps": 60.00242084695061,
+        "p95Ms": 16.700000000004366,
+        "maxMs": 16.80000000000291
+      }
+    }
+  },
+  "network": {
+    "actualPublicResponsesMatchingFrozenManifest": 42,
+    "sourceFrozenDuringRun": true,
+    "pageErrors": [],
+    "requestFailures": []
+  },
+  "independentCPU": {
+    "terrainBoundaryChecks": {
+      "passed": 4,
+      "failed": 0
+    },
+    "progressRewardCollisionChecks": {
+      "passed": 8,
+      "failed": 0
+    },
+    "normalAPIFullStories": {
+      "passed": 2,
+      "failed": 0,
+      "scope": "Both levels; constructor equipment is an explicit CPU fixture, not browser-earned ownership."
+    },
+    "firstLevelMechanicalBaselineRegression": {
+      "runsPassed": 2,
+      "stateTicksMatched": 11741,
+      "failed": 0
+    }
+  },
+  "webkitCompatibility": {
+    "status": "passed",
+    "checksPassed": 10,
+    "checksFailed": 0,
+    "environment": "Cloud Linux Playwright WebKit390x844 DPR2,844x390 and568x320 layouts",
+    "physicalIPhone": false,
+    "physicalWeChat": false,
+    "importScope": "Actual native unlock and reward imported for compatibility, not a fresh WebKit completion.",
+    "normalPageErrors": [],
+    "normalRequestFailures": []
+  },
+  "expectedWaterTextureFault": {
+    "passed": true,
+    "fault": {
+      "pattern": "**/assets/ravine-f3-1/water-bed.webp*",
+      "method": "route.abort only once"
+    },
+    "retryVisible": true,
+    "failureWallSeconds": 0.5832512789929751,
+    "expectedRequestFailures": 1,
+    "readyAfterNativeRetry": true,
+    "textureReadyAfterNativeRetry": true,
+    "unexpectedPostRetryRequestFailures": [],
+    "unexpectedPostRetryPageErrors": []
+  },
+  "mediaScope": {
+    "bridge": "30-second native original-speed window, real WebAudio audio and RAF rows.",
+    "formalBoss": "Raw video preserved; in-page audio/RAF were not transferred after later helper assertion. Export original-speed silent segment ending after real victory, before failed menu tap.",
+    "equipment": "Separate 25-second native UI continuation with own marker/audio; no claim of continuous boss-to-equipment clip."
+  },
+  "artifactReports": {
+    "independentNative": "native-validation.json",
+    "originalPublic": "public/test.json",
+    "bridge": "public/bridge/test.json",
+    "sameEarnedContinuation": "public-earned-continuation/test.json",
+    "webkit": "webkit/summary.json",
+    "fault": "water-fault/test.json"
+  },
+  "privacy": "Do not publish profiles/, actual-earned-storage-state.json, or any browser storage dump.",
+  "evidenceFiles": {
+    "independentNative": "public-validation.json",
+    "originalPublic": "public-native-session.json.gz",
+    "bridge": "bridge-native-session.json.gz",
+    "sameEarnedContinuation": "equipment-native-session.json.gz",
+    "webkitSummary": "compat-summary.json",
+    "webkitFull": "compat-native-session.json.gz",
+    "fault": "water-fault.json",
+    "finalOpen": "public-final-open.json",
+    "compressionHashes": "compressed-session-info.json",
+    "firstAttempts": "first-attempts.json"
+  }
+}

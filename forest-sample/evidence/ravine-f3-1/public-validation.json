@@ -1,0 +1,783 @@
+{
+  "compositePassed": true,
+  "originalAttemptStatus": "failed",
+  "originalAttemptFailure": "UI-helper tapped third armor while native scroll inertia was still active; tap did not select. Original record remains unmodified. Actual full story victory/reward occurred before that failure.",
+  "continuationStatus": "passed",
+  "continuationScope": "Separate native continuation in the same actual-earned on-disk public profile after earlier UI-helper assertion; not a continuous continuation of the boss movie. Ownership/progress are never assigned.",
+  "sourceCommit": "dd4769b0fc15bb5ddf54b407ad6e8820d3e8c205",
+  "URL": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f3-1&level=forest-1&mode=guardian&seed=15734582",
+  "environment": "Cloud Linux Chromium software Canvas2D390x844 DPR1, real CDP touch in a fresh persistent profile",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "networkSourceCount": 42,
+  "networkSources": [
+    {
+      "file": "index.html",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/?v=f3-1",
+      "status": 200,
+      "bytes": 9126,
+      "SHA256": "261a782eb3ef9c53d540aa12a99fd0b79e9c1f0bd4d6e930075902c571dbc066",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "style.css",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/style.css?v=f1-3",
+      "status": 200,
+      "bytes": 11560,
+      "SHA256": "13d337ef9fbaecf5c39d36ca90d1cf0a6e20596b1730957915ce7197dc4d0e98",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "main.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/main.js?v=f3-1",
+      "status": 200,
+      "bytes": 58196,
+      "SHA256": "1523986b7f986423286aff2da778950dbe511a423b740b993a2522c010e64ad2",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "simulation.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/simulation.js?v=f3-1",
+      "status": 200,
+      "bytes": 59942,
+      "SHA256": "1b32611ea835fbfb29084998e855c1559c583241bc11f23b6efd9c8e7c4da45d",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "joystick.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/joystick.js?v=f1-1",
+      "status": 200,
+      "bytes": 3382,
+      "SHA256": "3523dbe30adcbe24b313ab41dcf0ee9d4b98abaaf828aef6815b1a5987dd40da",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "skill-vfx.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/skill-vfx.js?v=f2-5",
+      "status": 200,
+      "bytes": 21384,
+      "SHA256": "e0a0fdc673315c2c7ff3c5a4dabc4d36b3c574e082848f709ac108035abf1b02",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/ground/forest-ground.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/ground/forest-ground.webp",
+      "status": 200,
+      "bytes": 1888350,
+      "SHA256": "80f53295610078d8b843402dbabd44d7927f9757522d276acb759d4bebc1bf96",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/hero/atlas.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/atlas.webp",
+      "status": 200,
+      "bytes": 848750,
+      "SHA256": "5d74d1558f2c56eea00b96aa285ca94229a4e2b6bf5ace40da717332af65b84f",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/hero/atlas.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/atlas.json",
+      "status": 200,
+      "bytes": 5872,
+      "SHA256": "700e5a39b3947157b636fa7bebb6c28a70dee72359f592a74dc8158f9d9b1ea8",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/hero/supplement.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/supplement.webp",
+      "status": 200,
+      "bytes": 823162,
+      "SHA256": "592e22a72ac250a4e088bc87faa42d2a252252bde9b46fe1feabfaa9755cd761",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/hero/supplement.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/supplement.json",
+      "status": 200,
+      "bytes": 5091,
+      "SHA256": "54f5cb225bdd025af58cd4db4d8f246d1c379e6f36618177785c84ccc361cb74",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/enemies/atlas.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/enemies/atlas.webp",
+      "status": 200,
+      "bytes": 416072,
+      "SHA256": "36de754138f093bd3bb1fb1e2cc6d158ff14f5040f76dcd89e6dbeb779ed0272",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/enemies/atlas.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/enemies/atlas.json",
+      "status": 200,
+      "bytes": 7815,
+      "SHA256": "d153237cef8aaa773a8bb2ae85489d347fcd288b618f31af1ab324d615425739",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/props/atlas.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/props/atlas.webp",
+      "status": 200,
+      "bytes": 1118036,
+      "SHA256": "2baeb1dd89882a8932e7dbd3693db7f00858c40b24d511a4c3d3ce5b3b71f7c1",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/props/atlas.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/props/atlas.json",
+      "status": 200,
+      "bytes": 11013,
+      "SHA256": "60790bc8463b1956a500148e4390c38b096a347f9a215bba3fa34efd1589251a",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "interface.css",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/interface.css?v=f3-1",
+      "status": 200,
+      "bytes": 20453,
+      "SHA256": "342e1fae3a638890cdf422c1089bb3204218c6810150fcded13aa71d633bce00",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/fonts/ui-serif.woff2",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/fonts/ui-serif.woff2?v=f3-1",
+      "status": 200,
+      "bytes": 179624,
+      "SHA256": "eba05837f19f2b450b3f5befa228a06f78384d472bd699297d0cbd7fc9ae338d",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/fonts/ui-sans.woff2",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/fonts/ui-sans.woff2?v=f3-1",
+      "status": 200,
+      "bytes": 127348,
+      "SHA256": "b29499dc778f06d7183ca22dc27ed3f5c174ebea157ebc240c49e50e5262d721",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/skills/frost-f2-4/atlas.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/atlas.json",
+      "status": 200,
+      "bytes": 1550,
+      "SHA256": "85f59db7ff80825a6bb4c1c605ffc3c00308927cd924743d1b4105c1912e82a2",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/skills/frost-f2-4/clusters.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/clusters.webp",
+      "status": 200,
+      "bytes": 508270,
+      "SHA256": "2fb6c66f7c1695b1a78c4fe113664d392a08ebad3748a79be489cd21cf2a69f6",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/skills/frost-f2-4/frost-ground.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/skills/frost-f2-4/frost-ground.webp",
+      "status": 200,
+      "bytes": 795376,
+      "SHA256": "39c3ef1273f21ac14a7ad30a05fa4c45473440742c9a73b5e4e52dfd57a6c288",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "combat-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/combat-render.js?v=f2-5",
+      "status": 200,
+      "bytes": 9788,
+      "SHA256": "5298e84a7f278563befd92a81ed1e0f26b8dd08645e27f6323cf2dd4ce094196",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "combat-audio.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/combat-audio.js?v=f2-5",
+      "status": 200,
+      "bytes": 7535,
+      "SHA256": "d97ad15c509c1424d071c7e056fb6b24c9e37e4ae73739416f58cb123b63db26",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/hero/combat-f2-5.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/combat-f2-5.json",
+      "status": 200,
+      "bytes": 3134,
+      "SHA256": "28f138ce383e5772182d2160c898b6a453ffb366492a3be731a3ca213c1ed2e5",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/hero/combat-f2-5.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/hero/combat-f2-5.webp",
+      "status": 200,
+      "bytes": 418790,
+      "SHA256": "61fee9097ec3c2f6d77a70de9071aa922716927cd94c3447ec51916769ab460e",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "guardian-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/guardian-render.js?v=f2-6",
+      "status": 200,
+      "bytes": 13551,
+      "SHA256": "a9ee4a25cecd590bd2fbabb99b5205d020a70a933771206bf54521ad5713aa93",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "guardian-audio.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/guardian-audio.js?v=f2-6",
+      "status": 200,
+      "bytes": 9573,
+      "SHA256": "1d41129a500a88069c95ee242548bb0f10709a9b1e62d7c94ec25a3fd536c240",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "relic-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/relic-render.js?v=f2-8",
+      "status": 200,
+      "bytes": 7800,
+      "SHA256": "3af8148895f70b4726c60a07f0d854cdd3f0bd4af803c2e49d671a598c57e187",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "weapon-data.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/weapon-data.js?v=f2-9",
+      "status": 200,
+      "bytes": 1237,
+      "SHA256": "d83fecdfd6364d40edbe47364d8542852cd13990d78d87a241ebe9e6e944bf7e",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "equipment-store.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/equipment-store.js?v=f3-1",
+      "status": 200,
+      "bytes": 9032,
+      "SHA256": "97c71b7ca6e82dd63b82fa24702c28ec58489c9488ee0cdc08fff2eac0d576d3",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "weapon-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/weapon-render.js?v=f2-10",
+      "status": 200,
+      "bytes": 20990,
+      "SHA256": "43a959e959f7153a831636e243af4bb5c81d85b526baced69dc4e2103fd61fb7",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "gear-data.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/gear-data.js?v=f3-1",
+      "status": 200,
+      "bytes": 1234,
+      "SHA256": "d3cd7f99a20b1eb6c05ed37a2eb7359d3f930a2261c662cb9a7ae13571d8747b",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "gear-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/gear-render.js?v=f3-1",
+      "status": 200,
+      "bytes": 21133,
+      "SHA256": "cb6a648c936f47de076fc30ac8bb5d303a9128ee96d94011b861f0025c1076c0",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "level-data.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/level-data.js?v=f3-1",
+      "status": 200,
+      "bytes": 3446,
+      "SHA256": "26657a23b8a4e475e09785a06882f1a97f128fff166787a939de85f5104aac4a",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "progress-store.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/progress-store.js?v=f3-1",
+      "status": 200,
+      "bytes": 6500,
+      "SHA256": "0bc48dccaa003045ca51f36fc62977722b0ebdc08959754fc6fabbddfa83a8fc",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "ravine-map.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/ravine-map.js?v=f3-1",
+      "status": 200,
+      "bytes": 7041,
+      "SHA256": "eac4d6d8f5a9d43d7e7ac26f734d0d1a43121cafe5fb864ab91f209af30bb678",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "ravine-scene.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/ravine-scene.js?v=f3-1",
+      "status": 200,
+      "bytes": 12955,
+      "SHA256": "dafddbcdf7edcb93b41cfaf0f769efb8c5b4288cb1051ee3772f8941308d2ae0",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "ravine-render.js",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/ravine-render.js?v=f3-1",
+      "status": 200,
+      "bytes": 17214,
+      "SHA256": "e47c30dc86adc4211c323c193375e0ebff80478be7157f8b6743617ad04c2e93",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/ravine-foes-f3-1/atlas.json",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/ravine-foes-f3-1/atlas.json",
+      "status": 200,
+      "bytes": 4653,
+      "SHA256": "508ad44937ee9c7d1ea0f4dfd0caf695f48325232a9c52fb52dc3a9714550b4d",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/ravine-foes-f3-1/atlas.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/ravine-foes-f3-1/atlas.webp",
+      "status": 200,
+      "bytes": 167640,
+      "SHA256": "262b6f2b66300ec323e6e249400f5160cac1e227dca384225d15c238d2605596",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/ravine-f3-1/water-bed.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/ravine-f3-1/water-bed.webp",
+      "status": 200,
+      "bytes": 53934,
+      "SHA256": "f2cf667b2d72f288a25604b771c655ef373386ad34857b7c0d03ed7810d44336",
+      "matchesFrozenManifest": true
+    },
+    {
+      "file": "assets/ravine-f3-1/bridge-stone.webp",
+      "url": "https://wanxiang-cloud-tour.pages.dev/forest-sample/assets/ravine-f3-1/bridge-stone.webp",
+      "status": 200,
+      "bytes": 84172,
+      "SHA256": "e1f8a6374d35447bfd389ad142cb8bb3535ed997b173c44adda93cc31b7c228f",
+      "matchesFrozenManifest": true
+    }
+  ],
+  "bridge": {
+    "leftRow": 0,
+    "onBridgeRow": 39,
+    "rightRow": 126,
+    "bridgeId": "lower-bridge",
+    "legalFootRows": 1799,
+    "bestBridgeFrame": {
+      "row": 1309,
+      "wallSeconds": 21.839800000005962,
+      "time": 21.732333333333433,
+      "foot": {
+        "x": 776.5875247130008,
+        "y": 977.0661596651477
+      },
+      "bridgeId": "lower-bridge"
+    },
+    "pathSamples": [
+      {
+        "row": 0,
+        "time": 0.5166999999999973,
+        "wallSeconds": 0.007400000005960464,
+        "x": 620,
+        "y": 1060,
+        "phase": "play"
+      },
+      {
+        "row": 60,
+        "time": 1.5165999999999997,
+        "wallSeconds": 1.007300000005962,
+        "x": 758.3903111979095,
+        "y": 1006.9144113946388,
+        "phase": "play"
+      },
+      {
+        "row": 120,
+        "time": 2.5164999999999997,
+        "wallSeconds": 2.0072000000059633,
+        "x": 868.8735358365096,
+        "y": 952.6740026364272,
+        "phase": "play"
+      },
+      {
+        "row": 180,
+        "time": 3.5164999999999966,
+        "wallSeconds": 3.0072000000059633,
+        "x": 961.8541360880557,
+        "y": 1025.2187131982796,
+        "phase": "play"
+      },
+      {
+        "row": 240,
+        "time": 4.516499999999993,
+        "wallSeconds": 4.007200000005963,
+        "x": 935.5673340350147,
+        "y": 1053.1093696910561,
+        "phase": "play"
+      },
+      {
+        "row": 300,
+        "time": 5.516499999999988,
+        "wallSeconds": 5.007200000005963,
+        "x": 868.6806767298613,
+        "y": 990.2103491652549,
+        "phase": "play"
+      },
+      {
+        "row": 360,
+        "time": 6.516499999999985,
+        "wallSeconds": 6.007200000005963,
+        "x": 711.5026053888791,
+        "y": 948.5545996935577,
+        "phase": "play"
+      },
+      {
+        "row": 420,
+        "time": 7.516299999999974,
+        "wallSeconds": 7.007000000005959,
+        "x": 569.6900525856491,
+        "y": 1063.643088610909,
+        "phase": "play"
+      },
+      {
+        "row": 480,
+        "time": 8.51639999999999,
+        "wallSeconds": 8.007100000005957,
+        "x": 604.173092292214,
+        "y": 1137.1196731868322,
+        "phase": "play"
+      },
+      {
+        "row": 540,
+        "time": 9.26626666666669,
+        "wallSeconds": 9.00700000000596,
+        "x": 611.4591646055411,
+        "y": 1097.9009551136326,
+        "phase": "play"
+      },
+      {
+        "row": 600,
+        "time": 10.266166666666738,
+        "wallSeconds": 10.00690000000596,
+        "x": 676.8486095841778,
+        "y": 1207.5464318316606,
+        "phase": "play"
+      },
+      {
+        "row": 660,
+        "time": 11.266166666666786,
+        "wallSeconds": 11.00690000000596,
+        "x": 579.0907798826122,
+        "y": 1059.871375920017,
+        "phase": "play"
+      },
+      {
+        "row": 720,
+        "time": 12.266166666666834,
+        "wallSeconds": 12.00690000000596,
+        "x": 550.9884525044436,
+        "y": 910.0912708993377,
+        "phase": "play"
+      },
+      {
+        "row": 780,
+        "time": 13.266066666666879,
+        "wallSeconds": 13.006800000005962,
+        "x": 424.2883128790746,
+        "y": 906.7598419731885,
+        "phase": "play"
+      },
+      {
+        "row": 840,
+        "time": 14.266066666666923,
+        "wallSeconds": 14.006800000005962,
+        "x": 438.7272593602358,
+        "y": 912.5342772314269,
+        "phase": "play"
+      },
+      {
+        "row": 900,
+        "time": 15.265966666666968,
+        "wallSeconds": 15.006700000005964,
+        "x": 427.449554160204,
+        "y": 1065.1829063179441,
+        "phase": "play"
+      },
+      {
+        "row": 960,
+        "time": 16.265966666667,
+        "wallSeconds": 16.006700000005964,
+        "x": 603.8411043703609,
+        "y": 1024.479765590415,
+        "phase": "play"
+      },
+      {
+        "row": 1020,
+        "time": 16.91593333333365,
+        "wallSeconds": 17.02340000000596,
+        "x": 659.108166361111,
+        "y": 987.2979952092273,
+        "phase": "play"
+      },
+      {
+        "row": 1080,
+        "time": 17.915833333333598,
+        "wallSeconds": 18.02330000000596,
+        "x": 798.3097384937852,
+        "y": 945.2631028660893,
+        "phase": "play"
+      },
+      {
+        "row": 1140,
+        "time": 18.915833333333556,
+        "wallSeconds": 19.02330000000596,
+        "x": 910.5434056385133,
+        "y": 1029.5222480299647,
+        "phase": "play"
+      },
+      {
+        "row": 1200,
+        "time": 19.915833333333516,
+        "wallSeconds": 20.02330000000596,
+        "x": 921.2872075632306,
+        "y": 1059.7145434054878,
+        "phase": "play"
+      },
+      {
+        "row": 1260,
+        "time": 20.91573333333348,
+        "wallSeconds": 21.023200000005964,
+        "x": 906.033166108799,
+        "y": 1029.524904317304,
+        "phase": "play"
+      },
+      {
+        "row": 1320,
+        "time": 21.915633333333417,
+        "wallSeconds": 22.023100000005957,
+        "x": 748.5444853176691,
+        "y": 965.8631596692176,
+        "phase": "play"
+      },
+      {
+        "row": 1380,
+        "time": 22.91563333333338,
+        "wallSeconds": 23.023100000005957,
+        "x": 794.9766437364004,
+        "y": 984.4056899049633,
+        "phase": "play"
+      },
+      {
+        "row": 1440,
+        "time": 23.915533333333357,
+        "wallSeconds": 24.023000000005958,
+        "x": 786.6883014232396,
+        "y": 981.0986796855071,
+        "phase": "play"
+      },
+      {
+        "row": 1500,
+        "time": 24.915533333333336,
+        "wallSeconds": 25.023000000005958,
+        "x": 890.8678438789125,
+        "y": 900.640987249874,
+        "phase": "play"
+      },
+      {
+        "row": 1560,
+        "time": 25.915533333333283,
+        "wallSeconds": 26.023000000005958,
+        "x": 1005.8871151826421,
+        "y": 881.0428023685402,
+        "phase": "play"
+      },
+      {
+        "row": 1620,
+        "time": 26.915433333333233,
+        "wallSeconds": 27.02290000000596,
+        "x": 1080.5135474461,
+        "y": 1037.577501453233,
+        "phase": "play"
+      },
+      {
+        "row": 1680,
+        "time": 27.9154333333332,
+        "wallSeconds": 28.02290000000596,
+        "x": 1075.282698043062,
+        "y": 1026.3260044836595,
+        "phase": "play"
+      },
+      {
+        "row": 1740,
+        "time": 28.565399999999848,
+        "wallSeconds": 29.02290000000596,
+        "x": 1112.7753915834144,
+        "y": 1024.8939517385825,
+        "phase": "play"
+      }
+    ]
+  },
+  "actualReedSideDodgeProofs": [
+    {
+      "enemyId": 2,
+      "attackSerial": 1,
+      "warningFirstWallSeconds": 0.29070000000596335,
+      "sidewaysDisplacement": 81.20195170335556,
+      "initialAlong": 300.2231855989743,
+      "observedCentralProjectileAlong": 309.48599999999857,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 246,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    },
+    {
+      "enemyId": 9,
+      "attackSerial": 1,
+      "warningFirstWallSeconds": 2.057300000005962,
+      "sidewaysDisplacement": 115.34350696805967,
+      "initialAlong": 307.6482241242658,
+      "observedCentralProjectileAlong": 309.50699999999966,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 246,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    },
+    {
+      "enemyId": 24,
+      "attackSerial": 1,
+      "warningFirstWallSeconds": 4.990500000005959,
+      "sidewaysDisplacement": 131.06819698392286,
+      "initialAlong": 307.6746432383014,
+      "observedCentralProjectileAlong": 309.50000000000284,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 243,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    },
+    {
+      "enemyId": 9,
+      "attackSerial": 2,
+      "warningFirstWallSeconds": 5.523800000005962,
+      "sidewaysDisplacement": 267.4194842343249,
+      "initialAlong": 285.49613018643,
+      "observedCentralProjectileAlong": 309.5000000000006,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 243,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    },
+    {
+      "enemyId": 27,
+      "attackSerial": 1,
+      "warningFirstWallSeconds": 9.25700000000596,
+      "sidewaysDisplacement": 236.0406723498328,
+      "initialAlong": 309.11243073952744,
+      "observedCentralProjectileAlong": 309.4790000000013,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 243,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    },
+    {
+      "enemyId": 9,
+      "attackSerial": 3,
+      "warningFirstWallSeconds": 10.340300000005962,
+      "sidewaysDisplacement": 357.37278097171236,
+      "initialAlong": 309.97403765112426,
+      "observedCentralProjectileAlong": 309.4860000000009,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 246,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    },
+    {
+      "enemyId": 42,
+      "attackSerial": 1,
+      "warningFirstWallSeconds": 10.857000000005959,
+      "sidewaysDisplacement": 109.34143065980476,
+      "initialAlong": 309.20804994586194,
+      "observedCentralProjectileAlong": 309.499999999999,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 243,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    },
+    {
+      "enemyId": 9,
+      "attackSerial": 4,
+      "warningFirstWallSeconds": 13.823500000005959,
+      "sidewaysDisplacement": 158.19561795958597,
+      "initialAlong": 309.35081108548536,
+      "observedCentralProjectileAlong": 309.48600000000175,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 226,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    },
+    {
+      "enemyId": 27,
+      "attackSerial": 2,
+      "warningFirstWallSeconds": 14.22350000000596,
+      "sidewaysDisplacement": 147.00742761480512,
+      "initialAlong": 309.81400725435,
+      "observedCentralProjectileAlong": 309.5000000000015,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 226,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    },
+    {
+      "enemyId": 55,
+      "attackSerial": 1,
+      "warningFirstWallSeconds": 17.123300000005962,
+      "sidewaysDisplacement": 109.61784349706033,
+      "initialAlong": 307.94261809916793,
+      "observedCentralProjectileAlong": 309.4789999999989,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 243,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    },
+    {
+      "enemyId": 125,
+      "attackSerial": 1,
+      "warningFirstWallSeconds": 24.75640000000596,
+      "sidewaysDisplacement": 139.86457628172926,
+      "initialAlong": 307.89563682166556,
+      "observedCentralProjectileAlong": 309.50000000000136,
+      "distinctFanRays": 3,
+      "observedProjectileSamples": 243,
+      "matchingWaterHitEffects": 0,
+      "claim": "Locked warning followed by actual lateral movement and three-ray release; central projectile passed the original stationary-player line without a matching collision effect."
+    }
+  ],
+  "visual": {
+    "samples": 1799,
+    "enemyPoseMatches": 1229,
+    "projectileMatches": 664,
+    "warningMatches": 400,
+    "maxEnemyFootDrift": 0,
+    "maxProjectileDrift": 0,
+    "maxWarningOriginDrift": 0,
+    "offscreenStaleProjectileSnapshots": 8,
+    "maxOffscreenStaleProjectileDrift": 21.000000000000366
+  },
+  "firstClearMode": "guardian-trial",
+  "secondClearMode": "story",
+  "actualSecondVictoryTime": 184.44596666668508,
+  "actualSecondVictoryHP": 100,
+  "flowcoatSixSecondActualMedicine": true,
+  "actualMedicine": {
+    "hpBefore": 90,
+    "hpAfter": 100,
+    "cooldown": 5.7999
+  },
+  "realSecondProcessProgressAndEquipmentRestore": true,
+  "separateWindowsNotSpliced": true,
+  "mediaScope": {
+    "bridge": "30-second native original-speed window, real WebAudio audio and RAF rows.",
+    "formalBoss": "Raw video preserved; in-page audio/RAF were not transferred after later helper assertion. Export original-speed silent segment ending after real victory, before failed menu tap.",
+    "equipment": "Separate 25-second native UI continuation with own marker/audio; no claim of continuous boss-to-equipment clip."
+  },
+  "performance": {
+    "bridge": {
+      "frames": 1735,
+      "fps": 60.00242084695061,
+      "p95Ms": 16.700000000004366,
+      "maxMs": 16.80000000000291
+    }
+  },
+  "normalErrors": [],
+  "normalFailedRequests": [],
+  "sourceFrozenDuringRun": true
+}
