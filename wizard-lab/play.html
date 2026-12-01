@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eee8dc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cellipse cx=%2732%27 cy=%2732%27 rx=%2726%27 ry=%2724%27 fill=%27%23673478%27/%3E%3Cellipse cx=%2734%27 cy=%2732%27 rx=%279%27 ry=%2717%27 fill=%27%23efbd5b%27/%3E%3Cellipse cx=%2735%27 cy=%2732%27 rx=%273%27 ry=%2712%27 fill=%27%23281930%27/%3E%3C/svg%3E">
+  <title>怪诞小法师 · 温室试炼</title>
+  <link rel="stylesheet" href="battle/style.css?v=w03">
+  <script type="importmap">{"imports":{"three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
+</head>
+<body>
+  <canvas id="scene" aria-label="怪诞温室中的实时三维法术战斗"></canvas>
+  <div id="hurt-veil" aria-hidden="true"></div>
+  <header class="hud">
+    <div class="top-row">
+      <div class="vitals" aria-label="法师生命"><span class="eye-icon" aria-hidden="true"></span><div class="hp-stack"><div class="hp-meta"><b>歪帽法师</b><span id="hp-value">80 / 80</span></div><div class="hp-track"><i id="hp-fill"></i></div></div></div>
+      <div class="clock"><b id="timer">00:00</b><small id="wave-label">温室前庭</small></div>
+      <button id="sound" class="icon-button" aria-label="关闭声音" aria-pressed="true">音</button>
+      <button id="pause" class="icon-button" aria-label="暂停试炼">Ⅱ</button>
+    </div>
+    <div class="run-row"><span id="route-label">冰钉 · 自动索敌</span><span id="kill-label">收割 0</span></div>
+  </header>
+  <div id="notice" role="status"></div>
+  <div id="combo-callout" aria-live="polite"></div>
+  <footer class="controls">
+    <div id="joystick" role="application" aria-label="按住任意位置拖动，八方向移动"><span class="stick-cross"></span><span id="knob"></span><small>按住拖动走位</small></div>
+    <div class="skill-stack"><button id="combo" class="combo" aria-label="施放组合魔法"><span class="skill-star" aria-hidden="true">✦</span><strong id="combo-button-label">合咒</strong><span id="cooldown"></span></button><b id="combo-name">等待新法术</b><small id="combo-tip">冰钉自动攻击</small></div>
+  </footer>
+  <section id="start-panel" class="overlay" hidden>
+    <div class="panel intro"><span class="kicker">怪诞小法师 · W.03</span><h1>温室里，<br>有点不对劲。</h1><p>冰钉会自己找上门。<br>冻住怪物，再给它们添点新麻烦。</p><div class="intro-rules"><span>左手拖动走位</span><span>右手释放合咒</span><span>击败温室守卫</span></div><button id="start" class="primary">开始试炼 <span>↗</span></button><small>约一分钟一局 · 白天的怪诞花园</small><a class="text-link" href="./?v=w021">查看角色动作预览</a></div>
+  </section>
+  <section id="choice-panel" class="overlay" aria-label="选择组合魔法" hidden>
+    <div class="panel choice"><span class="kicker">冰钉已就位</span><h2>选个新麻烦。</h2><p>本局带走一种法术，与冰钉组合。</p><div class="choice-grid"><button id="choose-lightning" class="choice-card lightning"><span class="choice-symbol" aria-hidden="true"><svg width="43" height="45" viewBox="0 0 64 64"><path d="M37 3 13 34h17l-8 27 30-37H35Z" fill="currentColor"/></svg></span><small>冰 ＋ 雷</small><h3>碎冰接龙</h3><p>击中冻结目标，雷弧沿怪群连续跳跃。</p><b>连锁清群</b></button><button id="choose-fire" class="choice-card fire"><span class="choice-symbol" aria-hidden="true">✹</span><small>冰 ＋ 火</small><h3>蒸汽炸锅</h3><p>引爆冻结目标，炸开身边的一团怪物。</p><b>爆开退敌</b></button></div><small class="choice-foot">想试另一种？打完这一局就能重选。</small></div>
+  </section>
+  <section id="pause-panel" class="overlay" hidden><div class="panel pause-panel"><span class="kicker">让帽子歇一会儿</span><h2>试炼暂停</h2><p id="pause-route">冰钉 · 自动索敌</p><button id="resume" class="primary">继续试炼</button><button id="pause-restart" class="secondary">重新开始</button></div></section>
+  <section id="result-panel" class="overlay" hidden><div class="panel result"><span id="result-kicker" class="kicker">本局结束</span><h2 id="result-title">温室收工。</h2><p id="result-route"></p><div class="results"><div><strong id="result-kills">0</strong><small>收割怪物</small></div><div><strong id="result-combos">0</strong><small>释放合咒</small></div><div><strong id="result-time">00:00</strong><small>试炼用时</small></div></div><button id="try-other" class="primary">试试另一种组合 <span>↗</span></button><button id="restart" class="secondary">再来一局</button></div></section>
+  <section id="loading" class="overlay loading"><div class="loading-eye" aria-hidden="true">◉</div><h2>小法师正在整理帽子</h2><p id="load-copy">准备温室、法杖与一点小麻烦…</p><button id="retry" class="secondary" hidden>重新召唤</button></section>
+  <script type="module">
+    import('./battle/main.js?v=w03').catch(error=>{document.getElementById('loading').hidden=false;document.getElementById('load-copy').textContent='试炼程序暂时没有读出来，请重新载入。';const retry=document.getElementById('retry');retry.hidden=false;retry.onclick=()=>location.reload();console.error(error);});
+  </script>
+</body>
+</html>

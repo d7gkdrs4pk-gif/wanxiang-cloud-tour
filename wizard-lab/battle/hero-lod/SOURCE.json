@@ -1,0 +1,66 @@
+{
+  "version": "W.03 battle hero LOD",
+  "source": "Derived onlyfrom accepted W02 original project3D geometry and16 PBRmaterial constants",
+  "baseAsset": "../../assets/model-w02/odd-wizard.glb",
+  "baseGLBSHA256": "a71b5331d07600b36d98daad3936590675d8f35920eef14069713449fef85077",
+  "asset": "odd-wizard-lod.glb",
+  "SHA256": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+  "bytes": 361348,
+  "triangles": 13775,
+  "sourceTriangles": 21956,
+  "meshes": 18,
+  "drawPrimitives": 18,
+  "sourceDrawPrimitives": 33,
+  "materialCount": 1,
+  "paletteTextures": {
+    "baseColor": "sRGB original16 RGB values quantized toRGBA8",
+    "emissive": "sRGB originalemissive factors, sharedfactor1",
+    "metalRoughness": "Linear G=originalroughness/B=originalmetallic, sharedfactors1",
+    "size": [
+      64,
+      64
+    ],
+    "filter": "NEAREST min/mag, constantUV perface originalmaterial cellcentre"
+  },
+  "maxPaletteQuantizationError": {
+    "baseColorLinear": 0.003956621813959282,
+    "emissiveLinear": 0.001556250814164828,
+    "roughness": 0.0019607843137254832,
+    "metallic": 0.0015686301331894054
+  },
+  "jointContract": "All22 named joints exact same localTRS/parents/root.93/staffTip/bookSocket; originalshader palette not repainted",
+  "culling": "FrontSide glTFdefault, closedgeometry, root can still explicitly setFrontSide",
+  "bounds": {
+    "min": [
+      -0.8191499018618493,
+      0.011160066008717329,
+      -0.45660765430934136
+    ],
+    "max": [
+      0.6621600755193835,
+      2.528329592718844,
+      0.5584740290994892
+    ],
+    "height": 2.5171695267101266
+  },
+  "sourceBounds": {
+    "min": [
+      -0.8191490794412865,
+      0.011160070339367334,
+      -0.4566767546520941
+    ],
+    "max": [
+      0.6621600755193835,
+      2.5283298144481243,
+      0.5584740290994892
+    ],
+    "height": 2.517169744108757
+  },
+  "heightRelativeDifference": -8.636629722502676e-08,
+  "authoring": "Blender4.3.2 material-boundary-protected per-joint decimation, originalmaterial paletteatlas; no offline image/video render",
+  "sourceScript": "build_hero_lod.py",
+  "finalizeScript": "finalize_hero_lod.py",
+  "editableSource": "odd-wizard-lod-source.blend",
+  "scope": "Game-only LOD, sourceW02 untouched. No browser/performance/iPhone claims.",
+  "editableSourceTexturesPacked": true
+}
