@@ -163,18 +163,18 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
       vec2 fireP=vec2(vFireUV.x*.34+vFireSeed,vFireUV.y*.79-fireTime*.67+vFireSeed*.37);
       float fireN=texture2D(fireNoise,fireP).r;
       float fireFine=texture2D(fireNoise,fireP*2.7+vec2(fireTime*.11,0.)).r;
-      float fireEdge=1.-smoothstep(.38+fireN*.19,1.,abs(vFireUV.x)+fireFine*.08);
-      float fireTear=smoothstep(.18,.5,fireN+(1.-vFireUV.y)*.4);
+      float fireEdge=1.-smoothstep(.79+fireN*.09,1.,abs(vFireUV.x)+fireFine*.035);
+      float fireTear=mix(1.,smoothstep(.2,.51,fireN+.12),smoothstep(.52,.94,vFireUV.y));
       float fireMask=mix(fireEdge*fireTear,fireEdge,step(1.5,vFireMode)*step(vFireMode,2.5));
       diffuseColor.a*=vFireAlpha*fireMask;
       diffuseColor.rgb*=.79+fireN*.35+fireFine*.12;
     `);
   };
-  material.customProgramCacheKey=()=> 'w052-flowing-fire-noise-v1';
+  material.customProgramCacheKey=()=> 'w052-filled-fire-body-v2';
   const mesh=new THREE.Mesh(geometry,material);mesh.name='W052-curled-flame-flow-batch';mesh.frustumCulled=false;mesh.renderOrder=9;mesh.visible=false;geometry.setDrawRange(0,0);group.add(mesh);
   const requests=Array.from({length:requestCapacity},()=>({x:0,y:0,z:0,dx:0,dy:1,dz:0,length:1,width:1,seed:0,phase:0,alpha:1,mode:0}));
   const points=new Float64Array(45),sideVectors=new Float64Array(45),widths=new Float64Array(15),cross=[-1,-.55,0,.55,1];
-  const edge=new THREE.Color('#c8320d'),body=new THREE.Color('#ff7413'),hot=new THREE.Color('#fff1a1'),tint=new THREE.Color();
+  const edge=new THREE.Color('#b62808'),body=new THREE.Color('#f85a08'),hot=new THREE.Color('#ffd24b'),tint=new THREE.Color();
   const tangent=new THREE.Vector3(),side=new THREE.Vector3();
   let n=0,count=0,frameDrops=0,totalDrops=0,peakVertices=0,tongues=0,groundFlows=0,embers=0;
   function queue(x,y,z,dx,dy,dz,length,width,seed,phase,alpha=1,mode=0){
@@ -185,8 +185,8 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
   function vertex(index,j,r,N){
     const u=index/(N-1),c=cross[j],i=n++,p=index*3,s=sideVectors[p]*c,sy=sideVectors[p+1]*c,sz=sideVectors[p+2]*c;
     positions[i*3]=points[p]+s;positions[i*3+1]=points[p+1]+sy;positions[i*3+2]=points[p+2]+sz;
-    const heat=(1-Math.abs(c))*(1-u*.8);
-    tint.copy(edge).lerp(body,clamp(1-Math.abs(c)*.65));tint.lerp(hot,smooth((heat-.1)/.73));
+    const heat=Math.max(0,1-Math.abs(c)*2.8)*(1-u*.71);
+    tint.copy(edge).lerp(body,clamp(1-Math.abs(c)*.8));tint.lerp(hot,smooth((heat-.42)/.54));
     if(r.mode===2)tint.copy(hot);
     colors[i*3]=tint.r;colors[i*3+1]=tint.g;colors[i*3+2]=tint.b;
     alphas[i]=r.alpha*(r.mode===2?1:1-smooth((u-.74)/.26));uvs[i*2]=c;uvs[i*2+1]=u;seeds[i]=r.seed*.173;modes[i]=r.mode;
@@ -198,18 +198,18 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
     for(let i=0;i<N;i++){
       const u=i/(N-1),p=i*3;
       if(r.mode===1){
-        const angle=r.phase+u*TAU*.76,radius=r.length*(.37+.63*u),wave=Math.sin(u*17+r.seed+r.phase*2)*r.width*.23;
+        const angle=r.phase+u*1.16,radius=r.length*(.43+.54*u),wave=Math.sin(u*17+r.seed+r.phase*2)*r.width*.23;
         points[p]=r.x+(right.x*Math.cos(angle)+front.x*Math.sin(angle))*(radius+wave);
         points[p+1]=r.y+.012+Math.sin(u*12+r.phase)*.014;
         points[p+2]=r.z+(right.z*Math.cos(angle)+front.z*Math.sin(angle))*(radius+wave);
         widths[i]=r.width*(.18+.82*Math.sin(u*Math.PI)**.55);
       }else{
-        const wiggle=(Math.sin(u*6.1-r.phase*7+r.seed)*u*u*.77+Math.sin(u*11-r.phase*9+r.seed*2)*u*.17)*r.width;
-        const depth=Math.sin(u*5-r.phase*5+r.seed)*u*u*r.width*.18;
+        const tipCurl=smooth((u-.5)/.5),wiggle=(Math.sin(u*5.4-r.phase*6+r.seed)*tipCurl*.37+Math.sin(r.phase*3+r.seed)*u*.045)*r.width;
+        const depth=Math.sin(u*5-r.phase*5+r.seed)*tipCurl*r.width*.12;
         points[p]=r.x+ax*r.length*u+right.x*wiggle+front.x*depth;
         points[p+1]=r.y+ay*r.length*u+Math.sin(u*Math.PI)*r.width*.12;
         points[p+2]=r.z+az*r.length*u+right.z*wiggle+front.z*depth;
-        const shape=r.mode===3?Math.sin(Math.PI*u)**.54*(1-u*.55):(.22+.78*Math.sin(Math.PI*u)**.65)*(1-u*.83);
+        const shape=r.mode===3?Math.sin(Math.PI*u)**.48*(1-u*.42):(.74+.26*Math.sin(Math.PI*u))*(1-u)**.45;
         widths[i]=r.width*(r.mode===2?.6:Math.max(.008,shape));
       }
     }
@@ -426,10 +426,10 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     const scale=size/.29,dx=-direction.x,dy=-direction.y+.13,dz=-direction.z,phase=visualNow+seed*.13;
     // The pointed front is registered to the actual projectile; every flame
     // behind it is decoration, not a second projectile or collision body.
-    flames.queue(at.x,at.y,at.z,dx,dy,dz,1.8*scale,.85*scale,seed,phase,alpha,3);
-    for(let j=0;j<3;j++){
-      const back=(.2+j*.2)*scale,side=(j-1)*.16*scale;
-      flames.queue(at.x+dx*back+right.x*side,at.y+.06,at.z+dz*back+right.z*side,dx*.34,.82,dz*.34,(.7+j*.19)*scale,(.42-j*.035)*scale,seed+j*2.7,phase+j*.31,alpha*.93);
+    flames.queue(at.x,at.y,at.z,dx,dy,dz,1.8*scale,1.08*scale,seed,phase,alpha,3);
+    for(let j=0;j<2;j++){
+      const back=(.2+j*.23)*scale,side=(j-.5)*.26*scale;
+      flames.queue(at.x+dx*back+right.x*side,at.y+.06,at.z+dz*back+right.z*side,dx*.34,.82,dz*.34,(.82+j*.22)*scale,(.58-j*.065)*scale,seed+j*2.7,phase+j*.31,alpha*.93);
     }
     for(let j=0;j<3;j++){
       const u=(phase*(.8+j*.17)+j*.37)%1,back=(.35+u*1.6)*scale;
@@ -658,15 +658,16 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       const before=flames.snapshot().requests;
       // This is the one real, instantaneous fireBurst event. The torn spiral
       // and rising tongues last .85s as decoration, never a persistent hazard.
-      for(let j=0;j<5;j++){
+      for(let j=0;j<3;j++){
         world(e.x,e.y,.04,aWorld);
-        flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*(.66+j*.085),r*(.24+(j%2)*.05),seed+j*3.1,seed*.13+j*1.25+age*(j%2?1.8:-1.7),fade*.94,1);
+        flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*(.92+(j%2)*.08),r*(.33+(j%2)*.045),seed+j*3.1,seed*.13+j*TAU/3+age*.65,fade*.97,1);
       }
-      for(let j=0;j<7;j++){
-        const angle=j*TAU/7+seed*.37,rr=r*(.15+(j%3)*.19)*grow;
+      world(e.x,e.y,.055,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*1.98*grow*(1-age*.27),r*1.5,seed+17,age,fade*.99);
+      for(let j=0;j<4;j++){
+        const angle=j*TAU/4+seed*.37,rr=r*(.17+(j%2)*.18)*grow;
         world(e.x+Math.cos(angle)*rr,e.y+Math.sin(angle)*rr,.055,aWorld);
-        const length=r*(1.35+(j%3)*.32)*grow*(1-age*.35);
-        flames.queue(aWorld.x,aWorld.y,aWorld.z,(right.x*Math.cos(angle)+front.x*Math.sin(angle))*.24,1,(right.z*Math.cos(angle)+front.z*Math.sin(angle))*.24,length,r*(.53+(j%2)*.11),seed+j*1.9,age+j*.17,fade*.97);
+        const length=r*(1.16+(j%3)*.23)*grow*(1-age*.35);
+        flames.queue(aWorld.x,aWorld.y,aWorld.z,(right.x*Math.cos(angle)+front.x*Math.sin(angle))*.24,1,(right.z*Math.cos(angle)+front.z*Math.sin(angle))*.24,length,r*(.87+(j%2)*.14),seed+j*1.9,age+j*.17,fade*.97);
       }
       for(let j=0;j<12;j++){
         const u=clamp((age-.025*(j%3))/.75),angle=j*2.399+seed*.21,rr=(.12+u*(.8+(j%3)*.3))*r;
@@ -840,13 +841,14 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         if(!burning){ribbon(a.x,a.y,.12,r*.82,height*.97,'#83ffe0',fade*.9,rot+2.1);ribbon(a.x,a.y,.06,r*.68,height*.94,'#ddfff1',fade*.72,rot+4.2);}
         floor(shadows,a.x,a.y,.012,r*.8,r*.54,'#245f56',fade*.16);
         if(carrier==='fire'||mods.fire){
-          for(let j=0;j<8;j++){
-            const angle=rot+j*TAU/8,rr=r*(.32+(j%3)*.2),h=.08+(j%3)*.4;
+          world(a.x,a.y,.06,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,worldHeight*.9,r*1.65,(a.id||0)+29,a.age||0,fade*.99);
+          for(let j=0;j<4;j++){
+            const angle=rot+j*TAU/4,rr=r*(.2+(j%2)*.2),h=.08+(j%2)*.2;
             world(a.x+Math.cos(angle)*rr,a.y+Math.sin(angle)*rr,h,aWorld);
             const dx=-Math.sin(angle)*right.x+Math.cos(angle)*front.x,dz=-Math.sin(angle)*right.z+Math.cos(angle)*front.z;
-            flames.queue(aWorld.x,aWorld.y,aWorld.z,dx*.3,1,dz*.3,worldHeight*(.65+(j%2)*.18),r*(.56+(j%2)*.14),(a.id||0)+j*3.7,a.age||0,fade*.95);
+            flames.queue(aWorld.x,aWorld.y,aWorld.z,dx*.18,1,dz*.18,worldHeight*(.5+(j%3)*.105),r*(.9+(j%2)*.17),(a.id||0)+j*3.7,a.age||0,fade*.95);
           }
-          world(a.x,a.y,.05,aWorld);for(let j=0;j<3;j++)flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*.98,r*.23,(a.id||0)+j,rot+j*2.1,fade*.9,1);
+          world(a.x,a.y,.05,aWorld);for(let j=0;j<3;j++)flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*.98,r*.34,(a.id||0)+j,rot+j*2.1,fade*.9,1);
           for(let j=0;j<5;j++){const u=((a.age||0)*.7+j*.21)%1,angle=rot+j*2.399;world(a.x+Math.cos(angle)*r*(.35+u*.7),a.y+Math.sin(angle)*r*(.35+u*.7),.4+u*worldHeight,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,.13,.045,j,rot,fade*(1-u),2);}
 
         }
