@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>花园试炼 · 试玩记录 W.06</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 820px; padding: 32px 20px 52px; background: #f7f4e9; color: #293e35; font: 16px/1.65 system-ui,"PingFang SC",sans-serif; }
+    h1, h2 { font-family: "Songti SC",serif; line-height: 1.25; }
+    h1 { margin: 0; } h2 { margin: 28px 0 10px; }
+    a { color: #255846; text-underline-offset: .2em; }
+    nav { display:flex; flex-wrap:wrap; gap:12px 20px; margin: 12px 0; }
+    video { display: block; border-radius: 12px; width: min(100%, 350px); aspect-ratio: 390/844; background:#222; }
+    .shots { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+    figure { margin: 0; } img { display:block; width:100%; border-radius:6px; }
+    figcaption { padding-top:4px; font-size:.85em; }
+    @media(max-width:540px) { .shots { grid-template-columns: repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+  <h1>花园试炼 · W.06</h1>
+  <nav><a href="../../garden-trial.html?v=w06">进入试炼</a><a href="../../spell-garden.html?v=w057&amp;spell=firewindmirror">全法术试验场</a></nav>
+  <h2>冰剑起手，镜像复咒</h2>
+  <p>这次试玩在第 17.53 秒迎来第一次升级。玩家选镜像，把它接在冰剑后，施放并击中目标。收杖时共击败 15 只怪物，刷新后可选余烬杖重新开始。</p>
+  <video controls playsinline preload="none" poster="03-play.png" src="garden-trial-native.mp4"></video>
+  <p>31 秒连续原速静音录屏。云端 Chromium 156，390 × 844，SwiftShader 软件 WebGL2。开局 5.40 秒采样内平均每秒提交 27.04 帧，P95 帧间隔 66.7 毫秒。本次没有实体 iPhone 或微信真机数据。</p>
+  <div class="shots">
+    <figure><a href="01-entry.png"><img loading="lazy" src="01-entry.png" alt="起手法杖与首个研究目标"></a><figcaption>选杖入园</figcaption></figure>
+    <figure><a href="02-upgrade.png"><img loading="lazy" src="02-upgrade.png" alt="第一次升级的三个选项"></a><figcaption>升级三选一</figcaption></figure>
+    <figure><a href="03-play.png"><img loading="lazy" src="03-play.png" alt="装配双法术后的原镜头战斗画面"></a><figcaption>实放双法术</figcaption></figure>
+    <figure><a href="04-result.png"><img loading="lazy" src="04-result.png" alt="本次探索结算与研究进度"></a><figcaption>收杖与研究</figcaption></figure>
+  </div>
+  <h2>整局数值验证</h2>
+  <p>在独立的战斗模拟里，守卫在 4 分 15 秒出现。四组走位打法在 4 分 22 秒至 4 分 46 秒内获胜，原地冰剑在约 3 分钟时落败。单冰剑精修后，两柄剑能集中瞄准守卫；分身命中、雷链与爆燃共用同一处伤害结算。</p>
+  <nav><a href="touch-test.json">触控与资源记录</a><a href="full-runs.json">五局模拟</a><a href="echo-fixtures.json">镜像伤害</a><a href="https://github.com/d7gkdrs4pk-gif/wanxiang-cloud-tour/blob/main/wizard-lab/DEVELOPMENT_PLAN.md">整体开发规划</a></nav>
+</body>
+</html>

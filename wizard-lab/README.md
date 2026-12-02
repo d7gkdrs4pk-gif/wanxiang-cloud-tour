@@ -1,3 +1,11 @@
+# W.06 · 花园试炼
+
+[打开成长试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w06) · [整体规划与阶段验收](DEVELOPMENT_PLAN.md) · [触控实录和测试数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w06/)
+
+选择霜尖杖入场，拖动摇杆走位。击杀积累经验，升级后亲自决定学哪一种法术或精修哪一系。在「魔法组合」里接入学会的符文、调换顺序，再装回法杖。守卫在 4 分 15 秒出现，也可以在暂停菜单中主动收杖结算。累计击杀 12 只解锁余烬杖。法杖起手和手记保存在这台设备的当前浏览器里，局内等级随新一局重新开始。
+
+W.06 与全法术试验场共用花园、角色、触控、原有法术模拟和特效。成长规则在 `atelier/trial-battle.js`，本机研究在 `atelier/trial-journal.js`。在仓库根目录运行 `node wizard-lab/tests/garden-trial.mjs`，可以复核学习、实际施放、结算与独立试验场的回归用例。
+
 # W.05.7｜镜像改为分身复咒
 
 新版试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firemirror

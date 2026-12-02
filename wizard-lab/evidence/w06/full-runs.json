@@ -1,0 +1,1699 @@
+{
+  "runtime": "Node v24.22.3",
+  "kind": "headless simulation, standard API+public stats, no GPU/browser",
+  "trialSha256": "81913397cd41195ca240e504231eb00401cc74c58c71b0c6454c4be68d05ac51",
+  "results": [
+    {
+      "seed": 19951,
+      "build": "single",
+      "steering": "circle",
+      "firstAt": 18.55,
+      "secondAt": null,
+      "thirdAt": null,
+      "final": {
+        "phase": "won",
+        "time": 285.95,
+        "hp": 100,
+        "level": 10,
+        "earned": 328,
+        "kills": 215,
+        "chain": "ice",
+        "casts": 328,
+        "hits": 606,
+        "damage": 1343.38,
+        "echoHits": 0,
+        "echoDamage": 0,
+        "bossSpawn": 255,
+        "bossDamage": 100,
+        "bossKill": true,
+        "peakMobs": 23
+      },
+      "maxBind": 1,
+      "choices": [
+        {
+          "time": 18.55,
+          "level": 2,
+          "choices": [
+            [
+              "learn",
+              "fire",
+              "2:learn:fire"
+            ],
+            [
+              "train",
+              "ice",
+              "2:train:ice"
+            ],
+            [
+              "utility",
+              null,
+              "2:utility:stride"
+            ]
+          ],
+          "selected": "2:train:ice",
+          "chain": [
+            "ice"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 38.78,
+          "level": 3,
+          "choices": [
+            [
+              "learn",
+              "fire",
+              "3:learn:fire"
+            ],
+            [
+              "train",
+              "ice",
+              "3:train:ice"
+            ],
+            [
+              "utility",
+              null,
+              "3:utility:vitality"
+            ]
+          ],
+          "selected": "3:train:ice",
+          "chain": [
+            "ice"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 59.72,
+          "level": 4,
+          "choices": [
+            [
+              "learn",
+              "fire",
+              "4:learn:fire"
+            ],
+            [
+              "utility",
+              null,
+              "4:utility:vitality"
+            ],
+            [
+              "learn",
+              "lightning",
+              "4:learn:lightning"
+            ]
+          ],
+          "selected": "4:utility:vitality",
+          "chain": [
+            "ice"
+          ],
+          "hp": 88
+        },
+        {
+          "time": 88.97,
+          "level": 5,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "5:learn:wind"
+            ],
+            [
+              "utility",
+              null,
+              "5:utility:tempo"
+            ],
+            [
+              "learn",
+              "mirror",
+              "5:learn:mirror"
+            ]
+          ],
+          "selected": "5:utility:tempo",
+          "chain": [
+            "ice"
+          ],
+          "hp": 88
+        },
+        {
+          "time": 114.8,
+          "level": 6,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "6:learn:lightning"
+            ],
+            [
+              "utility",
+              null,
+              "6:utility:vitality"
+            ],
+            [
+              "learn",
+              "fire",
+              "6:learn:fire"
+            ]
+          ],
+          "selected": "6:utility:vitality",
+          "chain": [
+            "ice"
+          ],
+          "hp": 96
+        },
+        {
+          "time": 147.85,
+          "level": 7,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "7:learn:wind"
+            ],
+            [
+              "utility",
+              null,
+              "7:utility:tempo"
+            ],
+            [
+              "learn",
+              "fire",
+              "7:learn:fire"
+            ]
+          ],
+          "selected": "7:utility:tempo",
+          "chain": [
+            "ice"
+          ],
+          "hp": 96
+        },
+        {
+          "time": 184.43,
+          "level": 8,
+          "choices": [
+            [
+              "learn",
+              "mirror",
+              "8:learn:mirror"
+            ],
+            [
+              "utility",
+              null,
+              "8:utility:stride"
+            ],
+            [
+              "learn",
+              "lightning",
+              "8:learn:lightning"
+            ]
+          ],
+          "selected": "8:utility:stride",
+          "chain": [
+            "ice"
+          ],
+          "hp": 96
+        },
+        {
+          "time": 228.95,
+          "level": 9,
+          "choices": [
+            [
+              "learn",
+              "mirror",
+              "9:learn:mirror"
+            ],
+            [
+              "utility",
+              null,
+              "9:utility:vitality"
+            ],
+            [
+              "learn",
+              "wind",
+              "9:learn:wind"
+            ]
+          ],
+          "selected": "9:utility:vitality",
+          "chain": [
+            "ice"
+          ],
+          "hp": 104
+        },
+        {
+          "time": 272.88,
+          "level": 10,
+          "choices": [
+            [
+              "learn",
+              "fire",
+              "10:learn:fire"
+            ],
+            [
+              "utility",
+              null,
+              "10:utility:tempo"
+            ],
+            [
+              "learn",
+              "mirror",
+              "10:learn:mirror"
+            ]
+          ],
+          "selected": "10:utility:tempo",
+          "chain": [
+            "ice"
+          ],
+          "hp": 100
+        }
+      ],
+      "atMinutes": [
+        {
+          "phase": "upgrade",
+          "time": 59.72,
+          "hp": 80,
+          "level": 4,
+          "earned": 69,
+          "kills": 44,
+          "chain": "ice",
+          "casts": 57,
+          "hits": 108,
+          "damage": 201,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 5
+        },
+        {
+          "phase": "play",
+          "time": 119.4,
+          "hp": 96,
+          "level": 6,
+          "earned": 140,
+          "kills": 94,
+          "chain": "ice",
+          "casts": 118,
+          "hits": 224,
+          "damage": 462,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 5
+        },
+        {
+          "phase": "play",
+          "time": 179.25,
+          "hp": 96,
+          "level": 7,
+          "earned": 210,
+          "kills": 140,
+          "chain": "ice",
+          "casts": 191,
+          "hits": 355,
+          "damage": 762.28,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 15
+        },
+        {
+          "phase": "play",
+          "time": 239.15,
+          "hp": 104,
+          "level": 9,
+          "earned": 273,
+          "kills": 181,
+          "chain": "ice",
+          "casts": 268,
+          "hits": 493,
+          "damage": 1075.94,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 23
+        }
+      ],
+      "echoSourceDamage": {},
+      "maxAreaExplosions": 0
+    },
+    {
+      "seed": 19951,
+      "build": "firewind",
+      "steering": "circle",
+      "firstAt": 18.55,
+      "secondAt": 85.7,
+      "thirdAt": 150.28,
+      "final": {
+        "phase": "won",
+        "time": 261.65,
+        "hp": 80,
+        "level": 11,
+        "earned": 383,
+        "kills": 245,
+        "chain": "fire+wind+mirror",
+        "casts": 209,
+        "hits": 583,
+        "damage": 1557.39,
+        "echoHits": 298,
+        "echoDamage": 341.64,
+        "bossSpawn": 255,
+        "bossDamage": 100,
+        "bossKill": true,
+        "peakMobs": 13
+      },
+      "maxBind": 3,
+      "choices": [
+        {
+          "time": 18.55,
+          "level": 2,
+          "choices": [
+            [
+              "learn",
+              "fire",
+              "2:learn:fire"
+            ],
+            [
+              "train",
+              "ice",
+              "2:train:ice"
+            ],
+            [
+              "utility",
+              null,
+              "2:utility:stride"
+            ]
+          ],
+          "selected": "2:learn:fire",
+          "chain": [
+            "fire"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 47.63,
+          "level": 3,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "3:learn:lightning"
+            ],
+            [
+              "train",
+              "fire",
+              "3:train:fire"
+            ],
+            [
+              "utility",
+              null,
+              "3:utility:vitality"
+            ]
+          ],
+          "selected": "3:train:fire",
+          "chain": [
+            "fire"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 64.18,
+          "level": 4,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "4:learn:lightning"
+            ],
+            [
+              "train",
+              "fire",
+              "4:train:fire"
+            ],
+            [
+              "utility",
+              null,
+              "4:utility:vitality"
+            ]
+          ],
+          "selected": "4:train:fire",
+          "chain": [
+            "fire"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 85.7,
+          "level": 5,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "5:learn:wind"
+            ],
+            [
+              "train",
+              "ice",
+              "5:train:ice"
+            ],
+            [
+              "utility",
+              null,
+              "5:utility:tempo"
+            ]
+          ],
+          "selected": "5:learn:wind",
+          "chain": [
+            "fire",
+            "wind"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 123.35,
+          "level": 6,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "6:learn:lightning"
+            ],
+            [
+              "train",
+              "wind",
+              "6:train:wind"
+            ],
+            [
+              "utility",
+              null,
+              "6:utility:vitality"
+            ]
+          ],
+          "selected": "6:train:wind",
+          "chain": [
+            "fire",
+            "wind"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 150.28,
+          "level": 7,
+          "choices": [
+            [
+              "learn",
+              "mirror",
+              "7:learn:mirror"
+            ],
+            [
+              "train",
+              "wind",
+              "7:train:wind"
+            ],
+            [
+              "utility",
+              null,
+              "7:utility:vitality"
+            ]
+          ],
+          "selected": "7:learn:mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 175.48,
+          "level": 8,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "8:learn:lightning"
+            ],
+            [
+              "train",
+              "wind",
+              "8:train:wind"
+            ],
+            [
+              "utility",
+              null,
+              "8:utility:stride"
+            ]
+          ],
+          "selected": "8:train:wind",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 199.98,
+          "level": 9,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "9:learn:lightning"
+            ],
+            [
+              "train",
+              "mirror",
+              "9:train:mirror"
+            ],
+            [
+              "utility",
+              null,
+              "9:utility:tempo"
+            ]
+          ],
+          "selected": "9:train:mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 229.1,
+          "level": 10,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "10:learn:lightning"
+            ],
+            [
+              "train",
+              "mirror",
+              "10:train:mirror"
+            ],
+            [
+              "utility",
+              null,
+              "10:utility:tempo"
+            ]
+          ],
+          "selected": "10:train:mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 248.23,
+          "level": 11,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "11:learn:lightning"
+            ],
+            [
+              "train",
+              "ice",
+              "11:train:ice"
+            ],
+            [
+              "utility",
+              null,
+              "11:utility:stride"
+            ]
+          ],
+          "selected": "11:utility:stride",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "hp": 80
+        }
+      ],
+      "atMinutes": [
+        {
+          "phase": "play",
+          "time": 59.83,
+          "hp": 80,
+          "level": 3,
+          "earned": 62,
+          "kills": 40,
+          "chain": "fire",
+          "casts": 64,
+          "hits": 83,
+          "damage": 184.31,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 9
+        },
+        {
+          "phase": "play",
+          "time": 119.7,
+          "hp": 80,
+          "level": 5,
+          "earned": 131,
+          "kills": 84,
+          "chain": "fire+wind",
+          "casts": 114,
+          "hits": 145,
+          "damage": 426.18,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 12
+        },
+        {
+          "phase": "play",
+          "time": 179.48,
+          "hp": 80,
+          "level": 8,
+          "earned": 224,
+          "kills": 146,
+          "chain": "fire+wind+mirror",
+          "casts": 156,
+          "hits": 277,
+          "damage": 785.34,
+          "echoHits": 61,
+          "echoDamage": 52.46,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 13
+        },
+        {
+          "phase": "play",
+          "time": 239.3,
+          "hp": 80,
+          "level": 10,
+          "earned": 334,
+          "kills": 219,
+          "chain": "fire+wind+mirror",
+          "casts": 195,
+          "hits": 482,
+          "damage": 1273.99,
+          "echoHits": 227,
+          "echoDamage": 238.53,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 13
+        }
+      ],
+      "echoSourceDamage": {
+        "tornado": 216.6938720000003,
+        "fire-burst": 124.92635519999996
+      },
+      "maxAreaExplosions": 2
+    },
+    {
+      "seed": 19951,
+      "build": "iceecho",
+      "steering": "circle",
+      "firstAt": 18.55,
+      "secondAt": 149.82,
+      "thirdAt": 188.18,
+      "final": {
+        "phase": "won",
+        "time": 277.87,
+        "hp": 88,
+        "level": 10,
+        "earned": 349,
+        "kills": 232,
+        "chain": "ice+mirror+mirror",
+        "casts": 246,
+        "hits": 761,
+        "damage": 1465.48,
+        "echoHits": 291,
+        "echoDamage": 413.44,
+        "bossSpawn": 255,
+        "bossDamage": 100,
+        "bossKill": true,
+        "peakMobs": 23
+      },
+      "maxBind": 3,
+      "choices": [
+        {
+          "time": 18.55,
+          "level": 2,
+          "choices": [
+            [
+              "learn",
+              "fire",
+              "2:learn:fire"
+            ],
+            [
+              "train",
+              "ice",
+              "2:train:ice"
+            ],
+            [
+              "utility",
+              null,
+              "2:utility:stride"
+            ]
+          ],
+          "selected": "2:train:ice",
+          "chain": [
+            "ice"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 38.78,
+          "level": 3,
+          "choices": [
+            [
+              "learn",
+              "fire",
+              "3:learn:fire"
+            ],
+            [
+              "train",
+              "ice",
+              "3:train:ice"
+            ],
+            [
+              "utility",
+              null,
+              "3:utility:vitality"
+            ]
+          ],
+          "selected": "3:train:ice",
+          "chain": [
+            "ice"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 59.72,
+          "level": 4,
+          "choices": [
+            [
+              "learn",
+              "fire",
+              "4:learn:fire"
+            ],
+            [
+              "utility",
+              null,
+              "4:utility:vitality"
+            ],
+            [
+              "learn",
+              "lightning",
+              "4:learn:lightning"
+            ]
+          ],
+          "selected": "4:learn:fire",
+          "chain": [
+            "ice"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 88.97,
+          "level": 5,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "5:learn:wind"
+            ],
+            [
+              "train",
+              "fire",
+              "5:train:fire"
+            ],
+            [
+              "utility",
+              null,
+              "5:utility:tempo"
+            ]
+          ],
+          "selected": "5:learn:wind",
+          "chain": [
+            "ice"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 115.83,
+          "level": 6,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "6:learn:lightning"
+            ],
+            [
+              "train",
+              "fire",
+              "6:train:fire"
+            ],
+            [
+              "utility",
+              null,
+              "6:utility:vitality"
+            ]
+          ],
+          "selected": "6:utility:vitality",
+          "chain": [
+            "ice"
+          ],
+          "hp": 88
+        },
+        {
+          "time": 149.82,
+          "level": 7,
+          "choices": [
+            [
+              "learn",
+              "mirror",
+              "7:learn:mirror"
+            ],
+            [
+              "train",
+              "wind",
+              "7:train:wind"
+            ],
+            [
+              "utility",
+              null,
+              "7:utility:vitality"
+            ]
+          ],
+          "selected": "7:learn:mirror",
+          "chain": [
+            "ice",
+            "mirror"
+          ],
+          "hp": 88
+        },
+        {
+          "time": 188.18,
+          "level": 8,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "8:learn:lightning"
+            ],
+            [
+              "train",
+              "mirror",
+              "8:train:mirror"
+            ],
+            [
+              "utility",
+              null,
+              "8:utility:stride"
+            ]
+          ],
+          "selected": "8:train:mirror",
+          "chain": [
+            "ice",
+            "mirror",
+            "mirror"
+          ],
+          "hp": 88
+        },
+        {
+          "time": 219.95,
+          "level": 9,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "9:learn:lightning"
+            ],
+            [
+              "train",
+              "mirror",
+              "9:train:mirror"
+            ],
+            [
+              "utility",
+              null,
+              "9:utility:tempo"
+            ]
+          ],
+          "selected": "9:train:mirror",
+          "chain": [
+            "ice",
+            "mirror",
+            "mirror"
+          ],
+          "hp": 88
+        },
+        {
+          "time": 254.13,
+          "level": 10,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "10:learn:lightning"
+            ],
+            [
+              "train",
+              "wind",
+              "10:train:wind"
+            ],
+            [
+              "utility",
+              null,
+              "10:utility:tempo"
+            ]
+          ],
+          "selected": "10:utility:tempo",
+          "chain": [
+            "ice",
+            "mirror",
+            "mirror"
+          ],
+          "hp": 88
+        }
+      ],
+      "atMinutes": [
+        {
+          "phase": "upgrade",
+          "time": 59.72,
+          "hp": 80,
+          "level": 4,
+          "earned": 69,
+          "kills": 44,
+          "chain": "ice",
+          "casts": 57,
+          "hits": 108,
+          "damage": 201,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 5
+        },
+        {
+          "phase": "play",
+          "time": 119.43,
+          "hp": 88,
+          "level": 6,
+          "earned": 139,
+          "kills": 93,
+          "chain": "ice",
+          "casts": 117,
+          "hits": 223,
+          "damage": 459.84,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 5
+        },
+        {
+          "phase": "play",
+          "time": 179.42,
+          "hp": 88,
+          "level": 7,
+          "earned": 208,
+          "kills": 140,
+          "chain": "ice+mirror",
+          "casts": 176,
+          "hits": 378,
+          "damage": 766.55,
+          "echoHits": 45,
+          "echoDamage": 46.98,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 15
+        },
+        {
+          "phase": "play",
+          "time": 239.35,
+          "hp": 88,
+          "level": 9,
+          "earned": 285,
+          "kills": 195,
+          "chain": "ice+mirror+mirror",
+          "casts": 219,
+          "hits": 603,
+          "damage": 1169.07,
+          "echoHits": 185,
+          "echoDamage": 241.98,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 23
+        }
+      ],
+      "echoSourceDamage": {
+        "sword": 413.43307999999905
+      },
+      "maxAreaExplosions": 0
+    },
+    {
+      "seed": 73321,
+      "build": "storm",
+      "steering": "circle",
+      "firstAt": 27.02,
+      "secondAt": 59.7,
+      "thirdAt": 115.43,
+      "final": {
+        "phase": "won",
+        "time": 266.88,
+        "hp": 76,
+        "level": 10,
+        "earned": 364,
+        "kills": 237,
+        "chain": "lightning+fire+mirror",
+        "casts": 193,
+        "hits": 54,
+        "damage": 1509.81,
+        "echoHits": 375,
+        "echoDamage": 521.28,
+        "bossSpawn": 255,
+        "bossDamage": 100,
+        "bossKill": true,
+        "peakMobs": 18
+      },
+      "maxBind": 3,
+      "choices": [
+        {
+          "time": 27.02,
+          "level": 2,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "2:learn:lightning"
+            ],
+            [
+              "train",
+              "ice",
+              "2:train:ice"
+            ],
+            [
+              "utility",
+              null,
+              "2:utility:vitality"
+            ]
+          ],
+          "selected": "2:learn:lightning",
+          "chain": [
+            "lightning"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 59.7,
+          "level": 3,
+          "choices": [
+            [
+              "learn",
+              "mirror",
+              "3:learn:mirror"
+            ],
+            [
+              "train",
+              "lightning",
+              "3:train:lightning"
+            ],
+            [
+              "utility",
+              null,
+              "3:utility:vitality"
+            ]
+          ],
+          "selected": "3:learn:mirror",
+          "chain": [
+            "lightning",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 90.83,
+          "level": 4,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "4:learn:wind"
+            ],
+            [
+              "train",
+              "lightning",
+              "4:train:lightning"
+            ],
+            [
+              "utility",
+              null,
+              "4:utility:tempo"
+            ]
+          ],
+          "selected": "4:train:lightning",
+          "chain": [
+            "lightning",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 115.43,
+          "level": 5,
+          "choices": [
+            [
+              "learn",
+              "fire",
+              "5:learn:fire"
+            ],
+            [
+              "train",
+              "lightning",
+              "5:train:lightning"
+            ],
+            [
+              "utility",
+              null,
+              "5:utility:vitality"
+            ]
+          ],
+          "selected": "5:learn:fire",
+          "chain": [
+            "lightning",
+            "fire",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 135.3,
+          "level": 6,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "6:learn:wind"
+            ],
+            [
+              "train",
+              "fire",
+              "6:train:fire"
+            ],
+            [
+              "utility",
+              null,
+              "6:utility:vitality"
+            ]
+          ],
+          "selected": "6:train:fire",
+          "chain": [
+            "lightning",
+            "fire",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 168.47,
+          "level": 7,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "7:learn:wind"
+            ],
+            [
+              "train",
+              "mirror",
+              "7:train:mirror"
+            ],
+            [
+              "utility",
+              null,
+              "7:utility:vitality"
+            ]
+          ],
+          "selected": "7:train:mirror",
+          "chain": [
+            "lightning",
+            "fire",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 190.48,
+          "level": 8,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "8:learn:wind"
+            ],
+            [
+              "train",
+              "lightning",
+              "8:train:lightning"
+            ],
+            [
+              "utility",
+              null,
+              "8:utility:vitality"
+            ]
+          ],
+          "selected": "8:train:lightning",
+          "chain": [
+            "lightning",
+            "fire",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 212.15,
+          "level": 9,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "9:learn:wind"
+            ],
+            [
+              "train",
+              "mirror",
+              "9:train:mirror"
+            ],
+            [
+              "utility",
+              null,
+              "9:utility:vitality"
+            ]
+          ],
+          "selected": "9:train:mirror",
+          "chain": [
+            "lightning",
+            "fire",
+            "mirror"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 241.8,
+          "level": 10,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "10:learn:wind"
+            ],
+            [
+              "train",
+              "fire",
+              "10:train:fire"
+            ],
+            [
+              "utility",
+              null,
+              "10:utility:vitality"
+            ]
+          ],
+          "selected": "10:train:fire",
+          "chain": [
+            "lightning",
+            "fire",
+            "mirror"
+          ],
+          "hp": 76
+        }
+      ],
+      "atMinutes": [
+        {
+          "phase": "upgrade",
+          "time": 59.7,
+          "hp": 80,
+          "level": 3,
+          "earned": 42,
+          "kills": 33,
+          "chain": "lightning",
+          "casts": 61,
+          "hits": 54,
+          "damage": 154.8,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 10
+        },
+        {
+          "phase": "play",
+          "time": 119.63,
+          "hp": 80,
+          "level": 5,
+          "earned": 110,
+          "kills": 79,
+          "chain": "lightning+fire+mirror",
+          "casts": 104,
+          "hits": 54,
+          "damage": 379.74,
+          "echoHits": 73,
+          "echoDamage": 72.27,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 15
+        },
+        {
+          "phase": "play",
+          "time": 179.47,
+          "hp": 80,
+          "level": 7,
+          "earned": 197,
+          "kills": 136,
+          "chain": "lightning+fire+mirror",
+          "casts": 140,
+          "hits": 54,
+          "damage": 723.93,
+          "echoHits": 169,
+          "echoDamage": 167.48,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 15
+        },
+        {
+          "phase": "play",
+          "time": 239.15,
+          "hp": 80,
+          "level": 9,
+          "earned": 306,
+          "kills": 206,
+          "chain": "lightning+fire+mirror",
+          "casts": 176,
+          "hits": 54,
+          "damage": 1179.45,
+          "echoHits": 303,
+          "echoDamage": 370.85,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 18
+        }
+      ],
+      "echoSourceDamage": {
+        "lightning": 272.70324,
+        "fire-burst": 248.57323360000015
+      },
+      "maxAreaExplosions": 0
+    },
+    {
+      "seed": 73321,
+      "build": "single",
+      "steering": "stationary",
+      "firstAt": 23.48,
+      "secondAt": null,
+      "thirdAt": null,
+      "final": {
+        "phase": "lost",
+        "time": 180.28,
+        "hp": 0,
+        "level": 8,
+        "earned": 219,
+        "kills": 143,
+        "chain": "ice",
+        "casts": 196,
+        "hits": 373,
+        "damage": 761.53,
+        "echoHits": 0,
+        "echoDamage": 0,
+        "bossSpawn": 0,
+        "bossDamage": 0,
+        "bossKill": false,
+        "peakMobs": 14
+      },
+      "maxBind": 1,
+      "choices": [
+        {
+          "time": 23.48,
+          "level": 2,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "2:learn:lightning"
+            ],
+            [
+              "train",
+              "ice",
+              "2:train:ice"
+            ],
+            [
+              "utility",
+              null,
+              "2:utility:vitality"
+            ]
+          ],
+          "selected": "2:train:ice",
+          "chain": [
+            "ice"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 44.15,
+          "level": 3,
+          "choices": [
+            [
+              "learn",
+              "mirror",
+              "3:learn:mirror"
+            ],
+            [
+              "train",
+              "ice",
+              "3:train:ice"
+            ],
+            [
+              "utility",
+              null,
+              "3:utility:vitality"
+            ]
+          ],
+          "selected": "3:train:ice",
+          "chain": [
+            "ice"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 68.55,
+          "level": 4,
+          "choices": [
+            [
+              "learn",
+              "mirror",
+              "4:learn:mirror"
+            ],
+            [
+              "utility",
+              null,
+              "4:utility:stride"
+            ],
+            [
+              "learn",
+              "wind",
+              "4:learn:wind"
+            ]
+          ],
+          "selected": "4:utility:stride",
+          "chain": [
+            "ice"
+          ],
+          "hp": 80
+        },
+        {
+          "time": 93.08,
+          "level": 5,
+          "choices": [
+            [
+              "learn",
+              "fire",
+              "5:learn:fire"
+            ],
+            [
+              "utility",
+              null,
+              "5:utility:vitality"
+            ],
+            [
+              "learn",
+              "lightning",
+              "5:learn:lightning"
+            ]
+          ],
+          "selected": "5:utility:vitality",
+          "chain": [
+            "ice"
+          ],
+          "hp": 88
+        },
+        {
+          "time": 121.47,
+          "level": 6,
+          "choices": [
+            [
+              "learn",
+              "wind",
+              "6:learn:wind"
+            ],
+            [
+              "utility",
+              null,
+              "6:utility:tempo"
+            ],
+            [
+              "learn",
+              "fire",
+              "6:learn:fire"
+            ]
+          ],
+          "selected": "6:utility:tempo",
+          "chain": [
+            "ice"
+          ],
+          "hp": 88
+        },
+        {
+          "time": 147.67,
+          "level": 7,
+          "choices": [
+            [
+              "learn",
+              "lightning",
+              "7:learn:lightning"
+            ],
+            [
+              "utility",
+              null,
+              "7:utility:stride"
+            ],
+            [
+              "learn",
+              "fire",
+              "7:learn:fire"
+            ]
+          ],
+          "selected": "7:utility:stride",
+          "chain": [
+            "ice"
+          ],
+          "hp": 76
+        },
+        {
+          "time": 176.97,
+          "level": 8,
+          "choices": [
+            [
+              "learn",
+              "mirror",
+              "8:learn:mirror"
+            ],
+            [
+              "utility",
+              null,
+              "8:utility:vitality"
+            ],
+            [
+              "learn",
+              "fire",
+              "8:learn:fire"
+            ]
+          ],
+          "selected": "8:utility:vitality",
+          "chain": [
+            "ice"
+          ],
+          "hp": 18
+        }
+      ],
+      "atMinutes": [
+        {
+          "phase": "play",
+          "time": 59.75,
+          "hp": 80,
+          "level": 3,
+          "earned": 59,
+          "kills": 43,
+          "chain": "ice",
+          "casts": 60,
+          "hits": 108,
+          "damage": 188,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 6
+        },
+        {
+          "phase": "play",
+          "time": 119.68,
+          "hp": 88,
+          "level": 5,
+          "earned": 131,
+          "kills": 88,
+          "chain": "ice",
+          "casts": 122,
+          "hits": 223,
+          "damage": 440.38,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 7
+        },
+        {
+          "phase": "play",
+          "time": 179.57,
+          "hp": 2,
+          "level": 8,
+          "earned": 218,
+          "kills": 142,
+          "chain": "ice",
+          "casts": 195,
+          "hits": 371,
+          "damage": 758.38,
+          "echoHits": 0,
+          "echoDamage": 0,
+          "bossSpawn": 0,
+          "bossDamage": 0,
+          "bossKill": false,
+          "peakMobs": 13
+        }
+      ],
+      "echoSourceDamage": {},
+      "maxAreaExplosions": 0
+    }
+  ]
+}

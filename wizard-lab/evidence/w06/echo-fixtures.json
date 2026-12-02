@@ -1,0 +1,212 @@
+{
+  "kind": "isolated CPU damage fixtures; rank grants and stationary 10000 HP targets; no substitute for legal runs or device test",
+  "trialSha256": "81913397cd41195ca240e504231eb00401cc74c58c71b0c6454c4be68d05ac51",
+  "rows": [
+    {
+      "chain": [
+        "ice",
+        "mirror"
+      ],
+      "mirrorRank": 1,
+      "sources": {
+        "sword": {
+          "primary": 1.8,
+          "ghost": 0.7200000000000001,
+          "ratio": 0.4
+        }
+      },
+      "casts": 7,
+      "echoCasts": 6,
+      "maxBurstsPerRankOneArea": 0
+    },
+    {
+      "chain": [
+        "fire",
+        "mirror"
+      ],
+      "mirrorRank": 1,
+      "sources": {
+        "fireball": {
+          "primary": 2.2,
+          "ghost": 0.8800000000000001,
+          "ratio": 0.4
+        },
+        "fire-burst": {
+          "primary": 1.794,
+          "ghost": 0.7176,
+          "ratio": 0.4
+        }
+      },
+      "casts": 6,
+      "echoCasts": 6,
+      "maxBurstsPerRankOneArea": 0
+    },
+    {
+      "chain": [
+        "lightning",
+        "fire",
+        "mirror"
+      ],
+      "mirrorRank": 1,
+      "sources": {
+        "lightning": {
+          "primary": 2.3,
+          "ghost": 0.9199999999999999,
+          "ratio": 0.4
+        },
+        "fire-burst": {
+          "primary": 1.8359999999999999,
+          "ghost": 0.7343999999999999,
+          "ratio": 0.4
+        }
+      },
+      "casts": 5,
+      "echoCasts": 5,
+      "maxBurstsPerRankOneArea": 0
+    },
+    {
+      "chain": [
+        "fire",
+        "wind",
+        "mirror"
+      ],
+      "mirrorRank": 1,
+      "sources": {
+        "tornado": {
+          "primary": 1.32,
+          "ghost": 0.528,
+          "ratio": 0.4
+        },
+        "fire-burst": {
+          "primary": 1.4244,
+          "ghost": 0.56976,
+          "ratio": 0.4
+        }
+      },
+      "casts": 5,
+      "echoCasts": 5,
+      "maxBurstsPerRankOneArea": 1
+    },
+    {
+      "chain": [
+        "ice",
+        "wind",
+        "mirror"
+      ],
+      "mirrorRank": 1,
+      "sources": {
+        "orbit": {
+          "primary": 1.08,
+          "ghost": 0.43200000000000005,
+          "ratio": 0.4
+        }
+      },
+      "casts": 5,
+      "echoCasts": 5,
+      "maxBurstsPerRankOneArea": 0
+    },
+    {
+      "chain": [
+        "ice",
+        "mirror"
+      ],
+      "mirrorRank": 3,
+      "sources": {
+        "sword": {
+          "primary": 1.8,
+          "ghost": 1.1520000000000001,
+          "ratio": 0.64
+        }
+      },
+      "casts": 7,
+      "echoCasts": 6,
+      "maxBurstsPerRankOneArea": 0
+    },
+    {
+      "chain": [
+        "fire",
+        "mirror"
+      ],
+      "mirrorRank": 3,
+      "sources": {
+        "fireball": {
+          "primary": 2.2,
+          "ghost": 1.4080000000000001,
+          "ratio": 0.64
+        },
+        "fire-burst": {
+          "primary": 1.794,
+          "ghost": 1.14816,
+          "ratio": 0.64
+        }
+      },
+      "casts": 6,
+      "echoCasts": 6,
+      "maxBurstsPerRankOneArea": 0
+    },
+    {
+      "chain": [
+        "lightning",
+        "fire",
+        "mirror"
+      ],
+      "mirrorRank": 3,
+      "sources": {
+        "lightning": {
+          "primary": 2.3,
+          "ghost": 1.472,
+          "ratio": 0.64
+        },
+        "fire-burst": {
+          "primary": 1.8359999999999999,
+          "ghost": 1.1750399999999999,
+          "ratio": 0.64
+        }
+      },
+      "casts": 5,
+      "echoCasts": 5,
+      "maxBurstsPerRankOneArea": 0
+    },
+    {
+      "chain": [
+        "fire",
+        "wind",
+        "mirror"
+      ],
+      "mirrorRank": 3,
+      "sources": {
+        "tornado": {
+          "primary": 1.32,
+          "ghost": 0.8448000000000001,
+          "ratio": 0.64
+        },
+        "fire-burst": {
+          "primary": 1.4244,
+          "ghost": 0.9116160000000001,
+          "ratio": 0.64
+        }
+      },
+      "casts": 5,
+      "echoCasts": 5,
+      "maxBurstsPerRankOneArea": 1
+    },
+    {
+      "chain": [
+        "ice",
+        "wind",
+        "mirror"
+      ],
+      "mirrorRank": 3,
+      "sources": {
+        "orbit": {
+          "primary": 1.08,
+          "ghost": 0.6912,
+          "ratio": 0.64
+        }
+      },
+      "casts": 5,
+      "echoCasts": 5,
+      "maxBurstsPerRankOneArea": 0
+    }
+  ]
+}

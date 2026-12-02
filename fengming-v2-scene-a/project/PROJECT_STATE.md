@@ -1,3 +1,11 @@
+# 凤鸣山门｜项目状态 V1.71
+
+**怪诞小法师 W.06 · 花园试炼，阶段一**（2026-12-02）。[阶段试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w06) · [W.05.7 全法术试验场](https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firewindmirror) · [31 秒触控实录与数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w06/) · [四阶段整体规划](../../wizard-lab/DEVELOPMENT_PLAN.md)。
+
+成长入口从一道冰剑开始。击杀得经验，升级可在学习、精修和本局能力中选择；学习后的法术由玩家自行排列。镜像初阶继承 40% 伤害，三阶继承 64%。每多连一个符文，基础施法间隔增加 0.30 秒。第 4 分 15 秒守卫现身。战胜、倒下、主动收杖分别结算；累计实际击杀 12 只解锁火球起手。手记保存在当前浏览器，按实际释放过的组合登记。
+
+规划提交 `1bd9d8b`，运行源 `fa68560`。390×844 云端 Chromium 触控走通升级、配置生效、命中、结算、刷新和换杖重开。Linux WebKit 26.5 已测进入战斗、暂停与结算。五局独立战斗模拟包含四种走位通关和一次站桩失利。本阶段未进行 iPhone 或微信真机测试。凤鸣山门正式入口沿用 H.29。
+
 # 凤鸣山门｜项目状态 V1.70
 
 怪诞小法师W.05.7（2026-12-02）：分身复咒试玩 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firemirror ，火风复咒 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firewindmirror ，双分身 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=doublemirror ，W.05.6固定对照 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w056.html?v=w056&spell=firewind 。原山门正式入口、森林、旧装备及旧对照保持。
