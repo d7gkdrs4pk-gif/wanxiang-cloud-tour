@@ -1,3 +1,15 @@
+# 凤鸣山门｜项目状态 V1.74
+
+**怪诞小法师 W.07 · 两章冒险**（2026-12-02）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w07) · [直接试玩第二关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w07&practice=2) · [手机实录与实测记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w07/)。
+
+新存档在万色温室从冰、风、火开始，花园守卫掉落雷电书页。点「带雷电进第二关」便能用雷纹杖进入琉璃回廊。回廊沿用温室地形，加入琉璃穹顶、铜线圈和分岔导线。两路小怪汇入通道，铜铃孢母召唤援兵，琉璃角兽先标出冲锋路线，再沿路线突进。6:30 出现的镜叶园主会在生命降至约三分之二、三分之一时长出能击中的分株。正式回廊首胜解锁镜像，可直接用「雷电＋镜像」重玩。
+
+温室的换序实验需要将冰、风交换主体并各施放一次。回廊的三连实验按同一道雷链实际扣血的不同敌人计数。达成的实验在结算后存入当前浏览器。独立第二关试玩不写入正式章节或手记。旧余烬杖和研究手记可沿用；旧试炼记录无法区分正式和专项试玩，W.07 从首次章节胜利起记录书页。W.06.2 [镜像升阶入口](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062&route=mirror)仍可打开。
+
+W.07 运行代码 `8af6d65`，`bcc7edd` 补充角兽冲锋致败时的结算文字。公网 390×844 Chromium 中，同一雷链在 6.73、6.82、6.90 秒击中三个不同目标。另一次公网原速纯雷试玩在 7:01.74 击败园主，共击杀 298。正式进度另行验证，从实际首关胜利的浏览器存档进入回廊，原速 7:00.99 通关，直接重玩出现一位雷电分身，刷新后两张书页和三连记录仍在。
+
+21 项自动测试通过。14 秒公网冲锋录像的活动窗口实测 SwiftShader 软件绘制提交 17.06 次/秒。Linux WebKit 26.5 已过正式和独立试玩的入场、实战与重开检查。未做 iPhone 或微信真机测试。
+
 # 凤鸣山门｜项目状态 V1.73
 
 **怪诞小法师 W.06.2 · 镜像升阶与法术成长**（2026-12-02）。[镜像二阶试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062&route=mirror) · [普通随机试炼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062) · [14 秒实录与验证记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w062/)。

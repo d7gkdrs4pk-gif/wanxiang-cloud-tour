@@ -1,3 +1,11 @@
+# W.07 · 万色温室与琉璃回廊
+
+[开始正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w07) · [直接试玩第二关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w07&practice=2) · [手机实录与验证记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w07/)
+
+第一关从冰、风、火选学，击败花园守卫后，点「带雷电进第二关」即可进入琉璃回廊。雷电从第一发就能使用，两股敌群靠近时可以用同一道电弧连中三只。铜铃孢母会召来援兵，琉璃角兽的冲锋有一秒地面和声音预警。回廊首胜取回镜像书页，点「带镜像重返回廊」可立即看见分身复放。
+
+正式章节的首胜和完成的实验保存在当前浏览器。选做实验不影响通关。旧版已解锁的余烬杖及研究手记可继续使用；旧试炼记录未区分专项试玩，章节首胜从这次冒险计算。独立第二关试玩随时可以重来，不写入正式书页或研究记录。W.06.2 的[镜像专项试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062&route=mirror)仍可单独打开。
+
 # W.06.2 · 镜像二阶与法术成长
 
 [镜像二阶试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062&route=mirror) · [普通随机试炼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062) · [手机整屏实录与测试记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w062/)

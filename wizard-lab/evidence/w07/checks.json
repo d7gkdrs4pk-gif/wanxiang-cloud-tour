@@ -1,0 +1,839 @@
+{
+  "game": "怪诞小法师 · 万色魔法园",
+  "version": "W.07",
+  "runtimeCommit": "8af6d65",
+  "dateUTC": "2026-12-02",
+  "physicalIPhoneTested": false,
+  "wechatDeviceTested": false,
+  "localOriginalSpeedCampaign": {
+    "build": "Local development snapshot preceding 8af6d65",
+    "scope": "Fresh browser context. Native touch joystick, actual selections and combat. Wall clock at normal speed. No data or clock injection.",
+    "browser": "Linux Chromium 156.0.8078.79",
+    "softwareRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "recordedRuntimeHashesDifferingFromRelease": {
+      "wizard-lab/atelier/trial-main.js": "3d8c2b493489f0854daae0e28a86934b4e0dd64b4bc679430bbd92419c22467b",
+      "wizard-lab/atelier/trial-feedback.js": "54f4d53874f838b225f462e60fdd1eb939681025a4c58ab4d86375818a5b9cf5",
+      "wizard-lab/atelier/chapter-battle.js": "608be1b18af00c7f51e28eacdb4c82cdd9e322fadfe21706004ce258a7665bf9",
+      "wizard-lab/atelier/chapter-art.js": "ced411ee99eea950f8779dd041f1a88696b91ed0bc866def6bbe451c35da7e56"
+    },
+    "initialCampaign": {
+      "unlockedChapter": 1,
+      "lightningUnlocked": false,
+      "mirrorUnlocked": false,
+      "completedChapters": [],
+      "completedExperiments": [],
+      "persistent": true
+    },
+    "chapter1Finish": {
+      "chapter": 1,
+      "seed": 4003106926,
+      "phase": "won",
+      "time": 285.307,
+      "level": 4,
+      "hp": 52,
+      "kills": 50,
+      "bossHPDealt": 100,
+      "chain": [
+        "fire",
+        "wind"
+      ]
+    },
+    "afterFirstWin": {
+      "unlockedChapter": 2,
+      "lightningUnlocked": true,
+      "mirrorUnlocked": false,
+      "completedChapters": [
+        1
+      ],
+      "completedExperiments": [],
+      "persistent": true
+    },
+    "directSecondChapterStart": {
+      "chapter": 2,
+      "seed": 86584616,
+      "phase": "play",
+      "time": 0.333,
+      "level": 1,
+      "hp": 80,
+      "kills": 0,
+      "bossHPDealt": 0,
+      "chain": [
+        "lightning"
+      ]
+    },
+    "chapter2Finish": {
+      "chapter": 2,
+      "seed": 86584616,
+      "phase": "lost",
+      "time": 288.841,
+      "level": 11,
+      "hp": 0,
+      "kills": 288,
+      "bossHPDealt": 0,
+      "chain": [
+        "fire",
+        "wind",
+        "lightning"
+      ]
+    },
+    "afterChapter2Loss": {
+      "unlockedChapter": 2,
+      "lightningUnlocked": true,
+      "mirrorUnlocked": false,
+      "completedChapters": [
+        1
+      ],
+      "completedExperiments": [
+        "triple-arc"
+      ],
+      "persistent": true
+    },
+    "fullTwoWinCheckPassed": false,
+    "recording": {
+      "file": "take-lightning.mp4",
+      "durationSeconds": 14,
+      "originalSpeed": true,
+      "singleContinuousInterval": true,
+      "fps": 25.0,
+      "gameAudio": true,
+      "video": "H.264",
+      "audio": "AAC",
+      "frames": 350,
+      "viewport": [
+        390,
+        844
+      ],
+      "softwareDrawSubmissions": {
+        "submissionsPerSecond": 17.62,
+        "measuredSeconds": 13.849,
+        "p95FrameMs": 116.7,
+        "scope": "Software WebGL draw submissions during unpaused portion of the continuous clip."
+      }
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  "publicStoryExperiment": {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial?v=w07",
+    "version": "怪诞小法师 · 万色魔法园 W.07",
+    "browser": "156.0.8078.79",
+    "screen": [
+      390,
+      844
+    ],
+    "firstCast": {
+      "chain": [
+        "ice",
+        "wind"
+      ],
+      "at": 24.064300000005925
+    },
+    "secondCast": {
+      "chain": [
+        "wind",
+        "ice"
+      ],
+      "at": 25.578600000005856
+    },
+    "afterRetiringAndReloading": {
+      "unlockedChapter": 1,
+      "lightningUnlocked": false,
+      "mirrorUnlocked": false,
+      "completedChapters": [],
+      "completedExperiments": [
+        "wind-order"
+      ],
+      "persistent": true
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  "publicOriginalSpeedPractice": {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w07&practice=2",
+    "build": "8af6d65",
+    "environment": {
+      "browser": "Linux Chromium 156.0.8078.79",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        292,
+        633
+      ],
+      "samples": 4,
+      "canvasCSS": [
+        390,
+        844
+      ]
+    },
+    "scope": "Fresh browser context. Native touch joystick, actual selections and combat. Wall clock at normal speed. No data or clock injection.",
+    "nativeTouchEvents": 304,
+    "tripleArc": {
+      "evidence": [
+        {
+          "id": 42,
+          "enemyId": 16,
+          "castId": 7,
+          "sourceId": 19,
+          "damage": 2.3,
+          "time": 6.732966666666653,
+          "hp": 1.7
+        },
+        {
+          "id": 44,
+          "enemyId": 18,
+          "castId": 7,
+          "sourceId": 19,
+          "damage": 2.3,
+          "time": 6.8163333333333185,
+          "hp": 1.7
+        },
+        {
+          "id": 46,
+          "enemyId": 17,
+          "castId": 7,
+          "sourceId": 19,
+          "damage": 2.3,
+          "time": 6.8996666666666515,
+          "hp": 1.7
+        }
+      ],
+      "hud": "试玩 · 琉璃回廊　雷链三连 ✓"
+    },
+    "summoner": "铜铃孢母",
+    "charger": "琉璃角兽",
+    "charge": {
+      "enemyId": 459,
+      "warningSeconds": 1,
+      "from": [
+        4.280861819629752,
+        11.142391556465824
+      ],
+      "to": [
+        -1.1616175134094426,
+        10.349032426285046
+      ],
+      "dashSeconds": 0.7857142857142853
+    },
+    "ended": {
+      "chapter": 2,
+      "seed": 1167823966,
+      "phase": "retired",
+      "time": 208.637,
+      "level": 8,
+      "hp": 12,
+      "kills": 190,
+      "bossHPDealt": 0,
+      "chain": [
+        "fire",
+        "wind",
+        "lightning"
+      ]
+    },
+    "afterRefresh": {
+      "campaign": {
+        "unlockedChapter": 1,
+        "lightningUnlocked": false,
+        "mirrorUnlocked": false,
+        "completedChapters": [],
+        "completedExperiments": [],
+        "persistent": false
+      },
+      "researchRuns": 0
+    },
+    "matchedResourceCount": 32,
+    "responseByteMismatchesToDeployment": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "contextLoss": [],
+    "recording": {
+      "file": "corridor-charge.mp4",
+      "durationSeconds": 14,
+      "originalSpeed": true,
+      "singleContinuousInterval": true,
+      "fps": 25.0,
+      "gameAudio": true,
+      "video": "H.264",
+      "audio": "AAC",
+      "frames": 350,
+      "viewport": [
+        390,
+        844
+      ],
+      "softwareDrawSubmissions": {
+        "submissionsPerSecond": 17.06,
+        "measuredSeconds": 13.949,
+        "p95FrameMs": 116.6,
+        "scope": "Software WebGL draw submissions during unpaused portion of the continuous clip."
+      }
+    }
+  },
+  "publicWebKitTouch": {
+    "passed": true,
+    "origin": "https://wanxiang-cloud-tour.pages.dev",
+    "browser": "Linux WebKit 26.5",
+    "physicalIPhoneOrWeChat": false,
+    "mode": "Normal clock, native tap, no storage or battle-state injection.",
+    "chapter1": {
+      "viewport": [
+        390,
+        844
+      ],
+      "entryChapter": 1,
+      "secondLocked": true,
+      "starter": "ice",
+      "firstRecordedHit": {
+        "source": "sword",
+        "damage": 1.8
+      },
+      "phase": "retired",
+      "receiptCountAfterRetire": 2
+    },
+    "practice2": {
+      "viewport": [
+        320,
+        640
+      ],
+      "starter": "lightning",
+      "chain": [
+        "lightning"
+      ],
+      "firstObservedHUD": "试玩 · 琉璃回廊　雷链三连 1/3",
+      "experiment": {
+        "id": "triple-arc",
+        "label": "让同一道雷电连中三只敌人",
+        "target": 3,
+        "current": 1,
+        "done": false
+      },
+      "phase": "retired",
+      "restartRunId": 2,
+      "storageUnchangedAcrossRetireAndRestart": true,
+      "campaignOnReturn": {
+        "unlockedChapter": 1,
+        "lightningUnlocked": false,
+        "mirrorUnlocked": false,
+        "completedChapters": [],
+        "completedExperiments": [],
+        "persistent": true
+      }
+    },
+    "legacy": {
+      "url": "garden-trial.html?v=w062&route=mirror",
+      "version": "怪诞小法师 · 花园试炼 W.06.2",
+      "seed": 29911,
+      "opening": [
+        "ice"
+      ],
+      "actualHitSource": "sword"
+    },
+    "matchedResourceCounts": {
+      "chapter1": 32,
+      "practice2": 32,
+      "legacy": 27
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "contextLoss": [],
+    "boundsChecks": [
+      "chapter and start buttons",
+      "pause and combination buttons",
+      "practice result restart and return-to-story buttons"
+    ]
+  },
+  "fixedStepSimulation": {
+    "method": "Seeded public battle construction, legal joystick inputs, earned XP, actual offered cards, legal spell editing; game clock at 1/60. No injected HP, experience, entities or fabricated kills.",
+    "sourceSha256": {
+      "chapter-battle.js": "6f3ca7a779da6f82ebd7d05ea405a3b91113c09ecc742a251f3f9e8b0c8481dc",
+      "trial-battle.js": "4062e65a26c5bfab0d44d64592a6c68e4390803228bc54c23749e01e24d1c7b7",
+      "simulation.js": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73"
+    },
+    "unit": "游戏内秒",
+    "runs": 19,
+    "fiveDiscoveryRunsPerChapter": {
+      "1": {
+        "wins": 5,
+        "attempts": 5,
+        "seeds": [
+          19951,
+          29911,
+          32017,
+          73321,
+          22802
+        ],
+        "finishSeconds": [
+          272.5,
+          272.983,
+          277.7,
+          274.8,
+          265.833
+        ],
+        "experimentCompletedAtSeconds": [
+          20.95,
+          24.867,
+          26.983,
+          29.817,
+          25.883
+        ],
+        "firstGuardianSecond": 255
+      },
+      "2": {
+        "wins": 5,
+        "attempts": 5,
+        "seeds": [
+          19951,
+          29911,
+          32017,
+          73321,
+          22802
+        ],
+        "finishSeconds": [
+          431.25,
+          431.95,
+          430.917,
+          432.883,
+          430.917
+        ],
+        "experimentCompletedAtSeconds": [
+          7.4,
+          7.4,
+          7.4,
+          7.4,
+          7.4
+        ],
+        "firstGuardianSecond": 390
+      }
+    },
+    "otherPolicies": [
+      {
+        "chapter": 1,
+        "seed": 19951,
+        "policy": "single",
+        "result": "won",
+        "seconds": 289.517
+      },
+      {
+        "chapter": 2,
+        "seed": 19951,
+        "policy": "single",
+        "result": "won",
+        "seconds": 420.533
+      },
+      {
+        "chapter": 2,
+        "seed": 29911,
+        "policy": "firewind",
+        "result": "won",
+        "seconds": 403.933
+      },
+      {
+        "chapter": 2,
+        "seed": 19951,
+        "policy": "still",
+        "result": "lost",
+        "seconds": 48.55
+      },
+      {
+        "chapter": 1,
+        "seed": 29911,
+        "policy": "still",
+        "result": "lost",
+        "seconds": 182.967
+      },
+      {
+        "chapter": 2,
+        "seed": 29911,
+        "policy": "retire-charge",
+        "result": "retired",
+        "seconds": 190.583
+      },
+      {
+        "chapter": 2,
+        "seed": 19951,
+        "policy": "charge-target",
+        "result": "won",
+        "seconds": 420.15,
+        "chargeHits": 3
+      },
+      {
+        "chapter": 2,
+        "seed": 19951,
+        "policy": "dodge-charge",
+        "result": "won",
+        "seconds": 419.7,
+        "chargeHits": 0
+      },
+      {
+        "chapter": 2,
+        "seed": 29911,
+        "policy": "replay",
+        "result": "won",
+        "seconds": 414.917
+      }
+    ],
+    "openingControl": {
+      "windowSeconds": 10,
+      "seeds": [
+        19951,
+        29911,
+        32017,
+        73321,
+        22802,
+        1145,
+        57992,
+        61473
+      ],
+      "maxSameChainVictimsBySeed": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "totalDistinctVictimsBySeed": [
+        5,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "completedExperimentsInThisControl": 0
+    },
+    "unlockedMirrorReplay": {
+      "chain": [
+        "lightning",
+        "mirror"
+      ],
+      "firstEchoDamage": {
+        "source": "lightning",
+        "cast": 2,
+        "sourceCast": 1,
+        "enemy": 5,
+        "damage": 0.9199999999999999,
+        "time": 1.1333333333333342
+      }
+    },
+    "restart": {
+      "results": [
+        {
+          "chapter": 1,
+          "firstUpgrade": 20.900000000000095,
+          "firstOptions": [
+            "习得旋风",
+            "冰剑 · 2 阶",
+            "补帽花蜜"
+          ],
+          "picked": "习得旋风",
+          "afterRestartSpell": [
+            "ice"
+          ],
+          "phase": "retired"
+        },
+        {
+          "chapter": 2,
+          "firstUpgrade": 21.133333333333415,
+          "firstOptions": [
+            "习得冰剑",
+            "雷电 · 2 阶",
+            "补帽花蜜"
+          ],
+          "picked": "习得冰剑",
+          "afterRestartSpell": [
+            "lightning"
+          ],
+          "phase": "retired"
+        }
+      ],
+      "legacyFirstChoice": [
+        "习得镜像",
+        "冰剑 · 2 阶",
+        "补帽花蜜"
+      ]
+    }
+  },
+  "automatedTests": {
+    "command": "node --test --test-isolation=none wizard-lab/tests/*.mjs",
+    "passed": 21,
+    "failed": 0
+  },
+  "publishedRuntimeCommit": "bcc7edd",
+  "runtimeChangeAfterFirstCapture": "Only the defeat-screen wording changed after the recorded public play. Battle, balance, touch controls and rendering are byte-identical between 8af6d65 and bcc7edd.",
+  "publicOriginalSpeedBossClear": {
+    "testedCommit": "8af6d65",
+    "entry": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w07&practice=2",
+    "scope": "Fresh public chapter two practice, 390x844 Linux Chromium native touches. Unmodified real-time browser clock, earned XP and regular menus. No storage writes or injected game objects.",
+    "browser": "156.0.8078.79",
+    "nativeTouches": 825,
+    "matchesByteCount": 32,
+    "allResponsesMatchTestedCommit": true,
+    "rawReportMatchedMutableWorkspaceAfterRun": false,
+    "validationNote": "Public runtime was fetched before the later defeat-message change in trial-main.js. All 32 public responses match game source 8af6d65 byte-for-byte. Raw comparison to the later local tree is preserved separately.",
+    "errors": [],
+    "consoleErrors": [],
+    "requestFailures": [],
+    "contextLoss": [],
+    "final": {
+      "phase": "won",
+      "t": 421.7364333332542,
+      "hp": 112,
+      "kills": 298,
+      "bossDamage": 115,
+      "campaign": {
+        "unlockedChapter": 1,
+        "lightningUnlocked": false,
+        "mirrorUnlocked": false,
+        "completedChapters": [],
+        "completedExperiments": [],
+        "persistent": false
+      },
+      "experiment": {
+        "id": "triple-arc",
+        "label": "让同一道雷电连中三只敌人",
+        "target": 3,
+        "current": 3,
+        "done": true
+      },
+      "champions": [
+        {
+          "kind": "summoner",
+          "name": "铜铃孢母",
+          "id": 110,
+          "spawned": true,
+          "defeated": false
+        },
+        {
+          "kind": "charger",
+          "name": "琉璃角兽",
+          "id": 315,
+          "spawned": true,
+          "defeated": true
+        }
+      ]
+    },
+    "addedEnemiesFromBothSplits": [
+      {
+        "time": 400.4080666666057,
+        "enemyId": 647,
+        "spawnedIds": [
+          659,
+          660
+        ],
+        "split": 1
+      },
+      {
+        "time": 411.59103333326425,
+        "enemyId": 647,
+        "spawnedIds": [
+          672
+        ],
+        "split": 2
+      }
+    ],
+    "equippedThroughout": [
+      "lightning"
+    ]
+  },
+  "formalSecondChapterAtOriginalSpeed": {
+    "scope": "Formal campaign with the authentic exported Act-I victory browser profile from the full native test. Restored unmodified via Playwright storage_state. Normal clock, normal input and real damage, no game-state writes. Data for this run is independent from the practice and clock-based validation.",
+    "browser": "156.0.8078.79",
+    "nativeTouchEvents": 996,
+    "outcomes": [
+      {
+        "phase": "won",
+        "t": 420.98746666662606,
+        "hp": 88,
+        "kills": 285,
+        "bossDamage": 115,
+        "campaign": {
+          "unlockedChapter": 2,
+          "lightningUnlocked": true,
+          "mirrorUnlocked": true,
+          "completedChapters": [
+            1,
+            2
+          ],
+          "completedExperiments": [
+            "triple-arc"
+          ],
+          "persistent": true
+        },
+        "experiment": {
+          "id": "triple-arc",
+          "label": "让同一道雷电连中三只敌人",
+          "target": 3,
+          "current": 3,
+          "done": true
+        },
+        "champions": [
+          {
+            "kind": "summoner",
+            "name": "铜铃孢母",
+            "id": 119,
+            "spawned": true,
+            "defeated": false
+          },
+          {
+            "kind": "charger",
+            "name": "琉璃角兽",
+            "id": 333,
+            "spawned": true,
+            "defeated": true
+          }
+        ]
+      }
+    ],
+    "rewardReplay": {
+      "phase": "play",
+      "chain": [
+        "lightning",
+        "mirror"
+      ],
+      "ghostCount": 1,
+      "campaign": {
+        "unlockedChapter": 2,
+        "lightningUnlocked": true,
+        "mirrorUnlocked": true,
+        "completedChapters": [
+          1,
+          2
+        ],
+        "completedExperiments": [
+          "triple-arc"
+        ],
+        "persistent": true
+      }
+    },
+    "persisted": {
+      "unlockedChapter": 2,
+      "lightningUnlocked": true,
+      "mirrorUnlocked": true,
+      "completedChapters": [
+        1,
+        2
+      ],
+      "completedExperiments": [
+        "triple-arc"
+      ],
+      "persistent": true
+    },
+    "matches": true,
+    "contextLost": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "requestsFailed": [],
+    "matchesReleaseSourceCount": 32,
+    "restoredBrowserState": "Unmodified local profile exported immediately after the earned first victory shown under controlledClockStory. Only chapter 1 was cleared on entry.",
+    "splitEvents": [
+      {
+        "time": 400.6883333332996,
+        "enemyId": 633,
+        "spawnedIds": [
+          645,
+          646
+        ],
+        "split": 1
+      },
+      {
+        "time": 411.3212333332957,
+        "enemyId": 633,
+        "spawnedIds": [
+          658,
+          659
+        ],
+        "split": 2
+      }
+    ],
+    "inputProfileSha256": "16ae3b5aca6959b17c06affae4943ac99168f1b3da7b87bc3a9890f633819309"
+  },
+  "controlledClockStory": {
+    "scope": "Chromium touch controls and real combat/XP with Playwright virtual timer advances, up to 220 ms each; all screen input remains native and every internal simulation tick is processed. Stress/logic-path validation; wall-time and FPS not representative.",
+    "initialCampaign": {
+      "unlockedChapter": 1,
+      "lightningUnlocked": false,
+      "mirrorUnlocked": false,
+      "completedChapters": [],
+      "completedExperiments": [],
+      "persistent": true
+    },
+    "completedRuns": [
+      {
+        "chapter": 1,
+        "seed": 1250991272,
+        "phase": "won",
+        "time": 273.422,
+        "hp": 64,
+        "chain": [
+          "ice"
+        ],
+        "kills": 186,
+        "bossHPDealt": 100,
+        "experiment": {
+          "id": "wind-order",
+          "label": "把冰剑和旋风换序，两种组合各施放一次",
+          "target": 2,
+          "current": 0,
+          "done": false
+        },
+        "campaignProgress": {
+          "unlockedChapter": 2,
+          "lightningUnlocked": true,
+          "mirrorUnlocked": false,
+          "completedChapters": [
+            1
+          ],
+          "completedExperiments": [],
+          "persistent": true
+        }
+      },
+      {
+        "chapter": 2,
+        "seed": 3712556044,
+        "phase": "lost",
+        "time": 394.656,
+        "hp": 0,
+        "chain": [
+          "lightning"
+        ],
+        "kills": 266,
+        "bossHPDealt": 14.536,
+        "experiment": {
+          "id": "triple-arc",
+          "label": "让同一道雷电连中三只敌人",
+          "target": 3,
+          "current": 3,
+          "done": true
+        },
+        "campaignProgress": {
+          "unlockedChapter": 2,
+          "lightningUnlocked": true,
+          "mirrorUnlocked": false,
+          "completedChapters": [
+            1
+          ],
+          "completedExperiments": [
+            "triple-arc"
+          ],
+          "persistent": true
+        }
+      }
+    ],
+    "continuedToChapterTwo": {
+      "chapter": 2,
+      "phase": "play",
+      "chain": [
+        "lightning"
+      ],
+      "time": 0.395
+    },
+    "clockRunCompleted": false,
+    "outcome": "First victory awarded lightning. A corridor attempt lost at 394.656 game seconds. The controlled-clock test hit its wall-time limit during its retry. The separate original-speed run verified the formal mirror award."
+  }
+}
