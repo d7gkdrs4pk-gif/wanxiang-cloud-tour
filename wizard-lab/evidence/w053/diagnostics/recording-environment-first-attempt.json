@@ -1,0 +1,87 @@
+{
+  "sourceCommit": "eaaed7e",
+  "startedUTC": "2026-12-02T00:57:12.580681+00:00",
+  "scope": "Authored ornamental fire atlas: purefire and fire→wind, two independent normal native-touch20-second windows/15-second continuoussilent movies; actual walking via native joystick, composefreeze, restart and pause/resume. No fourdirection/allUI repetition. No camera/entity/HP/clock assignments; no fullrunvictory/all155 retest.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "segments": [],
+  "normalRestarts": [],
+  "configurations": [],
+  "sourceBefore": {
+    "wizard-lab/spell-garden.html": "bf551604c3029fb2e350bf5c90c694bea966f2ac9187ec9a1d8614aa007c066a",
+    "wizard-lab/atelier/main.js": "d83d814b8f9e1c347bd785e4955d6c30fd6d4e1a1ac7c7f99525e77c6052eec6",
+    "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+    "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+    "wizard-lab/atelier/spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "wizard-lab/atelier/simulation.js": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+    "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+    "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+    "wizard-lab/atelier/combat-renderer.js": "39ca01104c036841e9d61f2dc536da0709448fdc252de23cc718d2ebf5ba154a",
+    "wizard-lab/atelier/audio.js": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+    "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+    "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+    "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+    "__manifest__": "bbe82816e500df981030ad0b37f2ba3b45f9d32c3af30bfef46564a64bcdbd50"
+  },
+  "immutableBefore": {
+    "sourceGitRef": "6e55d8a",
+    "scope": "Before W.05.3 authored ornamental fire atlas upgrade; gameplay/compiler/world/model/motion/input/audio/book frozen.",
+    "checks": [
+      {
+        "path": "wizard-lab/atelier/simulation.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/rules.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/spells.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/garden.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/garden-layout.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/world.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/motion.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/joystick.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/audio.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/hero-book.js",
+        "matches": true
+      }
+    ]
+  },
+  "status": "failed",
+  "failure": "BrowserContext.new_page: Executable doesn't exist at /home/agent/.cache/ms-playwright/ffmpeg-1011/ffmpeg-linux\n╔═════════════════════════════════════════════════════════════════╗\n║ Video rendering requires ffmpeg binary.                         ║\n║ Downloading it will not affect any of the system-wide settings. ║\n║ Please run the following command:                               ║\n║                                                                 ║\n║     playwright install ffmpeg                                   ║\n║                                                                 ║\n║ <3 Playwright Team                                              ║\n╚═════════════════════════════════════════════════════════════════╝",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/qa-wizard-w053/run-final.py\", line 12, in main\n    assert all(x['matches']for x in report['immutableBefore']['checks']);pw=sync_playwright().start();n=h.NativeBattleSession(pw,h.URL,h.OUT,record_video=True);s=n.read();assert 'W.05.3'in s['version'];report['GL']=n.gl();n.tap('#start','ordinary-w053-start');report['initialStartedChain']=n.read()['spellChain'];report['buttonLabel']=h.label_check(n);h.capture(n,'normal-button.png')\n                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/qa-wizard-w053/native_session.py\", line 13, in __init__\n    self.context=self.b.new_context(**config);self.videoEnabled=record_video;self.epoch=time.monotonic();self.p=self.context.new_page();self.cdp=self.context.new_cdp_session(self.p)\n                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 14531, in new_page\n    return mapping.from_impl(self._sync(self._impl_obj.new_page()))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_browser_context.py\", line 347, in new_page\n    return from_channel(await self._channel.send(\"newPage\", None))\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: BrowserContext.new_page: Executable doesn't exist at /home/agent/.cache/ms-playwright/ffmpeg-1011/ffmpeg-linux\n╔═════════════════════════════════════════════════════════════════╗\n║ Video rendering requires ffmpeg binary.                         ║\n║ Downloading it will not affect any of the system-wide settings. ║\n║ Please run the following command:                               ║\n║                                                                 ║\n║     playwright install ffmpeg                                   ║\n║                                                                 ║\n║ <3 Playwright Team                                              ║\n╚═════════════════════════════════════════════════════════════════╝\n",
+  "allBrowsersClosed": true,
+  "completedUTC": "2026-12-02T00:57:13.781155+00:00"
+}

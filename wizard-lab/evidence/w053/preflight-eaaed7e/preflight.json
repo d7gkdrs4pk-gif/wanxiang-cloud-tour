@@ -1,0 +1,85 @@
+{
+  "sourceCommit": "eaaed7e",
+  "startedUTC": "2026-12-02T00:54:08.255272+00:00",
+  "scope": "Short actual-native-touch normal390x844 phone raster/art preflight only, not final FPS windows/fullrun/physicaldevice.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "sourceBefore": {
+    "wizard-lab/spell-garden.html": "bf551604c3029fb2e350bf5c90c694bea966f2ac9187ec9a1d8614aa007c066a",
+    "wizard-lab/atelier/main.js": "d83d814b8f9e1c347bd785e4955d6c30fd6d4e1a1ac7c7f99525e77c6052eec6",
+    "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+    "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+    "wizard-lab/atelier/spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "wizard-lab/atelier/simulation.js": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+    "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+    "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+    "wizard-lab/atelier/combat-renderer.js": "39ca01104c036841e9d61f2dc536da0709448fdc252de23cc718d2ebf5ba154a",
+    "wizard-lab/atelier/audio.js": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+    "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+    "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+    "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+    "__manifest__": "bbe82816e500df981030ad0b37f2ba3b45f9d32c3af30bfef46564a64bcdbd50"
+  },
+  "immutableBefore": {
+    "sourceGitRef": "6e55d8a",
+    "scope": "Before W.05.3 authored ornamental fire atlas upgrade; gameplay/compiler/world/model/motion/input/audio/book frozen.",
+    "checks": [
+      {
+        "path": "wizard-lab/atelier/simulation.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/rules.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/spells.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/garden.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/garden-layout.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/world.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/motion.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/joystick.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/audio.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/hero-book.js",
+        "matches": true
+      }
+    ]
+  },
+  "configurations": [],
+  "status": "failed",
+  "failure": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w053&spell=fire\nCall log:\n  - navigating to \"http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w053&spell=fire\", waiting until \"domcontentloaded\"\n",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/qa-wizard-w053/preflight.py\", line 27, in main\n    assert all(x['matches']for x in report['immutableBefore']['checks']);pw=sync_playwright().start();n=h.NativeBattleSession(pw,h.URL if 'spell='in h.URL else h.URL+'&spell=fire',h.OUT,record_video=False);assert 'W.05.3'in n.read()['version'];report['GL']=n.gl();n.tap('#start','ornate-preflight-native-start');assert n.read()['spellChain']==['fire'];report['offeredPreset']={'URL':h.URL if 'spell='in h.URL else h.URL+'&spell=fire','actualStartedChain':n.read()['spellChain'],'nativeStart':True};report['buttonLabel']=h.label_check(n)\n                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/qa-wizard-w053/native_session.py\", line 16, in __init__\n    self.p.goto(url,wait_until='domcontentloaded');self.p.wait_for_function('window.__WIZARD_BATTLE?.snapshot().ready || window.__WIZARD_BATTLE?.snapshot().errors?.length',timeout=60000);self.p.evaluate('document.fonts.ready');assert self.read()['ready'],self.read().get('errors')\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 9875, in goto\n    self._sync(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py\", line 560, in goto\n    return await self._main_frame.goto(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 156, in goto\n    await self._channel.send(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w053&spell=fire\nCall log:\n  - navigating to \"http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w053&spell=fire\", waiting until \"domcontentloaded\"\n\n",
+  "allBrowsersClosed": true,
+  "completedUTC": "2026-12-02T00:54:09.596158+00:00"
+}

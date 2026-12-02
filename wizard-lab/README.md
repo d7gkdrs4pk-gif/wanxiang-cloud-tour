@@ -1,3 +1,19 @@
+# 怪诞小法师 W.05.3｜精绘卷焰
+
+当前火球试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w053&spell=fire
+
+W.05.2固定对照：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w052.html?v=w052
+
+[两段原速实录、整屏与数据](evidence/w053/) · [玩法及实测范围](atelier/README.md) · [来源](atelier/SOURCES.md)
+
+实际加载新的四格透明火焰资产，替换上一版噪声火身。深红卷边、橙金色带、尖细分叉与空隙保留，分别处理立焰、飞行焰尾和贴地流火；动态弯曲和3D深度叠层沿原真实技能位置绘制。新链接预选火球，开始即可看；后接旋风可试烈焰龙卷。不带spell参数仍默认冰剑，原自由组合、伤害、世界、角色、相机、触控与电弧保持。
+
+源eaaed7e，19实际响应字节／SHA、11固定模块匹配，0错误；两个独立20秒实际触控窗口，纯火／火风21／49法术命中、21／46爆破、HP76／80。23.089／25.494次绘制提交每秒、P95 83.4／83.3ms；云端Chromium156／SwiftShader／390×844／DPR.75／MSAA4，非GPU呈现率／25编码FPS／iPhone帧率，不宣称稳定30／60。两14.96／14.96秒原速静音片，游戏有音效。本轮未测iPhone／微信真机。
+
+PNG故障与原按钮触控重试通过；首次静态服务／录制环境失败原文分别保留，不混入正常0错误统计。未全量重跑四方向、全UI、整局通关或155组合。源／图集／生命周期检查与真实栅格范围分清。原W.05.2、W.05.1、W.05、森林、山门和旧进度均保留；以下历史记录的同路径版本参数跟随当前版。
+
+---
+
 # 怪诞小法师 W.05.2｜卷焰与流火
 
 当前试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w052

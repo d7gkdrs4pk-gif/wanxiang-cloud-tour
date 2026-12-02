@@ -1,0 +1,213 @@
+{
+  "sourceCommit": "eaaed7e",
+  "scope": "Intentional network fault test: abort only authored flame PNG, observe existing failure/retry UI and ready=false; remove fault and native-touch existing retry. Separate from normalzeroerror art/performance runs; not actual outage, gameplay setter or physicaldevice.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "startedUTC": "2026-12-02T00:55:36.047276+00:00",
+  "sourceBefore": {
+    "wizard-lab/spell-garden.html": "bf551604c3029fb2e350bf5c90c694bea966f2ac9187ec9a1d8614aa007c066a",
+    "wizard-lab/atelier/main.js": "d83d814b8f9e1c347bd785e4955d6c30fd6d4e1a1ac7c7f99525e77c6052eec6",
+    "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+    "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+    "wizard-lab/atelier/spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "wizard-lab/atelier/simulation.js": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+    "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+    "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+    "wizard-lab/atelier/combat-renderer.js": "39ca01104c036841e9d61f2dc536da0709448fdc252de23cc718d2ebf5ba154a",
+    "wizard-lab/atelier/audio.js": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+    "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+    "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+    "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+    "__manifest__": "bbe82816e500df981030ad0b37f2ba3b45f9d32c3af30bfef46564a64bcdbd50"
+  },
+  "phase": "normal-retry",
+  "actions": [
+    {
+      "nativeTouchscreenTap": true,
+      "selector": "#retry",
+      "point": [
+        195.0,
+        512.59375
+      ],
+      "faultInterceptionRemoved": true
+    }
+  ],
+  "touches": [
+    {
+      "phase": "normal-retry",
+      "type": "touchstart",
+      "trusted": true,
+      "target": "retry",
+      "touches": [
+        {
+          "x": 195,
+          "y": 512.59375,
+          "id": 0
+        }
+      ]
+    },
+    {
+      "phase": "normal-retry",
+      "type": "touchstart",
+      "trusted": true,
+      "target": "start",
+      "touches": [
+        {
+          "x": 195,
+          "y": 512.984375,
+          "id": 0
+        }
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "phase": "normal-retry",
+      "path": "/wizard-lab/atelier/assets/ornate-fire-atlas.png",
+      "status": 200,
+      "bytes": 827272,
+      "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e"
+    }
+  ],
+  "requestsFailed": [
+    {
+      "phase": "intentional-atlas-abort",
+      "url": "http://127.0.0.1:3001/wizard-lab/atelier/assets/ornate-fire-atlas.png?v=w053",
+      "failure": "net::ERR_FAILED"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "phase": "intentional-atlas-abort",
+      "message": "Failed to load resource: net::ERR_FAILED"
+    }
+  ],
+  "failureState": {
+    "ready": false,
+    "started": false,
+    "copy": "花园暂时没能打开：火焰资源没能读出来，请重新召唤。",
+    "retryVisible": true,
+    "loadingVisible": true,
+    "errors": [
+      "火焰资源没能读出来，请重新召唤。"
+    ]
+  },
+  "retryState": {
+    "ready": true,
+    "started": false,
+    "errors": [],
+    "combatFire": {
+      "version": "W.05.3",
+      "vertices": 0,
+      "capacity": 32768,
+      "triangles": 0,
+      "drawCalls": 0,
+      "requests": 0,
+      "requestCapacity": 256,
+      "peakVertices": 0,
+      "optionalBudgetDrops": 0,
+      "totalOptionalBudgetDrops": 0,
+      "overflow": 0,
+      "tongues": 0,
+      "groundFlows": 0,
+      "embers": 0,
+      "projectileCards": 0,
+      "assetLoaded": true,
+      "assetError": null,
+      "atlasURL": "http://127.0.0.1:3001/wizard-lab/atelier/assets/ornate-fire-atlas.png?v=w053",
+      "atlasDimensions": [
+        1254,
+        1254
+      ],
+      "atlasRGBABytes": 6290064,
+      "estimatedRGBABytesIncludingMips": 8384072,
+      "atlasFrames": [
+        {
+          "name": "plumeA",
+          "bbox": [
+            136,
+            29,
+            526,
+            593
+          ],
+          "aspect": 0.6931216931216931
+        },
+        {
+          "name": "plumeB",
+          "bbox": [
+            766,
+            45,
+            1147,
+            579
+          ],
+          "aspect": 0.7150837988826816
+        },
+        {
+          "name": "comet",
+          "bbox": [
+            20,
+            798,
+            609,
+            1081
+          ],
+          "aspect": 2.06993006993007
+        },
+        {
+          "name": "ground",
+          "bbox": [
+            670,
+            689,
+            1214,
+            1145
+          ],
+          "aspect": 1.1917211328976034
+        }
+      ],
+      "spriteGeometry": "single bounded dynamic subdivided-card mesh; vertices are actual active buffer vertices",
+      "projectileAnchor": "rightmost painted tip at original projectile front",
+      "depthTest": true,
+      "depthWrite": false
+    },
+    "version": "怪诞小法师 · 万色魔法园 W.05.3"
+  },
+  "actualAtlasResponseMatches": true,
+  "retainedPresetAfterRetry": {
+    "URL": "http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w053&spell=fire",
+    "actualStartedChain": [
+      "fire"
+    ],
+    "nativeStart": true
+  },
+  "sourceAfter": {
+    "wizard-lab/spell-garden.html": "bf551604c3029fb2e350bf5c90c694bea966f2ac9187ec9a1d8614aa007c066a",
+    "wizard-lab/atelier/main.js": "d83d814b8f9e1c347bd785e4955d6c30fd6d4e1a1ac7c7f99525e77c6052eec6",
+    "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+    "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+    "wizard-lab/atelier/spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "wizard-lab/atelier/simulation.js": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+    "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+    "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+    "wizard-lab/atelier/combat-renderer.js": "39ca01104c036841e9d61f2dc536da0709448fdc252de23cc718d2ebf5ba154a",
+    "wizard-lab/atelier/audio.js": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+    "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+    "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+    "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+    "__manifest__": "bbe82816e500df981030ad0b37f2ba3b45f9d32c3af30bfef46564a64bcdbd50"
+  },
+  "status": "passed-intentional-png-fault-and-native-retry",
+  "allBrowsersClosed": true,
+  "completedUTC": "2026-12-02T00:55:41.298430+00:00"
+}

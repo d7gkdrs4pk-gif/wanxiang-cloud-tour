@@ -1,0 +1,30 @@
+{
+  "scope": "Composite references unchanged original reports. Two environment readiness failures happened before enteringgame: inactive localserver during firstpreflight, missing defaultPlaywrightFFmpeg path during firstrecording setup. Source never changed for either. Not an allpassedstatus rewrite.",
+  "sourceCommit": "eaaed7e",
+  "normalArtPreflight": "preflight-ready-eaaed7e/preflight.json",
+  "preflightComposite": "preflight-composite.json",
+  "intentionalPNGFailureRetry": "atlas-fault-eaaed7e/report.json",
+  "recordingSetupFailure": {
+    "record": "final-local/test.json",
+    "originalStatus": "failed",
+    "originalSHA256": "3059c433b4a93d867250a5b16e749812f69911a7b1130b59995a6c1771465f7d",
+    "reason": "BrowserContext.new_page: Executable doesn't exist at /home/agent/.cache/ms-playwright/ffmpeg-1011/ffmpeg-linux\n╔═════════════════════════════════════════════════════════════════╗\n║ Video rendering requires ffmpeg binary.                         ║\n║ Downloading it will not affect any of the system-wide settings. ║\n║ Please run the following command:                               ║\n║                                                                 ║\n║     playwright install ffmpeg                                   ║\n║                                                                 ║\n║ <3 Playwright Team                                              ║\n╚═════════════════════════════════════════════════════════════════╝",
+    "resolution": "Use existing /tmp/fengming-pw FFmpeg via PLAYWRIGHT_BROWSERS_PATH; no packageinstall/sourcechange."
+  },
+  "cleanFinalNative": {
+    "record": "final-ready-local/test.json",
+    "originalStatus": "passed-ornate-fire-native",
+    "originalSHA256": "d452aa8b20a0c007e0cc5c1bdf6d559cf65686b8fc23dcf5afc5fd3d8e0096d8",
+    "runtimeMatches": 19,
+    "sourceBeforeAfterIdentical": true,
+    "actualEntryPreset": [
+      "fire"
+    ],
+    "ownFireProximityObservations": 58,
+    "scope": "Actualtouch two independent20s windows, fresh normalgameplay; no position/HP/time/camera writes, fullwin or all155."
+  },
+  "artReview": "root-accepted-normal390x844; exactfinalfilmframespurefire0.72s/firewind1.00s",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "selectedFrames": "selected-frames.json"
+}

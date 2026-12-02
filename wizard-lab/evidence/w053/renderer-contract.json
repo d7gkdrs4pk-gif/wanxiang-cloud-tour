@@ -1,0 +1,53 @@
+{
+  "scope": "Node actualsimulation finite bounded geometry/lifecycle and mocked texture-ready/failure/late-dispose checks only. TextureLoader is mocked with a1254x1254 Texture. No PNG decode, real shader compilation, raster, FPS, actualtouch or physicaldevice claims.",
+  "sourceSHA256": "39ca01104c036841e9d61f2dc536da0709448fdc252de23cc718d2ebf5ba154a",
+  "electricFunctionByteUnchanged": true,
+  "checkedAttributeValues": 1443798,
+  "shaderHookChecks": 3,
+  "textureFailureHumanReadable": true,
+  "pendingLoadDispose": true,
+  "results": [
+    {
+      "chain": "fire",
+      "seconds": 3,
+      "actualFireBursts": 2,
+      "actualSpellHits": 2,
+      "peakVertices": 408,
+      "peakRequests": 16,
+      "peakTongues": 2,
+      "peakFlows": 1,
+      "peakEmbers": 12,
+      "peakProjectileCards": 1,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "fire>wind",
+      "seconds": 3,
+      "actualFireBursts": 2,
+      "actualSpellHits": 2,
+      "peakVertices": 1662,
+      "peakRequests": 47,
+      "peakTongues": 13,
+      "peakFlows": 5,
+      "peakEmbers": 29,
+      "peakProjectileCards": 0,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "lightning>fire",
+      "seconds": 3,
+      "actualFireBursts": 3,
+      "actualSpellHits": 0,
+      "peakVertices": 282,
+      "peakRequests": 10,
+      "peakTongues": 2,
+      "peakFlows": 1,
+      "peakEmbers": 7,
+      "peakProjectileCards": 0,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    }
+  ]
+}

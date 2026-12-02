@@ -1,0 +1,69 @@
+{
+  "scope": "Independent W.05.3 frozen-source, actual PNG structural decode, prior author CPU-record review. No new simulation loops, browser, real shader compilation, raster, actual touch, media or FPS test. Phone art acceptance remains root/native QA responsibility.",
+  "sourceCommit": "eaaed7e6bc9d8b58ad77ddb71df2406cc5c43199",
+  "rendererSHA256": "39ca01104c036841e9d61f2dc536da0709448fdc252de23cc718d2ebf5ba154a",
+  "assetSHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+  "checks": {
+    "immutable11": true,
+    "runtime19": true,
+    "allArchive36": true,
+    "electricFunctionByteExact": true,
+    "authorCheckSourceMatches": true,
+    "actualAtlasPNGDecodedRGBA": true,
+    "atlasHasTransparentTileBorders": true,
+    "fixedVertexAndRequestBoundsReviewed": true,
+    "prewriteCapacityChecked": true,
+    "singleActualAtlasBatch": true,
+    "atlasSRGBLinearMipAndClampReviewed": true,
+    "cropGutterHalfTexelFlipYReviewed": true,
+    "farToNearSpriteDepthSortReviewed": true,
+    "depthTestTrueWriteFalseReviewed": true,
+    "texturePromiseJoinsModelBeforeReady": true,
+    "humanReadableAtlasRejectionUsesExistingRetry": true,
+    "pendingTextureDisposeGuardReviewed": true,
+    "resetPerFrameClearAndFullDisposeReviewed": true,
+    "fireLaunchBurstOldConfigGuardsRetained": true,
+    "strictFireEntryPresetNormalStartReviewed": true,
+    "nonFireWindPreservedReviewed": true,
+    "actualDamageTargetAndRadiusUnchanged": true,
+    "runtimeNoImageBackgroundOrWholeGameScreenshot": true
+  },
+  "capacity": {
+    "preallocatedVertices": 32768,
+    "requests": 256,
+    "maxVerticesPerRequest": 96,
+    "requestBoundMaxVertices": 24576,
+    "fireDrawCallsMax": 1,
+    "atlasPixels": [
+      1254,
+      1254
+    ],
+    "RGBABytes": 6290064,
+    "textureFootprintNote": "Base level RGBA; runtime snapshot separately estimates mip levels. CompressedPNG827272B is not decoded/GPU size."
+  },
+  "authorCPUCoverage": {
+    "scope": "Node actualsimulation finite bounded geometry/lifecycle and mocked texture-ready/failure/late-dispose checks only. TextureLoader is mocked with a1254x1254 Texture. No PNG decode, real shader compilation, raster, FPS, actualtouch or physicaldevice claims.",
+    "families": [
+      "fire",
+      "fire>wind",
+      "lightning>fire"
+    ],
+    "secondsEach": 3,
+    "finiteAttributes": 1443798,
+    "shaderHookChecks": 3,
+    "mockedTextureLoad": true,
+    "pendingDispose": true,
+    "failureMessage": true,
+    "zeroOptionalDrops": true
+  },
+  "limits": [
+    "Sprite aspect follows artwork in geometry; upright world-up cards naturally foreshorten in the original camera, not exact screen-space aspect.",
+    "Fire tails, crescents, embers and after-hitplumes are cosmetic and can extend the instantaneous collision radius. They do not imply ongoing damage.",
+    "Atlas style/gaps were inspected as source artwork; only normal native phone frames can establish final visual readability.",
+    "Actual PNG-request failure/retry UI and GPU shader compile await the independent native run."
+  ],
+  "sourceIntegrityReport": "contracts-source-integrity.json",
+  "atlasStructureReport": "atlas-structure.json",
+  "authorContractReport": "fire-atlas-contract.json",
+  "passed": true
+}

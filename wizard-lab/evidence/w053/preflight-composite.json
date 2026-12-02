@@ -1,0 +1,35 @@
+{
+  "scope": "Independent composite of unchanged originalpreflight/fault reports. Initialserverreadiness failure is not rewritten; artapproval pending root. Not final dense FPS/native20s or physicaldevice.",
+  "sourceCommit": "eaaed7e",
+  "initialEnvironmentAttempt": {
+    "record": "preflight-eaaed7e/preflight.json",
+    "originalStatus": "failed",
+    "reason": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w053&spell=fire\nCall log:\n  - navigating to \"http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w053&spell=fire\", waiting until \"domcontentloaded\"\n",
+    "classification": "Localservernotrunning; browserneverenteredgame. Sourceunchanged, serverrestartedoriginalrestricted3001allowlist."
+  },
+  "normalPhonePreflight": {
+    "record": "preflight-ready-eaaed7e/preflight.json",
+    "originalStatus": "passed-preflight-functional-art-pending-root",
+    "runtimeMatches": 19,
+    "errorCounts": {
+      "errors": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0,
+      "contextLoss": 0
+    },
+    "offeredPreset": {
+      "URL": "http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w053&spell=fire",
+      "actualStartedChain": [
+        "fire"
+      ],
+      "nativeStart": true
+    }
+  },
+  "intentionalPNGFailureRetry": {
+    "record": "atlas-fault-eaaed7e/report.json",
+    "originalStatus": "passed-intentional-png-fault-and-native-retry",
+    "assetResponseMatches": true,
+    "scope": "Intentional network fault test: abort only authored flame PNG, observe existing failure/retry UI and ready=false; remove fault and native-touch existing retry. Separate from normalzeroerror art/performance runs; not actual outage, gameplay setter or physicaldevice."
+  },
+  "artReview": "root-accepted-normal390x844; rootinspectedpurefire01/firewind01+04 on unchanged eaaed7e."
+}

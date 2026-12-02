@@ -1,0 +1,693 @@
+{
+  "sourceCommit": "eaaed7e",
+  "status": "passed-ornate-fire-native",
+  "scope": "Authored ornamental fire atlas: purefire and fire→wind, two independent normal native-touch20-second windows/15-second continuoussilent movies; actual walking via native joystick, composefreeze, restart and pause/resume. No fourdirection/allUI repetition. No camera/entity/HP/clock assignments; no fullrunvictory/all155 retest.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "runtimeResponseChecks": [
+    {
+      "path": "wizard-lab/spell-garden.html",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/main.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/combat-renderer.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
+      "matches": true
+    }
+  ],
+  "sourceBeforeAfterIdentical": true,
+  "immutablePhysicsCompilerWorldModelInputAudioChecks": [
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "matches": true
+    }
+  ],
+  "GL": {
+    "webgl2": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "samples": 4,
+    "contextAttributes": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "drawingBuffer": [
+      292,
+      633
+    ],
+    "canvasCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 1,
+    "lost": false
+  },
+  "buttonLabel": {
+    "text": "魔法组合",
+    "button": {
+      "left": 263,
+      "right": 367,
+      "top": 656.5,
+      "bottom": 760.5,
+      "width": 104,
+      "height": 104
+    },
+    "label": {
+      "left": 280,
+      "right": 350,
+      "top": 710.59375,
+      "bottom": 734.390625,
+      "width": 70,
+      "height": 23.796875
+    },
+    "clientWidth": 70,
+    "scrollWidth": 70,
+    "fontSize": "17px",
+    "whiteSpace": "nowrap"
+  },
+  "initialStartedChain": [
+    "fire"
+  ],
+  "actualEntryURL": "http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w053&spell=fire",
+  "atlasAsset": {
+    "assetLoaded": true,
+    "assetError": null,
+    "atlasURL": "http://127.0.0.1:3001/wizard-lab/atelier/assets/ornate-fire-atlas.png?v=w053",
+    "atlasDimensions": [
+      1254,
+      1254
+    ],
+    "atlasRGBABytes": 6290064,
+    "estimatedRGBABytesIncludingMips": 8384072,
+    "atlasFrames": [
+      {
+        "name": "plumeA",
+        "bbox": [
+          136,
+          29,
+          526,
+          593
+        ],
+        "aspect": 0.6931216931216931
+      },
+      {
+        "name": "plumeB",
+        "bbox": [
+          766,
+          45,
+          1147,
+          579
+        ],
+        "aspect": 0.7150837988826816
+      },
+      {
+        "name": "comet",
+        "bbox": [
+          20,
+          798,
+          609,
+          1081
+        ],
+        "aspect": 2.06993006993007
+      },
+      {
+        "name": "ground",
+        "bbox": [
+          670,
+          689,
+          1214,
+          1145
+        ],
+        "aspect": 1.1917211328976034
+      }
+    ],
+    "spriteGeometry": "single bounded dynamic subdivided-card mesh; vertices are actual active buffer vertices",
+    "projectileAnchor": "rightmost painted tip at original projectile front",
+    "depthTest": true,
+    "depthWrite": false
+  },
+  "actualNearOwnFireObservations": 58,
+  "directionProbes": [],
+  "previousCoverage": null,
+  "configurations": [
+    {
+      "label": "purefire",
+      "chain": [
+        "fire"
+      ],
+      "beforeConfig": 2,
+      "afterConfig": 3,
+      "nativeDrag": true,
+      "pauseFreeze": true,
+      "noOldEntities": true,
+      "HPBefore": 80,
+      "HPAfter": 80,
+      "gameTimeBefore": 1.0334000000000014,
+      "gameTimeAfter": 1.1986999999999548
+    },
+    {
+      "label": "firewind",
+      "chain": [
+        "fire",
+        "wind"
+      ],
+      "beforeConfig": 2,
+      "afterConfig": 3,
+      "nativeDrag": true,
+      "pauseFreeze": true,
+      "noOldEntities": true,
+      "HPBefore": 80,
+      "HPAfter": 80,
+      "gameTimeBefore": 0.698099999999908,
+      "gameTimeAfter": 0.8637999999998618
+    }
+  ],
+  "normalMenuRestarts": [
+    {
+      "runId": 2,
+      "gameTime": 0.1980999999999076,
+      "HP": 80,
+      "preservedChain": [
+        "fire"
+      ],
+      "nativeMenuRestart": true
+    }
+  ],
+  "pauseFreeze": true,
+  "segments": [
+    {
+      "label": "purefire",
+      "chain": [
+        "fire"
+      ],
+      "runId": 1,
+      "initialGameTime": 1.2987999999999538,
+      "finalGameTime": 21.98130000000004,
+      "initialHP": 80,
+      "finalHP": 76,
+      "statsDelta": {
+        "casts": 21,
+        "spellHits": 21,
+        "chainHits": 0,
+        "actualDamage": 60.37,
+        "kills": 10,
+        "fireBursts": 21,
+        "fireHits": 16,
+        "areaPulses": 0,
+        "playerDamage": 4
+      },
+      "performance": {
+        "seconds": 20,
+        "startPerformanceNow": 7245.3,
+        "markerPerformanceNow": 6986.600000000093,
+        "hostStart": 1073.0309225155,
+        "hostEstimatedVideoTrimSeconds": 7.453849983499822,
+        "clockMappingUncertaintySeconds": 0.013858967500027575,
+        "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS.",
+        "label": "purefire",
+        "runId": 1,
+        "endPerformanceNow": 27245.3,
+        "deliverSeconds": 15,
+        "sampleRows": 462,
+        "activeIntervals": 461,
+        "observedActiveWallSeconds": 19.9659,
+        "renderSubmissions": 461,
+        "renderSubmissionFPS": 23.08936737136818,
+        "rafSampleFPS": 23.08936737136818,
+        "p95Ms": 83.40000000000055,
+        "maxMs": 133.39999999999964,
+        "simulationClockElapsed": 19.965900000000104,
+        "simulationClockRatioToObservedActiveWall": 1.000000000000005,
+        "enemyCount": {
+          "min": 4,
+          "max": 23,
+          "mean": 13.757575757575758
+        },
+        "rendererRanges": {
+          "calls": {
+            "min": 38,
+            "max": 43
+          },
+          "triangles": {
+            "min": 34385,
+            "max": 48013
+          }
+        }
+      },
+      "fireRanges": {
+        "vertices": {
+          "min": 0,
+          "max": 396
+        },
+        "capacity": {
+          "min": 32768,
+          "max": 32768
+        },
+        "drawCalls": {
+          "min": 0,
+          "max": 1
+        },
+        "requests": {
+          "min": 0,
+          "max": 14
+        },
+        "requestCapacity": {
+          "min": 256,
+          "max": 256
+        },
+        "peakVertices": {
+          "min": 0,
+          "max": 396
+        },
+        "optionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "totalOptionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "overflow": {
+          "min": 0,
+          "max": 0
+        },
+        "tongues": {
+          "min": 0,
+          "max": 2
+        },
+        "groundFlows": {
+          "min": 0,
+          "max": 1
+        },
+        "embers": {
+          "min": 0,
+          "max": 10
+        },
+        "projectileCards": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "ownFireProximityObservationCount": 2,
+      "ownFireProximityExamples": [
+        {
+          "performanceNow": 16311.300000000047,
+          "simulationTime": 10.615000000000066,
+          "player": {
+            "x": 4.259716900996133,
+            "y": 1.1843156737919573
+          },
+          "fire": {
+            "kind": "burst",
+            "id": 94,
+            "x": 3.9245838371619435,
+            "y": 1.2369682635086559,
+            "r": 1.06
+          },
+          "distance": 0.3392439618899146,
+          "scope": "Actualtouch motion near own existing fire source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 16601.699999999953,
+          "simulationTime": 10.915000000000083,
+          "player": {
+            "x": 4.946235047919205,
+            "y": 0.9829727477256954
+          },
+          "fire": {
+            "kind": "burst",
+            "id": 94,
+            "x": 3.9245838371619435,
+            "y": 1.2369682635086559,
+            "r": 1.06
+          },
+          "distance": 1.0527511189638465,
+          "scope": "Actualtouch motion near own existing fire source, not forcedposition or exactimageocclusion/damage claim."
+        }
+      ],
+      "visualCoveragePeaks": {
+        "fireTongues": 2,
+        "fireGroundFlows": 1,
+        "fireEmbers": 10,
+        "fireSmoke": 3,
+        "fireballProjectiles": 1,
+        "fireBursts": 1,
+        "tornadoAreas": 0
+      }
+    },
+    {
+      "label": "firewind",
+      "chain": [
+        "fire",
+        "wind"
+      ],
+      "runId": 2,
+      "initialGameTime": 0.9470999999998613,
+      "finalGameTime": 21.446299999999948,
+      "initialHP": 80,
+      "finalHP": 80,
+      "statsDelta": {
+        "casts": 21,
+        "spellHits": 49,
+        "chainHits": 0,
+        "actualDamage": 120.144,
+        "kills": 23,
+        "fireBursts": 46,
+        "fireHits": 44,
+        "areaPulses": 156,
+        "playerDamage": 0
+      },
+      "performance": {
+        "seconds": 20,
+        "startPerformanceNow": 32811,
+        "markerPerformanceNow": 32567.600000000093,
+        "hostStart": 1098.6078784805,
+        "hostEstimatedVideoTrimSeconds": 33.03080594849985,
+        "clockMappingUncertaintySeconds": 0.012789132499960942,
+        "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS.",
+        "label": "firewind",
+        "runId": 2,
+        "endPerformanceNow": 52811,
+        "deliverSeconds": 15,
+        "sampleRows": 510,
+        "activeIntervals": 509,
+        "observedActiveWallSeconds": 19.9658,
+        "renderSubmissions": 509,
+        "renderSubmissionFPS": 25.493594045818348,
+        "rafSampleFPS": 25.493594045818348,
+        "p95Ms": 83.30000000000291,
+        "maxMs": 150.0,
+        "simulationClockElapsed": 19.965800000000097,
+        "simulationClockRatioToObservedActiveWall": 1.0000000000000049,
+        "enemyCount": {
+          "min": 4,
+          "max": 10,
+          "mean": 7.421568627450981
+        },
+        "rendererRanges": {
+          "calls": {
+            "min": 38,
+            "max": 43
+          },
+          "triangles": {
+            "min": 34393,
+            "max": 44219
+          }
+        }
+      },
+      "fireRanges": {
+        "vertices": {
+          "min": 0,
+          "max": 2226
+        },
+        "capacity": {
+          "min": 32768,
+          "max": 32768
+        },
+        "drawCalls": {
+          "min": 0,
+          "max": 1
+        },
+        "requests": {
+          "min": 0,
+          "max": 67
+        },
+        "requestCapacity": {
+          "min": 256,
+          "max": 256
+        },
+        "peakVertices": {
+          "min": 0,
+          "max": 2226
+        },
+        "optionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "totalOptionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "overflow": {
+          "min": 0,
+          "max": 0
+        },
+        "tongues": {
+          "min": 0,
+          "max": 17
+        },
+        "groundFlows": {
+          "min": 0,
+          "max": 7
+        },
+        "embers": {
+          "min": 0,
+          "max": 43
+        },
+        "projectileCards": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "ownFireProximityObservationCount": 56,
+      "ownFireProximityExamples": [
+        {
+          "performanceNow": 33297.30000000005,
+          "simulationTime": 1.6803999999998593,
+          "player": {
+            "x": 0.03268932274208176,
+            "y": 2.4154617153101587
+          },
+          "fire": {
+            "kind": "area",
+            "id": 5,
+            "x": -0.34415896937571583,
+            "y": 2.6274555016865073,
+            "r": 1.1500000000000001
+          },
+          "distance": 0.43238408936301276,
+          "scope": "Actualtouch motion near own existing fire source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 33547.60000000009,
+          "simulationTime": 1.9469999999998573,
+          "player": {
+            "x": 0.21293622745897162,
+            "y": 3.029165305485088
+          },
+          "fire": {
+            "kind": "area",
+            "id": 5,
+            "x": -0.6328434681167407,
+            "y": 2.9041865567251937,
+            "r": 1.1500000000000001
+          },
+          "distance": 0.8549637308621539,
+          "scope": "Actualtouch motion near own existing fire source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 33790.19999999995,
+          "simulationTime": 2.180399999999858,
+          "player": {
+            "x": 0.4226287516245175,
+            "y": 3.547587237069741
+          },
+          "fire": {
+            "kind": "area",
+            "id": 5,
+            "x": -0.8814313006779267,
+            "y": 3.150697335331226,
+            "r": 1.1500000000000001
+          },
+          "distance": 1.3631192956278853,
+          "scope": "Actualtouch motion near own existing fire source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 34066.39999999991,
+          "simulationTime": 2.4469999999998557,
+          "player": {
+            "x": 0.7889465162360685,
+            "y": 4.05009516343351
+          },
+          "fire": {
+            "kind": "area",
+            "id": 7,
+            "x": 0.5893808586626017,
+            "y": 4.078840968710191,
+            "r": 1.1500000000000001
+          },
+          "distance": 0.20162532827929888,
+          "scope": "Actualtouch motion near own existing fire source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 34347.39999999991,
+          "simulationTime": 2.713699999999859,
+          "player": {
+            "x": 1.348103349560527,
+            "y": 4.348517410219276
+          },
+          "fire": {
+            "kind": "area",
+            "id": 7,
+            "x": 0.3963704697727196,
+            "y": 4.42924341482697,
+            "r": 1.1500000000000001
+          },
+          "distance": 0.9551503349154595,
+          "scope": "Actualtouch motion near own existing fire source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 35092.5,
+          "simulationTime": 3.463599999999858,
+          "player": {
+            "x": 3.0609597697015385,
+            "y": 4.615767222632411
+          },
+          "fire": {
+            "kind": "area",
+            "id": 10,
+            "x": 3.035528265924936,
+            "y": 4.571348632418113,
+            "r": 1.1500000000000001
+          },
+          "distance": 0.05118371363007073,
+          "scope": "Actualtouch motion near own existing fire source, not forcedposition or exactimageocclusion/damage claim."
+        }
+      ],
+      "visualCoveragePeaks": {
+        "fireTongues": 17,
+        "fireGroundFlows": 7,
+        "fireEmbers": 43,
+        "fireSmoke": 12,
+        "fireballProjectiles": 0,
+        "fireBursts": 4,
+        "tornadoAreas": 3
+      }
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "contextLoss": [],
+  "allBrowsersClosed": true,
+  "fullRunVictoryRetested": false,
+  "performanceNeedsReview": true,
+  "performanceScope": "Cloud SwiftShader render submissions under native control/livecapture, not GPU-present,25encodedFPS or physicaliPhone/WeChatFPS.",
+  "videos": "video-info.json",
+  "selectedFrames": "selected-frames.json"
+}
