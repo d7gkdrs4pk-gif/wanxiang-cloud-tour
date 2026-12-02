@@ -173,6 +173,11 @@ function finishRun() {
   const snap=run.snapshot(),previousView=journal.view(),view=journal.settle(journalId,snap,run.phase);
   recordNotes($('result-research'),view,previousView);
   const won=run.phase==='won',retired=run.phase==='retired';
+  if(retired){
+    // Retirement can be pressed while a pair is frozen under the pause menu.
+    mirrorEchoes.update(snap,0,state.visualTime);
+    combat.reset(state.runId);
+  }
   setText('result-kicker','万色魔法园 · '+starterNames[starter]);
   setText('result-title',won?'花园守卫已击败':retired?'本次探索已结算':'小法师倒下了');
   const cause=won?'守卫战胜利':retired?'主动收杖':run.result?.cause==='elite-stomp'?'倒在守卫的重击下':'被近身的怪物击倒';
@@ -214,6 +219,7 @@ function newRun() {
   if(!journal.view().starters.includes(starter))starter='ice';
   const seed=hasMirrorOpening()?mirrorOpeningSeed:undefined;
   clearInput();
+  lastDrawnPhase=null;
   Object.assign(state,{runId:state.runId+1,started:true,paused:false,composing:false,returnToPause:false,
     visualTime:0,lastPhase:'new',lastNow:performance.now()});
   renderedEventId=animatedEventId=0;hurtStart=-99;noticeUntil=calloutUntil=0;
@@ -454,12 +460,13 @@ function updateHUD(s) {
   gateMenus();
 }
 const resolveMirrorStaffTip=(id,target)=>mirrorEchoes.getStaffTip(id,target);
+let lastDrawnPhase=null;
 function draw(now) {
   requestAnimationFrame(draw);
   const dt=state.lastNow?clamp((now-state.lastNow)/1000,0,.25):0;
   state.lastNow=now;
   if(!state.ready||state.paused||document.hidden)return;
-  if(state.started && run.phase!=='play' && state.lastPhase===run.phase)return;
+  if(state.started && run.phase!=='play' && lastDrawnPhase===run.phase)return;
   let remaining=dt;
   while(remaining>1e-8 && (!state.started||run.phase==='play')){
     const step=Math.min(remaining,1/60);advance(step);remaining-=step;
@@ -481,6 +488,7 @@ function draw(now) {
   }
   updateHUD(s);
   renderer.render(scene,camera);
+  lastDrawnPhase=state.started?s.phase:'start';
   state.renderFrameCounter++;
   if(state.started){
     frames.push({now,renderFrameCounter:state.renderFrameCounter,time:run.time,runId:state.runId,phase:run.phase,
