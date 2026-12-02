@@ -259,7 +259,11 @@ function finishRun() {
   }
   setText('result-kicker',campaign?(practice?'独立试玩':chapterNumber(chapter))+' · '+chapterTitles[chapter]:'万色魔法园 · '+starterNames[starter]);
   setText('result-title',won?(snap.chapterInfo?.bossName||'花园守卫')+'已击败':retired?'本次探索已结算':'小法师倒下了');
-  const cause=won?'守卫战胜利':retired?'主动收杖':run.result?.cause==='elite-stomp'?'倒在守卫的重击下':'被近身的怪物击倒';
+  const deathCauses = {
+    'elite-stomp':'倒在守卫的重击下',
+    'corridor-charge':'被琉璃角兽的直线冲锋击中',
+  };
+  const cause=won?'守卫战胜利':retired?'主动收杖':deathCauses[run.result?.cause]||'被近身的怪物击倒';
   setText('result-route',cause+' · 收杖时装备'+spell().name);
   setText('result-level',String(run.progress.level));
   setText('result-kills',String(run.stats.kills));setText('result-time',clock(run.time));
