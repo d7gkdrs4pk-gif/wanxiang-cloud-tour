@@ -1,0 +1,398 @@
+{
+  "version": "W.06.1",
+  "source": "d4ddf7c",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "testMethod": "Chromium: normal game clock, real input events from the screen joystick and buttons, read-only comparisons with actual damage and hp. Local full match followed by public elite fight after a display-only correction.",
+  "localFullMatch": {
+    "url": "http://127.0.0.1:3986/wizard-lab/garden-trial.html?v=w061",
+    "browserVersion": "156.0.8078.79",
+    "nativeTouchEvents": 519,
+    "outcome": {
+      "time": 263.18020000005197,
+      "phase": "won",
+      "spellChain": [
+        "fire",
+        "wind",
+        "mirror"
+      ],
+      "starter": "ice",
+      "seed": 3925470215,
+      "elite": {
+        "spawned": true,
+        "id": 621,
+        "defeated": true,
+        "spawnedAt": 255.01573333338942,
+        "defeatedAt": 263.18020000005197
+      },
+      "hp": 38,
+      "kills": 212,
+      "level": 10,
+      "bossDamage": 100
+    },
+    "samples": {
+      "hit": {
+        "time": 1.4165,
+        "visible": [
+          {
+            "enemyId": 1,
+            "amount": 1.8,
+            "text": "1.8",
+            "rect": [
+              128.8,
+              442,
+              20.5,
+              16
+            ]
+          },
+          {
+            "enemyId": 2,
+            "amount": 1.8,
+            "text": "1.8",
+            "rect": [
+              129.8,
+              344,
+              20.5,
+              16
+            ]
+          }
+        ]
+      },
+      "elite": {
+        "time": 94.14026666665943,
+        "row": {
+          "id": 145,
+          "hp": 20.794,
+          "maxHp": 24,
+          "visible": true
+        },
+        "hud": {
+          "name": "精英 · 晶冠菇卫20.79 / 24",
+          "rect": [
+            265.2,
+            457,
+            131.6,
+            26
+          ],
+          "hp": 20.794,
+          "maxHp": 24
+        },
+        "combatName": "晶冠菇卫",
+        "maxHp": 24,
+        "hp": 20.794
+      },
+      "boss": {
+        "time": 256.8972000000555,
+        "row": {
+          "id": 621,
+          "hp": 95.389,
+          "maxHp": 100,
+          "visible": true
+        },
+        "hud": {
+          "name": "首领 · 花园守卫95.39 / 100",
+          "rect": [
+            65,
+            118,
+            260,
+            24.6
+          ],
+          "hp": 95.389,
+          "maxHp": 100
+        },
+        "combatName": "花园守卫",
+        "maxHp": 100,
+        "hp": 95.389
+      }
+    },
+    "earlyWindow": {
+      "gameTime": [
+        7.514899999997005,
+        13.481299999997262
+      ],
+      "samples": 202,
+      "wallSeconds": 5.966399999999999,
+      "submissionsPerWallSecond": 33.69,
+      "p95SubmissionIntervalMs": 66.6,
+      "scope": "single early unpaused observation; software WebGL submissions, not physical device FPS"
+    },
+    "comparisons": {
+      "individual damage": 473,
+      "grouped damage": 253,
+      "hidden during play": 2,
+      "hidden during upgrade": 11,
+      "elite matches sim": 212,
+      "elite below full": 178,
+      "echo damage": 296,
+      "elite removed": 137,
+      "boss matches sim": 12,
+      "boss below full": 9,
+      "hidden during won": 1
+    },
+    "groupSample": {
+      "time": 6.531599999997007,
+      "float": {
+        "enemyId": 19,
+        "firstEventId": 69,
+        "lastEventId": 72,
+        "amount": 3.6,
+        "hits": 2,
+        "text": "3.6",
+        "echo": false,
+        "visible": true
+      },
+      "rendered": {
+        "enemyId": 19,
+        "amount": 3.6,
+        "text": "3.6",
+        "rect": [
+          121.7,
+          466.7,
+          36.6,
+          16.3
+        ]
+      },
+      "firstEnemyHurt": {
+        "id": 69,
+        "enemyId": 19,
+        "damage": 1.8,
+        "hp": 2.2,
+        "source": "sword",
+        "mirrorEchoId": null
+      },
+      "lastEnemyHurt": {
+        "id": 72,
+        "damage": 1.8,
+        "hp": 0.4
+      }
+    },
+    "ordering": {
+      "from": [
+        "ice",
+        "lightning"
+      ],
+      "to": [
+        "lightning",
+        "ice"
+      ],
+      "before": "冰剑 → 雷电\n霜刃雷网\n\n两柄冰剑飞向敌人，命中时可冻结目标、向附近敌人放出雷弧。\n\n每柄冰剑 1.8 伤害 · 施法间隔 1.15 秒",
+      "after": "雷电 → 冰剑\n雷电·冰剑\n\n雷弧在相邻敌人之间跳跃，命中时可冻结目标。\n\n每段雷击 2.3 伤害 · 施法间隔 1.35 秒"
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "contextsLost": []
+  },
+  "publicEliteFight": {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w061",
+    "browserVersion": "156.0.8078.79",
+    "nativeTouchEvents": 156,
+    "outcome": {
+      "time": 77.37186666666743,
+      "phase": "retired",
+      "spellChain": [
+        "ice",
+        "mirror"
+      ],
+      "starter": "ice",
+      "seed": 3010110773,
+      "elite": {
+        "spawned": false,
+        "id": null,
+        "defeated": false,
+        "spawnedAt": null,
+        "defeatedAt": null
+      },
+      "hp": 80,
+      "kills": 54,
+      "level": 4,
+      "bossDamage": 0
+    },
+    "samples": {
+      "hit": {
+        "time": 1.3832999999999993,
+        "visible": [
+          {
+            "enemyId": 1,
+            "amount": 1.8,
+            "text": "1.8",
+            "rect": [
+              244.8,
+              442,
+              20.5,
+              16
+            ]
+          },
+          {
+            "enemyId": 2,
+            "amount": 1.8,
+            "text": "1.8",
+            "rect": [
+              239.8,
+              475,
+              20.5,
+              16
+            ]
+          }
+        ]
+      },
+      "elite-centered": {
+        "time": 76.42186666666744,
+        "cx": 135.0,
+        "value": "精英 · 晶冠菇卫16.04 / 24",
+        "rect": [
+          69.2,
+          472,
+          131.6,
+          26
+        ]
+      },
+      "elite": {
+        "time": 76.42186666666744,
+        "row": {
+          "id": 284,
+          "hp": 16.036,
+          "maxHp": 24,
+          "visible": true
+        },
+        "hud": {
+          "name": "精英 · 晶冠菇卫16.04 / 24",
+          "rect": [
+            69.2,
+            472,
+            131.6,
+            26
+          ],
+          "hp": 16.036,
+          "maxHp": 24
+        },
+        "combatName": "晶冠菇卫",
+        "maxHp": 24,
+        "hp": 16.036
+      }
+    },
+    "earlyWindow": {
+      "gameTime": [
+        7.548199999999988,
+        13.481300000000248
+      ],
+      "samples": 184,
+      "wallSeconds": 5.933100000000002,
+      "submissionsPerWallSecond": 30.84,
+      "p95SubmissionIntervalMs": 66.7,
+      "scope": "single early unpaused observation; software WebGL submissions, not physical device FPS"
+    },
+    "comparisons": {
+      "individual damage": 51,
+      "hidden during play": 2,
+      "grouped damage": 53,
+      "hidden during upgrade": 3,
+      "echo damage": 27,
+      "elite matches sim": 3,
+      "elite stays within horizontal safe margins": 3,
+      "elite below full": 1,
+      "hidden during retired": 1
+    },
+    "groupSample": {
+      "time": 7.198199999999989,
+      "float": {
+        "enemyId": 17,
+        "firstEventId": 73,
+        "lastEventId": 75,
+        "amount": 2.2,
+        "hits": 2,
+        "text": "2.2",
+        "echo": false,
+        "visible": true
+      },
+      "rendered": {
+        "enemyId": 17,
+        "amount": 2.2,
+        "text": "2.2",
+        "rect": [
+          290.7,
+          461.7,
+          36.6,
+          16.3
+        ]
+      },
+      "firstEnemyHurt": {
+        "id": 73,
+        "enemyId": 17,
+        "damage": 1.8,
+        "hp": 0.4,
+        "source": "sword",
+        "mirrorEchoId": null
+      },
+      "lastEnemyHurt": {
+        "id": 75,
+        "damage": 0.4,
+        "hp": 0
+      }
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "contextsLost": []
+  },
+  "buildNotes": {
+    "fullMatch": "The full local run precedes the final elite label edge clamp. 26/27 resources matched the final worktree. Its one HUD module mismatch was expected when the clamp was fixed during QA; full combat checks passed.",
+    "public": "Public gameplay passed. The initial response collector kept the bodyless HTML redirect. The remaining 26 resource bodies matched. Final navigation/asset bytes are checked independently."
+  },
+  "edgeMeasurement": {
+    "method": "Actual DOM rectangles with final overlay and a controlled target, not full gameplay.",
+    "browsers": [
+      "Linux Chromium",
+      "Linux WebKit"
+    ],
+    "widths": [
+      320,
+      390
+    ],
+    "cases": 36,
+    "minLeft": 4,
+    "minRightClearance": 3.953125
+  },
+  "webkitTouch": {
+    "version": "怪诞小法师 · 花园试炼 W.06.1",
+    "time": 1.0720000000000012,
+    "number": {
+      "enemyId": 1,
+      "firstEventId": 9,
+      "lastEventId": 9,
+      "amount": 1.8,
+      "hits": 1,
+      "text": "1.8",
+      "echo": false,
+      "visible": true
+    },
+    "source": {
+      "enemyId": 1,
+      "damage": 1.8
+    },
+    "shown": [
+      "1.8",
+      "1.8"
+    ],
+    "environment": "Linux headless Playwright WebKit 26.5",
+    "touch": true,
+    "physicalIPhone": false,
+    "viewport": [
+      390,
+      844
+    ],
+    "phase": "retired",
+    "pageErrors": []
+  },
+  "orderingSimulation": {
+    "method": "CPU fixture with active trial simulation and real fixed ticks; directly granted matching runes for comparison, no map obstacles, stationary high-HP targets, same movement/time. Fingerprints sum encounter events and positions; exclude styling, labels, list order, windup metadata and source keys. No rendered gameplay or general DPS ranking.",
+    "secondsPerChain": 5,
+    "cases": 154,
+    "comparedFamilyPairs": 68,
+    "sourceHashes": {
+      "simulation.js": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73",
+      "spells.js": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099",
+      "trial-battle.js": "7483480067b10a57bbdc06d693bd3d73f3a3571555b2c458e443784541bad2d7"
+    }
+  }
+}

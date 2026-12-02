@@ -1,3 +1,11 @@
+# 凤鸣山门｜项目状态 V1.72
+
+**怪诞小法师 W.06.1 · 战斗数值**（2026-12-02）。[当前花园试炼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w061) · [实战整屏与验证记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w061/) · [W.05.7 全法术试验场](https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firewindmirror)。
+
+运行源 `d4ddf7c`。法术台按实际主体显示轨迹、单次接触伤害、施法间隔和镜像继承比例。战斗飘字来自实际扣血事件。第二波用一个原有刷怪名额生成精英「晶冠菇卫」，头顶显示实际生命（上限 24）；终局「花园守卫」有固定首领血条（上限 100）。击败精英后继续探索，击败最终守卫才结算胜利。
+
+390×844 云端 Chromium 触控整局在 4 分 23 秒通关；实测普通命中、多击合计、精英与首领的血量更新。整局后修正了精英靠近屏幕边缘时的标签定位，另用 Chromium 和 WebKit 在 320 与 390 CSS 像素宽下测量实际边界。Linux WebKit 26.5 另测实际命中、暂停与主动结算。本轮未进行实体 iPhone 或微信真机测试。
+
 # 凤鸣山门｜项目状态 V1.71
 
 **怪诞小法师 W.06 · 花园试炼，阶段一**（2026-12-02）。[阶段试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w06) · [W.05.7 全法术试验场](https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firewindmirror) · [31 秒触控实录与数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w06/) · [四阶段整体规划](../../wizard-lab/DEVELOPMENT_PLAN.md)。

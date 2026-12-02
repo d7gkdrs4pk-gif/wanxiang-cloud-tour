@@ -1,3 +1,11 @@
+# W.06.1 · 伤害与敌方血条
+
+[进入试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w061) · [手机尺寸实战画面和测试记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w061/)
+
+在「魔法组合」里点「轮换顺序」，预览会显示主体形态、每次直接命中的伤害和施法间隔。一级冰剑接旋风形成贴身剑轮，每次命中 1.08，间隔 1.15 秒。旋风接冰剑形成追敌的寒霜龙卷，每次风场命中 0.85，间隔 1.55 秒。其余附加元素的效果按种类与数量叠加，镜像所在的位置不影响延迟复放。
+
+战斗中暖白色数字是本体伤害，浅蓝色数字是分身伤害。同一目标上短时间内的多次命中合计，并标注击数。第二波开始后会遇到一只 24 生命的精英晶冠菇卫，头顶有血条。4 分 15 秒出现的花园守卫有 100 生命，首领血条固定在顶部。
+
 # W.06 · 花园试炼
 
 [打开成长试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w06) · [整体规划与阶段验收](DEVELOPMENT_PLAN.md) · [触控实录和测试数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w06/)
