@@ -1,0 +1,189 @@
+{
+  "image": "ivory-wind-atlas.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "bytes": 1305829,
+  "SHA256": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "centerRingPixel": [
+    198,
+    198,
+    198,
+    9
+  ],
+  "frames": {
+    "ring": {
+      "cell": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "imageBoundsByAlphaThreshold": {
+        "8": [
+          59,
+          98,
+          627,
+          577
+        ],
+        "40": [
+          77,
+          105,
+          544,
+          550
+        ],
+        "64": [
+          78,
+          106,
+          544,
+          550
+        ],
+        "128": [
+          78,
+          106,
+          543,
+          550
+        ],
+        "192": [
+          79,
+          107,
+          542,
+          549
+        ]
+      }
+    },
+    "band": {
+      "cell": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "imageBoundsByAlphaThreshold": {
+        "8": [
+          627,
+          212,
+          1200,
+          433
+        ],
+        "40": [
+          655,
+          215,
+          1178,
+          420
+        ],
+        "64": [
+          658,
+          216,
+          1177,
+          420
+        ],
+        "128": [
+          660,
+          218,
+          1176,
+          420
+        ],
+        "192": [
+          667,
+          220,
+          1176,
+          419
+        ]
+      }
+    },
+    "column": {
+      "cell": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "imageBoundsByAlphaThreshold": {
+        "8": [
+          234,
+          679,
+          416,
+          1205
+        ],
+        "40": [
+          236,
+          687,
+          411,
+          1202
+        ],
+        "64": [
+          236,
+          690,
+          410,
+          1201
+        ],
+        "128": [
+          236,
+          695,
+          410,
+          1198
+        ],
+        "192": [
+          237,
+          699,
+          410,
+          1194
+        ]
+      }
+    },
+    "wisp": {
+      "cell": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "imageBoundsByAlphaThreshold": {
+        "8": [
+          724,
+          779,
+          1057,
+          1073
+        ],
+        "40": [
+          724,
+          782,
+          1055,
+          1067
+        ],
+        "64": [
+          724,
+          783,
+          1055,
+          1067
+        ],
+        "128": [
+          725,
+          783,
+          1053,
+          1066
+        ],
+        "192": [
+          726,
+          785,
+          1051,
+          1065
+        ]
+      }
+    }
+  },
+  "provenance": {
+    "tool": "OpenAI image_gen.imagegen",
+    "date": "2026-12-02",
+    "original": "/workspace/generated_images/exec-bab06d4d-178c-4d23-a71b-6535ee1b5b1c.png",
+    "styleReference": "Userprovided windringandScolumnimage in chat; originalfourwindmotifs.",
+    "usage": "Lowalpha fringe suppressed in runtime windshader to retainairygaps; alpha-basedUVbounds."
+  }
+}

@@ -14,20 +14,21 @@ const C = {
   lightning: '#c9f5fa', coral: '#ef927e', warm: '#ffdcab', mist: '#d8eef5'
 };
 const SPELL_COLORS=Object.freeze({ice:'#45caff',fire:'#ff6c24',lightning:'#7f43ff',wind:'#3bd5a5',mirror:'#f16fb8'});
-const VISUAL_BUDGET=Object.freeze({version:'W.05.3',maxPools:18,instancedPools:16,electricRibbonBatches:1,fireRibbonBatches:0,fireAtlasBatches:1,fxToneMapped:false,bloom:false,
+const VISUAL_BUDGET=Object.freeze({version:'W.05.4',maxPools:19,instancedPools:16,electricRibbonBatches:1,fireRibbonBatches:0,fireAtlasBatches:1,windAtlasBatches:1,fxToneMapped:false,bloom:false,
   chainTrailSeconds:.78,chainOuterWorldWidth:.48,chainCoreWorldWidth:.055,
   projectileTrailSeconds:.3,hitFlowerSeconds:.45,steamSeconds:.95,
   referenceViewHeight:31,referenceCSSHeight:844,
   referenceCSSPixels:{chainGlow:13.07,chainCore:1.5,swordFullLength:39.2},
   electricity:{vertices:36864,maxTriangles:12288,requests:256,nodeCount:'12–16 uneven points',jitterSeconds:.05,glow:'procedural ribbon edge gradient; no bloom'},
-  fire:{vertices:32768,maxTriangles:10922,requests:256,atlas:[1254,1254],atlasFrames:4,burstVisualSeconds:.85,groundFlow:'cosmetic only; original event radius',shape:'authored crimson-orange-gold S-curves, fine forked tips and transparent gaps; subdivided animated cards',bloom:false},
+  fire:{vertices:32768,maxTriangles:10922,requests:256,atlas:[1254,1254],atlasFrames:4,visualScale:.88,burstVisualSeconds:.85,groundFlow:'cosmetic only; original event radius',shape:'authored crimson-orange-gold S-curves, fine forked tips and transparent gaps; subdivided animated cards',bloom:false},
+  wind:{vertices:24576,requests:128,atlas:[1254,1254],atlasFrames:4,alphaFringeSuppression:[.15,.75],shape:'low open 3D partial ring, narrow rising helix, off-centre ivory S-column and sparse air slivers',damage:'existing snapshot area/blades unchanged'},
   sword:{fullLength:1.44,geometry:'closed diamond cross-section, ridge, pointed blade, gold guard, purple grip and pommel',pools:2},
   tornado:{worldHeight:3.75,iceSwordFullLength:1.13,damageRadius:'snapshot area.r unchanged'},
   shapes:['sword','fireball','chain','tornado','mirror-bolts'],physicalCopies:'snapshot IDs only',
   steamDamageRadius:'event.r, fixed circle',steamCosmeticRadiusMultiplier:1.25});
 const COVERAGE_KEYS=['autoGather','manualGather','muzzle','projectileHeads','projectileTrailSegments',
   'iceFlowers','chainLinks','chainBranches','steamBursts','steamRings','steamPuffs','spawnRings','haloInstances',
-  'swordProjectiles','swordOrbitBlades','tornadoSwords','windupSwords','swordFittings','fireballProjectiles','fireOrbitBodies','tornadoAreas','windRibbons','mirrorProjectiles','mirrorOrbitBodies','lightningOrbitBodies','mirrorEchoes','orbitAreas','areaPulses','fireBursts','electricMainArcs','electricAmbientArcs','electricBranches','electricSecondaryBranches','electricGroundCrawls','electricImpactNodes','fireTongues','fireGroundFlows','fireEmbers','fireSmoke'];
+  'swordProjectiles','swordOrbitBlades','tornadoSwords','windupSwords','swordFittings','fireballProjectiles','fireOrbitBodies','tornadoAreas','windRibbons','mirrorProjectiles','mirrorOrbitBodies','lightningOrbitBodies','mirrorEchoes','orbitAreas','areaPulses','fireBursts','electricMainArcs','electricAmbientArcs','electricBranches','electricSecondaryBranches','electricGroundCrawls','electricImpactNodes','fireTongues','fireGroundFlows','fireEmbers','fireSmoke','windRingStrips','windHelicalBands','windColumns','windWisps','windGroundSweeps'];
 
 // One bounded, non-instanced ribbon draw contains every electrical filament.
 // Alpha is interpolated across the strip, providing soft optical glow without
@@ -200,6 +201,8 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
       const breathe=1+Math.sin(r.phase*2.7+r.seed)*.022*tip;
       x=r.x+axis.x*v*height+side.x*((u-.5)*width*breathe+bend);y=r.y+axis.y*v*height+side.y*((u-.5)*width*breathe+bend);z=r.z+axis.z*v*height+side.z*((u-.5)*width*breathe+bend);
     }
+    // W054: scale visual dimensions only, about this exact emitter/tip.
+    x=r.x+(x-r.x)*.88;y=r.y+(y-r.y)*.88;z=r.z+(z-r.z)*.88;
     positions[i*3]=x;positions[i*3+1]=y;positions[i*3+2]=z;
     uvs[i*2]=frame.u0+(frame.u1-frame.u0)*u;uvs[i*2+1]=frame.v0+(frame.v1-frame.v0)*v;
     localUVs[i*2]=u;localUVs[i*2+1]=v;alphas[i]=r.alpha;emberFlags[i]=mode===2?1:0;
@@ -226,7 +229,93 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
     if(n)for(const name of['position','uv','fireAlpha','fireLocalUV','fireEmber']){const a=geometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
     peakVertices=Math.max(peakVertices,n);totalDrops+=frameDrops;
   }
-  function snapshot(){return{version:'W.05.3',vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,tongues,groundFlows,embers,projectileCards,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),spriteGeometry:'single bounded dynamic subdivided-card mesh; vertices are actual active buffer vertices',projectileAnchor:'rightmost painted tip at original projectile front',depthTest:true,depthWrite:false};}
+  function snapshot(){return{version:'W.05.4',visualScale:.88,vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,tongues,groundFlows,embers,projectileCards,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),spriteGeometry:'single bounded dynamic subdivided-card mesh; vertices are actual active buffer vertices',projectileAnchor:'rightmost painted tip at original projectile front',depthTest:true,depthWrite:false};}
+  function reset(){clear();peakVertices=totalDrops=0;}
+  return{ready,queue,clear,flush,snapshot,reset,dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();atlas?.dispose();mesh.removeFromParent();}};
+}
+
+// W05.4 ivory wind: a single bounded mesh contains true world-space partial
+// ring walls, rising helical strips, one off-centre S-column and sparse wisps.
+// The translucent middle remains open; no filled disk or opaque cone is added.
+function createIvoryWindBatch(group,cameraNormal,right,front){
+  const capacity=24576,requestCapacity=128,positions=new Float32Array(capacity*3),uvs=new Float32Array(capacity*2),alphas=new Float32Array(capacity);
+  const geometry=new THREE.BufferGeometry();
+  for(const[name,array,size]of[['position',positions,3],['uv',uvs,2],['windAlpha',alphas,1]])geometry.setAttribute(name,new THREE.BufferAttribute(array,size).setUsage(THREE.DynamicDrawUsage));
+  const material=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,alphaTest:.004,depthTest:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false});
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader='attribute float windAlpha; varying float vWindAlpha;\n'+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWindAlpha=windAlpha;');
+    shader.fragmentShader='varying float vWindAlpha;\n'+shader.fragmentShader;
+    // Reject the atlas's low-alpha generation haze before applying effect fade.
+    // Its central ring alpha9/255 maps to zero, preserving a true clear centre.
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a=smoothstep(.15,.75,diffuseColor.a)*vWindAlpha;');
+  };
+  material.customProgramCacheKey=()=> 'w054-ivory-world-wind-v1';
+  const mesh=new THREE.Mesh(geometry,material);mesh.name='W054-ivory-wind-world-batch';mesh.visible=false;mesh.frustumCulled=false;mesh.renderOrder=8;geometry.setDrawRange(0,0);group.add(mesh);
+  const size=1254,frameData=[['ring',78,106,544,550],['band',658,216,1177,420],['column',236,690,410,1201],['wisp',724,783,1055,1067]];
+  const frames=frameData.map(([name,x0,y0,x1,y1])=>({name,u0:(x0-1.5)/size,u1:(x1+1.5)/size,v0:1-(y1+1.5)/size,v1:1-(y0-1.5)/size,aspect:(x1-x0+3)/(y1-y0+3),bbox:[x0,y0,x1,y1]}));
+  const atlasURL=new URL('./assets/ivory-wind-atlas.png?v=w054',import.meta.url).href;
+  let atlas=null,assetLoaded=false,assetError=null,disposed=false,atlasWidth=0,atlasHeight=0,rgbaBytes=0,mipRGBABytes=0;
+  const ready=new THREE.TextureLoader().loadAsync(atlasURL).then(texture=>{
+    if(disposed){texture.dispose();return;}
+    texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.ClampToEdgeWrapping;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.flipY=true;texture.needsUpdate=true;
+    atlas=texture;atlasWidth=texture.image?.naturalWidth||texture.image?.width||0;atlasHeight=texture.image?.naturalHeight||texture.image?.height||0;rgbaBytes=atlasWidth*atlasHeight*4;
+    for(let w=atlasWidth,h=atlasHeight;w&&h;w=Math.floor(w/2),h=Math.floor(h/2))mipRGBABytes+=w*h*4;
+    material.map=atlas;material.needsUpdate=true;assetLoaded=true;
+  }).catch(()=>{assetError='旋风资源没能读出来，请重新召唤。';throw new Error(assetError);});
+  const requests=Array.from({length:requestCapacity},()=>({mode:0,x:0,y:0,z:0,r:1,height:1,phase:0,alpha:1,seed:0,span:Math.PI,depth:0})),order=new Uint16Array(requestCapacity);
+  const axis=new THREE.Vector3(),across=new THREE.Vector3(),screenUp=new THREE.Vector3().crossVectors(cameraNormal,right).normalize();
+  let n=0,count=0,frameDrops=0,totalDrops=0,peakVertices=0,ringStrips=0,helicalBands=0,columns=0,wisps=0,groundSweeps=0;
+  function queue(mode,x,y,z,r,height,phase,alpha,seed=0,span=Math.PI*1.05){
+    if(disposed||alpha<=.005||r<=.001||height<=.001)return;
+    if(count>=requestCapacity){frameDrops++;return;}
+    const q=requests[count++];q.mode=mode;q.x=x;q.y=y;q.z=z;q.r=r;q.height=height;q.phase=phase;q.alpha=clamp(alpha);q.seed=seed;q.span=span;q.depth=x*cameraNormal.x+y*cameraNormal.y+z*cameraNormal.z+(mode===1||mode===2?height*.3:0);
+  }
+  function vertex(q,u,v,frame,repeatU){
+    let x,y,z,tu=u,tv=v,alpha=q.alpha;
+    if(q.mode===0){
+      const a=q.phase+u*q.span,edge=Math.sin(u*Math.PI)**.32,rr=q.r*(1+Math.sin(a*3+q.seed)*.015)+(v-.5)*q.height*.18;
+      x=q.x+(right.x*Math.cos(a)+front.x*Math.sin(a))*rr;y=q.y+v*q.height*edge+Math.sin(a*2+q.phase*.3)*q.height*.06;z=q.z+(right.z*Math.cos(a)+front.z*Math.sin(a))*rr;
+      alpha*=.28+.72*edge;
+    }else if(q.mode===1){
+      // A narrow rear S-column is bent in world space, independent of the
+      // low ring. Its authored width and gaps never become a filled cone.
+      const width=Math.min(q.height*frame.aspect,q.r*.9)*(1-u*.28),bend=Math.sin(u*Math.PI*2-q.phase*.7+q.seed)*q.r*.13*u;
+      x=q.x+right.x*(bend+(v-.5)*width)+front.x*Math.sin(u*4+q.phase)*q.r*.04*u;y=q.y+u*q.height;z=q.z+right.z*(bend+(v-.5)*width)+front.z*Math.sin(u*4+q.phase)*q.r*.04*u;
+      tu=v;tv=u;alpha*=1-smooth((u-.93)/.07);
+    }else if(q.mode===2){
+      const a=q.phase+u*TAU*.82,rr=q.r*(.31*(1-u)+.035),width=q.r*.18*(.7+.3*Math.sin(u*Math.PI))*(1-u*.45);
+      const dx=(right.x*Math.cos(a)+front.x*Math.sin(a))*rr,dz=(right.z*Math.cos(a)+front.z*Math.sin(a))*rr;
+      axis.set((right.x*-Math.sin(a)+front.x*Math.cos(a))*rr*TAU*.82,q.height,(right.z*-Math.sin(a)+front.z*Math.cos(a))*rr*TAU*.82).normalize();across.crossVectors(cameraNormal,axis);if(across.lengthSq()<1e-8)across.copy(right);else across.normalize();
+      x=q.x+dx+across.x*(v-.5)*width;y=q.y+u*q.height+across.y*(v-.5)*width;z=q.z+dz+across.z*(v-.5)*width;
+      tu=repeatU;alpha*=Math.sin(u*Math.PI)**.3;
+    }else if(q.mode===3){
+      const width=q.r,height=width/frame.aspect,a=Math.sin(q.phase+q.seed)*.25,rx=right.x*Math.cos(a)+screenUp.x*Math.sin(a),ry=screenUp.y*Math.sin(a),rz=right.z*Math.cos(a)+screenUp.z*Math.sin(a),ux=-right.x*Math.sin(a)+screenUp.x*Math.cos(a),uy=screenUp.y*Math.cos(a),uz=-right.z*Math.sin(a)+screenUp.z*Math.cos(a);
+      x=q.x+rx*(u-.5)*width+ux*(v-.5)*height;y=q.y+ry*(u-.5)*width+uy*(v-.5)*height;z=q.z+rz*(u-.5)*width+uz*(v-.5)*height;
+    }else{
+      const a=q.phase,rx=right.x*Math.cos(a)+front.x*Math.sin(a),rz=right.z*Math.cos(a)+front.z*Math.sin(a),fx=-right.x*Math.sin(a)+front.x*Math.cos(a),fz=-right.z*Math.sin(a)+front.z*Math.cos(a),width=q.r*2,height=width/frame.aspect;
+      x=q.x+rx*(u-.5)*width+fx*(v-.5)*height;y=q.y;z=q.z+rz*(u-.5)*width+fz*(v-.5)*height;
+    }
+    const i=n++;positions[i*3]=x;positions[i*3+1]=y;positions[i*3+2]=z;uvs[i*2]=frame.u0+(frame.u1-frame.u0)*tu;uvs[i*2+1]=frame.v0+(frame.v1-frame.v0)*tv;alphas[i]=alpha;
+  }
+  function draw(q){
+    const frame=frames[q.mode===1?2:q.mode===3?3:q.mode===4?0:1],long=q.mode===0||q.mode===2?32:q.mode===1?16:2,cross=q.mode===1?2:1,needed=long*cross*6;
+    if(n+needed>capacity){frameDrops++;return;}
+    for(let i=0;i<long;i++)for(let j=0;j<cross;j++){
+      const u0=i/long,u1=(i+1)/long,v0=j/cross,v1=(j+1)/cross,ru0=q.mode===2?(i%8)/8:u0,ru1=q.mode===2?(i%8+1)/8:u1;
+      vertex(q,u0,v0,frame,ru0);vertex(q,u1,v0,frame,ru1);vertex(q,u1,v1,frame,ru1);vertex(q,u0,v0,frame,ru0);vertex(q,u1,v1,frame,ru1);vertex(q,u0,v1,frame,ru0);
+    }
+    if(q.mode===0)ringStrips++;else if(q.mode===1)columns++;else if(q.mode===2)helicalBands++;else if(q.mode===3)wisps++;else groundSweeps++;
+  }
+  function clear(){count=n=frameDrops=ringStrips=helicalBands=columns=wisps=groundSweeps=0;mesh.visible=false;geometry.setDrawRange(0,0);}
+  function flush(){
+    for(let i=0;i<count;i++){let j=i;while(j>0&&requests[order[j-1]].depth>requests[i].depth){order[j]=order[j-1];j--;}order[j]=i;}
+    for(let i=0;i<count;i++)draw(requests[order[i]]);
+    geometry.setDrawRange(0,n);mesh.visible=n>0&&assetLoaded&&!disposed;
+    if(n)for(const name of['position','uv','windAlpha']){const a=geometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
+    peakVertices=Math.max(peakVertices,n);totalDrops+=frameDrops;
+  }
+  function snapshot(){return{version:'W.05.4',vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,ringStrips,helicalBands,columns,wisps,groundSweeps,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),alphaFringeSuppression:[.15,.75],geometry:'actual world-space partial cylindrical ring strips/helical strips with rear S-column and sparse wisps; not a filled cone/disk',depthTest:true,depthWrite:false};}
   function reset(){clear();peakVertices=totalDrops=0;}
   return{ready,queue,clear,flush,snapshot,reset,dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();atlas?.dispose();mesh.removeFromParent();}};
 }
@@ -324,10 +413,11 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   const euler=new THREE.Euler(0,0,0,'YXZ'), cloudMap=softTexture(true), shadowMap=softTexture(false),spellMap=spellTexture();
   const pools=[], effects=[], history=new Map(), hurts=new Map(), launches=new Map(), seen=new Set();
   const electricity=createElectricRibbonBatch(group,cameraNormal,right,front);
-  const flames=createFireRibbonBatch(group,cameraNormal,right,front);
+  const flames=createFireRibbonBatch(group,cameraNormal,right,front),air=createIvoryWindBatch(group,cameraNormal,right,front);
+  const ready=Promise.all([flames.ready,air.ready]);
   let visualNow=0, runId=null, disposed=false, aliveMap=new Map(),lastMuzzle=-99,latestSpell=null,latestConfigVersion=null;
   const coverage=Object.fromEntries(COVERAGE_KEYS.map(k=>[k,0])),peakCoverage={...coverage};
-  const stats={version:'W.05.3',softwareRendering,frames:0,eventCount:0,visibleEnemies:0,visibleModels:0,frozenEnemies:0,
+  const stats={version:'W.05.4',softwareRendering,frames:0,eventCount:0,visibleEnemies:0,visibleModels:0,frozenEnemies:0,
     activeEffects:0,drawCalls:0,triangles:0,peakDrawCalls:0,peakTriangles:0,poolOverflows:0,
     cosmeticBudgetDrops:0,cosmeticEventEvictions:0,lastActualHit:null,lastChainHit:null,lastSteam:null,lastEliteImpact:null,lastSpellHit:null,lastFireBurst:null};
 
@@ -439,10 +529,10 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     put(mirrors,bWorld.x,bWorld.y,bWorld.z,size*.64,size*.83,size*.55,'#ffd2f5',alpha*.94,q1);
   }
   function ribbon(x,y,h,r,height,tint,alpha,rotation=0){
-    world(x,y,h);q1.setFromAxisAngle(Y,yaw+rotation);
-    const before=wind.n;put(wind,position.x,position.y,position.z,r,height,r,tint,alpha,q1);
-    coverage.windRibbons+=wind.n-before;
+    // Shared orbit/pulse wind is a low curved strip, never a green cone.
+    world(x,y,h);air.queue(0,position.x,position.y,position.z,r,Math.min(r*.42,.18+height*.28),rotation,alpha*.85,rotation,Math.PI*.95);
   }
+
   function flower(e,age,duration,size=1){
     const k=clamp(age/duration),alpha=1-smooth(k),h=e.chipHeight??impactHeight(e.enemyId);
     const before=halos.n+orbs.n;
@@ -585,8 +675,10 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
         addFX('burst',e,.85);stats.lastFireBurst={id:e.id,x:e.x,y:e.y,r:e.r,time:e.time,hitIds:[...(e.hitIds||[])]};
       }else if(e.type==='areaPulse'){
+        if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
         if((e.hitIds||e.targetIds||[]).length)addFX('areaPulse',e,.22);
       }else if(e.type==='spellArea'){
+        if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
         addFX('areaBorn',e,.32);
       }else if(e.type==='steamBulge'){
         addFX('bulge',e,.16);stats.lastSteam={phase:'bulge',x:e.x,y:e.y,time:e.time};
@@ -828,7 +920,23 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         // height explicit, while the real ground collision radius remains a.r.
         const r=a.r||1,worldHeight=3.75+Math.sin((a.age||0)*8)*.07,height=worldHeight/1.5;
         const burning=carrier==='fire'||!!mods.fire;
-        if(!burning){ribbon(a.x,a.y,.07,r,height,'#159b79',fade*.84,rot);ribbon(a.x,a.y,.12,r*.82,height*.97,'#83ffe0',fade*.9,rot+2.1);ribbon(a.x,a.y,.06,r*.68,height*.94,'#ddfff1',fade*.72,rot+4.2);}
+        world(a.x,a.y,.075,aWorld);
+        if(!burning){
+          air.queue(0,aWorld.x,aWorld.y,aWorld.z,r*.97,r*.49,rot,fade*.9,a.id||0,Math.PI*1.03);
+          air.queue(0,aWorld.x,aWorld.y+.07,aWorld.z,r*.92,r*.36,rot+Math.PI*.96,fade*.67,(a.id||0)+7,Math.PI*.86);
+          air.queue(4,aWorld.x,aWorld.y-.025,aWorld.z,r*.98,.1,-rot*.38,fade*.18,a.id||0);
+          if(carrier==='wind'){
+            world(a.x-r*.14,a.y-r*.32,.16,bWorld);air.queue(1,bWorld.x,bWorld.y,bWorld.z,r,worldHeight*.87,(a.age||0)*1.8,fade*.78,a.id||0);
+            air.queue(2,bWorld.x,bWorld.y+.05,bWorld.z,r,worldHeight*.77,-rot*.7,fade*.67,(a.id||0)+3);
+            for(let j=0;j<2;j++){
+              const u=((a.age||0)*.54+j*.47)%1,angle=rot+j*Math.PI*.9;world(a.x+Math.cos(angle)*r*1.05,a.y+Math.sin(angle)*r*1.05,.35+u*worldHeight*.72,bWorld);
+              air.queue(3,bWorld.x,bWorld.y,bWorld.z,r*.48,.1,rot+j,fade*Math.sin(u*Math.PI)*.55,(a.id||0)+j);
+            }
+          }
+        }else{
+          // Mixed fire/wind keeps only a restrained low air edge.
+          air.queue(0,aWorld.x,aWorld.y,aWorld.z,r*.98,r*.26,rot,fade*.37,a.id||0,Math.PI*.78);
+        }
         floor(shadows,a.x,a.y,.012,r*.8,r*.54,'#245f56',fade*.16);
         if(carrier==='fire'||mods.fire){
           // Three staggered artwork layers keep a real spatial arrangement,
@@ -864,7 +972,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   }
   function reset(nextRunId=null) {
     effects.length=0;history.clear();hurts.clear();launches.clear();seen.clear();runId=nextRunId;
-    hasStaffTip=false;lastMuzzle=-99;latestSpell=null;latestConfigVersion=null;electricity.reset();flames.reset();
+    hasStaffTip=false;lastMuzzle=-99;latestSpell=null;latestConfigVersion=null;electricity.reset();flames.reset();air.reset();
     for(const p of pools){p.n=0;p.mesh.count=0;}
     stats.frames=stats.eventCount=stats.visibleEnemies=stats.visibleModels=stats.frozenEnemies=stats.activeEffects=0;
     stats.drawCalls=stats.triangles=stats.peakDrawCalls=stats.peakTriangles=stats.poolOverflows=0;
@@ -877,10 +985,10 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     latestSnapshotTime=snapshot.time??time??0;visualNow=snapshot.elapsedVisualTime??latestSnapshotTime;
     if(snapshot.configVersion!==undefined&&snapshot.configVersion!==latestConfigVersion){
       latestConfigVersion=snapshot.configVersion;
-      for(let i=effects.length-1;i>=0;i--)if((effects[i].type==='chain'||effects[i].type==='burst'||effects[i].type==='steam'||effects[i].type==='bulge')&&effects[i].event.configVersion!==undefined&&effects[i].event.configVersion!==latestConfigVersion)effects.splice(i,1);
+      for(let i=effects.length-1;i>=0;i--)if((effects[i].type==='chain'||effects[i].type==='burst'||effects[i].type==='steam'||effects[i].type==='bulge'||effects[i].type==='areaPulse'||effects[i].type==='areaBorn')&&effects[i].event.configVersion!==undefined&&effects[i].event.configVersion!==latestConfigVersion)effects.splice(i,1);
       for(const[id,l]of launches)if(l.carrier==='fire'&&l.configVersion!==undefined&&l.configVersion!==latestConfigVersion)launches.delete(id);
     }
-    electricity.clear();flames.clear();
+    electricity.clear();flames.clear();air.clear();
     hasStaffTip=!!options.staffTip;if(hasStaffTip)liveStaffTip.copy(options.staffTip);
     latestPlayer=snapshot.player;latestSpell=snapshot.spell||latestSpell;aliveMap.clear();for(const e of snapshot.enemies||[])aliveMap.set(e.id,e);
     for(const p of pools)p.n=0;stats.visibleEnemies=stats.visibleModels=stats.frozenEnemies=0;
@@ -901,7 +1009,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       const f=effects[i],age=Math.max(0,visualNow-f.born);
       if(age>=f.duration){effects.splice(i,1);continue;}drawFX(f,age);
     }
-    electricity.flush();flames.flush(visualNow);
+    electricity.flush();flames.flush(visualNow);air.flush();
     for(const e of snapshot.enemies||[]){
       const old=history.get(e.id)||{};Object.assign(old,e);history.set(e.id,old);
     }
@@ -910,7 +1018,8 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     if(history.size>96)for(const id of history.keys()){if(!aliveMap.has(id))history.delete(id);if(history.size<=64)break;}
     stats.drawCalls=stats.triangles=0;
     for(const p of pools){p.mesh.count=p.n;if(p.n){p.mesh.instanceMatrix.needsUpdate=true;p.mesh.instanceColor.needsUpdate=true;if(p.faded)p.geometry.attributes.visualAlpha.needsUpdate=true;stats.drawCalls++;stats.triangles+=p.n*p.triangles;}}
-    const electric=electricity.snapshot(),fire=flames.snapshot();stats.drawCalls+=electric.drawCalls+fire.drawCalls;stats.triangles+=electric.triangles+fire.triangles;
+    const electric=electricity.snapshot(),fire=flames.snapshot(),windArt=air.snapshot();stats.drawCalls+=electric.drawCalls+fire.drawCalls+windArt.drawCalls;stats.triangles+=electric.triangles+fire.triangles+windArt.triangles;
+    coverage.windRingStrips=windArt.ringStrips;coverage.windHelicalBands=windArt.helicalBands;coverage.windColumns=windArt.columns;coverage.windWisps=windArt.wisps;coverage.windGroundSweeps=windArt.groundSweeps;coverage.windRibbons=windArt.ringStrips+windArt.helicalBands;
     coverage.fireTongues=fire.tongues;coverage.fireGroundFlows=fire.groundFlows;coverage.fireEmbers=fire.embers;
     coverage.chainLinks=coverage.electricMainArcs=electric.main;coverage.chainBranches=coverage.electricBranches=electric.branches;
     coverage.electricAmbientArcs=electric.ambient;coverage.electricSecondaryBranches=electric.secondary;coverage.electricGroundCrawls=electric.ground;
@@ -920,7 +1029,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   function snapshot() {
     return {...stats,drawCalls:stats.drawCalls,triangles:Math.round(stats.triangles),
       visualBudget:{...VISUAL_BUDGET,referenceCSSPixels:{...VISUAL_BUDGET.referenceCSSPixels}},
-      visualCoverage:{...coverage},peakVisualCoverage:{...peakCoverage},electricity:electricity.snapshot(),fire:flames.snapshot(),
+      visualCoverage:{...coverage},peakVisualCoverage:{...peakCoverage},electricity:electricity.snapshot(),fire:flames.snapshot(),wind:air.snapshot(),
       visualOpacity:Object.fromEntries(pools.filter(p=>p.faded).map(p=>{
         const a=p.geometry.attributes.visualAlpha.array;let min=1,max=0,sum=0;
         for(let i=0;i<p.n;i++){min=Math.min(min,a[i]);max=Math.max(max,a[i]);sum+=a[i];}
@@ -937,7 +1046,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   function dispose() {
     if(disposed)return;disposed=true;group.removeFromParent();
     for(const p of pools){p.geometry.dispose();p.material.dispose();}
-    electricity.dispose();flames.dispose();cloudMap.dispose();shadowMap.dispose();spellMap.dispose();reset();
+    electricity.dispose();flames.dispose();air.dispose();cloudMap.dispose();shadowMap.dispose();spellMap.dispose();reset();
   }
-  return {ready:flames.ready,update,snapshot,reset,dispose};
+  return {ready,update,snapshot,reset,dispose};
 }

@@ -1,17 +1,17 @@
 {
-  "version": "W.05.3",
-  "entry": "wizard-lab/spell-garden.html?v=w053",
-  "scope": "Original authored ornamental red/orange/gold flame atlas, animated layered 2.5D fire at real existing projectiles/bursts/areas; W052 gameplay/world/electricity preserved.",
+  "version": "W.05.4",
+  "entry": "wizard-lab/spell-garden.html?v=w054&spell=wind",
+  "scope": "Firevisualdimensions.88 anchoredscale, originalfireatlasunchanged; airyivory3Dwindring/helix+taperedScolumn; gameplay/world/model/camera/electricitypreserved.",
   "runtimeFiles": [
     {
       "path": "wizard-lab/spell-garden.html",
       "bytes": 5611,
-      "SHA256": "bf551604c3029fb2e350bf5c90c694bea966f2ac9187ec9a1d8614aa007c066a"
+      "SHA256": "381bfb43bee2a67101d4fcad3b13d595d1f93929664ae024f75808c83b59025f"
     },
     {
       "path": "wizard-lab/atelier/main.js",
-      "bytes": 22454,
-      "SHA256": "d83d814b8f9e1c347bd785e4955d6c30fd6d4e1a1ac7c7f99525e77c6052eec6"
+      "bytes": 22497,
+      "SHA256": "189c4bfe3553f9588f3a93b6782641c8df7d6c09f7904540fdadae6664a0ad83"
     },
     {
       "path": "wizard-lab/atelier/style.css",
@@ -50,8 +50,8 @@
     },
     {
       "path": "wizard-lab/atelier/combat-renderer.js",
-      "bytes": 70776,
-      "SHA256": "39ca01104c036841e9d61f2dc536da0709448fdc252de23cc718d2ebf5ba154a"
+      "bytes": 82008,
+      "SHA256": "fed10706d3a4f77caac082e77cef85e0d0e8ed15588712b876299bb76eedc516"
     },
     {
       "path": "wizard-lab/atelier/audio.js",
@@ -97,14 +97,20 @@
       "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
       "bytes": 827272,
       "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e"
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ivory-wind-atlas.png",
+      "bytes": 1305829,
+      "SHA256": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266"
     }
   ],
   "qualityProfiles": {
     "software": "DPR0.75/MSAA4/baked contact AO and shadows",
     "hardware": "DPR<=2/MSAA/dynamic shadow pass",
-    "effects": "16 originalfixedinstancepools +1 originalelectricbatch +1 boundedfireatlasbatch; originaltransparent1254x1254RGBAatlas827272B; no bloom",
+    "effects": "16 originalfixedinstancepools +1 originalelectricbatch +1 fireatlasbatch +1 boundedwindbatch; no bloom",
     "electricDecor": "Phone-readable fine fork cores and sustained first.2s brightness; root actual-capture correction, fixed geometry budget unchanged",
-    "fire": "Authored crimsonouter/orangebody/goldinner curvedforktips andnegativegaps. Alpha atlasUVcropped per4sprites, lightly animated3D quads with realdepthtest; embers/groundplumes follow same existing simulation events; loadedbeforestart."
+    "fire": "Original827272B RGBAfireatlasbyteunchanged; drawnsize.88 peremitter/projectileanchor, no damage/target/lifetimechange",
+    "wind": "Original1254x1254RGBA1305829Bwindatlas; lowalphafringe suppressed; worldspacepartialring/helix+taperedScolumn+loosewisps, hollowcenter, realdepthtest; readyjoinsbothatlasassets"
   },
   "map": {
     "bounds": {
