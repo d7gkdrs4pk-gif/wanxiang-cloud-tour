@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>花园试炼 W.06.2 · 镜像升阶与法术成长</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0 auto; max-width: 760px; padding: 28px 18px 48px; background: #faf7ec; color: #303c34; font: 16px/1.65 system-ui, "PingFang SC", sans-serif }
+    h1, h2 { font-family: "Songti SC", serif; line-height: 1.25; margin: 0 0 12px }
+    h1 { font-size: clamp(28px, 5vw, 37px) }
+    h2 { font-size: 23px }
+    a { color: #364e40; text-underline-offset: 3px }
+    nav { display: flex; gap: 12px; align-items: center; flex-wrap: wrap }
+    nav a { display: inline-block; padding: 8px 14px; border: 1px solid #5e7162; border-radius: 8px; text-decoration: none }
+    nav a:first-child { background: #344e3e; color: #fffced }
+    section { margin-top: 30px }
+    p { margin: 8px 0 14px }
+    .pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; max-width: 574px; margin: 12px auto }
+    figure { margin: 0 }
+    img, video { display: block; width: 100%; height: auto; border-radius: 8px; background: #282b38 }
+    figcaption { margin-top: 6px; font-size: 14px }
+    video { max-width: 320px; margin: 12px auto; aspect-ratio: 390 / 844 }
+    .meta { color: #49584d; font-size: 14px }
+    footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid #c9cbbf }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>花园试炼 W.06.2</h1>
+    <nav aria-label="试玩入口">
+      <a href="../../garden-trial.html?v=w062&amp;route=mirror">试玩镜像路线</a>
+      <a href="../../garden-trial.html?v=w062">进入普通局</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>同一枚镜像，从一位分身到两位</h2>
+      <p>两张图都只在冰剑后接一枚镜像。一阶出现一位分身。升到二阶后，两位分身从左右两侧各出一次冰剑，第二位比第一位晚约 0.3 秒出手。</p>
+      <div class="pair">
+        <figure><a href="rank-one.png"><img src="rank-one.png" alt="冰剑接一阶镜像，主角身边出现一位分身" width="390" height="844"></a><figcaption>一阶 · 一位分身</figcaption></figure>
+        <figure><a href="rank-two.png"><img src="rank-two.png" alt="同一连接位升到二阶，主角左右各出现一位分身" width="390" height="844"></a><figcaption>二阶 · 左右各一位</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>二阶镜像实战</h2>
+      <video controls playsinline preload="metadata" poster="rank-two.png" width="390" height="844" aria-label="二阶镜像连续十四秒实战"><source src="rank-two-touch.mp4" type="video/mp4"></video>
+      <p class="meta">云端 Chromium 触控实录，390 × 844 竖屏，连续 14 秒原速。片段取自公网版本 <code>ff45627</code>，保留游戏原声。从选择二阶镜像开始，可以看到同一枚镜像召出的两位小法师。<a href="rank-two-touch.mp4">直接打开录像</a></p>
+    </section>
+    <section>
+      <h2>第四、第五门法术何时能学</h2>
+      <p>算上起手法术，前三门可以在开局阶段学到并自由组合。击败首位精英晶冠菇卫，可提前解锁第四门的学习机会。错过精英，在 2 分 35 秒进入「晶庭骚动」时也会解锁。到 3 分 45 秒进入「守卫将至」，第五门才进入升级候选。解锁后，仍需在升级时选中相应法术。</p>
+      <div class="pair">
+        <figure><a href="hint-3.png"><img src="hint-3.png" loading="lazy" alt="已学三门时，升级选项上方显示第四门的解锁条件" width="390" height="844"></a><figcaption>已学三门 · 查看第四门条件</figcaption></figure>
+        <figure><a href="hint-4.png"><img src="hint-4.png" loading="lazy" alt="已学四门时，升级选项上方显示第五门的解锁条件" width="390" height="844"></a><figcaption>已学四门 · 查看第五门条件</figcaption></figure>
+      </div>
+      <p class="meta">8 组相同种子的模拟对局都优先选学新法术。旧版最快在 1 分 50 秒学齐五门，新版最快在 3 分 52 秒学齐。<a href="comparison.json">逐局模拟数据</a></p>
+    </section>
+  </main>
+  <footer><a href="checks.json">查看运行环境及战斗验证记录</a></footer>
+</body>
+</html>

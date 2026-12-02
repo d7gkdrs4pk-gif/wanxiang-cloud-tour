@@ -1,0 +1,598 @@
+{
+  "version": "W.06.2",
+  "runtimeGit": "ff45627",
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "publicChromium": {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062&route=mirror",
+    "engine": "156.0.8078.79",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "framebuffer": [
+      292,
+      633
+    ],
+    "nativeTouchEvents": 153,
+    "checksPassed": [
+      "freshStart",
+      "earnedLearn",
+      "voluntaryConfig",
+      "rank1Chain",
+      "earnedTrain",
+      "rank2NoEdit",
+      "oneGhostBeforeTraining",
+      "twoGhostsAfterTraining",
+      "bothGhostsReleaseAndHit",
+      "rank2WorkbenchDisplaysCountAndShare",
+      "frozenBeforeRetire",
+      "retireCleanup",
+      "resultFrameSubmitted",
+      "restartNoGhosts"
+    ],
+    "rankOne": {
+      "state": {
+        "time": 21.112500000000136,
+        "phase": "play",
+        "spellChain": [
+          "ice",
+          "mirror"
+        ],
+        "seed": 29911,
+        "rank": 1,
+        "hp": 80,
+        "xp": 2,
+        "level": 2,
+        "kills": 14
+      },
+      "drawCalls": 2,
+      "ghosts": [
+        {
+          "id": 66,
+          "sourceCastId": 24,
+          "castId": 25,
+          "echoIndex": 0,
+          "phase": "release",
+          "x": -4.754126823820941,
+          "y": 3.518311863134472,
+          "alpha": 0.64,
+          "opacity": 0.64,
+          "position": [
+            -2.4104278201006624,
+            0.016072000000000003,
+            5.400933062659758
+          ],
+          "visualScale": 0.8,
+          "staffTip": [
+            -2.7444956916321144,
+            1.4096309031779612,
+            4.97882495091467
+          ],
+          "armPitch": 0.47050150120852235
+        }
+      ]
+    },
+    "rankTwo": {
+      "state": {
+        "time": 40.72593333333401,
+        "phase": "play",
+        "spellChain": [
+          "ice",
+          "mirror"
+        ],
+        "seed": 29911,
+        "rank": 2,
+        "hp": 80,
+        "xp": 0,
+        "level": 3,
+        "kills": 30
+      },
+      "drawCalls": 4,
+      "pairGapMapUnits": 2.8999999999999995,
+      "ghosts": [
+        {
+          "id": 158,
+          "sourceCastId": 56,
+          "castId": 57,
+          "echoIndex": 0,
+          "phase": "gather",
+          "x": -5.273049546846756,
+          "y": 7.2547699369114,
+          "alpha": 0.64,
+          "opacity": 0.64,
+          "position": [
+            -1.0254971877874928,
+            0.016072000000000003,
+            8.90983130473603
+          ],
+          "visualScale": 0.8,
+          "staffTip": [
+            -0.802896522795405,
+            1.5124950314378292,
+            9.362614806467054
+          ],
+          "armPitch": -0.08321633142929692
+        },
+        {
+          "id": 159,
+          "sourceCastId": 56,
+          "castId": 58,
+          "echoIndex": 1,
+          "phase": "gather",
+          "x": -2.3730495468467563,
+          "y": 7.2547699369114,
+          "alpha": 0.64,
+          "opacity": 0.64,
+          "position": [
+            1.4998935488759813,
+            0.016072000000000003,
+            7.484208063071419
+          ],
+          "visualScale": 0.8,
+          "staffTip": [
+            1.6942155979867786,
+            1.5195642734275112,
+            7.943843843600212
+          ],
+          "armPitch": -0.026746948129380735
+        }
+      ]
+    },
+    "pairDamage": [
+      {
+        "mirrorId": 158,
+        "sourceCast": 56,
+        "cast": 57,
+        "releasedAt": 40.976,
+        "hitAt": 41.209,
+        "targetId": 155,
+        "damage": 0.468
+      },
+      {
+        "mirrorId": 159,
+        "sourceCast": 56,
+        "cast": 58,
+        "releasedAt": 41.276,
+        "hitAt": 41.743,
+        "targetId": 155,
+        "damage": 0.464
+      }
+    ],
+    "workbench": "冰剑 → 镜像\n分身复咒·冰剑\n\n两柄冰剑飞向敌人，命中时可冻结目标。左右两位分身依次复放。再接一枚镜像，每位的复放伤害翻倍。\n\n每柄冰剑 1.8 伤害 · 施法间隔 1.15 秒 · 每位分身继承 26%",
+    "retired": {
+      "time": 55.556633333336165,
+      "phase": "retired",
+      "spellChain": [
+        "ice",
+        "mirror"
+      ],
+      "seed": 29911,
+      "rank": 2,
+      "hp": 80,
+      "xp": 14,
+      "level": 3,
+      "kills": 40,
+      "visualGhosts": 0,
+      "scheduledGhosts": 0
+    },
+    "restart": {
+      "time": 0.26530000000000287,
+      "phase": "play",
+      "spellChain": [
+        "ice"
+      ],
+      "seed": 273155706,
+      "rank": 0,
+      "hp": 80,
+      "xp": 0,
+      "level": 1,
+      "kills": 0,
+      "runId": 2,
+      "visualGhosts": 0,
+      "scheduledGhosts": 0
+    },
+    "performance": {
+      "windowSeconds": 4.133099999999999,
+      "submissionsPerSecond": 20.81,
+      "p95FrameMs": 100.0,
+      "scope": "short rank2 unpaused window, software render submissions"
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "contextLost": [],
+    "loadedGameResources": {
+      "wizard-lab/garden-trial.html": {
+        "actualSha256": "3d86e410375d713624e7e08ea09b7e35a0fef4e589fe2d8790940471b032f38c",
+        "matches": true
+      },
+      "wizard-lab/atelier/style.css": {
+        "actualSha256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+        "matches": true
+      },
+      "wizard-lab/atelier/trial.css": {
+        "actualSha256": "45e49c78892f7291df2317f65d9c160617afcea00948d557c9a675b835c3a710",
+        "matches": true
+      },
+      "wizard-lab/atelier/trial-feedback.css": {
+        "actualSha256": "7c8cfcd222dd5ca8fbf7cad8f78591319fa48d38f5d64b4eb0fd32473f160976",
+        "matches": true
+      },
+      "wizard-lab/atelier/trial-main.js": {
+        "actualSha256": "5e806d0d99856d7172f7a97d1758e4798b7dc2ecd6306cdefea3aa84b287feb0",
+        "matches": true
+      },
+      "wizard-lab/atelier/trial-feedback.js": {
+        "actualSha256": "eec47128075123f03d11cddee820f88fc2f65affea294bcebb07fe302c9eb1e0",
+        "matches": true
+      },
+      "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": {
+        "actualSha256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+        "matches": true
+      },
+      "wizard-lab/atelier/trial-battle.js": {
+        "actualSha256": "4062e65a26c5bfab0d44d64592a6c68e4390803228bc54c23749e01e24d1c7b7",
+        "matches": true
+      },
+      "wizard-lab/motion.js": {
+        "actualSha256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+        "matches": true
+      },
+      "wizard-lab/atelier/trial-readout.js": {
+        "actualSha256": "5c3c547e1f51b9112ffdf2a14ce20a530886071bc1719fdf08484439db22c2f8",
+        "matches": true
+      },
+      "wizard-lab/joystick.js": {
+        "actualSha256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+        "matches": true
+      },
+      "wizard-lab/atelier/trial-journal.js": {
+        "actualSha256": "e1c3279552ec4820ccd0b7bba6d916ffcb58bace6da52f15a41ce0961d2c5bbd",
+        "matches": true
+      },
+      "wizard-lab/atelier/spells.js": {
+        "actualSha256": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099",
+        "matches": true
+      },
+      "wizard-lab/atelier/audio.js": {
+        "actualSha256": "85300a688f27860faff91352ae90d43b1698873d4ff9598c2b9a99c2c453d270",
+        "matches": true
+      },
+      "wizard-lab/atelier/rules.js": {
+        "actualSha256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+        "matches": true
+      },
+      "wizard-lab/atelier/mirror-echoes.js": {
+        "actualSha256": "4fc0670da5f0076d094619678dbcd603bd80b1cf4d83bd01b8b2a42b7d9bc283",
+        "matches": true
+      },
+      "wizard-lab/atelier/garden.js": {
+        "actualSha256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+        "matches": true
+      },
+      "wizard-lab/atelier/world.js": {
+        "actualSha256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+        "matches": true
+      },
+      "wizard-lab/atelier/simulation.js": {
+        "actualSha256": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73",
+        "matches": true
+      },
+      "wizard-lab/atelier/hero-book.js": {
+        "actualSha256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+        "matches": true
+      },
+      "wizard-lab/atelier/combat-renderer.js": {
+        "actualSha256": "a06af90222ea72b488f7c1b73299a683d7f04715b3b315a542ecceb6f8c52da4",
+        "matches": true
+      },
+      "wizard-lab/atelier/garden-layout.js": {
+        "actualSha256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+        "matches": true
+      },
+      "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": {
+        "actualSha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+        "matches": true
+      },
+      "fengming-v2-scene-a/vendor/three/three.module.js": {
+        "actualSha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+        "matches": true
+      },
+      "wizard-lab/atelier/assets/ornate-fire-atlas.png": {
+        "actualSha256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+        "matches": true
+      },
+      "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": {
+        "actualSha256": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+        "matches": true
+      },
+      "wizard-lab/atelier/assets/ivory-wind-atlas.png": {
+        "actualSha256": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+        "matches": true
+      }
+    }
+  },
+  "publicWebKitSmoke": {
+    "version": "怪诞小法师 · 花园试炼 W.06.2",
+    "time": 1.011000000000001,
+    "number": {
+      "enemyId": 1,
+      "firstEventId": 9,
+      "lastEventId": 9,
+      "amount": 1.8,
+      "hits": 1,
+      "text": "1.8",
+      "echo": false,
+      "visible": true
+    },
+    "source": {
+      "enemyId": 1,
+      "damage": 1.8
+    },
+    "shown": [
+      "1.8"
+    ],
+    "environment": "Linux headless Playwright WebKit 26.5",
+    "touch": true,
+    "physicalIPhone": false,
+    "viewport": [
+      390,
+      844
+    ],
+    "phase": "retired",
+    "pageErrors": []
+  },
+  "localRandomRun": {
+    "runtimeGit": "410033f",
+    "version": "W.06.2",
+    "environment": "Chromium, 390×844 mobile touch, wall-clock simulation; automated player using normal joystick and upgrade/workshop buttons.",
+    "browser": "156.0.8078.79",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "seed": 611883875,
+    "final": {
+      "time": 266.8183000000451,
+      "phase": "won",
+      "spellChain": [
+        "fire",
+        "wind",
+        "mirror"
+      ],
+      "starter": "ice",
+      "seed": 611883875,
+      "elite": {
+        "spawned": true,
+        "id": 930,
+        "defeated": true,
+        "spawnedAt": 255.0020666667179,
+        "defeatedAt": 266.8183000000451
+      },
+      "hp": 36,
+      "kills": 234,
+      "level": 10,
+      "bossDamage": 100
+    },
+    "offered": [
+      {
+        "time": 22.73,
+        "owned": [
+          "ice"
+        ],
+        "hasLearn": true,
+        "championDefeated": false,
+        "hint": "",
+        "chosen": "习得镜像",
+        "enabledDistinctButtons": 3
+      },
+      {
+        "time": 40.33,
+        "owned": [
+          "ice",
+          "mirror"
+        ],
+        "hasLearn": true,
+        "championDefeated": false,
+        "hint": "",
+        "chosen": "习得旋风",
+        "enabledDistinctButtons": 3
+      },
+      {
+        "time": 64.29,
+        "owned": [
+          "ice",
+          "mirror",
+          "wind"
+        ],
+        "hasLearn": false,
+        "championDefeated": false,
+        "hint": "击败晶冠菇卫或坚持到 2:35，升级可选第四种法术。",
+        "chosen": "冰剑 · 2 阶",
+        "enabledDistinctButtons": 3
+      },
+      {
+        "time": 95.96,
+        "owned": [
+          "ice",
+          "mirror",
+          "wind"
+        ],
+        "hasLearn": false,
+        "championDefeated": false,
+        "hint": "击败晶冠菇卫或坚持到 2:35，升级可选第四种法术。",
+        "chosen": "冰剑 · 3 阶",
+        "enabledDistinctButtons": 3
+      },
+      {
+        "time": 122.52,
+        "owned": [
+          "ice",
+          "mirror",
+          "wind"
+        ],
+        "hasLearn": true,
+        "championDefeated": true,
+        "hint": "",
+        "chosen": "习得火球",
+        "enabledDistinctButtons": 3
+      },
+      {
+        "time": 168.8,
+        "owned": [
+          "ice",
+          "mirror",
+          "wind",
+          "fire"
+        ],
+        "hasLearn": false,
+        "championDefeated": true,
+        "hint": "坚持到 3:45，升级可选第五种法术。",
+        "chosen": "火球 · 2 阶",
+        "enabledDistinctButtons": 3
+      },
+      {
+        "time": 202.93,
+        "owned": [
+          "ice",
+          "mirror",
+          "wind",
+          "fire"
+        ],
+        "hasLearn": false,
+        "championDefeated": true,
+        "hint": "坚持到 3:45，升级可选第五种法术。",
+        "chosen": "火球 · 3 阶",
+        "enabledDistinctButtons": 3
+      },
+      {
+        "time": 225.19,
+        "owned": [
+          "ice",
+          "mirror",
+          "wind",
+          "fire"
+        ],
+        "hasLearn": true,
+        "championDefeated": true,
+        "hint": "",
+        "chosen": "习得雷电",
+        "enabledDistinctButtons": 3
+      },
+      {
+        "time": 250.25,
+        "owned": [
+          "ice",
+          "mirror",
+          "wind",
+          "fire",
+          "lightning"
+        ],
+        "hasLearn": false,
+        "championDefeated": true,
+        "hint": "",
+        "chosen": "镜像 · 2 阶",
+        "enabledDistinctButtons": 3
+      }
+    ],
+    "buttonAndUnlockAssertionsMet": true,
+    "nativeTouchEvents": 589,
+    "resourceHashesVerified": 27,
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "contextsLost": []
+  },
+  "sameSeedMirrorRegression": {
+    "oldGit": "1a40329",
+    "newBattleSha256": "4062e65a26c5bfab0d44d64592a6c68e4390803228bc54c23749e01e24d1c7b7",
+    "seed": 29911,
+    "oldRankTwo": {
+      "sourceCasts": 10,
+      "spawned": 10,
+      "released": 10,
+      "hitEvents": 14
+    },
+    "newRankTwo": {
+      "sourceCasts": 10,
+      "spawned": 20,
+      "released": 16,
+      "hitEvents": 18
+    },
+    "method": "normal simulated time, unchanged legal movement, standard level options, no grants or forced enemies; measured fully settled cast windows before each end.",
+    "upgradeDuringCast": [
+      {
+        "phasePausedAt": 35.983333333332574,
+        "stage": "old-ghost",
+        "castId": 51,
+        "pendingGhostId": 145,
+        "oldGhostReleasedAt": 36.04999999999924,
+        "nextSource": 53,
+        "retired": true
+      },
+      {
+        "phasePausedAt": 37.149999999999174,
+        "stage": "windup",
+        "castId": 52,
+        "pendingGhostId": null,
+        "capturedChildren": [
+          146,
+          147
+        ],
+        "retired": true
+      }
+    ]
+  },
+  "publicRecording": {
+    "runtimeGit": "ff45627",
+    "viewport": [
+      390,
+      844
+    ],
+    "durationSeconds": 14,
+    "encodedFramesPerSecond": 25,
+    "rankTwoPair": [
+      {
+        "mirrorId": 158,
+        "sourceCast": 56,
+        "cast": 57,
+        "releasedAt": 40.976,
+        "hitAt": 41.209,
+        "targetId": 155,
+        "damage": 0.468
+      },
+      {
+        "mirrorId": 159,
+        "sourceCast": 56,
+        "cast": 58,
+        "releasedAt": 41.276,
+        "hitAt": 41.743,
+        "targetId": 155,
+        "damage": 0.464
+      }
+    ],
+    "scope": "Original-speed public gameplay, native touch, from choosing the rank two card into combat. Includes captured game audio."
+  },
+  "candidateRegression": {
+    "runtimeGit": "410033f",
+    "initialRetirementCheck": {
+      "pass": false,
+      "detail": {
+        "time": 57.13890000000274,
+        "phase": "retired",
+        "spellChain": [
+          "ice",
+          "mirror"
+        ],
+        "seed": 29911,
+        "rank": 2,
+        "hp": 80,
+        "xp": 14,
+        "level": 3,
+        "kills": 41
+      }
+    },
+    "resolution": "The final runtime clears the casters and submits one last scene on retirement. See publicChromium.retired and restart."
+  },
+  "schoolAcquisition": "comparison.json",
+  "interpretation": "常规战斗与升级流程已测试。玩家次日留存、重开意愿和真机帧率仍待实测。"
+}

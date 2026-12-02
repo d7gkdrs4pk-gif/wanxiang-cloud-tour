@@ -1,3 +1,16 @@
+# W.06.2 · 镜像二阶与法术成长
+
+[镜像二阶试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062&route=mirror) · [普通随机试炼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062) · [手机整屏实录与测试记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w062/)
+
+选霜尖杖。镜像路线的首次冰杖试炼固定开局种子，仍要击杀获得经验。第一次升级选「习得镜像」，在「魔法组合」中装上冰剑和一枚镜像。下一次升级选「镜像 · 2 阶」，继续战斗就能看见青色和紫色小法师左右现身，先后从各自杖尖出剑。普通试炼随机提供升级选择。
+
+| 已装镜像 | 一阶 | 二阶 | 三阶 |
+| --- | --- | --- | --- |
+| 一枚 | 一位，继承 40% | 两位，各继承 26% | 两位，各继承 32% |
+| 两枚 | 二阶开放 | 两位，各继承 52% | 两位，各继承 64% |
+
+起手法术与最先学的两种法术仍可及早组合。击败第二波精英「晶冠菇卫」，或坚持到 2 分 35 秒，可在后续升级中选修第四种。3 分 45 秒开放第五种。想专精的玩家仍可选择已有法术或生存强化。
+
 # W.06.1 · 伤害与敌方血条
 
 [进入试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w061) · [手机尺寸实战画面和测试记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w061/)

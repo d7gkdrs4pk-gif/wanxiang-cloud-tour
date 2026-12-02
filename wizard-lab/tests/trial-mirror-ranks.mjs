@@ -87,6 +87,23 @@ test('mirror ranks change actual count and damage while a second socket retains 
   }
 });
 
+test('a ghost already summoned before the upgrade finishes its original spell once', () => {
+  const run = arena(['ice', 'mirror'], 1);
+  while (!run.mirrorEchoes.length) run.step(1 / 60);
+  const previous = run.mirrorEchoes[0];
+  run.progress.xp = run.progress.nextXp;
+  run._checkLevel();
+  const choice = run.progress.choices.find(c => c.kind === 'train' && c.spellId === 'mirror');
+  assert.ok(run.chooseUpgrade(choice.id));
+  const events = play(run, 2.1);
+  const casts = events.filter(e => e.type === 'spellCast');
+  const oldEchoes = casts.filter(e => e.sourceCastId === previous.sourceCastId);
+  assert.equal(oldEchoes.length, 1);
+  assert.equal(oldEchoes[0].echoShare, .4);
+  const next = casts.find(e => e.mirrorEchoId === undefined);
+  assert.deepEqual(casts.filter(e => e.sourceCastId === next.castId).map(e => e.echoShare), [.26, .26]);
+});
+
 test('two ghosts release on each fast pure-mirror cast before their pool slots are reused', () => {
   const run = arena(['mirror'], 2, 100);
   const events = play(run, 10);

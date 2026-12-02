@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.73
+
+**怪诞小法师 W.06.2 · 镜像升阶与法术成长**（2026-12-02）。[镜像二阶试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062&route=mirror) · [普通随机试炼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w062) · [14 秒实录与验证记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w062/)。
+
+运行源 `ff45627`。只装一枚镜像时，一阶召出一位，继承 40% 伤害。二阶召出青、紫两位，各继承 26%，三阶各继承 32%。若另占一槽装备第二枚，二阶每位继承 52%，三阶每位继承 64%。分身跟随每次施法短暂现身，分别在 0.35 秒和 0.65 秒复放。镜像试玩的首次霜尖杖开局固定种子，经验和选牌走正常流程。
+
+前三门含起手法术，学习时间照旧。第四门在击败晶冠菇卫或坚持到 2 分 35 秒后进入候选，第五门在 3 分 45 秒后进入候选。八组同种子配对模拟优先选学新法术，最快学齐时间从 1 分 50 秒延至 3 分 52 秒，两组用四门通关。普通随机局在 390×844 云端 Chromium 中经九次升级，2:02 选到第四门，3:45 选到第五门，4:26.82 击败首领。该随机整局取自 `410033f`。最终版本修复了暂停后主动收杖时定格的分身。
+
+公网最终版本在云端 Chromium 通过触控领取一阶、升二阶、确认同一枚镜像召出两位并分别命中、收杖清场和随机重开。27 项游戏资源与仓库一致。14 秒原速实录来自该次公网对局。二阶战斗的 4.13 秒窗口实测软件 WebGL 提交 20.81 帧/秒。Linux WebKit 26.5 已从公网普通入口进入战斗、操作暂停和结算。本轮未做 iPhone 或微信真机测试。
+
 # 凤鸣山门｜项目状态 V1.72
 
 **怪诞小法师 W.06.1 · 战斗数值**（2026-12-02）。[当前花园试炼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w061) · [实战整屏与验证记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w061/) · [W.05.7 全法术试验场](https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firewindmirror)。

@@ -1,0 +1,375 @@
+{
+  "environment": "Node v24.22.3",
+  "method": "Eight same-seed pairs, ice starter; identical public movement/selection/equip policy, earn XP via real kills, prioritize each available learn card. Two additional control runs choose only single ice or utility. Seconds of unpaused simulation. Five schools need not be acquired to win; this is neither a human retention estimate nor a causal engagement experiment.",
+  "baselineCommit": "1a40329",
+  "baseline": {
+    "trialBattleSha256": "7483480067b10a57bbdc06d693bd3d73f3a3571555b2c458e443784541bad2d7",
+    "prioritizeNewSchool": [
+      {
+        "seed": 19951,
+        "acquired": [
+          0,
+          18.55,
+          49.83,
+          77.92,
+          110.2
+        ],
+        "schools": [
+          "ice",
+          "fire",
+          "lightning",
+          "wind",
+          "mirror"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 189.85,
+        "result": "won",
+        "endedAt": 274.07
+      },
+      {
+        "seed": 73321,
+        "acquired": [
+          0,
+          27.02,
+          63.23,
+          94.77,
+          239.47
+        ],
+        "schools": [
+          "ice",
+          "lightning",
+          "mirror",
+          "wind",
+          "fire"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 268.52,
+        "result": "won",
+        "endedAt": 281.72
+      },
+      {
+        "seed": 32017,
+        "acquired": [
+          0,
+          24.38,
+          200.63,
+          239.13,
+          261.83
+        ],
+        "schools": [
+          "ice",
+          "wind",
+          "fire",
+          "lightning",
+          "mirror"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 267.45,
+        "result": "won",
+        "endedAt": 277.18
+      },
+      {
+        "seed": 1145,
+        "acquired": [
+          0,
+          19.4,
+          252.05,
+          266.58
+        ],
+        "schools": [
+          "ice",
+          "wind",
+          "lightning",
+          "fire"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 271.35,
+        "result": "won",
+        "endedAt": 287.58
+      },
+      {
+        "seed": 22802,
+        "acquired": [
+          0,
+          23.08,
+          38.72,
+          73.25,
+          227.35
+        ],
+        "schools": [
+          "ice",
+          "mirror",
+          "lightning",
+          "wind",
+          "fire"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 268.87,
+        "result": "won",
+        "endedAt": 278.5
+      },
+      {
+        "seed": 57992,
+        "acquired": [
+          0,
+          23.07,
+          264.45,
+          273.93
+        ],
+        "schools": [
+          "ice",
+          "wind",
+          "lightning",
+          "mirror"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 281.07,
+        "result": "won",
+        "endedAt": 307.53
+      },
+      {
+        "seed": 36033,
+        "acquired": [
+          0,
+          16.68,
+          50.93,
+          81.42,
+          117.95
+        ],
+        "schools": [
+          "ice",
+          "fire",
+          "mirror",
+          "lightning",
+          "wind"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 234.07,
+        "result": "won",
+        "endedAt": 272.55
+      },
+      {
+        "seed": 61473,
+        "acquired": [
+          0,
+          21.47,
+          42.77,
+          76.87,
+          120.62
+        ],
+        "schools": [
+          "ice",
+          "mirror",
+          "fire",
+          "lightning",
+          "wind"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 262.12,
+        "result": "won",
+        "endedAt": 268.38
+      }
+    ],
+    "singleIceControls": [
+      {
+        "seed": 19951,
+        "motion": "oval",
+        "result": "won",
+        "guardianAt": 255,
+        "endedAt": 290.32
+      },
+      {
+        "seed": 73321,
+        "motion": "stationary",
+        "result": "lost",
+        "guardianAt": null,
+        "endedAt": 173.87
+      }
+    ]
+  },
+  "candidate": {
+    "trialBattleSha256": "4062e65a26c5bfab0d44d64592a6c68e4390803228bc54c23749e01e24d1c7b7",
+    "prioritizeNewSchool": [
+      {
+        "seed": 19951,
+        "acquired": [
+          0,
+          18.55,
+          49.83,
+          135.92,
+          245.13
+        ],
+        "schools": [
+          "ice",
+          "fire",
+          "lightning",
+          "wind",
+          "mirror"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 135.92,
+        "result": "won",
+        "endedAt": 270.68
+      },
+      {
+        "seed": 73321,
+        "acquired": [
+          0,
+          27.02,
+          63.23,
+          161.35,
+          243
+        ],
+        "schools": [
+          "ice",
+          "lightning",
+          "mirror",
+          "wind",
+          "fire"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 136.7,
+        "result": "won",
+        "endedAt": 270.65
+      },
+      {
+        "seed": 32017,
+        "acquired": [
+          0,
+          24.38,
+          200.63,
+          239.13,
+          261.83
+        ],
+        "schools": [
+          "ice",
+          "wind",
+          "fire",
+          "lightning",
+          "mirror"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 267.45,
+        "result": "won",
+        "endedAt": 277.18
+      },
+      {
+        "seed": 1145,
+        "acquired": [
+          0,
+          19.4,
+          252.05,
+          266.58
+        ],
+        "schools": [
+          "ice",
+          "wind",
+          "lightning",
+          "fire"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 271.35,
+        "result": "won",
+        "endedAt": 287.58
+      },
+      {
+        "seed": 22802,
+        "acquired": [
+          0,
+          23.08,
+          38.72,
+          174.83,
+          240.53
+        ],
+        "schools": [
+          "ice",
+          "mirror",
+          "lightning",
+          "fire",
+          "wind"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 141.23,
+        "result": "won",
+        "endedAt": 270.4
+      },
+      {
+        "seed": 57992,
+        "acquired": [
+          0,
+          23.07,
+          264.45,
+          273.93
+        ],
+        "schools": [
+          "ice",
+          "wind",
+          "lightning",
+          "mirror"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 281.07,
+        "result": "won",
+        "endedAt": 307.53
+      },
+      {
+        "seed": 36033,
+        "acquired": [
+          0,
+          16.68,
+          50.93,
+          130.58,
+          231.55
+        ],
+        "schools": [
+          "ice",
+          "fire",
+          "mirror",
+          "wind",
+          "lightning"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 127.38,
+        "result": "won",
+        "endedAt": 272.73
+      },
+      {
+        "seed": 61473,
+        "acquired": [
+          0,
+          21.47,
+          42.77,
+          154.55,
+          251.17
+        ],
+        "schools": [
+          "ice",
+          "mirror",
+          "fire",
+          "wind",
+          "lightning"
+        ],
+        "guardianSpawn": 255,
+        "championDefeated": 146.78,
+        "result": "won",
+        "endedAt": 268.5
+      }
+    ],
+    "singleIceControls": [
+      {
+        "seed": 19951,
+        "motion": "oval",
+        "result": "won",
+        "guardianAt": 255,
+        "endedAt": 290.32
+      },
+      {
+        "seed": 73321,
+        "motion": "stationary",
+        "result": "lost",
+        "guardianAt": null,
+        "endedAt": 173.87
+      }
+    ]
+  }
+}
