@@ -1,0 +1,59 @@
+{
+  "scope": "Derived composite references unchanged originalshort/native/fault reports; no rawstatus rewrites. Earliernormalshorts are not final20s benchmarks. NewwindPNGfault isolatedexpectedabort thennormalnativeUIretry; no fakegame errors or forcedstate.",
+  "sourceCommit": "3a5ed61",
+  "normalArtStages": [
+    {
+      "sourceCommit": "09520fe",
+      "record": "preflight-09520fe/preflight.json",
+      "originalStatus": "passed-preflight-functional-art-pending-root",
+      "originalSHA256": "05842efd84737095b68cc847b3eb4b4c2bc56469d1d23be7fee2364309935093",
+      "artReview": "Functionalpassed; rootART rejected wind too faint. Purefire0.88sizing separatelyvalid.",
+      "runtimeMatches": 20
+    },
+    {
+      "sourceCommit": "3e9acd5",
+      "record": "preflight-3e9acd5/preflight.json",
+      "originalStatus": "passed-preflight-functional-art-pending-root",
+      "originalSHA256": "024841ab9df6de4d57ee1819d33a421159212217dacec25bb336c4c74829b46c",
+      "artReview": "Functionalpassed; rootART rejected still faint under minification.",
+      "runtimeMatches": 20
+    },
+    {
+      "sourceCommit": "51bc653",
+      "record": "preflight-51bc653/preflight.json",
+      "originalStatus": "passed-preflight-functional-art-pending-root",
+      "originalSHA256": "8a2e883a9053fc6dba43b3f003156069f5c6e5dbe917133b2448abd582c9196f",
+      "artReview": "Functionalpassed; rootacceptedcoverage/hole/shape but material too much tealoutline, pendingivorybody.",
+      "runtimeMatches": 20
+    },
+    {
+      "sourceCommit": "3a5ed61",
+      "record": "preflight-3a5ed61/preflight.json",
+      "originalStatus": "passed-preflight-functional-art-pending-root",
+      "originalSHA256": "a249f914ef04eac8f52cdeed426c898879b3bcd7965276419a0577e25657de50",
+      "artReview": "Functionalpassed; rootART acceptedfinalivoryband/hollowcenter/Scolumn normal390x844.",
+      "runtimeMatches": 20
+    }
+  ],
+  "finalWindPNGFailureRetry": {
+    "record": "wind-fault-3a5ed61/report.json",
+    "originalStatus": "passed-intentional-png-fault-and-native-retry",
+    "scope": "Currentloadsuccess path actualCanvasalphaBake/oldsourceDisposed/oneatlas afternative retry, PNG response matches20manifest. Intentionalfault errors are separate from normal0error."
+  },
+  "cleanFinalNative": {
+    "record": "final-local/test.json",
+    "originalStatus": "passed-wind-and-fire-scale-native",
+    "originalSHA256": "4cd8dbd70259058a2e7051456f55c7b13f8b9fea5c49cf2e4892e650f2e6d0a9",
+    "runtimeMatches": 20,
+    "sourceBeforeAfterIdentical": true,
+    "offeredEntryStartedChain": [
+      "wind"
+    ],
+    "actualNearOwnEffectObservations": 85,
+    "scope": "Twoactualnative20s windows, minimalnormalcompose/pause/restart/walking, no camera/HP/time/entity writes; no fourdirections/allUI/all155/fullvictory repetition."
+  },
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "artReview": "rootacceptedfinalshortandactualmovieframespurewind1.00/firewind1.00/windwalkthrough3.00 atnormal390x844",
+  "selectedFrames": "selected-frames.json"
+}

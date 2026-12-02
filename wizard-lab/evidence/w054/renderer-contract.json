@@ -1,0 +1,50 @@
+{
+  "scope": "LAST shader-only material polish. Two2s actualsimulation finite geometry/UV/alpha plus shader-hook checks with explicit mock Canvas2D/TextureLoader. Source comparison proves geometry/queue/alphaBake/filtering/fire88/electric exact51. No real shadercompile/raster/FPS/nativeinput/physicaldevice and no repeated80k fire proof.",
+  "sourceSHA256": "e97fafb30703315d9dfc2dcc4a44fddfa91a002a370ed93f6740b8c8efdf8d0a",
+  "sourceGeometryAndBakeFunctionsIdentical51": true,
+  "fireFunctionByteIdentical51": true,
+  "electricFunctionByteIdentical51": true,
+  "PNGHashes": {
+    "ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+    "ivory-wind-atlas.png": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266"
+  },
+  "checkedAttributeValues": 458208,
+  "shaderHookChecks": 2,
+  "analyticBandCore": {
+    "fractionVWidth": 0.64,
+    "alpha": 0.76,
+    "onlyBandTile": true,
+    "alphaAndColourMerged": true,
+    "worldPartialSheetOnly": true,
+    "noDisk": true,
+    "textureSamples": 1
+  },
+  "results": [
+    {
+      "chain": "wind",
+      "seconds": 2,
+      "actualSpellHits": 0,
+      "peakWindVertices": 804,
+      "peakWindRequests": 7,
+      "peakRingStrips": 2,
+      "peakColumns": 1,
+      "peakHelices": 1,
+      "peakFireVertices": 0,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "fire>wind",
+      "seconds": 2,
+      "actualSpellHits": 0,
+      "peakWindVertices": 384,
+      "peakWindRequests": 2,
+      "peakRingStrips": 2,
+      "peakColumns": 0,
+      "peakHelices": 0,
+      "peakFireVertices": 732,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    }
+  ]
+}

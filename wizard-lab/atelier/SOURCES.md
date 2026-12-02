@@ -1,3 +1,17 @@
+# W.05.4 小幅收焰与浅白风环
+
+按用户2026-12-02新参考保留宽低、留空的近地风环与后方细长S形风柱。新增[ivory-wind-atlas.png](assets/ivory-wind-atlas.png)：OpenAI image_gen生成并修订的原创四格风纹，RGBA1254²、1,305,829字节，SHA256 `07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266`。四格为开口风环、用于3D螺旋的长风带、细S风柱、游离小风卷；没有使用参考的草地、人物或整屏图。原图、边界与来源见[wind metadata](assets/ivory-wind-atlas.meta.json)。
+
+原PNG环心样本alpha为9。导入时先在派生Canvas上按smoothstep(.11,.40)处理alpha，再生成mipmap；绘制时用2.8倍线性覆盖增益保留缩到手机尺寸的笔触。原PNG与UV不改，派生环心alpha为0。实际风环／螺旋由三维曲面绘制，中心不生成圆盘几何。主风带在已有曲面上补充带碎边和尖端的程序象牙白芯，纹理提供细节边缘；细柱与游离风丝按真实技能中心分层并使用depthTest。两张图集由combat.ready统一等待，缺图进入原中文失败／重试流程。一次导入暂态可能同时有原解码图、Canvas与ImageData副本，各约6.29MB；释放原Texture与引用后保留单个派生CanvasTexture，风图GPU含mipmap尺寸估算约8.38MB，不是实测进程内存。
+
+原[精绘火图](assets/ornate-fire-atlas.png)827,272字节／SHA7739ba15…逐字保持，火焰绘制尺寸按原发射点／弹体尖端缩小到88%，不缩伤害半径、目标、速度或寿命。地图、模型、原电弧与触控保留。新入口可用spell=wind或spell=fire预选已拥有技能，不带参数仍默认冰剑。
+
+W.05.3独立对照保留原13项运行资源和实际火图于atelier-w053，入口`../spell-garden-w053.html?v=w053&spell=fire`。RGBA解码每张约6.29MB，mipmap另占空间；不是旧噪声纹理的64KiB内存。本轮未使用Runway。
+
+以下保留此前素材与实现记录。
+
+---
+
 # W.05.3 精绘卷焰图集
 
 用户2026-12-02提供新的装饰性火焰参考，要求更细致的深红外焰、橙色火身、细金黄内焰与卷尖／分叉／留空。本轮通过OpenAI `image_gen.imagegen` 生成原创四格透明火焰资产，再将它实际加载到现有Three.js技能中；没有把参考整幅图铺成背景。未调用Runway或Unity资源包。

@@ -1,3 +1,21 @@
+# 怪诞小法师 W.05.4｜浅白风环与小幅收焰
+
+当前风魔法试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w054&spell=wind
+
+缩小后的火球试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w054&spell=fire
+
+W.05.3固定对照：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w053.html?v=w053&spell=fire
+
+[原速实录、整屏与数据](evidence/w054/) · [玩法及实测范围](atelier/README.md) · [来源](atelier/SOURCES.md)
+
+火焰主体按原锚点缩小12%，原精绘PNG与UV保持。风改为象牙白近地断环、细长S柱与少量游离丝，三维条带中心不铺实心圆盘；主风带补白芯、纹理保留碎边与细节。图集导入在生成mipmap前处理alpha，避免细纹缩小时消失。伤害、碰撞、移动、模型、地图、相机与原电弧保持。
+
+最终源3a5ed61，20实际响应字节／SHA、11固定模块匹配，0错误，风／火0溢出丢弃。纯风／火风两个20秒实际触控窗口：98／49法术命中、122／156区域脉冲，HP80／80；23.470／24.901次绘制提交每秒，P95 83.4／83.4ms。云端Chromium156／SwiftShader，390×844／DPR.75／MSAA4，非GPU呈现／编码FPS／iPhone帧率，不宣称稳定30／60。本轮无iPhone／微信真机成绩。
+
+两片15.00／15.00秒、原速连续静音，游戏有音效；真实触控故障重试通过。未全量重跑四方向、全UI、整局和155；各预检原状态、CPU/import/最终材质与实玩分列。原W.05.3及更早独立对照、森林、山门和旧进度保留。以下为历史记录。
+
+---
+
 # 怪诞小法师 W.05.3｜精绘卷焰
 
 当前火球试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w053&spell=fire

@@ -1,0 +1,85 @@
+{
+  "scope": "Node actualsimulation finite windgeometry/UV/alpha/clearing/lifecycle and mock two-texture ready/failure/late-dispose plus explicit mock Canvas2D alpha bake(9/25/255) and canvas-failure cleanup. Independent approvedfire geometric.88 scale/tip comparison. No PNGdecode/realshadercompile/raster/FPS/nativeinput/physicaldevice.",
+  "sourceSHA256": "08aac193569f98d0ede4cb7100fa846d7f84afa8dd50cc5e0fc9d22c1dabf07b",
+  "electricFunctionByteUnchanged": true,
+  "firePNGByteUnchanged": true,
+  "checkedAttributeValues": 1474272,
+  "shaderHookChecks": 4,
+  "fireScale": {
+    "value": 0.88,
+    "coordinatePairs": 80856,
+    "maxFloatError": 4.673004152522253e-7,
+    "projectileTipChecks": 58,
+    "unchangedUVs": true
+  },
+  "windFailureHumanReadable": true,
+  "canvasFailureHumanReadable": true,
+  "bothPendingTexturesDisposed": true,
+  "windPNGByteUnchanged": true,
+  "alphaBakeMockCanvasInput": [
+    9,
+    25,
+    255
+  ],
+  "alphaBakeMockCanvasOutput": [
+    0,
+    0,
+    255
+  ],
+  "alphaBakeBeforeMips": true,
+  "postfilterLinearOpacityGain": 2.8,
+  "results": [
+    {
+      "chain": "wind",
+      "seconds": 3,
+      "actualSpellHits": 2,
+      "peakWindVertices": 1800,
+      "peakWindRequests": 15,
+      "peakRingStrips": 5,
+      "peakColumns": 2,
+      "peakHelices": 2,
+      "peakFireVertices": 0,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "fire>wind",
+      "seconds": 3,
+      "actualSpellHits": 2,
+      "peakWindVertices": 576,
+      "peakWindRequests": 3,
+      "peakRingStrips": 3,
+      "peakColumns": 0,
+      "peakHelices": 0,
+      "peakFireVertices": 1662,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "ice>wind",
+      "seconds": 3,
+      "actualSpellHits": 0,
+      "peakWindVertices": 576,
+      "peakWindRequests": 3,
+      "peakRingStrips": 3,
+      "peakColumns": 0,
+      "peakHelices": 0,
+      "peakFireVertices": 0,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    },
+    {
+      "chain": "fire",
+      "seconds": 3,
+      "actualSpellHits": 2,
+      "peakWindVertices": 0,
+      "peakWindRequests": 0,
+      "peakRingStrips": 0,
+      "peakColumns": 0,
+      "peakHelices": 0,
+      "peakFireVertices": 408,
+      "optionalDrops": 0,
+      "resetConfigStaleEventDispose": true
+    }
+  ]
+}

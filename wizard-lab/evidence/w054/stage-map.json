@@ -1,0 +1,38 @@
+{
+  "finalSourceCommit": "3a5ed61",
+  "finalMovies": "Two fresh independent20s final native windows, standalone15s clips.",
+  "stages": [
+    {
+      "sourceCommit": "09520fe",
+      "artReview": "functional passed/fire scale correct; wind too faint, ART rejected",
+      "publishedRecord": "stages/09520fe/preflight.json",
+      "representativeFullFrame": "stages/09520fe/purewind-04.png",
+      "scope": "Original complete JSON status retained; one representative wholephone frame published. Other original frames remain in workspace QA folder. No original status rewrite."
+    },
+    {
+      "sourceCommit": "3e9acd5",
+      "artReview": "functional passed/contrast adjustment; wind still too faint, ART rejected",
+      "publishedRecord": "stages/3e9acd5/preflight.json",
+      "representativeFullFrame": "stages/3e9acd5/purewind-04.png",
+      "scope": "Original complete JSON status retained; one representative wholephone frame published. Other original frames remain in workspace QA folder. No original status rewrite."
+    },
+    {
+      "sourceCommit": "51bc653",
+      "artReview": "functional passed/source alpha coverage fixed; material still outlined, pending polish",
+      "publishedRecord": "stages/51bc653/preflight.json",
+      "representativeFullFrame": "stages/51bc653/purewind-04.png",
+      "scope": "Original complete JSON status retained; one representative wholephone frame published. Other original frames remain in workspace QA folder. No original status rewrite."
+    },
+    {
+      "sourceCommit": "3a5ed61",
+      "artReview": "functional passed/ivory wind body and final ART accepted",
+      "publishedRecord": "stages/3a5ed61/preflight.json",
+      "representativeFullFrame": "stages/3a5ed61/purewind-04.png",
+      "scope": "Original complete JSON status retained; one representative wholephone frame published. Other original frames remain in workspace QA folder. No original status rewrite."
+    }
+  ],
+  "finalLoadFailureProbe": "wind-fault-final/report.json",
+  "finalWindShaderCPU": "renderer-contract.json",
+  "baseImportGeometryAndFireScaleCPU": "renderer-import-base-contract.json",
+  "scope": "Earlier import/geometry/0.88 proof carried only where source functions identical. Final small shader test and real final raster/FPS are separate; no all155/fullwin retest."
+}

@@ -1,0 +1,251 @@
+{
+  "sourceCommit": "3a5ed61",
+  "scope": "Intentional network fault test: abort only new authored wind PNG, observe existing failure/retry UI and ready=false; remove fault and native-touch existing retry. Separate from normalzeroerror art/performance runs; not actual outage, gameplay setter or physicaldevice.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "startedUTC": "2026-12-02T01:58:00.822789+00:00",
+  "sourceBefore": {
+    "wizard-lab/spell-garden.html": "58780acb69135060031ca66ff4aaa347266daa17af9f531c233aa62e26a3fb23",
+    "wizard-lab/atelier/main.js": "0c886acb8bcc06bfa7e247c77bf253ce13a22e3f74c2160e6f834235d88eae5b",
+    "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+    "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+    "wizard-lab/atelier/spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "wizard-lab/atelier/simulation.js": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+    "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+    "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+    "wizard-lab/atelier/combat-renderer.js": "e97fafb30703315d9dfc2dcc4a44fddfa91a002a370ed93f6740b8c8efdf8d0a",
+    "wizard-lab/atelier/audio.js": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+    "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+    "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+    "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+    "wizard-lab/atelier/assets/ivory-wind-atlas.png": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+    "__manifest__": "4437bbfcc692d0eeac81ce574f8bc7768ee1256261f5234851261bacbe6c103a"
+  },
+  "phase": "normal-retry",
+  "actions": [
+    {
+      "nativeTouchscreenTap": true,
+      "selector": "#retry",
+      "point": [
+        195.0,
+        512.59375
+      ],
+      "faultInterceptionRemoved": true
+    }
+  ],
+  "touches": [
+    {
+      "phase": "normal-retry",
+      "type": "touchstart",
+      "trusted": true,
+      "target": "retry",
+      "touches": [
+        {
+          "x": 195,
+          "y": 512.59375,
+          "id": 0
+        }
+      ]
+    },
+    {
+      "phase": "normal-retry",
+      "type": "touchstart",
+      "trusted": true,
+      "target": "start",
+      "touches": [
+        {
+          "x": 195,
+          "y": 512.984375,
+          "id": 0
+        }
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "phase": "normal-retry",
+      "path": "/wizard-lab/atelier/assets/ivory-wind-atlas.png",
+      "status": 200,
+      "bytes": 1305829,
+      "SHA256": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266"
+    }
+  ],
+  "requestsFailed": [
+    {
+      "phase": "intentional-atlas-abort",
+      "url": "http://127.0.0.1:3001/wizard-lab/atelier/assets/ivory-wind-atlas.png?v=w054",
+      "failure": "net::ERR_FAILED"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "phase": "intentional-atlas-abort",
+      "message": "Failed to load resource: net::ERR_FAILED"
+    }
+  ],
+  "failureState": {
+    "ready": false,
+    "started": false,
+    "copy": "花园暂时没能打开：旋风资源没能读出来，请重新召唤。",
+    "retryVisible": true,
+    "loadingVisible": true,
+    "errors": [
+      "旋风资源没能读出来，请重新召唤。"
+    ]
+  },
+  "retryState": {
+    "ready": true,
+    "started": false,
+    "errors": [],
+    "combatWind": {
+      "version": "W.05.4",
+      "vertices": 0,
+      "capacity": 24576,
+      "triangles": 0,
+      "drawCalls": 0,
+      "requests": 0,
+      "requestCapacity": 128,
+      "peakVertices": 0,
+      "optionalBudgetDrops": 0,
+      "totalOptionalBudgetDrops": 0,
+      "overflow": 0,
+      "ringStrips": 0,
+      "helicalBands": 0,
+      "columns": 0,
+      "wisps": 0,
+      "groundSweeps": 0,
+      "assetLoaded": true,
+      "assetError": null,
+      "atlasURL": "http://127.0.0.1:3001/wizard-lab/atelier/assets/ivory-wind-atlas.png?v=w054",
+      "atlasDimensions": [
+        1254,
+        1254
+      ],
+      "atlasRGBABytes": 6290064,
+      "estimatedRGBABytesIncludingMips": 8384072,
+      "atlasFrames": [
+        {
+          "name": "ring",
+          "bbox": [
+            78,
+            106,
+            544,
+            550
+          ],
+          "aspect": 1.0492170022371365
+        },
+        {
+          "name": "band",
+          "bbox": [
+            658,
+            216,
+            1177,
+            420
+          ],
+          "aspect": 2.5217391304347827
+        },
+        {
+          "name": "column",
+          "bbox": [
+            236,
+            690,
+            410,
+            1201
+          ],
+          "aspect": 0.3443579766536965
+        },
+        {
+          "name": "wisp",
+          "bbox": [
+            724,
+            783,
+            1055,
+            1067
+          ],
+          "aspect": 1.1637630662020906
+        }
+      ],
+      "alphaBake": {
+        "complete": true,
+        "thresholds": [
+          0.11,
+          0.4
+        ],
+        "sampleInputToOutput": {
+          "9": 0,
+          "25": 0,
+          "64": 122,
+          "128": 255,
+          "255": 255
+        },
+        "sourceTextureDisposed": true,
+        "retainedGPUAtlases": 1,
+        "sourcePNG": "unchanged original RGBA; only runtime canvas alpha is derived",
+        "pixelCount": 1572516,
+        "finalImage": "one retained CanvasTexture source",
+        "estimatedTransientRGBABytes": 18870192
+      },
+      "opacityGain": 2.8,
+      "paintPalette": {
+        "underEdge": "#668d86",
+        "ivoryCore": "#fffbe9",
+        "mapping": "ivory body from filtered coverage; cool colour only at thin lower band edge"
+      },
+      "analyticBandCore": {
+        "tile": "band/top-right only",
+        "fractionalVWidth": 0.64,
+        "maximumAlpha": 0.76,
+        "pointedEnds": true,
+        "raggedSinWaves": 2,
+        "scope": "only inside existing partial 3D ring/helix sheets; no aperture triangles or filled disk"
+      },
+      "lowRingHeightScale": 1.3,
+      "columnWidth": "natural cropped artwork aspect; original height unchanged",
+      "geometry": "actual world-space partial cylindrical ring strips/helical strips with rear S-column and sparse wisps; not a filled cone/disk",
+      "depthTest": true,
+      "depthWrite": false
+    },
+    "version": "怪诞小法师 · 万色魔法园 W.05.4"
+  },
+  "actualAtlasResponseMatches": true,
+  "retainedPresetAfterRetry": {
+    "URL": "http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w054&spell=wind",
+    "actualStartedChain": [
+      "wind"
+    ],
+    "nativeStart": true
+  },
+  "sourceAfter": {
+    "wizard-lab/spell-garden.html": "58780acb69135060031ca66ff4aaa347266daa17af9f531c233aa62e26a3fb23",
+    "wizard-lab/atelier/main.js": "0c886acb8bcc06bfa7e247c77bf253ce13a22e3f74c2160e6f834235d88eae5b",
+    "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+    "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+    "wizard-lab/atelier/spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "wizard-lab/atelier/simulation.js": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+    "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+    "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+    "wizard-lab/atelier/combat-renderer.js": "e97fafb30703315d9dfc2dcc4a44fddfa91a002a370ed93f6740b8c8efdf8d0a",
+    "wizard-lab/atelier/audio.js": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+    "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+    "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+    "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+    "wizard-lab/atelier/assets/ivory-wind-atlas.png": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+    "__manifest__": "4437bbfcc692d0eeac81ce574f8bc7768ee1256261f5234851261bacbe6c103a"
+  },
+  "status": "passed-intentional-png-fault-and-native-retry",
+  "allBrowsersClosed": true,
+  "completedUTC": "2026-12-02T01:58:06.383094+00:00"
+}
