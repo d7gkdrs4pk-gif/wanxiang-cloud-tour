@@ -21,7 +21,7 @@ const VISUAL_BUDGET=Object.freeze({version:'W.05.4',maxPools:19,instancedPools:1
   referenceCSSPixels:{chainGlow:13.07,chainCore:1.5,swordFullLength:39.2},
   electricity:{vertices:36864,maxTriangles:12288,requests:256,nodeCount:'12–16 uneven points',jitterSeconds:.05,glow:'procedural ribbon edge gradient; no bloom'},
   fire:{vertices:32768,maxTriangles:10922,requests:256,atlas:[1254,1254],atlasFrames:4,visualScale:.88,burstVisualSeconds:.85,groundFlow:'cosmetic only; original event radius',shape:'authored crimson-orange-gold S-curves, fine forked tips and transparent gaps; subdivided animated cards',bloom:false},
-  wind:{vertices:24576,requests:128,atlas:[1254,1254],atlasFrames:4,alphaFringeSuppression:[.15,.75],shape:'low open 3D partial ring, narrow rising helix, off-centre ivory S-column and sparse air slivers',damage:'existing snapshot area/blades unchanged'},
+  wind:{vertices:24576,requests:128,atlas:[1254,1254],atlasFrames:4,alphaBake:[.11,.4],opacityGain:2.8,shape:'low open 3D partial ring, narrow rising helix, off-centre ivory S-column and sparse air slivers',damage:'existing snapshot area/blades unchanged'},
   sword:{fullLength:1.44,geometry:'closed diamond cross-section, ridge, pointed blade, gold guard, purple grip and pommel',pools:2},
   tornado:{worldHeight:3.75,iceSwordFullLength:1.13,damageRadius:'snapshot area.r unchanged'},
   shapes:['sword','fireball','chain','tornado','mirror-bolts'],physicalCopies:'snapshot IDs only',
@@ -248,27 +248,49 @@ function createIvoryWindBatch(group,cameraNormal,right,front){
     shader.vertexShader='attribute float windAlpha; varying float vWindAlpha;\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWindAlpha=windAlpha;');
     shader.fragmentShader='uniform vec3 windUnderEdge; uniform vec3 windIvoryCore; varying float vWindAlpha;\n'+shader.fragmentShader;
-    // Reject the atlas's low-alpha generation haze before applying effect fade.
-    // Its central ring alpha9/255 maps to zero, preserving a true clear centre.
+    // Generation haze is removed once in the source alpha BEFORE mipmaps.
+    // A linear coverage gain after filtering keeps thin distant wind strokes.
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float windPaintLuma=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
       float windPaintCore=smoothstep(.28,.76,windPaintLuma);
       diffuseColor.rgb=mix(windUnderEdge,windIvoryCore,windPaintCore);
-      diffuseColor.a=smoothstep(.15,.75,diffuseColor.a)*vWindAlpha;
+      diffuseColor.a=clamp(diffuseColor.a*2.8,0.,1.)*vWindAlpha;
     `);
   };
-  material.customProgramCacheKey=()=> 'w054-ivory-world-wind-contrast-v2';
+  material.customProgramCacheKey=()=> 'w054-premip-alpha-wind-v3';
   const mesh=new THREE.Mesh(geometry,material);mesh.name='W054-ivory-wind-world-batch';mesh.visible=false;mesh.frustumCulled=false;mesh.renderOrder=8;geometry.setDrawRange(0,0);group.add(mesh);
   const size=1254,frameData=[['ring',78,106,544,550],['band',658,216,1177,420],['column',236,690,410,1201],['wisp',724,783,1055,1067]];
   const frames=frameData.map(([name,x0,y0,x1,y1])=>({name,u0:(x0-1.5)/size,u1:(x1+1.5)/size,v0:1-(y1+1.5)/size,v1:1-(y0-1.5)/size,aspect:(x1-x0+3)/(y1-y0+3),bbox:[x0,y0,x1,y1]}));
   const atlasURL=new URL('./assets/ivory-wind-atlas.png?v=w054',import.meta.url).href;
-  let atlas=null,assetLoaded=false,assetError=null,disposed=false,atlasWidth=0,atlasHeight=0,rgbaBytes=0,mipRGBABytes=0;
-  const ready=new THREE.TextureLoader().loadAsync(atlasURL).then(texture=>{
-    if(disposed){texture.dispose();return;}
-    texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.ClampToEdgeWrapping;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.flipY=true;texture.needsUpdate=true;
-    atlas=texture;atlasWidth=texture.image?.naturalWidth||texture.image?.width||0;atlasHeight=texture.image?.naturalHeight||texture.image?.height||0;rgbaBytes=atlasWidth*atlasHeight*4;
-    for(let w=atlasWidth,h=atlasHeight;w&&h;w=Math.floor(w/2),h=Math.floor(h/2))mipRGBABytes+=w*h*4;
-    material.map=atlas;material.needsUpdate=true;assetLoaded=true;
+  let atlas=null,assetLoaded=false,assetError=null,disposed=false,atlasWidth=0,atlasHeight=0,rgbaBytes=0,mipRGBABytes=0,alphaBakeComplete=false,sourceTextureDisposed=false;
+  const alphaBakeSamples={};
+  const ready=new THREE.TextureLoader().loadAsync(atlasURL).then(sourceTexture=>{
+    if(disposed){sourceTexture.dispose();sourceTexture.image=null;sourceTextureDisposed=true;return;}
+    let canvas=null,pixels=null,bakedTexture=null;
+    try{
+      const image=sourceTexture.image;
+      atlasWidth=image?.naturalWidth||image?.width||0;atlasHeight=image?.naturalHeight||image?.height||0;
+      if(!atlasWidth||!atlasHeight)throw new Error('wind image has no dimensions');
+      canvas=document.createElement('canvas');canvas.width=atlasWidth;canvas.height=atlasHeight;
+      const context=canvas.getContext('2d',{willReadFrequently:true});
+      if(!context)throw new Error('wind alpha canvas unavailable');
+      context.drawImage(image,0,0,atlasWidth,atlasHeight);pixels=context.getImageData(0,0,atlasWidth,atlasHeight);
+      const lookup=new Uint8Array(256);
+      for(let a=0;a<256;a++){const t=clamp((a/255-.11)/.29);lookup[a]=Math.round(t*t*(3-2*t)*255);}
+      for(const a of[9,25,64,128,255])alphaBakeSamples[a]=lookup[a];
+      for(let i=3;i<pixels.data.length;i+=4)pixels.data[i]=lookup[pixels.data[i]];
+      context.putImageData(pixels,0,0);pixels=null;
+      // Exactly one processed texture is retained. The final canvas is its
+      // context-restore source; the original unuploaded source is released below.
+      bakedTexture=new THREE.CanvasTexture(canvas);bakedTexture.colorSpace=THREE.SRGBColorSpace;bakedTexture.wrapS=bakedTexture.wrapT=THREE.ClampToEdgeWrapping;bakedTexture.magFilter=THREE.LinearFilter;bakedTexture.minFilter=THREE.LinearMipmapLinearFilter;bakedTexture.generateMipmaps=true;bakedTexture.flipY=true;bakedTexture.needsUpdate=true;
+      atlas=bakedTexture;rgbaBytes=atlasWidth*atlasHeight*4;
+      for(let w=atlasWidth,h=atlasHeight;w&&h;w=Math.floor(w/2),h=Math.floor(h/2))mipRGBABytes+=w*h*4;
+      material.map=atlas;material.needsUpdate=true;alphaBakeComplete=true;assetLoaded=true;
+    }catch(error){
+      bakedTexture?.dispose();if(canvas){canvas.width=0;canvas.height=0;}throw error;
+    }finally{
+      pixels=null;sourceTexture.dispose();sourceTexture.image=null;sourceTextureDisposed=true;
+    }
   }).catch(()=>{assetError='旋风资源没能读出来，请重新召唤。';throw new Error(assetError);});
   const requests=Array.from({length:requestCapacity},()=>({mode:0,x:0,y:0,z:0,r:1,height:1,phase:0,alpha:1,seed:0,span:Math.PI,depth:0})),order=new Uint16Array(requestCapacity);
   const axis=new THREE.Vector3(),across=new THREE.Vector3(),screenUp=new THREE.Vector3().crossVectors(cameraNormal,right).normalize();
@@ -322,9 +344,9 @@ function createIvoryWindBatch(group,cameraNormal,right,front){
     if(n)for(const name of['position','uv','windAlpha']){const a=geometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
     peakVertices=Math.max(peakVertices,n);totalDrops+=frameDrops;
   }
-  function snapshot(){return{version:'W.05.4',vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,ringStrips,helicalBands,columns,wisps,groundSweeps,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),alphaFringeSuppression:[.15,.75],paintPalette:{underEdge:'#668d86',ivoryCore:'#fffbe9',mapping:'same texture sample luminance separates painted cool under-edge from ivory core'},lowRingHeightScale:1.3,columnWidth:'natural cropped artwork aspect; original height unchanged',geometry:'actual world-space partial cylindrical ring strips/helical strips with rear S-column and sparse wisps; not a filled cone/disk',depthTest:true,depthWrite:false};}
+  function snapshot(){return{version:'W.05.4',vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,ringStrips,helicalBands,columns,wisps,groundSweeps,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),alphaBake:{complete:alphaBakeComplete,thresholds:[.11,.4],sampleInputToOutput:{...alphaBakeSamples},sourceTextureDisposed,retainedGPUAtlases:assetLoaded?1:0,sourcePNG:'unchanged original RGBA; only runtime canvas alpha is derived',pixelCount:atlasWidth*atlasHeight,finalImage:'one retained CanvasTexture source',estimatedTransientRGBABytes:rgbaBytes*3},opacityGain:2.8,paintPalette:{underEdge:'#668d86',ivoryCore:'#fffbe9',mapping:'same texture sample luminance separates painted cool under-edge from ivory core'},lowRingHeightScale:1.3,columnWidth:'natural cropped artwork aspect; original height unchanged',geometry:'actual world-space partial cylindrical ring strips/helical strips with rear S-column and sparse wisps; not a filled cone/disk',depthTest:true,depthWrite:false};}
   function reset(){clear();peakVertices=totalDrops=0;}
-  return{ready,queue,clear,flush,snapshot,reset,dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();atlas?.dispose();mesh.removeFromParent();}};
+  return{ready,queue,clear,flush,snapshot,reset,dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();atlas?.dispose();if(atlas?.image){atlas.image.width=0;atlas.image.height=0;atlas.image=null;}assetLoaded=false;mesh.removeFromParent();}};
 }
 
 function swordBladeGeometry(){
