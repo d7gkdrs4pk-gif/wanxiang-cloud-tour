@@ -1,3 +1,15 @@
+# W.05.6｜主角缩小20%
+
+试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w056&spell=firewind
+
+主角、法杖和魔法书统一缩到W.05.5的80%，脚底落点与接触影同步。原相机、地图、移动速度、碰撞和风火特效保持。
+
+390×844云端Chromium实际触控验证向下／向右走位、风火施放命中、组合界面开关和重开后缩放保持；20项实际响应匹配，18项运行文件逐字保持，无脚本／请求／上下文错误。本轮为尺寸调整短测，未重新测帧率或录制影片，未测iPhone／微信真机。[整屏与记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w056/)。
+
+以下保留W.05.5及历史记录；旧同路径参数随当前版更新。
+
+---
+
 # W.05.5｜风卷火焰
 
 新版试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w055&spell=firewind

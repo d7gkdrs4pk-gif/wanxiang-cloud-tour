@@ -1,3 +1,9 @@
+# 凤鸣山门｜项目状态 V1.69
+
+怪诞小法师W.05.6（2026-12-02）：当前试玩 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w056&spell=firewind 。按用户要求，主角本体、法杖和书统一缩小20%，鞋底落点与两个接触影同步；相机、地图、移动速度、碰撞、伤害与W.05.5风卷火焰保持。原山门正式入口与历史对照不改。
+
+390×844云端Chromium原生触控短测通过：向下／向右移动、实际风火命中、组合界面开关、重开后scale0.8；20实际响应字节匹配，18项运行文件逐字保持，0脚本／console／请求／上下文错误。此次仅尺寸验证，未新增帧率或真机成绩。整屏与原始记录 https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w056/ 。以下V1.68历史保留。
+
 # 凤鸣山门｜项目状态 V1.68
 
 怪诞小法师W.05.5（2026-12-02）：风卷火焰试玩 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w055&spell=firewind ，反向组合 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w055&spell=windfire ，W.05.4固定对照 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w054.html?v=w054&spell=fire 。两个新链接仅预选已拥有的组合；无参数仍默认冰剑。原山门正式入口、森林与旧进度保持。

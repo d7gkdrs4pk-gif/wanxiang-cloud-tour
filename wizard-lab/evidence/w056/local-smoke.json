@@ -1,0 +1,1312 @@
+{
+  "scope": "Narrow actual native-touch hero0.8 smoke, cloud Chromium390x844 softwareWebGL; no new FPS/movie/fullrun measurement.",
+  "physicalIPhone": false,
+  "sourceBefore": {
+    "wizard-lab/spell-garden.html": "25251055949f1c3b1647981cae07ba38ff1e9ef68f10e5b7e42113ecf30996fb",
+    "wizard-lab/atelier/main.js": "c0fdf3e7847f3bd0d7af968061d22457d08dafb1410ee50ad90a54cd2ab3a01f",
+    "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+    "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+    "wizard-lab/atelier/spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "wizard-lab/atelier/simulation.js": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+    "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+    "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+    "wizard-lab/atelier/combat-renderer.js": "d9425bf824944f6c09219b186486204425cbd0f3e0d12b52c1b6cb224333828b",
+    "wizard-lab/atelier/audio.js": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+    "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+    "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+    "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+    "wizard-lab/atelier/assets/ivory-wind-atlas.png": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+    "__manifest__": "534db44f6523be7ca08be3f1d52043cbc3f4b2b516d1593ae24b7113e153ddab"
+  },
+  "initial": {
+    "version": "怪诞小法师 · 万色魔法园 W.05.6",
+    "model": {
+      "url": "http://127.0.0.1:3001/wizard-lab/battle/hero-lod/odd-wizard-lod.glb?v=w05",
+      "loaded": true,
+      "meshes": 18,
+      "triangles": 13775,
+      "visualScale": 0.8
+    },
+    "actorWorld": [
+      1.130666708906416,
+      -0.008928,
+      2.0028961014917206
+    ],
+    "camera": {
+      "position": [
+        6.4398842985539355,
+        10.4,
+        11.40779953458328
+      ],
+      "target": [
+        0.540753643390025,
+        0.8,
+        0.9579068311482142
+      ],
+      "viewHeight": 31.379487179487178,
+      "mapWidth": 14.5,
+      "right": [
+        0.870824391952922,
+        0,
+        -0.49159422126365915
+      ],
+      "down": [
+        0.49159422126365915,
+        0,
+        0.870824391952922
+      ],
+      "fixedAngle": true,
+      "followsPlayer": true
+    },
+    "quality": {
+      "framebuffer": [
+        292,
+        633
+      ],
+      "antialias": true,
+      "samples": 4
+    },
+    "DPR": 0.75
+  },
+  "walking": {
+    "start": {
+      "x": 0,
+      "y": 2.3,
+      "r": 0.25,
+      "speed": 2.4,
+      "hp": 80,
+      "maxHp": 80,
+      "dirX": -0.724482814728598,
+      "dirY": 0.6892928631307071,
+      "moving": false,
+      "invulnT": 0,
+      "hurtT": 0,
+      "autoWindupT": 0.2766333333333335,
+      "lastShotAt": -1,
+      "lastComboAt": -1
+    },
+    "afterDown": {
+      "x": 0,
+      "y": 4.940000000000003,
+      "r": 0.25,
+      "speed": 2.4,
+      "hp": 80,
+      "maxHp": 80,
+      "dirX": 0,
+      "dirY": 1,
+      "moving": true,
+      "invulnT": 0,
+      "hurtT": 0,
+      "autoWindupT": 0,
+      "lastShotAt": 1.7832999999999983,
+      "lastComboAt": -1
+    },
+    "afterRight": {
+      "x": 2.400000000000001,
+      "y": 4.940000000000003,
+      "r": 0.25,
+      "speed": 2.4,
+      "hp": 80,
+      "maxHp": 80,
+      "dirX": 1,
+      "dirY": 0,
+      "moving": true,
+      "invulnT": 0,
+      "hurtT": 0,
+      "autoWindupT": 0,
+      "lastShotAt": 2.783333333333329,
+      "lastComboAt": -1
+    },
+    "motion": {
+      "version": "W.0.1",
+      "mode": "auto",
+      "time": 3.0998999999999945,
+      "walking": true,
+      "walkingInPlace": false,
+      "effectiveSpeed": 2.3999999999999924,
+      "locomotionPhase": 0.7400000000000015,
+      "walkWeight": 0.9999940238716688,
+      "heading": 2.05510286785093,
+      "reducedMotion": false,
+      "dt": 0.016600000000000364,
+      "cast": {
+        "active": true,
+        "time": 0.649933333333334,
+        "duration": 0.84,
+        "progress": 0.7737301587301596,
+        "phase": "recover",
+        "phaseTime": 0.21993333333333404,
+        "serial": 3,
+        "releaseSerial": 3
+      },
+      "joints": {
+        "hips": [
+          -0.008909249836597622,
+          -0.03968960874001907,
+          0.035692276827813035
+        ],
+        "spine": [
+          -0.011934873593291142,
+          0.08951155194968356,
+          -0.07449797427169838
+        ],
+        "chest": [
+          0.041455570733125696,
+          0.16886362947556655,
+          -0.03469332965785755
+        ],
+        "head": [
+          -0.023425918557303645,
+          0.11770781956119847,
+          0.0382637283603497
+        ],
+        "hatTip": [
+          0.006043767684057781,
+          0.015743728284650853,
+          0.06191696005934834
+        ],
+        "scarf": [
+          0.016128471315153152,
+          0.026836834088590972,
+          -0.009915795117523572
+        ],
+        "upperArm_L": [
+          0.2946449716862968,
+          -0.03462881067499042,
+          0.24687087302428443
+        ],
+        "upperArm_R": [
+          -0.5890763268869172,
+          0.026266378717324037,
+          -0.1297542449775268
+        ],
+        "foreArm_L": [
+          -0.05473836202633926,
+          0.0348100479804325,
+          0.04025525113288646
+        ],
+        "foreArm_R": [
+          -0.12881002908903302,
+          0,
+          0.015457241497701307
+        ],
+        "hand_L": [
+          0.04161989352851231,
+          -0.03180296982714717,
+          0.02179126569425276
+        ],
+        "hand_R": [
+          0.7661954859473954,
+          0.013418417044295486,
+          0
+        ],
+        "thigh_L": [
+          0.02980740340934346,
+          -0.006262886164189745,
+          -0.1009662690577104
+        ],
+        "thigh_R": [
+          -0.26909136255132377,
+          -0.02445638789308181,
+          -0.02956211276410367
+        ],
+        "shin_L": [
+          0.8538617492889993,
+          -0.13095456176551765,
+          -0.02546750809355808
+        ],
+        "shin_R": [
+          0.8087571560574067,
+          0.05142240132107039,
+          -0.08352764856956209
+        ],
+        "foot_L": [
+          -0.888367017401016,
+          0.10695199799064618,
+          0.18273284117523786
+        ],
+        "foot_R": [
+          -0.5300246313921372,
+          -0.015607237465463423,
+          0.031689246691026095
+        ]
+      },
+      "feet": {
+        "L": {
+          "stance": false,
+          "swing": 0.25016666666666576,
+          "target": [
+            4.3902005074393555,
+            0.17378498797728278,
+            3.4296839217132025
+          ],
+          "actual": [
+            4.3902005074393555,
+            0.1737849879772829,
+            3.4296839217132025
+          ],
+          "sole": [
+            4.3902005074393555,
+            0.05474492320372287,
+            3.4296839217132025
+          ],
+          "local": [
+            -0.2656806011428472,
+            0.22839123497160363,
+            -0.3209231473101535
+          ],
+          "error": 1.1102230246251565e-16,
+          "correctiveStep": true,
+          "requestedDistance": 0.6467349693541837
+        },
+        "R": {
+          "stance": true,
+          "swing": 0,
+          "target": [
+            4.388930206201486,
+            0.11011206477356002,
+            3.0247826980101733
+          ],
+          "actual": [
+            4.388930206201486,
+            0.11011206477355989,
+            3.0247826980101733
+          ],
+          "sole": [
+            4.388930206201486,
+            -0.00892800000000013,
+            3.0247826980101733
+          ],
+          "local": [
+            0.1829796888914661,
+            0.14880008096694985,
+            -0.08667855400577418
+          ],
+          "error": 1.249000902703301e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.5610748416013691
+        }
+      },
+      "rootWorld": [
+        4.518453993729491,
+        -0.008928,
+        3.122046365214655
+      ],
+      "rootLocal": [
+        0,
+        0,
+        0
+      ],
+      "missingNodes": [],
+      "teleportResets": 0,
+      "correctiveSteps": 14,
+      "swingReachClips": 3,
+      "maxSwingReachClip": 0.18452735481762483,
+      "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+    }
+  },
+  "combat": {
+    "stats": {
+      "kills": 1,
+      "casts": 3,
+      "spellShots": 0,
+      "spellHits": 3,
+      "areaPulses": 15,
+      "fireBursts": 3,
+      "fireHits": 2,
+      "frostShots": 0,
+      "frostHits": 0,
+      "freezes": 0,
+      "comboCasts": 0,
+      "comboFizzes": 0,
+      "comboReleases": 0,
+      "chainCasts": 0,
+      "chainHits": 0,
+      "steamCasts": 0,
+      "steamBursts": 3,
+      "steamHits": 2,
+      "consumedFreezes": 0,
+      "actualDamage": 6.744,
+      "playerHits": 0,
+      "playerDamage": 0,
+      "eliteSpawned": false,
+      "eliteDefeated": false,
+      "eliteDamage": 0,
+      "eliteWindups": 0,
+      "eliteImpacts": 0,
+      "maxEnemies": 5,
+      "maxProjectiles": 0,
+      "maxAreas": 3,
+      "maxOrbitBlades": 0,
+      "configChanges": 1,
+      "carrierCasts": {
+        "ice": 0,
+        "fire": 3,
+        "lightning": 0,
+        "wind": 0,
+        "mirror": 0
+      }
+    },
+    "fire": {
+      "version": "W.05.5",
+      "visualScale": 0.88,
+      "vertices": 3096,
+      "capacity": 32768,
+      "triangles": 1032,
+      "drawCalls": 1,
+      "requests": 45,
+      "requestCapacity": 256,
+      "peakVertices": 3426,
+      "optionalBudgetDrops": 0,
+      "totalOptionalBudgetDrops": 0,
+      "overflow": 0,
+      "tongues": 4,
+      "groundFlows": 5,
+      "embers": 28,
+      "projectileCards": 0,
+      "helicalRibbons": 8,
+      "helicalVertices": 2304,
+      "helicalTransport": {
+        "headProgress": "area age*.72 staggered in thirds, genuine ascending world-space head with curved lower tail",
+        "turnsPerFullHeight": 0.87,
+        "trailHeightFraction": 0.43,
+        "segments": 24,
+        "crossSegments": 2,
+        "verticesPerRibbon": 288,
+        "centreFilled": false
+      },
+      "assetLoaded": true,
+      "assetError": null,
+      "atlasURL": "http://127.0.0.1:3001/wizard-lab/atelier/assets/ornate-fire-atlas.png?v=w053",
+      "atlasDimensions": [
+        1254,
+        1254
+      ],
+      "atlasRGBABytes": 6290064,
+      "estimatedRGBABytesIncludingMips": 8384072,
+      "atlasFrames": [
+        {
+          "name": "plumeA",
+          "bbox": [
+            136,
+            29,
+            526,
+            593
+          ],
+          "aspect": 0.6931216931216931
+        },
+        {
+          "name": "plumeB",
+          "bbox": [
+            766,
+            45,
+            1147,
+            579
+          ],
+          "aspect": 0.7150837988826816
+        },
+        {
+          "name": "comet",
+          "bbox": [
+            20,
+            798,
+            609,
+            1081
+          ],
+          "aspect": 2.06993006993007
+        },
+        {
+          "name": "ground",
+          "bbox": [
+            670,
+            689,
+            1214,
+            1145
+          ],
+          "aspect": 1.1917211328976034
+        }
+      ],
+      "spriteGeometry": "single bounded dynamic subdivided-card mesh; vertices are actual active buffer vertices",
+      "projectileAnchor": "rightmost painted tip at original projectile front",
+      "depthTest": true,
+      "depthWrite": false
+    },
+    "motion": {
+      "version": "W.0.1",
+      "mode": "auto",
+      "time": 3.2332999999999936,
+      "walking": false,
+      "walkingInPlace": false,
+      "effectiveSpeed": 0,
+      "locomotionPhase": 0.7400000000000015,
+      "walkWeight": 0.20173385977528163,
+      "heading": 2.05510286785093,
+      "reducedMotion": false,
+      "dt": 0.0001333333333326074,
+      "cast": {
+        "active": true,
+        "time": 0.783333333333334,
+        "duration": 0.84,
+        "progress": 0.9325396825396833,
+        "phase": "recover",
+        "phaseTime": 0.353333333333334,
+        "serial": 3,
+        "releaseSerial": 3
+      },
+      "joints": {
+        "hips": [
+          -0.00104053648111335,
+          0.10593736604854576,
+          0.03191223328830499
+        ],
+        "spine": [
+          -0.011685995165952541,
+          0.08764496374464405,
+          -0.06755738226655508
+        ],
+        "chest": [
+          0.0038224125693767197,
+          -0.2510546478588419,
+          0.02893958546302113
+        ],
+        "head": [
+          -0.02741714556240462,
+          0.10358120459090256,
+          0.04390818857753145
+        ],
+        "hatTip": [
+          0.053326458898810616,
+          0.025109040646213415,
+          0.10798010199919139
+        ],
+        "scarf": [
+          0.02899202245595251,
+          0.03916835608451574,
+          0.05631743320563451
+        ],
+        "upperArm_L": [
+          0.03113703533741176,
+          -0.031056638853929706,
+          0.13043534214649516
+        ],
+        "upperArm_R": [
+          -0.05040398686841344,
+          0.029563821707405055,
+          -0.06162033341048098
+        ],
+        "foreArm_L": [
+          -0.04700334812400061,
+          0.03408415256736158,
+          0.058752534126773615
+        ],
+        "foreArm_R": [
+          -0.05447734809825935,
+          0,
+          0.021037648418176503
+        ],
+        "hand_L": [
+          0.05347420215653447,
+          -0.044739922359376474,
+          0.04236665337630619
+        ],
+        "hand_R": [
+          0.08948613737574809,
+          0.01958417804225787,
+          0
+        ],
+        "thigh_L": [
+          -0.3252580588543223,
+          0.06707430452493202,
+          -0.09018407554881208
+        ],
+        "thigh_R": [
+          -0.4833926570120495,
+          -0.0299110372423552,
+          -0.08855809199594186
+        ],
+        "shin_L": [
+          1.0553178116319908,
+          -0.087963233467645,
+          0.10075361871149308
+        ],
+        "shin_R": [
+          0.9540266470917759,
+          0.11385974970549385,
+          0.006735516134720025
+        ],
+        "foot_L": [
+          -0.7130644759073224,
+          -0.007663607579283147,
+          0.057372706248001566
+        ],
+        "foot_R": [
+          -0.4750983235201928,
+          -0.13666972891506599,
+          -0.02526309375094286
+        ]
+      },
+      "feet": {
+        "L": {
+          "stance": false,
+          "swing": 0,
+          "target": [
+            4.528231344942654,
+            0.17795921891512395,
+            3.3358990743258303
+          ],
+          "actual": [
+            4.528231344942654,
+            0.17795921891512356,
+            3.3358990743258303
+          ],
+          "sole": [
+            4.528231344942654,
+            0.05891915414156354,
+            3.3358990743258303
+          ],
+          "local": [
+            -0.24226438795507033,
+            0.23360902364390446,
+            -0.11364470567118312
+          ],
+          "error": 3.885780586188048e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.6467349693541837
+        },
+        "R": {
+          "stance": false,
+          "swing": 0,
+          "target": [
+            4.429116490030906,
+            0.15369830702434845,
+            2.9941454416522304
+          ],
+          "actual": [
+            4.429116490030906,
+            0.15369830702434867,
+            2.9941454416522304
+          ],
+          "sole": [
+            4.429116490030906,
+            0.034658242250788646,
+            2.9941454416522304
+          ],
+          "local": [
+            0.1934839243463573,
+            0.20328288378043585,
+            -0.024391893751973814
+          ],
+          "error": 2.220446049250313e-16,
+          "correctiveStep": false,
+          "requestedDistance": 0.5610748416013691
+        }
+      },
+      "rootWorld": [
+        4.518453993729491,
+        -0.008928,
+        3.122046365214655
+      ],
+      "rootLocal": [
+        0,
+        0,
+        0
+      ],
+      "missingNodes": [],
+      "teleportResets": 0,
+      "correctiveSteps": 14,
+      "swingReachClips": 3,
+      "maxSwingReachClip": 0.18452735481762483,
+      "soleDefinition": "nominal foot-ground control projected from ankle to authored root plane; actual shoe mesh has constant +0.01116m sole offset"
+    },
+    "model": {
+      "url": "http://127.0.0.1:3001/wizard-lab/battle/hero-lod/odd-wizard-lod.glb?v=w05",
+      "loaded": true,
+      "meshes": 18,
+      "triangles": 13775,
+      "visualScale": 0.8
+    }
+  },
+  "restart": {
+    "runId": 2,
+    "gameTime": 0.19839999999925567,
+    "HP": 80,
+    "preservedChain": [
+      "fire",
+      "wind"
+    ],
+    "nativeMenuRestart": true
+  },
+  "runtimeChecks": [
+    {
+      "path": "wizard-lab/spell-garden.html",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/main.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/combat-renderer.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "match": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "match": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "match": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
+      "match": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ivory-wind-atlas.png",
+      "match": true
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "contextLoss": [],
+  "actualTouchEvents": [
+    {
+      "type": "touchstart",
+      "touches": [
+        {
+          "id": 2,
+          "x": 195,
+          "y": 512.984375
+        }
+      ],
+      "changed": [
+        {
+          "id": 2,
+          "x": 195,
+          "y": 512.984375
+        }
+      ],
+      "target": "start",
+      "now": 2994.2000000001863
+    },
+    {
+      "type": "touchend",
+      "touches": [],
+      "changed": [
+        {
+          "id": 2,
+          "x": 195,
+          "y": 512.984375
+        }
+      ],
+      "target": "start",
+      "now": 3249.7000000001863
+    },
+    {
+      "type": "touchstart",
+      "touches": [
+        {
+          "id": 1,
+          "x": 102,
+          "y": 728
+        }
+      ],
+      "changed": [
+        {
+          "id": 1,
+          "x": 102,
+          "y": 728
+        }
+      ],
+      "target": "joystick",
+      "now": 3822.600000000559
+    },
+    {
+      "type": "touchmove",
+      "touches": [
+        {
+          "id": 1,
+          "x": 102,
+          "y": 787
+        }
+      ],
+      "changed": [
+        {
+          "id": 1,
+          "x": 102,
+          "y": 787
+        }
+      ],
+      "target": "joystick",
+      "now": 3959.9000000003725
+    },
+    {
+      "type": "touchend",
+      "touches": [],
+      "changed": [
+        {
+          "id": 1,
+          "x": 102,
+          "y": 787
+        }
+      ],
+      "target": "joystick",
+      "now": 4996.5
+    },
+    {
+      "type": "touchstart",
+      "touches": [
+        {
+          "id": 1,
+          "x": 102,
+          "y": 728
+        }
+      ],
+      "changed": [
+        {
+          "id": 1,
+          "x": 102,
+          "y": 728
+        }
+      ],
+      "target": "joystick",
+      "now": 5186.5
+    },
+    {
+      "type": "touchmove",
+      "touches": [
+        {
+          "id": 1,
+          "x": 161,
+          "y": 728
+        }
+      ],
+      "changed": [
+        {
+          "id": 1,
+          "x": 161,
+          "y": 728
+        }
+      ],
+      "target": "joystick",
+      "now": 5305.4000000003725
+    },
+    {
+      "type": "touchend",
+      "touches": [],
+      "changed": [
+        {
+          "id": 1,
+          "x": 161,
+          "y": 728
+        }
+      ],
+      "target": "joystick",
+      "now": 6300.9000000003725
+    },
+    {
+      "type": "touchstart",
+      "touches": [
+        {
+          "id": 2,
+          "x": 315,
+          "y": 708.5
+        }
+      ],
+      "changed": [
+        {
+          "id": 2,
+          "x": 315,
+          "y": 708.5
+        }
+      ],
+      "target": "combo",
+      "now": 6943.9000000003725
+    },
+    {
+      "type": "touchend",
+      "touches": [],
+      "changed": [
+        {
+          "id": 2,
+          "x": 315,
+          "y": 708.5
+        }
+      ],
+      "target": "combo",
+      "now": 7024.9000000003725
+    },
+    {
+      "type": "touchstart",
+      "touches": [
+        {
+          "id": 2,
+          "x": 333,
+          "y": 130.703125
+        }
+      ],
+      "changed": [
+        {
+          "id": 2,
+          "x": 333,
+          "y": 130.703125
+        }
+      ],
+      "target": "workshop-close",
+      "now": 8001.5
+    },
+    {
+      "type": "touchend",
+      "touches": [],
+      "changed": [
+        {
+          "id": 2,
+          "x": 333,
+          "y": 130.703125
+        }
+      ],
+      "target": "workshop-close",
+      "now": 8051.300000000745
+    },
+    {
+      "type": "touchstart",
+      "touches": [
+        {
+          "id": 2,
+          "x": 352,
+          "y": 37.5
+        }
+      ],
+      "changed": [
+        {
+          "id": 2,
+          "x": 352,
+          "y": 37.5
+        }
+      ],
+      "target": "pause",
+      "now": 8730.700000000186
+    },
+    {
+      "type": "touchend",
+      "touches": [],
+      "changed": [
+        {
+          "id": 2,
+          "x": 352,
+          "y": 37.5
+        }
+      ],
+      "target": "pause",
+      "now": 8808
+    },
+    {
+      "type": "touchstart",
+      "touches": [
+        {
+          "id": 2,
+          "x": 195,
+          "y": 541.4375
+        }
+      ],
+      "changed": [
+        {
+          "id": 2,
+          "x": 195,
+          "y": 541.4375
+        }
+      ],
+      "target": "pause-restart",
+      "now": 8960.200000000186
+    },
+    {
+      "type": "touchend",
+      "touches": [],
+      "changed": [
+        {
+          "id": 2,
+          "x": 195,
+          "y": 541.4375
+        }
+      ],
+      "target": "pause-restart",
+      "now": 9018.300000000745
+    }
+  ],
+  "actions": [
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        195.0,
+        512.984375
+      ],
+      "reason": "ordinary-start-small-hero",
+      "hostSentMonotonic": 6948.050956576,
+      "lastSnapshotPerformanceNow": 2879.9000000003725
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 195.0,
+          "y": 512.984375,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "ordinary-start-small-hero",
+      "hostSentMonotonic": 6948.328464311,
+      "lastSnapshotPerformanceNow": 2879.9000000003725
+    },
+    {
+      "type": "button",
+      "selector": "#start",
+      "reason": "ordinary-start-small-hero",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "start",
+      "afterPhase": "play",
+      "beforeTime": 0,
+      "afterTime": 0,
+      "hostSentMonotonic": 6948.378885072,
+      "lastSnapshotPerformanceNow": 3307
+    },
+    {
+      "type": "touchStart",
+      "finger": 1,
+      "point": [
+        102.0,
+        728.0
+      ],
+      "reason": "actual-downward-walk",
+      "hostSentMonotonic": 6948.881191627,
+      "lastSnapshotPerformanceNow": 3765.800000000745
+    },
+    {
+      "type": "touchMove",
+      "finger": 1,
+      "point": [
+        102.0,
+        787.0
+      ],
+      "reason": "actual-downward-walk",
+      "hostSentMonotonic": 6949.023025917,
+      "lastSnapshotPerformanceNow": 3765.800000000745
+    },
+    {
+      "type": "touchEnd",
+      "finger": 1,
+      "endedTouchPoints": [
+        {
+          "id": 1,
+          "x": 102.0,
+          "y": 787.0,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "finish-downward",
+      "hostSentMonotonic": 6950.053968825,
+      "lastSnapshotPerformanceNow": 3765.800000000745
+    },
+    {
+      "type": "touchStart",
+      "finger": 1,
+      "point": [
+        102.0,
+        728.0
+      ],
+      "reason": "actual-rightward-walk",
+      "hostSentMonotonic": 6950.242701571,
+      "lastSnapshotPerformanceNow": 5084.700000000186
+    },
+    {
+      "type": "touchMove",
+      "finger": 1,
+      "point": [
+        161.0,
+        728.0
+      ],
+      "reason": "actual-rightward-walk",
+      "hostSentMonotonic": 6950.362214407,
+      "lastSnapshotPerformanceNow": 5084.700000000186
+    },
+    {
+      "type": "touchEnd",
+      "finger": 1,
+      "endedTouchPoints": [
+        {
+          "id": 1,
+          "x": 161.0,
+          "y": 728.0,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "finish-rightward",
+      "hostSentMonotonic": 6951.356918241,
+      "lastSnapshotPerformanceNow": 5084.700000000186
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        315.0,
+        708.5
+      ],
+      "reason": "ordinary-open-composition",
+      "hostSentMonotonic": 6952.001898875,
+      "lastSnapshotPerformanceNow": 6867.9000000003725
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 315.0,
+          "y": 708.5,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "ordinary-open-composition",
+      "hostSentMonotonic": 6952.119568195,
+      "lastSnapshotPerformanceNow": 6867.9000000003725
+    },
+    {
+      "type": "button",
+      "selector": "#combo",
+      "reason": "ordinary-open-composition",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "play",
+      "afterPhase": "compose",
+      "beforeTime": 3.5997999999999926,
+      "afterTime": 3.833199999999992,
+      "hostSentMonotonic": 6952.738207782,
+      "lastSnapshotPerformanceNow": 7612.600000000559
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        333.0,
+        130.703125
+      ],
+      "reason": "ordinary-close-composition",
+      "hostSentMonotonic": 6953.057613209,
+      "lastSnapshotPerformanceNow": 7926.800000000745
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 333.0,
+          "y": 130.703125,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "ordinary-close-composition",
+      "hostSentMonotonic": 6953.107979656,
+      "lastSnapshotPerformanceNow": 7926.800000000745
+    },
+    {
+      "type": "button",
+      "selector": "#workshop-close",
+      "reason": "ordinary-close-composition",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "compose",
+      "afterPhase": "play",
+      "beforeTime": 3.833199999999992,
+      "afterTime": 3.833199999999992,
+      "hostSentMonotonic": 6953.153766242,
+      "lastSnapshotPerformanceNow": 8054.600000000559
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        352.0,
+        37.5
+      ],
+      "reason": "ordinary-pause-for-restart-small-hero",
+      "hostSentMonotonic": 6953.787792044,
+      "lastSnapshotPerformanceNow": 8622.400000000373
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 352.0,
+          "y": 37.5,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "ordinary-pause-for-restart-small-hero",
+      "hostSentMonotonic": 6953.869086001,
+      "lastSnapshotPerformanceNow": 8622.400000000373
+    },
+    {
+      "type": "button",
+      "selector": "#pause",
+      "reason": "ordinary-pause-for-restart-small-hero",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "play",
+      "afterPhase": "play",
+      "beforeTime": 4.3154999999994335,
+      "afterTime": 4.582099999999434,
+      "hostSentMonotonic": 6953.930691813,
+      "lastSnapshotPerformanceNow": 8815.900000000373
+    },
+    {
+      "type": "touchStart",
+      "finger": 2,
+      "point": [
+        195.0,
+        541.4375
+      ],
+      "reason": "ordinary-menu-restart-small-hero",
+      "hostSentMonotonic": 6954.017060771,
+      "lastSnapshotPerformanceNow": 8895
+    },
+    {
+      "type": "touchEnd",
+      "finger": 2,
+      "endedTouchPoints": [
+        {
+          "id": 2,
+          "x": 195.0,
+          "y": 541.4375,
+          "radiusX": 5,
+          "radiusY": 5,
+          "force": 1
+        }
+      ],
+      "remainingFingerIds": [],
+      "reason": "ordinary-menu-restart-small-hero",
+      "hostSentMonotonic": 6954.075232648,
+      "lastSnapshotPerformanceNow": 8895
+    },
+    {
+      "type": "button",
+      "selector": "#pause-restart",
+      "reason": "ordinary-menu-restart-small-hero",
+      "nativeTouch": true,
+      "leftFingerHeld": false,
+      "beforePhase": "play",
+      "afterPhase": "play",
+      "beforeTime": 4.582099999999434,
+      "afterTime": 0,
+      "hostSentMonotonic": 6954.087404763,
+      "lastSnapshotPerformanceNow": 9021.700000000186
+    }
+  ],
+  "sourceAfter": {
+    "wizard-lab/spell-garden.html": "25251055949f1c3b1647981cae07ba38ff1e9ef68f10e5b7e42113ecf30996fb",
+    "wizard-lab/atelier/main.js": "c0fdf3e7847f3bd0d7af968061d22457d08dafb1410ee50ad90a54cd2ab3a01f",
+    "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+    "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+    "wizard-lab/atelier/spells.js": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+    "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "wizard-lab/atelier/simulation.js": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+    "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+    "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+    "wizard-lab/atelier/combat-renderer.js": "d9425bf824944f6c09219b186486204425cbd0f3e0d12b52c1b6cb224333828b",
+    "wizard-lab/atelier/audio.js": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+    "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+    "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+    "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+    "wizard-lab/atelier/assets/ivory-wind-atlas.png": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+    "__manifest__": "534db44f6523be7ca08be3f1d52043cbc3f4b2b516d1593ae24b7113e153ddab"
+  },
+  "status": "passed",
+  "allBrowsersClosed": true
+}
