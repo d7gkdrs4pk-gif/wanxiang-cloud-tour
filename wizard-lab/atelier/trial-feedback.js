@@ -63,12 +63,16 @@ function updateGauge(gauge, enemy, prefix) {
 
 // World-space damage labels move with the camera even while a hit is fading.
 // The guardian's meter instead stays in the HUD when the player moves away.
-export function createTrialFeedback({ hud, toWorld }) {
+export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
   const layer = element('div', 'trial-feedback');
   layer.id = 'trial-feedback';
   layer.hidden = true;
   document.body.append(layer);
-  const elite = createGauge('elite', layer);
+  const elites = Array.from({ length: eliteLimit }, (_, index) => {
+    const gauge = createGauge('elite', layer);
+    if (index) gauge.node.id = 'trial-elite-hp-' + (index + 1);
+    return gauge;
+  });
   const boss = createGauge('boss', hud);
   const point = toWorld(0, 0, 0);
   const occupiedX = new Float32Array(NUMBER_LIMIT), occupiedY = new Float32Array(NUMBER_LIMIT);
@@ -102,7 +106,7 @@ export function createTrialFeedback({ hud, toWorld }) {
       slot.active = false;
       slot.node.hidden = true;
     }
-    updateGauge(elite, null);
+    for (const gauge of elites) updateGauge(gauge, null);
     updateGauge(boss, null);
     displayBoss();
     lastEventId = 0;
@@ -149,12 +153,14 @@ export function createTrialFeedback({ hud, toWorld }) {
   function update(s, events, camera) {
     if (s.phase !== 'play' && s.phase !== 'upgrade') { reset(); return; }
     const width = window.innerWidth, height = window.innerHeight;
-    const champion = s.enemies.find(e => !e.dead && e.hp > 0 && e.combatRank === 'elite') || null;
+    const champions = s.enemies.filter(e => !e.dead && e.hp > 0 && e.combatRank === 'elite');
     const guardian = s.enemies.find(e => !e.dead && e.hp > 0 && (e.combatRank === 'boss' || e.elite)) || null;
-    updateGauge(elite, champion, '精英');
     updateGauge(boss, guardian, '首领');
     displayBoss();
-    if (champion) {
+    for (let i = 0; i < elites.length; i++) {
+      const elite = elites[i], champion = champions[i];
+      updateGauge(elite, champion || null, '精英');
+      if (!champion) continue;
       const onScreen = project(champion.x, champion.y, 1.08, camera, width, height);
       setHidden(elite.node, !onScreen);
       if (onScreen) {
@@ -175,7 +181,7 @@ export function createTrialFeedback({ hud, toWorld }) {
       lastEventId = event.id;
       if (event.type !== 'enemyHurt' || !(event.damage > 0) || s.time - event.time >= NUMBER_LIFE) continue;
       const ranked = event.combatRank || (event.enemyId === guardian?.id || event.elite ? 'boss' :
-        event.enemyId === champion?.id ? 'elite' : '');
+        champions.some(champion => champion.id === event.enemyId) ? 'elite' : '');
       addHit(event, ranked);
     }
     // Stagger close hits into short rows. Avoid covering the elite's overhead
@@ -212,7 +218,8 @@ export function createTrialFeedback({ hud, toWorld }) {
         enemyId: slot.enemyId, firstEventId: slot.firstEventId, lastEventId: slot.lastEventId, amount: slot.amount,
         hits: slot.hits, text: slot.node.textContent, echo: slot.echo, visible: visible && !slot.node.hidden,
       })),
-      elite: meter(elite), boss: meter(boss),
+      elite: meter(elites[0]), boss: meter(boss),
+      ...(elites.length > 1 ? { elites: elites.map(meter).filter(Boolean) } : {}),
     };
   }
   return { update, reset, setVisible, snapshot };

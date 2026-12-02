@@ -1,0 +1,93 @@
+// W.06 receipts did not distinguish a story run from practice. Its research
+// book stays in its own namespace; only a chapter battle unlocks a story page.
+const runPrefix = 'wanxiang.wizard.chapters.v1.run.';
+const validRunId = /^[a-zA-Z0-9_-]{1,90}$/;
+const chapterExperiments = new Map([[1, 'wind-order'], [2, 'triple-arc']]);
+const outcomes = new Set(['won', 'lost', 'retired']);
+
+function readReceipt(raw) {
+  try {
+    const record = JSON.parse(raw);
+    if (chapterExperiments.has(record?.chapter) && outcomes.has(record.outcome)
+        && typeof record.experiment === 'boolean') return record;
+  } catch { /* Ignore an unreadable record and preserve the rest of the book. */ }
+  return null;
+}
+
+export function createChapterJournal(storage) {
+  const records = new Map();
+  const pending = new Map();
+  const victories = new Set();
+  const experiments = new Set();
+  let persistent = false;
+
+  function sync() {
+    try {
+      if (storage === undefined) storage = globalThis.localStorage;
+      if (storage) {
+        for (let i = 0; i < storage.length; i++) {
+          const key = storage.key(i);
+          if (!key?.startsWith(runPrefix)) continue;
+          const id = key.slice(runPrefix.length);
+          if (!validRunId.test(id)) continue;
+          const receipt = readReceipt(storage.getItem(key));
+          if (receipt) records.set(id, receipt);
+        }
+        for (const [id, receipt] of pending) {
+          // Another tab or a previous settlement may already own this run ID.
+          const saved = readReceipt(storage.getItem(runPrefix + id));
+          if (saved) records.set(id, saved);
+          else storage.setItem(runPrefix + id, JSON.stringify(receipt));
+          pending.delete(id);
+        }
+        persistent = true;
+      }
+    } catch {
+      // Keep pending receipts playable in memory. Retry on the next settlement.
+      persistent = false;
+    }
+    victories.clear();
+    experiments.clear();
+    for (const record of records.values()) {
+      if (record.outcome === 'won') victories.add(record.chapter);
+      if (record.experiment) experiments.add(chapterExperiments.get(record.chapter));
+    }
+  }
+
+  function view() {
+    const chapters = victories.has(1) ? [1] : [];
+    if (chapters.length && victories.has(2)) chapters.push(2);
+    return {
+      unlockedChapter: chapters.length ? 2 : 1,
+      lightningUnlocked: chapters.length >= 1,
+      mirrorUnlocked: chapters.length === 2,
+      completedChapters: chapters,
+      completedExperiments: [...chapterExperiments].filter(([chapter, id]) =>
+        (chapter === 1 || victories.has(1)) && experiments.has(id)).map(([, id]) => id),
+      persistent,
+    };
+  }
+
+  function settle(id, snapshot) {
+    const info = snapshot?.chapterInfo;
+    if (typeof id !== 'string' || !validRunId.test(id) || !chapterExperiments.has(info?.number)
+        || !outcomes.has(snapshot.phase) || (snapshot.phase === 'won' && snapshot.elite?.defeated !== true)) {
+      return view();
+    }
+    sync();
+    if (records.has(id) || (info.number === 2 && !victories.has(1))) return view();
+    const record = {
+      chapter: info.number, outcome: snapshot.phase,
+      experiment: info.experiment?.id === chapterExperiments.get(info.number) && info.experiment.done === true,
+    };
+    // Separate immutable receipts keep simultaneous runs additive. A retry of
+    // the same end screen cannot turn a retirement into a chapter victory.
+    records.set(id, record);
+    pending.set(id, record);
+    sync();
+    return view();
+  }
+
+  sync();
+  return { view, settle };
+}

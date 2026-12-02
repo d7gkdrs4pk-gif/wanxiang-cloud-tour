@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ecebdc">
+  <title>怪诞小法师 · 万色魔法园 W.07</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23453156'/%3E%3Cellipse cx='34' cy='32' rx='9' ry='17' fill='%23ffd85a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier/style.css?v=w051">
+  <link rel="stylesheet" href="atelier/trial.css?v=w06">
+  <link rel="stylesheet" href="atelier/trial-feedback.css?v=w061">
+  <link rel="stylesheet" href="atelier/chapter.css?v=w07">
+  <script type="importmap">{"imports":{"three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
+</head>
+<body data-campaign="true">
+  <canvas id="scene" aria-label="可以自由走动的万色魔法园"></canvas>
+  <div id="hurt-veil" aria-hidden="true"></div>
+  <header class="hud" hidden>
+    <div class="top-row">
+      <div class="vitals"><span class="eye-icon" aria-hidden="true"></span><div class="hp-stack"><div class="hp-meta"><b>歪帽法师</b><span id="hp-value"></span></div><div class="hp-track"><i id="hp-fill"></i></div></div></div>
+      <div class="clock"><b id="timer">00:00</b><small id="wave-label">万色魔法园</small></div>
+      <button id="sound" class="icon-button" aria-label="声音开关" aria-pressed="true">音</button>
+      <button id="pause" class="icon-button" aria-label="暂停">Ⅱ</button>
+    </div>
+    <div class="trial-xp"><b id="level-label">等级 1</b><div class="xp-track"><i id="xp-fill"></i></div><span id="xp-value"></span></div>
+    <div id="chapter-goal" class="chapter-goal"></div>
+    <div class="run-row"><span id="route-label"></span><span id="kill-label"></span></div>
+  </header>
+  <div id="notice" role="status"></div><div id="combo-callout" aria-live="polite"></div>
+  <footer class="controls" hidden>
+    <div id="joystick" role="application" aria-label="按住拖动，八方向走位"><span class="stick-cross"></span><span id="knob"></span><small>拖动走位</small></div>
+    <div class="skill-stack"><button id="combo" class="combo ready" aria-label="打开魔法组合"><span class="skill-star" aria-hidden="true">✦</span><strong id="combo-button-label">魔法组合</strong></button><b id="combo-name"></b></div>
+  </footer>
+
+  <section id="start-panel" class="overlay entry-overlay" aria-label="选择冒险章节" hidden>
+    <div class="panel trial-sheet">
+      <div class="sheet-head"><span id="entry-kicker" class="kicker">怪诞小法师</span><h1>万色魔法园</h1></div>
+      <div id="chapter-list" class="chapter-list" aria-label="选择章节">
+        <button type="button" class="chapter-tab" data-chapter="1"><small>第一关</small><strong>万色温室</strong></button>
+        <button type="button" class="chapter-tab" data-chapter="2"><small>第二关</small><strong>琉璃回廊</strong></button>
+      </div>
+      <p id="entry-copy" class="sheet-copy"></p>
+      <div id="starter-list" class="starter-list" aria-label="选择起始法杖"></div>
+      <button id="start" class="primary">进入试炼 <span aria-hidden="true">↗</span></button>
+      <details id="start-notes" class="chapter-notebook"><summary>查看冒险手记</summary><div id="start-research" class="field-notes"></div><p id="chapter-record"></p></details>
+      <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w07" hidden>返回正式冒险</a>
+    </div>
+  </section>
+
+  <section id="upgrade-panel" class="overlay decision-overlay" role="dialog" aria-modal="true" aria-labelledby="upgrade-title" hidden>
+    <div class="panel folio">
+      <div class="sheet-head"><span class="kicker" id="upgrade-level"></span><h2 id="upgrade-title">选一份魔法心得</h2></div>
+      <p class="sheet-copy" id="learning-hint" hidden></p>
+      <div id="upgrade-list" class="upgrade-list"></div>
+    </div>
+  </section>
+
+  <section id="workshop" class="overlay workshop" role="dialog" aria-modal="true" aria-label="魔法组合" hidden>
+    <div class="panel spell-workbench">
+      <div class="workbench-heading"><div><span class="kicker">本局法术</span><h2>魔法组合</h2></div><button id="workshop-close" class="close-button" aria-label="关闭魔法组合">×</button></div>
+      <p class="workbench-hint" id="workbench-hint"></p>
+      <div id="spell-library" class="spell-library" aria-label="本局已习得法术"></div>
+      <div id="chain-slots" class="chain-slots" aria-label="三个法术连接位"></div>
+      <div class="chain-actions"><button id="rotate-chain" class="secondary">轮换顺序 ⇄</button><button id="split-chain" class="secondary">保留首位</button></div>
+      <article id="spell-preview" class="spell-preview"><span id="preview-chain"></span><h3 id="preview-name"></h3><p id="preview-description"></p><p id="preview-numbers"></p><div id="preview-colors" aria-hidden="true"></div></article>
+      <button id="apply-chain" class="primary">装好，继续试炼 <span aria-hidden="true">↗</span></button>
+      <p class="workbench-foot" id="workbench-foot"></p>
+    </div>
+  </section>
+  <section id="pause-panel" class="overlay" role="dialog" aria-modal="true" aria-label="花园暂停" hidden>
+    <div class="panel pause-panel"><h2>冒险暂停</h2><p id="pause-route"></p><p id="pause-objective"></p><button id="resume" class="primary">继续试炼</button><button id="pause-compose" class="secondary">魔法组合</button><button id="retire" class="secondary">结算本次探索</button></div>
+  </section>
+  <section id="result-panel" class="overlay" aria-labelledby="result-title" hidden>
+    <div class="panel folio result">
+      <div class="sheet-head"><span id="result-kicker" class="kicker"></span><h2 id="result-title"></h2></div>
+      <div class="reward-line"><p id="chapter-reward"></p><spell-page-stamp hidden aria-hidden="true"></spell-page-stamp></div>
+      <p id="result-route"></p>
+      <div class="results"><div><strong id="result-level"></strong><small>法师等级</small></div><div><strong id="result-kills"></strong><small>收割怪物</small></div><div><strong id="result-time"></strong><small>探索用时</small></div></div>
+      <p id="result-experiment" class="experiment-result"></p>
+      <details id="result-notes" class="chapter-notebook"><summary>查看研究手记</summary><div id="result-research" class="field-notes"></div></details>
+      <button id="next-chapter" class="primary" hidden></button>
+      <button id="restart" class="primary">同杖再来一局 <span aria-hidden="true">↗</span></button>
+      <button id="change-starter" class="secondary">返回章节选择</button>
+    </div>
+  </section>
+  <section id="loading" class="overlay loading"><div class="loading-eye" aria-hidden="true">◉</div><h2>小法师正在整理帽子</h2><p id="load-copy">准备花园与法术…</p><button id="retry" class="secondary" hidden>重新载入</button></section>
+  <div id="spell-drag-ghost" hidden aria-hidden="true"></div>
+  <script type="module" src="atelier/spell-page-stamp.js?v=w07"></script>
+  <script type="module">
+    import('./atelier/trial-main.js?v=w07').catch(error => {
+      document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';
+      const retry = document.getElementById('retry');
+      retry.hidden = false;
+      retry.onclick = () => location.reload();
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
