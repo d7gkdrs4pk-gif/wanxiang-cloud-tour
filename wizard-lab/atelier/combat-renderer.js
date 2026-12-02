@@ -176,18 +176,43 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
     for(let w=atlasWidth,h=atlasHeight;w&&h;w=Math.floor(w/2),h=Math.floor(h/2))mipRGBABytes+=w*h*4;
     material.map=atlas;material.needsUpdate=true;assetLoaded=true;
   }).catch(()=>{assetError='火焰资源没能读出来，请重新召唤。';throw new Error(assetError);});
-  const requests=Array.from({length:requestCapacity},()=>({x:0,y:0,z:0,dx:0,dy:1,dz:0,length:1,width:1,seed:0,phase:0,alpha:1,mode:0,depth:0}));
+  const requests=Array.from({length:requestCapacity},()=>({x:0,y:0,z:0,dx:0,dy:1,dz:0,length:1,width:1,seed:0,phase:0,alpha:1,mode:0,depth:0,progress:0}));
   const order=new Uint16Array(requestCapacity),axis=new THREE.Vector3(),side=new THREE.Vector3(),screenUp=new THREE.Vector3().crossVectors(cameraNormal,right).normalize();
-  let n=0,count=0,frameDrops=0,totalDrops=0,peakVertices=0,tongues=0,groundFlows=0,embers=0,projectileCards=0;
+  let n=0,count=0,frameDrops=0,totalDrops=0,peakVertices=0,tongues=0,groundFlows=0,embers=0,projectileCards=0,helicalRibbons=0,helicalVertices=0;
   function queue(x,y,z,dx,dy,dz,length,width,seed,phase,alpha=1,mode=0){
     if(disposed||alpha<=.005||length<=.001||width<=.001)return;
     if(count>=requestCapacity){frameDrops++;return;}
     const r=requests[count++];r.x=x;r.y=y;r.z=z;r.dx=dx;r.dy=dy;r.dz=dz;r.length=length;r.width=width;r.seed=seed;r.phase=phase;r.alpha=clamp(alpha);r.mode=mode;r.depth=x*cameraNormal.x+y*cameraNormal.y+z*cameraNormal.z+(mode===0?length*.35:0);
   }
+  // W055: a comet-shaped tongue rides a short section of a rising 3D
+  // streamline. Progress is the painted head's height, not a texture scroll:
+  // its trailing body is genuinely lower and behind around the same vortex.
+  function queueHelix(x,y,z,radius,height,phase,progress,alpha,seed=0){
+    const before=count;
+    queue(x,y,z,0,1,0,height,radius,seed,phase,alpha,4);
+    if(count===before)return;
+    const q=requests[count-1];q.progress=clamp(progress);q.depth+=(height*q.progress*.65)*cameraNormal.y;
+  }
   function vertex(r,u,v,frame,width,height){
     const i=n++,mode=r.mode,tip=smooth((v-.15)/.85),bend=Math.sin(r.phase*3.3+r.seed+v*4.1)*tip*height*.045;
-    let x,y,z;
-    if(mode===1){
+    let x,y,z,alpha=r.alpha;
+    if(mode===4){
+      const rawHeight=r.progress-(1-u)*.43,t=clamp(rawHeight),angle=r.phase+t*TAU*.87;
+      const radius=r.width*(.85-.43*t),ca=Math.cos(angle),sa=Math.sin(angle),angular=TAU*.87;
+      const radialX=right.x*ca+front.x*sa,radialZ=right.z*ca+front.z*sa;
+      const tangentX=right.x*-sa+front.x*ca,tangentZ=right.z*-sa+front.z*ca;
+      axis.set(tangentX*radius*angular-radialX*r.width*.43,r.length,tangentZ*radius*angular-radialZ*r.width*.43).normalize();
+      side.crossVectors(cameraNormal,axis);if(side.lengthSq()<1e-8)side.copy(right);else side.normalize();
+      // Keep painted flame forks broad enough to survive the normal phone
+      // view, with real empty space between tongues rather than a solid cone.
+      const edge=(v-.43)*r.width*.78*(.88-.2*t),flutter=Math.sin(t*17+r.phase*2+r.seed)*r.width*.024;
+      x=r.x+radialX*radius+side.x*(edge+flutter);
+      y=r.y+t*r.length+side.y*(edge+flutter);
+      z=r.z+radialZ*radius+side.z*(edge+flutter);
+      // The billboard cross-section can dip below its centreline; fade
+      // those pixels at the emitter ground as well as the rising tail root.
+      alpha*=smooth(rawHeight/.055)*(1-smooth((r.progress-.91)/.09))*smooth((y-r.y)/.055);
+    }else if(mode===1){
       const a=r.phase,rx=right.x*Math.cos(a)+front.x*Math.sin(a),rz=right.z*Math.cos(a)+front.z*Math.sin(a),fx=-right.x*Math.sin(a)+front.x*Math.cos(a),fz=-right.z*Math.sin(a)+front.z*Math.cos(a);
       x=r.x+rx*(u-.5)*width+fx*(v-.5)*height;y=r.y+.006;z=r.z+rz*(u-.5)*width+fz*(v-.5)*height;
     }else if(mode===3){
@@ -205,13 +230,14 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
     x=r.x+(x-r.x)*.88;y=r.y+(y-r.y)*.88;z=r.z+(z-r.z)*.88;
     positions[i*3]=x;positions[i*3+1]=y;positions[i*3+2]=z;
     uvs[i*2]=frame.u0+(frame.u1-frame.u0)*u;uvs[i*2+1]=frame.v0+(frame.v1-frame.v0)*v;
-    localUVs[i*2]=u;localUVs[i*2+1]=v;alphas[i]=r.alpha;emberFlags[i]=mode===2?1:0;
+    localUVs[i*2]=u;localUVs[i*2+1]=v;alphas[i]=alpha;emberFlags[i]=mode===2?1:0;
   }
   function draw(r){
-    const frame=frames[r.mode===1?3:r.mode===3?2:(Math.abs(Math.floor(r.seed))%2)],cols=r.mode===3?8:r.mode===2?1:2,rows=r.mode===1?4:r.mode===2?1:r.mode===3?2:8,needed=cols*rows*6;
+    const frame=frames[r.mode===1?3:r.mode===3||r.mode===4?2:(Math.abs(Math.floor(r.seed))%2)],cols=r.mode===4?24:r.mode===3?8:r.mode===2?1:2,rows=r.mode===1?4:r.mode===2?1:r.mode===3||r.mode===4?2:8,needed=cols*rows*6;
     if(n+needed>capacity){frameDrops++;return;}
     let width,height;
-    if(r.mode===1){width=r.length*2;height=width/frame.aspect;}
+    if(r.mode===4){width=r.width;height=r.length;}
+    else if(r.mode===1){width=r.length*2;height=width/frame.aspect;}
     else if(r.mode===3){width=r.length;height=width/frame.aspect;axis.set(-r.dx,-r.dy,-r.dz).addScaledVector(cameraNormal,r.dx*cameraNormal.x+r.dy*cameraNormal.y+r.dz*cameraNormal.z);if(axis.lengthSq()<1e-8)axis.copy(right);else axis.normalize();side.crossVectors(cameraNormal,axis).normalize();}
     else if(r.mode===2){width=r.width;height=r.length;}
     else{height=r.length;width=height*frame.aspect;axis.set(r.dx,r.dy,r.dz);if(axis.lengthSq()<1e-8)axis.set(0,1,0);else axis.normalize();side.crossVectors(axis,cameraNormal);if(side.lengthSq()<1e-8)side.copy(right);else side.normalize();if(side.dot(right)<0)side.negate();}
@@ -219,9 +245,9 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
       const u0=col/cols,u1=(col+1)/cols,v0=row/rows,v1=(row+1)/rows;
       vertex(r,u0,v0,frame,width,height);vertex(r,u1,v0,frame,width,height);vertex(r,u1,v1,frame,width,height);vertex(r,u0,v0,frame,width,height);vertex(r,u1,v1,frame,width,height);vertex(r,u0,v1,frame,width,height);
     }
-    if(r.mode===1)groundFlows++;else if(r.mode===2)embers++;else if(r.mode===3)projectileCards++;else tongues++;
+    if(r.mode===4){helicalRibbons++;helicalVertices+=needed;}else if(r.mode===1)groundFlows++;else if(r.mode===2)embers++;else if(r.mode===3)projectileCards++;else tongues++;
   }
-  function clear(){count=n=frameDrops=tongues=groundFlows=embers=projectileCards=0;geometry.setDrawRange(0,0);mesh.visible=false;}
+  function clear(){count=n=frameDrops=tongues=groundFlows=embers=projectileCards=helicalRibbons=helicalVertices=0;geometry.setDrawRange(0,0);mesh.visible=false;}
   function flush(){
     for(let i=0;i<count;i++){let j=i;while(j>0&&requests[order[j-1]].depth>requests[i].depth){order[j]=order[j-1];j--;}order[j]=i;}
     for(let i=0;i<count;i++)draw(requests[order[i]]);
@@ -229,9 +255,9 @@ function createFireRibbonBatch(group,cameraNormal,right,front){
     if(n)for(const name of['position','uv','fireAlpha','fireLocalUV','fireEmber']){const a=geometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
     peakVertices=Math.max(peakVertices,n);totalDrops+=frameDrops;
   }
-  function snapshot(){return{version:'W.05.4',visualScale:.88,vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,tongues,groundFlows,embers,projectileCards,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),spriteGeometry:'single bounded dynamic subdivided-card mesh; vertices are actual active buffer vertices',projectileAnchor:'rightmost painted tip at original projectile front',depthTest:true,depthWrite:false};}
+  function snapshot(){return{version:'W.05.5',visualScale:.88,vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,tongues,groundFlows,embers,projectileCards,helicalRibbons,helicalVertices,helicalTransport:{headProgress:'area age*.72 staggered in thirds, genuine ascending world-space head with curved lower tail',turnsPerFullHeight:.87,trailHeightFraction:.43,segments:24,crossSegments:2,verticesPerRibbon:288,centreFilled:false},assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),spriteGeometry:'single bounded dynamic subdivided-card mesh; vertices are actual active buffer vertices',projectileAnchor:'rightmost painted tip at original projectile front',depthTest:true,depthWrite:false};}
   function reset(){clear();peakVertices=totalDrops=0;}
-  return{ready,queue,clear,flush,snapshot,reset,dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();atlas?.dispose();mesh.removeFromParent();}};
+  return{ready,queue,queueHelix,clear,flush,snapshot,reset,dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();atlas?.dispose();mesh.removeFromParent();}};
 }
 
 // W05.4 ivory wind: a single bounded mesh contains true world-space partial
@@ -983,21 +1009,30 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
             }
           }
         }else{
-          // Mixed fire/wind keeps only a restrained low air edge.
-          air.queue(0,aWorld.x,aWorld.y,aWorld.z,r*.98,r*.26,rot,fade*.37,a.id||0,Math.PI*.78);
+          // A pale low curl and a narrow ascending wind line make it clear
+          // what is carrying the warm tongues, without whitening the fire.
+          air.queue(0,aWorld.x,aWorld.y,aWorld.z,r*.98,r*.26,rot,fade*.65,a.id||0,Math.PI*.91);
+          air.queue(2,aWorld.x,aWorld.y+.025,aWorld.z,r*2.05,worldHeight*.94,rot*.45,fade*.52,(a.id||0)+3);
         }
         floor(shadows,a.x,a.y,.012,r*.8,r*.54,'#245f56',fade*.16);
         if(carrier==='fire'||mods.fire){
-          // Three staggered artwork layers keep a real spatial arrangement,
-          // rather than covering one another with five opaque flame stamps.
-          for(let j=0;j<2;j++){
-            const angle=rot+j*Math.PI,rr=r*.37,h=.055+j*.08;
-            world(a.x+Math.cos(angle)*rr,a.y+Math.sin(angle)*rr,h,aWorld);
-            flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,worldHeight*(j?.59:.7),r,(a.id||0)+j+16,(a.age||0)+j*.37,fade*(j?.72:.84));
+          // Both fire→wind and wind→fire use the same real tornado centre.
+          // Three independently advected flame fronts rise off the ground;
+          // their original comet tails curve lower/behind around the wind.
+          // This is only cosmetic: original area radius/ticks remain a.r.
+          const age=a.age||0,seed=a.id||0;
+          world(a.x,a.y,.07,aWorld);
+          for(let j=0;j<3;j++){
+            const progress=(age*.72+j/3)%1,phase=rot*.45+j*TAU*.19;
+            const birth=smooth(progress/.09);
+            flames.queueHelix(aWorld.x,aWorld.y,aWorld.z,r,worldHeight*.96,phase,progress,fade*birth*.96,seed+j*17);
           }
-          world(a.x,a.y,.06,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,worldHeight*.9,r*1.65,(a.id||0)+29,a.age||0,fade*.98);
-          world(a.x,a.y,.05,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*.98,r*.34,a.id||0,rot,fade*.85,1);
-          for(let j=0;j<5;j++){const u=((a.age||0)*.7+j*.21)%1,angle=rot+j*2.399;world(a.x+Math.cos(angle)*r*(.35+u*.7),a.y+Math.sin(angle)*r*(.35+u*.7),.4+u*worldHeight,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,.13,.045,j,rot,fade*(1-u),2);}
+          world(a.x,a.y,.05,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*.98,r*.34,seed,rot,fade*.72,1);
+          for(let j=0;j<7;j++){
+            const progress=(age*.72+j/7)%1,angle=rot*.45+progress*TAU*.87+j*TAU*.19,rr=r*(.85-.43*progress);
+            world(a.x+Math.cos(angle)*rr,a.y+Math.sin(angle)*rr,.12+progress*worldHeight*.94,aWorld);
+            flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,.12,.043,seed+j,age,fade*Math.sin(progress*Math.PI)*.85,2);
+          }
 
         }
         if(carrier==='ice'||mods.ice)for(let j=0;j<5;j++){
