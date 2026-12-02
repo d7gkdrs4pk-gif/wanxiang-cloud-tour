@@ -1,0 +1,60 @@
+{
+  "scope": "CPU actualsimulation naturalspawns/movement in7mirrorfamilies×8s with eventprovenance, true damage sums/delays/globalbound/nonrecursive behavior. Lifecycle fixture uses realconfiguration/restart/finish methods after actual queued echo. No GPU, nativeinput, exact raster phase, FPS or fullrun.",
+  "sourceSHA256": {
+    "simulation": "06b33961bb901ac19702588b6c69ae82c93e560f7369e7acef2b6ce09217aab3",
+    "spells": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099"
+  },
+  "families": [
+    {
+      "chain": [
+        "mirror"
+      ],
+      "seconds": 8,
+      "ticks": 480,
+      "heroCasts": 9,
+      "echoCasts": 8,
+      "echoWindups": 9,
+      "echoReleases": 8,
+      "echoHits": 8,
+      "echoDamage": 8,
+      "enemyHurtDamageSum": 8,
+      "peakGhosts": 1,
+      "peakPending": 1,
+      "peakEchoProjectiles": 1,
+      "peakEchoAreas": 0,
+      "delayChecks": 8,
+      "echoOrbitAnchorChecks": 0,
+      "noRecursiveEchoParents": true,
+      "noOldMirrorShotMultiplier": true,
+      "HP": 80
+    },
+    {
+      "chain": [
+        "fire",
+        "mirror"
+      ],
+      "seconds": 8,
+      "ticks": 480,
+      "heroCasts": 8,
+      "echoCasts": 7,
+      "echoWindups": 8,
+      "echoReleases": 7,
+      "echoHits": 12,
+      "echoDamage": 19.194,
+      "enemyHurtDamageSum": 19.194,
+      "peakGhosts": 1,
+      "peakPending": 1,
+      "peakEchoProjectiles": 1,
+      "peakEchoAreas": 0,
+      "delayChecks": 7,
+      "echoOrbitAnchorChecks": 0,
+      "noRecursiveEchoParents": true,
+      "noOldMirrorShotMultiplier": true,
+      "HP": 80
+    }
+  ],
+  "compileChains": 155,
+  "status": "failed",
+  "error": "Expected values to be strictly equal:\n\n13.066 !== 13.064\n",
+  "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n13.066 !== 13.064\n\n    at file:///workspace/qa-wizard-w057/contract-mirror.mjs:26:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)"
+}

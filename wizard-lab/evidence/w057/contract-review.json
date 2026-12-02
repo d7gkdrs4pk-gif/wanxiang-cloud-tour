@@ -1,0 +1,46 @@
+{
+  "status": "passed-independent-source-review",
+  "scope": "FinalW057 source review plus references to separatelyscoped CPUactualsimulation/rendererbuffer checks; actualPNGdecode/GPU/nativeART/FPS donebyrootQA, notthesechecks.",
+  "sourceSHA256": {
+    "wizard-lab/atelier/simulation.js": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73",
+    "wizard-lab/atelier/spells.js": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099",
+    "wizard-lab/atelier/main.js": "e52eab37401ab2442ceea2a6b93a5ab09e64625665fbad86abe71737def5a01a",
+    "wizard-lab/atelier/combat-renderer.js": "a06af90222ea72b488f7c1b73299a683d7f04715b3b315a542ecceb6f8c52da4",
+    "wizard-lab/atelier/mirror-echoes.js": "4fc0670da5f0076d094619678dbcd603bd80b1cf4d83bd01b8b2a42b7d9bc283",
+    "wizard-lab/atelier/audio.js": "85300a688f27860faff91352ae90d43b1698873d4ff9598c2b9a99c2c453d270"
+  },
+  "implementation": {
+    "globalGhostCapacity": 2,
+    "delaysSeconds": [
+      0.35,
+      0.65
+    ],
+    "gatherAndReleaseStatesSerializable": true,
+    "cleanBaseChainSkipsMirrorWithoutRecursiveScheduling": true,
+    "realEchoOriginsPassedToProjectilesAreasAndDirectChains": true,
+    "echoIceOrbitKeepsOwnAnchor": true,
+    "hitAndBurstAndChainProvenance": "mirrorEchoId/sourceCastId/castId/configVersion; originalchainidentityretained",
+    "counterDamageRounding": "existingengineper-hitrounding retained; rawsum maydiffer by0.001 increments",
+    "phaseGuardPreventsGhostRepopulationAfterFinish": true,
+    "fizzleCountersExcludeNoEntityBudgetFailures": true,
+    "fixedCameraHorizontalPlacementAndLegalFallback": "finalplacementrecord1200fixtures",
+    "ghostModel": "originalrigidhero+bookmeshes merged once into2sharedgeometries,2pooledcasters,2drawspervisiblecaster,sharedpalette/no newtexture/shadowpass",
+    "actualGhostSocketUsedBeforeCombatUpdate": true,
+    "heroScale0_8Kept": true,
+    "mainConfigAndNewRunResetGhosts": true,
+    "echoWindupDoesNotTriggerHeroAnimator": true,
+    "original3EffectBatchesExact": true,
+    "audioOnlyMetadataIgnoredNamesChanged": true
+  },
+  "records": {
+    "unchangedPriorFields": "contract-candidate-a-nonmirror.json",
+    "mirrorNaturalDamageAndDelay": "contract-candidate-a-mirror.json",
+    "finalPlacement": "contract-final-placement.json",
+    "sourceCarryoverProof": "contract-final-placement-source.json",
+    "edgeCarryover": "contract-final-edge-carryover.json",
+    "finalRendererBufferEmitters": "contract-renderer-emitter.json",
+    "integrity": "contract-integrity.json",
+    "rawDevelopmentStages": "contract-stage-map.json"
+  },
+  "limits": "7representativenonmirror and7mirror CPUfamilies;155compilechecks are not155gameplay tests. Edgefixtures use explicit privateCPUsetup. Renderer4fixtures mocktexture/canvas; no raster/FPS measurement. NativefinalART and actualphysicaldevice scope stayseparate."
+}

@@ -1,0 +1,134 @@
+{
+  "version": "W.05.7",
+  "entry": "wizard-lab/spell-garden.html?v=w057&spell=firemirror",
+  "scope": "Mirror becomes bounded1-2 originalwizard ghosts with .35/.65s actual delayed elemental recasts and ghostwand emitters; 0.8hero/world/controls/originalwindfire retained.",
+  "runtimeFiles": [
+    {
+      "path": "wizard-lab/spell-garden.html",
+      "bytes": 5620,
+      "SHA256": "5c33ec6b6365ec3af0d7d868a11295d263d30cd247adbf624ef5946920d00057"
+    },
+    {
+      "path": "wizard-lab/atelier/main.js",
+      "bytes": 23714,
+      "SHA256": "e52eab37401ab2442ceea2a6b93a5ab09e64625665fbad86abe71737def5a01a"
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "bytes": 15489,
+      "SHA256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07"
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604"
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "bytes": 7202,
+      "SHA256": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099"
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0"
+    },
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "bytes": 38749,
+      "SHA256": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73"
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae"
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b"
+    },
+    {
+      "path": "wizard-lab/atelier/combat-renderer.js",
+      "bytes": 91541,
+      "SHA256": "a06af90222ea72b488f7c1b73299a683d7f04715b3b315a542ecceb6f8c52da4"
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "bytes": 20801,
+      "SHA256": "85300a688f27860faff91352ae90d43b1698873d4ff9598c2b9a99c2c453d270"
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa"
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "bytes": 361348,
+      "SHA256": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d"
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "bytes": 21702,
+      "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b"
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "bytes": 3823,
+      "SHA256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4"
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "bytes": 1314681,
+      "SHA256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "bytes": 110273,
+      "SHA256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "bytes": 31768,
+      "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
+      "bytes": 827272,
+      "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e"
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ivory-wind-atlas.png",
+      "bytes": 1305829,
+      "SHA256": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266"
+    },
+    {
+      "path": "wizard-lab/atelier/mirror-echoes.js",
+      "bytes": 8971,
+      "SHA256": "4fc0670da5f0076d094619678dbcd603bd80b1cf4d83bd01b8b2a42b7d9bc283"
+    }
+  ],
+  "qualityProfiles": {
+    "software": "DPR0.75/MSAA4/baked contact AO and shadows",
+    "hardware": "DPR<=2/MSAA/dynamic shadow pass",
+    "effects": "16 originalfixedinstancepools +1 originalelectricbatch +1 fireatlasbatch +1 boundedwindbatch; no bloom",
+    "electricDecor": "Phone-readable fine fork cores and sustained first.2s brightness; root actual-capture correction, fixed geometry budget unchanged",
+    "fire": "Original827272B RGBAfireatlasbyteunchanged; drawnsize.88 peremitter/projectileanchor, no damage/target/lifetimechange",
+    "wind": "Original1254x1254RGBA1305829Bwindatlas; lowalphafringe suppressed; worldspacepartialring/helix+taperedScolumn+loosewisps, hollowcenter, realdepthtest; readyjoinsbothatlasassets",
+    "fireWindFusion": "Age-driven 3D helical flame ribbons and ascending fronts/embers from original fire atlas in existing bounded batch; actual moving tornado area/ID and unchanged damage; no new texture or draw pass",
+    "heroVisualScale": 0.8,
+    "mirror": "Two pooledghosts, original GLB+book mergedonce into2shared geometryparts; max4 ghostdraws/no newtextures or shadowpass; originalpalettetexture shared. Delayedrealrecasts, no recursiveecho; tinyfadeglints reuseoriginalinstancepool."
+  },
+  "map": {
+    "bounds": {
+      "minX": -18,
+      "maxX": 18,
+      "minY": -24,
+      "maxY": 24
+    },
+    "followsPlayer": true,
+    "viewHeight": 31,
+    "minViewWidth": 14.5
+  }
+}

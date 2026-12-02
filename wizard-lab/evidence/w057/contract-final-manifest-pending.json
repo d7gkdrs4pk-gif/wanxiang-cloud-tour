@@ -1,0 +1,768 @@
+{
+  "scope": "CommittedW056 byte/source integrity and current runtime manifest only. No browser/raster/FPS/nativeinput. Simulation/compiler/main/renderer are intentional changes reviewed separately.",
+  "baselineCommit": "51731d88c1ee4c810e62eb938a963e063fc6363b",
+  "currentCommit": "51731d88c1ee4c810e62eb938a963e063fc6363b",
+  "sourceSHA256": {
+    "wizard-lab/atelier/simulation.js": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73",
+    "wizard-lab/atelier/spells.js": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099",
+    "wizard-lab/atelier/main.js": "e52eab37401ab2442ceea2a6b93a5ab09e64625665fbad86abe71737def5a01a",
+    "wizard-lab/atelier/combat-renderer.js": "a06af90222ea72b488f7c1b73299a683d7f04715b3b315a542ecceb6f8c52da4"
+  },
+  "unchangedFiles": [
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "bytes": 15489,
+      "SHA256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "bytes": 21702,
+      "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "bytes": 3823,
+      "SHA256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "bytes": 361348,
+      "SHA256": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
+      "bytes": 827272,
+      "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ivory-wind-atlas.png",
+      "bytes": 1305829,
+      "SHA256": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+      "matches": true
+    }
+  ],
+  "audioReview": {
+    "scope": "Only add mirrorWindup/mirrorRelease to ignoredmetadataevent names; no newsynthesis or actualrelease grouping changes",
+    "onlyIgnoredNamesChanged": true,
+    "mirrorWindupPresent": true,
+    "mirrorReleasePresent": true,
+    "mirrorSkippedPresent": true
+  },
+  "archiveFiles": [
+    {
+      "path": "wizard-lab/atelier-w05/README.md",
+      "bytes": 463,
+      "SHA256": "49a04558148ffc1feb41259ff9887a0bb635116c6fe2d32eb9646c2b3bda4c41",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/audio.js",
+      "bytes": 20751,
+      "SHA256": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/combat-renderer.js",
+      "bytes": 49231,
+      "SHA256": "5b7a72887cf5a5569e606377314c3b860c232656ab0fe153a06f36aea5155336",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/main.js",
+      "bytes": 22292,
+      "SHA256": "002f742d2c291e561164ce24e0a76a1d542e6106fd87cfbc49d72378ec3cf33e",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/runtime-manifest.json",
+      "bytes": 3746,
+      "SHA256": "aa914144f852cfac30b9271f7324481a74bf6a965269101d7b0724410c534886",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/simulation.js",
+      "bytes": 33742,
+      "SHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/spells.js",
+      "bytes": 6413,
+      "SHA256": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/style.css",
+      "bytes": 15254,
+      "SHA256": "3a00450db850214e95284bec342bb16a428038c20b6716205881d0def73c9e4b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w05/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/README.md",
+      "bytes": 361,
+      "SHA256": "38d348efd06d02b615d275e45bb0775e1aa1d3618f74cc96b21f28d418cc8b58",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/audio.js",
+      "bytes": 20751,
+      "SHA256": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/combat-renderer.js",
+      "bytes": 59018,
+      "SHA256": "ac3e790d0eadbd045647551b08f0ac3fb0c800c67e81940276c5eaf0a40c151e",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/main.js",
+      "bytes": 22302,
+      "SHA256": "ca33a5e13cd78d07e0a986df353ed25d9d3cc4adc7ece73cf4681c8f095cf037",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/runtime-manifest.json",
+      "bytes": 3949,
+      "SHA256": "56aaa3b04e633e457b9c704e390637db356bb6bbf3be5ea1f195c14188997ce6",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/simulation.js",
+      "bytes": 33742,
+      "SHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/spells.js",
+      "bytes": 6413,
+      "SHA256": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/style.css",
+      "bytes": 15489,
+      "SHA256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w051/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/README.md",
+      "bytes": 304,
+      "SHA256": "0141613910acb55280f00b7d031e468d998dac9e1962a3ed672023b9a02a82eb",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/audio.js",
+      "bytes": 20751,
+      "SHA256": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/combat-renderer.js",
+      "bytes": 70577,
+      "SHA256": "1628e22bcea297dcbb9c869960668186619b823f472e2d6c656c6b1ad4b496a9",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/main.js",
+      "bytes": 22302,
+      "SHA256": "b83cf0c515c2493f03e1271b3019712640493f36a9ee310d69be56d305c61565",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/runtime-manifest.json",
+      "bytes": 4253,
+      "SHA256": "ebd2c8d902ba3fd88bd141f964b2c5445e013ff55d6f69cc7db8a49f17d5a829",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/simulation.js",
+      "bytes": 33742,
+      "SHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/spells.js",
+      "bytes": 6413,
+      "SHA256": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/style.css",
+      "bytes": 15489,
+      "SHA256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w052/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/README.md",
+      "bytes": 364,
+      "SHA256": "d6fc8c8aa6466c6d44f2d8ef4438973e8cd570d1781318b8f37bd9e19611787a",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/assets/ornate-fire-atlas.png",
+      "bytes": 827272,
+      "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/audio.js",
+      "bytes": 20751,
+      "SHA256": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/combat-renderer.js",
+      "bytes": 70776,
+      "SHA256": "39ca01104c036841e9d61f2dc536da0709448fdc252de23cc718d2ebf5ba154a",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/main.js",
+      "bytes": 22454,
+      "SHA256": "d83d814b8f9e1c347bd785e4955d6c30fd6d4e1a1ac7c7f99525e77c6052eec6",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/runtime-manifest.json",
+      "bytes": 4413,
+      "SHA256": "bbe82816e500df981030ad0b37f2ba3b45f9d32c3af30bfef46564a64bcdbd50",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/simulation.js",
+      "bytes": 33742,
+      "SHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/spells.js",
+      "bytes": 6413,
+      "SHA256": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/style.css",
+      "bytes": 15489,
+      "SHA256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w053/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/README.md",
+      "bytes": 344,
+      "SHA256": "59b3e53d0f96120b2cdc604aeaa7f903f5114b24c09a0cddd9cafadb73e9c505",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/assets/ivory-wind-atlas.png",
+      "bytes": 1305829,
+      "SHA256": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/assets/ornate-fire-atlas.png",
+      "bytes": 827272,
+      "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/audio.js",
+      "bytes": 20751,
+      "SHA256": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/combat-renderer.js",
+      "bytes": 86216,
+      "SHA256": "e97fafb30703315d9dfc2dcc4a44fddfa91a002a370ed93f6740b8c8efdf8d0a",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/main.js",
+      "bytes": 22497,
+      "SHA256": "0c886acb8bcc06bfa7e247c77bf253ce13a22e3f74c2160e6f834235d88eae5b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/runtime-manifest.json",
+      "bytes": 4640,
+      "SHA256": "4437bbfcc692d0eeac81ce574f8bc7768ee1256261f5234851261bacbe6c103a",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/simulation.js",
+      "bytes": 33742,
+      "SHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/spells.js",
+      "bytes": 6413,
+      "SHA256": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/style.css",
+      "bytes": 15489,
+      "SHA256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w054/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/spell-garden-w05.html",
+      "bytes": 5600,
+      "SHA256": "8003092cd22d3538c261f1e9986802e921f9b37f0fbf44e9e4920dd1046014b3",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/spell-garden-w051.html",
+      "bytes": 5621,
+      "SHA256": "914df8e729a9ebe1f5e44f9719c593c4fac14f88234dcd6ecef0abd10109a99d",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/spell-garden-w052.html",
+      "bytes": 5621,
+      "SHA256": "146e41542bd1d290dfddc64b3607a140ae1000ea0533753a39251f8aa069ccae",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/spell-garden-w053.html",
+      "bytes": 5621,
+      "SHA256": "ddd2fff2966c0aa5b642e826de73919f82403c354526cf2d608bf88588454f69",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/spell-garden-w054.html",
+      "bytes": 5621,
+      "SHA256": "96c3187166f6d964c2370bd5fcd96c3367ff20bed02707ffac8919c2bd05215a",
+      "matches": true
+    }
+  ],
+  "newW056ArchiveRuntimeFiles": [
+    {
+      "path": "wizard-lab/atelier-w056/main.js",
+      "bytes": 22806,
+      "SHA256": "c0fdf3e7847f3bd0d7af968061d22457d08dafb1410ee50ad90a54cd2ab3a01f",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/style.css",
+      "bytes": 15489,
+      "SHA256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/spells.js",
+      "bytes": 6413,
+      "SHA256": "4554609d61a6aa6a70194922021c5aef99807c14f417f8c9c4c5e27e5c3a60ed",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/simulation.js",
+      "bytes": 33742,
+      "SHA256": "1157625137bdbc69b2ae6b88f0ed8fc839ef95754ded27130a11bd23b57c549c",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/combat-renderer.js",
+      "bytes": 88858,
+      "SHA256": "d9425bf824944f6c09219b186486204425cbd0f3e0d12b52c1b6cb224333828b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/audio.js",
+      "bytes": 20751,
+      "SHA256": "470ada528952bf997574149734b8bfd61171370ac295efd41b71923fe2348c63",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/assets/ornate-fire-atlas.png",
+      "bytes": 827272,
+      "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/assets/ivory-wind-atlas.png",
+      "bytes": 1305829,
+      "SHA256": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier-w056/runtime-manifest.json",
+      "bytes": 4905,
+      "SHA256": "534db44f6523be7ca08be3f1d52043cbc3f4b2b516d1593ae24b7113e153ddab",
+      "matches": true
+    }
+  ],
+  "newW056ArchiveEntry": {
+    "path": "wizard-lab/spell-garden-w056.html",
+    "bytes": 5621,
+    "SHA256": "97255e9660c787d5e94b7ee2bf81d014efac590dbd188fcc5795a5c938042832",
+    "matches": true
+  },
+  "originalEffectBatchFunctions": [
+    {
+      "name": "createElectricRibbonBatch",
+      "bytes": 8687,
+      "SHA256": "c39438b876a2baf196cb69d2bb6727c356f823c3122fe9e54f65593d3d444300",
+      "matches": true
+    },
+    {
+      "name": "createFireRibbonBatch",
+      "bytes": 11491,
+      "SHA256": "456ed86bbf9fc888e237c270467f195ea5e617703e2d0fdbdee5725ae94ccbb2",
+      "matches": true
+    },
+    {
+      "name": "createIvoryWindBatch",
+      "bytes": 12916,
+      "SHA256": "2efb4605a37c8413656e14fb6063e16e01f159a72a0b21e94f5ecbf1e8f7649b",
+      "matches": true
+    }
+  ],
+  "runtimeChecks": [
+    {
+      "path": "wizard-lab/spell-garden.html",
+      "bytes": 5620,
+      "SHA256": "5c33ec6b6365ec3af0d7d868a11295d263d30cd247adbf624ef5946920d00057",
+      "matches": false
+    },
+    {
+      "path": "wizard-lab/atelier/main.js",
+      "bytes": 23714,
+      "SHA256": "e52eab37401ab2442ceea2a6b93a5ab09e64625665fbad86abe71737def5a01a",
+      "matches": false
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "bytes": 15489,
+      "SHA256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "bytes": 972,
+      "SHA256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "bytes": 7202,
+      "SHA256": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "bytes": 1472,
+      "SHA256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "bytes": 38749,
+      "SHA256": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73",
+      "matches": false
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "bytes": 1300,
+      "SHA256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "bytes": 26503,
+      "SHA256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/combat-renderer.js",
+      "bytes": 91541,
+      "SHA256": "a06af90222ea72b488f7c1b73299a683d7f04715b3b315a542ecceb6f8c52da4",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "bytes": 20801,
+      "SHA256": "85300a688f27860faff91352ae90d43b1698873d4ff9598c2b9a99c2c453d270",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "bytes": 1557,
+      "SHA256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "bytes": 361348,
+      "SHA256": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "bytes": 21702,
+      "SHA256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "bytes": 3823,
+      "SHA256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "bytes": 1314681,
+      "SHA256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "bytes": 110273,
+      "SHA256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "bytes": 31768,
+      "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
+      "bytes": 827272,
+      "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ivory-wind-atlas.png",
+      "bytes": 1305829,
+      "SHA256": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/mirror-echoes.js",
+      "bytes": 8971,
+      "SHA256": "4fc0670da5f0076d094619678dbcd603bd80b1cf4d83bd01b8b2a42b7d9bc283",
+      "matches": true
+    }
+  ],
+  "heroUniformScale0_8Kept": true,
+  "passed": false
+}

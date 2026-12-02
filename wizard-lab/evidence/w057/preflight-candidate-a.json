@@ -1,0 +1,103 @@
+{
+  "sourceCommit": "candidate-a/uncommitted",
+  "startedUTC": "2026-12-02T03:18:53.563222+00:00",
+  "scope": "Three independent normal390x844 native starts, real delayed echo hits and ghost frames. No gameplay/time/camera setters or FPS/fullrun/physicaldevice test.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "sourceBefore": {
+    "wizard-lab/spell-garden.html": "083f453cbf91d1fed51b04ade177b33b66271584eb9543c9fa090b4a25a52ccc",
+    "wizard-lab/atelier/main.js": "8784d65759dec5a1343bdfe9f56699a7d7670e3956f8bda34e095681d1f1144a",
+    "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+    "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+    "wizard-lab/atelier/spells.js": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099",
+    "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+    "wizard-lab/atelier/simulation.js": "06b33961bb901ac19702588b6c69ae82c93e560f7369e7acef2b6ce09217aab3",
+    "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+    "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+    "wizard-lab/atelier/combat-renderer.js": "a06af90222ea72b488f7c1b73299a683d7f04715b3b315a542ecceb6f8c52da4",
+    "wizard-lab/atelier/audio.js": "85300a688f27860faff91352ae90d43b1698873d4ff9598c2b9a99c2c453d270",
+    "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+    "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+    "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+    "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+    "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+    "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+    "wizard-lab/atelier/assets/ivory-wind-atlas.png": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+    "wizard-lab/atelier/mirror-echoes.js": "4fc0670da5f0076d094619678dbcd603bd80b1cf4d83bd01b8b2a42b7d9bc283",
+    "__manifest__": "c379f8c9edcd0ab4644a29a14ba359287adc2a4989ac90a7a403351dc72d87af"
+  },
+  "immutableBefore": {
+    "sourceGitRef": "51731d8",
+    "scope": "Runtimefiles unaffected by mirror implementation; simulation/spells/main/renderer are intentionally changed; no byte-invariant claim on those.",
+    "checks": [
+      {
+        "path": "wizard-lab/atelier/style.css",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/world.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/rules.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/garden-layout.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/garden.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/audio.js",
+        "matches": false
+      },
+      {
+        "path": "wizard-lab/atelier/hero-book.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/motion.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/joystick.js",
+        "matches": true
+      },
+      {
+        "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+        "matches": true
+      },
+      {
+        "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+        "matches": true
+      },
+      {
+        "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
+        "matches": true
+      },
+      {
+        "path": "wizard-lab/atelier/assets/ivory-wind-atlas.png",
+        "matches": true
+      }
+    ]
+  },
+  "cases": [],
+  "status": "failed",
+  "failure": "",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/qa-wizard-w057/preflight.py\", line 11, in main\n    assert all(x['matches']for x in report['immutableBefore']['checks']);pw=sync_playwright().start()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "allBrowsersClosed": true,
+  "completedUTC": "2026-12-02T03:18:53.576020+00:00"
+}

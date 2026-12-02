@@ -1,3 +1,19 @@
+# 凤鸣山门｜项目状态 V1.70
+
+怪诞小法师W.05.7（2026-12-02）：分身复咒试玩 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firemirror ，火风复咒 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firewindmirror ，双分身 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=doublemirror ，W.05.6固定对照 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w056.html?v=w056&spell=firewind 。原山门正式入口、森林、旧装备及旧对照保持。
+
+镜像改为最多两位青／粉透明小法师，在本体释放后0.35／0.65秒实际复放元素法术；单独用为聚焦魔力弹，取消旧同时增弹，伤害带独立分身来源。首个非镜像元素决定实际法术；换配、死亡、胜利和重开清除待施放分身，不递归复制。左右阵位保留真实合法坐标，角色仍0.8；分身共用原模型／纹理、两部分合并网格，最多4次分身绘制，无新纹理或阴影通道。
+
+最终运行源 `b7b3d2b`。两个实际触控20秒窗：火＋镜像／火风＋镜像，分身实际施放 20／20 次、实际命中 32／48 次；分身伤害 47.782／61.424，结束HP 80／80。21项实际加载响应字节／SHA一致，测试前后源码相同，无脚本／console／请求／上下文错误；最多2分身、4次分身绘制，原风火批次无预算溢出丢弃。真实触控覆盖组合冻结、换配清理、暂停恢复与重开。
+
+云端Linux／Chromium156／SwiftShader软件WebGL2，390×844 CSS／DPR.75／内部292×633／MSAA4；实测 27.70／25.00 次绘制提交每秒，P95 83.3／83.4ms。这是软件环境提交率，非GPU呈现、影片编码或iPhone帧率；本轮无iPhone／微信真机成绩。
+
+两段15.00／14.96秒、原速连续静音实录，390×844／H264／25fps编码，无变速、插帧、拼接或后补分身与特效；游戏音效保留。选帧取自原片，双分身单独整屏来自最终短测。数据20秒窗口与交付约15秒影片分列。
+
+独立CPU检查覆盖实际延迟伤害、无递归、配置／结束清理、区域预算与左右阵位；7组不含镜像配置逐tick旧字段对照保持，155仅编译检查。最终只改阵位的源码证明与1200个位置／朝向样本单列；Mock纹理／缓冲检查不作为GPU或真机成绩。首个原生预检因工具沿用旧音频基线在开浏览器前停止，更新测试范围后重测；第一轮手机ART后将随朝向变化的分身位置改成左右阵位。原报告状态与阶段保留，不把工具断言问题当作游戏故障或改写为通过。
+
+实录与数据 https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w057/ 。以下V1.69历史保留。
+
 # 凤鸣山门｜项目状态 V1.69
 
 怪诞小法师W.05.6（2026-12-02）：当前试玩 https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w056&spell=firewind 。按用户要求，主角本体、法杖和书统一缩小20%，鞋底落点与两个接触影同步；相机、地图、移动速度、碰撞、伤害与W.05.5风卷火焰保持。原山门正式入口与历史对照不改。

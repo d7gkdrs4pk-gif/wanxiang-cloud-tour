@@ -1,0 +1,49 @@
+{
+  "scope": "CPU/integrity development records; raw statuses preserved without rewrite. Testsetup/precisionissues and pre-freezemanifest are distinct from actualnativegame failure. Finalchecks referencedseparately.",
+  "records": [
+    {
+      "file": "contract-first-damage-assertion.json",
+      "originalStatus": "failed",
+      "SHA256": "e4295175336c7dfded51d64bd87da37c7b1a3c5972bbf0c5626b6849f142c9e5",
+      "interpretation": "Testissue: rawfloating damagesummedonce vs existing per-hitroundedstat; correctedaccounting,no sourcefix."
+    },
+    {
+      "file": "contract-first-emitter-label-assertion.json",
+      "originalStatus": "failed",
+      "SHA256": "09869e4a1a804537351eff53eb9461e33b226f3637687738c923731750648bf4",
+      "interpretation": "Testissue: latestemitter sourceaftermuzzle legitimately cached fromownorigin; allowedorigin/cached, still require actualownoriginfallbackcounter and geometry nearownsource."
+    },
+    {
+      "file": "contract-first-emitter-mesh-lookup.json",
+      "originalStatus": "failed",
+      "SHA256": "705e1ce0c5a16445e0d05112603a3e2018fbfe2384af4bb136e3032dcba36b60",
+      "interpretation": "Testsetup typo: lookedupW051-electric-ribbon-batch instead of actualexistingW051-electric-fractal-ribbon; correctedmeshlookup,no sourcefix."
+    },
+    {
+      "file": "contract-final-manifest-pending.json",
+      "originalStatus": false,
+      "SHA256": "0231f8779cf449c4b87c51db9d892938447bceea703feebc53352f72cea6c581",
+      "interpretation": "Expected transitionalintegrity state before root updatesfinalmanifest:18/21runtime matched, otherfixed/archive/FX/audio/hero checksalreadypassed; finalreportwillrerunonlyafterfreeze."
+    },
+    {
+      "file": "contract-candidate-a-mirror.json",
+      "originalStatus": "passed-delayed-mirror-real-damage-and-lifecycle",
+      "SHA256": "1c91e8fb694f12f9bb01349e20324bcc8447fc2b5069b6b8dfcbc82609201ee1",
+      "interpretation": "Candidatea7mirrorfamilies×8s actualCPUdamage/provenance/delay/lifecycle. Retainedunchanged; finalsourceonlyplacementchanged andliteraloutsideplacementprooflinksit."
+    },
+    {
+      "file": "contract-candidate-a-nonmirror.json",
+      "originalStatus": "passed-nonmirror-prior-fields-exact",
+      "SHA256": "49f9910e4305235593f2a3d02e9fe020d9af9281bbf7ab945ebbe0de6b3e140b",
+      "interpretation": "Candidatea7nonmirrorfamilies×6s everypriorfieldexact toW056; unchangedbranchcarryover notnewfinalrun."
+    },
+    {
+      "file": "contract-renderer-emitter.json",
+      "originalStatus": "passed-echo-emitter-buffer-origins",
+      "SHA256": "48a97d9160d5742dda8cd913fd0b7b06e35fce6d9d28de18ba89f4807671f7b2",
+      "interpretation": "Final4buffer-originfixturespassed; mockCanvas/TextureLoader explicitlynotGPU."
+    }
+  ],
+  "finalSourceCarryoverProof": "contract-final-placement-source.json",
+  "finalIntegrity": "contract-integrity.json"
+}

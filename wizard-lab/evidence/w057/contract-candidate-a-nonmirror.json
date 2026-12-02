@@ -1,0 +1,100 @@
+{
+  "scope": "Actual CPU simulation current vs committedW056; seven representative nonmirror families, 6s each at1/60 and deterministic naturalspawns/real movement. All prior snapshot fields compared every tick; new fields ignored explicitly. No browser/native/raster/FPS/fullrun.",
+  "baselineCommit": "51731d8",
+  "sourceSHA256": {
+    "simulation": "06b33961bb901ac19702588b6c69ae82c93e560f7369e7acef2b6ce09217aab3",
+    "spells": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099"
+  },
+  "families": [
+    {
+      "chain": [
+        "ice"
+      ],
+      "ticks": 360,
+      "seconds": 6,
+      "everyPriorFieldExact": true,
+      "HP": 80,
+      "casts": 7,
+      "hits": 12,
+      "damage": 18.8
+    },
+    {
+      "chain": [
+        "fire"
+      ],
+      "ticks": 360,
+      "seconds": 6,
+      "everyPriorFieldExact": true,
+      "HP": 80,
+      "casts": 6,
+      "hits": 6,
+      "damage": 13
+    },
+    {
+      "chain": [
+        "wind"
+      ],
+      "ticks": 360,
+      "seconds": 6,
+      "everyPriorFieldExact": true,
+      "HP": 80,
+      "casts": 5,
+      "hits": 10,
+      "damage": 8
+    },
+    {
+      "chain": [
+        "lightning"
+      ],
+      "ticks": 360,
+      "seconds": 6,
+      "everyPriorFieldExact": true,
+      "HP": 80,
+      "casts": 5,
+      "hits": 0,
+      "damage": 10.3
+    },
+    {
+      "chain": [
+        "fire",
+        "wind"
+      ],
+      "ticks": 360,
+      "seconds": 6,
+      "everyPriorFieldExact": true,
+      "HP": 80,
+      "casts": 6,
+      "hits": 6,
+      "damage": 13.488
+    },
+    {
+      "chain": [
+        "wind",
+        "fire"
+      ],
+      "ticks": 360,
+      "seconds": 6,
+      "everyPriorFieldExact": true,
+      "HP": 80,
+      "casts": 5,
+      "hits": 5,
+      "damage": 10.077
+    },
+    {
+      "chain": [
+        "ice",
+        "wind",
+        "fire"
+      ],
+      "ticks": 360,
+      "seconds": 6,
+      "everyPriorFieldExact": true,
+      "HP": 80,
+      "casts": 6,
+      "hits": 3,
+      "damage": 5.888
+    }
+  ],
+  "priorLeafComparisons": 2580260,
+  "status": "passed-nonmirror-prior-fields-exact"
+}

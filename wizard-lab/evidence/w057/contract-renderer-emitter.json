@@ -1,0 +1,62 @@
+{
+  "scope": "CPU realTHREE buffer/emitter integration with mocked Canvas/TextureLoader; naturalactualsim echoShot/directchain data, one explicitly derived modifierchain fixture. Sentinelfar hero(999,999,999) mustnot become echo origin. No texturedecode, shadercompile, GPU/raster/nativeinput/FPS.",
+  "sourceSHA256": "a06af90222ea72b488f7c1b73299a683d7f04715b3b315a542ecceb6f8c52da4",
+  "results": [
+    {
+      "case": "actualechoShot-resolvedghostsocket",
+      "mirrorEchoId": 5,
+      "source": "ghost",
+      "head": [
+        -0.07226765155792236,
+        1.0614285469055176,
+        2.4282867908477783
+      ],
+      "expectedSource": [
+        0.1255668565169012,
+        1.08,
+        2.3176567831636463
+      ],
+      "headDistanceToSource": 0.22742557036410638,
+      "headDistanceToFarHero": 1728.3465994854428,
+      "mirroredHeads": 1
+    },
+    {
+      "case": "actualechoShot-missingghost-ownoriginfallback",
+      "mirrorEchoId": 5,
+      "source": "cached",
+      "head": [
+        -0.3857644200325012,
+        1.0614285469055176,
+        2.6052606105804443
+      ],
+      "expectedSource": [
+        -0.24017938810332606,
+        1.08,
+        2.524126356094383
+      ],
+      "headDistanceToSource": 0.16769814442285416,
+      "headDistanceToFarHero": 1728.4258084170592,
+      "mirroredHeads": 1
+    },
+    {
+      "case": "actualdirectechoChain-startsghostsocket",
+      "mirrorEchoId": 5,
+      "positions": 798,
+      "nearestVertexToIntendedSource": 0.01649992970811413,
+      "maxAbsoluteAxis": 4.632831573486328,
+      "echoTipResolutions": 1,
+      "derivedFromCasterFlag": false
+    },
+    {
+      "case": "derivedmodifierChain-keepsimpactorigin",
+      "mirrorEchoId": 5,
+      "positions": 798,
+      "nearestVertexToIntendedSource": 0.016499911483632383,
+      "maxAbsoluteAxis": 4.632831573486328,
+      "echoTipResolutions": 0,
+      "derivedFromCasterFlag": true
+    }
+  ],
+  "resetAndDisposeClear": true,
+  "status": "passed-echo-emitter-buffer-origins"
+}

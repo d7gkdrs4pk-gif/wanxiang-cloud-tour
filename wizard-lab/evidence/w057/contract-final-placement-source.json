@@ -1,0 +1,15 @@
+{
+  "status": "passed-final-outside-placement-source-exact",
+  "scope": "Literal finalsimulation vs candidatea06b33961 after removing only new_mirrorEchoPoint helper and replacing old/neworigin assignment with the same marker. No runtime/native/GPU/FPS test.",
+  "candidateASHA256": "06b33961bb901ac19702588b6c69ae82c93e560f7369e7acef2b6ce09217aab3",
+  "sourceSHA256": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73",
+  "outsidePlacementByteIdentical": true,
+  "newHelperSHA256": "3c3ad9285b4f7f674fb327897cadfd69ea31e81601e47c9921d8cd525a8ec407",
+  "newHelperBytes": 845,
+  "unchangedCompilerSHA256": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099",
+  "carryover": [
+    "contract-candidate-a-nonmirror.json",
+    "contract-candidate-a-mirror.json"
+  ],
+  "carryoverScope": "Existing7nonmirror6s priorfieldexact and7mirror8s delay/damage/provenance/lifecycle checks fromcandidatea; onlyplacementchanged. 155compilerchecks remain sameactualcompiler bytes. Final placement/nativevisuals reportedseparately."
+}

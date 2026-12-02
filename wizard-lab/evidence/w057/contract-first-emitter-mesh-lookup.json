@@ -1,0 +1,45 @@
+{
+  "scope": "CPU realTHREE buffer/emitter integration with mocked Canvas/TextureLoader; naturalactualsim echoShot/directchain data, one explicitly derived modifierchain fixture. Sentinelfar hero(999,999,999) mustnot become echo origin. No texturedecode, shadercompile, GPU/raster/nativeinput/FPS.",
+  "sourceSHA256": "a06af90222ea72b488f7c1b73299a683d7f04715b3b315a542ecceb6f8c52da4",
+  "results": [
+    {
+      "case": "actualechoShot-resolvedghostsocket",
+      "mirrorEchoId": 5,
+      "source": "ghost",
+      "head": [
+        2.640284776687622,
+        1.0614285469055176,
+        2.1280879974365234
+      ],
+      "expectedSource": [
+        2.7848607280916418,
+        1.08,
+        1.9598350112615535
+      ],
+      "headDistanceToSource": 0.22261215589273795,
+      "headDistanceToFarHero": 1726.953295099022,
+      "mirroredHeads": 1
+    },
+    {
+      "case": "actualechoShot-missingghost-ownoriginfallback",
+      "mirrorEchoId": 5,
+      "source": "cached",
+      "head": [
+        2.3267881870269775,
+        1.0614285469055176,
+        2.3050620555877686
+      ],
+      "expectedSource": [
+        2.4191144834714144,
+        1.08,
+        2.1663045841922903
+      ],
+      "headDistanceToSource": 0.16769818053053992,
+      "headDistanceToFarHero": 1727.0320445386778,
+      "mirroredHeads": 1
+    }
+  ],
+  "status": "failed",
+  "error": "The expression evaluated to a falsy value:\n\n  assert(mesh)\n",
+  "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(mesh)\n\n    at file:///workspace/qa-wizard-w057/contract-renderer-emitter.mjs:26:209"
+}

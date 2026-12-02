@@ -1,0 +1,2170 @@
+{
+  "sourceCommit": "b7b3d2b",
+  "status": "passed-mirror-echo-native",
+  "scope": "Actual native-touch fire+mirror and fire+wind+mirror, two independent20s windows/two~15s continuous originalspeed silent movies. Tests real echoed hits and rendering, originalcamera/hero.8, configclear, pendingpause, normalrestart. No game/time/HP/camera setters, fullrun/all155 or fourdirection sweep.",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "runtimeResponseChecks": [
+    {
+      "path": "wizard-lab/spell-garden.html",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/main.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/spells.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/simulation.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/combat-renderer.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/audio.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ivory-wind-atlas.png",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/mirror-echoes.js",
+      "matches": true
+    }
+  ],
+  "sourceBeforeAfterIdentical": true,
+  "immutableUnaffectedWorldModelInputAudioChecks": [
+    {
+      "path": "wizard-lab/atelier/style.css",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/world.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/rules.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden-layout.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/garden.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/hero-book.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/battle/hero-lod/odd-wizard-lod.glb",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/motion.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/joystick.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/three.module.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js",
+      "matches": true
+    },
+    {
+      "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
+      "matches": true
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ivory-wind-atlas.png",
+      "matches": true
+    }
+  ],
+  "GL": {
+    "webgl2": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "samples": 4,
+    "contextAttributes": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "drawingBuffer": [
+      292,
+      633
+    ],
+    "canvasCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 1,
+    "lost": false
+  },
+  "buttonLabel": {
+    "text": "魔法组合",
+    "button": {
+      "left": 263,
+      "right": 367,
+      "top": 656.5,
+      "bottom": 760.5,
+      "width": 104,
+      "height": 104
+    },
+    "label": {
+      "left": 280,
+      "right": 350,
+      "top": 710.59375,
+      "bottom": 734.390625,
+      "width": 70,
+      "height": 23.796875
+    },
+    "clientWidth": 70,
+    "scrollWidth": 70,
+    "fontSize": "17px",
+    "whiteSpace": "nowrap"
+  },
+  "initialStartedChain": [
+    "fire",
+    "mirror"
+  ],
+  "actualEntryURL": "http://127.0.0.1:3001/wizard-lab/spell-garden.html?v=w057&spell=firemirror",
+  "atlasAsset": {
+    "assetLoaded": true,
+    "assetError": null,
+    "atlasURL": "http://127.0.0.1:3001/wizard-lab/atelier/assets/ornate-fire-atlas.png?v=w053",
+    "atlasDimensions": [
+      1254,
+      1254
+    ],
+    "atlasRGBABytes": 6290064,
+    "estimatedRGBABytesIncludingMips": 8384072,
+    "atlasFrames": [
+      {
+        "name": "plumeA",
+        "bbox": [
+          136,
+          29,
+          526,
+          593
+        ],
+        "aspect": 0.6931216931216931
+      },
+      {
+        "name": "plumeB",
+        "bbox": [
+          766,
+          45,
+          1147,
+          579
+        ],
+        "aspect": 0.7150837988826816
+      },
+      {
+        "name": "comet",
+        "bbox": [
+          20,
+          798,
+          609,
+          1081
+        ],
+        "aspect": 2.06993006993007
+      },
+      {
+        "name": "ground",
+        "bbox": [
+          670,
+          689,
+          1214,
+          1145
+        ],
+        "aspect": 1.1917211328976034
+      }
+    ],
+    "spriteGeometry": "single bounded dynamic subdivided-card mesh; vertices are actual active buffer vertices",
+    "projectileAnchor": "rightmost painted tip at original projectile front",
+    "depthTest": true,
+    "depthWrite": false,
+    "visualScale": 0.88
+  },
+  "windAtlasAsset": {
+    "version": "W.05.4",
+    "vertices": 0,
+    "capacity": 24576,
+    "triangles": 0,
+    "drawCalls": 0,
+    "requests": 0,
+    "requestCapacity": 128,
+    "peakVertices": 0,
+    "optionalBudgetDrops": 0,
+    "totalOptionalBudgetDrops": 0,
+    "overflow": 0,
+    "ringStrips": 0,
+    "helicalBands": 0,
+    "columns": 0,
+    "wisps": 0,
+    "groundSweeps": 0,
+    "assetLoaded": true,
+    "assetError": null,
+    "atlasURL": "http://127.0.0.1:3001/wizard-lab/atelier/assets/ivory-wind-atlas.png?v=w054",
+    "atlasDimensions": [
+      1254,
+      1254
+    ],
+    "atlasRGBABytes": 6290064,
+    "estimatedRGBABytesIncludingMips": 8384072,
+    "atlasFrames": [
+      {
+        "name": "ring",
+        "bbox": [
+          78,
+          106,
+          544,
+          550
+        ],
+        "aspect": 1.0492170022371365
+      },
+      {
+        "name": "band",
+        "bbox": [
+          658,
+          216,
+          1177,
+          420
+        ],
+        "aspect": 2.5217391304347827
+      },
+      {
+        "name": "column",
+        "bbox": [
+          236,
+          690,
+          410,
+          1201
+        ],
+        "aspect": 0.3443579766536965
+      },
+      {
+        "name": "wisp",
+        "bbox": [
+          724,
+          783,
+          1055,
+          1067
+        ],
+        "aspect": 1.1637630662020906
+      }
+    ],
+    "alphaBake": {
+      "complete": true,
+      "thresholds": [
+        0.11,
+        0.4
+      ],
+      "sampleInputToOutput": {
+        "9": 0,
+        "25": 0,
+        "64": 122,
+        "128": 255,
+        "255": 255
+      },
+      "sourceTextureDisposed": true,
+      "retainedGPUAtlases": 1,
+      "sourcePNG": "unchanged original RGBA; only runtime canvas alpha is derived",
+      "pixelCount": 1572516,
+      "finalImage": "one retained CanvasTexture source",
+      "estimatedTransientRGBABytes": 18870192
+    },
+    "opacityGain": 2.8,
+    "paintPalette": {
+      "underEdge": "#668d86",
+      "ivoryCore": "#fffbe9",
+      "mapping": "ivory body from filtered coverage; cool colour only at thin lower band edge"
+    },
+    "analyticBandCore": {
+      "tile": "band/top-right only",
+      "fractionalVWidth": 0.64,
+      "maximumAlpha": 0.76,
+      "pointedEnds": true,
+      "raggedSinWaves": 2,
+      "scope": "only inside existing partial 3D ring/helix sheets; no aperture triangles or filled disk"
+    },
+    "lowRingHeightScale": 1.3,
+    "columnWidth": "natural cropped artwork aspect; original height unchanged",
+    "geometry": "actual world-space partial cylindrical ring strips/helical strips with rear S-column and sparse wisps; not a filled cone/disk",
+    "depthTest": true,
+    "depthWrite": false
+  },
+  "unchangedFirePNG": {
+    "sourceGitRef": "d777fad",
+    "scope": "FirePNGretained; ordinaryfire.88visualsunchangedbycompoundvortexupgrade",
+    "file": {
+      "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
+      "bytes": 827272,
+      "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e"
+    },
+    "currentSourceAndActualResponseByteMatch": true
+  },
+  "actualNearOwnEffectObservations": 97,
+  "directionProbes": [],
+  "previousCoverage": null,
+  "configurations": [
+    {
+      "label": "firemirror",
+      "chain": [
+        "fire",
+        "mirror"
+      ],
+      "beforeConfig": 2,
+      "afterConfig": 3,
+      "nativeDrag": true,
+      "pauseFreeze": true,
+      "noOldEntities": true,
+      "HPBefore": 80,
+      "HPAfter": 80,
+      "gameTimeBefore": 1.1667000000000007,
+      "gameTimeAfter": 1.3155000000000008
+    },
+    {
+      "label": "mirror-cleanup",
+      "chain": [
+        "fire"
+      ],
+      "beforeConfig": 3,
+      "afterConfig": 4,
+      "nativeDrag": true,
+      "pauseFreeze": true,
+      "noOldEntities": true,
+      "HPBefore": 80,
+      "HPAfter": 80,
+      "gameTimeBefore": 23.86370000000036,
+      "gameTimeAfter": 24.02940000000147
+    },
+    {
+      "label": "firewindmirror",
+      "chain": [
+        "fire",
+        "wind",
+        "mirror"
+      ],
+      "beforeConfig": 2,
+      "afterConfig": 3,
+      "nativeDrag": true,
+      "pauseFreeze": true,
+      "noOldEntities": true,
+      "HPBefore": 80,
+      "HPAfter": 80,
+      "gameTimeBefore": 0.5653000000011161,
+      "gameTimeAfter": 0.7142000000018601
+    },
+    {
+      "label": "final-no-mirror-cleanup",
+      "chain": [
+        "wind"
+      ],
+      "beforeConfig": 3,
+      "afterConfig": 4,
+      "nativeDrag": true,
+      "pauseFreeze": true,
+      "noOldEntities": true,
+      "HPBefore": 80,
+      "HPAfter": 80,
+      "gameTimeBefore": 22.780100000001877,
+      "gameTimeAfter": 22.912400000002986
+    }
+  ],
+  "normalMenuRestarts": [
+    {
+      "runId": 2,
+      "gameTime": 0.2153000000011161,
+      "HP": 80,
+      "preservedChain": [
+        "fire"
+      ],
+      "nativeMenuRestart": true
+    }
+  ],
+  "pauseFreeze": true,
+  "pausedMirrorEchoes": [
+    {
+      "id": 104,
+      "sourceCastId": 45,
+      "castId": 46,
+      "configVersion": 3,
+      "x": -8.939760835061822,
+      "y": -0.811740599694767,
+      "dirX": -0.27515754806393694,
+      "dirY": 0.961399149023673,
+      "echoIndex": 0,
+      "bornAt": 22.847900000000028,
+      "releaseAt": 23.19790000000003,
+      "endAt": 23.437900000000027,
+      "released": true,
+      "fizzled": false,
+      "age": 0.5666999999999796,
+      "phase": "release",
+      "carrier": "fire",
+      "baseChain": [
+        "fire"
+      ],
+      "spellKey": "fire>mirror"
+    }
+  ],
+  "cleanup": {
+    "simEchoes": 0,
+    "visual": {
+      "version": "W.05.7",
+      "disposed": false,
+      "active": 0,
+      "visibleGhosts": 0,
+      "activeGhosts": 0,
+      "staffTips": {},
+      "capacity": 2,
+      "peakVisible": 0,
+      "drawCalls": 0,
+      "triangles": 0,
+      "trianglesPerGhost": 14215,
+      "sourceMeshes": 19,
+      "geometryParts": 2,
+      "sharedGeometries": 2,
+      "sharedOriginalPaletteTexture": true,
+      "newTextures": 0,
+      "newShadowPasses": 0,
+      "depthTest": true,
+      "depthWrite": false,
+      "visualScale": 0.8,
+      "updates": 9,
+      "ghosts": [],
+      "geometryMethod": "original rigid meshes merged once into body/book and articulated casting arm/wand; two pooled 3D ghosts"
+    },
+    "configVersion": 4
+  },
+  "finalCleanup": {
+    "simEchoes": 0,
+    "visual": {
+      "version": "W.05.7",
+      "disposed": false,
+      "active": 0,
+      "visibleGhosts": 0,
+      "activeGhosts": 0,
+      "staffTips": {},
+      "capacity": 2,
+      "peakVisible": 0,
+      "drawCalls": 0,
+      "triangles": 0,
+      "trianglesPerGhost": 14215,
+      "sourceMeshes": 19,
+      "geometryParts": 2,
+      "sharedGeometries": 2,
+      "sharedOriginalPaletteTexture": true,
+      "newTextures": 0,
+      "newShadowPasses": 0,
+      "depthTest": true,
+      "depthWrite": false,
+      "visualScale": 0.8,
+      "updates": 9,
+      "ghosts": [],
+      "geometryMethod": "original rigid meshes merged once into body/book and articulated casting arm/wand; two pooled 3D ghosts"
+    },
+    "configVersion": 4
+  },
+  "segments": [
+    {
+      "label": "firemirror",
+      "chain": [
+        "fire",
+        "mirror"
+      ],
+      "runId": 1,
+      "initialGameTime": 1.4155000000000004,
+      "finalGameTime": 22.048000000000066,
+      "initialHP": 80,
+      "finalHP": 80,
+      "statsDelta": {
+        "casts": 21,
+        "spellHits": 38,
+        "chainHits": 0,
+        "actualDamage": 93.994,
+        "kills": 20,
+        "fireBursts": 40,
+        "fireHits": 24,
+        "areaPulses": 0,
+        "playerDamage": 0,
+        "mirrorEchoCasts": 20,
+        "mirrorEchoHits": 32,
+        "mirrorEchoDamage": 47.782,
+        "mirrorSummons": 21,
+        "mirrorFizzles": 0,
+        "mirrorSkipped": 0
+      },
+      "performance": {
+        "seconds": 20,
+        "startPerformanceNow": 7593.6,
+        "markerPerformanceNow": 7340.799999998882,
+        "hostStart": 9954.2303522285,
+        "hostEstimatedVideoTrimSeconds": 7.781989850500395,
+        "clockMappingUncertaintySeconds": 0.009167324500594987,
+        "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS.",
+        "label": "firemirror",
+        "runId": 1,
+        "endPerformanceNow": 27593.6,
+        "deliverSeconds": 15,
+        "sampleRows": 555,
+        "activeIntervals": 554,
+        "observedActiveWallSeconds": 19.9992,
+        "renderSubmissions": 554,
+        "renderSubmissionFPS": 27.701108044321774,
+        "rafSampleFPS": 27.701108044321774,
+        "p95Ms": 83.29999999999927,
+        "maxMs": 100,
+        "simulationClockElapsed": 19.99920000000008,
+        "simulationClockRatioToObservedActiveWall": 1.000000000000004,
+        "enemyCount": {
+          "min": 4,
+          "max": 14,
+          "mean": 8.78918918918919
+        },
+        "rendererRanges": {
+          "calls": {
+            "min": 38,
+            "max": 46
+          },
+          "triangles": {
+            "min": 34137,
+            "max": 58688
+          }
+        }
+      },
+      "echoEmitterRanges": {
+        "echoTipResolutions": {
+          "min": 0,
+          "max": 341
+        },
+        "echoTipFallbacks": {
+          "min": 0,
+          "max": 12
+        }
+      },
+      "lastEchoEmitterExamples": [
+        {
+          "mirrorEchoId": 9,
+          "source": "ghost",
+          "tip": [
+            0.29853540545103396,
+            1.4933484513418964,
+            2.6455235495951164
+          ],
+          "eventType": "mirrorWindup"
+        },
+        {
+          "mirrorEchoId": 9,
+          "source": "ghost",
+          "tip": [
+            -0.1813267010059739,
+            1.4593999772624189,
+            3.02930459136686
+          ],
+          "eventType": "spellCast"
+        },
+        {
+          "mirrorEchoId": 9,
+          "source": "ghost",
+          "tip": [
+            -0.08739696776423085,
+            1.501221756583191,
+            2.9828322498805564
+          ],
+          "eventType": "spellCast"
+        },
+        {
+          "mirrorEchoId": 9,
+          "source": "ghost",
+          "tip": [
+            -0.08739696776423085,
+            1.501221756583191,
+            2.9828322498805564
+          ],
+          "eventType": "spellCast"
+        },
+        {
+          "mirrorEchoId": 14,
+          "source": "ghost",
+          "tip": [
+            1.8084074517482578,
+            1.5122660830223076,
+            3.126647102860707
+          ],
+          "eventType": "mirrorWindup"
+        },
+        {
+          "mirrorEchoId": 14,
+          "source": "ghost",
+          "tip": [
+            1.9117494056329494,
+            1.4815651515749828,
+            2.990146225215697
+          ],
+          "eventType": "mirrorWindup"
+        }
+      ],
+      "mirrorVisualRanges": {
+        "visibleGhosts": {
+          "min": 0,
+          "max": 1
+        },
+        "activeGhosts": {
+          "min": 0,
+          "max": 1
+        },
+        "drawCalls": {
+          "min": 0,
+          "max": 2
+        },
+        "capacity": {
+          "min": 2,
+          "max": 2
+        },
+        "trianglesPerGhost": {
+          "min": 14215,
+          "max": 14215
+        }
+      },
+      "mirrorPhasesSeen": [
+        "gather",
+        "release"
+      ],
+      "actualEchoEventCount": 162,
+      "actualEchoEventExamples": [
+        {
+          "observedPerformanceNow": 7991.799999998882,
+          "id": 17,
+          "type": "mirrorWindup",
+          "time": 1.8488333333333324,
+          "age": 0.24996666666666684,
+          "duration": 0.35,
+          "ttl": 0.35,
+          "spellKey": "fire>mirror",
+          "key": "fire>mirror",
+          "chain": [
+            "fire",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#ffe17a"
+          ],
+          "fxkey": "fire",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 4,
+          "baseChain": [
+            "fire"
+          ],
+          "mirrorEchoId": 9,
+          "sourceCastId": 3,
+          "echoIndex": 0,
+          "x": -1.45,
+          "y": 2.0799999999999996,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "dirX": -0.7244828147285958,
+          "dirY": 0.6892928631307097,
+          "bornAt": 1.8488333333333324,
+          "releaseAt": 2.1988333333333325,
+          "endAt": 2.4388333333333323
+        },
+        {
+          "observedPerformanceNow": 8218.299999998882,
+          "id": 19,
+          "type": "spellCast",
+          "time": 2.2154666666666647,
+          "age": 0.10003333333333315,
+          "duration": 0.28,
+          "ttl": 0.28,
+          "spellKey": "fire>mirror",
+          "key": "fire>mirror",
+          "chain": [
+            "fire",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#ffe17a"
+          ],
+          "fxkey": "fire",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 4,
+          "baseChain": [
+            "fire"
+          ],
+          "sourceCastId": 3,
+          "mirrorEchoId": 9,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "x": -1.45,
+          "y": 2.0799999999999996,
+          "targetId": 3,
+          "targetX": -3.4815350589843725,
+          "targetY": 2.11493152840206,
+          "targets": 1
+        },
+        {
+          "observedPerformanceNow": 8218.299999998882,
+          "id": 20,
+          "type": "spellShot",
+          "time": 2.2154666666666647,
+          "age": 0.10003333333333315,
+          "duration": 0.24,
+          "ttl": 0.24,
+          "spellKey": "fire>mirror",
+          "key": "fire>mirror",
+          "chain": [
+            "fire",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#ffe17a"
+          ],
+          "fxkey": "fire",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 4,
+          "baseChain": [
+            "fire"
+          ],
+          "sourceCastId": 3,
+          "mirrorEchoId": 9,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "x": -1.45,
+          "y": 2.0799999999999996,
+          "targetX": -3.4815350589843725,
+          "targetY": 2.11493152840206,
+          "targetId": 3,
+          "projectileId": 11,
+          "dirX": -0.9998522048272024,
+          "dirY": 0.017192105809999827
+        },
+        {
+          "observedPerformanceNow": 8218.299999998882,
+          "id": 21,
+          "type": "mirrorRelease",
+          "time": 2.2154666666666647,
+          "age": 0.10003333333333315,
+          "duration": 0.24,
+          "ttl": 0.24,
+          "spellKey": "fire>mirror",
+          "key": "fire>mirror",
+          "chain": [
+            "fire",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#ffe17a"
+          ],
+          "fxkey": "fire",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 4,
+          "baseChain": [
+            "fire"
+          ],
+          "mirrorEchoId": 9,
+          "sourceCastId": 3,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "x": -1.45,
+          "y": 2.0799999999999996,
+          "dirX": -0.9998522048272024,
+          "dirY": 0.01719210580999998,
+          "releaseAt": 2.1988333333333325,
+          "endAt": 2.4388333333333323,
+          "fizzled": false
+        },
+        {
+          "observedPerformanceNow": 8407.199999999255,
+          "id": 26,
+          "type": "spellHit",
+          "time": 2.415466666666664,
+          "age": 0.11663333333333262,
+          "duration": 0.38,
+          "ttl": 0.38,
+          "enemyId": 3,
+          "enemyType": "mote",
+          "elite": false,
+          "x": -3.3326805740826817,
+          "y": 2.1453511134429504,
+          "damage": 2.2,
+          "hp": 1.8,
+          "source": "fireball",
+          "sourceId": 11,
+          "dirX": -0.9993980915251776,
+          "dirY": 0.03469084397694649,
+          "spellKey": "fire>mirror",
+          "key": "fire>mirror",
+          "chain": [
+            "fire",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#ffe17a"
+          ],
+          "fxkey": "fire",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 4,
+          "baseChain": [
+            "fire"
+          ],
+          "mirrorEchoId": 9,
+          "sourceCastId": 3,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "projectileId": 11,
+          "impactX": -2.949318829919481,
+          "impactY": 2.1228000138011853
+        },
+        {
+          "observedPerformanceNow": 8407.199999999255,
+          "id": 27,
+          "type": "enemyHurt",
+          "time": 2.415466666666664,
+          "age": 0.11663333333333262,
+          "duration": 0.18,
+          "ttl": 0.18,
+          "enemyId": 3,
+          "enemyType": "mote",
+          "elite": false,
+          "x": -3.3326805740826817,
+          "y": 2.1453511134429504,
+          "damage": 2.2,
+          "hp": 1.8,
+          "source": "fireball",
+          "sourceId": 11,
+          "dirX": -0.9993980915251776,
+          "dirY": 0.03469084397694649,
+          "spellKey": "fire>mirror",
+          "key": "fire>mirror",
+          "chain": [
+            "fire",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#ffe17a"
+          ],
+          "fxkey": "fire",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 4,
+          "baseChain": [
+            "fire"
+          ],
+          "mirrorEchoId": 9,
+          "sourceCastId": 3,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "projectileId": 11,
+          "impactX": -2.949318829919481,
+          "impactY": 2.1228000138011853
+        },
+        {
+          "observedPerformanceNow": 8407.199999999255,
+          "id": 28,
+          "type": "fireBurst",
+          "time": 2.415466666666664,
+          "age": 0.11663333333333262,
+          "duration": 0.55,
+          "ttl": 0.55,
+          "spellKey": "fire>mirror",
+          "key": "fire>mirror",
+          "chain": [
+            "fire",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#ffe17a"
+          ],
+          "fxkey": "fire",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 4,
+          "baseChain": [
+            "fire"
+          ],
+          "mirrorEchoId": 9,
+          "sourceCastId": 3,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "x": -3.3326805740826817,
+          "y": 2.1453511134429504,
+          "r": 1.06,
+          "damage": 1.794,
+          "sourceId": 11,
+          "hitIds": [
+            3
+          ]
+        },
+        {
+          "observedPerformanceNow": 8407.199999999255,
+          "id": 29,
+          "type": "enemyHurt",
+          "time": 2.415466666666664,
+          "age": 0.11663333333333262,
+          "duration": 0.18,
+          "ttl": 0.18,
+          "enemyId": 3,
+          "enemyType": "mote",
+          "elite": false,
+          "x": -3.3326805740826817,
+          "y": 2.1453511134429504,
+          "damage": 1.794,
+          "hp": 0.006,
+          "source": "fire-burst",
+          "sourceId": 11,
+          "dirX": 0,
+          "dirY": 0,
+          "spellKey": "fire>mirror",
+          "key": "fire>mirror",
+          "chain": [
+            "fire",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#ffe17a"
+          ],
+          "fxkey": "fire",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 4,
+          "baseChain": [
+            "fire"
+          ],
+          "mirrorEchoId": 9,
+          "sourceCastId": 3,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996
+        }
+      ],
+      "fireRanges": {
+        "vertices": {
+          "min": 0,
+          "max": 684
+        },
+        "capacity": {
+          "min": 32768,
+          "max": 32768
+        },
+        "drawCalls": {
+          "min": 0,
+          "max": 1
+        },
+        "requests": {
+          "min": 0,
+          "max": 25
+        },
+        "requestCapacity": {
+          "min": 256,
+          "max": 256
+        },
+        "peakVertices": {
+          "min": 0,
+          "max": 810
+        },
+        "optionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "totalOptionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "overflow": {
+          "min": 0,
+          "max": 0
+        },
+        "tongues": {
+          "min": 0,
+          "max": 4
+        },
+        "groundFlows": {
+          "min": 0,
+          "max": 2
+        },
+        "embers": {
+          "min": 0,
+          "max": 18
+        },
+        "projectileCards": {
+          "min": 0,
+          "max": 1
+        },
+        "helicalRibbons": {
+          "min": 0,
+          "max": 0
+        },
+        "helicalVertices": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "ownEffectProximityObservationCount": 1,
+      "ownEffectProximityExamples": [
+        {
+          "performanceNow": 23942.599999999627,
+          "simulationTime": 18.031500000000264,
+          "player": {
+            "x": -1.8590384276339773,
+            "y": -2.4989793571332686
+          },
+          "effect": {
+            "kind": "burst",
+            "id": 289,
+            "x": -1.9691336441482803,
+            "y": -1.28667667233499,
+            "r": 1.06
+          },
+          "distance": 1.2172915658413335,
+          "scope": "Actualtouch motion near own existing spell source, not forcedposition or exactimageocclusion/damage claim."
+        }
+      ],
+      "windRanges": {
+        "vertices": {
+          "min": 0,
+          "max": 0
+        },
+        "capacity": {
+          "min": 24576,
+          "max": 24576
+        },
+        "drawCalls": {
+          "min": 0,
+          "max": 0
+        },
+        "requests": {
+          "min": 0,
+          "max": 0
+        },
+        "requestCapacity": {
+          "min": 128,
+          "max": 128
+        },
+        "peakVertices": {
+          "min": 0,
+          "max": 0
+        },
+        "optionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "totalOptionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "overflow": {
+          "min": 0,
+          "max": 0
+        },
+        "ringStrips": {
+          "min": 0,
+          "max": 0
+        },
+        "helicalBands": {
+          "min": 0,
+          "max": 0
+        },
+        "columns": {
+          "min": 0,
+          "max": 0
+        },
+        "wisps": {
+          "min": 0,
+          "max": 0
+        },
+        "groundSweeps": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "visualCoveragePeaks": {
+        "fireTongues": 4,
+        "fireGroundFlows": 2,
+        "fireEmbers": 18,
+        "fireSmoke": 6,
+        "fireballProjectiles": 1,
+        "fireBursts": 2,
+        "tornadoAreas": 0
+      }
+    },
+    {
+      "label": "firewindmirror",
+      "chain": [
+        "fire",
+        "wind",
+        "mirror"
+      ],
+      "runId": 2,
+      "initialGameTime": 0.7975000000018632,
+      "finalGameTime": 21.64670000000194,
+      "initialHP": 80,
+      "finalHP": 80,
+      "statsDelta": {
+        "casts": 20,
+        "spellHits": 57,
+        "chainHits": 0,
+        "actualDamage": 132.488,
+        "kills": 28,
+        "fireBursts": 56,
+        "fireHits": 46,
+        "areaPulses": 299,
+        "playerDamage": 0,
+        "mirrorEchoCasts": 20,
+        "mirrorEchoHits": 48,
+        "mirrorEchoDamage": 61.424,
+        "mirrorSummons": 20,
+        "mirrorFizzles": 0,
+        "mirrorSkipped": 0
+      },
+      "performance": {
+        "seconds": 20,
+        "startPerformanceNow": 35625.8,
+        "markerPerformanceNow": 35369.90000000037,
+        "hostStart": 9982.257434218,
+        "hostEstimatedVideoTrimSeconds": 35.80907183999989,
+        "clockMappingUncertaintySeconds": 0.01665906900052505,
+        "scope": "Actual densecombat wall-window under native control+live capture. RAF/render submissions are not GPU-present, encodedvideoFPS, or physicaliPhoneFPS.",
+        "label": "firewindmirror",
+        "runId": 2,
+        "endPerformanceNow": 55625.8,
+        "deliverSeconds": 15,
+        "sampleRows": 501,
+        "activeIntervals": 500,
+        "observedActiveWallSeconds": 19.9992,
+        "renderSubmissions": 500,
+        "renderSubmissionFPS": 25.001000040001603,
+        "rafSampleFPS": 25.001000040001603,
+        "p95Ms": 83.40000000000146,
+        "maxMs": 133.29999999999563,
+        "simulationClockElapsed": 19.999200000000094,
+        "simulationClockRatioToObservedActiveWall": 1.0000000000000049,
+        "enemyCount": {
+          "min": 2,
+          "max": 6,
+          "mean": 4.536926147704591
+        },
+        "rendererRanges": {
+          "calls": {
+            "min": 39,
+            "max": 47
+          },
+          "triangles": {
+            "min": 35221,
+            "max": 59534
+          }
+        }
+      },
+      "echoEmitterRanges": {
+        "echoTipResolutions": {
+          "min": 0,
+          "max": 271
+        },
+        "echoTipFallbacks": {
+          "min": 0,
+          "max": 15
+        }
+      },
+      "lastEchoEmitterExamples": [
+        {
+          "mirrorEchoId": 6,
+          "source": "ghost",
+          "tip": [
+            0.32290470677380323,
+            1.4800066901133915,
+            2.6126352481256316
+          ],
+          "eventType": "mirrorWindup"
+        },
+        {
+          "mirrorEchoId": 6,
+          "source": "ghost",
+          "tip": [
+            -0.10976686423550391,
+            1.4968228055535207,
+            2.992320553729758
+          ],
+          "eventType": "spellCast"
+        },
+        {
+          "mirrorEchoId": 6,
+          "source": "ghost",
+          "tip": [
+            -0.10976686423550391,
+            1.4968228055535207,
+            2.992320553729758
+          ],
+          "eventType": "spellCast"
+        },
+        {
+          "mirrorEchoId": 6,
+          "source": "ghost",
+          "tip": [
+            -0.10976686423550391,
+            1.4968228055535207,
+            2.992320553729758
+          ],
+          "eventType": "spellCast"
+        },
+        {
+          "mirrorEchoId": 10,
+          "source": "ghost",
+          "tip": [
+            1.6490661893060705,
+            1.512263511989976,
+            3.6882677965795727
+          ],
+          "eventType": "mirrorWindup"
+        },
+        {
+          "mirrorEchoId": 10,
+          "source": "ghost",
+          "tip": [
+            1.711299440972781,
+            1.480004382369507,
+            3.5238270957103275
+          ],
+          "eventType": "mirrorWindup"
+        }
+      ],
+      "mirrorVisualRanges": {
+        "visibleGhosts": {
+          "min": 0,
+          "max": 1
+        },
+        "activeGhosts": {
+          "min": 0,
+          "max": 1
+        },
+        "drawCalls": {
+          "min": 0,
+          "max": 2
+        },
+        "capacity": {
+          "min": 2,
+          "max": 2
+        },
+        "trianglesPerGhost": {
+          "min": 14215,
+          "max": 14215
+        }
+      },
+      "mirrorPhasesSeen": [
+        "gather",
+        "release"
+      ],
+      "actualEchoEventCount": 326,
+      "actualEchoEventExamples": [
+        {
+          "observedPerformanceNow": 36123.79999999888,
+          "id": 11,
+          "type": "mirrorWindup",
+          "time": 1.2475333333351937,
+          "age": 0.333366666666671,
+          "duration": 0.35,
+          "ttl": 0.35,
+          "spellKey": "fire>wind>mirror",
+          "key": "fire>wind>mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#3bd5a5"
+          ],
+          "fxkey": "fire>wind",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 3,
+          "baseChain": [
+            "fire",
+            "wind"
+          ],
+          "mirrorEchoId": 6,
+          "sourceCastId": 2,
+          "echoIndex": 0,
+          "x": -1.45,
+          "y": 2.0799999999999996,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "dirX": -0.724482814728597,
+          "dirY": 0.6892928631307085,
+          "bornAt": 1.2475333333351937,
+          "releaseAt": 1.5975333333351935,
+          "endAt": 1.8375333333351935
+        },
+        {
+          "observedPerformanceNow": 36342.29999999888,
+          "id": 14,
+          "type": "spellCast",
+          "time": 1.5975666666685304,
+          "age": 0.216633333333329,
+          "duration": 0.28,
+          "ttl": 0.28,
+          "spellKey": "fire>wind>mirror",
+          "key": "fire>wind>mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#3bd5a5"
+          ],
+          "fxkey": "fire>wind",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 3,
+          "baseChain": [
+            "fire",
+            "wind"
+          ],
+          "sourceCastId": 2,
+          "mirrorEchoId": 6,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "x": -1.45,
+          "y": 2.0799999999999996,
+          "targetId": 3,
+          "targetX": -3.9500008473278028,
+          "targetY": 2.0843574155591904,
+          "targets": 1
+        },
+        {
+          "observedPerformanceNow": 36342.29999999888,
+          "id": 15,
+          "type": "spellArea",
+          "time": 1.5975666666685304,
+          "age": 0.216633333333329,
+          "duration": 0.4,
+          "ttl": 0.4,
+          "spellKey": "fire>wind>mirror",
+          "key": "fire>wind>mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#3bd5a5"
+          ],
+          "fxkey": "fire>wind",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 3,
+          "baseChain": [
+            "fire",
+            "wind"
+          ],
+          "sourceCastId": 2,
+          "mirrorEchoId": 6,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "x": -1.45,
+          "y": 2.0799999999999996,
+          "areaId": 7,
+          "areaKind": "tornado",
+          "r": 1.1500000000000001,
+          "life": 2.5
+        },
+        {
+          "observedPerformanceNow": 36342.29999999888,
+          "id": 16,
+          "type": "mirrorRelease",
+          "time": 1.5975666666685304,
+          "age": 0.216633333333329,
+          "duration": 0.24,
+          "ttl": 0.24,
+          "spellKey": "fire>wind>mirror",
+          "key": "fire>wind>mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#3bd5a5"
+          ],
+          "fxkey": "fire>wind",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 3,
+          "baseChain": [
+            "fire",
+            "wind"
+          ],
+          "mirrorEchoId": 6,
+          "sourceCastId": 2,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "x": -1.45,
+          "y": 2.0799999999999996,
+          "dirX": -0.9999984810388619,
+          "dirY": 0.001742962985433955,
+          "releaseAt": 1.5975333333351935,
+          "endAt": 1.8375333333351935,
+          "fizzled": false
+        },
+        {
+          "observedPerformanceNow": 36342.29999999888,
+          "id": 17,
+          "type": "areaPulse",
+          "time": 1.5975666666685304,
+          "age": 0.216633333333329,
+          "duration": 0.3,
+          "ttl": 0.3,
+          "spellKey": "fire>wind>mirror",
+          "key": "fire>wind>mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#3bd5a5"
+          ],
+          "fxkey": "fire>wind",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 3,
+          "baseChain": [
+            "fire",
+            "wind"
+          ],
+          "mirrorEchoId": 6,
+          "sourceCastId": 2,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "x": -1.4749999620259715,
+          "y": 2.0800435740746357,
+          "areaId": 7,
+          "pulseIndex": 0,
+          "r": 1.1500000000000001,
+          "hitIds": []
+        },
+        {
+          "observedPerformanceNow": 36529.90000000037,
+          "id": 20,
+          "type": "areaPulse",
+          "time": 1.9308666666685255,
+          "age": 0.06673333333333478,
+          "duration": 0.3,
+          "ttl": 0.3,
+          "spellKey": "fire>wind>mirror",
+          "key": "fire>wind>mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#3bd5a5"
+          ],
+          "fxkey": "fire>wind",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 3,
+          "baseChain": [
+            "fire",
+            "wind"
+          ],
+          "mirrorEchoId": 6,
+          "sourceCastId": 2,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "x": -1.974905109509731,
+          "y": 2.0857501355475567,
+          "areaId": 7,
+          "pulseIndex": 1,
+          "r": 1.1500000000000001,
+          "hitIds": []
+        },
+        {
+          "observedPerformanceNow": 36946.90000000037,
+          "id": 23,
+          "type": "spellHit",
+          "time": 2.2641666666685274,
+          "age": 0.11663333333332898,
+          "duration": 0.38,
+          "ttl": 0.38,
+          "enemyId": 3,
+          "enemyType": "mote",
+          "elite": false,
+          "x": -3.4620341144557254,
+          "y": 2.2126693724272206,
+          "damage": 1.32,
+          "hp": 2.68,
+          "source": "tornado",
+          "sourceId": 7,
+          "dirX": -0.9951076025771012,
+          "dirY": 0.09879706115697093,
+          "spellKey": "fire>wind>mirror",
+          "key": "fire>wind>mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#3bd5a5"
+          ],
+          "fxkey": "fire>wind",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 3,
+          "baseChain": [
+            "fire",
+            "wind"
+          ],
+          "mirrorEchoId": 6,
+          "sourceCastId": 2,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "areaId": 7,
+          "pulseIndex": 2
+        },
+        {
+          "observedPerformanceNow": 36946.90000000037,
+          "id": 24,
+          "type": "enemyHurt",
+          "time": 2.2641666666685274,
+          "age": 0.11663333333332898,
+          "duration": 0.18,
+          "ttl": 0.18,
+          "enemyId": 3,
+          "enemyType": "mote",
+          "elite": false,
+          "x": -3.4620341144557254,
+          "y": 2.2126693724272206,
+          "damage": 1.32,
+          "hp": 2.68,
+          "source": "tornado",
+          "sourceId": 7,
+          "dirX": -0.9951076025771012,
+          "dirY": 0.09879706115697093,
+          "spellKey": "fire>wind>mirror",
+          "key": "fire>wind>mirror",
+          "chain": [
+            "fire",
+            "wind",
+            "mirror"
+          ],
+          "carrier": "fire",
+          "shape": "fireball",
+          "colors": [
+            "#ff6c24",
+            "#3bd5a5"
+          ],
+          "fxkey": "fire>wind",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 0,
+            "fire": 1,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "configVersion": 3,
+          "castId": 3,
+          "baseChain": [
+            "fire",
+            "wind"
+          ],
+          "mirrorEchoId": 6,
+          "sourceCastId": 2,
+          "echoIndex": 0,
+          "originX": -1.45,
+          "originY": 2.0799999999999996,
+          "areaId": 7,
+          "pulseIndex": 2
+        }
+      ],
+      "fireRanges": {
+        "vertices": {
+          "min": 0,
+          "max": 6180
+        },
+        "capacity": {
+          "min": 32768,
+          "max": 32768
+        },
+        "drawCalls": {
+          "min": 0,
+          "max": 1
+        },
+        "requests": {
+          "min": 0,
+          "max": 105
+        },
+        "requestCapacity": {
+          "min": 256,
+          "max": 256
+        },
+        "peakVertices": {
+          "min": 0,
+          "max": 6810
+        },
+        "optionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "totalOptionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "overflow": {
+          "min": 0,
+          "max": 0
+        },
+        "tongues": {
+          "min": 0,
+          "max": 12
+        },
+        "groundFlows": {
+          "min": 0,
+          "max": 10
+        },
+        "embers": {
+          "min": 0,
+          "max": 70
+        },
+        "projectileCards": {
+          "min": 0,
+          "max": 0
+        },
+        "helicalRibbons": {
+          "min": 0,
+          "max": 15
+        },
+        "helicalVertices": {
+          "min": 0,
+          "max": 4320
+        }
+      },
+      "ownEffectProximityObservationCount": 96,
+      "ownEffectProximityExamples": [
+        {
+          "performanceNow": 36123.79999999888,
+          "simulationTime": 1.5809000000018638,
+          "player": {
+            "x": 0.019616759508537585,
+            "y": 2.377475082099538
+          },
+          "effect": {
+            "kind": "area",
+            "id": 5,
+            "x": -0.3803871722105429,
+            "y": 2.6619158763491013,
+            "r": 1.1500000000000001
+          },
+          "distance": 0.4908255401097678,
+          "scope": "Actualtouch motion near own existing spell source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 36342.29999999888,
+          "simulationTime": 1.814200000001859,
+          "player": {
+            "x": 0.16355411254275637,
+            "y": 2.9183223767127613
+          },
+          "effect": {
+            "kind": "area",
+            "id": 5,
+            "x": -0.6333202883618049,
+            "y": 2.903761735780934,
+            "r": 1.1500000000000001
+          },
+          "distance": 0.7970074172059811,
+          "scope": "Actualtouch motion near own existing spell source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 36529.90000000037,
+          "simulationTime": 1.99760000000186,
+          "player": {
+            "x": 0.30965033704888006,
+            "y": 3.3334598432137255
+          },
+          "effect": {
+            "kind": "area",
+            "id": 5,
+            "x": -0.8301417774025075,
+            "y": 3.0959594639640398,
+            "r": 1.1500000000000001
+          },
+          "distance": 1.1642733761060198,
+          "scope": "Actualtouch motion near own existing spell source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 36946.90000000037,
+          "simulationTime": 2.380800000001856,
+          "player": {
+            "x": 0.8125913940665239,
+            "y": 4.082396255968059
+          },
+          "effect": {
+            "kind": "area",
+            "id": 9,
+            "x": 0.6005130696974176,
+            "y": 4.082609831175009,
+            "r": 1.1500000000000001
+          },
+          "distance": 0.21207843191040646,
+          "scope": "Actualtouch motion near own existing spell source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 37153.79999999888,
+          "simulationTime": 2.6309000000018608,
+          "player": {
+            "x": 1.3306780561751794,
+            "y": 4.379648506239511
+          },
+          "effect": {
+            "kind": "area",
+            "id": 9,
+            "x": 0.4349862048220891,
+            "y": 4.419263078840123,
+            "r": 1.1500000000000001
+          },
+          "distance": 0.8965674581104622,
+          "scope": "Actualtouch motion near own existing spell source, not forcedposition or exactimageocclusion/damage claim."
+        },
+        {
+          "performanceNow": 38105.40000000037,
+          "simulationTime": 3.514100000001855,
+          "player": {
+            "x": 3.189878842896757,
+            "y": 5.1707759489001415
+          },
+          "effect": {
+            "kind": "area",
+            "id": 14,
+            "x": 2.6807276615047075,
+            "y": 4.965151453028772,
+            "r": 1.1500000000000001
+          },
+          "distance": 0.5491050526222413,
+          "scope": "Actualtouch motion near own existing spell source, not forcedposition or exactimageocclusion/damage claim."
+        }
+      ],
+      "windRanges": {
+        "vertices": {
+          "min": 0,
+          "max": 1920
+        },
+        "capacity": {
+          "min": 24576,
+          "max": 24576
+        },
+        "drawCalls": {
+          "min": 0,
+          "max": 1
+        },
+        "requests": {
+          "min": 0,
+          "max": 10
+        },
+        "requestCapacity": {
+          "min": 128,
+          "max": 128
+        },
+        "peakVertices": {
+          "min": 0,
+          "max": 2304
+        },
+        "optionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "totalOptionalBudgetDrops": {
+          "min": 0,
+          "max": 0
+        },
+        "overflow": {
+          "min": 0,
+          "max": 0
+        },
+        "ringStrips": {
+          "min": 0,
+          "max": 5
+        },
+        "helicalBands": {
+          "min": 0,
+          "max": 5
+        },
+        "columns": {
+          "min": 0,
+          "max": 0
+        },
+        "wisps": {
+          "min": 0,
+          "max": 0
+        },
+        "groundSweeps": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "visualCoveragePeaks": {
+        "fireTongues": 12,
+        "fireGroundFlows": 10,
+        "fireEmbers": 70,
+        "fireSmoke": 18,
+        "fireballProjectiles": 0,
+        "fireBursts": 6,
+        "tornadoAreas": 6
+      }
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "contextLoss": [],
+  "allBrowsersClosed": true,
+  "fullRunVictoryRetested": false,
+  "performanceNeedsReview": true,
+  "performanceScope": "Cloud SwiftShader render submissions under native control/livecapture, not GPU-present,25encodedFPS or physicaliPhone/WeChatFPS.",
+  "videos": "video-info.json",
+  "selectedFrames": "selected-frames.json"
+}

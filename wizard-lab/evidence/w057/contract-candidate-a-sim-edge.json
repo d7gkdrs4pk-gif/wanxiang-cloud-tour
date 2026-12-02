@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "sourceSHA256": "06b33961bb901ac19702588b6c69ae82c93e560f7369e7acef2b6ce09217aab3",
+  "scope": "Deterministic CPU edge fixtures use actual WizardBattle class and private setup to create exact final-hit/capacity/lifecycle boundaries. No browser/GPU/native-input/FPS claim.",
+  "results": [
+    {
+      "case": "base-lightning-final-elite-does-not-repopulate-ghosts",
+      "phase": "won",
+      "ghosts": 0,
+      "summons": 0
+    },
+    {
+      "case": "first-echo-final-elite-clears-second-pending-echo",
+      "phase": "won",
+      "echoCasts": 1,
+      "echoDamage": 1.7,
+      "remaining": 0
+    },
+    {
+      "case": "config-change-cancels-pending-and-old-provenance",
+      "oldConfig": 2,
+      "newConfig": 3,
+      "ghosts": 0,
+      "echoCasts": 0
+    },
+    {
+      "case": "restart-preserves-chain-clears-echo-state",
+      "chain": [
+        "fire",
+        "mirror",
+        "mirror"
+      ],
+      "ghosts": 0,
+      "time": 0
+    },
+    {
+      "case": "death-cancels-pending",
+      "phase": "lost",
+      "ghosts": 0,
+      "echoCasts": 0
+    },
+    {
+      "case": "manual-saturation-keeps-base-attacks-and-bounds-pending-two",
+      "baseCasts": 2,
+      "actualBaseProjectiles": 2,
+      "pending": 2,
+      "skippedEchoes": 2
+    },
+    {
+      "case": "full-area-budget-does-not-report-phantom-echo-cast",
+      "areaCount": 8,
+      "echoCasts": 0,
+      "fizzles": 1
+    }
+  ]
+}

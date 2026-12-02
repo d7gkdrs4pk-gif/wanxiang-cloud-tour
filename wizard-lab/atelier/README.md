@@ -1,3 +1,31 @@
+# W.05.7｜镜像改为分身复咒
+
+新版试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firemirror
+
+火风复咒：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=firewindmirror
+
+双分身：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w057&spell=doublemirror
+
+W.05.6固定对照：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w056.html?v=w056&spell=firewind
+
+[原速实玩、整屏与测试记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w057/)
+
+镜像现在召出青蓝／粉紫小法师，在本体施放后0.35／0.65秒从实际杖尖复放当前元素法术；重复接镜像可到两位，单独使用则复放聚焦魔力弹。镜像放在任意槽位，首个非镜像元素决定实际主体；其余元素效果保持。不递归复制，取消原先镜像的同时增弹。
+
+分身复用原角色与书，身体／施法手臂合为两部分几何，每位14215三角形，最多4次分身绘制，不加载新纹理或增加阴影通道。聚力、指杖、放出、淡出各阶段对应真实延迟；消散只有三点短棱镜碎光，普通魔弹已收为紧凑能量球。左右阵位按当前固定镜头布置，障碍／边界使用合法替代位置。主角保持上一轮0.8尺寸、地图、相机和触控不改，原电弧／风／火三个批次函数逐字保持。
+
+最终运行源 `b7b3d2b`。两个实际触控20秒窗：火＋镜像／火风＋镜像，分身实际施放 20／20 次、实际命中 32／48 次；分身伤害 47.782／61.424，结束HP 80／80。21项实际加载响应字节／SHA一致，测试前后源码相同，无脚本／console／请求／上下文错误；最多2分身、4次分身绘制，原风火批次无预算溢出丢弃。真实触控覆盖组合冻结、换配清理、暂停恢复与重开。
+
+云端Linux／Chromium156／SwiftShader软件WebGL2，390×844 CSS／DPR.75／内部292×633／MSAA4；实测 27.70／25.00 次绘制提交每秒，P95 83.3／83.4ms。这是软件环境提交率，非GPU呈现、影片编码或iPhone帧率；本轮无iPhone／微信真机成绩。
+
+两段15.00／14.96秒、原速连续静音实录，390×844／H264／25fps编码，无变速、插帧、拼接或后补分身与特效；游戏音效保留。选帧取自原片，双分身单独整屏来自最终短测。数据20秒窗口与交付约15秒影片分列。
+
+独立CPU检查覆盖实际延迟伤害、无递归、配置／结束清理、区域预算与左右阵位；7组不含镜像配置逐tick旧字段对照保持，155仅编译检查。最终只改阵位的源码证明与1200个位置／朝向样本单列；Mock纹理／缓冲检查不作为GPU或真机成绩。首个原生预检因工具沿用旧音频基线在开浏览器前停止，更新测试范围后重测；第一轮手机ART后将随朝向变化的分身位置改成左右阵位。原报告状态与阶段保留，不把工具断言问题当作游戏故障或改写为通过。
+
+以下W.05.6及历史保留；旧同路径参数随当前入口更新，固定对照使用独立HTML。
+
+---
+
 # W.05.6｜主角缩小20%
 
 试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w056&spell=firewind
