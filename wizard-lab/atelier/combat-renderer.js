@@ -245,19 +245,39 @@ function createIvoryWindBatch(group,cameraNormal,right,front){
   const underEdge=new THREE.Color('#668d86'),ivoryCore=new THREE.Color('#fffbe9');
   material.onBeforeCompile=shader=>{
     shader.uniforms.windUnderEdge={value:underEdge};shader.uniforms.windIvoryCore={value:ivoryCore};
+    const f=frames[1];shader.uniforms.windBandRect={value:new THREE.Vector4(f.u0,f.v0,f.u1,f.v1)};
     shader.vertexShader='attribute float windAlpha; varying float vWindAlpha;\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWindAlpha=windAlpha;');
-    shader.fragmentShader='uniform vec3 windUnderEdge; uniform vec3 windIvoryCore; varying float vWindAlpha;\n'+shader.fragmentShader;
+    shader.fragmentShader='uniform vec3 windUnderEdge; uniform vec3 windIvoryCore; uniform vec4 windBandRect; varying float vWindAlpha;\n'+shader.fragmentShader;
     // Generation haze is removed once in the source alpha BEFORE mipmaps.
     // A linear coverage gain after filtering keeps thin distant wind strokes.
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      float windPaintLuma=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
-      float windPaintCore=smoothstep(.28,.76,windPaintLuma);
-      diffuseColor.rgb=mix(windUnderEdge,windIvoryCore,windPaintCore);
-      diffuseColor.a=clamp(diffuseColor.a*2.8,0.,1.)*vWindAlpha;
+      float windCoverage=clamp(diffuseColor.a*2.8,0.,1.);
+      // Filtered RGB is darkened by tiny transparent texels. Coverage, rather
+      // than that dark RGB, selects ivory on the narrow rear column/slivers.
+      float windPaintCore=smoothstep(.025,.25,windCoverage);
+      vec3 windPaint=mix(windUnderEdge,windIvoryCore,windPaintCore);
+      float windBandCore=0.;vec3 windBandPaint=windIvoryCore;
+      #ifdef USE_MAP
+        vec2 windBandUV=(vMapUv-windBandRect.xy)/(windBandRect.zw-windBandRect.xy);
+        float windIsBand=step(.5,vMapUv.x)*step(.5,vMapUv.y);
+        float windCentre=.5+.038*sin(windBandUV.x*13.2);
+        float windHalfWidth=.32+.018*sin(windBandUV.x*39.+.7);
+        float windBroadBody=1.-smoothstep(windHalfWidth-.035,windHalfWidth+.025,abs(windBandUV.y-windCentre));
+        float windPointedEnds=smoothstep(0.,.13,windBandUV.x)*(1.-smoothstep(.87,1.,windBandUV.x));
+        windBandCore=windIsBand*windBroadBody*windPointedEnds*.76;
+        float windThinUnderEdge=1.-smoothstep(.16,.24,windBandUV.y);
+        windBandPaint=mix(windIvoryCore,windUnderEdge,windThinUnderEdge*.86);
+      #endif
+      // This only fills the cross-section of existing 3D partial strips.
+      // There are still no triangles in the ring aperture, hence no disk.
+      float windFinalCoverage=max(windCoverage,windBandCore);
+      float windCoreColourWeight=windBandCore/max(windFinalCoverage,.001);
+      diffuseColor.rgb=mix(windPaint,windBandPaint,windCoreColourWeight);
+      diffuseColor.a=windFinalCoverage*vWindAlpha;
     `);
   };
-  material.customProgramCacheKey=()=> 'w054-premip-alpha-wind-v3';
+  material.customProgramCacheKey=()=> 'w054-broad-ivory-strip-core-v4';
   const mesh=new THREE.Mesh(geometry,material);mesh.name='W054-ivory-wind-world-batch';mesh.visible=false;mesh.frustumCulled=false;mesh.renderOrder=8;geometry.setDrawRange(0,0);group.add(mesh);
   const size=1254,frameData=[['ring',78,106,544,550],['band',658,216,1177,420],['column',236,690,410,1201],['wisp',724,783,1055,1067]];
   const frames=frameData.map(([name,x0,y0,x1,y1])=>({name,u0:(x0-1.5)/size,u1:(x1+1.5)/size,v0:1-(y1+1.5)/size,v1:1-(y0-1.5)/size,aspect:(x1-x0+3)/(y1-y0+3),bbox:[x0,y0,x1,y1]}));
@@ -344,7 +364,7 @@ function createIvoryWindBatch(group,cameraNormal,right,front){
     if(n)for(const name of['position','uv','windAlpha']){const a=geometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
     peakVertices=Math.max(peakVertices,n);totalDrops+=frameDrops;
   }
-  function snapshot(){return{version:'W.05.4',vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,ringStrips,helicalBands,columns,wisps,groundSweeps,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),alphaBake:{complete:alphaBakeComplete,thresholds:[.11,.4],sampleInputToOutput:{...alphaBakeSamples},sourceTextureDisposed,retainedGPUAtlases:assetLoaded?1:0,sourcePNG:'unchanged original RGBA; only runtime canvas alpha is derived',pixelCount:atlasWidth*atlasHeight,finalImage:'one retained CanvasTexture source',estimatedTransientRGBABytes:rgbaBytes*3},opacityGain:2.8,paintPalette:{underEdge:'#668d86',ivoryCore:'#fffbe9',mapping:'same texture sample luminance separates painted cool under-edge from ivory core'},lowRingHeightScale:1.3,columnWidth:'natural cropped artwork aspect; original height unchanged',geometry:'actual world-space partial cylindrical ring strips/helical strips with rear S-column and sparse wisps; not a filled cone/disk',depthTest:true,depthWrite:false};}
+  function snapshot(){return{version:'W.05.4',vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,ringStrips,helicalBands,columns,wisps,groundSweeps,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),alphaBake:{complete:alphaBakeComplete,thresholds:[.11,.4],sampleInputToOutput:{...alphaBakeSamples},sourceTextureDisposed,retainedGPUAtlases:assetLoaded?1:0,sourcePNG:'unchanged original RGBA; only runtime canvas alpha is derived',pixelCount:atlasWidth*atlasHeight,finalImage:'one retained CanvasTexture source',estimatedTransientRGBABytes:rgbaBytes*3},opacityGain:2.8,paintPalette:{underEdge:'#668d86',ivoryCore:'#fffbe9',mapping:'ivory body from filtered coverage; cool colour only at thin lower band edge'},analyticBandCore:{tile:'band/top-right only',fractionalVWidth:.64,maximumAlpha:.76,pointedEnds:true,raggedSinWaves:2,scope:'only inside existing partial 3D ring/helix sheets; no aperture triangles or filled disk'},lowRingHeightScale:1.3,columnWidth:'natural cropped artwork aspect; original height unchanged',geometry:'actual world-space partial cylindrical ring strips/helical strips with rear S-column and sparse wisps; not a filled cone/disk',depthTest:true,depthWrite:false};}
   function reset(){clear();peakVertices=totalDrops=0;}
   return{ready,queue,clear,flush,snapshot,reset,dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();atlas?.dispose();if(atlas?.image){atlas.image.width=0;atlas.image.height=0;atlas.image=null;}assetLoaded=false;mesh.removeFromParent();}};
 }
