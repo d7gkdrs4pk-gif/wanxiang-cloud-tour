@@ -1,3 +1,17 @@
+# 凤鸣山门｜项目状态 V1.77
+
+**怪诞小法师 W.08.1 · 琉璃回廊重制**（2026-12-02）。[第二关完整试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081&practice=2) · [直接挑战镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081&practice=queen) · [继续正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081) · [同机位对照与触控录像](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w081/)
+
+战斗与关卡运行源 `ff4d662`，`5e89f97` 补齐了正常镜头边缘可见的蓄水池、岸线与近处路面。旧回廊保留了温室、花坛和十字路，普通怪与守卫使用了温室的身体。对照图中同一出生点能看见这几处重复。新回廊换成有扇形彩窗的水闸，两道水渠从桥下通过，侧廊有分水闸、支渠和水轮。碎镜飞蛾、铜螯爬虫、唤潮铜铃、棱角晶羊和镜翅蛾后均有独立的战斗网格。正式章节沿用已有解锁记录。[美术资源](../../wizard-lab/atelier/SOURCES.md)
+
+第一关花园守卫于 4:15 起出场，生命 100；第二关蛾后于 6:30 起出场，生命 115。新版从第 11 秒开始教玩家横移避开折光。第一波飞蛾的移速比同类基础值高 4%；75 秒起，飞蛾提高到 18%，爬虫多 1 点生命与接触伤害。蛾后会退开保持射程；生命降到三分之二后使用交叉光轨。独立首领练习从 00:00 开始，使用雷电三阶、冰剑二阶，战斗对象是满血蛾后和她召出的残影。
+
+同五个种子、相同避敌和选升级策略，各关采用正常起手。只处理小怪而忽略光轨时，新二关累计受伤中位数为 101；看预警躲线后为 21，旧二关为 24，第一关为 4。单独练习同一配装的固定步长模拟中，站桩 38.22 秒阵亡，主动躲线 40.42 秒满血取胜。这些是战斗模拟数据。[难度、触控与运行记录](../../wizard-lab/evidence/w081/checks.json)
+
+公网完整第二关实测中，第一次 6:08 倒下，重开后 7:01.60 击败蛾后，余 47 生命、击杀 329、首领实扣 115。此项使用原生触控并推进浏览器测试时钟；录像另用原速触控。Linux WebKit 26.5 从两类旧存档分别进入后续正式关卡，两种二关练习均未改写进度。41 项自动测试通过。终稿首领录像为云端 390×844 Chromium、游戏原声与连续原速 14 秒，软件渲染实测每秒提交 20.48 帧。未测实体 iPhone 或微信真机。
+
+装备规划增加可选杖头、走位类奇物和单次消耗品。接下来的两个候选是分岔杖头与发条诱饵。[装备与道具候选](../../wizard-lab/DEVELOPMENT_PLAN.md#装备与道具候选)
+
 # 凤鸣山门｜项目状态 V1.76
 
 **怪诞小法师 W.08 · 倒影钟楼**（2026-12-02）。[直接试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w08&practice=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w08) · [原速触控录像与通关记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w08/)。

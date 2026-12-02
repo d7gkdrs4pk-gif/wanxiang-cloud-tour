@@ -1,6 +1,6 @@
 # W.08.1 琉璃回廊
 
-玻璃水闸、航标、旋转水轮、覆釉水渠、检修桥和釉砖由本项目用 Three.js 网格和 Canvas 绘制。普通飞蛾与爬虫、两位精英、镜翅蛾后及其残影均为原创实时网格。飞蛾翅膀、晶羊腿和铜铃随实战动作更新。折光轨迹从战斗采用的同一条地面线段绘出；锁定与击发的声音使用 Web Audio 合成。[场景](corridor-scenery.js) · [生物造型](corridor-creatures.js) · [折光显示](corridor-rays.js) · [音效](audio.js)
+玻璃水闸、航标、旋转水轮、覆釉水渠、检修桥、场外蓄水池和釉砖由本项目用 Three.js 网格和 Canvas 绘制。普通飞蛾与爬虫、两位精英、镜翅蛾后及其残影均为原创实时网格。飞蛾翅膀、晶羊腿和铜铃随实战动作更新。折光轨迹从战斗采用的同一条地面线段绘出；锁定与击发的声音使用 Web Audio 合成。[场景](corridor-scenery.js) · [生物造型](corridor-creatures.js) · [折光显示](corridor-rays.js) · [音效](audio.js)
 
 # W.08 倒影钟楼
 

@@ -1,0 +1,1201 @@
+{
+  "game": "怪诞小法师 · 琉璃回廊",
+  "version": "W.08.1",
+  "deployedRuntime": "5e89f97",
+  "encounterCode": "ff4d662",
+  "previous": "c72b308",
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "automatedTests": {
+    "run": 41,
+    "passed": 41
+  },
+  "sameView": {
+    "first": {
+      "entryVersion": "怪诞小法师 · 万色魔法园 W.08",
+      "chapter": "万色温室",
+      "time": 1.9873999999970178,
+      "player": {
+        "x": 0,
+        "y": 2.3
+      },
+      "draw": {
+        "calls": 42,
+        "triangles": 41731,
+        "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "touchEvents": 5,
+      "consoleErrors": [],
+      "still": "garden.png"
+    },
+    "oldSecond": {
+      "entryVersion": "怪诞小法师 · 万色魔法园 W.08",
+      "chapter": "琉璃回廊",
+      "time": 2.133299999999998,
+      "player": {
+        "x": 0,
+        "y": 2.3
+      },
+      "draw": {
+        "calls": 40,
+        "triangles": 55089,
+        "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "touchEvents": 5,
+      "consoleErrors": [],
+      "still": "old-corridor.png"
+    },
+    "newSecond": {
+      "entryVersion": "怪诞小法师 · 万色魔法园 W.08.1",
+      "chapter": "琉璃回廊",
+      "time": 2.3665999999999974,
+      "player": {
+        "x": 0,
+        "y": 2.3
+      },
+      "draw": {
+        "calls": 29,
+        "triangles": 25899,
+        "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "touchEvents": 5,
+      "consoleErrors": [],
+      "still": "corridor.png"
+    }
+  },
+  "publicQueenNativePlay": {
+    "scope": "Actual native touchscreen, mobile Chromium 390x844. Real-time browser clock, normal XP, training, player damage and legal movement. No game-state writes or time skips.",
+    "checkedAgainst": "5e89f97",
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081&practice=queen",
+    "version": "怪诞小法师 · 万色魔法园 W.08.1",
+    "browser": "156.0.8078.79",
+    "nativeTouches": 107,
+    "fps": {
+      "softwareSubmissionsPerSecond": 20.48,
+      "measuredSeconds": 13.966,
+      "p95FrameMs": 83.4,
+      "phases": {
+        "play": 287
+      }
+    },
+    "unchangedStorage": true,
+    "errors": [],
+    "contextLoss": [],
+    "failed": [],
+    "mismatches": [],
+    "resourcesMatched": 44,
+    "softwareRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "outcomes": [
+      {
+        "phase": "won",
+        "time": 41.198433333332375,
+        "kills": 5,
+        "hp": 80,
+        "damage": 115
+      }
+    ],
+    "sightings": {
+      "first-warning": {
+        "time": 1.3998999999999986,
+        "phase": "play",
+        "hp": 80
+      },
+      "opening": {
+        "time": 1.9664999999999973,
+        "phase": "play",
+        "hp": 80
+      },
+      "boss-fight": {
+        "time": 2.6665999999999954,
+        "phase": "play",
+        "hp": 80
+      },
+      "first-flash": {
+        "time": 8.049599999999987,
+        "phase": "play",
+        "hp": 80
+      },
+      "boss-reflections": {
+        "time": 13.132800000000227,
+        "phase": "play",
+        "hp": 80
+      },
+      "queen-cross-warning": {
+        "time": 17.365900000000305,
+        "phase": "play",
+        "hp": 80
+      },
+      "queen-cross-flash": {
+        "time": 23.56570000000002,
+        "phase": "play",
+        "hp": 80
+      },
+      "crowd": {
+        "time": 35.215199999999406,
+        "phase": "play",
+        "hp": 80
+      },
+      "result-1": {
+        "time": 41.198433333332375,
+        "phase": "won",
+        "hp": 80
+      }
+    }
+  },
+  "originalSpeedFilm": {
+    "originalSpeed": true,
+    "singleContinuousInterval": true,
+    "fps": 25.0,
+    "durationSeconds": 14,
+    "gameAudio": true,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 390,
+        "height": 844,
+        "avg_frame_rate": "25/1",
+        "duration": "14.000000",
+        "nb_frames": "350"
+      },
+      {
+        "codec_name": "aac",
+        "avg_frame_rate": "0/0",
+        "duration": "14.000000",
+        "nb_frames": "601"
+      }
+    ]
+  },
+  "publicFullChapterNativeTouchAcceleratedClock": {
+    "scope": "Native mobile Chromium touchscreen with guide-frame timer advances no greater than 200 ms, regular game simulation, actual XP, damage, player death and win rules. No rewards or game data set. This complete public campaign validation is separate from original-speed recordings.",
+    "checkedAgainst": "ff4d662",
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081&practice=2",
+    "version": "怪诞小法师 · 万色魔法园 W.08.1",
+    "browser": "156.0.8078.79",
+    "nativeTouches": 879,
+    "unchangedStorage": true,
+    "errors": [],
+    "contextLoss": [],
+    "failed": [],
+    "mismatches": [],
+    "resourcesMatched": 43,
+    "softwareRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "outcomes": [
+      {
+        "phase": "lost",
+        "time": 368.15133333332955,
+        "kills": 344,
+        "hp": 0,
+        "damage": 0
+      },
+      {
+        "phase": "won",
+        "time": 421.59833333328714,
+        "kills": 329,
+        "hp": 47,
+        "damage": 115
+      }
+    ],
+    "sightings": {
+      "opening": {
+        "time": 1.823999999999999,
+        "phase": "play",
+        "hp": 80
+      },
+      "first-warning": {
+        "time": 11.888000000000087,
+        "phase": "play",
+        "hp": 80
+      },
+      "crowd": {
+        "time": 35.38899999999905,
+        "phase": "play",
+        "hp": 80
+      },
+      "summoner": {
+        "time": 73.71999999999709,
+        "phase": "play",
+        "hp": 72
+      },
+      "charger": {
+        "time": 194.2873333333762,
+        "phase": "play",
+        "hp": 99
+      },
+      "charge-active": {
+        "time": 197.278333333378,
+        "phase": "play",
+        "hp": 99
+      },
+      "result-1": {
+        "time": 368.15133333332955,
+        "phase": "lost",
+        "hp": 0
+      },
+      "first-flash": {
+        "time": 12.70100000000018,
+        "phase": "play",
+        "hp": 80
+      },
+      "boss-fight": {
+        "time": 392.2846666666415,
+        "phase": "play",
+        "hp": 51
+      },
+      "boss-reflections": {
+        "time": 400.7026666666357,
+        "phase": "play",
+        "hp": 51
+      },
+      "queen-cross-warning": {
+        "time": 402.5296666666355,
+        "phase": "play",
+        "hp": 51
+      },
+      "result-2": {
+        "time": 421.59833333328714,
+        "phase": "won",
+        "hp": 47
+      }
+    }
+  },
+  "linuxWebKitOriginalEncounter": {
+    "passed": true,
+    "browser": "Linux mobile WebKit 26.5",
+    "device": [
+      "390×844",
+      "320×640"
+    ],
+    "physicalIPhone": false,
+    "wechat": false,
+    "input": "Native touches, including genuine WebKit protocol touchstart, touchmove and touchend on the on-screen joystick. No synthetic DOM events; game state read only.",
+    "verifiedCommit": "ff4d662",
+    "checks": {
+      "freshLocks": [
+        2,
+        3
+      ],
+      "firstHitGarden": {
+        "target": 2,
+        "damage": 1.8,
+        "hp": 3.2,
+        "source": "sword",
+        "when": 1.0203333333333346
+      },
+      "gardenHasNoCorridorModels": true,
+      "corridor": {
+        "visual": "glass-locks",
+        "models": {
+          "visible": true,
+          "counts": {
+            "crab": 2,
+            "moth": 2
+          },
+          "drawCalls": 2,
+          "triangles": 3472,
+          "dropped": 0
+        },
+        "hit": {
+          "target": 6,
+          "damage": 2.3,
+          "hp": 1.7,
+          "source": "lightning",
+          "when": 0.7833333333333341
+        },
+        "joystick": {
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.6363816735580493,
+            3.3718007133609342
+          ],
+          "travel": 1.2464904346209607,
+          "input": {
+            "x": 0.308324454243241,
+            "y": 0.5192832913570374,
+            "active": true
+          }
+        },
+        "unchangedStorageAfterRetirement": true
+      },
+      "queen": {
+        "startHp": 115,
+        "afterRealHit": 111.136,
+        "name": "镜翅蛾后",
+        "models": {
+          "visible": true,
+          "counts": {
+            "warden": 1
+          },
+          "drawCalls": 1,
+          "triangles": 1002,
+          "dropped": 0
+        },
+        "joystick": {
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.5549840176378334,
+            3.234709924442676
+          ],
+          "travel": 1.0870556115880476,
+          "input": {
+            "x": 0.308324454243241,
+            "y": 0.5192832913570374,
+            "active": true
+          }
+        },
+        "unchangedStorageAfterRetirement": true
+      },
+      "formerStageOneVictory": {
+        "previousVictoryCount": 1,
+        "oldReceiptDigest": "0f9fe12b4fa4446f6f82c9e8789ee448f7d335f2981f2adceda8b9be82f71bf3",
+        "openedChapter": 2,
+        "firstHit": {
+          "target": 6,
+          "damage": 2.3,
+          "hp": 1.7,
+          "source": "lightning",
+          "when": 0.7833333333333341
+        },
+        "persisted": {
+          "unlockedChapter": 2,
+          "lightningUnlocked": true,
+          "mirrorUnlocked": false,
+          "towerSealUnlocked": false,
+          "completedChapters": [
+            1
+          ],
+          "completedExperiments": [],
+          "persistent": true
+        },
+        "opening": [
+          "lightning"
+        ],
+        "touches": {
+          "touchstart": 2,
+          "touchmove": 0,
+          "touchend": 2,
+          "untrusted": 0
+        }
+      },
+      "formerTwoVictories": {
+        "entry": {
+          "unlockedChapter": 3,
+          "lightningUnlocked": true,
+          "mirrorUnlocked": true,
+          "towerSealUnlocked": false,
+          "completedChapters": [
+            1,
+            2
+          ],
+          "completedExperiments": [
+            "triple-arc"
+          ],
+          "persistent": true
+        },
+        "officialThirdSpellChain": [
+          "ice",
+          "mirror"
+        ],
+        "realMirrorHit": true,
+        "towerRender": {
+          "chapter": 3,
+          "visible": true,
+          "eliteRoles": [],
+          "ringCount": 0,
+          "shieldVisible": false,
+          "clockhouseTriangles": 10288
+        },
+        "smallViewportStartButton": {
+          "x": 35,
+          "y": 503.8125,
+          "width": 250,
+          "height": 48
+        },
+        "switchedViaButtons": [
+          1,
+          2,
+          3,
+          2
+        ]
+      }
+    },
+    "matchedResourceCounts": {
+      "garden": 43,
+      "corridor": 43,
+      "queen": 44,
+      "formal": 43,
+      "tower": 43,
+      "fromOnlyActOne": 43
+    },
+    "hashMismatches": [],
+    "contextLoss": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "trustedTouchCounts": {
+      "garden": {
+        "touchstart": 4,
+        "touchmove": 2,
+        "touchend": 4,
+        "untrusted": 0
+      },
+      "corridor": {
+        "touchstart": 5,
+        "touchmove": 2,
+        "touchend": 5,
+        "untrusted": 0
+      },
+      "queen": {
+        "touchstart": 4,
+        "touchmove": 2,
+        "touchend": 4,
+        "untrusted": 0
+      },
+      "formal": {
+        "touchstart": 5,
+        "touchmove": 0,
+        "touchend": 5,
+        "untrusted": 0
+      },
+      "tower": {
+        "touchstart": 2,
+        "touchmove": 0,
+        "touchend": 2,
+        "untrusted": 0
+      },
+      "fromOnlyActOne": {
+        "touchstart": 2,
+        "touchmove": 0,
+        "touchend": 2,
+        "untrusted": 0
+      }
+    }
+  },
+  "linuxWebKit": {
+    "version": "W.08.1",
+    "scope": "Final shore and stone shader revision on the live chapter-2 and queen practice routes at 390x844. Linux WebKit mobile normal timeline. Genuine taps and WebKit touchstart/move/end on the on-screen joystick. Snapshots and receipts read only.",
+    "resolution": [
+      390,
+      844
+    ],
+    "previousBuildSmallViewportOnly": [
+      320,
+      640
+    ],
+    "physicalIPhone": false,
+    "wechat": false,
+    "base": "https://wanxiang-cloud-tour.pages.dev",
+    "reference": "5e89f97",
+    "flows": {
+      "corridor": {
+        "opening": [
+          "lightning"
+        ],
+        "actualDamage": {
+          "target": 6,
+          "damage": 2.3,
+          "hp": 1.7,
+          "source": "lightning",
+          "when": 0.7673333333333342
+        },
+        "drag": {
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.4943057650427635,
+            3.13251497270361
+          ],
+          "travel": 0.9682041980544212,
+          "input": {
+            "x": 0.308324454243241,
+            "y": 0.5192832913570374,
+            "active": true
+          }
+        },
+        "scenery": "glass-locks",
+        "models": {
+          "visible": true,
+          "counts": {
+            "crab": 1,
+            "moth": 3
+          },
+          "drawCalls": 2,
+          "triangles": 2648,
+          "dropped": 0
+        },
+        "oldReceiptDigest": "1f39c94aa396135f19b9bd251e289decfd31fd72385c7d12162c9485e9d3ef4f",
+        "practiceStorageUnchanged": true,
+        "touches": {
+          "touchstart": 4,
+          "touchmove": 2,
+          "touchend": 4,
+          "untrusted": 0
+        }
+      },
+      "queen": {
+        "opening": [
+          "lightning",
+          "ice"
+        ],
+        "actualDamage": {
+          "name": "镜翅蛾后",
+          "hpStart": 115,
+          "hpRemaining": 111.136,
+          "lost": 3.8640000000000043
+        },
+        "drag": {
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.5416644012145254,
+            3.2122768862560513
+          ],
+          "travel": 1.0609662769099342,
+          "input": {
+            "x": 0.308324454243241,
+            "y": 0.5192832913570374,
+            "active": true
+          }
+        },
+        "scenery": "glass-locks",
+        "models": {
+          "visible": true,
+          "counts": {
+            "warden": 1
+          },
+          "drawCalls": 1,
+          "triangles": 1002,
+          "dropped": 0
+        },
+        "oldReceiptDigest": "1f39c94aa396135f19b9bd251e289decfd31fd72385c7d12162c9485e9d3ef4f",
+        "practiceStorageUnchanged": true,
+        "touches": {
+          "touchstart": 4,
+          "touchmove": 2,
+          "touchend": 4,
+          "untrusted": 0
+        }
+      }
+    },
+    "failed": [],
+    "errors": [],
+    "consoleErrors": [],
+    "contextLoss": [],
+    "passed": true,
+    "browser": "26.5",
+    "mismatches": [],
+    "matchedResourceCounts": {
+      "corridor": 43,
+      "queen": 44
+    },
+    "scenerySha256": {
+      "corridor": "c0ab89bf2232e419a34115f1872c1dcd8c5f74571bb6597a84325005d52a2c42",
+      "queen": "c0ab89bf2232e419a34115f1872c1dcd8c5f74571bb6597a84325005d52a2c42"
+    }
+  },
+  "difficultyFixedStep": {
+    "scope": "Fixed-step deterministic simulation of the normal encounter classes using real collisions, spell damage, XP and upgrade options. All chapters use the same distance and obstacle-based steering, no health/progress changes. Standard play trains and retains the starting single spell. The separate common build switches to a single ice blade when legitimately learned, and trains it on both chapters. Not phone timing or a player study.",
+    "seeds": [
+      29911,
+      37071,
+      32017,
+      19951,
+      73321
+    ],
+    "sourceBaseline": "c72b308",
+    "meta": {
+      "read": "Repositions to avoid approaching enemies and a sheep charge, stays still when safe. Moves sideways off visible warned beams.",
+      "ignore": "Identical movement and choice rules, ignores warned beams.",
+      "stand": "Makes the same upgrade choices but never moves."
+    },
+    "firstChapterRegression": "same candidate and W.08 replayed seed 29911 with all metrics exactly equal",
+    "groups": [
+      {
+        "version": "W.08",
+        "chapter": 1,
+        "policy": "read",
+        "build": "native",
+        "seeds": 5,
+        "wins": 4,
+        "medianRunTime": 279.07,
+        "medianWinTime": 279.61,
+        "medianKills": 211,
+        "medianIncomingDamage": 4,
+        "medianRayDamage": 0,
+        "medianDamageAt120": 0,
+        "medianMeanEnemyCount": 9.22
+      },
+      {
+        "version": "W.08",
+        "chapter": 1,
+        "policy": "ignore",
+        "build": "native",
+        "seeds": 5,
+        "wins": 4,
+        "medianRunTime": 279.07,
+        "medianWinTime": 279.61,
+        "medianKills": 211,
+        "medianIncomingDamage": 4,
+        "medianRayDamage": 0,
+        "medianDamageAt120": 0,
+        "medianMeanEnemyCount": 9.22
+      },
+      {
+        "version": "W.08",
+        "chapter": 1,
+        "policy": "stand",
+        "build": "native",
+        "seeds": 3,
+        "wins": 0,
+        "medianRunTime": 187.95,
+        "medianWinTime": null,
+        "medianKills": 150,
+        "medianIncomingDamage": 94,
+        "medianRayDamage": 0,
+        "medianDamageAt120": 2,
+        "medianMeanEnemyCount": 3.5
+      },
+      {
+        "version": "W.08",
+        "chapter": 1,
+        "policy": "read",
+        "build": "earned-ice",
+        "seeds": 3,
+        "wins": 3,
+        "medianRunTime": 279.07,
+        "medianWinTime": 279.07,
+        "medianKills": 212,
+        "medianIncomingDamage": 0,
+        "medianRayDamage": 0,
+        "medianDamageAt120": 0,
+        "medianMeanEnemyCount": 9.22
+      },
+      {
+        "version": "W.08",
+        "chapter": 2,
+        "policy": "read",
+        "build": "native",
+        "seeds": 5,
+        "wins": 4,
+        "medianRunTime": 416.92,
+        "medianWinTime": 417.23,
+        "medianKills": 499,
+        "medianIncomingDamage": 24,
+        "medianRayDamage": 0,
+        "medianDamageAt120": 0,
+        "medianMeanEnemyCount": 11.47
+      },
+      {
+        "version": "W.08",
+        "chapter": 2,
+        "policy": "ignore",
+        "build": "native",
+        "seeds": 5,
+        "wins": 4,
+        "medianRunTime": 416.92,
+        "medianWinTime": 417.23,
+        "medianKills": 499,
+        "medianIncomingDamage": 24,
+        "medianRayDamage": 0,
+        "medianDamageAt120": 0,
+        "medianMeanEnemyCount": 11.47
+      },
+      {
+        "version": "W.08",
+        "chapter": 2,
+        "policy": "stand",
+        "build": "native",
+        "seeds": 3,
+        "wins": 0,
+        "medianRunTime": 76.67,
+        "medianWinTime": null,
+        "medianKills": 76,
+        "medianIncomingDamage": 94,
+        "medianRayDamage": 0,
+        "medianDamageAt120": null,
+        "medianMeanEnemyCount": 5.97
+      },
+      {
+        "version": "W.08",
+        "chapter": 2,
+        "policy": "read",
+        "build": "earned-ice",
+        "seeds": 3,
+        "wins": 1,
+        "medianRunTime": 356.32,
+        "medianWinTime": 413.43,
+        "medianKills": 300,
+        "medianIncomingDamage": 100,
+        "medianRayDamage": 0,
+        "medianDamageAt120": 0,
+        "medianMeanEnemyCount": 14.63
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "policy": "read",
+        "build": "native",
+        "seeds": 5,
+        "wins": 5,
+        "medianRunTime": 418.48,
+        "medianWinTime": 418.48,
+        "medianKills": 495,
+        "medianIncomingDamage": 21,
+        "medianRayDamage": 0,
+        "medianDamageAt120": 0,
+        "medianMeanEnemyCount": 13.17
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "policy": "ignore",
+        "build": "native",
+        "seeds": 5,
+        "wins": 4,
+        "medianRunTime": 417.53,
+        "medianWinTime": 417.93,
+        "medianKills": 472,
+        "medianIncomingDamage": 101,
+        "medianRayDamage": 65,
+        "medianDamageAt120": 12,
+        "medianMeanEnemyCount": 12.89
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "policy": "stand",
+        "build": "native",
+        "seeds": 3,
+        "wins": 0,
+        "medianRunTime": 52.42,
+        "medianWinTime": null,
+        "medianKills": 48,
+        "medianIncomingDamage": 80,
+        "medianRayDamage": 12,
+        "medianDamageAt120": null,
+        "medianMeanEnemyCount": 5.84
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "policy": "read",
+        "build": "earned-ice",
+        "seeds": 3,
+        "wins": 1,
+        "medianRunTime": 287.57,
+        "medianWinTime": 420.7,
+        "medianKills": 257,
+        "medianIncomingDamage": 88,
+        "medianRayDamage": 0,
+        "medianDamageAt120": 0,
+        "medianMeanEnemyCount": 13.39
+      }
+    ],
+    "totalSimulations": 48,
+    "pairedNativeRuns": [
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "seed": 29911,
+        "policy": "read",
+        "damageBySource": {
+          "contact": 27
+        },
+        "casts": {
+          "gate": 16,
+          "queen": 6,
+          "twin": 4
+        },
+        "result": {
+          "phase": "won",
+          "seconds": 418.48,
+          "hp": 83,
+          "kills": 490,
+          "totalDamage": 27,
+          "playerHits": 6,
+          "bossHpRemoved": 115,
+          "level": 17
+        }
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "seed": 37071,
+        "policy": "read",
+        "damageBySource": {
+          "contact": 36
+        },
+        "casts": {
+          "gate": 16,
+          "queen": 6,
+          "twin": 3
+        },
+        "result": {
+          "phase": "won",
+          "seconds": 420.25,
+          "hp": 88,
+          "kills": 495,
+          "totalDamage": 36,
+          "playerHits": 8,
+          "bossHpRemoved": 115,
+          "level": 17
+        }
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "seed": 32017,
+        "policy": "read",
+        "damageBySource": {
+          "contact": 16
+        },
+        "casts": {
+          "gate": 16,
+          "queen": 6,
+          "twin": 4
+        },
+        "result": {
+          "phase": "won",
+          "seconds": 417.58,
+          "hp": 108,
+          "kills": 497,
+          "totalDamage": 16,
+          "playerHits": 4,
+          "bossHpRemoved": 115,
+          "level": 17
+        }
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "seed": 19951,
+        "policy": "read",
+        "damageBySource": {
+          "contact": 18
+        },
+        "casts": {
+          "gate": 16,
+          "queen": 6,
+          "twin": 4
+        },
+        "result": {
+          "phase": "won",
+          "seconds": 418.13,
+          "hp": 100,
+          "kills": 496,
+          "totalDamage": 18,
+          "playerHits": 4,
+          "bossHpRemoved": 115,
+          "level": 17
+        }
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "seed": 73321,
+        "policy": "read",
+        "damageBySource": {
+          "contact": 21
+        },
+        "casts": {
+          "gate": 16,
+          "queen": 7,
+          "twin": 5
+        },
+        "result": {
+          "phase": "won",
+          "seconds": 422.42,
+          "hp": 107,
+          "kills": 461,
+          "totalDamage": 21,
+          "playerHits": 5,
+          "bossHpRemoved": 115,
+          "level": 16
+        }
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "seed": 29911,
+        "policy": "ignore",
+        "damageBySource": {
+          "corridor-ray": 69,
+          "contact": 32
+        },
+        "casts": {
+          "gate": 16,
+          "queen": 6,
+          "twin": 4
+        },
+        "result": {
+          "phase": "won",
+          "seconds": 417.28,
+          "hp": 21,
+          "kills": 497,
+          "totalDamage": 101,
+          "playerHits": 16,
+          "bossHpRemoved": 115,
+          "level": 17
+        }
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "seed": 37071,
+        "policy": "ignore",
+        "damageBySource": {
+          "corridor-ray": 59,
+          "contact": 13
+        },
+        "casts": {
+          "gate": 17,
+          "queen": 5,
+          "twin": 3
+        },
+        "result": {
+          "phase": "won",
+          "seconds": 417.53,
+          "hp": 64,
+          "kills": 472,
+          "totalDamage": 72,
+          "playerHits": 10,
+          "bossHpRemoved": 115,
+          "level": 17
+        }
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "seed": 32017,
+        "policy": "ignore",
+        "damageBySource": {
+          "contact": 116,
+          "corridor-ray": 14
+        },
+        "casts": {
+          "gate": 12,
+          "queen": 0,
+          "twin": 0
+        },
+        "result": {
+          "phase": "lost",
+          "seconds": 327.02,
+          "hp": 0,
+          "kills": 404,
+          "totalDamage": 130,
+          "playerHits": 28,
+          "bossHpRemoved": 0,
+          "level": 14
+        }
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "seed": 19951,
+        "policy": "ignore",
+        "damageBySource": {
+          "corridor-ray": 65,
+          "contact": 21
+        },
+        "casts": {
+          "gate": 17,
+          "queen": 6,
+          "twin": 4
+        },
+        "result": {
+          "phase": "won",
+          "seconds": 418.33,
+          "hp": 38,
+          "kills": 481,
+          "totalDamage": 86,
+          "playerHits": 12,
+          "bossHpRemoved": 115,
+          "level": 17
+        }
+      },
+      {
+        "version": "W.08.1",
+        "chapter": 2,
+        "seed": 73321,
+        "policy": "ignore",
+        "damageBySource": {
+          "corridor-ray": 84,
+          "contact": 46
+        },
+        "casts": {
+          "gate": 16,
+          "queen": 7,
+          "twin": 5
+        },
+        "result": {
+          "phase": "won",
+          "seconds": 422.47,
+          "hp": 20,
+          "kills": 459,
+          "totalDamage": 130,
+          "playerHits": 20,
+          "bossHpRemoved": 115,
+          "level": 17
+        }
+      }
+    ]
+  },
+  "queenMatchedBuild": [
+    {
+      "seed": 832,
+      "strategy": "idle",
+      "mode": "Node / 60 fixed simulation ticks per second; actual collision and damage",
+      "outcome": "lost",
+      "time": 38.22,
+      "hp": 0,
+      "bossDamage": 108.192,
+      "warnings": [
+        [
+          1.1,
+          false
+        ],
+        [
+          6.22,
+          false
+        ],
+        [
+          11.32,
+          false
+        ],
+        [
+          16.42,
+          true
+        ],
+        [
+          21.53,
+          true
+        ],
+        [
+          26.65,
+          true
+        ],
+        [
+          31.77,
+          true
+        ],
+        [
+          36.88,
+          true
+        ]
+      ],
+      "split": [
+        [
+          13.1,
+          2
+        ],
+        [
+          26.77,
+          2
+        ]
+      ],
+      "hits": [
+        [
+          2.15,
+          "corridor-ray",
+          11
+        ],
+        [
+          7.27,
+          "corridor-ray",
+          11
+        ],
+        [
+          12.37,
+          "corridor-ray",
+          11
+        ],
+        [
+          17.75,
+          "corridor-ray",
+          11
+        ],
+        [
+          22.87,
+          "corridor-ray",
+          11
+        ],
+        [
+          27.98,
+          "corridor-ray",
+          11
+        ],
+        [
+          33.1,
+          "corridor-ray",
+          11
+        ],
+        [
+          38.22,
+          "corridor-ray",
+          3
+        ]
+      ],
+      "rayFires": 12
+    },
+    {
+      "seed": 832,
+      "strategy": "strafe",
+      "mode": "Node / 60 fixed simulation ticks per second; actual collision and damage",
+      "outcome": "won",
+      "time": 40.42,
+      "hp": 80,
+      "bossDamage": 115,
+      "warnings": [
+        [
+          1.1,
+          false
+        ],
+        [
+          6.22,
+          false
+        ],
+        [
+          11.32,
+          false
+        ],
+        [
+          16.42,
+          true
+        ],
+        [
+          21.53,
+          true
+        ],
+        [
+          27.88,
+          true
+        ],
+        [
+          33.62,
+          true
+        ]
+      ],
+      "split": [
+        [
+          13.1,
+          2
+        ],
+        [
+          26.77,
+          2
+        ]
+      ],
+      "hits": [],
+      "rayFires": 11
+    }
+  ]
+}

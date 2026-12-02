@@ -1,3 +1,11 @@
+# W.08.1 · 琉璃回廊
+
+[第二关完整试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081&practice=2) · [直接挑战镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081&practice=queen) · [继续正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081) · [新旧两关画面与实录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w081/)
+
+回廊的两道琉璃水渠汇入彩窗水闸。碎镜飞蛾和铜螯爬虫从两侧进入，唤潮铜铃会呼唤援兵，棱角晶羊会冲锋。地面光线锁定后可以横移避开。6 分 30 秒起迎战镜翅蛾后，她会释放折光、分出可击中的残影，生命降至三分之二后会使用交叉光轨。
+
+独立首领练习可用雷电三阶、冰剑二阶从满血直接挑战蛾后，计时从零开始。正式冒险仍需在回廊中取得经验，首胜开放镜像书页与倒影钟楼。两种独立试玩均不写入正式进度。
+
 # W.08 · 倒影钟楼
 
 [直接试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w08&practice=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w08) · [触控实录与通关记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w08/)
