@@ -3,7 +3,7 @@
 export function describeTrialSpell(run, spell) {
   const carrier = spell.echo?.baseCarrier || spell.carrier;
   const counts = spell.counts;
-  const { trialPower, echoShare } = run.castModifiers(spell);
+  const { trialPower, echoCount, echoShare } = run.castModifiers(spell);
   const rule = run.rules.carriers[carrier];
   let damage = rule.damage;
   let unit, motion;
@@ -42,9 +42,10 @@ export function describeTrialSpell(run, spell) {
     unit + ' ' + Number((damage * trialPower).toFixed(3)) + ' 伤害',
     '施法间隔 ' + Number(run.castInterval(spell.nodes).toFixed(2)) + ' 秒',
   ];
-  if (spell.echo) {
-    description += spell.echo.count === 1 ? '分身稍后复放一次。' : '两位分身依次复放。';
-    numbers.push('分身继承 ' + Math.round(echoShare * 100) + '%');
+  if (echoCount) {
+    description += echoCount === 1 ? '一位分身稍后复放。' : '左右两位分身依次复放。';
+    if (echoCount === 2 && counts.mirror === 1) description += '再接一枚镜像，每位的复放伤害翻倍。';
+    numbers.push('每位分身继承 ' + Math.round(echoShare * 100) + '%');
   }
   return { description, numbers: numbers.join(' · ') };
 }

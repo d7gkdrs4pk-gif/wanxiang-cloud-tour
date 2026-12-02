@@ -3,10 +3,10 @@ import { BATTLE_RULES } from './rules.js?v=w05';
 import { SPELLS, SPELL_ORDER, compileSpellChain } from './spells.js?v=w057a';
 
 const waves = [
-  { at: 0, label: '温室初醒', interval: 1.45, cap: 10, hp: 0, speed: 0 },
-  { at: 75, label: '花影围拢', interval: 1.10, cap: 15, hp: 1, speed: .12 },
-  { at: 155, label: '晶庭骚动', interval: .88, cap: 19, hp: 2, speed: .23 },
-  { at: 225, label: '守卫将至', interval: .77, cap: 23, hp: 3, speed: .33 },
+  { at: 0, label: '温室初醒', interval: 1.45, cap: 10, hp: 0, speed: 0, schools: 3 },
+  { at: 75, label: '花影围拢', interval: 1.10, cap: 15, hp: 1, speed: .12, schools: 3 },
+  { at: 155, label: '晶庭骚动', interval: .88, cap: 19, hp: 2, speed: .23, schools: 4 },
+  { at: 225, label: '守卫将至', interval: .77, cap: 23, hp: 3, speed: .33, schools: 5 },
 ];
 const bossAt = 255;
 const boss = { ...BATTLE_RULES.elite, at: bossAt, hp: 100, speed: 1.08, radius: 1.3 };
@@ -30,13 +30,24 @@ function rewardRandom(seed) {
   };
 }
 
+// Each equipped rune contributes one rank's damage budget. At rank two that
+// budget is shared between two real casters, even with only one mirror rune.
+const mirrorStrength = [0, .40, .52, .64];
+function mirrorCast(rank, runeCount) {
+  const echoCount = runeCount > 0 ? Math.min(rank, 2) : 0;
+  return { echoCount, echoShare: echoCount ? mirrorStrength[rank] * runeCount / echoCount : 0 };
+}
+
 function trainText(spellId, rank) {
+  if (spellId === 'mirror') {
+    const single = Math.round(mirrorCast(rank, 1).echoShare * 100);
+    const double = Math.round(mirrorCast(rank, 2).echoShare * 100);
+    return '装一枚镜像就有两位分身，各继承 ' + single + '% 伤害。装两枚时，每位继承 ' + double + '%。';
+  }
   const special = {
-    mirror: rank === 2 ? '分身继承 52% 伤害，可接两枚镜像召出第二位分身。' : '分身继承 64% 伤害。',
     wind: '旋风转得更久，覆盖更宽。',
     fire: rank === 3 ? '火风每次施放最多可触发两次爆燃。' : '',
   };
-  if (spellId === 'mirror') return special.mirror;
   return '作主体时提高威力，作辅咒时也增强命中。' + (special[spellId] || '') + '本局可接入 ' + rank + ' 枚。';
 }
 
@@ -57,7 +68,7 @@ export class TrialBattle extends WizardBattle {
     this.spell = compileSpellChain(this.spellChain);
     this.route = this.starter;
     this.progress = {
-      level: 1, xp: 0, nextXp: requiredXp(1), totalXp: 0, waveLabel: waves[0].label,
+      level: 1, xp: 0, nextXp: requiredXp(1), totalXp: 0, waveLabel: waves[0].label, championDefeated: false,
       ranks: Object.fromEntries(SPELL_ORDER.map(id => [id, Number(id === this.starter)])),
       choices: [], upgrades: [], usedChains: [], utility: { vitality: 0, stride: 0, tempo: 0 },
     };
@@ -65,7 +76,7 @@ export class TrialBattle extends WizardBattle {
     this.castKeys = new Set();
     this.waveIndex = 0;
     this.championSpawned = false;
-    this.rules = { ...BATTLE_RULES, version: 'W.06.1', elite: boss };
+    this.rules = { ...BATTLE_RULES, version: 'W.06.2', elite: boss };
     this._applyWaveRules();
     this._updateWindRules();
     this._refreshCombo();
@@ -141,7 +152,9 @@ export class TrialBattle extends WizardBattle {
 
   castInterval(nodes, tempoRank = this.progress.utility.tempo) {
     const carrier = nodes.find(id => id !== 'mirror') || 'mirror';
-    return (this.rules.carriers[carrier].interval + .30 * (nodes.length - 1)) * (1 - tempoBonus(tempoRank));
+    const interval = (this.rules.carriers[carrier].interval + .30 * (nodes.length - 1)) * (1 - tempoBonus(tempoRank));
+    // Even at maximum tempo, give the second echo its .65s release tick.
+    return this.progress.ranks.mirror >= 2 && nodes.includes('mirror') ? Math.max(.65 + this.rules.maxStep, interval) : interval;
   }
 
   castModifiers(spell) {
@@ -151,7 +164,7 @@ export class TrialBattle extends WizardBattle {
     for (const id of SPELL_ORDER) {
       if (id !== carrier && id !== 'mirror' && spell.counts[id]) power += .1 * (ranks[id] - 1);
     }
-    return { trialPower: power, echoShare: .4 + .12 * Math.max(0, ranks.mirror - 1),
+    return { trialPower: power, ...mirrorCast(ranks.mirror, spell.counts.mirror),
       fireLimit: ranks.fire === 3 ? 2 : 1 };
   }
 
@@ -164,12 +177,21 @@ export class TrialBattle extends WizardBattle {
       echoShare: payload.echoShare, fireLimit: payload.fireLimit };
   }
 
+  _scheduleMirrorEchoes(payload, runeCount, aimX, aimY) {
+    if (payload.echoCount === 2) {
+      // Free a finished caster's fade tail if a fast new pair needs its slot.
+      this.mirrorEchoes = this.mirrorEchoes.filter(echo => !echo.released);
+    }
+    super._scheduleMirrorEchoes(payload, payload.echoCount, aimX, aimY);
+  }
+
   _damageEnemy(enemy, amount, source, sourceId, origin, specialType, fields = {}) {
     const scale = (fields.trialPower ?? 1) * (fields.mirrorEchoId === undefined ? 1 : fields.echoShare ?? .4);
     // A lethal hit can remove the enemy before the next rendered snapshot.
     if (enemy?.combatRank) fields = { ...fields, combatRank: enemy.combatRank, combatName: enemy.combatName, maxHp: enemy.maxHp };
     const hit = super._damageEnemy(enemy, amount * scale, source, sourceId, origin, specialType, fields);
     if (hit.damage > 0 && hit.killed) {
+      if (enemy.combatRank === 'elite') this.progress.championDefeated = true;
       const xp = enemy.elite ? 10 : enemy.type === 'sprout' ? 2 : 1;
       this.progress.totalXp += xp;
       this.progress.xp += xp;
@@ -205,9 +227,24 @@ export class TrialBattle extends WizardBattle {
     return hurt;
   }
 
+  learningLimit() {
+    const waveLimit = waves[this.waveIndex].schools;
+    return this.progress.championDefeated ? Math.max(4, waveLimit) : waveLimit;
+  }
+
+  learningHint() {
+    const limit = this.learningLimit();
+    if (this.ownedSpells.length < limit) return '';
+    if (limit === 3) return '击败晶冠菇卫或坚持到 2:35，升级可选第四种法术。';
+    if (limit === 4) return '坚持到 3:45，升级可选第五种法术。';
+    return '';
+  }
+
   _offerChoices() {
     const p = this.progress;
-    const newSpells = SPELL_ORDER.filter(id => p.ranks[id] === 0);
+    const newSpells = this.ownedSpells.length < this.learningLimit()
+      ? SPELL_ORDER.filter(id => p.ranks[id] === 0)
+      : [];
     const trainable = this.ownedSpells.filter(id => p.ranks[id] < maxRank);
     const availableUtilities = [...utilities];
     const choices = [];
@@ -275,6 +312,11 @@ export class TrialBattle extends WizardBattle {
       if (choice.key === 'stride') this.player.speed = this.rules.player.speed * (1 + strideBonus(p.utility.stride));
     } else {
       p.ranks[choice.spellId]++;
+      if (choice.spellId === 'mirror' && this._pendingAuto?.spell.counts.mirror) {
+        // A paused windup releases with the new rank. Echoes of an already
+        // released spell keep their captured share and original cast IDs.
+        Object.assign(this._pendingAuto.payload, this.castModifiers(this._pendingAuto.spell));
+      }
       if (choice.kind === 'learn') this.ownedSpells.push(choice.spellId);
       if (choice.spellId === 'wind') this._updateWindRules();
     }

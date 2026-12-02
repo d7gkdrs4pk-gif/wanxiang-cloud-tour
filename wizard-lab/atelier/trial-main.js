@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createWizardAnimator} from '../motion.js?v=w01';
 import {createJoystick} from '../joystick.js?v=w021';
-import {TrialBattle} from './trial-battle.js?v=w061';
+import {TrialBattle} from './trial-battle.js?v=w062';
 import {createTrialFeedback} from './trial-feedback.js?v=w061';
-import {describeTrialSpell} from './trial-readout.js?v=w061';
+import {describeTrialSpell} from './trial-readout.js?v=w062';
 import {createTrialJournal, createTrialId} from './trial-journal.js?v=w06';
 import {BATTLE_RULES,BATTLE_OBSTACLES} from './rules.js?v=w05';
 import {SPELLS,SPELL_LIST,compileSpellChain} from './spells.js?v=w057a';
@@ -21,7 +21,9 @@ const canvas = $('scene');
 const hud = document.querySelector('.hud');
 const controls = document.querySelector('.controls');
 const journal = createTrialJournal();
-const stageVersion = '怪诞小法师 · 花园试炼 W.06.1';
+const stageVersion = '怪诞小法师 · 花园试炼 W.06.2';
+const mirrorRoute = new URLSearchParams(location.search).get('route') === 'mirror';
+const mirrorOpeningSeed = 29911;
 const feedback = createTrialFeedback({hud,toWorld});
 const HERO_VISUAL_SCALE = .8;
 const HERO_FOOT_Y = -.01116 * HERO_VISUAL_SCALE;
@@ -109,9 +111,11 @@ function recordNotes(container,view,previousView=null) {
   container.replaceChildren(...notes);
 }
 const starterNames = {ice:'霜尖杖',fire:'余烬杖'};
+function hasMirrorOpening() { return mirrorRoute && state.runId===0 && starter==='ice'; }
 function renderStarter() {
   const view=journal.view();
   if(!view.starters.includes(starter))starter='ice';
+  setText('entry-copy',hasMirrorOpening()?'第一次升级选镜像并接在冰剑后，第二次升级选镜像二阶。':'习得法术，自由组合，击败花园守卫。');
   const staffButtons=view.starters.map(id=>{
     const button=element('button','starter'),label=element('span');
     button.dataset.starter=id;
@@ -130,6 +134,9 @@ $('starter-list').addEventListener('click',e=>{
 function renderChoices() {
   const p=run.progress;
   setText('upgrade-level','等级 '+p.level+' · 战斗已暂停');
+  const hint=run.learningHint();
+  setText('learning-hint',hint);
+  setHidden('learning-hint',!hint);
   const kinds={learn:'习得法术',train:'精修法术',utility:'生存心得'};
   const options=p.choices.map(choice=>{
     const button=element('button','upgrade-option');
@@ -155,6 +162,9 @@ $('upgrade-list').addEventListener('click',e=>{
   if(run.phase==='upgrade'){renderChoices();return;}
   gateMenus();
   if(choice.kind==='learn')openWorkshop(choice.spellId);
+  else if(choice.kind==='train'&&choice.spellId==='mirror'&&run.progress.ranks.mirror===2) {
+    notice(run.spell.counts.mirror?'镜像二阶生效，下一次施放会召出两位分身。':'镜像二阶生效，接入一枚镜像即可召出两位分身。',3.5);
+  }
   else notice(choice.title+'已生效');
 });
 function finishRun() {
@@ -197,17 +207,17 @@ function setPaused(value) {
   state.paused=value;clearInput();state.lastNow=performance.now();
   setText('pause-route',spell().chainLabel);gateMenus();
 }
-function makeBattle() {
-  const seed=(Math.random()*0x100000000)>>>0;
+function makeBattle(seed=(Math.random()*0x100000000)>>>0) {
   return new TrialBattle({seed,starter,obstacles:BATTLE_OBSTACLES});
 }
 function newRun() {
   if(!journal.view().starters.includes(starter))starter='ice';
+  const seed=hasMirrorOpening()?mirrorOpeningSeed:undefined;
   clearInput();
   Object.assign(state,{runId:state.runId+1,started:true,paused:false,composing:false,returnToPause:false,
     visualTime:0,lastPhase:'new',lastNow:performance.now()});
   renderedEventId=animatedEventId=0;hurtStart=-99;noticeUntil=calloutUntil=0;
-  journalId=createTrialId();run=makeBattle();draft=[];
+  journalId=createTrialId();run=makeBattle(seed);draft=[];
   audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();feedback.reset();
   toWorld(run.player.x,run.player.y,HERO_FOOT_Y,actor.position);state.heading=Math.atan2(DOWN.x,DOWN.z);
   actor.rotation.y=state.heading;actor.updateMatrixWorld(true);animator.reset();
@@ -436,7 +446,7 @@ function updateHUD(s) {
   $('xp-fill').style.width=clamp(s.progress.xp/s.progress.nextXp)*100+'%';
   setText('timer',clock(s.time));setText('wave-label',s.elite.spawned&&!s.elite.defeated?'守卫战':s.progress.waveLabel);
   setText('route-label',s.spell.chainLabel);setText('kill-label','收割 '+s.stats.kills);
-  setText('combo-name',s.spell.name.replace('分身复咒·','分身·'));
+  setText('combo-name',s.spell.name.replace('分身复咒',s.progress.ranks.mirror>=2?'双分身':'分身'));
   const playing=state.started&&s.phase==='play';
   $('notice').classList.toggle('show',playing&&performance.now()<noticeUntil);
   $('combo-callout').classList.toggle('show',playing&&performance.now()<calloutUntil);
