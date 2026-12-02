@@ -65,6 +65,32 @@
   font-weight: 600;
   letter-spacing: .02em;
 }
+.wind-practice .trial-xp, .wind-practice #chapter-goal { display: none; }
+#wind-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 5px 0 0;
+  pointer-events: auto;
+  width: fit-content;
+}
+#wind-controls button {
+  background: #f6f2e5;
+  color: #3a5148;
+  border: 1px solid #b9c3b4;
+  border-radius: 8px;
+  min-height: 35px;
+  padding: 0 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  touch-action: manipulation;
+}
+#wind-controls button[aria-pressed="true"] { background: #395d4e; color: #fff9df; border-color: #395d4e; }
+#wind-controls #wind-swap { color: #594065; border-color: #c3abc6; }
+#wind-controls #wind-swap:disabled { color: #776d71; opacity: .8; }
+.wind-practice .trial-sheet { max-width: 360px; }
 #notice { top: calc(139px + var(--safe-top)); }
 #combo-callout { top: calc(170px + var(--safe-top)); }
 .hud.guardian-meter-visible ~ #notice { top: calc(171px + var(--safe-top)); }

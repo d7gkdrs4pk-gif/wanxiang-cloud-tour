@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ice" x2=".24" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#efffff"/><stop offset=".24" stop-color="#81fff7"/><stop offset=".52" stop-color="#40bfff"/><stop offset=".84" stop-color="#3655b8"/><stop offset="1" stop-color="#463787"/></linearGradient>
+    <linearGradient id="spark"><stop stop-color="#5132ac"/><stop offset=".48" stop-color="#3676eb"/><stop offset=".7" stop-color="#5cf4ff"/><stop offset="1" stop-color="#fffde6"/></linearGradient>
+    <linearGradient id="ember"><stop stop-color="#ac1648"/><stop offset=".31" stop-color="#ed282d"/><stop offset=".64" stop-color="#ff7d1c"/><stop offset=".85" stop-color="#ffc541"/><stop offset="1" stop-color="#fff4ae"/></linearGradient>
+    <linearGradient id="billow" x1="0" y1="0" x2=".47" y2="1"><stop stop-color="#f5ffff"/><stop offset=".22" stop-color="#a3dbff"/><stop offset=".48" stop-color="#9290dc"/><stop offset=".74" stop-color="#67588f"/><stop offset="1" stop-color="#3d356f"/></linearGradient>
+    <linearGradient id="flash" x2="0" y2="1"><stop stop-color="#b6b4ff"/><stop offset=".47" stop-color="#5ca7ff"/><stop offset="1" stop-color="#8affef"/></linearGradient>
+    <radialGradient id="shade"><stop stop-color="#323457" stop-opacity=".85"/><stop offset=".64" stop-color="#5c5472" stop-opacity=".50"/><stop offset="1" stop-color="#5c5472" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- Forward rim of the moving front at the top. The lower edge breaks up into clear facets and wind cuts. -->
+  <g>
+    <path fill="#334d9e" d="M5 144Q14 114 42 88L35 95Q76 52 125 45Q151 41 177 52L169 45Q220 62 246 107L235 99Q249 119 251 146Q228 114 201 100L208 113L177 93L182 104Q159 87 133 81L137 97L120 80L114 91L106 84Q72 96 53 118L57 107L31 126L36 112Q14 133 5 144Z"/>
+    <path fill="url(#ice)" d="M7 136Q25 90 61 72L48 85Q92 48 126 48Q157 45 175 56L171 50Q217 66 246 115L225 94Q242 116 248 134Q224 108 192 93L200 104L162 84L166 95Q146 79 124 73L111 82L112 76Q76 86 50 110L54 101L31 116L35 104Z"/>
+    <path fill="#9effff" d="M11 130Q58 52 130 48Q99 55 80 65L87 64L52 84L56 77Q36 90 11 130ZM130 48Q186 45 232 97Q212 77 183 66L189 70Q156 53 130 52Z"/>
+    <path fill="#e5ffff" d="M27 105Q72 49 134 48L119 51Q70 57 27 105ZM152 52Q198 58 227 92Q183 57 152 54Z"/>
+    <g fill="#b8f9ff"><path d="M51 99L80 72L69 89Z M78 81L109 57L91 78Z M98 74L119 58L115 70Z M144 59L166 65L178 82Z M173 65L199 77L211 92Z"/><path d="M36 119L50 104L44 114Z M185 83L205 94L201 95Z"/></g>
+    <g fill="#315bb4"><path d="M60 96L85 74L77 86Z M102 78L117 66L113 75Z M129 58L144 69L141 65Z M157 71L186 89L178 87Z"/></g>
+    <g fill="none" stroke-linecap="round"><path stroke="#b6f9ff" stroke-width="2.2" d="M11 151Q18 136 27 129M56 121Q74 99 90 97M157 90Q175 97 186 109M218 112Q236 127 241 140"/><path stroke="#478cdc" stroke-width="1.4" d="M20 148L28 139M74 112L86 104M192 116L204 128"/></g>
+  </g>
+  <!-- A rigid lance with split filaments at its tail and a single hot point on the right. -->
+  <g transform="translate(256)">
+    <path fill="#4a2a97" d="M12 73L59 64L35 58L102 52L83 42L150 54L167 48L247 64L173 74L146 84L155 73L87 81L107 71L51 78L65 71Z"/>
+    <path fill="url(#spark)" d="M14 70L76 62L57 59L119 57L103 48L154 58L169 53L247 64L175 70L156 78L159 70L99 75L116 67L60 70L74 66Z"/>
+    <path fill="#b67cfa" d="M25 91L71 78L53 80L86 72L79 76L123 68L84 80L89 76Z M31 48L87 50L73 44L114 54L87 53L93 56Z"/>
+    <path fill="#d1fff8" d="M51 65L125 61L113 55L163 63L169 57L239 64L169 66L170 63L132 67L135 64Z"/>
+    <path fill="#fffdde" d="M113 63L171 62L185 61L242 64L171 65Z"/>
+    <path fill="#a9faff" d="M65 88L92 81L89 84L114 76L95 84L96 81ZM72 38L98 40L111 47L95 42Z"/>
+  </g>
+  <!-- Racing fire unfurls horizontally along its physical strip. The openings keep the turns legible. -->
+  <g transform="translate(0 192)">
+    <path fill="#9c1742" d="M7 104C32 106 34 81 61 87C49 83 34 85 25 70C45 81 59 62 83 72C62 53 38 69 15 50C48 58 69 34 100 49C89 35 59 39 52 26C75 39 88 26 117 43C107 23 85 25 86 14C110 34 138 21 161 41C155 25 140 22 140 13C165 31 188 23 202 44C217 42 234 49 248 68Q232 88 217 88C200 112 175 99 156 118C158 104 171 95 179 92C150 112 128 102 111 123C115 108 117 101 133 95C102 105 91 92 67 112Q73 98 88 95C61 104 43 95 28 109C36 94 48 95 56 91C37 86 26 112 7 104Z"/>
+    <path fill="url(#ember)" d="M15 101C36 100 44 76 69 85C60 76 51 75 40 73C62 77 70 66 98 74Q87 57 64 56Q88 45 117 62C111 50 101 46 87 42C121 46 127 36 148 58C146 44 137 37 128 31C159 46 171 38 188 59Q187 47 177 39C195 41 207 52 208 62Q227 49 245 68C230 66 221 87 204 84C195 98 173 92 158 105Q166 92 181 86C154 98 137 88 123 104Q128 90 137 84C112 93 97 81 81 95Q84 88 94 84C66 92 60 84 46 93Q51 88 55 87C39 85 34 103 15 101Z"/>
+    <path fill="#ffb22c" d="M93 68C119 72 126 55 151 65C144 55 137 52 130 48C152 58 164 52 177 66C169 52 160 49 151 47C179 55 185 47 200 66Q207 71 219 62Q232 58 242 68Q232 66 221 77Q209 86 198 80C179 91 160 76 144 90Q149 80 163 78C143 82 133 73 116 82Q121 76 130 74Q107 77 93 68Z"/>
+    <path fill="#fff2a8" d="M149 70Q171 72 181 68Q180 63 173 59Q184 61 192 69Q205 77 216 69Q225 63 239 68Q228 67 220 74Q206 84 192 76Q183 71 168 77L175 73Z"/>
+    <path fill="#a51b37" d="M65 51Q86 44 105 55Q85 49 80 56Z M75 87Q91 78 110 81Q91 80 75 90Z M150 88Q164 80 175 84Z"/>
+    <g fill="#ff8f28"><path d="M25 117Q47 97 65 103Q45 104 25 117Z M35 44Q49 41 62 45L43 46Z M94 114Q107 104 116 107Z M123 21Q141 24 151 32Z"/><circle cx="79" cy="30" r="2.1"/><circle cx="43" cy="111" r="2"/></g>
+  </g>
+  <!-- Brush-painted cloud silhouette: one connected mass, light crown, violet underbelly and a hooked updraft at its base. -->
+  <g transform="translate(256 132)">
+    <path fill="#5a468b" d="M13 129Q36 132 45 115Q29 119 20 108Q34 113 43 105Q26 94 30 78Q34 59 56 60Q56 36 79 32Q95 30 103 37Q113 12 138 16Q161 16 169 40Q192 30 204 51Q223 50 226 68Q247 73 246 90Q244 105 225 109Q216 123 192 119Q174 136 154 130Q140 141 115 133Q89 143 74 129Q56 130 53 122Q38 137 13 129Z"/>
+    <path fill="url(#billow)" d="M18 126Q36 128 47 111Q35 115 26 109Q41 110 49 101Q31 93 34 79Q36 63 58 64Q59 41 78 37Q95 33 105 43Q114 18 137 20Q159 20 165 46Q189 36 201 55Q219 53 222 72Q241 76 240 90Q237 103 221 105Q211 117 190 114Q176 128 154 123Q139 134 116 125Q92 136 73 122Q57 126 52 115Q38 131 18 126Z"/>
+    <path fill="#e5faff" d="M39 78Q44 63 64 68Q62 48 78 42Q89 38 98 45Q82 40 73 54Q67 61 68 74Q50 67 39 78Z M103 59Q110 27 133 25Q153 24 160 43Q148 32 135 33Q117 32 103 59Z M166 52Q181 41 192 49Q200 53 200 59Q186 47 170 56Z"/>
+    <path fill="#817ac0" d="M39 90Q49 101 62 91Q61 105 77 109Q82 104 81 98Q94 111 111 107Q122 105 126 96Q121 113 137 118Q152 123 165 111Q150 130 124 120Q113 125 104 120Q87 125 77 116Q54 119 55 107Q39 108 39 90Z"/>
+    <path fill="#625695" d="M138 99Q160 108 174 92Q171 104 190 107Q210 111 218 96Q219 109 200 114Q188 120 176 111Q155 123 138 111Z"/>
+    <path fill="none" stroke="#c4e1fc" stroke-width="2.7" stroke-linecap="round" d="M85 83Q89 72 99 74Q101 58 115 56M157 76Q167 59 180 66M51 84Q56 78 64 81"/>
+    <path fill="#e3f5ff" d="M69 137Q99 147 122 137Q113 145 92 144Q109 150 131 144Q112 154 91 148Z"/>
+    <path fill="#8172ae" d="M15 103Q29 108 36 101Q29 112 15 106Z M198 125Q215 127 228 118Q217 131 201 129Z"/>
+  </g>
+  <!-- Small sections share the same texture upload as the four principal forms. -->
+  <g transform="translate(0 358)">
+    <path fill="#3171aa" d="M7 75L22 63L72 15L61 44L20 77Z"/><path fill="url(#ice)" d="M7 75L28 53L72 15L56 46Z"/><path fill="#e6ffff" d="M11 72L72 15L48 43Z"/>
+  </g>
+  <g transform="translate(80 350)">
+    <path fill="#5656dc" d="M33 3L25 46L37 40L18 86L28 82L10 142L41 72L28 77L51 34L37 38L52 5Z"/>
+    <path fill="url(#flash)" d="M39 5L30 42L44 36L22 81L33 77L12 138L37 73L25 79L47 39L33 43L47 5Z"/>
+    <path fill="#eeffff" d="M42 6L32 42L45 37L23 82L34 77L12 138L36 74L25 79L46 38L34 43L46 6Z"/>
+    <path fill="#72dcff" d="M29 51L14 66L17 58L1 80L14 66L13 71L30 57Z M31 88L41 85L38 91L53 78L44 84L45 80L33 85Z"/>
+  </g>
+  <ellipse cx="211" cy="415" rx="49" ry="39" fill="url(#shade)"/>
+  <path transform="translate(269 370)" fill="#d8feff" d="M33 1Q34 25 49 30Q34 32 30 56Q27 33 8 29Q26 26 33 1Z"/>
+  <path transform="translate(336 371)" fill="#ffc963" d="M1 34Q17 23 32 8Q25 30 15 33Q9 37 1 34Z"/>
+</svg>

@@ -9,8 +9,7 @@ import {createTrialJournal, createTrialId} from './trial-journal.js?v=w06';
 import {BATTLE_RULES,BATTLE_OBSTACLES} from './rules.js?v=w05';
 import {SPELLS,SPELL_LIST,compileSpellChain} from './spells.js?v=w057a';
 import {createGarden} from './garden.js?v=w05';
-import {createCombatRenderer} from './combat-renderer.js?v=w057a';
-import {createBattleAudio} from './audio.js?v=w057a';
+import {createBattleAudio} from './audio.js?v=w071';
 import {createHeroBook} from './hero-book.js?v=w05';
 import {createMirrorEchoes} from './mirror-echoes.js?v=w057a';
 import {RIGHT,DOWN,VIEW_HEIGHT,MIN_VIEW_WIDTH,toWorld,createBattleCamera,followBattleCamera} from './world.js?v=w05';
@@ -22,9 +21,14 @@ const hud = document.querySelector('.hud');
 const controls = document.querySelector('.controls');
 const campaign = document.body.hasAttribute('data-campaign');
 const query = new URLSearchParams(location.search);
-const practice = campaign && query.get('practice') === '2';
+const windPractice = campaign && query.get('practice') === 'wind';
+const practice = campaign && (query.get('practice') === '2' || windPractice);
+const partners = ['ice','fire','lightning','mirror'];
+const openingPartner = partners.includes(query.get('pair')) ? query.get('pair') : 'ice';
+const openingWindFirst = query.get('lead') !== 'element';
+document.body.classList.toggle('wind-practice', windPractice);
 const journal = createTrialJournal(practice ? null : undefined);
-const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.07' : '怪诞小法师 · 花园试炼 W.06.2';
+const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.07.1' : '怪诞小法师 · 花园试炼 W.06.2';
 const mirrorRoute = !campaign && query.get('route') === 'mirror';
 const mirrorOpeningSeed = 29911;
 const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1});
@@ -39,7 +43,7 @@ const state = {ready:false,started:false,paused:false,composing:false,returnToPa
   runId:0,visualTime:0,lastNow:0,renderFrameCounter:0,viewHeight:VIEW_HEIGHT,heading:Math.atan2(DOWN.x,DOWN.z),
   lastPhase:'start',inputLockUntil:0,sound:true};
 let renderer,scene,camera,cameraTarget,actor,model,animator,garden,combat,book,run,lastMotion,modelInfo,sun,mirrorEchoes;
-let ChapterBattle, chapterJournal, chapterArt;
+let ChapterBattle, PracticeBattle, chapterJournal, chapterArt, windReadout;
 let chapter=practice?2:1, starter=practice?'lightning':'ice', journalId, lastSettlement, draft=[], drag=null;
 let renderedEventId=0, animatedEventId=0, noticeUntil=0, calloutUntil=0, hurtStart=-99;
 const ended = phase => ['won','lost','retired'].includes(phase);
@@ -49,6 +53,7 @@ const clock = time => [Math.floor(time / 60), Math.floor(time % 60)].map(n=>Stri
 function setText(id, value) { if ($(id).textContent !== value) $(id).textContent=value; }
 function setHidden(id, hide) { if ($(id).hidden !== hide) $(id).hidden=hide; }
 function spell() { return run.spell; }
+function spellName(value) { return windReadout ? windReadout.windSpellName(value) : value.name; }
 function notice(message, seconds=2.3) {
   setText('notice',message); noticeUntil=performance.now()+seconds*1000;
 }
@@ -99,7 +104,7 @@ function recordNotes(container,view,previousView=null) {
     for(const chain of view.knownChains) {
       const spell=compileSpellChain(chain);
       if(!spell)continue;
-      const item=element('li');item.append(element('strong','',spell.name),element('span','',spell.chainLabel));
+      const item=element('li');item.append(element('strong','',spellName(spell)),element('span','',spell.chainLabel));
       list.append(item);
     }
     const goals=element('ul','journal-goals');
@@ -122,6 +127,7 @@ function availableStaffs(view) {
   return !practice && chapterJournal.view().mirrorUnlocked ? ['lightning','mirror'] : ['lightning'];
 }
 function chapterIntro() {
+  if(windPractice)return '同一群怪、同为一阶。点冰剑、火球或雷电，再对调风的位置，看攻击会落在哪里。镜像可以让分身再放一次。';
   if(practice)return '这次试玩不计入冒险进度。用一次雷链击中三只怪，挑战镜叶园主。';
   if(chapter===2)return '琉璃上的倒影先你一步举杖。带上雷电，击败镜叶园主，取回镜像书页。';
   return '小法师浇错了药，法术书长出了根。击败花园守卫，取回逃进温室的雷电书页。';
@@ -136,9 +142,13 @@ function renderChapterSelection() {
     button.querySelector('small').textContent=button.disabled && !practice?'通关第一关开放':
       progress.completedChapters.includes(n)?label+' · 已通关':label;
   }
-  setText('entry-kicker',practice?'第二关试玩':'怪诞小法师');
+  setHidden('chapter-list',windPractice);
+  setHidden('starter-list',windPractice);
+  setHidden('wind-entry',windPractice);
+  setText('entry-kicker',windPractice?'琉璃回廊 · 独立试玩':practice?'第二关试玩':'怪诞小法师');
+  $('start-panel').querySelector('h1').textContent=windPractice?'风系试招':'万色魔法园';
   setText('entry-copy',chapterIntro());
-  setText('start',practice?'开始第二关试玩':(chapter===2?'进入琉璃回廊':'进入万色温室'));
+  setText('start',windPractice?'开始风系试招':practice?'开始第二关试玩':(chapter===2?'进入琉璃回廊':'进入万色温室'));
   setHidden('normal-entry',!practice);
   setHidden('start-notes',practice);
   if(!practice){
@@ -199,7 +209,7 @@ function renderChoices() {
       icon.append(spellIcon(choice.spellId));
     } else icon.textContent='✧';
     content.append(element('small','option-type',kinds[choice.kind]),element('strong','option-title',choice.title),
-      element('span','option-desc',choice.description));
+      element('span','option-desc',windReadout?windReadout.windUpgradeText(choice,run.spell):choice.description));
     button.append(icon,content,element('span','option-arrow','›'));
     return button;
   });
@@ -230,16 +240,17 @@ function renderChapterResult(s,prior) {
   setText('chapter-reward',text);
   const seal=document.querySelector('spell-page-stamp');
   seal.setAttribute('school',chapter===1?'lightning':'mirror');
-  seal.hidden=!won;
+  seal.hidden=!won || practice;
   const experiment=info.experiment;
   setText('result-experiment',(experiment.done?'实验完成':'本局实验')+' · '+experiment.label+'　'+experiment.current+'/'+experiment.target);
+  setHidden('result-experiment',windPractice);
   setHidden('result-notes',practice);
   $('result-notes').open=false;
   const forward=won&&!practice && (chapter===1?progress.lightningUnlocked:progress.mirrorUnlocked);
   setHidden('next-chapter',!forward);
   setText('next-chapter',chapter===1?'带雷电进第二关　↗':'带镜像重返回廊　↗');
   $('restart').className=forward?'secondary':'primary';
-  setText('restart',practice?'再次试玩琉璃回廊':'重玩本关');
+  setText('restart',windPractice?'重开风系试招':practice?'再次试玩琉璃回廊':'重玩本关');
   setText('change-starter',practice?'前往正式冒险':'返回章节选择');
 }
 function finishRun() {
@@ -264,7 +275,7 @@ function finishRun() {
     'corridor-charge':'被琉璃角兽的直线冲锋击中',
   };
   const cause=won?'守卫战胜利':retired?'主动收杖':deathCauses[run.result?.cause]||'被近身的怪物击倒';
-  setText('result-route',cause+' · 收杖时装备'+spell().name);
+  setText('result-route',cause+' · 收杖时装备'+spellName(spell()));
   setText('result-level',String(run.progress.level));
   setText('result-kills',String(run.stats.kills));setText('result-time',clock(run.time));
   state.paused=false;state.composing=false;
@@ -296,12 +307,14 @@ function setPaused(value) {
   setText('pause-route',spell().chainLabel);
   if(campaign && value) {
     const info=run.snapshot().chapterInfo;
-    setText('pause-objective',info.objective+'。选做实验 · '+info.experiment.label);
+    setText('pause-objective',windPractice?'试招只在本局生效。可随时换元素或对调顺序。':info.objective+'。选做实验 · '+info.experiment.label);
   }
   gateMenus();
 }
 function makeBattle(seed=(Math.random()*0x100000000)>>>0) {
   if(!campaign)return new TrialBattle({seed,starter,obstacles:BATTLE_OBSTACLES});
+  if(windPractice)return new PracticeBattle({obstacles:BATTLE_OBSTACLES,
+    opening:openingWindFirst?['wind',openingPartner]:[openingPartner,'wind']});
   const progress=chapterJournal.view();
   return new ChapterBattle({seed,chapter,starter:starter==='mirror'?'lightning':starter,obstacles:BATTLE_OBSTACLES,
     lightningUnlocked:!practice&&progress.lightningUnlocked,mirrorUnlocked:!practice&&progress.mirrorUnlocked,
@@ -327,7 +340,31 @@ function newRun() {
   lastMotion=animator.update(0,{moving:false,speed:0,heading:state.heading});
   followBattleCamera(camera,cameraTarget,run.player,0,true);
   state.inputLockUntil=performance.now()+140;
-  gateMenus();notice(campaign?(chapter===2?'引怪靠近，让雷电接连跳跃。':'拖动摇杆走位，击败守卫取回雷电书页。'):'拖动摇杆走位，击败怪物积累经验。',3);
+  if(windPractice)syncWindControls();
+  gateMenus();notice(windPractice?'拖动走位，点「对调顺序」试另一种打法。':campaign?(chapter===2?'引怪靠近，让雷电接连跳跃。':'拖动摇杆走位，击败守卫取回雷电书页。'):'拖动摇杆走位，击败怪物积累经验。',3);
+}
+function currentPartner() {
+  const nodes=run.spellChain;
+  return nodes.length===2 && nodes.includes('wind') ? nodes.find(id=>partners.includes(id)) : null;
+}
+function syncWindControls() {
+  const partner=currentPartner();
+  for(const button of $('wind-controls').querySelectorAll('[data-wind-partner]'))
+    button.setAttribute('aria-pressed',String(button.dataset.windPartner===partner));
+  $('wind-swap').disabled=!partner || partner==='mirror';
+  setText('wind-swap',partner==='mirror'?'镜像复放':'对调顺序 ⇄');
+}
+if(windPractice) {
+  setHidden('wind-controls',false);
+  $('wind-controls').addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button || button.disabled || !state.started || state.paused || state.composing || run.phase!=='play')return;
+    const partner=button.dataset.windPartner;
+    const next=partner ? (run.spellChain[0]==='wind'?['wind',partner]:[partner,'wind']) : [...run.spellChain].reverse();
+    if(next.join('|')===run.spellChain.join('|') || !run.setSpellChain(next))return;
+    resetSpellEffects();
+    syncWindControls();
+  });
 }
 function tile(id) {
   const s=SPELLS[id],node=element('span','spell-tile');
@@ -341,6 +378,11 @@ function supportsChain(nodes) {
   return nodes.length<=3 && nodes.every(id=>(used[id]=(used[id]||0)+1)<=run.maxCopies(id));
 }
 const chainOrderHint='第一个元素决定主体，其余元素附加效果。镜像放在哪一位都会延迟复放。';
+function orderHint() {
+  return windReadout && draft.includes('wind') && draft.length > 1
+    ? '风放在首位时，接在后面的第一种冰、火或雷决定风形。镜像放在哪一格都会复放。'
+    : chainOrderHint;
+}
 function renderWorkbench() {
   const owned=SPELL_LIST.filter(s=>run.progress.ranks[s.id]>0);
   $('spell-library').replaceChildren(...owned.map(s=>{
@@ -364,8 +406,9 @@ function renderWorkbench() {
   $('apply-chain').disabled=!c||!supportsChain(draft);
   $('rotate-chain').disabled=draft.length<2;$('split-chain').disabled=draft.length<2;
   setText('preview-chain',c?.chainLabel||'连接位为空');
-  setText('preview-name',c?.name||'选一道起手法术');
-  const readout=c?describeTrialSpell(run,c):null;
+  setText('preview-name',c?spellName(c):'选一道起手法术');
+  const describe=windReadout?.describeWindSpell || describeTrialSpell;
+  const readout=c?describe(run,c):null;
   setText('preview-description',readout?.description||'点上方的法术，放入第一个连接位。');
   setText('preview-numbers',readout?.numbers||'');
   $('preview-colors').replaceChildren(...draft.map(id=>{const swatch=element('i');swatch.style.setProperty('--swatch',SPELLS[id].primaryColor);return swatch;}));
@@ -376,7 +419,7 @@ function openWorkshop(learnedId=null) {
   draft=[...run.spellChain];
   if(learnedId && draft.length<3)draft.push(learnedId);
   setText('workbench-hint',learnedId?'已习得'+SPELLS[learnedId].name+'。选好连接顺序，再装到法杖上。':'点选或拖入法术，拖动连接位可更换顺序。');
-  setText('workbench-foot',chainOrderHint);
+  setText('workbench-foot',orderHint());
   renderWorkbench();gateMenus();
 }
 function closeWorkshop() {
@@ -385,13 +428,17 @@ function closeWorkshop() {
   state.composing=false;state.paused=state.returnToPause;state.lastNow=performance.now();
   state.inputLockUntil=performance.now()+130;gateMenus();
 }
+function resetSpellEffects() {
+  combat.reset();mirrorEchoes?.reset();feedback.reset();audio.reset(state.runId);
+}
 function applyChain() {
   if(!state.composing||!supportsChain(draft)||!run.setSpellChain(draft))return;
-  combat.reset();mirrorEchoes?.reset();feedback.reset();audio.reset(state.runId);state.returnToPause=false;
-  closeWorkshop();notice('已装配 · '+spell().name,2);
+  resetSpellEffects();state.returnToPause=false;
+  if(windPractice)syncWindControls();
+  closeWorkshop();notice('已装配 · '+spellName(spell()),2);
 }
 function acceptDraft(next) {
-  if(supportsChain(next)){draft=next;setText('workbench-foot',chainOrderHint);}
+  if(supportsChain(next)){draft=next;setText('workbench-foot',orderHint());}
   else setText('workbench-foot','已达到本局可接入次数，请调整连接顺序或选择另一道法术。');
   renderWorkbench();
 }
@@ -457,7 +504,7 @@ if(campaign)onPress('next-chapter',()=>{
 });
 onPress('change-starter',()=>{
   if(!ended(run.phase))return;
-  if(practice){location.assign('chapter-trial.html?v=w07');return;}
+  if(practice){location.assign('chapter-trial.html?v=w071');return;}
   state.started=false;state.paused=false;state.composing=false;
   audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();run=makeBattle();
   noticeUntil=calloutUntil=0;hurtStart=-99;renderedEventId=animatedEventId=0;
@@ -564,7 +611,7 @@ function updateHUD(s) {
   }
   setText('timer',clock(s.time));setText('wave-label',s.elite.spawned&&!s.elite.defeated?'守卫战':s.progress.waveLabel);
   setText('route-label',s.spell.chainLabel);setText('kill-label','收割 '+s.stats.kills);
-  setText('combo-name',s.spell.name.replace('分身复咒',s.progress.ranks.mirror>=2?'双分身':'分身'));
+  setText('combo-name',spellName(s.spell).replace('分身复咒',s.progress.ranks.mirror>=2?'双分身':'分身'));
   const playing=state.started&&s.phase==='play';
   $('notice').classList.toggle('show',playing&&performance.now()<noticeUntil);
   $('combo-callout').classList.toggle('show',playing&&performance.now()<calloutUntil);
@@ -597,11 +644,11 @@ function draw(now) {
   const chargeWarning=campaign&&events.some(e=>e.type==='chapterCharge');
   audio.consume(chargeWarning?events.map(e=>e.type==='chapterCharge'?{...e,type:'eliteWindup'}:e):events);
   for(const e of events){
-    if(e.type==='chainChanged')callout(spell().name);
+    if(e.type==='chainChanged')callout(spellName(spell()));
     if(e.type==='eliteSpawn')notice((s.chapterInfo?.bossName||'花园守卫')+'出现。离开它脚下的攻击圈。',3);
     if(e.type==='chapterChampion')notice('精英现身 · '+e.combatName,2.4);
     if(e.type==='chapterSplit')notice('镜叶脱落！把分株引到一处。',2.4);
-    if(e.type==='chapterExperiment')notice('实验完成 · '+s.chapterInfo.experiment.label,3);
+    if(e.type==='chapterExperiment'&&!windPractice)notice('实验完成 · '+s.chapterInfo.experiment.label,3);
   }
   updateHUD(s);
   renderer.render(scene,camera);
@@ -616,8 +663,9 @@ function draw(now) {
 }
 function snapshot() {
   const s=run?.snapshot()||{},gl=renderer?.getContext(),ext=gl?.getExtension('WEBGL_debug_renderer_info');
+  if (windReadout && s.spell) s.spell.name=spellName(s.spell);
   const p=actor?.getWorldPosition(new THREE.Vector3()),clip=p?.clone().project(camera);
-  return {...s,...(campaign?{practice,campaignProgress:chapterJournal?.view(),chapterVisual:chapterArt?.snapshot()}:{}),
+  return {...s,...(campaign?{practice,windPractice,campaignProgress:chapterJournal?.view(),chapterVisual:chapterArt?.snapshot()}:{}),
     version:stageVersion,ready:state.ready,started:state.started,starter,journal:journal.view(),
     paused:state.paused||s.phase==='upgrade',phase:state.composing?'compose':state.started?s.phase:'start',simulationPhase:s.phase,
     composition:{open:state.composing,draft:[...draft],saved:[...(s.spellChain||[])]},runId:state.runId,
@@ -643,15 +691,19 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('图形�
 async function boot() {
   const timer=setTimeout(()=>{setText('load-copy','还在准备花园，可以稍候或重新载入。');setHidden('retry',false);},20000);
   try {
-    let createChapterArt;
+    let createChapterArt,createCombatRenderer;
     if(campaign){
-      const [battle,saves,art]=await Promise.all([import('./chapter-battle.js?v=w07'),
-        import('./chapter-journal.js?v=w07'),import('./chapter-art.js?v=w07')]);
-      ChapterBattle=battle.ChapterBattle;
+      const [battle,saves,art,visuals,readout,practiceModule]=await Promise.all([import('./wind-battle.js?v=w071'),
+        import('./chapter-journal.js?v=w07'),import('./chapter-art.js?v=w07'),import('./wind-combat-renderer.js?v=w071'),
+        import('./wind-readout.js?v=w071'),windPractice?import('./wind-practice.js?v=w071'):null]);
+      ChapterBattle=battle.WindChapterBattle;
+      PracticeBattle=practiceModule?.WindPracticeBattle;
+      windReadout=readout;
+      createCombatRenderer=visuals.createCombatRenderer;
       chapterJournal=saves.createChapterJournal(practice?null:undefined);
       createChapterArt=art.createChapterArt;
       if(!practice && chapterJournal.view().unlockedChapter>=2){chapter=2;starter='lightning';}
-    }
+    }else ({createCombatRenderer}=await import('./combat-renderer.js?v=w057a'));
     renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
     const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');

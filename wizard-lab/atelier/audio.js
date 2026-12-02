@@ -170,6 +170,18 @@ export function createBattleAudio() {
           const f = elementNotes[carrier];
           tone(f * .34, f * .56, .36, duration, 0, carrier === 'fire' ? 'triangle' : 'sine');
           if (carrier === 'wind') hiss(1000, 2300, .22, duration);
+        } else if (type === 'spellArea' && event.windForm === 'frost-front') {
+          hiss(1050, 3900, .43, .16);
+          tone(1670, 2240, .18, .12, .025);
+        } else if (type === 'spellArea' && event.windForm === 'gale-lance') {
+          hiss(4300, 720, .46, .07);
+          tone(1550, 305, .38, .10, 0, 'triangle');
+        } else if (type === 'spellArea' && event.windForm === 'storm-cloud') {
+          tone(190, 71, .52, .18, 0, 'triangle');
+          hiss(1300, 260, .27, .16, .02, 'lowpass');
+        } else if (type === 'spellArea' && event.windForm === 'ember-stream') {
+          hiss(430, 1700, .55, .16);
+          hiss(2200, 660, .33, .05, .1);
         } else if (type === 'areaPulse') {
           // Sustained fields get a low breath or soft tick, never an explosion.
           if (carrier === 'fire') hiss(650, 280, .32, .08, 0, 'lowpass');
