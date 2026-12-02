@@ -2,7 +2,9 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createWizardAnimator} from '../motion.js?v=w01';
 import {createJoystick} from '../joystick.js?v=w021';
-import {TrialBattle} from './trial-battle.js?v=w06';
+import {TrialBattle} from './trial-battle.js?v=w061';
+import {createTrialFeedback} from './trial-feedback.js?v=w061';
+import {describeTrialSpell} from './trial-readout.js?v=w061';
 import {createTrialJournal, createTrialId} from './trial-journal.js?v=w06';
 import {BATTLE_RULES,BATTLE_OBSTACLES} from './rules.js?v=w05';
 import {SPELLS,SPELL_LIST,compileSpellChain} from './spells.js?v=w057a';
@@ -19,7 +21,8 @@ const canvas = $('scene');
 const hud = document.querySelector('.hud');
 const controls = document.querySelector('.controls');
 const journal = createTrialJournal();
-const stageVersion = '怪诞小法师 · 花园试炼 W.06';
+const stageVersion = '怪诞小法师 · 花园试炼 W.06.1';
+const feedback = createTrialFeedback({hud,toWorld});
 const HERO_VISUAL_SCALE = .8;
 const HERO_FOOT_Y = -.01116 * HERO_VISUAL_SCALE;
 const modelURL = new URL('../battle/hero-lod/odd-wizard-lod.glb?v=w05', import.meta.url).href;
@@ -174,10 +177,11 @@ function gateMenus() {
   if(phase!==state.lastPhase) {
     clearInput();
     if(phase==='upgrade'){renderChoices();state.inputLockUntil=performance.now()+240;}
-    if(ended(phase))finishRun();
+    if(ended(phase)){feedback.reset();finishRun();}
     state.lastPhase=phase;
   }
   const playing=phase==='play';
+  feedback.setVisible(playing&&!state.paused&&!state.composing);
   hud.hidden=!state.started;
   hud.inert=!playing||state.paused;
   controls.hidden=!playing||state.paused;
@@ -204,7 +208,7 @@ function newRun() {
     visualTime:0,lastPhase:'new',lastNow:performance.now()});
   renderedEventId=animatedEventId=0;hurtStart=-99;noticeUntil=calloutUntil=0;
   journalId=createTrialId();run=makeBattle();draft=[];
-  audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();
+  audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();feedback.reset();
   toWorld(run.player.x,run.player.y,HERO_FOOT_Y,actor.position);state.heading=Math.atan2(DOWN.x,DOWN.z);
   actor.rotation.y=state.heading;actor.updateMatrixWorld(true);animator.reset();
   lastMotion=animator.update(0,{moving:false,speed:0,heading:state.heading});
@@ -223,6 +227,7 @@ function supportsChain(nodes) {
   const used={};
   return nodes.length<=3 && nodes.every(id=>(used[id]=(used[id]||0)+1)<=run.maxCopies(id));
 }
+const chainOrderHint='第一个元素决定主体，其余元素附加效果。镜像放在哪一位都会延迟复放。';
 function renderWorkbench() {
   const owned=SPELL_LIST.filter(s=>run.progress.ranks[s.id]>0);
   $('spell-library').replaceChildren(...owned.map(s=>{
@@ -247,7 +252,9 @@ function renderWorkbench() {
   $('rotate-chain').disabled=draft.length<2;$('split-chain').disabled=draft.length<2;
   setText('preview-chain',c?.chainLabel||'连接位为空');
   setText('preview-name',c?.name||'选一道起手法术');
-  setText('preview-description',c?.description||'点上方的法术，放入第一个连接位。');
+  const readout=c?describeTrialSpell(run,c):null;
+  setText('preview-description',readout?.description||'点上方的法术，放入第一个连接位。');
+  setText('preview-numbers',readout?.numbers||'');
   $('preview-colors').replaceChildren(...draft.map(id=>{const swatch=element('i');swatch.style.setProperty('--swatch',SPELLS[id].primaryColor);return swatch;}));
 }
 function openWorkshop(learnedId=null) {
@@ -256,7 +263,7 @@ function openWorkshop(learnedId=null) {
   draft=[...run.spellChain];
   if(learnedId && draft.length<3)draft.push(learnedId);
   setText('workbench-hint',learnedId?'已习得'+SPELLS[learnedId].name+'。选好连接顺序，再装到法杖上。':'点选或拖入法术，拖动连接位可更换顺序。');
-  setText('workbench-foot','法术阶数决定可接入次数，镜像最多两枚。');
+  setText('workbench-foot',chainOrderHint);
   renderWorkbench();gateMenus();
 }
 function closeWorkshop() {
@@ -267,11 +274,11 @@ function closeWorkshop() {
 }
 function applyChain() {
   if(!state.composing||!supportsChain(draft)||!run.setSpellChain(draft))return;
-  combat.reset();mirrorEchoes?.reset();audio.reset(state.runId);state.returnToPause=false;
+  combat.reset();mirrorEchoes?.reset();feedback.reset();audio.reset(state.runId);state.returnToPause=false;
   closeWorkshop();notice('已装配 · '+spell().name,2);
 }
 function acceptDraft(next) {
-  if(supportsChain(next)){draft=next;setText('workbench-foot','法术阶数决定可接入次数，镜像最多两枚。');}
+  if(supportsChain(next)){draft=next;setText('workbench-foot',chainOrderHint);}
   else setText('workbench-foot','已达到本局可接入次数，请调整连接顺序或选择另一道法术。');
   renderWorkbench();
 }
@@ -454,6 +461,7 @@ function draw(now) {
   if(events.length)renderedEventId=events.at(-1).id;
   model.getObjectByName('staffTip').getWorldPosition(tipWorld);
   mirrorEchoes.update(s,dt,state.visualTime);
+  if(state.started)feedback.update(s,events,camera);
   combat.update(s,dt,state.visualTime,events,{staffTip:tipWorld,runId:state.runId,configVersion:run.configVersion,getMirrorStaffTip:resolveMirrorStaffTip});
   garden.update(state.visualTime,run.player,{cameraX:cameraTarget.dot(RIGHT),halfWidth:state.viewHeight*innerWidth/innerHeight/2});
   audio.consume(events);
@@ -481,7 +489,7 @@ function snapshot() {
     footCSS:clip?[(clip.x*.5+.5)*innerWidth,(-clip.y*.5+.5)*innerHeight]:null,
     camera:camera?{position:camera.position.toArray(),target:cameraTarget.toArray(),viewHeight:state.viewHeight,fixedAngle:true}:null,
     model:{url:modelURL,loaded:!!model,...modelInfo,visualScale:actor?.scale.x},motion:animator?.snapshot(),
-    garden:garden?.snapshot(),combat:combat?.snapshot(),mirrorEchoVisual:mirrorEchoes?.snapshot(),audio:audio.snapshot(),
+    garden:garden?.snapshot(),combat:combat?.snapshot(),feedback:feedback.snapshot(),mirrorEchoVisual:mirrorEchoes?.snapshot(),audio:audio.snapshot(),
     softwareRendering:state.softwareRendering,quality:{framebuffer:[canvas.width,canvas.height],samples:gl?.getParameter(gl.SAMPLES)},
     renderer:renderer?{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
       unmaskedRenderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null}:null,errors:[...errors]};
@@ -489,6 +497,7 @@ function snapshot() {
 window.__WIZARD_BATTLE={snapshot,frames:()=>[...frames],get audioStream(){return audio.audioStream;},get audioContext(){return audio.audioContext;}};
 function fail(message) {
   errors.push(String(message));state.ready=false;clearInput();
+  feedback.setVisible(false);
   for(const id of ['workshop','start-panel','pause-panel','upgrade-panel','result-panel'])setHidden(id,true);
   setHidden('loading',false);setText('load-copy','花园暂时没能打开，请重新载入。');setHidden('retry',false);
 }

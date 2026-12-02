@@ -1,0 +1,219 @@
+const NUMBER_LIMIT = 16;
+const NUMBER_LIFE = .68;
+const MERGE_WINDOW = .12;
+
+function formatValue(value) {
+  const rounded = Math.round(value * 100) / 100;
+  if (value > 0 && rounded === 0) return String(Math.round(value * 1000) / 1000 || '<0.001');
+  return String(rounded);
+}
+
+function element(tag, className) {
+  const node = document.createElement(tag);
+  node.className = className;
+  return node;
+}
+
+function setHidden(node, hidden) {
+  if (node.hidden !== hidden) node.hidden = hidden;
+}
+
+function createGauge(rank, parent) {
+  const node = element('div', 'foe-health foe-health-' + rank);
+  node.id = 'trial-' + rank + '-hp';
+  node.hidden = true;
+  node.setAttribute('role', 'meter');
+  node.setAttribute('aria-valuemin', '0');
+  const title = element('b', 'foe-health-name');
+  const track = element('span', 'foe-health-track');
+  const fill = element('i', 'foe-health-fill');
+  const value = element('span', 'foe-health-value');
+  track.append(fill);
+  node.append(title, track, value);
+  parent.append(node);
+  return { node, title, fill, value, enemy: null };
+}
+
+function updateGauge(gauge, enemy, prefix) {
+  const previous = gauge.enemy;
+  gauge.enemy = enemy;
+  const node = gauge.node;
+  if (!enemy) {
+    if (previous) {
+      node.hidden = true;
+      delete node.dataset.enemyId;
+      node.removeAttribute('aria-valuenow');
+      node.removeAttribute('aria-valuemax');
+    }
+    return;
+  }
+  if (previous?.id !== enemy.id) {
+    gauge.title.textContent = enemy.combatName ? prefix + ' · ' + enemy.combatName : prefix;
+    node.setAttribute('aria-label', gauge.title.textContent + '生命');
+    node.dataset.enemyId = String(enemy.id);
+  }
+  if (previous?.hp !== enemy.hp || previous?.maxHp !== enemy.maxHp) {
+    const label = formatValue(enemy.hp) + ' / ' + formatValue(enemy.maxHp);
+    gauge.value.textContent = label;
+    node.setAttribute('aria-valuenow', String(enemy.hp));
+    node.setAttribute('aria-valuemax', String(enemy.maxHp));
+    gauge.fill.style.transform = 'scaleX(' + Math.min(1, Math.max(0, enemy.hp / enemy.maxHp)) + ')';
+  }
+}
+
+// World-space damage labels move with the camera even while a hit is fading.
+// The guardian's meter instead stays in the HUD when the player moves away.
+export function createTrialFeedback({ hud, toWorld }) {
+  const layer = element('div', 'trial-feedback');
+  layer.id = 'trial-feedback';
+  layer.hidden = true;
+  document.body.append(layer);
+  const elite = createGauge('elite', layer);
+  const boss = createGauge('boss', hud);
+  const point = toWorld(0, 0, 0);
+  const occupiedX = new Float32Array(NUMBER_LIMIT), occupiedY = new Float32Array(NUMBER_LIMIT);
+  const pool = Array.from({ length: NUMBER_LIMIT }, () => {
+    const node = element('span', 'damage-number');
+    node.hidden = true;
+    node.setAttribute('aria-hidden', 'true');
+    layer.append(node);
+    return { node, active: false };
+  });
+  let visible = false;
+  let lastEventId = 0;
+
+  function displayBoss() {
+    const show = visible && Boolean(boss.enemy);
+    setHidden(boss.node, !show);
+    if (hud.classList.contains('guardian-meter-visible') !== show) {
+      hud.classList.toggle('guardian-meter-visible', show);
+    }
+  }
+
+  function setVisible(value) {
+    if (visible === value) return;
+    visible = value;
+    layer.hidden = !visible;
+    displayBoss();
+  }
+
+  function reset() {
+    for (const slot of pool) {
+      slot.active = false;
+      slot.node.hidden = true;
+    }
+    updateGauge(elite, null);
+    updateGauge(boss, null);
+    displayBoss();
+    lastEventId = 0;
+  }
+
+  function addHit(event, ranked) {
+    const echo = event.mirrorEchoId != null;
+    let slot = pool.find(s => s.active && s.enemyId === event.enemyId && s.echo === echo &&
+      event.time - s.born <= MERGE_WINDOW);
+    if (!slot) {
+      slot = pool.find(s => !s.active);
+      if (!slot) {
+        // Keep boss/elite damage legible even during a large area hit.
+        for (const entry of pool) {
+          if (entry.ranked && !ranked) continue;
+          if (!slot || (slot.ranked && !entry.ranked) || (slot.ranked === entry.ranked && entry.born < slot.born)) slot = entry;
+        }
+        if (!slot) return;
+      }
+      Object.assign(slot, { active: true, enemyId: event.enemyId, echo, ranked,
+        firstEventId: event.id, born: event.time, hits: 0, amount: 0 });
+      slot.node.dataset.enemyId = String(event.enemyId);
+      slot.node.classList.toggle('echo-damage', echo);
+    }
+    slot.x = event.x;
+    slot.y = event.y;
+    slot.lastEventId = event.id;
+    slot.amount += event.damage;
+    slot.hits++;
+    slot.node.textContent = formatValue(slot.amount);
+    slot.node.dataset.amount = String(slot.amount);
+    slot.node.dataset.hits = String(slot.hits);
+    slot.node.dataset.hitNote = slot.hits > 1 ? slot.hits + '击' : '';
+  }
+
+  function project(x, y, height, camera, width, screenHeight) {
+    toWorld(x, y, height, point).project(camera);
+    if (Math.abs(point.x) >= 1 || Math.abs(point.y) >= 1 || Math.abs(point.z) >= 1) return false;
+    point.x = (point.x * .5 + .5) * width;
+    point.y = (-point.y * .5 + .5) * screenHeight;
+    return true;
+  }
+
+  function update(s, events, camera) {
+    if (s.phase !== 'play' && s.phase !== 'upgrade') { reset(); return; }
+    const width = window.innerWidth, height = window.innerHeight;
+    const champion = s.enemies.find(e => !e.dead && e.hp > 0 && e.combatRank === 'elite') || null;
+    const guardian = s.enemies.find(e => !e.dead && e.hp > 0 && (e.combatRank === 'boss' || e.elite)) || null;
+    updateGauge(elite, champion, '精英');
+    updateGauge(boss, guardian, '首领');
+    displayBoss();
+    if (champion) {
+      const onScreen = project(champion.x, champion.y, 1.08, camera, width, height);
+      setHidden(elite.node, !onScreen);
+      if (onScreen) {
+        // Percentages here include the actual label width and its HP digits.
+        const x = 'clamp(4px, calc(' + Math.round(point.x) + 'px - 50%), calc(100vw - 100% - 4px))';
+        const y = 'clamp(4px, calc(' + Math.round(point.y - 3) + 'px - 100%), calc(100vh - 100% - 4px))';
+        elite.node.style.transform = 'translate(' + x + ',' + y + ')';
+      }
+    }
+    for (const slot of pool) {
+      if (slot.active && s.time - slot.born >= NUMBER_LIFE) {
+        slot.active = false;
+        slot.node.hidden = true;
+      }
+    }
+    for (const event of events) {
+      if (event.id <= lastEventId) continue;
+      lastEventId = event.id;
+      if (event.type !== 'enemyHurt' || !(event.damage > 0) || s.time - event.time >= NUMBER_LIFE) continue;
+      const ranked = event.combatRank || (event.enemyId === guardian?.id || event.elite ? 'boss' :
+        event.enemyId === champion?.id ? 'elite' : '');
+      addHit(event, ranked);
+    }
+    // Stagger close hits into short rows. Avoid covering the elite's overhead
+    // meter and leave the enemy's feet and the ground warning unobstructed.
+    let placed = 0;
+    for (const slot of pool) {
+      if (!slot.active) continue;
+      const age = Math.max(0, s.time - slot.born) / NUMBER_LIFE;
+      const onScreen = project(slot.x, slot.y, slot.ranked === 'boss' ? 2.12 : 1.02, camera, width, height);
+      setHidden(slot.node, !onScreen);
+      if (!onScreen) continue;
+      const drift = (slot.firstEventId % 2 ? 1 : -1) * (3 + 8 * age);
+      const x = Math.round(Math.min(width - 20, Math.max(20, point.x + drift)));
+      let y = point.y - (slot.ranked === 'elite' ? 31 : 4) - 22 * age;
+      for (let retry = 0; retry < 2; retry++) {
+        let collision = false;
+        for (let i = 0; i < placed; i++) {
+          if (Math.abs(x - occupiedX[i]) < 25 && Math.abs(y - occupiedY[i]) < 13) { collision = true; break; }
+        }
+        if (!collision) break;
+        y -= 13;
+      }
+      occupiedX[placed] = x;
+      occupiedY[placed++] = y;
+      slot.node.style.transform = 'translate(' + x + 'px,' + Math.round(y) + 'px) translate(-50%,-100%)';
+      slot.node.style.opacity = String(Math.min(1, (1 - age) * 3));
+    }
+  }
+  function snapshot() {
+    const meter = gauge => gauge.enemy && { id: gauge.enemy.id, hp: gauge.enemy.hp, maxHp: gauge.enemy.maxHp,
+      visible: visible && !gauge.node.hidden };
+    return {
+      numbers: pool.filter(slot => slot.active).map(slot => ({
+        enemyId: slot.enemyId, firstEventId: slot.firstEventId, lastEventId: slot.lastEventId, amount: slot.amount,
+        hits: slot.hits, text: slot.node.textContent, echo: slot.echo, visible: visible && !slot.node.hidden,
+      })),
+      elite: meter(elite), boss: meter(boss),
+    };
+  }
+  return { update, reset, setVisible, snapshot };
+}

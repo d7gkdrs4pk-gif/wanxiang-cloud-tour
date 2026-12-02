@@ -64,7 +64,8 @@ export class TrialBattle extends WizardBattle {
     this.rewardRandom = rewardRandom(this.seed);
     this.castKeys = new Set();
     this.waveIndex = 0;
-    this.rules = { ...BATTLE_RULES, version: 'W.06', elite: boss };
+    this.championSpawned = false;
+    this.rules = { ...BATTLE_RULES, version: 'W.06.1', elite: boss };
     this._applyWaveRules();
     this._updateWindRules();
     this._refreshCombo();
@@ -88,14 +89,31 @@ export class TrialBattle extends WizardBattle {
     // Once the guardian arrives, the existing pack stays alive. Reinforcements
     // resume only after the player thins its escort enough to get a clear shot.
     if (this.elite?.spawned && this.enemies.filter(e => !e.elite && !e.dead).length >= 5) return false;
-    const enemy = super._spawnMob(position, type);
+    // The second wave increases the population cap from 10 to 15. Use its
+    // first successful growth slot so an existing enemy never gains HP mid-hit.
+    const spawnChampion = this.waveIndex >= 1 && !this.championSpawned;
+    const enemy = super._spawnMob(position, spawnChampion ? 'sprout' : type);
     if (enemy) {
       // The base constructor also creates three initial visitors through this method.
       const wave = waves[this.waveIndex ?? 0];
       enemy.hp = enemy.maxHp = (enemy.type === 'sprout' ? 5 : 4) + wave.hp;
       enemy.speed = (enemy.type === 'sprout' ? .64 : .76) + wave.speed;
+      if (spawnChampion) {
+        this.championSpawned = true;
+        enemy.combatRank = 'elite';
+        enemy.combatName = '晶冠菇卫';
+        enemy.hp = enemy.maxHp = 24;
+      }
     }
     return enemy;
+  }
+
+  _spawnElite() {
+    if (!super._spawnElite()) return false;
+    const guardian = this.enemies.find(enemy => enemy.id === this.elite.id);
+    guardian.combatRank = 'boss';
+    guardian.combatName = '花园守卫';
+    return true;
   }
 
   maxCopies(id) {
@@ -121,16 +139,24 @@ export class TrialBattle extends WizardBattle {
     return super.setSpellChain(nodes);
   }
 
-  _payload(spell = this.spell, castId = null) {
-    const payload = super._payload(spell, castId);
+  castInterval(nodes, tempoRank = this.progress.utility.tempo) {
+    const carrier = nodes.find(id => id !== 'mirror') || 'mirror';
+    return (this.rules.carriers[carrier].interval + .30 * (nodes.length - 1)) * (1 - tempoBonus(tempoRank));
+  }
+
+  castModifiers(spell) {
     const carrier = spell.echo?.baseCarrier || spell.carrier;
     const ranks = this.progress.ranks;
     let power = 1 + .29 * (ranks[carrier] - 1);
     for (const id of SPELL_ORDER) {
       if (id !== carrier && id !== 'mirror' && spell.counts[id]) power += .1 * (ranks[id] - 1);
     }
-    return { ...payload, trialPower: power, echoShare: .4 + .12 * Math.max(0, ranks.mirror - 1),
+    return { trialPower: power, echoShare: .4 + .12 * Math.max(0, ranks.mirror - 1),
       fireLimit: ranks.fire === 3 ? 2 : 1 };
+  }
+
+  _payload(spell = this.spell, castId = null) {
+    return { ...super._payload(spell, castId), ...this.castModifiers(spell) };
   }
 
   _payloadFrom(payload) {
@@ -140,6 +166,8 @@ export class TrialBattle extends WizardBattle {
 
   _damageEnemy(enemy, amount, source, sourceId, origin, specialType, fields = {}) {
     const scale = (fields.trialPower ?? 1) * (fields.mirrorEchoId === undefined ? 1 : fields.echoShare ?? .4);
+    // A lethal hit can remove the enemy before the next rendered snapshot.
+    if (enemy?.combatRank) fields = { ...fields, combatRank: enemy.combatRank, combatName: enemy.combatName, maxHp: enemy.maxHp };
     const hit = super._damageEnemy(enemy, amount * scale, source, sourceId, origin, specialType, fields);
     if (hit.damage > 0 && hit.killed) {
       const xp = enemy.elite ? 10 : enemy.type === 'sprout' ? 2 : 1;
@@ -167,10 +195,7 @@ export class TrialBattle extends WizardBattle {
       this.castKeys.add(key);
       this.progress.usedChains.push([...nodes]);
     }
-    const carrier = nodes.find(id => id !== 'mirror') || 'mirror';
-    const tempo = 1 - tempoBonus(this.progress.utility.tempo);
-    const interval = (this.rules.carriers[carrier].interval + .30 * (nodes.length - 1)) * tempo;
-    this._autoCooldown = interval - this.rules.auto.windup;
+    this._autoCooldown = this.castInterval(nodes) - this.rules.auto.windup;
     return released;
   }
 
@@ -203,10 +228,8 @@ export class TrialBattle extends WizardBattle {
         const speed = this.rules.player.speed * (1 + strideBonus(p.utility.stride + 1));
         description = '本局移速从 ' + this.player.speed.toFixed(2) + ' 提高到 ' + speed.toFixed(2) + '。';
       } else if (item.key === 'tempo') {
-        const seconds = this.rules.carriers[this.spell.echo?.baseCarrier || this.spell.carrier].interval
-          + .30 * (this.spellChain.length - 1);
-        description = '当前组合的施法间隔从 ' + (seconds * (1 - tempoBonus(p.utility.tempo))).toFixed(2)
-          + ' 秒降到 ' + (seconds * (1 - tempoBonus(p.utility.tempo + 1))).toFixed(2) + ' 秒。';
+        description = '当前组合的施法间隔从 ' + this.castInterval(this.spellChain).toFixed(2)
+          + ' 秒降到 ' + this.castInterval(this.spellChain, p.utility.tempo + 1).toFixed(2) + ' 秒。';
       }
       choices.push({ ...item, description, id: p.level + ':utility:' + item.key, kind: 'utility' });
     };
