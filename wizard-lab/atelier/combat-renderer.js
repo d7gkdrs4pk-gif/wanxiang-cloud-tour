@@ -242,15 +242,22 @@ function createIvoryWindBatch(group,cameraNormal,right,front){
   const geometry=new THREE.BufferGeometry();
   for(const[name,array,size]of[['position',positions,3],['uv',uvs,2],['windAlpha',alphas,1]])geometry.setAttribute(name,new THREE.BufferAttribute(array,size).setUsage(THREE.DynamicDrawUsage));
   const material=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,alphaTest:.004,depthTest:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false});
+  const underEdge=new THREE.Color('#668d86'),ivoryCore=new THREE.Color('#fffbe9');
   material.onBeforeCompile=shader=>{
+    shader.uniforms.windUnderEdge={value:underEdge};shader.uniforms.windIvoryCore={value:ivoryCore};
     shader.vertexShader='attribute float windAlpha; varying float vWindAlpha;\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWindAlpha=windAlpha;');
-    shader.fragmentShader='varying float vWindAlpha;\n'+shader.fragmentShader;
+    shader.fragmentShader='uniform vec3 windUnderEdge; uniform vec3 windIvoryCore; varying float vWindAlpha;\n'+shader.fragmentShader;
     // Reject the atlas's low-alpha generation haze before applying effect fade.
     // Its central ring alpha9/255 maps to zero, preserving a true clear centre.
-    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a=smoothstep(.15,.75,diffuseColor.a)*vWindAlpha;');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float windPaintLuma=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
+      float windPaintCore=smoothstep(.28,.76,windPaintLuma);
+      diffuseColor.rgb=mix(windUnderEdge,windIvoryCore,windPaintCore);
+      diffuseColor.a=smoothstep(.15,.75,diffuseColor.a)*vWindAlpha;
+    `);
   };
-  material.customProgramCacheKey=()=> 'w054-ivory-world-wind-v1';
+  material.customProgramCacheKey=()=> 'w054-ivory-world-wind-contrast-v2';
   const mesh=new THREE.Mesh(geometry,material);mesh.name='W054-ivory-wind-world-batch';mesh.visible=false;mesh.frustumCulled=false;mesh.renderOrder=8;geometry.setDrawRange(0,0);group.add(mesh);
   const size=1254,frameData=[['ring',78,106,544,550],['band',658,216,1177,420],['column',236,690,410,1201],['wisp',724,783,1055,1067]];
   const frames=frameData.map(([name,x0,y0,x1,y1])=>({name,u0:(x0-1.5)/size,u1:(x1+1.5)/size,v0:1-(y1+1.5)/size,v1:1-(y0-1.5)/size,aspect:(x1-x0+3)/(y1-y0+3),bbox:[x0,y0,x1,y1]}));
@@ -275,12 +282,12 @@ function createIvoryWindBatch(group,cameraNormal,right,front){
     let x,y,z,tu=u,tv=v,alpha=q.alpha;
     if(q.mode===0){
       const a=q.phase+u*q.span,edge=Math.sin(u*Math.PI)**.32,rr=q.r*(1+Math.sin(a*3+q.seed)*.015)+(v-.5)*q.height*.18;
-      x=q.x+(right.x*Math.cos(a)+front.x*Math.sin(a))*rr;y=q.y+v*q.height*edge+Math.sin(a*2+q.phase*.3)*q.height*.06;z=q.z+(right.z*Math.cos(a)+front.z*Math.sin(a))*rr;
+      x=q.x+(right.x*Math.cos(a)+front.x*Math.sin(a))*rr;y=q.y+v*q.height*1.3*edge+Math.sin(a*2+q.phase*.3)*q.height*.06;z=q.z+(right.z*Math.cos(a)+front.z*Math.sin(a))*rr;
       alpha*=.28+.72*edge;
     }else if(q.mode===1){
       // A narrow rear S-column is bent in world space, independent of the
       // low ring. Its authored width and gaps never become a filled cone.
-      const width=Math.min(q.height*frame.aspect,q.r*.9)*(1-u*.28),bend=Math.sin(u*Math.PI*2-q.phase*.7+q.seed)*q.r*.13*u;
+      const width=q.height*frame.aspect*(1-u*.28),bend=Math.sin(u*Math.PI*2-q.phase*.7+q.seed)*q.r*.13*u;
       x=q.x+right.x*(bend+(v-.5)*width)+front.x*Math.sin(u*4+q.phase)*q.r*.04*u;y=q.y+u*q.height;z=q.z+right.z*(bend+(v-.5)*width)+front.z*Math.sin(u*4+q.phase)*q.r*.04*u;
       tu=v;tv=u;alpha*=1-smooth((u-.93)/.07);
     }else if(q.mode===2){
@@ -315,7 +322,7 @@ function createIvoryWindBatch(group,cameraNormal,right,front){
     if(n)for(const name of['position','uv','windAlpha']){const a=geometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
     peakVertices=Math.max(peakVertices,n);totalDrops+=frameDrops;
   }
-  function snapshot(){return{version:'W.05.4',vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,ringStrips,helicalBands,columns,wisps,groundSweeps,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),alphaFringeSuppression:[.15,.75],geometry:'actual world-space partial cylindrical ring strips/helical strips with rear S-column and sparse wisps; not a filled cone/disk',depthTest:true,depthWrite:false};}
+  function snapshot(){return{version:'W.05.4',vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,ringStrips,helicalBands,columns,wisps,groundSweeps,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),alphaFringeSuppression:[.15,.75],paintPalette:{underEdge:'#668d86',ivoryCore:'#fffbe9',mapping:'same texture sample luminance separates painted cool under-edge from ivory core'},lowRingHeightScale:1.3,columnWidth:'natural cropped artwork aspect; original height unchanged',geometry:'actual world-space partial cylindrical ring strips/helical strips with rear S-column and sparse wisps; not a filled cone/disk',depthTest:true,depthWrite:false};}
   function reset(){clear();peakVertices=totalDrops=0;}
   return{ready,queue,clear,flush,snapshot,reset,dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();atlas?.dispose();mesh.removeFromParent();}};
 }
@@ -922,12 +929,12 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         const burning=carrier==='fire'||!!mods.fire;
         world(a.x,a.y,.075,aWorld);
         if(!burning){
-          air.queue(0,aWorld.x,aWorld.y,aWorld.z,r*.97,r*.49,rot,fade*.9,a.id||0,Math.PI*1.03);
-          air.queue(0,aWorld.x,aWorld.y+.07,aWorld.z,r*.92,r*.36,rot+Math.PI*.96,fade*.67,(a.id||0)+7,Math.PI*.86);
-          air.queue(4,aWorld.x,aWorld.y-.025,aWorld.z,r*.98,.1,-rot*.38,fade*.18,a.id||0);
+          air.queue(0,aWorld.x,aWorld.y,aWorld.z,r*.97,r*.49,rot,fade,a.id||0,Math.PI*1.03);
+          air.queue(0,aWorld.x,aWorld.y+.07,aWorld.z,r*.92,r*.36,rot+Math.PI*.96,fade*.92,(a.id||0)+7,Math.PI*.86);
+          air.queue(4,aWorld.x,aWorld.y-.025,aWorld.z,r*.98,.1,-rot*.38,fade*.28,a.id||0);
           if(carrier==='wind'){
-            world(a.x-r*.14,a.y-r*.32,.16,bWorld);air.queue(1,bWorld.x,bWorld.y,bWorld.z,r,worldHeight*.87,(a.age||0)*1.8,fade*.78,a.id||0);
-            air.queue(2,bWorld.x,bWorld.y+.05,bWorld.z,r,worldHeight*.77,-rot*.7,fade*.67,(a.id||0)+3);
+            world(a.x-r*.14,a.y-r*.32,.16,bWorld);air.queue(1,bWorld.x,bWorld.y,bWorld.z,r,worldHeight*.87,(a.age||0)*1.8,fade,a.id||0);
+            air.queue(2,bWorld.x,bWorld.y+.05,bWorld.z,r,worldHeight*.77,-rot*.7,fade*.9,(a.id||0)+3);
             for(let j=0;j<2;j++){
               const u=((a.age||0)*.54+j*.47)%1,angle=rot+j*Math.PI*.9;world(a.x+Math.cos(angle)*r*1.05,a.y+Math.sin(angle)*r*1.05,.35+u*worldHeight*.72,bWorld);
               air.queue(3,bWorld.x,bWorld.y,bWorld.z,r*.48,.1,rot+j,fade*Math.sin(u*Math.PI)*.55,(a.id||0)+j);
