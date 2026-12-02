@@ -1,0 +1,1859 @@
+{
+  "game": "怪诞小法师",
+  "version": "W.08",
+  "releaseCommit": "73f7012",
+  "dateUTC": "2026-12-02",
+  "automatedTests": {
+    "total": 36,
+    "passed": 36
+  },
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "publicOriginalSpeedOpening": {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w08&practice=3",
+    "browser": "156.0.8078.79",
+    "scope": "390×844 mobile-simulated Chromium. Actual original-speed native touchscreen actions, unmodified browser clock and regular UI choices. Diagnostic snapshots read only.",
+    "version": "怪诞小法师 · 万色魔法园 W.08",
+    "title": "倒影钟楼",
+    "opening": {
+      "chapter": 3,
+      "chain": [
+        "ice",
+        "mirror"
+      ],
+      "level": 1,
+      "ranks": {
+        "ice": 1,
+        "wind": 0,
+        "fire": 0,
+        "lightning": 0,
+        "mirror": 1
+      },
+      "tower": {
+        "relic": null,
+        "shield": false,
+        "echoHits": 0,
+        "rings": []
+      },
+      "phase": "play",
+      "experiment": {
+        "id": "echo-strike",
+        "label": "让分身的三次复放各自命中敌人",
+        "target": 3,
+        "current": 0,
+        "done": false
+      }
+    },
+    "fps": {
+      "measuredSeconds": 14.0,
+      "softwareSubmissionsPerSecond": 18.5,
+      "p95FrameMs": 116.6,
+      "phases": {
+        "play": 260
+      }
+    },
+    "results": [],
+    "nativeTouches": 45,
+    "mirrorHurtCount": 25,
+    "initialCampaign": {
+      "unlockedChapter": 1,
+      "lightningUnlocked": false,
+      "mirrorUnlocked": false,
+      "towerSealUnlocked": false,
+      "completedChapters": [],
+      "completedExperiments": [],
+      "persistent": false
+    },
+    "sameLocalStorage": true,
+    "afterReload": {
+      "unlockedChapter": 1,
+      "lightningUnlocked": false,
+      "mirrorUnlocked": false,
+      "towerSealUnlocked": false,
+      "completedChapters": [],
+      "completedExperiments": [],
+      "persistent": false
+    },
+    "clipGameStart": 2.166699999999998,
+    "failedRequests": [],
+    "contextLoss": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "softwareWebGL": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        292,
+        633
+      ],
+      "canvasCSS": [
+        390,
+        844
+      ],
+      "samples": 4
+    },
+    "assetsMatched": 39,
+    "gameplayMilestones": {
+      "first-echo": {
+        "time": 1.3166000000000009,
+        "phase": "play",
+        "hp": 80,
+        "visibleMirrors": 1
+      },
+      "opening-ring": {
+        "time": 9.316300000000046,
+        "phase": "play",
+        "hp": 80,
+        "visibleMirrors": 1
+      }
+    },
+    "film": {
+      "durationSeconds": 14,
+      "originalSpeed": true,
+      "singleContinuousInterval": true,
+      "fps": 25.0,
+      "gameAudio": true,
+      "audioCalibrationPrecisionSeconds": 0.04,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "25/1",
+          "duration": "14.000000",
+          "nb_frames": "350"
+        },
+        {
+          "codec_name": "aac",
+          "avg_frame_rate": "0/0",
+          "duration": "14.000000",
+          "nb_frames": "615"
+        }
+      ]
+    },
+    "actualAwardChoices": [],
+    "earliestMirrorHit": {
+      "type": "enemyHurt",
+      "id": 21,
+      "time": 1.3000000000000005,
+      "source": "sword",
+      "enemyId": 3,
+      "hp": 1.48,
+      "damage": 0.7200000000000001,
+      "castId": 2,
+      "sourceCastId": 1,
+      "mirrorEchoId": 6,
+      "trialPower": 1,
+      "echoShare": 0.4,
+      "key": "ice>mirror",
+      "sourceId": 7,
+      "x": -3.2610188477036326,
+      "y": 3.333104250963103
+    },
+    "rings": [
+      {
+        "ownerId": 0,
+        "beat": 1,
+        "x": 1.9209381418560363,
+        "y": -0.2571013140604632,
+        "firstAt": 8.049799999999989,
+        "phases": [
+          "warning",
+          "expanding"
+        ],
+        "lastAt": 9.79970000000007,
+        "rangeAtExit": 3.9290846155079193,
+        "lastRadius": 2.5584166666668744,
+        "maxRadius": 3.4
+      },
+      {
+        "ownerId": 0,
+        "beat": 1,
+        "x": 1.9209381418560363,
+        "y": -0.2571013140604632,
+        "firstAt": 8.049799999999989,
+        "phases": [
+          "warning",
+          "expanding"
+        ],
+        "lastAt": 9.79970000000007,
+        "rangeAtExit": 3.9290846155079193,
+        "lastRadius": 2.5584166666668744,
+        "maxRadius": 3.4
+      }
+    ]
+  },
+  "earlierConcurrentOpeningTiming": {
+    "measuredSeconds": 13.8,
+    "softwareSubmissionsPerSecond": 6.81,
+    "p95FrameMs": 333.3,
+    "phases": {
+      "play": 95
+    }
+  },
+  "publicOriginalSpeedFullPractice": {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w08&practice=3",
+    "browser": "156.0.8078.79",
+    "scope": "390×844 mobile-simulated Chromium. Actual original-speed native touchscreen actions, unmodified browser clock and regular UI choices. Diagnostic snapshots read only.",
+    "version": "怪诞小法师 · 万色魔法园 W.08",
+    "title": "倒影钟楼",
+    "opening": {
+      "chapter": 3,
+      "chain": [
+        "ice",
+        "mirror"
+      ],
+      "level": 1,
+      "ranks": {
+        "ice": 1,
+        "wind": 0,
+        "fire": 0,
+        "lightning": 0,
+        "mirror": 1
+      },
+      "tower": {
+        "relic": null,
+        "shield": false,
+        "echoHits": 0,
+        "rings": []
+      },
+      "phase": "play",
+      "experiment": {
+        "id": "echo-strike",
+        "label": "让分身的三次复放各自命中敌人",
+        "target": 3,
+        "current": 0,
+        "done": false
+      }
+    },
+    "fps": {
+      "measuredSeconds": 13.983,
+      "softwareSubmissionsPerSecond": 17.95,
+      "p95FrameMs": 100.0,
+      "phases": {
+        "play": 252
+      }
+    },
+    "results": [
+      {
+        "time": 512.9890999999474,
+        "phase": "won",
+        "kills": 460,
+        "damage": 152,
+        "chain": [
+          "ice",
+          "mirror"
+        ],
+        "experiment": {
+          "id": "echo-strike",
+          "label": "让分身的三次复放各自命中敌人",
+          "target": 3,
+          "current": 3,
+          "done": true
+        },
+        "tower": {
+          "relic": "pendulum",
+          "shield": false,
+          "echoHits": 3,
+          "rings": []
+        },
+        "campaign": {
+          "unlockedChapter": 1,
+          "lightningUnlocked": false,
+          "mirrorUnlocked": false,
+          "towerSealUnlocked": false,
+          "completedChapters": [],
+          "completedExperiments": [],
+          "persistent": false
+        },
+        "champions": [
+          {
+            "kind": "bell-keeper",
+            "name": "双面司钟",
+            "id": 1223,
+            "spawned": true,
+            "defeated": true
+          }
+        ],
+        "ranks": {
+          "ice": 3,
+          "wind": 0,
+          "fire": 0,
+          "lightning": 0,
+          "mirror": 3
+        },
+        "hp": 101,
+        "panel": "独立试玩 · 倒影钟楼\n失拍钟王已击败\n\n本次独立试玩结束。在正式冒险中可保存钟楼印记。\n\n守卫战胜利 · 收杖时装备分身复咒·冰剑\n\n17\n法师等级\n460\n收割怪物\n08:32\n探索用时\n\n实验完成 · 让分身的三次复放各自命中敌人　3/3\n\n再次试玩倒影钟楼\n前往正式冒险"
+      }
+    ],
+    "nativeTouches": 1001,
+    "mirrorHurtCount": 1576,
+    "firstPhysicalBlock": {
+      "event": {
+        "type": "bellBlock",
+        "id": 12648,
+        "time": 494.40649999996066,
+        "source": "bell-wave",
+        "sourceId": 3902,
+        "absorbed": 11,
+        "x": -5.919655312388731,
+        "y": -4.996211738578972
+      },
+      "healthAfter": 112,
+      "bossAlreadyPresent": false
+    },
+    "deliberateShieldTest": {
+      "startSeconds": 210.58706666674246,
+      "hpBefore": 96,
+      "scope": "Native joystick walking toward a visible enemy to verify that the new shield absorbs contact."
+    },
+    "laterMirrorHit": {
+      "type": "enemyHurt",
+      "id": 4587,
+      "time": 210.05373333340873,
+      "source": "sword",
+      "enemyId": 1457,
+      "hp": 6.09,
+      "damage": 0.9100800000000001,
+      "castId": 518,
+      "sourceCastId": 517,
+      "mirrorEchoId": 1462,
+      "trialPower": 1.58,
+      "echoShare": 0.32,
+      "key": "ice>mirror",
+      "sourceId": 1465,
+      "x": -2.973161593599387,
+      "y": 3.8074455444908457
+    },
+    "initialCampaign": {
+      "unlockedChapter": 1,
+      "lightningUnlocked": false,
+      "mirrorUnlocked": false,
+      "towerSealUnlocked": false,
+      "completedChapters": [],
+      "completedExperiments": [],
+      "persistent": false
+    },
+    "sameLocalStorage": true,
+    "afterReload": {
+      "unlockedChapter": 1,
+      "lightningUnlocked": false,
+      "mirrorUnlocked": false,
+      "towerSealUnlocked": false,
+      "completedChapters": [],
+      "completedExperiments": [],
+      "persistent": false
+    },
+    "clipGameStart": 490.8399333332963,
+    "clipBossAtStart": {
+      "id": 3894,
+      "x": -1.7691954995663985,
+      "y": -1.6177048132434533,
+      "r": 0.55,
+      "elite": true,
+      "dead": false,
+      "frozenT": 0,
+      "combatName": "失拍钟王",
+      "chapterRole": "bell-king",
+      "hp": 152,
+      "maxHp": 152
+    },
+    "failedRequests": [],
+    "contextLoss": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "softwareWebGL": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        292,
+        633
+      ],
+      "canvasCSS": [
+        390,
+        844
+      ],
+      "samples": 4
+    },
+    "assetsMatched": 39,
+    "gameplayMilestones": {
+      "first-echo": {
+        "time": 2.0833999999999957,
+        "phase": "play",
+        "hp": 80,
+        "visibleMirrors": 1
+      },
+      "keeper-ring": {
+        "time": 182.17876666671748,
+        "phase": "play",
+        "hp": 96,
+        "visibleMirrors": 2
+      },
+      "relic-choice": {
+        "time": 209.7737666667419,
+        "phase": "upgrade",
+        "hp": 96,
+        "visibleMirrors": 2
+      },
+      "shield-and-echo": {
+        "time": 211.18696666674293,
+        "phase": "play",
+        "hp": 96,
+        "visibleMirrors": 2
+      },
+      "king-ring": {
+        "time": 492.0565333332956,
+        "phase": "play",
+        "hp": 112,
+        "visibleMirrors": 2
+      },
+      "second-beat": {
+        "time": 493.5232333332945,
+        "phase": "play",
+        "hp": 112,
+        "visibleMirrors": 0
+      },
+      "result-1": {
+        "time": 512.9890999999474,
+        "phase": "won",
+        "hp": 101,
+        "visibleMirrors": 0
+      }
+    },
+    "film": {
+      "durationSeconds": 14,
+      "originalSpeed": true,
+      "singleContinuousInterval": true,
+      "fps": 25.0,
+      "gameAudio": true,
+      "audioCalibrationPrecisionSeconds": 0.04,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "25/1",
+          "duration": "14.000000",
+          "nb_frames": "350"
+        },
+        {
+          "codec_name": "aac",
+          "avg_frame_rate": "0/0",
+          "duration": "14.000000",
+          "nb_frames": "619"
+        }
+      ]
+    },
+    "actualAwardChoices": [
+      {
+        "time": 209.7737666667419,
+        "selected": "护心钟摆",
+        "kind": "relic",
+        "id": "pendulum",
+        "options": [
+          "回声棱镜",
+          "护心钟摆"
+        ]
+      }
+    ],
+    "earliestMirrorHit": {
+      "type": "enemyHurt",
+      "id": 21,
+      "time": 1.300066666666665,
+      "source": "sword",
+      "enemyId": 3,
+      "hp": 1.48,
+      "damage": 0.7200000000000001,
+      "castId": 2,
+      "sourceCastId": 1,
+      "mirrorEchoId": 6,
+      "trialPower": 1,
+      "echoShare": 0.4,
+      "key": "ice>mirror",
+      "sourceId": 7,
+      "x": -3.262791910714858,
+      "y": 3.6761125600988698
+    },
+    "rings": [
+      {
+        "ownerId": 0,
+        "beat": 1,
+        "x": 5.881619511806011,
+        "y": 8.858939169541996,
+        "firstAt": 8.166499999999983,
+        "phases": [
+          "warning",
+          "expanding"
+        ],
+        "lastAt": 9.633300000000059,
+        "rangeAtExit": 5.469565024433018,
+        "lastRadius": 2.1420000000002086,
+        "maxRadius": 3.4
+      },
+      {
+        "ownerId": 0,
+        "beat": 1,
+        "x": -1.6332084499285304,
+        "y": 9.456913894454964,
+        "firstAt": 45.17003333334101,
+        "phases": [
+          "warning",
+          "expanding"
+        ],
+        "lastAt": 46.76993333334091,
+        "rangeAtExit": 3.9099999999999664,
+        "lastRadius": 2.516499999999722,
+        "maxRadius": 3.4
+      },
+      {
+        "ownerId": 3894,
+        "beat": 2,
+        "x": -5.192533056560873,
+        "y": -9.845626307825576,
+        "firstAt": 505.30603333328656,
+        "phases": [
+          "warning",
+          "expanding"
+        ],
+        "lastAt": 507.789333333285,
+        "rangeAtExit": 6.067718821364329,
+        "lastRadius": 5.447919999992808,
+        "maxRadius": 5.5
+      },
+      {
+        "ownerId": 3894,
+        "beat": 1,
+        "x": -3.467276772831267,
+        "y": -13.825849451942974,
+        "firstAt": 510.85583333328276,
+        "phases": [
+          "warning",
+          "expanding"
+        ],
+        "lastAt": 512.705833333281,
+        "rangeAtExit": 6.155486153713105,
+        "lastRadius": 3.7433333333275303,
+        "maxRadius": 5.5
+      },
+      {
+        "ownerId": 3894,
+        "beat": 2,
+        "x": -3.467276772831267,
+        "y": -13.825849451942974,
+        "firstAt": 512.1057333332818,
+        "phases": [
+          "warning"
+        ],
+        "lastAt": 512.705833333281,
+        "rangeAtExit": 6.155486153713105,
+        "lastRadius": 0.85,
+        "maxRadius": 5.5
+      }
+    ]
+  },
+  "localFormalReturningPlayer": {
+    "scope": "Unmodified story progress: a genuinely earned W.07 chapter 1 browser profile completed W.07.1 chapter 2 in a normal-clock Chromium touch session. Its untouched same-origin Playwright storage_state then entered the updated W.08 formal third chapter in normal time. All combat, relic, victory, and retry/save state came from the actual UI. No authored unlocks or HP changes.",
+    "viewport": [
+      390,
+      844
+    ],
+    "physicalIPhone": false,
+    "oldBuild": {
+      "commit": "7905e40",
+      "pass": true,
+      "inputProfileSha256": "16ae3b5aca6959b17c06affae4943ac99168f1b3da7b87bc3a9890f633819309",
+      "chapter2Clear": {
+        "phase": "won",
+        "t": 420.7662333332984,
+        "hp": 88,
+        "kills": 282,
+        "bossDamage": 115,
+        "campaign": {
+          "unlockedChapter": 2,
+          "lightningUnlocked": true,
+          "mirrorUnlocked": true,
+          "completedChapters": [
+            1,
+            2
+          ],
+          "completedExperiments": [
+            "triple-arc"
+          ],
+          "persistent": true
+        }
+      }
+    },
+    "campaignTransfer": {
+      "sha256": "5420c04c50738ea89efdf1d657f3025e2b1194952baecb45d848efc9c39ffa0b",
+      "chapterReceipts": [
+        {
+          "chapter": 2,
+          "outcome": "won",
+          "experiment": true
+        },
+        {
+          "chapter": 1,
+          "outcome": "won",
+          "experiment": false
+        }
+      ]
+    },
+    "firstEntry": {
+      "chapter": 3,
+      "campaign": {
+        "unlockedChapter": 3,
+        "lightningUnlocked": true,
+        "mirrorUnlocked": true,
+        "towerSealUnlocked": false,
+        "completedChapters": [
+          1,
+          2
+        ],
+        "completedExperiments": [
+          "triple-arc"
+        ],
+        "persistent": true
+      },
+      "chain": [
+        "ice",
+        "mirror"
+      ],
+      "version": "怪诞小法师 · 万色魔法园 W.08",
+      "practice": false
+    },
+    "realFirstGhost": {
+      "time": 1.0499000000000007,
+      "count": 1
+    },
+    "relicChoice": {
+      "at": 204.3,
+      "contents": [
+        {
+          "id": "prism",
+          "title": "回声棱镜",
+          "description": "本局分身的复放伤害提高 35%。每一位分身都会受益。",
+          "key": "prism",
+          "kind": "relic"
+        },
+        {
+          "id": "pendulum",
+          "title": "护心钟摆",
+          "description": "分身命中时为你套上一层护盾，抵挡一次伤害。破盾 10 秒后，分身再次命中可补盾。",
+          "key": "pendulum",
+          "kind": "relic"
+        }
+      ],
+      "sameRankUnboostedInFlightEcho": {
+        "type": "enemyHurt",
+        "id": 4290,
+        "time": 204.3311333333898,
+        "source": "sword",
+        "enemyId": 1352,
+        "hp": 0.426,
+        "damage": 0.9100800000000001,
+        "x": 8.392358504324964,
+        "y": 3.8890162475569783,
+        "mirrorEchoId": 1375,
+        "castId": 490,
+        "sourceId": 1380,
+        "echoShare": 0.32
+      },
+      "sameRankNewCastEcho": {
+        "type": "enemyHurt",
+        "id": 4345,
+        "time": 206.41450000005773,
+        "source": "sword",
+        "enemyId": 1394,
+        "hp": 2.927,
+        "damage": 1.2286080000000001,
+        "x": 4.078710607364737,
+        "y": 5.679380747775518,
+        "mirrorEchoId": 1392,
+        "castId": 495,
+        "sourceId": 1395,
+        "echoShare": 0.43200000000000005
+      }
+    },
+    "warningsByBeat": {
+      "1": [
+        {
+          "time": 203.36816666671956,
+          "ringId": 1371,
+          "beat": 1,
+          "ownerId": 1190
+        },
+        {
+          "time": 490.82223333330086,
+          "ringId": 3772,
+          "beat": 1,
+          "ownerId": 3765
+        },
+        {
+          "time": 497.43879999996216,
+          "ringId": 3822,
+          "beat": 1,
+          "ownerId": 3765
+        },
+        {
+          "time": 504.0550666666234,
+          "ringId": 3880,
+          "beat": 1,
+          "ownerId": 3765
+        }
+      ],
+      "2": [
+        {
+          "time": 491.9888333332999,
+          "ringId": 3773,
+          "beat": 2,
+          "ownerId": 3765
+        },
+        {
+          "time": 498.60533333329454,
+          "ringId": 3823,
+          "beat": 2,
+          "ownerId": 3765
+        },
+        {
+          "time": 505.2050666666225,
+          "ringId": 3881,
+          "beat": 2,
+          "ownerId": 3765
+        }
+      ]
+    },
+    "chapter3Clear": {
+      "phase": "won",
+      "t": 510.42166666661814,
+      "hp": 74,
+      "kills": 471,
+      "bossDamage": 152,
+      "campaign": {
+        "unlockedChapter": 3,
+        "lightningUnlocked": true,
+        "mirrorUnlocked": true,
+        "towerSealUnlocked": true,
+        "completedChapters": [
+          1,
+          2,
+          3
+        ],
+        "completedExperiments": [
+          "triple-arc",
+          "echo-strike"
+        ],
+        "persistent": true
+      },
+      "experiment": {
+        "id": "echo-strike",
+        "label": "让分身的三次复放各自命中敌人",
+        "target": 3,
+        "current": 3,
+        "done": true
+      },
+      "champions": [
+        {
+          "kind": "bell-keeper",
+          "name": "双面司钟",
+          "id": 1190,
+          "spawned": true,
+          "defeated": true
+        }
+      ]
+    },
+    "afterPageReload": {
+      "unlockedChapter": 3,
+      "lightningUnlocked": true,
+      "mirrorUnlocked": true,
+      "towerSealUnlocked": true,
+      "completedChapters": [
+        1,
+        2,
+        3
+      ],
+      "completedExperiments": [
+        "triple-arc",
+        "echo-strike"
+      ],
+      "persistent": true
+    },
+    "browserChecks": {
+      "pass": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "requestsFailed": [],
+      "contextLost": [],
+      "browser": "156.0.8078.79",
+      "gl": {
+        "webgl2": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 4,
+        "contextAttributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "drawingBuffer": [
+          292,
+          633
+        ],
+        "canvasCSS": [
+          390,
+          844
+        ],
+        "devicePixelRatio": 1,
+        "lost": false
+      },
+      "nativeTouchEvents": 1424
+    },
+    "versionEvidence": {
+      "initialW08Fight": "294bc6f was the workspace HEAD at start. The mobile screen was captured on entry after that commit, before the shield-outline asset change. The collector retains the last response hash per path across reload, so combat assets are exact but the older initial presentation hashes are not separately archived.",
+      "entryScreenshotTimestamp": "2026-12-02T14:43:42.064121+00:00",
+      "finalReload": "73f7012",
+      "runtimeSourcesThatDifferedBetweenStartAndReload": [
+        "wizard-lab/atelier/tower-art.js",
+        "wizard-lab/atelier/trial-main.js",
+        "wizard-lab/chapter-trial.html"
+      ],
+      "sameGameplayAcrossBothCommits": true,
+      "actualLatestResponseBytesMatched": true,
+      "resourceCount": 39,
+      "resourceSha256": {
+        "wizard-lab/chapter-trial.html": "91bfe4ef3b2b9795b7e23357285b445e8c04d05db89be0bd040d203abb19cc79",
+        "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+        "wizard-lab/atelier/trial.css": "45e49c78892f7291df2317f65d9c160617afcea00948d557c9a675b835c3a710",
+        "wizard-lab/atelier/trial-feedback.css": "7c8cfcd222dd5ca8fbf7cad8f78591319fa48d38f5d64b4eb0fd32473f160976",
+        "wizard-lab/atelier/chapter.css": "b7bd08e88457d6c5a2643a07e3fd3f822567f080a363890f97aa83d613c17b02",
+        "wizard-lab/atelier/spell-page-stamp.js": "91300374fba3dd938c20f8ddd42f7b27e933fec03a8869ab9b3e69fbb5e28db0",
+        "wizard-lab/atelier/trial-main.js": "23c6f83d4a9016f83b5b72821fd42b2b990cb9650d61e06300c47a2897fcaa17",
+        "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+        "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+        "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+        "wizard-lab/atelier/trial-readout.js": "5c3c547e1f51b9112ffdf2a14ce20a530886071bc1719fdf08484439db22c2f8",
+        "wizard-lab/atelier/trial-battle.js": "4062e65a26c5bfab0d44d64592a6c68e4390803228bc54c23749e01e24d1c7b7",
+        "wizard-lab/atelier/trial-feedback.js": "2254a4335fa579e2f1b96be1911aba2f444dd2e349cffd232bd51174d45c52ed",
+        "wizard-lab/atelier/spells.js": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099",
+        "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+        "wizard-lab/atelier/trial-journal.js": "e1c3279552ec4820ccd0b7bba6d916ffcb58bace6da52f15a41ce0961d2c5bbd",
+        "wizard-lab/atelier/audio.js": "4ee7398af14a2ecb984cd6e96bf7f1d65608fc6c6a9f2cd01e126b3922efb353",
+        "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+        "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+        "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+        "wizard-lab/atelier/mirror-echoes.js": "4fc0670da5f0076d094619678dbcd603bd80b1cf4d83bd01b8b2a42b7d9bc283",
+        "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+        "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+        "wizard-lab/atelier/simulation.js": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73",
+        "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+        "wizard-lab/atelier/wind-battle.js": "c8862c975d50c6f96c48f82c60f76a453e31a72bd3731187ce203e06489cf422",
+        "wizard-lab/atelier/chapter-journal.js": "56e4390d84b43b8aefa9fa4da033ec4240fc1dd496fd6480976ce0c4f667f4c2",
+        "wizard-lab/atelier/tower-art.js": "04eabfe21e1f890625a9402f0faee1d7d33df886602934f0fa7f65c736666074",
+        "wizard-lab/atelier/mirror-chapter.js": "c7101faa00f6994515937575785723a897dba50f03f41b7a2d03b2ed68b5736e",
+        "wizard-lab/atelier/chapter-battle.js": "6f3ca7a779da6f82ebd7d05ea405a3b91113c09ecc742a251f3f9e8b0c8481dc",
+        "wizard-lab/atelier/wind-combat-renderer.js": "6b650fd2c6e4e52acf2a5102dda8a86666f68def15ae5a2fec7637386f25ef5f",
+        "wizard-lab/atelier/wind-readout.js": "04cfd0bbdffe9368e7ac4618b5eb97898cbfde1849f277e33b62223baf94fc14",
+        "wizard-lab/atelier/wind-forms.js": "3619e2a6d1f1ab597d7999dc974c5b9799e372e9229d62e33629af5a6f45eb62",
+        "wizard-lab/atelier/chapter-art.js": "8acf8094bd2e5444225d9b39c23d40fa89e9974ef5049a784c872e4eb36f7d74",
+        "wizard-lab/atelier/combat-renderer.js": "a06af90222ea72b488f7c1b73299a683d7f04715b3b315a542ecceb6f8c52da4",
+        "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+        "wizard-lab/atelier/assets/wind-forms.png": "dd637b8253d088e7c4a9369236414ee06f56c939b5120f7fa950ecbb4a638d75",
+        "wizard-lab/atelier/assets/ivory-wind-atlas.png": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+        "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d"
+      }
+    }
+  },
+  "localFormalChapterTwoToThree": {
+    "url": "http://127.0.0.1:3986/wizard-lab/chapter-trial.html?v=w08",
+    "scope": "Formal campaign with the authentic exported Act-I victory browser profile from the full native test. Restored unmodified via Playwright storage_state. Normal clock, normal input and real damage, no game-state writes. Data for this run is independent from the practice and clock-based validation.",
+    "browser": "156.0.8078.79",
+    "nativeTouchEvents": 747,
+    "buttons": {
+      "next": "带镜像进倒影钟楼　↗",
+      "replay": "带镜像重返回廊"
+    },
+    "rewardReplay": {
+      "phase": "play",
+      "chapter": 3,
+      "chain": [
+        "ice",
+        "mirror"
+      ],
+      "ghostCount": 1,
+      "campaign": {
+        "unlockedChapter": 3,
+        "lightningUnlocked": true,
+        "mirrorUnlocked": true,
+        "towerSealUnlocked": false,
+        "completedChapters": [
+          1,
+          2
+        ],
+        "completedExperiments": [
+          "triple-arc"
+        ],
+        "persistent": true
+      }
+    },
+    "persisted": {
+      "unlockedChapter": 3,
+      "lightningUnlocked": true,
+      "mirrorUnlocked": true,
+      "towerSealUnlocked": false,
+      "completedChapters": [
+        1,
+        2
+      ],
+      "completedExperiments": [
+        "triple-arc"
+      ],
+      "persistent": true
+    },
+    "pass": true,
+    "gl": {
+      "webgl2": true,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "samples": 4,
+      "contextAttributes": {
+        "alpha": true,
+        "antialias": true,
+        "depth": true,
+        "desynchronized": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "high-performance",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": false,
+        "stencil": false,
+        "xrCompatible": false
+      },
+      "drawingBuffer": [
+        240,
+        420
+      ],
+      "canvasCSS": [
+        320,
+        560
+      ],
+      "devicePixelRatio": 1,
+      "lost": false
+    },
+    "outcomes": [
+      {
+        "phase": "won",
+        "t": 419.2458333333066,
+        "hp": 68,
+        "kills": 306,
+        "bossDamage": 115,
+        "campaign": {
+          "unlockedChapter": 3,
+          "lightningUnlocked": true,
+          "mirrorUnlocked": true,
+          "towerSealUnlocked": false,
+          "completedChapters": [
+            1,
+            2
+          ],
+          "completedExperiments": [
+            "triple-arc"
+          ],
+          "persistent": true
+        },
+        "experiment": {
+          "id": "triple-arc",
+          "label": "让同一道雷电连中三只敌人",
+          "target": 3,
+          "current": 3,
+          "done": true
+        },
+        "champions": [
+          {
+            "kind": "summoner",
+            "name": "铜铃孢母",
+            "id": 118,
+            "spawned": true,
+            "defeated": true
+          },
+          {
+            "kind": "charger",
+            "name": "琉璃角兽",
+            "id": 347,
+            "spawned": true,
+            "defeated": true
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "requestsFailed": [],
+    "contextLost": [],
+    "matches": true,
+    "flow": "Genuine formal Chapter 1 receipt, original-speed Chapter 2 victory under W.08, selection of the primary button, immediate ice + mirror Chapter 3 play / actual visible ghost, persistence after refresh. The secondary replay button visibility and label were checked only.",
+    "inputProfileSha256": "16ae3b5aca6959b17c06affae4943ac99168f1b3da7b87bc3a9890f633819309",
+    "matchedReleaseSourceCount": 39,
+    "sourceCommit": "73f7012"
+  },
+  "publicMobileWebKit": {
+    "passed": true,
+    "environment": "Linux mobile WebKit, native Playwright touch, 390×844 and 320×640 CSS",
+    "urlBase": "https://wanxiang-cloud-tour.pages.dev",
+    "physicalIPhone": false,
+    "wechat": false,
+    "flows": {
+      "legacy": {
+        "version": "怪诞小法师 · 花园试炼 W.06.2",
+        "seed": 29911,
+        "initial": [
+          "ice"
+        ],
+        "hit": {
+          "id": 10,
+          "type": "enemyHurt",
+          "time": 1.0313333333333348,
+          "age": 0.021666666666666664,
+          "duration": 0.18,
+          "ttl": 0.18,
+          "enemyId": 3,
+          "enemyType": "mote",
+          "elite": false,
+          "x": -2.7337109844248273,
+          "y": 0.4333553055530181,
+          "damage": 1.8,
+          "hp": 2.2,
+          "source": "sword",
+          "sourceId": 4,
+          "dirX": -0.8258403566925018,
+          "dirY": -0.5639039858504294,
+          "spellKey": "ice",
+          "key": "ice",
+          "chain": [
+            "ice"
+          ],
+          "carrier": "ice",
+          "shape": "sword",
+          "colors": [
+            "#45caff",
+            "#f2fcff"
+          ],
+          "fxkey": "ice",
+          "mods": {
+            "ice": 0,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "counts": {
+            "ice": 1,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 0,
+            "mirror": 0
+          },
+          "configVersion": 1,
+          "castId": 1,
+          "trialPower": 1,
+          "echoShare": 0,
+          "fireLimit": 1,
+          "projectileId": 4,
+          "impactX": -2.477700473850152,
+          "impactY": 0.6081655411666513
+        }
+      },
+      "fresh": {
+        "chapterLocks": {
+          "1": false,
+          "2": true,
+          "3": true
+        },
+        "view": {
+          "unlockedChapter": 1,
+          "lightningUnlocked": false,
+          "mirrorUnlocked": false,
+          "towerSealUnlocked": false,
+          "completedChapters": [],
+          "completedExperiments": [],
+          "persistent": true
+        }
+      },
+      "tower": {
+        "viewport": [
+          390,
+          844
+        ],
+        "startButton": "开始第三关试玩",
+        "compactEntry": {
+          "start": [
+            35,
+            536,
+            250,
+            48
+          ],
+          "width": 320,
+          "horizontalOverflow": false
+        },
+        "opening": [
+          "ice",
+          "mirror"
+        ],
+        "mirrorHit": {
+          "time": 1.3330000000000004,
+          "id": 21,
+          "enemyId": 2,
+          "source": "sword",
+          "castId": 2,
+          "sourceCastId": 1,
+          "mirrorEchoId": 6,
+          "damage": 0.7200000000000001,
+          "hp": 2.48,
+          "chain": [
+            "ice",
+            "mirror"
+          ]
+        },
+        "bell": {
+          "rings": [
+            {
+              "id": 132,
+              "type": "bellWarning",
+              "time": 7.999999999999981,
+              "age": 0,
+              "duration": 1.1000000000000005,
+              "ttl": 1.1000000000000005,
+              "ringId": 43,
+              "ownerId": 0,
+              "x": 1.75,
+              "y": 2.3,
+              "beat": 1,
+              "maxRadius": 3.4,
+              "releaseAt": 9.099999999999982
+            },
+            {
+              "id": 149,
+              "type": "bellStrike",
+              "time": 9.114666666666693,
+              "age": 0.03733333333333333,
+              "duration": 0.45,
+              "ttl": 0.45,
+              "ringId": 43,
+              "ownerId": 0,
+              "x": 1.75,
+              "y": 2.3,
+              "beat": 1
+            }
+          ],
+          "samples": [
+            {
+              "seconds": 7.999999999999981,
+              "id": 43,
+              "ownerId": 0,
+              "x": 1.75,
+              "y": 2.3,
+              "maxRadius": 3.4,
+              "halfWidth": 0.17,
+              "minRadius": 0.85,
+              "radius": 0.85,
+              "damage": 4,
+              "beat": 1,
+              "phase": "warning",
+              "progress": 0,
+              "hit": false,
+              "warnAt": 7.999999999999981,
+              "strikeAt": 9.099999999999982,
+              "speed": 2.5,
+              "renderedCount": 1,
+              "chapterVisible": true
+            },
+            {
+              "seconds": 9.152000000000028,
+              "id": 43,
+              "ownerId": 0,
+              "x": 1.75,
+              "y": 2.3,
+              "maxRadius": 3.4,
+              "halfWidth": 0.17,
+              "minRadius": 0.85,
+              "radius": 0.9800000000001144,
+              "damage": 4,
+              "beat": 1,
+              "phase": "expanding",
+              "progress": 0.05098039215690764,
+              "hit": false,
+              "warnAt": 7.999999999999981,
+              "strikeAt": 9.099999999999982,
+              "speed": 2.5,
+              "renderedCount": 1,
+              "chapterVisible": true
+            }
+          ],
+          "maximumGhosts": 1,
+          "quest": {
+            "id": "echo-strike",
+            "label": "让分身的三次复放各自命中敌人",
+            "target": 3,
+            "current": 3,
+            "done": true
+          },
+          "visual": {
+            "chapter": 3,
+            "visible": true,
+            "eliteRoles": [],
+            "ringCount": 1,
+            "shieldVisible": false,
+            "clockhouseTriangles": 10288
+          }
+        },
+        "restart": [
+          "ice",
+          "mirror"
+        ],
+        "afterReturn": {
+          "unlockedChapter": 1,
+          "lightningUnlocked": false,
+          "mirrorUnlocked": false,
+          "towerSealUnlocked": false,
+          "completedChapters": [],
+          "completedExperiments": [],
+          "persistent": true
+        },
+        "storageUnchanged": true
+      },
+      "wind": {
+        "first": {
+          "time": 1.0073333333333347,
+          "id": 12,
+          "enemyId": 6,
+          "source": "lightning",
+          "windForm": "storm-cloud",
+          "castId": 1,
+          "damage": 1.15,
+          "hp": 2.85,
+          "chain": [
+            "wind",
+            "lightning"
+          ]
+        },
+        "swapped": {
+          "time": 2.6109999999999958,
+          "id": 22,
+          "enemyId": 6,
+          "source": "lightning",
+          "windForm": "gale-lance",
+          "castId": 2,
+          "damage": 1.7,
+          "hp": 0,
+          "chain": [
+            "lightning",
+            "wind"
+          ]
+        },
+        "viewport": [
+          320,
+          640
+        ]
+      },
+      "corridor": {
+        "title": "试玩 · 琉璃回廊　雷链三连 1/3",
+        "opening": [
+          "lightning"
+        ],
+        "hit": {
+          "time": 0.7833333333333341,
+          "id": 10,
+          "enemyId": 6,
+          "source": "lightning",
+          "castId": 1,
+          "damage": 2.3,
+          "hp": 1.7,
+          "chain": [
+            "lightning"
+          ]
+        }
+      }
+    },
+    "errors": [],
+    "consoleErrors": [],
+    "requestsFailed": [],
+    "touches": {
+      "legacy": 1,
+      "fresh": 3,
+      "tower": 6,
+      "wind": 2,
+      "corridor": 1
+    },
+    "contextLoss": [],
+    "browserVersion": "26.5",
+    "mismatches": [],
+    "resourceCounts": {
+      "legacy": 27,
+      "fresh": 39,
+      "tower": 39,
+      "wind": 40,
+      "corridor": 39
+    },
+    "verifiedAssetsCommit": "73f7012",
+    "commitMismatches": []
+  },
+  "pairedFixedStepTrials": {
+    "scope": "Real chapter classes at 1/60 game step. Real kills and XP choices, no injection of rewards, HP or progress. Paired encounters use the same seeds. Ranger steers through legal positions using visible mob locations and warnings. This is a Node simulation, not a device test.",
+    "runtime": {
+      "mirror-chapter.js": "983eaa5066b7d850c0466a550bdba5e9a13361378f250d5701c70ed8074aab12",
+      "chapter-battle.js": "6f3ca7a779da6f82ebd7d05ea405a3b91113c09ecc742a251f3f9e8b0c8481dc",
+      "wind-battle.js": "c8862c975d50c6f96c48f82c60f76a453e31a72bd3731187ce203e06489cf422",
+      "trial-battle.js": "4062e65a26c5bfab0d44d64592a6c68e4390803228bc54c23749e01e24d1c7b7",
+      "simulation.js": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73"
+    },
+    "repeatedSeeds": [
+      37071,
+      29911,
+      32017,
+      19951,
+      73321
+    ],
+    "runs": [
+      {
+        "seed": 37071,
+        "policy": "dodge",
+        "relic": "prism",
+        "experimentAt": 4,
+        "relicAt": 205.4,
+        "ringHpDealt": 4,
+        "ringIds": 14,
+        "guards": 0,
+        "blocks": 0,
+        "echoDamageAfter": 1248.612,
+        "firstEcho": {
+          "t": 1.383,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 514.5,
+          "hp": 104,
+          "kills": 495,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 29911,
+        "policy": "dodge",
+        "relic": "prism",
+        "experimentAt": 3.8,
+        "relicAt": 221.85,
+        "ringHpDealt": 4,
+        "ringIds": 16,
+        "guards": 0,
+        "blocks": 0,
+        "echoDamageAfter": 1212.729,
+        "firstEcho": {
+          "t": 1.383,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 517.3,
+          "hp": 112,
+          "kills": 501,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 32017,
+        "policy": "dodge",
+        "relic": "prism",
+        "experimentAt": 3.8,
+        "relicAt": 210.817,
+        "ringHpDealt": 4,
+        "ringIds": 12,
+        "guards": 0,
+        "blocks": 0,
+        "echoDamageAfter": 1224.661,
+        "firstEcho": {
+          "t": 1.467,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 509.933,
+          "hp": 112,
+          "kills": 493,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 19951,
+        "policy": "dodge",
+        "relic": "prism",
+        "experimentAt": 3.8,
+        "relicAt": 208.283,
+        "ringHpDealt": 4,
+        "ringIds": 15,
+        "guards": 0,
+        "blocks": 0,
+        "echoDamageAfter": 1260.715,
+        "firstEcho": {
+          "t": 1.433,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 517.633,
+          "hp": 104,
+          "kills": 497,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 73321,
+        "policy": "dodge",
+        "relic": "prism",
+        "experimentAt": 3.8,
+        "relicAt": 203.217,
+        "ringHpDealt": 4,
+        "ringIds": 12,
+        "guards": 0,
+        "blocks": 0,
+        "echoDamageAfter": 1176.948,
+        "firstEcho": {
+          "t": 1.417,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 511.3,
+          "hp": 112,
+          "kills": 481,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 37071,
+        "policy": "dodge",
+        "relic": "pendulum",
+        "experimentAt": 4,
+        "relicAt": 205.4,
+        "ringHpDealt": 4,
+        "ringIds": 14,
+        "guards": 1,
+        "blocks": 0,
+        "echoDamageAfter": 980.49,
+        "firstEcho": {
+          "t": 1.383,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 515.05,
+          "hp": 104,
+          "kills": 467,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 29911,
+        "policy": "dodge",
+        "relic": "pendulum",
+        "experimentAt": 3.8,
+        "relicAt": 221.85,
+        "ringHpDealt": 4,
+        "ringIds": 16,
+        "guards": 1,
+        "blocks": 0,
+        "echoDamageAfter": 885.174,
+        "firstEcho": {
+          "t": 1.383,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 512.917,
+          "hp": 104,
+          "kills": 458,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 32017,
+        "policy": "dodge",
+        "relic": "pendulum",
+        "experimentAt": 3.8,
+        "relicAt": 210.817,
+        "ringHpDealt": 4,
+        "ringIds": 14,
+        "guards": 1,
+        "blocks": 0,
+        "echoDamageAfter": 966.427,
+        "firstEcho": {
+          "t": 1.467,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 516.4,
+          "hp": 112,
+          "kills": 474,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 19951,
+        "policy": "dodge",
+        "relic": "pendulum",
+        "experimentAt": 3.8,
+        "relicAt": 208.283,
+        "ringHpDealt": 15,
+        "ringIds": 16,
+        "guards": 1,
+        "blocks": 1,
+        "echoDamageAfter": 978.148,
+        "firstEcho": {
+          "t": 1.433,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 521.917,
+          "hp": 93,
+          "kills": 472,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 73321,
+        "policy": "dodge",
+        "relic": "pendulum",
+        "experimentAt": 3.8,
+        "relicAt": 203.217,
+        "ringHpDealt": 4,
+        "ringIds": 13,
+        "guards": 1,
+        "blocks": 0,
+        "echoDamageAfter": 889.482,
+        "firstEcho": {
+          "t": 1.417,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 515.367,
+          "hp": 112,
+          "kills": 450,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 37071,
+        "policy": "stand",
+        "relic": "pendulum",
+        "experimentAt": 3.8,
+        "relicAt": 202.8,
+        "ringHpDealt": 29,
+        "ringIds": 5,
+        "guards": 4,
+        "blocks": 4,
+        "echoDamageAfter": 600.713,
+        "firstEcho": {
+          "t": 1.383,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "lost",
+          "t": 388.933,
+          "hp": 0,
+          "kills": 366,
+          "bossDamage": 0,
+          "reason": "contact"
+        }
+      },
+      {
+        "seed": 29911,
+        "policy": "stand",
+        "relic": "pendulum",
+        "experimentAt": 6.2,
+        "relicAt": 200.383,
+        "ringHpDealt": 29,
+        "ringIds": 5,
+        "guards": 4,
+        "blocks": 4,
+        "echoDamageAfter": 378.729,
+        "firstEcho": {
+          "t": 1.267,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "lost",
+          "t": 320.833,
+          "hp": 0,
+          "kills": 289,
+          "bossDamage": 0,
+          "reason": "contact"
+        }
+      },
+      {
+        "seed": 32017,
+        "policy": "stand",
+        "relic": "pendulum",
+        "experimentAt": 3.8,
+        "relicAt": 210.417,
+        "ringHpDealt": 36,
+        "ringIds": 6,
+        "guards": 3,
+        "blocks": 3,
+        "echoDamageAfter": 187.264,
+        "firstEcho": {
+          "t": 1.483,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "lost",
+          "t": 270.6,
+          "hp": 0,
+          "kills": 236,
+          "bossDamage": 0,
+          "reason": "contact"
+        }
+      },
+      {
+        "seed": 37071,
+        "policy": "ordinary",
+        "relic": "prism",
+        "experimentAt": 4,
+        "relicAt": 209.15,
+        "ringHpDealt": 72,
+        "ringIds": 14,
+        "guards": 0,
+        "blocks": 0,
+        "echoDamageAfter": 1249.206,
+        "firstEcho": {
+          "t": 1.383,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 516.65,
+          "hp": 58,
+          "kills": 504,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 29911,
+        "policy": "ordinary",
+        "relic": "prism",
+        "experimentAt": 3.8,
+        "relicAt": 215.433,
+        "ringHpDealt": 72,
+        "ringIds": 15,
+        "guards": 0,
+        "blocks": 0,
+        "echoDamageAfter": 1212.622,
+        "firstEcho": {
+          "t": 1.383,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 515.667,
+          "hp": 50,
+          "kills": 485,
+          "bossDamage": 152,
+          "reason": null
+        }
+      },
+      {
+        "seed": 32017,
+        "policy": "ordinary",
+        "relic": "prism",
+        "experimentAt": 3.8,
+        "relicAt": 206.017,
+        "ringHpDealt": 87,
+        "ringIds": 14,
+        "guards": 0,
+        "blocks": 0,
+        "echoDamageAfter": 1237.75,
+        "firstEcho": {
+          "t": 1.467,
+          "id": 6,
+          "cast": 2,
+          "source": "sword",
+          "damage": 0.72
+        },
+        "result": {
+          "phase": "won",
+          "t": 514.817,
+          "hp": 47,
+          "kills": 497,
+          "bossDamage": 152,
+          "reason": null
+        }
+      }
+    ],
+    "sampleDistinctEchoes": [
+      {
+        "time": 1.383,
+        "castId": 2,
+        "ghostId": 6,
+        "enemyId": 2,
+        "damage": 0.72
+      },
+      {
+        "time": 2.633,
+        "castId": 4,
+        "ghostId": 12,
+        "enemyId": 2,
+        "damage": 0.68
+      },
+      {
+        "time": 3.833,
+        "castId": 6,
+        "ghostId": 18,
+        "enemyId": 15,
+        "damage": 0.72
+      }
+    ],
+    "paired": {
+      "prism/dodge": {
+        "sample": 5,
+        "won": 5,
+        "endGameTimeRange": [
+          509.933,
+          517.633
+        ],
+        "waveDamage": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "damageBlockedEventCount": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pendulum/dodge": {
+        "sample": 5,
+        "won": 5,
+        "endGameTimeRange": [
+          512.917,
+          521.917
+        ],
+        "waveDamage": [
+          4,
+          4,
+          4,
+          15,
+          4
+        ],
+        "damageBlockedEventCount": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "prism/ordinary": {
+        "sample": 3,
+        "won": 3,
+        "endGameTimeRange": [
+          514.817,
+          516.65
+        ],
+        "waveDamage": [
+          72,
+          72,
+          87
+        ],
+        "damageBlockedEventCount": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pendulum/stand": {
+        "sample": 3,
+        "won": 0,
+        "endGameTimeRange": [
+          270.6,
+          388.933
+        ],
+        "waveDamage": [
+          29,
+          29,
+          36
+        ],
+        "damageBlockedEventCount": [
+          4,
+          4,
+          3
+        ]
+      }
+    },
+    "experimentTimingNote": "A start with ice and mirror lets this introductory observation complete on the first three echo contacts in roughly 4–6 seconds. Stage difficulty is carried by later foes, the relic fork and ring attacks."
+  }
+}

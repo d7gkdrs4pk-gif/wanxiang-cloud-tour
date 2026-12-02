@@ -1,3 +1,15 @@
+# 凤鸣山门｜项目状态 V1.76
+
+**怪诞小法师 W.08 · 倒影钟楼**（2026-12-02）。[直接试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w08&practice=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w08) · [原速触控录像与通关记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w08/)。
+
+W.07 的第二关胜利记录会直接开放第三关。霜镜杖以冰剑、镜像两枚一阶法术开局。三次不同分身实际打中敌人即可完成「分身三响」实验。开场的试钟让玩家先学会在预警后避开扩张的声环。3:00 起双面司钟参战，击败后从两件本局遗物中选择。回声棱镜提高分身复放伤害 35%。护心钟摆由分身命中充能，可挡一次实际伤害，破盾十秒后再次命中能补盾。取得遗物后，8:10 起失拍钟王登场，其两道钟波相隔 1.15 秒。正式首胜将钟楼印记写入手记，独立试玩不写进度。
+
+运行源 `294bc6f`，`73f7012` 加深了护盾外沿，使浅色时盘地面上也能看清法师周身的护罩。钟楼模型、庭院地纹、首领外观、钟声和印记均为本项目制作。[美术与素材记录](../../wizard-lab/atelier/SOURCES.md)
+
+正式转场已走通。从旧版真实首关存档打完第二关，点「带镜像进倒影钟楼」可直接入场。另一次正式冒险沿用旧版两关胜利记录，选回声棱镜后同阶分身单次伤害从 0.91008 升至 1.228608，8 分 30 秒击败钟王，刷新后印记仍在。公网独立试玩选护心钟摆，8 分 33 秒左右通关，击杀 460 个敌人。钟王的一道声环被盾挡掉 11 点，后续无盾时声环实际扣了 11 点；独立试玩的正式存档内容始终一致。
+
+36 项自动测试通过。390×844 云端 Chromium 的两段 14 秒触控原速录像含游戏原声，SwiftShader 软件绘制提交速率分别为开场 18.50 帧/秒、钟王 17.95 帧/秒。公网 Linux WebKit 26.5 通过 390×844 和 320×640 的触控入场与练习隔离检查；尚无实体 iPhone 或微信真机测试。
+
 # 凤鸣山门｜项目状态 V1.75
 
 **怪诞小法师 W.07.1 · 风系换序**（2026-12-02）。[同场试玩雷云与雷枪](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w071&practice=wind&pair=lightning) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w071) · [原速录像与命中记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w071/)。

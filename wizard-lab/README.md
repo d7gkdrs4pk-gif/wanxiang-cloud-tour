@@ -1,3 +1,11 @@
+# W.08 · 倒影钟楼
+
+[直接试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w08&practice=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w08) · [触控实录与通关记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w08/)
+
+第二关首胜取回的镜像书页可以带进倒影钟楼。如果当前浏览器已有第二关胜利记录，打开正式冒险即可进入。霜镜杖从第一发冰剑开始就有分身跟着出手。钟楼地面先亮出一圈刻度，钟响后才有声波向外推进。钟波经过时，紧贴钟心和退到最大半径外都能避开。
+
+三分钟左右到来的双面司钟掉落本局遗物。「回声棱镜」将每位分身的复放伤害提高 35%。选「护心钟摆」后，分身实际命中会给法师套上抵挡一次伤害的护盾。护盾破裂十秒后，下一次分身命中可重新套盾。选好遗物，八分十秒起迎战「失拍钟王」。它会敲出相隔 1.15 秒的两道声波。正式首胜的「钟楼印记」保存在当前浏览器的冒险手记中。直接试玩不写入手记。
+
 # W.07.1 · 风系换序
 
 [同场试雷云与雷枪](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w071&practice=wind&pair=lightning) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w071) · [风系实战录像及命中记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w071/)
