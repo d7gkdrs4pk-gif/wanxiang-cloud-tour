@@ -18,8 +18,8 @@ const definitions = {
     description: '立体旋风卷向敌群，留下清楚的螺旋风带。',
     modifierDescription: '改变前一法术轨迹：冰剑环绕成轮，其余主体卷成旋涡。' },
   mirror: { name: '镜像', glyph: '镜', shape: 'mirror-bolts', primaryColor: '#f16fb8', accentColor: '#ffe5fc',
-    description: '棱镜般的魔力弹分向敌人。',
-    modifierDescription: '增加前一法术的副本与展开数量。' }
+    description: '召唤半透明小法师，延迟复放一道聚焦魔弹；接入元素后复放该元素法术。',
+    modifierDescription: '追加一位分身，稍晚一步复放本次法术；最多两位，不递归复制。' }
 };
 export const SPELLS = Object.freeze(Object.fromEntries(SPELL_ORDER.map(id => {
   const d = definitions[id];
@@ -93,6 +93,9 @@ export function compileSpellChain(input = ['ice']) {
   const counts = emptyCounts(), mods = emptyCounts();
   for (let i = 0; i < nodes.length; i++) { counts[nodes[i]]++; if (i) mods[nodes[i]]++; }
   const key = nodes.join('>'), topology = topologyFor(carrier, counts, mods);
+  const baseNodes=nodes.filter(id=>id!=='mirror'),mirrorCount=Math.min(2,counts.mirror);
+  const mirrorBase=mirrorCount&&baseNodes.length?compileSpellChain(baseNodes):null;
+  const mirrorName=mirrorCount?`分身复咒${mirrorBase?'·'+mirrorBase.name:''}`:null;
   const primaryColor = base.primaryColor;
   const accentColor = nodes.length > 1 ? SPELLS[nodes[nodes.length - 1]].primaryColor : base.accentColor;
   const colors = [primaryColor, accentColor];
@@ -109,9 +112,10 @@ export function compileSpellChain(input = ['ice']) {
   };
   return frozen({
     version: 'W.05', key, nodes, chain: nodes.slice(), carrier,
-    name: familyName(carrier, topology, mods),
+    name: mirrorName||familyName(carrier, topology, mods),
     chainLabel: nodes.map(id => SPELLS[id].name).join(' → '),
-    description: `${base.description}${additions.join('')}`,
+    description: mirrorCount?`首个元素决定法术：${mirrorBase?.name||'聚焦魔弹'}。${mirrorCount}位分身在本体施放后${mirrorCount>1?'0.35／0.65':'0.35'}秒复放，不递归复制；其余元素效果保留。`:`${base.description}${additions.join('')}`,
+    ...(mirrorCount?{echo:{count:mirrorCount,baseNodes:baseNodes.length?baseNodes:['mirror'],baseCarrier:mirrorBase?.carrier||'mirror',delays:mirrorCount>1?[.35,.65]:[.35],recursive:false}}:{}),
     counts, mods, modifiers: { ...mods }, effects,
     primaryColor, accentColor, color: primaryColor, colors,
     delivery: { kind: carrier, shape: base.shape },

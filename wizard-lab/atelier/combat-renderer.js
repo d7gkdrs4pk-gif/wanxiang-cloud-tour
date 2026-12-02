@@ -28,7 +28,7 @@ const VISUAL_BUDGET=Object.freeze({version:'W.05.4',maxPools:19,instancedPools:1
   steamDamageRadius:'event.r, fixed circle',steamCosmeticRadiusMultiplier:1.25});
 const COVERAGE_KEYS=['autoGather','manualGather','muzzle','projectileHeads','projectileTrailSegments',
   'iceFlowers','chainLinks','chainBranches','steamBursts','steamRings','steamPuffs','spawnRings','haloInstances',
-  'swordProjectiles','swordOrbitBlades','tornadoSwords','windupSwords','swordFittings','fireballProjectiles','fireOrbitBodies','tornadoAreas','windRibbons','mirrorProjectiles','mirrorOrbitBodies','lightningOrbitBodies','mirrorEchoes','orbitAreas','areaPulses','fireBursts','electricMainArcs','electricAmbientArcs','electricBranches','electricSecondaryBranches','electricGroundCrawls','electricImpactNodes','fireTongues','fireGroundFlows','fireEmbers','fireSmoke','windRingStrips','windHelicalBands','windColumns','windWisps','windGroundSweeps'];
+  'swordProjectiles','swordOrbitBlades','tornadoSwords','windupSwords','swordFittings','fireballProjectiles','fireOrbitBodies','tornadoAreas','windRibbons','mirrorProjectiles','mirrorOrbitBodies','lightningOrbitBodies','mirrorEchoes','orbitAreas','mirrorMuzzles','mirrorProjectileHeads','mirrorFadeShards','areaPulses','fireBursts','electricMainArcs','electricAmbientArcs','electricBranches','electricSecondaryBranches','electricGroundCrawls','electricImpactNodes','fireTongues','fireGroundFlows','fireEmbers','fireSmoke','windRingStrips','windHelicalBands','windColumns','windWisps','windGroundSweeps'];
 
 // One bounded, non-instanced ribbon draw contains every electrical filament.
 // Alpha is interpolated across the strip, providing soft optical glow without
@@ -482,7 +482,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   const dummy=new THREE.Object3D(), color=new THREE.Color(), baseColor=new THREE.Color();
   const frozenColor=new THREE.Color('#79bfdf'), flashColor=new THREE.Color(C.cream);
   const position=new THREE.Vector3(), aWorld=new THREE.Vector3(), bWorld=new THREE.Vector3(),electricGround=new THREE.Vector3();
-  const liveStaffTip=new THREE.Vector3();let hasStaffTip=false;
+  const liveStaffTip=new THREE.Vector3(),emitterWorld=new THREE.Vector3();let hasStaffTip=false,getMirrorStaffTip=null;
   const v1=new THREE.Vector3(), v2=new THREE.Vector3(), q1=new THREE.Quaternion(), q2=new THREE.Quaternion();
   const weaponX=new THREE.Vector3(),weaponY=new THREE.Vector3(),weaponZ=new THREE.Vector3(),weaponMatrix=new THREE.Matrix4();
   const euler=new THREE.Euler(0,0,0,'YXZ'), cloudMap=softTexture(true), shadowMap=softTexture(false),spellMap=spellTexture();
@@ -494,7 +494,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   const coverage=Object.fromEntries(COVERAGE_KEYS.map(k=>[k,0])),peakCoverage={...coverage};
   const stats={version:'W.05.4',softwareRendering,frames:0,eventCount:0,visibleEnemies:0,visibleModels:0,frozenEnemies:0,
     activeEffects:0,drawCalls:0,triangles:0,peakDrawCalls:0,peakTriangles:0,poolOverflows:0,
-    cosmeticBudgetDrops:0,cosmeticEventEvictions:0,lastActualHit:null,lastChainHit:null,lastSteam:null,lastEliteImpact:null,lastSpellHit:null,lastFireBurst:null};
+    cosmeticBudgetDrops:0,cosmeticEventEvictions:0,echoTipResolutions:0,echoTipFallbacks:0,lastEchoEmitter:null,lastActualHit:null,lastChainHit:null,lastSteam:null,lastEliteImpact:null,lastSpellHit:null,lastFireBurst:null};
 
   function world(x,y,h=0,out=position) {
     return out.copy(origin).addScaledVector(right,x).addScaledVector(front,y).addScaledVector(up,h);
@@ -598,10 +598,12 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     }
   }
   function mirrorBolt(at,direction,size=.78,alpha=1){
-    q1.copy(billboard);q2.setFromAxisAngle(Z,-Math.atan2(direction.dot(right),direction.dot(cameraUp)));q1.multiply(q2);
-    put(mirrors,at.x,at.y,at.z,size,size,size,'#bc2b95',alpha,q1);
+    // W057: focused arcane energy, not a spinning leaf/prism silhouette.
+    // The short actual-path trail is drawn separately from the same shot ID.
+    put(orbs,at.x,at.y,at.z,size*.19,size*.19,size*.19,'#ad43db',alpha);
     bWorld.copy(at).addScaledVector(cameraNormal,.055);
-    put(mirrors,bWorld.x,bWorld.y,bWorld.z,size*.64,size*.83,size*.55,'#ffd2f5',alpha*.94,q1);
+    put(orbs,bWorld.x,bWorld.y,bWorld.z,size*.105,size*.105,size*.105,'#efffff',alpha*.98);
+    haloWorld(at,size*.57,size*.57,'#78e4ed',alpha*.73,visualNow*.6);
   }
   function ribbon(x,y,h,r,height,tint,alpha,rotation=0){
     // Shared orbit/pulse wind is a low curved strip, never a green cone.
@@ -712,22 +714,46 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     return e?.elite||e?.type==='elite'?1.94:(e?.frozenT||0)>0?.99:.95;
   }
   let latestSnapshotTime=0;
+  function emitterTip(e,out=emitterWorld){
+    if(e?.mirrorEchoId!==undefined&&e.mirrorEchoId!==null){
+      const resolved=getMirrorStaffTip?.(e.mirrorEchoId,out);
+      let source='ghost';
+      if(resolved){if(resolved!==out)out.copy(resolved);stats.echoTipResolutions++;}
+      else if(e.staffTip){out.fromArray(e.staffTip);source='cached';}
+      else{
+        const x=e.originX??e.fromX??e.x,y=e.originY??e.fromY??e.y;
+        if(!Number.isFinite(x)||!Number.isFinite(y))return null;
+        // A vanished echo keeps its own source. Never jump to the hero's wand.
+        world(x,y,1.08,out);source='origin';stats.echoTipFallbacks++;
+      }
+      stats.lastEchoEmitter={mirrorEchoId:e.mirrorEchoId,source,tip:out.toArray(),eventType:e.type||e.kind||'projectile'};
+      return out;
+    }
+    return hasStaffTip?out.copy(liveStaffTip):null;
+  }
+  function emitterEvent(e){
+    if(e?.mirrorEchoId===undefined||e.mirrorEchoId===null)return e;
+    const tip=emitterTip(e);
+    return tip?{...e,staffTip:tip.toArray()}:e;
+  }
   function accept(events,staffTip) {
     for(const e of events||[]){
       if(e.id!==undefined&&seen.has(e.id))continue;
       if(e.id!==undefined){seen.add(e.id);if(seen.size>512)seen.delete(seen.values().next().value);}
       stats.eventCount++;
-      if(e.type==='spellWindup'||e.type==='autoWindup'){
-        addFX('autoGather',e,Math.max(.18,e.duration||e.releaseAt-e.time||.31));
+      if(e.type==='spellWindup'||e.type==='autoWindup'||e.type==='mirrorWindup'){
+        addFX('autoGather',emitterEvent(e),Math.max(.18,e.duration||e.releaseAt-e.time||.31));
+      }else if(e.type==='mirrorRelease'){
+        addFX('echoFade',e,.24);
       }else if(e.type==='enemySpawn'&&e.entry==='growth'){
         addFX('spawn',e,.5);
       }else if(e.type==='spellShot'&&e.projectileId!==undefined){
-        const launch={born:visualNow,carrier:carrierOf(e),configVersion:e.configVersion,tip:staffTip?[staffTip.x,staffTip.y,staffTip.z]:null};
+        const tip=emitterTip(e),launch={born:visualNow,carrier:carrierOf(e),configVersion:e.configVersion,mirrorEchoId:e.mirrorEchoId,tip:tip?tip.toArray():null};
         launches.set(e.projectileId,launch);
-        if(staffTip)sampleTrail(launch,staffTip.x,staffTip.y,staffTip.z,visualNow-(e.age||0));
-        if(visualNow-lastMuzzle>.045){addFX('muzzle',e,.2);lastMuzzle=visualNow;}
+        if(tip)sampleTrail(launch,tip.x,tip.y,tip.z,visualNow-(e.age||0));
+        if(visualNow-lastMuzzle>.045){addFX('muzzle',emitterEvent(e),.2);lastMuzzle=visualNow;}
       }else if(e.type==='spellCast'){
-        if(visualNow-lastMuzzle>.045){addFX('muzzle',e,.2);lastMuzzle=visualNow;}
+        if(visualNow-lastMuzzle>.045){addFX('muzzle',emitterEvent(e),.2);lastMuzzle=visualNow;}
       }else if(e.type==='spellHit'||e.type==='freeze'){
         const launch=launches.get(e.projectileId);
         if(launch){world(e.x,e.y,impactHeight(e.enemyId),aWorld);sampleTrail(launch,aWorld.x,aWorld.y,aWorld.z,visualNow-(e.age||0));}
@@ -741,8 +767,10 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
           if(p.type==='chain'&&(p.event.sourceId??p.event.castId)===(e.sourceId??e.castId)&&p.event.index===(e.index||0)-1){previous=p.event;break;}
         }
         const targetHeight=impactHeight(e.enemyId);
-        const fromCaster=carrierOf(e)==='lightning'&&!modsOf(e).wind&&Math.hypot((e.fromX??99)-(latestPlayer?.x||0),(e.fromY??99)-(latestPlayer?.y||0))<.45;
-        addFX('chain',{...e,staffTip:(e.index||0)===0&&fromCaster&&staffTip?[staffTip.x,staffTip.y,staffTip.z]:null,
+        const echo=e.mirrorEchoId!==undefined&&e.mirrorEchoId!==null;
+        const fromCaster=echo?e.fromCaster===true:carrierOf(e)==='lightning'&&!modsOf(e).wind&&Math.hypot((e.fromX??99)-(latestPlayer?.x||0),(e.fromY??99)-(latestPlayer?.y||0))<.45;
+        const tip=(e.index||0)===0&&fromCaster?emitterTip(e):null;
+        addFX('chain',{...e,staffTip:tip?tip.toArray():null,
           fromHeight:previous?.targetHeight||.98,targetHeight,chipHeight:targetHeight},.78);
         stats.lastActualHit={kind:'chain',id:e.id,enemyId:e.enemyId,index:e.index,time:e.time};
         stats.lastChainHit={id:e.id,enemyId:e.enemyId,index:e.index,time:e.time,fromX:e.fromX,fromY:e.fromY,x:e.x,y:e.y};
@@ -791,7 +819,19 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   }
   function drawFX(f,age) {
     const e=f.event,k=clamp(age/f.duration);
-    if(f.type==='chain'){
+    if(f.type==='echoFade'){
+      // Three tiny prism glints only accompany the departing ghost. They are
+      // neither projectile heads nor targets and share the existing pool.
+      const alpha=smooth((age-.07)/.035)*(1-smooth((age-.12)/.12))*.72;
+      if(alpha>.005)for(let j=0;j<3;j++){
+        const angle=j*TAU/3+(e.mirrorEchoId||0)*.31,reach=.18+ease(k)*.22;
+        world(e.x+Math.cos(angle)*reach,e.y+Math.sin(angle)*reach,.58+j*.12+ease(k)*.14,aWorld);
+        const size=(.11+j*.03)*(1-k*.3),before=mirrors.n;
+        q1.copy(billboard);q2.setFromAxisAngle(Z,angle+k*.7);q1.multiply(q2);
+        put(mirrors,aWorld.x,aWorld.y,aWorld.z,size,size,size,(e.echoIndex||0)%2?'#ffd0f4':'#b9fbff',alpha,q1);
+        coverage.mirrorFadeShards+=mirrors.n-before;
+      }
+    }else if(f.type==='chain'){
       world(e.fromX??latestPlayer?.x??e.x,e.fromY??latestPlayer?.y??e.y,e.fromHeight||.98,aWorld);
       if((e.index||0)===0&&e.staffTip)aWorld.fromArray(e.staffTip);
       world(e.x,e.y,e.targetHeight||.98,bWorld);
@@ -887,22 +927,23 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       const before=halos.n;
       const manual=f.type==='gather',muzzle=f.type==='muzzle';
       const a=muzzle?1-smooth(k):.45+.5*smooth(k),size=muzzle?.92:(manual?.65:.45)+(manual?.4:.25)*k;
-      if(hasStaffTip){
-        haloWorld(liveStaffTip,size,size,primary(e),a,-k*.5);
-        haloWorld(liveStaffTip,size*.55,size*.55,accent(e),a*.96,k*.7);
-        put(orbs,liveStaffTip.x,liveStaffTip.y,liveStaffTip.z,.065,.065,.065,accent(e),a,floorQ);
+      const tip=e.mirrorEchoId!==undefined&&e.mirrorEchoId!==null?emitterTip(e):hasStaffTip?liveStaffTip:null;
+      if(tip){
+        haloWorld(tip,size,size,primary(e),a,-k*.5);
+        haloWorld(tip,size*.55,size*.55,accent(e),a*.96,k*.7);
+        put(orbs,tip.x,tip.y,tip.z,.065,.065,.065,accent(e),a,floorQ);
         if(!muzzle&&carrierOf(e)==='ice'){
           // This is a non-damaging preparation pose tied to a real windup.
           // The gold guard and full blade stay visible before the fast launch.
           const count=1+Math.min(1,modsOf(e).mirror||0);
           for(let i=0;i<count;i++){
-            bWorld.copy(liveStaffTip).addScaledVector(right,.2+i*.48).addScaledVector(up,.04+Math.sin(visualNow*5+i)*.045);
+            bWorld.copy(tip).addScaledVector(right,.2+i*.48).addScaledVector(up,.04+Math.sin(visualNow*5+i)*.045);
             v2.copy(up).multiplyScalar(.88).addScaledVector(right,.47+i*.15).normalize();
             sword(bWorld,v2,1.06,.56+.44*smooth(k));coverage.windupSwords++;
           }
         }
       }
-      if(halos.n>before)coverage[muzzle?'muzzle':manual?'manualGather':'autoGather']++;
+      if(halos.n>before){coverage[muzzle?'muzzle':manual?'manualGather':'autoGather']++;if(muzzle&&e.mirrorEchoId!==undefined&&e.mirrorEchoId!==null)coverage.mirrorMuzzles++;}
     }else if(f.type==='spawn'){
       const r=.22+.4*ease(k),a=(1-smooth(k))*.72;
       const before=rings.n;floor(rings,e.x,e.y,.025,r,r,'#8051ca',a);
@@ -910,13 +951,12 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     }
   }
   function projectiles(snapshot,staffTip) {
-    let echoSlots=32;
     for(const p of snapshot.projectiles||[]){
       const target=aliveMap.get(p.targetId),tx=target?.x??p.x+(p.dirX??0),ty=target?.y??p.y+(p.dirY??1);
       const travelled=Math.hypot(p.x-(p.fromX??p.x),p.y-(p.fromY??p.y));
       const u=clamp(travelled/Math.max(.05,travelled+Math.hypot(tx-p.x,ty-p.y)));
       let launch=launches.get(p.id);
-      if(!launch){launch={born:visualNow,carrier:carrierOf(p),tip:staffTip?[staffTip.x,staffTip.y,staffTip.z]:null};launches.set(p.id,launch);}
+      if(!launch){const source=emitterTip(p);launch={born:visualNow,carrier:carrierOf(p),configVersion:p.configVersion,mirrorEchoId:p.mirrorEchoId,tip:source?source.toArray():null};launches.set(p.id,launch);}
       const tip=launch.tip,targetH=impactHeight(p.targetId);
       const startH=tip?tip[1]-origin.y:1.35,h=startH*(1-u)+targetH*u;
       world(p.x,p.y,h,aWorld);
@@ -933,13 +973,8 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         fireball(aWorld,v2,.29*birth,1,p.id||0);coverage.fireballProjectiles++;
       }else{
         mirrorBolt(aWorld,v2,.83*birth);coverage.mirrorProjectiles++;
-        // Cosmetic afterimages follow one actual ID. They have no targets/hits.
-        const dx=p.dirX||0,dy=p.dirY||1;
-        for(let j=1;j<=2&&echoSlots>0;j++,echoSlots--){
-          world(p.x-dx*j*.3,p.y-dy*j*.3,h,bWorld);mirrorBolt(bWorld,v2,.7*birth,.28/j);coverage.mirrorEchoes++;
-        }
       }
-      coverage.projectileHeads++;
+      coverage.projectileHeads++;if(p.mirrorEchoId!==undefined&&p.mirrorEchoId!==null)coverage.mirrorProjectileHeads++;
       bodyModifiers(p,p.x,p.y,h,p.age||0);
     }
   }
@@ -1056,11 +1091,11 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   }
   function reset(nextRunId=null) {
     effects.length=0;history.clear();hurts.clear();launches.clear();seen.clear();runId=nextRunId;
-    hasStaffTip=false;lastMuzzle=-99;latestSpell=null;latestConfigVersion=null;electricity.reset();flames.reset();air.reset();
+    hasStaffTip=false;getMirrorStaffTip=null;lastMuzzle=-99;latestSpell=null;latestConfigVersion=null;electricity.reset();flames.reset();air.reset();
     for(const p of pools){p.n=0;p.mesh.count=0;}
     stats.frames=stats.eventCount=stats.visibleEnemies=stats.visibleModels=stats.frozenEnemies=stats.activeEffects=0;
     stats.drawCalls=stats.triangles=stats.peakDrawCalls=stats.peakTriangles=stats.poolOverflows=0;
-    stats.cosmeticBudgetDrops=stats.cosmeticEventEvictions=0;for(const k of COVERAGE_KEYS){coverage[k]=0;peakCoverage[k]=0;}
+    stats.cosmeticBudgetDrops=stats.cosmeticEventEvictions=stats.echoTipResolutions=stats.echoTipFallbacks=0;stats.lastEchoEmitter=null;for(const k of COVERAGE_KEYS){coverage[k]=0;peakCoverage[k]=0;}
     stats.lastActualHit=stats.lastChainHit=stats.lastSteam=stats.lastEliteImpact=stats.lastSpellHit=stats.lastFireBurst=null;
   }
   function update(snapshot,dt,time,events=[],options={}) {
@@ -1069,11 +1104,11 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     latestSnapshotTime=snapshot.time??time??0;visualNow=snapshot.elapsedVisualTime??latestSnapshotTime;
     if(snapshot.configVersion!==undefined&&snapshot.configVersion!==latestConfigVersion){
       latestConfigVersion=snapshot.configVersion;
-      for(let i=effects.length-1;i>=0;i--)if((effects[i].type==='chain'||effects[i].type==='burst'||effects[i].type==='steam'||effects[i].type==='bulge'||effects[i].type==='areaPulse'||effects[i].type==='areaBorn')&&effects[i].event.configVersion!==undefined&&effects[i].event.configVersion!==latestConfigVersion)effects.splice(i,1);
-      for(const[id,l]of launches)if(l.carrier==='fire'&&l.configVersion!==undefined&&l.configVersion!==latestConfigVersion)launches.delete(id);
+      for(let i=effects.length-1;i>=0;i--)if((effects[i].event.mirrorEchoId!==undefined||effects[i].type==='chain'||effects[i].type==='burst'||effects[i].type==='steam'||effects[i].type==='bulge'||effects[i].type==='areaPulse'||effects[i].type==='areaBorn')&&effects[i].event.configVersion!==undefined&&effects[i].event.configVersion!==latestConfigVersion)effects.splice(i,1);
+      for(const[id,l]of launches)if((l.carrier==='fire'||l.mirrorEchoId!==undefined)&&l.configVersion!==undefined&&l.configVersion!==latestConfigVersion)launches.delete(id);
     }
     electricity.clear();flames.clear();air.clear();
-    hasStaffTip=!!options.staffTip;if(hasStaffTip)liveStaffTip.copy(options.staffTip);
+    hasStaffTip=!!options.staffTip;if(hasStaffTip)liveStaffTip.copy(options.staffTip);getMirrorStaffTip=typeof options.getMirrorStaffTip==='function'?options.getMirrorStaffTip:null;
     latestPlayer=snapshot.player;latestSpell=snapshot.spell||latestSpell;aliveMap.clear();for(const e of snapshot.enemies||[])aliveMap.set(e.id,e);
     for(const p of pools)p.n=0;stats.visibleEnemies=stats.visibleModels=stats.frozenEnemies=0;
     for(const k of COVERAGE_KEYS)coverage[k]=0;
@@ -1120,6 +1155,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         return[p.name,{count:p.n,min:p.n?min:0,max,mean:p.n?sum/p.n:0}];
       })),
       pools:Object.fromEntries(pools.map(p=>[p.name,{count:p.n,capacity:p.capacity}])),
+      lastEchoEmitter:stats.lastEchoEmitter?{...stats.lastEchoEmitter,tip:[...stats.lastEchoEmitter.tip]}:null,
       lastActualHit:stats.lastActualHit?{...stats.lastActualHit}:null,
       lastChainHit:stats.lastChainHit?{...stats.lastChainHit}:null,
       lastSpellHit:stats.lastSpellHit?{...stats.lastSpellHit}:null,

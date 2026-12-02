@@ -1,5 +1,5 @@
 import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w05';
-import { compileSpellChain, SPELL_ORDER } from './spells.js?v=w05';
+import { compileSpellChain, SPELL_ORDER } from './spells.js?v=w057a';
 
 const EPS = 1e-9;
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
@@ -37,7 +37,7 @@ export class WizardBattle {
     this.player = { x:p.x,y:p.y,r:p.r,speed:p.speed,hp:p.hp,maxHp:p.hp,
       dirX:0,dirY:1,moving:false,invulnT:0,hurtT:0,autoWindupT:0,lastShotAt:-1,lastComboAt:-1 };
     Object.assign(this.player,this._legalPoint(this.player.x,this.player.y,this.player.r));
-    this.enemies=[]; this.projectiles=[]; this.areas=[]; this.events=[];
+    this.enemies=[]; this.projectiles=[]; this.areas=[]; this.events=[];this.mirrorEchoes=[];
     this.combo={cooldown:0,windup:0,casting:0,canCast:false,targetId:null,targetX:null,targetY:null,route:'ice',reason:''};
     this.lastRejectReason='';
     this.stats={kills:0,casts:0,spellShots:0,spellHits:0,areaPulses:0,fireBursts:0,fireHits:0,
@@ -45,7 +45,7 @@ export class WizardBattle {
       chainCasts:0,chainHits:0,steamCasts:0,steamBursts:0,steamHits:0,consumedFreezes:0,
       actualDamage:0,playerHits:0,playerDamage:0,eliteSpawned:false,eliteDefeated:false,
       eliteDamage:0,eliteWindups:0,eliteImpacts:0,maxEnemies:0,maxProjectiles:0,maxAreas:0,
-      maxOrbitBlades:0,configChanges:0,carrierCasts:Object.fromEntries(IDS.map(id=>[id,0]))};
+      maxOrbitBlades:0,configChanges:0,mirrorSummons:0,mirrorEchoCasts:0,mirrorEchoHits:0,mirrorEchoDamage:0,mirrorFizzles:0,mirrorSkipped:0,maxMirrorEchoes:0,carrierCasts:Object.fromEntries(IDS.map(id=>[id,0]))};
     this.elite={spawned:false,id:null,defeated:false,spawnedAt:null,defeatedAt:null};
     this._autoCooldown=this.rules.auto.initialCooldown; this._pendingAuto=null; this._chains=[];
     this._spawnClock=this.rules.mobs.firstSpawnAt;
@@ -179,7 +179,7 @@ export class WizardBattle {
     const compiled=compileSpellChain(nodes);
     if(!compiled||compiled.nodes.some(id=>!this.ownedSpells.includes(id))){this.lastRejectReason='invalid-chain';return false;}
     this.spellChain=[...compiled.nodes];this.spell=compiled;this.route=compiled.carrier;this.configVersion++;
-    this._pendingAuto=null;this.projectiles=[];this.areas=[];this._chains=[];
+    this._pendingAuto=null;this.projectiles=[];this.areas=[];this._chains=[];this.mirrorEchoes=[];
     this.player.autoWindupT=0;this.combo.windup=this.combo.casting=0;
     this._autoCooldown=Math.max(this.rules.auto.reconfigureDelay,this._autoCooldown);
     this.combo.cooldown=Math.max(this.combo.cooldown,this.rules.auto.reconfigureDelay);
@@ -222,6 +222,7 @@ export class WizardBattle {
     const dx=e.x-origin.x,dy=e.y-origin.y,d=Math.hypot(dx,dy)||1;
     e.hp=Math.max(0,rounded(e.hp-damage));e.hurtT=.16;
     this.stats.actualDamage=rounded(this.stats.actualDamage+damage);
+    if(specialFields.mirrorEchoId!==undefined){this.stats.mirrorEchoHits++;this.stats.mirrorEchoDamage=rounded(this.stats.mirrorEchoDamage+damage);}
     if(e.elite)this.stats.eliteDamage=rounded(this.stats.eliteDamage+damage);
     const hit={enemyId:e.id,enemyType:e.type,elite:e.elite,x:e.x,y:e.y,damage,hp:e.hp,
       source,sourceId,dirX:dx/d,dirY:dy/d,...specialFields};
@@ -278,7 +279,7 @@ export class WizardBattle {
   }
   _finish(phase){
     if(this.phase==='won'||this.phase==='lost')return;
-    this.phase=phase;this.player.moving=false;this._pendingAuto=null;this._chains=[];
+    this.phase=phase;this.player.moving=false;this._pendingAuto=null;this._chains=[];this.mirrorEchoes=[];
     this.combo.windup=this.combo.casting=0;
     this.result={phase,time:this.time,route:this.route,chain:[...this.spellChain],kills:this.stats.kills,
       hp:this.player.hp,eliteDefeated:this.elite.defeated,stats:clone(this.stats)};
@@ -300,24 +301,83 @@ export class WizardBattle {
     return true;
   }
 
-  _releaseAuto(auto){
-    if(auto.payload.configVersion!==this.configVersion)return;
-    const p=this.player,payload=auto.payload,carrier=payload.carrier,rule=this.rules.carriers[carrier];
-    const targets=this._targets();if(!targets.length){this._autoCooldown=.15;return;}
-    const copies=1+(payload.mods.mirror||0),baseCopies=carrier==='mirror'?3:carrier==='ice'?2:1;
-    const count=Math.min(7,baseCopies+(carrier==='mirror'?2:1)*(copies-1));
-    this.stats.casts++;this.stats.carrierCasts[carrier]++;if(auto.manual)this.stats.comboReleases++;
-    this.player.lastShotAt=this.time;
+  // Mirror is a bounded, delayed caster, never a simultaneous projectile-count
+  // multiplier. The saved chain identity stays intact; physics uses its first
+  // non-mirror elemental chain (a focused arc bolt when mirror is alone).
+  _mirrorBasePayload(payload){
+    const nodes=payload.chain.filter(id=>id!=='mirror'),base=compileSpellChain(nodes.length?nodes:['mirror']);
+    return {...payload,carrier:base.carrier,shape:base.delivery.shape,colors:[...base.colors],
+      fxkey:base.visual.fxkey,mods:{...base.mods},counts:{...base.counts},baseChain:[...base.nodes]};
+  }
+  _mirrorEchoPoint(index){
+    // The fixed camera's screen horizontal is map X. Keep silhouettes apart
+    // regardless of target heading, then try legal alternate formations where
+    // a wall or greenhouse would push a side position back into the caster.
+    const p=this.player,side=index===0?-1:1;
+    const offsets=[[side*1.45,-.22],[-side*1.45,-.22],[0,1.3],[0,-1.3],
+      [side*1.2,1.3],[-side*1.2,-1.3],[side*2,.8],[-side*2,-.8]];
+    let best=null,clearance=-1;
+    for(const [dx,dy]of offsets){
+      const q=this._legalPoint(p.x+dx,p.y+dy,p.r);
+      if(!this.terrainLegal(q.x,q.y,p.r))continue;
+      const gap=Math.min(distance(q,p),...this.mirrorEchoes.map(e=>distance(q,e)));
+      if(gap>=.8-EPS)return q;
+      if(gap>clearance){best=q;clearance=gap;}
+    }
+    return best||this._legalPoint(p.x+side*1.45,p.y-.22,p.r);
+  }
+  _scheduleMirrorEchoes(payload,count,aimX,aimY){
+    if(this.phase!=='play')return;
+    this.mirrorEchoes=this.mirrorEchoes.filter(e=>e.configVersion===this.configVersion&&e.endAt>this.time+EPS);
+    const available=Math.max(0,2-this.mirrorEchoes.length),spawnCount=Math.min(2,count,available);
+    for(let i=0;i<spawnCount;i++){
+      const origin=this._mirrorEchoPoint(i);
+      const delay=i===0?.35:.65,e={id:++this._id,sourceCastId:payload.castId,castId:++this._castSerial,
+        configVersion:this.configVersion,...origin,dirX:aimX,dirY:aimY,echoIndex:i,
+        bornAt:this.time,releaseAt:this.time+delay,endAt:this.time+delay+.24,released:false,
+        payload:{...payload,sourceCastId:payload.castId}};
+      this.mirrorEchoes.push(e);this.stats.mirrorSummons++;
+      this._event('mirrorWindup',{...this._payloadFrom(payload),mirrorEchoId:e.id,sourceCastId:e.sourceCastId,
+        castId:e.castId,echoIndex:i,x:e.x,y:e.y,originX:e.x,originY:e.y,dirX:aimX,dirY:aimY,
+        bornAt:e.bornAt,releaseAt:e.releaseAt,endAt:e.endAt,baseChain:[...payload.baseChain]},delay);
+    }
+    if(spawnCount<count){this.stats.mirrorSkipped+=count-spawnCount;
+      this._event('mirrorSkipped',{...this._payloadFrom(payload),reason:'echo-capacity',count:count-spawnCount},.2);}
+    this.stats.maxMirrorEchoes=Math.max(this.stats.maxMirrorEchoes,this.mirrorEchoes.length);
+  }
+  _updateMirrorEchoes(){
+    this.mirrorEchoes=this.mirrorEchoes.filter(e=>e.configVersion===this.configVersion&&e.endAt>this.time+EPS);
+    for(const e of this.mirrorEchoes){
+      if(e.released||this.time+EPS<e.releaseAt)continue;
+      e.released=true;
+      const payload={...e.payload,castId:e.castId,mirrorEchoId:e.id,sourceCastId:e.sourceCastId,
+        echoIndex:e.echoIndex,originX:e.x,originY:e.y};
+      const released=this._releaseAuto({payload,manual:false},e,true);e.fizzled=!released;
+      if(!released)this.stats.mirrorFizzles++;
+      this._event('mirrorRelease',{...this._payloadFrom(payload),x:e.x,y:e.y,dirX:e.dirX,dirY:e.dirY,
+        releaseAt:e.releaseAt,endAt:e.endAt,fizzled:!released},.24);
+      if(this.phase!=='play')break;
+    }
+  }
+  _releaseAuto(auto,origin=this.player,isEcho=false){
+    if(auto.payload.configVersion!==this.configVersion||this.phase!=='play')return false;
+    const mirrorCount=isEcho?0:Math.min(2,auto.payload.counts.mirror||0);
+    const p=origin,payload=mirrorCount?this._mirrorBasePayload(auto.payload):auto.payload,
+      carrier=payload.carrier,rule=this.rules.carriers[carrier];
+    const targets=this._targets(p);if(!targets.length){if(!isEcho)this._autoCooldown=.15;return false;}
+    const copies=1,baseCopies=carrier==='mirror'?1:carrier==='ice'?2:1,count=baseCopies;
+    let emitted=0;
+    if(!isEcho){this.stats.casts++;this.stats.carrierCasts[carrier]++;if(auto.manual)this.stats.comboReleases++;this.player.lastShotAt=this.time;}
     const aimX=targets[0].x-p.x,aimY=targets[0].y-p.y,aimLength=Math.hypot(aimX,aimY)||1;
     p.dirX=aimX/aimLength;p.dirY=aimY/aimLength;
     this._event('spellCast',{...payload,x:p.x,y:p.y,targetId:targets[0].id,
       targetX:targets[0].x,targetY:targets[0].y,targets:count},.28);
     if(carrier==='ice'&&payload.mods.wind>0){
-      this._spawnArea('orbit',payload,rule,targets[0],0,Math.min(8,4+payload.mods.wind+payload.mods.mirror*2));
+      if(this._spawnArea('orbit',payload,rule,targets[0],0,Math.min(8,4+payload.mods.wind),p))emitted++;
     }else if(carrier==='wind'||payload.mods.wind>0){
-      for(let i=0;i<copies;i++)this._spawnArea('tornado',payload,rule,targets[i%targets.length],i,copies);
+      for(let i=0;i<copies;i++)if(this._spawnArea('tornado',payload,rule,targets[i%targets.length],i,copies,p))emitted++;
     }else if(carrier==='lightning'){
-      for(let i=0;i<copies;i++)this._startChain(targets[i%targets.length],payload,3+payload.mods.lightning,rule.damage,false);
+      for(let i=0;i<copies;i++)if(this._startChain(targets[i%targets.length],payload,3+payload.mods.lightning,rule.damage,false,false,p))emitted++;
     }else for(let i=0;i<count;i++){
       if(this.projectiles.length>=this.rules.maxProjectiles)break;
       const target=targets[i%targets.length],dx=target.x-p.x,dy=target.y-p.y,d=Math.hypot(dx,dy)||1;
@@ -325,44 +385,50 @@ export class WizardBattle {
       const kind=carrier==='ice'?'sword':carrier==='fire'?'fireball':'mirror-bolt';
       const shot={...payload,id:++this._id,kind,x:p.x,y:p.y,fromX:p.x,fromY:p.y,targetId:target.id,
         r:rule.r,dirX:Math.cos(a),dirY:Math.sin(a),speed:rule.speed,age:0,life:rule.life,damage:rule.damage+.15*payload.mods.ice};
-      this.projectiles.push(shot);this.stats.spellShots++;if(carrier==='ice')this.stats.frostShots++;
+      this.projectiles.push(shot);emitted++;this.stats.spellShots++;if(carrier==='ice')this.stats.frostShots++;
       this._event('spellShot',{...payload,x:p.x,y:p.y,targetX:target.x,targetY:target.y,targetId:target.id,
         projectileId:shot.id,dirX:shot.dirX,dirY:shot.dirY},.24);
     }
     this.stats.maxProjectiles=Math.max(this.stats.maxProjectiles,this.projectiles.length);
-    this._autoCooldown=rule.interval+.04*(payload.chain.length-1)-this.rules.auto.windup;
+    if(isEcho&&emitted)this.stats.mirrorEchoCasts++;
+    if(!isEcho){
+      this._autoCooldown=rule.interval+.04*(payload.chain.length-1)-this.rules.auto.windup;
+      if(mirrorCount)this._scheduleMirrorEchoes(payload,mirrorCount,p.dirX,p.dirY);
+    }
+    return emitted>0;
   }
 
-  _spawnArea(kind,payload,rule,target,index,count){
+  _spawnArea(kind,payload,rule,target,index,count,origin=this.player){
     if(this.areas.length>=this.rules.maxAreas)return;
     if(kind==='orbit'){
       count=Math.min(count,this.rules.maxOrbitBlades-this.areas.reduce((sum,a)=>sum+(a.bladeCount||0),0));
       if(count<=0)return;
     }
     const tornadoRule=this.rules.carriers.wind;
-    const a={...payload,id:++this._id,kind,x:this.player.x,y:this.player.y,fromX:this.player.x,fromY:this.player.y,
+    const a={...payload,id:++this._id,kind,x:origin.x,y:origin.y,fromX:origin.x,fromY:origin.y,
       r:kind==='orbit'?2.2+.20*payload.mods.wind:tornadoRule.r+.1*payload.mods.wind,
       age:0,life:kind==='orbit'?2.05:tornadoRule.life,rotation:index*Math.PI*2/Math.max(1,count),
-      followPlayer:kind==='orbit',bladeCount:kind==='orbit'?count:0,blades:[],
-      speed:tornadoRule.speed,dirX:this.player.dirX,dirY:this.player.dirY,
+      followPlayer:kind==='orbit'&&payload.mirrorEchoId===undefined,bladeCount:kind==='orbit'?count:0,blades:[],
+      speed:tornadoRule.speed,dirX:origin.dirX,dirY:origin.dirY,
       targetId:target.id,nextPulse:0,pulseIndex:-1,sideEffectStamp:-1,lastHit:new Map(),
       damage:payload.carrier==='wind'?tornadoRule.damage:Math.max(.65,rule.damage*.6),
       copyIndex:index};
     this.areas.push(a);this.stats.maxAreas=Math.max(this.stats.maxAreas,this.areas.length);
     this.stats.maxOrbitBlades=Math.max(this.stats.maxOrbitBlades,this.areas.reduce((sum,item)=>sum+(item.bladeCount||0),0));
     this._event('spellArea',{...payload,x:a.x,y:a.y,areaId:a.id,areaKind:kind,r:a.r,life:a.life},.4);
+    return a;
   }
 
-  _startChain(target,payload,maxTargets,damage,skipFirst=false,suppressFire=false){
+  _startChain(target,payload,maxTargets,damage,skipFirst=false,suppressFire=false,caster=this.player){
     if(this._chains.length>=this.rules.maxChains||this.phase!=='play')return;
-    const origin=skipFirst?{x:target.x,y:target.y}:this.player;
+    const origin=skipFirst?{x:target.x,y:target.y}:caster;
     const c={...payload,id:++this._id,targetId:target.id,index:0,fromX:origin.x,fromY:origin.y,
-      maxTargets:Math.min(7,maxTargets),damage,suppressFire,
+      maxTargets:Math.min(7,maxTargets),damage,suppressFire,fromCaster:!skipFirst,
       originAreaId:payload.kind==='orbit'||payload.kind==='tornado'?payload.id:null,
       originPulseIndex:payload.pulseIndex??null,
       visited:new Set(skipFirst?[target.id]:[]),nextAt:this.time,done:false};
     if(skipFirst){const next=this._chainTarget(c);if(!next)return;c.targetId=next.id;}
-    this._chains.push(c);this.stats.chainCasts++;this._chainHit(c);
+    this._chains.push(c);this.stats.chainCasts++;this._chainHit(c);return c;
   }
   _chainTarget(c){return this.enemies.filter(e=>!e.dead&&!c.visited.has(e.id)&&
     Math.hypot(e.x-c.fromX,e.y-c.fromY)<=this.rules.combo.chainRange+EPS)
@@ -375,6 +441,7 @@ export class WizardBattle {
     const x=target.x,y=target.y;c.visited.add(target.id);
     const hit=this._damageEnemy(target,c.damage,'lightning',c.id,{x:c.fromX,y:c.fromY},'chainHit',{
       ...this._payloadFrom(c),index:c.index,fromX:c.fromX,fromY:c.fromY,
+      ...(c.mirrorEchoId!==undefined?{fromCaster:c.index===0&&c.fromCaster}:{}),
       ...(c.originAreaId!==null?{areaId:c.originAreaId,pulseIndex:c.originPulseIndex}:{})});
     if(hit.damage>0){this.stats.chainHits++;this._freeze(target,c);
       const fire=(c.carrier==='fire'?1:0)+c.mods.fire;if(fire&&!c.suppressFire)this._explode({x,y},c.id,c,fire,c.damage);}
@@ -384,7 +451,9 @@ export class WizardBattle {
     c.targetId=next.id;c.nextAt=this.time+this.rules.combo.chainCadence;
   }
   _payloadFrom(p){return{spellKey:p.spellKey,key:p.key,chain:[...p.chain],carrier:p.carrier,shape:p.shape,
-    colors:[...p.colors],fxkey:p.fxkey,mods:{...p.mods},counts:{...p.counts},configVersion:p.configVersion,castId:p.castId};}
+    colors:[...p.colors],fxkey:p.fxkey,mods:{...p.mods},counts:{...p.counts},configVersion:p.configVersion,castId:p.castId,
+    ...(p.baseChain?{baseChain:[...p.baseChain]}:{}),
+    ...(p.mirrorEchoId!==undefined?{mirrorEchoId:p.mirrorEchoId,sourceCastId:p.sourceCastId,echoIndex:p.echoIndex,originX:p.originX,originY:p.originY}:{})};}
 
   _updateProjectiles(dt){
     for(const p of this.projectiles){if(p.dead)continue;p.age+=dt;
@@ -422,7 +491,7 @@ export class WizardBattle {
     for(const a of this.areas){a.age+=dt;if(a.configVersion!==this.configVersion||a.age>=a.life){a.dead=true;continue;}
       const p=this.player;a.rotation+=dt*(a.kind==='orbit'?4.2:2.4);
       if(a.kind==='orbit'){
-        a.x=p.x;a.y=p.y;a.blades=[];a.pulseIndex=Math.floor(a.age/.32);const hitIds=[];
+        if(a.mirrorEchoId===undefined){a.x=p.x;a.y=p.y;}a.blades=[];a.pulseIndex=Math.floor(a.age/.32);const hitIds=[];
         for(let i=0;i<a.bladeCount;i++){
           if(this.phase!=='play')break;
           const angle=a.rotation+i*Math.PI*2/a.bladeCount,b={index:i,x:a.x+Math.cos(angle)*a.r,y:a.y+Math.sin(angle)*a.r,angle,r:.21};a.blades.push(b);
@@ -526,6 +595,7 @@ export class WizardBattle {
     if(this._pendingAuto){this._pendingAuto.remaining-=dt;p.autoWindupT=Math.max(0,this._pendingAuto.remaining);
       if(this._pendingAuto.remaining<=EPS){const auto=this._pendingAuto;this._pendingAuto=null;this._releaseAuto(auto);}}
     else if(this._autoCooldown<=0)this._beginAuto();
+    this._updateMirrorEchoes();if(this.phase!=='play'){this._refreshCombo();this._syncResult();return;}
     this._updateProjectiles(dt);if(this.phase!=='play'){this._refreshCombo();this._syncResult();return;}
     this._updateAreas(dt);if(this.phase!=='play'){this._refreshCombo();this._syncResult();return;}
     for(const c of this._chains)if(!c.done&&this.time+EPS>=c.nextAt)this._chainHit(c);
@@ -542,11 +612,13 @@ export class WizardBattle {
   }
   snapshot(){
     const areas=this.areas.map(({lastHit,...a})=>a);
+    const mirrorEchoes=this.mirrorEchoes.map(({payload,...e})=>({...e,age:this.time-e.bornAt,
+      phase:e.released?'release':'gather',carrier:payload.carrier,baseChain:[...payload.baseChain],spellKey:payload.spellKey}));
     return clone({version:this.rules.version,seed:this.seed,time:this.time,elapsedVisualTime:this.elapsedVisualTime,
       phase:this.phase,route:this.route,choiceOffered:false,choiceMadeAt:null,
       configVersion:this.configVersion,ownedSpells:this.ownedSpells,spellChain:this.spellChain,spell:this.spell,
       bounds:this.bounds,obstacles:this.obstacles,rules:this.rules,player:this.player,enemies:this.enemies,
-      projectiles:this.projectiles,areas,events:this.events,combo:this.combo,lastRejectReason:this.lastRejectReason,
+      projectiles:this.projectiles,areas,mirrorEchoes,events:this.events,combo:this.combo,lastRejectReason:this.lastRejectReason,
       stats:this.stats,elite:this.elite,result:this.result});
   }
 }

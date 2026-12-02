@@ -305,7 +305,7 @@ export function createBattleAudio() {
       for (const event of fresh) {
         const type = aliases[event.type] || event.type;
         if (!(type in priorities)) {
-          if (!['steamBulge', 'enemySpawn', 'eliteSpawn', 'autoWindup', 'comboFizzle'].includes(type)) stats.unknownEvents++;
+          if (!['steamBulge', 'enemySpawn', 'eliteSpawn', 'autoWindup', 'comboFizzle', 'mirrorWindup', 'mirrorRelease', 'mirrorSkipped'].includes(type)) stats.unknownEvents++;
           continue;
         }
         if (type === 'spellCast' && event.castId != null && emissions.some(e => e.castId === event.castId &&
