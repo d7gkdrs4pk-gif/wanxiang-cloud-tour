@@ -255,26 +255,38 @@ function keeperCostume(material) {
 }
 
 function shieldParts() {
-  const group=new THREE.Group(),rimMat=new THREE.MeshBasicMaterial({color:'#b0fff3'});
-  const bubble=new THREE.Mesh(new THREE.SphereGeometry(.72,20,12),new THREE.ShaderMaterial({
-    uniforms:{},
-    vertexShader:'varying float rim; void main(){vec4 p=modelViewMatrix*vec4(position,1.0);rim=pow(1.0-abs(dot(normalize(normalMatrix*normal),normalize(-p.xyz))),2.5);gl_Position=projectionMatrix*p;}',
-    fragmentShader:`varying float rim;
+  const group=new THREE.Group();
+  const bubble=new THREE.Mesh(new THREE.SphereGeometry(.86,28,18),new THREE.ShaderMaterial({
+    vertexShader:`varying float facing;
       void main(){
-        gl_FragColor=vec4(.27,.92,.88,.045+.52*rim);
+        facing=abs(normalize(normalMatrix*normal).z);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
+      }`,
+    fragmentShader:`varying float facing;
+      void main(){
+        float edge=1.0-smoothstep(.04,.50,facing);
+        float bright=smoothstep(.09,.23,facing)*(1.0-smoothstep(.23,.39,facing));
+        vec3 tint=mix(vec3(.003,.105,.16),vec3(.21,.97,.81),bright);
+        gl_FragColor=vec4(tint,.065+.90*edge);
         #include <colorspace_fragment>
       }`,
     side:THREE.FrontSide,transparent:true,depthWrite:false
   }));
-  bubble.position.y=.80;bubble.scale.set(1,1.27,.85);
-  const arc=new THREE.TorusGeometry(.57,.027,6,32,Math.PI*1.48);
-  for(const angle of [.83,-.83]) {
-    const rail=new THREE.Mesh(arc,rimMat);
-    rail.position.y=.74;rail.rotation.set(.78,angle,angle);
-    group.add(rail);
-  }
+  bubble.position.y=.86;bubble.scale.set(1,1.33,.93);
   group.add(bubble);
-  group.visible=false;return group;
+  const trim=geometryBatch(),trimMaterial=new THREE.MeshBasicMaterial({vertexColors:true});
+  // Armillary guard rails have an ink silhouette and an inner glint on pale stone.
+  for(const [tilt,turn] of [[.88,.36],[-.92,-.50]]) {
+    const rot=[tilt,.38,turn];
+    trim.put(new THREE.TorusGeometry(.77,.047,6,36,Math.PI*1.66),'#136d76',[0,.89,0],rot);
+    trim.put(new THREE.TorusGeometry(.77,.019,5,22,Math.PI*.70),'#aaf4ce',[0,.92,.026],rot);
+  }
+  // The portable pendulum sigil is held off the shoulder, clear of the caster's face.
+  trim.put(new THREE.OctahedronGeometry(1),'#176570',[.69,1.38,.12],[0,0,-.18],[.15,.24,.10]);
+  trim.put(new THREE.OctahedronGeometry(1),'#ffdd87',[.68,1.39,.17],[0,0,-.18],[.084,.155,.077]);
+  group.add(trim.finish('护心钟摆 · 双轨与摆锤',trimMaterial));
+  group.visible=false;
+  return group;
 }
 
 function waveArt() {
@@ -376,7 +388,7 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
     shield.visible=shieldVisible=Boolean(tower?.shield && !ended);
     if(shield.visible) {
       shield.position.set(s.player.x,0,s.player.y);
-      shield.rotation.y=time*.9;
+      shield.rotation.y=.30*Math.sin(time*2.3);
     }
   }
   function dispose() {
