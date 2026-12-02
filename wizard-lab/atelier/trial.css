@@ -1,0 +1,77 @@
+/* Field notes on a warm paper folio, with the garden visible behind it. */
+[hidden] { display: none !important; }
+:root { --forest: #294e48; --plum: #583954; --paper: #fff9e9; --serif: "Songti SC","STSong","Noto Serif CJK SC",serif; }
+.overlay { padding: max(14px, var(--safe-top)) 16px max(14px, var(--safe-bottom)); }
+.panel { max-height: 100%; overflow: auto; overscroll-behavior: contain; }
+.panel h1, .panel h2 { font-family: var(--serif); }
+.kicker { color: #6b7767; letter-spacing: .18em; font-size: 11px; }
+.primary { background: #54364f; border-color: #452b40; box-shadow: 0 3px 0 #342032; color: #fff5dc; }
+.secondary { color: #67475d; border-color: #795a702f; }
+.entry-overlay { align-items: flex-end; background: linear-gradient(0deg,#243b3866 0%,transparent 55%); backdrop-filter: none; }
+.trial-sheet,.folio { background: linear-gradient(138deg,#fffcef,#f6efe1 75%,#eee7d7); border: 1px solid #fffcf0; border-radius: 23px 23px 17px 17px; box-shadow: 0 13px 54px #342b3c40; text-align: left; }
+.trial-sheet { padding: 20px 22px 16px; margin-bottom: min(3vh,22px); }
+.sheet-head { border-left: 3px solid #739885; padding-left: 12px; }
+.sheet-head h1,.sheet-head h2 { margin: 3px 0 0; color: #353c36; font-weight: 800; letter-spacing: .03em; }
+.panel .sheet-copy { font-size: 13px; line-height: 1.65; color: #576555; margin: 12px 0 15px; }
+.starter-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 8px; margin-bottom: 13px; }
+.starter { display: flex; gap: 8px; align-items: center; border: 1px solid #aaa48d; border-radius: 11px; background: #fffbee; min-height: 54px; padding: 7px 10px; color: #444c43; text-align: left; }
+.starter[aria-pressed=true] { border-color: #769589; background: #e7f1e6; box-shadow: inset 0 0 0 1px #769589; }
+.starter strong,.starter small { display: block; }
+.starter strong { font-size: 13px; }
+.starter small { font-size: 10px; margin-top: 3px; color: #586b61; }
+.starter svg { flex: 0 0 30px; width: 30px; height: 34px; }
+.trial-sheet .text-link { margin: 8px 0 0; color: #65535e; font-size: 11px; }
+.field-notes { margin: 16px 0 6px; border-top: 1px solid #b5b09d90; padding-top: 9px; font-size: 12px; line-height: 1.62; color: #4b5d50; }
+.field-notes strong { color: #315c48; }
+.field-notes p + p { margin-top: 3px; }
+.study-meter { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.decision-overlay { background: #24392f62; backdrop-filter: blur(3px); }
+.folio { padding: 23px 20px; }
+.upgrade-list { display: grid; gap: 9px; margin-top: 18px; }
+.upgrade-option { width: 100%; display: grid; grid-template-columns: 44px 1fr 15px; align-items: center; gap: 10px; padding: 11px 12px; text-align: left; border-radius: 12px; border: 1px solid #a39b815e; background: #fffdf4; color: #353c36; }
+.upgrade-option:hover,.upgrade-option:focus-visible { border-color: #758c7d; background: #f4f5e8; }
+.option-icon { display: grid; place-items: center; width: 42px; height: 48px; color: var(--element,#498665); background: var(--tint,#d8ead8); border: 1px solid #ffffffa8; border-radius: 50% 50% 42% 42%; font-family: var(--serif); font-size: 24px; }
+.option-icon svg { width: 34px; height: 36px; }
+.option-type,.option-title,.option-desc { display: block; }
+.option-type { color: #4d705d; font-size: 10px; letter-spacing: .12em; font-weight: 700; }
+.option-title { font-size: 17px; line-height: 1.45; margin: 2px 0; }
+.option-desc { font-size: 12px; line-height: 1.55; color: #586454; }
+.option-arrow { color: #8c8c74; font-size: 19px; }
+.trial-xp { display: flex; align-items: center; gap: 7px; width: max-content; max-width: 70%; margin: 6px 0 0 3px; padding: 3px 8px; border-radius: 9px; background: #faf8e5e6; color: #38544d; font-size: 10px; font-variant-numeric: tabular-nums; }
+.xp-track { width: clamp(46px,16vw,88px); height: 4px; background: #cecfc2; border-radius: 5px; overflow: hidden; }
+.xp-track i { display: block; height: 100%; width: 0%; background: #4e9178; transition: width .15s; }
+.run-row { margin-top: 4px; }
+#notice.show { width: fit-content; max-width: calc(100% - 40px); margin: auto; padding: 5px 11px; background: #fff9e5e6; border-radius: 10px; color: #524654; }
+#combo-callout { top: calc(152px + var(--safe-top)); text-shadow: 0 1px 4px #fff9e9; }
+.library-spell { background: none; border: none; padding: 0; position: relative; cursor: grab; touch-action: none; }
+.spell-library { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.library-spell .spell-tile { padding-bottom: 17px; }
+.library-rank { position: absolute; left: 0; right: 0; bottom: 4px; color: #6e5b70; font-size: 10px; }
+.workbench-foot { color: #594c61; }
+.result #result-route { margin-top: 12px; color: #615c51; }
+.results { text-align: center; margin: 14px 0 9px; }
+.result .field-notes { margin: 10px 0 16px; }
+@media(max-height:650px) { .trial-sheet { margin-bottom: 0; padding-top: 14px; } .sheet-head h1 { font-size: 25px; } .folio { padding: 15px; } .upgrade-list { gap: 5px; margin-top: 10px; } }
+.research-done { color: #355f4b; font-weight: 700; }
+.collection { margin: 6px 0; border-top: 1px solid #b4ac942e; }
+.collection summary { padding: 8px 0; cursor: pointer; color: #675060; font-weight: 650; }
+.collection ul { margin: 2px 0 8px; padding: 0; list-style: none; }
+.collection li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; padding: 3px 0; }
+.collection li strong { color: #494b46; }
+.collection .journal-goals { border-top: 1px dashed #b4ac9466; padding-top: 5px; }
+/* Keep the wizard's full figure above the entry sheet at portrait phone sizes.
+   Returning explorers can scroll the field notes inside the same sheet. */
+.trial-sheet {
+  margin-bottom: 0;
+  padding: 14px 20px 10px;
+  max-height: min(100%, 44dvh);
+}
+.trial-sheet .sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; }
+.trial-sheet .sheet-head .kicker { order: 2; font-size: 10px; }
+.trial-sheet .sheet-head h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+.trial-sheet .sheet-copy { margin: 7px 0 9px; }
+.trial-sheet .starter-list { margin-bottom: 9px; }
+.trial-sheet .starter { min-height: 44px; }
+.trial-sheet .field-notes { margin: 10px 0 0; padding-top: 6px; }
+.trial-sheet .text-link { margin: 4px 0 0; }
+@media(max-height:640px) { .trial-sheet { max-height: min(100%, 54dvh); } }
