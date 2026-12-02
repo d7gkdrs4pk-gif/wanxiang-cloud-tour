@@ -1,3 +1,9 @@
+# W.07.1 · 风系换序
+
+[同场试雷云与雷枪](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w071&practice=wind&pair=lightning) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w071) · [风系实战录像及命中记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w071/)
+
+在正式冒险中，继续从本局习得的法术自由编排。冰、火、雷各自和风交换位置后，攻击的落点和范围随之改变。镜像仍由分身延迟复放。独立风系试招把各法术固定在一阶，玩家可在同一场战斗更换元素、对调顺序或打开魔法组合台。试招不记录书页或手记。
+
 # W.07 · 万色温室与琉璃回廊
 
 [开始正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w07) · [直接试玩第二关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w07&practice=2) · [手机实录与验证记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w07/)

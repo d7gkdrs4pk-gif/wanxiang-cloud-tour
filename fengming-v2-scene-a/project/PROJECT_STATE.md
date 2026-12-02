@@ -1,3 +1,11 @@
+# 凤鸣山门｜项目状态 V1.75
+
+**怪诞小法师 W.07.1 · 风系换序**（2026-12-02）。[同场试玩雷云与雷枪](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w071&practice=wind&pair=lightning) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w071) · [原速录像与命中记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w071/)。
+
+运行源 `82f8b4d`。旧版风雷和雷风曾共用追敌龙卷。现在风接雷会把雷云留在原地，对云下敌人周期放电；雷接风会在出手时锁定方向，沿直线最多贯穿四个目标（一阶）。风接冰向前扫出冻人的横刃，冰接风的剑轮跟随法师。风接火打出会灼伤追兵的贴地火带，火接风继续使用追敌的火龙卷。镜像从分身所在地复放同一形态。法术台显示对应的命中伤害与间隔。
+
+独立练习支持同场换序、切换元素、自由编排，所有法术保持一阶。正式冒险仍按 W.07 书页与本局经验逐步开放。Linux WebKit 公网正式入口已自然学风，同一敌人先后受到绕身剑轮和横霜风刃的 1.08、1.8 点伤害，换序实验与存档均通过。公网 390×844 Chromium 录到同局从雷云换到雷枪。14 秒原速录像中 SwiftShader 软件渲染实测每秒提交 19.36 帧。29 项自动测试通过，尚无 iPhone 或微信真机成绩。
+
 # 凤鸣山门｜项目状态 V1.74
 
 **怪诞小法师 W.07 · 两章冒险**（2026-12-02）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w07) · [直接试玩第二关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w07&practice=2) · [手机实录与实测记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w07/)。

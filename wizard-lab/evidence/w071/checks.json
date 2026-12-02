@@ -1,0 +1,1642 @@
+{
+  "runtimeCommit": "82f8b4d",
+  "method": "手机竖屏云端 Linux Chromium，通过真实触控输入在正常时钟下进入战斗、拖摇杆、换向、实打敌人。全部截图保留原机位、HUD。",
+  "viewportCSS": [
+    390,
+    844
+  ],
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "legacyPairs": [
+    {
+      "chain": [
+        "wind",
+        "ice"
+      ],
+      "label": "寒霜龙卷",
+      "areaTypes": [
+        "tornado"
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 4,
+        "spellCast": 4,
+        "spellArea": 4,
+        "areaPulse": 24,
+        "spellHit": 14,
+        "enemyHurt": 14,
+        "freeze": 3,
+        "enemyDead": 2
+      },
+      "enemyHurtBySource": {
+        "tornado": 14
+      }
+    },
+    {
+      "chain": [
+        "ice",
+        "wind"
+      ],
+      "label": "旋霜剑轮",
+      "areaTypes": [
+        "orbit"
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 6,
+        "spellCast": 6,
+        "spellArea": 6,
+        "spellHit": 37,
+        "enemyHurt": 37,
+        "freeze": 8,
+        "areaPulse": 36,
+        "enemyDead": 7
+      },
+      "enemyHurtBySource": {
+        "orbit": 37
+      }
+    },
+    {
+      "chain": [
+        "lightning",
+        "wind"
+      ],
+      "label": "雷霆旋暴",
+      "areaTypes": [
+        "tornado"
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 5,
+        "spellCast": 5,
+        "spellArea": 5,
+        "spellHit": 24,
+        "enemyHurt": 38,
+        "chainHit": 14,
+        "enemyDead": 10,
+        "areaPulse": 28
+      },
+      "enemyHurtBySource": {
+        "tornado": 24,
+        "lightning": 14
+      }
+    },
+    {
+      "chain": [
+        "wind",
+        "lightning"
+      ],
+      "label": "雷霆旋暴",
+      "areaTypes": [
+        "tornado"
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 4,
+        "spellCast": 4,
+        "spellArea": 4,
+        "areaPulse": 24,
+        "spellHit": 21,
+        "enemyHurt": 33,
+        "chainHit": 12,
+        "enemyDead": 5
+      },
+      "enemyHurtBySource": {
+        "tornado": 21,
+        "lightning": 12
+      }
+    },
+    {
+      "chain": [
+        "fire",
+        "wind"
+      ],
+      "label": "烈焰龙卷",
+      "areaTypes": [
+        "tornado"
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 5,
+        "spellCast": 5,
+        "spellArea": 5,
+        "spellHit": 22,
+        "enemyHurt": 41,
+        "fireBurst": 20,
+        "enemyDead": 13,
+        "areaPulse": 31
+      },
+      "enemyHurtBySource": {
+        "tornado": 22,
+        "fire-burst": 19
+      }
+    },
+    {
+      "chain": [
+        "wind",
+        "fire"
+      ],
+      "label": "烈焰龙卷",
+      "areaTypes": [
+        "tornado"
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 4,
+        "spellCast": 4,
+        "spellArea": 4,
+        "spellHit": 16,
+        "enemyHurt": 32,
+        "fireBurst": 14,
+        "areaPulse": 26,
+        "enemyDead": 8
+      },
+      "enemyHurtBySource": {
+        "tornado": 16,
+        "fire-burst": 16
+      }
+    }
+  ],
+  "local": [
+    {
+      "name": "wind-ice",
+      "chain": [
+        "wind",
+        "ice"
+      ],
+      "uiLabel": "横霜风刃",
+      "version": "怪诞小法师 · 万色魔法园 W.07.1",
+      "seed": 37071,
+      "areas": {
+        "frost-front": 14
+      },
+      "killed": 3,
+      "hurtTypes": [
+        {
+          "source": "frost-front",
+          "windForm": "frost-front",
+          "hits": 13
+        }
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 5,
+        "spellCast": 5,
+        "spellArea": 5,
+        "spellHit": 13,
+        "enemyHurt": 13,
+        "freeze": 10,
+        "enemyDead": 3
+      },
+      "peakMirrorActors": 0,
+      "actualDrawsPerS": 23.92,
+      "durationMeasuredMs": 7316.4,
+      "p95DrawMs": 83.4,
+      "hitExamples": [
+        {
+          "type": "enemyHurt",
+          "id": 13,
+          "x": 2.795351998340769,
+          "y": -0.06226929437248052,
+          "source": "frost-front",
+          "sourceId": 7,
+          "time": 1.3000333333333334,
+          "damage": 1.8,
+          "hp": 2.2,
+          "castId": 1,
+          "areaId": 7,
+          "enemyId": 6,
+          "pulseIndex": 0,
+          "windForm": "frost-front",
+          "configVersion": 2
+        },
+        {
+          "type": "enemyHurt",
+          "id": 20,
+          "x": -2.353668272343001,
+          "y": 1.0195303455343152,
+          "source": "frost-front",
+          "sourceId": 9,
+          "time": 2.716633333333329,
+          "damage": 1.8,
+          "hp": 2.2,
+          "castId": 2,
+          "areaId": 9,
+          "enemyId": 5,
+          "pulseIndex": 0,
+          "windForm": "frost-front",
+          "configVersion": 2
+        },
+        {
+          "type": "enemyHurt",
+          "id": 23,
+          "x": -2.2102707913944664,
+          "y": 0.4409693518835158,
+          "source": "frost-front",
+          "sourceId": 9,
+          "time": 2.749966666666662,
+          "damage": 1.8,
+          "hp": 3.2,
+          "castId": 2,
+          "areaId": 9,
+          "enemyId": 4,
+          "pulseIndex": 1,
+          "windForm": "frost-front",
+          "configVersion": 2
+        }
+      ],
+      "screenshot": "wind-ice.png"
+    },
+    {
+      "name": "ice-wind",
+      "chain": [
+        "ice",
+        "wind"
+      ],
+      "uiLabel": "旋霜剑轮",
+      "version": "怪诞小法师 · 万色魔法园 W.07.1",
+      "seed": 37071,
+      "areas": {
+        "orbit": 39
+      },
+      "killed": 9,
+      "hurtTypes": [
+        {
+          "source": "orbit",
+          "windForm": "sword-wheel",
+          "hits": 37
+        }
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 6,
+        "spellCast": 6,
+        "spellArea": 6,
+        "spellHit": 37,
+        "enemyHurt": 37,
+        "freeze": 9,
+        "areaPulse": 37,
+        "enemyDead": 9
+      },
+      "peakMirrorActors": 0,
+      "actualDrawsPerS": 22.84,
+      "durationMeasuredMs": 7399.7,
+      "p95DrawMs": 99.9,
+      "hitExamples": [
+        {
+          "type": "enemyHurt",
+          "id": 76,
+          "x": -4.4611322581766215,
+          "y": 0.7974510645564722,
+          "source": "orbit",
+          "sourceId": 20,
+          "time": 8.966400000000037,
+          "damage": 1.08,
+          "hp": 2.92,
+          "castId": 7,
+          "areaId": 20,
+          "enemyId": 15,
+          "pulseIndex": 0,
+          "windForm": "sword-wheel",
+          "configVersion": 3,
+          "bladeIndex": 3
+        },
+        {
+          "type": "enemyHurt",
+          "id": 80,
+          "x": -0.33117648818825735,
+          "y": 0.9364237387732435,
+          "source": "orbit",
+          "sourceId": 20,
+          "time": 9.049733333333375,
+          "damage": 1.08,
+          "hp": 1.12,
+          "castId": 7,
+          "areaId": 20,
+          "enemyId": 13,
+          "pulseIndex": 0,
+          "windForm": "sword-wheel",
+          "configVersion": 3,
+          "bladeIndex": 4
+        },
+        {
+          "type": "enemyHurt",
+          "id": 84,
+          "x": -0.036619572755170346,
+          "y": 1.3620531293141975,
+          "source": "orbit",
+          "sourceId": 20,
+          "time": 9.099600000000041,
+          "damage": 1.08,
+          "hp": 1.12,
+          "castId": 7,
+          "areaId": 20,
+          "enemyId": 10,
+          "pulseIndex": 0,
+          "windForm": "sword-wheel",
+          "configVersion": 3,
+          "bladeIndex": 4
+        }
+      ],
+      "screenshot": "ice-wind.png"
+    },
+    {
+      "name": "wind-fire",
+      "chain": [
+        "wind",
+        "fire"
+      ],
+      "uiLabel": "燎原火线",
+      "version": "怪诞小法师 · 万色魔法园 W.07.1",
+      "seed": 37071,
+      "areas": {
+        "ember-stream": 18
+      },
+      "killed": 4,
+      "hurtTypes": [
+        {
+          "source": "ember-stream",
+          "windForm": "ember-stream",
+          "hits": 12
+        },
+        {
+          "source": "fire-burst",
+          "windForm": "ember-stream",
+          "hits": 7
+        }
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 5,
+        "spellCast": 5,
+        "spellArea": 5,
+        "spellHit": 12,
+        "enemyHurt": 19,
+        "fireBurst": 5,
+        "enemyDead": 4
+      },
+      "peakMirrorActors": 0,
+      "actualDrawsPerS": 23.65,
+      "durationMeasuredMs": 7399.7,
+      "p95DrawMs": 100.0,
+      "hitExamples": [
+        {
+          "type": "enemyHurt",
+          "id": 13,
+          "x": 2.7663858677676063,
+          "y": -0.03779087416980859,
+          "source": "ember-stream",
+          "sourceId": 7,
+          "time": 1.3499333333333337,
+          "damage": 1.1440000000000001,
+          "hp": 2.856,
+          "castId": 1,
+          "areaId": 7,
+          "enemyId": 6,
+          "pulseIndex": 0,
+          "windForm": "ember-stream",
+          "configVersion": 2
+        },
+        {
+          "type": "enemyHurt",
+          "id": 15,
+          "x": 2.7663858677676063,
+          "y": -0.03779087416980859,
+          "source": "fire-burst",
+          "sourceId": 7,
+          "time": 1.3499333333333337,
+          "damage": 1.35048,
+          "hp": 1.506,
+          "castId": 1,
+          "areaId": 7,
+          "enemyId": 6,
+          "pulseIndex": 0,
+          "windForm": "ember-stream",
+          "configVersion": 2
+        },
+        {
+          "type": "enemyHurt",
+          "id": 17,
+          "x": 2.5728913415607835,
+          "y": 0.12572562685004177,
+          "source": "ember-stream",
+          "sourceId": 7,
+          "time": 1.6832666666666654,
+          "damage": 1.1440000000000001,
+          "hp": 0.362,
+          "castId": 1,
+          "areaId": 7,
+          "enemyId": 6,
+          "pulseIndex": 1,
+          "windForm": "ember-stream",
+          "configVersion": 2
+        }
+      ],
+      "screenshot": "wind-fire.png"
+    },
+    {
+      "name": "fire-wind",
+      "chain": [
+        "fire",
+        "wind"
+      ],
+      "uiLabel": "烈焰龙卷",
+      "version": "怪诞小法师 · 万色魔法园 W.07.1",
+      "seed": 37071,
+      "areas": {
+        "tornado": 31
+      },
+      "killed": 8,
+      "hurtTypes": [
+        {
+          "source": "tornado",
+          "windForm": "fire-vortex",
+          "hits": 21
+        },
+        {
+          "source": "fire-burst",
+          "windForm": "fire-vortex",
+          "hits": 7
+        }
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 6,
+        "spellCast": 6,
+        "spellArea": 6,
+        "areaPulse": 31,
+        "spellHit": 21,
+        "enemyHurt": 28,
+        "fireBurst": 5,
+        "enemyDead": 8
+      },
+      "peakMirrorActors": 0,
+      "actualDrawsPerS": 23.65,
+      "durationMeasuredMs": 7399.7,
+      "p95DrawMs": 100.0,
+      "hitExamples": [
+        {
+          "type": "enemyHurt",
+          "id": 83,
+          "x": -0.9467575682605011,
+          "y": 2.0009683104993923,
+          "source": "tornado",
+          "sourceId": 20,
+          "time": 9.36636666666672,
+          "damage": 1.32,
+          "hp": 0.392,
+          "castId": 7,
+          "areaId": 20,
+          "enemyId": 10,
+          "pulseIndex": 1,
+          "windForm": "fire-vortex",
+          "configVersion": 3
+        },
+        {
+          "type": "enemyHurt",
+          "id": 85,
+          "x": -0.9467575682605011,
+          "y": 2.0009683104993923,
+          "source": "fire-burst",
+          "sourceId": 20,
+          "time": 9.36636666666672,
+          "damage": 0.392,
+          "hp": 0,
+          "castId": 7,
+          "enemyId": 10,
+          "windForm": "fire-vortex",
+          "configVersion": 3
+        },
+        {
+          "type": "enemyHurt",
+          "id": 87,
+          "x": -0.8910691376157632,
+          "y": 1.5643016876275515,
+          "source": "fire-burst",
+          "sourceId": 20,
+          "time": 9.36636666666672,
+          "damage": 1.4244,
+          "hp": 2.576,
+          "castId": 7,
+          "enemyId": 13,
+          "windForm": "fire-vortex",
+          "configVersion": 3
+        }
+      ],
+      "screenshot": "fire-wind.png"
+    },
+    {
+      "name": "wind-lightning",
+      "chain": [
+        "wind",
+        "lightning"
+      ],
+      "uiLabel": "定点雷云",
+      "version": "怪诞小法师 · 万色魔法园 W.07.1",
+      "seed": 37071,
+      "areas": {
+        "storm-cloud": 19
+      },
+      "killed": 4,
+      "hurtTypes": [
+        {
+          "source": "lightning",
+          "windForm": "storm-cloud",
+          "hits": 20
+        }
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 5,
+        "spellCast": 5,
+        "spellArea": 5,
+        "chainHit": 20,
+        "enemyHurt": 20,
+        "enemyDead": 4
+      },
+      "peakMirrorActors": 0,
+      "actualDrawsPerS": 11.95,
+      "durationMeasuredMs": 7449.7,
+      "p95DrawMs": 216.7,
+      "hitExamples": [
+        {
+          "type": "enemyHurt",
+          "id": 12,
+          "x": 2.9598416950691893,
+          "y": -0.20127467188945572,
+          "source": "lightning",
+          "sourceId": 8,
+          "time": 1.0166666666666677,
+          "damage": 1.15,
+          "hp": 2.85,
+          "castId": 1,
+          "areaId": 7,
+          "enemyId": 6,
+          "pulseIndex": 0,
+          "windForm": "storm-cloud",
+          "configVersion": 2
+        },
+        {
+          "type": "enemyHurt",
+          "id": 15,
+          "x": 2.582508019513263,
+          "y": 0.11759885674935536,
+          "source": "lightning",
+          "sourceId": 10,
+          "time": 1.6666999999999996,
+          "damage": 1.15,
+          "hp": 1.7,
+          "castId": 1,
+          "areaId": 7,
+          "enemyId": 6,
+          "pulseIndex": 1,
+          "windForm": "storm-cloud",
+          "configVersion": 2
+        },
+        {
+          "type": "enemyHurt",
+          "id": 18,
+          "x": 2.188566571498262,
+          "y": 0.3316461226924763,
+          "source": "lightning",
+          "sourceId": 11,
+          "time": 2.316599999999997,
+          "damage": 1.15,
+          "hp": 0.55,
+          "castId": 1,
+          "areaId": 7,
+          "enemyId": 6,
+          "pulseIndex": 2,
+          "windForm": "storm-cloud",
+          "configVersion": 2
+        }
+      ],
+      "screenshot": "wind-lightning.png"
+    },
+    {
+      "name": "lightning-wind",
+      "chain": [
+        "lightning",
+        "wind"
+      ],
+      "uiLabel": "贯风雷枪",
+      "version": "怪诞小法师 · 万色魔法园 W.07.1",
+      "seed": 37071,
+      "areas": {
+        "gale-lance": 8
+      },
+      "killed": 4,
+      "hurtTypes": [
+        {
+          "source": "lightning",
+          "windForm": "gale-lance",
+          "hits": 11
+        }
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 6,
+        "spellCast": 5,
+        "spellArea": 5,
+        "chainHit": 11,
+        "enemyHurt": 11,
+        "enemyDead": 4
+      },
+      "peakMirrorActors": 0,
+      "actualDrawsPerS": 20.88,
+      "durationMeasuredMs": 7233.0,
+      "p95DrawMs": 100.1,
+      "hitExamples": [
+        {
+          "type": "enemyHurt",
+          "id": 85,
+          "x": -1.5417770341257595,
+          "y": 1.65620383125995,
+          "source": "lightning",
+          "sourceId": 33,
+          "time": 9.249733333333378,
+          "damage": 2.07,
+          "hp": 1.93,
+          "castId": 7,
+          "areaId": 33,
+          "enemyId": 21,
+          "pulseIndex": 0,
+          "windForm": "gale-lance",
+          "configVersion": 3
+        },
+        {
+          "type": "enemyHurt",
+          "id": 88,
+          "x": -0.9632930624807258,
+          "y": 1.750928111272061,
+          "source": "lightning",
+          "sourceId": 33,
+          "time": 9.266466666666712,
+          "damage": 0.55,
+          "hp": 0,
+          "castId": 7,
+          "areaId": 33,
+          "enemyId": 13,
+          "pulseIndex": 1,
+          "windForm": "gale-lance",
+          "configVersion": 3
+        },
+        {
+          "type": "enemyHurt",
+          "id": 94,
+          "x": -2.2984976158913324,
+          "y": 2.291192051156262,
+          "source": "lightning",
+          "sourceId": 35,
+          "time": 10.549700000000108,
+          "damage": 1.93,
+          "hp": 0,
+          "castId": 8,
+          "areaId": 35,
+          "enemyId": 21,
+          "pulseIndex": 0,
+          "windForm": "gale-lance",
+          "configVersion": 3
+        }
+      ],
+      "screenshot": "lightning-wind.png"
+    },
+    {
+      "name": "wind-mirror",
+      "chain": [
+        "wind",
+        "mirror"
+      ],
+      "uiLabel": "分身·旋风",
+      "version": "怪诞小法师 · 万色魔法园 W.07.1",
+      "seed": 37071,
+      "areas": {
+        "tornado": 55
+      },
+      "killed": 4,
+      "hurtTypes": [
+        {
+          "source": "tornado",
+          "windForm": null,
+          "hits": 37
+        }
+      ],
+      "events": {
+        "chainChanged": 1,
+        "spellWindup": 5,
+        "spellCast": 10,
+        "spellArea": 10,
+        "mirrorWindup": 5,
+        "areaPulse": 53,
+        "mirrorRelease": 5,
+        "spellHit": 37,
+        "enemyHurt": 37,
+        "enemyDead": 4
+      },
+      "peakMirrorActors": 1,
+      "actualDrawsPerS": 22.9,
+      "durationMeasuredMs": 7466.4,
+      "p95DrawMs": 100,
+      "hitExamples": [
+        {
+          "type": "enemyHurt",
+          "id": 23,
+          "x": -2.960479585451164,
+          "y": 0.6826569111376634,
+          "source": "tornado",
+          "sourceId": 9,
+          "time": 1.803266666666666,
+          "damage": 0.34,
+          "hp": 3.66,
+          "castId": 2,
+          "areaId": 9,
+          "enemyId": 5,
+          "pulseIndex": 2,
+          "configVersion": 2,
+          "mirrorEchoId": 8
+        },
+        {
+          "type": "enemyHurt",
+          "id": 27,
+          "x": 2.3267557348507832,
+          "y": 0.302836979162871,
+          "source": "tornado",
+          "sourceId": 7,
+          "time": 2.103299999999998,
+          "damage": 0.85,
+          "hp": 3.15,
+          "castId": 1,
+          "areaId": 7,
+          "enemyId": 6,
+          "pulseIndex": 4,
+          "configVersion": 2
+        },
+        {
+          "type": "enemyHurt",
+          "id": 30,
+          "x": -2.5055857982081005,
+          "y": 0.18260355081005186,
+          "source": "tornado",
+          "sourceId": 9,
+          "time": 2.1365666666666643,
+          "damage": 0.34,
+          "hp": 4.66,
+          "castId": 2,
+          "areaId": 9,
+          "enemyId": 4,
+          "pulseIndex": 3,
+          "configVersion": 2,
+          "mirrorEchoId": 8
+        }
+      ],
+      "mirrorDamageEvents": [
+        {
+          "type": "enemyHurt",
+          "id": 23,
+          "x": -2.960479585451164,
+          "y": 0.6826569111376634,
+          "source": "tornado",
+          "sourceId": 9,
+          "time": 1.803266666666666,
+          "damage": 0.34,
+          "hp": 3.66,
+          "castId": 2,
+          "areaId": 9,
+          "enemyId": 5,
+          "pulseIndex": 2,
+          "configVersion": 2,
+          "mirrorEchoId": 8
+        },
+        {
+          "type": "enemyHurt",
+          "id": 30,
+          "x": -2.5055857982081005,
+          "y": 0.18260355081005186,
+          "source": "tornado",
+          "sourceId": 9,
+          "time": 2.1365666666666643,
+          "damage": 0.34,
+          "hp": 4.66,
+          "castId": 2,
+          "areaId": 9,
+          "enemyId": 4,
+          "pulseIndex": 3,
+          "configVersion": 2,
+          "mirrorEchoId": 8
+        },
+        {
+          "type": "enemyHurt",
+          "id": 32,
+          "x": -2.7381817144311738,
+          "y": 0.8041007228531215,
+          "source": "tornado",
+          "sourceId": 9,
+          "time": 2.1365666666666643,
+          "damage": 0.34,
+          "hp": 3.32,
+          "castId": 2,
+          "areaId": 9,
+          "enemyId": 5,
+          "pulseIndex": 3,
+          "configVersion": 2,
+          "mirrorEchoId": 8
+        }
+      ],
+      "screenshot": "wind-mirror.png"
+    }
+  ],
+  "localResourcesMatched": true,
+  "version": "W.07.1",
+  "automatedTests": {
+    "total": 29,
+    "passed": 29
+  },
+  "publicWebKit": {
+    "environment": "Linux mobile WebKit, native Playwright touch, 390×844 and 320×640 CSS",
+    "browserVersion": "26.5",
+    "resourceCounts": {
+      "legacy": 27,
+      "official": 37,
+      "practice": 38
+    },
+    "touches": {
+      "legacy": 1,
+      "official": 8,
+      "practice": 8
+    },
+    "errors": [],
+    "consoleErrors": [],
+    "requestsFailed": [],
+    "contextLoss": [],
+    "mismatches": [],
+    "formalChapter": {
+      "entry": "fresh",
+      "earnedWindAt": 19.114666666666803,
+      "choice": "习得法术\n习得旋风\n冰剑接风，剑轮会跟着你移动。风接冰剑，一排冰刃向前横扫。\n›",
+      "wheelPreview": {
+        "name": "旋霜剑轮",
+        "order": "冰剑 → 旋风",
+        "description": "冰剑绕着你转，跟随你的脚步。沿怪群外侧走，让剑尖擦过敌人并将它们冻住。",
+        "numbers": "每次剑刃接触 1.08 伤害 · 施法间隔 1.15 秒"
+      },
+      "wheelHit": {
+        "t": 19.854666666666763,
+        "id": 224,
+        "enemy": 50,
+        "hit": "orbit",
+        "form": "sword-wheel",
+        "chain": [
+          "ice",
+          "wind"
+        ],
+        "damage": 1.08,
+        "castId": 23
+      },
+      "frontPreview": {
+        "name": "横霜风刃",
+        "order": "旋风 → 冰剑",
+        "description": "一道宽阔的冰刃横着向前扫，碰到的敌人会被冻结。适合拦住并排逼近的怪。",
+        "numbers": "每个扫中的目标 1.8 伤害 · 施法间隔 1.55 秒"
+      },
+      "frontHit": {
+        "t": 21.312666666666683,
+        "id": 237,
+        "enemy": 50,
+        "hit": "frost-front",
+        "form": "frost-front",
+        "chain": [
+          "wind",
+          "ice"
+        ],
+        "damage": 1.8,
+        "castId": 24
+      },
+      "experimentAt": 21.41066666666668,
+      "settled": {
+        "unlockedChapter": 1,
+        "lightningUnlocked": false,
+        "mirrorUnlocked": false,
+        "completedChapters": [],
+        "completedExperiments": [
+          "wind-order"
+        ],
+        "persistent": true
+      }
+    },
+    "practice": {
+      "viewport": [
+        320,
+        640
+      ],
+      "stormCloudHit": {
+        "t": 1.0000000000000016,
+        "id": 12,
+        "enemy": 6,
+        "hit": "lightning",
+        "form": "storm-cloud",
+        "chain": [
+          "wind",
+          "lightning"
+        ],
+        "damage": 1.15,
+        "castId": 1
+      },
+      "galeLanceHit": {
+        "t": 2.523666666666664,
+        "id": 20,
+        "enemy": 6,
+        "hit": "lightning",
+        "form": "gale-lance",
+        "chain": [
+          "lightning",
+          "wind"
+        ],
+        "damage": 2.07,
+        "castId": 2
+      },
+      "mirror": {
+        "chain": [
+          "mirror",
+          "wind"
+        ],
+        "active": 1
+      },
+      "restartedWith": [
+        "wind",
+        "lightning"
+      ],
+      "storageBeforeAndAfterIdentical": true
+    },
+    "olderTrial": {
+      "version": "怪诞小法师 · 花园试炼 W.06.2",
+      "seed": 29911,
+      "initial": [
+        "ice"
+      ]
+    }
+  },
+  "publicOriginalSpeedFilm": {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w071&practice=wind&pair=lightning",
+    "scope": "Linux Chromium, mobile viewport, native CDP touches and touch controls. Actual wall clock, game decisions, damage, no game state injection.",
+    "browser": "156.0.8078.79",
+    "gl": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "samples": 4,
+      "drawingBuffer": [
+        292,
+        633
+      ],
+      "canvasCSS": [
+        390,
+        844
+      ]
+    },
+    "localStorageUnchanged": true,
+    "nativeTouchEvents": 16,
+    "contextLoss": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "byteMismatchesWithWorkspace": [],
+    "clipPerformance": {
+      "secondsMeasured": 13.999,
+      "softwareDrawsPerSecond": 19.36,
+      "p95FrameMs": 100.1
+    },
+    "actualResourcesMatched": 38,
+    "successiveEquippedSpells": [
+      {
+        "chain": [
+          "wind",
+          "lightning"
+        ],
+        "uiLabel": "定点雷云",
+        "actualDrawsPerS": 19.69,
+        "durationMeasuredMs": 7516.4,
+        "p95DrawMs": 100.1,
+        "hurtTypes": [
+          {
+            "source": "lightning",
+            "windForm": "storm-cloud",
+            "hits": 20
+          }
+        ],
+        "killed": 4,
+        "startTime": 1.0165000000000013,
+        "endTime": 8.582900000000016,
+        "areas": {
+          "storm-cloud": 32
+        }
+      },
+      {
+        "chain": [
+          "lightning",
+          "wind"
+        ],
+        "uiLabel": "贯风雷枪",
+        "actualDrawsPerS": 18.87,
+        "durationMeasuredMs": 7633.0,
+        "p95DrawMs": 100.1,
+        "hurtTypes": [
+          {
+            "source": "lightning",
+            "windForm": "gale-lance",
+            "hits": 9
+          }
+        ],
+        "killed": 3,
+        "startTime": 9.116200000000042,
+        "endTime": 16.799200000000326,
+        "areas": {
+          "gale-lance": 11
+        }
+      }
+    ],
+    "video": {
+      "file": "wind-order.mp4",
+      "seconds": 14,
+      "encoding": "H.264 / 25 fps / 390 × 844",
+      "audio": "AAC",
+      "singleContinuousInterval": true,
+      "sha256": "95a40241bb2a7a0429af9d5d700aee02faba568ff1cd573ae774709993120a6f"
+    },
+    "thenTriedAThirdPair": [
+      "fire",
+      "wind"
+    ],
+    "customWorkbenchApplied": "play"
+  },
+  "fixedStepComparisons": {
+    "scope": "Node importing actual game classes. First 40s in the same rank-one comparison room, matched six seeds and initial enemies, same thirty-Hz scripted joystick or standstill. Each original time step is integrated at gameplay step granularity. Kills may change spawn timing. Separate formal fresh chapter-one runs use only earned cards and the same enemy-aware adaptive walk, including a late guaranteed guardian. No synthetic actors, HP or hits.",
+    "matchedSeeds": [
+      37071,
+      29911,
+      32017,
+      19951,
+      73321,
+      22802
+    ],
+    "counts": {
+      "fortySecondPairedTrials": 252,
+      "formalCompleteFirstChapterRuns": 21
+    },
+    "pairs": {
+      "ice>wind": {
+        "circle": {
+          "avgKills": 5.833,
+          "avgDamage": 36.847,
+          "avgFreezes": 11.5,
+          "deathsBefore40Seconds": 0
+        },
+        "stand": {
+          "avgKills": 39.667,
+          "avgDamage": 172.193,
+          "avgFreezes": 39.833,
+          "deathsBefore40Seconds": 0
+        },
+        "geometryAtOfficialSeed": {
+          "shape": [
+            "orbit"
+          ],
+          "castsObserved": 34,
+          "longestPath": 4.76,
+          "maxHalfWidth": 0,
+          "maxBurningTail": 0,
+          "allObservedOrbitsAtPlayer": true,
+          "maxPulsesOfOneArea": 7,
+          "maxTargetsFromOnePhysicalSource": 3,
+          "exampleHits": [
+            {
+              "t": 8.133,
+              "source": "orbit",
+              "form": "sword-wheel",
+              "cast": 7,
+              "sourceId": 21,
+              "rune": 21,
+              "damage": 1.08,
+              "enemy": 18,
+              "frozenAfter": true
+            },
+            {
+              "t": 8.167,
+              "source": "orbit",
+              "form": "sword-wheel",
+              "cast": 6,
+              "sourceId": 19,
+              "rune": 19,
+              "damage": 1.08,
+              "enemy": 18,
+              "frozenAfter": true
+            },
+            {
+              "t": 8.517,
+              "source": "orbit",
+              "form": "sword-wheel",
+              "cast": 7,
+              "sourceId": 21,
+              "rune": 21,
+              "damage": 1.08,
+              "enemy": 18,
+              "frozenAfter": true
+            },
+            {
+              "t": 8.567,
+              "source": "orbit",
+              "form": "sword-wheel",
+              "cast": 6,
+              "sourceId": 19,
+              "rune": 19,
+              "damage": 0.76,
+              "enemy": 18,
+              "frozenAfter": false
+            }
+          ]
+        }
+      },
+      "wind>ice": {
+        "circle": {
+          "avgKills": 20.333,
+          "avgDamage": 101.1,
+          "avgFreezes": 47.667,
+          "deathsBefore40Seconds": 0
+        },
+        "stand": {
+          "avgKills": 34,
+          "avgDamage": 159.833,
+          "avgFreezes": 74.667,
+          "deathsBefore40Seconds": 0
+        },
+        "geometryAtOfficialSeed": {
+          "shape": [
+            "frost-front"
+          ],
+          "castsObserved": 25,
+          "longestPath": 7.117,
+          "maxHalfWidth": 2,
+          "maxBurningTail": 0,
+          "maxPulsesOfOneArea": 6,
+          "maxTargetsFromOnePhysicalSource": 6,
+          "exampleHits": [
+            {
+              "t": 2.867,
+              "source": "frost-front",
+              "form": "frost-front",
+              "cast": 2,
+              "sourceId": 9,
+              "rune": 9,
+              "damage": 1.8,
+              "enemy": 6,
+              "frozenAfter": true
+            },
+            {
+              "t": 4.65,
+              "source": "frost-front",
+              "form": "frost-front",
+              "cast": 3,
+              "sourceId": 12,
+              "rune": 12,
+              "damage": 1.8,
+              "enemy": 10,
+              "frozenAfter": true
+            },
+            {
+              "t": 4.75,
+              "source": "frost-front",
+              "form": "frost-front",
+              "cast": 3,
+              "sourceId": 12,
+              "rune": 12,
+              "damage": 1.8,
+              "enemy": 11,
+              "frozenAfter": true
+            },
+            {
+              "t": 6.35,
+              "source": "frost-front",
+              "form": "frost-front",
+              "cast": 4,
+              "sourceId": 14,
+              "rune": 14,
+              "damage": 1.8,
+              "enemy": 13,
+              "frozenAfter": true
+            }
+          ]
+        }
+      },
+      "fire>wind": {
+        "circle": {
+          "avgKills": 26.333,
+          "avgDamage": 122.021,
+          "avgFreezes": 0,
+          "deathsBefore40Seconds": 0
+        },
+        "stand": {
+          "avgKills": 38.167,
+          "avgDamage": 167.664,
+          "avgFreezes": 0,
+          "deathsBefore40Seconds": 0
+        },
+        "geometryAtOfficialSeed": {
+          "shape": [
+            "tornado"
+          ],
+          "castsObserved": 31,
+          "longestPath": 2.75,
+          "maxHalfWidth": 0,
+          "maxBurningTail": 0,
+          "maxPulsesOfOneArea": 6,
+          "maxTargetsFromOnePhysicalSource": 3,
+          "exampleHits": [
+            {
+              "t": 2.117,
+              "source": "tornado",
+              "form": "fire-vortex",
+              "cast": 1,
+              "sourceId": 7,
+              "rune": 7,
+              "damage": 1.32,
+              "enemy": 6,
+              "frozenAfter": false
+            },
+            {
+              "t": 2.117,
+              "source": "fire-burst",
+              "form": "fire-vortex",
+              "cast": 1,
+              "sourceId": 7,
+              "rune": null,
+              "damage": 1.424,
+              "enemy": 6,
+              "frozenAfter": false
+            },
+            {
+              "t": 2.45,
+              "source": "tornado",
+              "form": "fire-vortex",
+              "cast": 1,
+              "sourceId": 7,
+              "rune": 7,
+              "damage": 1.256,
+              "enemy": 6,
+              "frozenAfter": false
+            },
+            {
+              "t": 4.983,
+              "source": "tornado",
+              "form": "fire-vortex",
+              "cast": 3,
+              "sourceId": 11,
+              "rune": 11,
+              "damage": 1.32,
+              "enemy": 10,
+              "frozenAfter": false
+            }
+          ]
+        }
+      },
+      "wind>fire": {
+        "circle": {
+          "avgKills": 19.333,
+          "avgDamage": 102.082,
+          "avgFreezes": 0,
+          "deathsBefore40Seconds": 0
+        },
+        "stand": {
+          "avgKills": 25.833,
+          "avgDamage": 120.576,
+          "avgFreezes": 0,
+          "deathsBefore40Seconds": 6
+        },
+        "geometryAtOfficialSeed": {
+          "shape": [
+            "ember-stream"
+          ],
+          "castsObserved": 25,
+          "longestPath": 7.443,
+          "maxHalfWidth": 0.52,
+          "maxBurningTail": 2.25,
+          "maxPulsesOfOneArea": 6,
+          "maxTargetsFromOnePhysicalSource": 4,
+          "exampleHits": [
+            {
+              "t": 2.933,
+              "source": "ember-stream",
+              "form": "ember-stream",
+              "cast": 2,
+              "sourceId": 9,
+              "rune": 9,
+              "damage": 1.144,
+              "enemy": 6,
+              "frozenAfter": false
+            },
+            {
+              "t": 2.933,
+              "source": "fire-burst",
+              "form": "ember-stream",
+              "cast": 2,
+              "sourceId": 9,
+              "rune": 9,
+              "damage": 1.35,
+              "enemy": 6,
+              "frozenAfter": false
+            },
+            {
+              "t": 3.267,
+              "source": "ember-stream",
+              "form": "ember-stream",
+              "cast": 2,
+              "sourceId": 9,
+              "rune": 9,
+              "damage": 1.144,
+              "enemy": 6,
+              "frozenAfter": false
+            },
+            {
+              "t": 4.717,
+              "source": "ember-stream",
+              "form": "ember-stream",
+              "cast": 3,
+              "sourceId": 12,
+              "rune": 12,
+              "damage": 1.144,
+              "enemy": 10,
+              "frozenAfter": false
+            }
+          ]
+        }
+      },
+      "lightning>wind": {
+        "circle": {
+          "avgKills": 15.333,
+          "avgDamage": 81.692,
+          "avgFreezes": 0,
+          "deathsBefore40Seconds": 0
+        },
+        "stand": {
+          "avgKills": 17.333,
+          "avgDamage": 81.388,
+          "avgFreezes": 0,
+          "deathsBefore40Seconds": 6
+        },
+        "geometryAtOfficialSeed": {
+          "shape": [
+            "gale-lance"
+          ],
+          "castsObserved": 29,
+          "longestPath": 7.15,
+          "maxHalfWidth": 0.34,
+          "maxBurningTail": 0,
+          "maxPulsesOfOneArea": 3,
+          "maxTargetsFromOnePhysicalSource": 4,
+          "exampleHits": [
+            {
+              "t": 2.4,
+              "source": "lightning",
+              "form": "gale-lance",
+              "cast": 2,
+              "sourceId": 9,
+              "rune": 9,
+              "damage": 2.07,
+              "enemy": 6,
+              "frozenAfter": false
+            },
+            {
+              "t": 3.867,
+              "source": "lightning",
+              "form": "gale-lance",
+              "cast": 3,
+              "sourceId": 11,
+              "rune": 11,
+              "damage": 2.07,
+              "enemy": 10,
+              "frozenAfter": false
+            },
+            {
+              "t": 5.883,
+              "source": "lightning",
+              "form": "gale-lance",
+              "cast": 5,
+              "sourceId": 14,
+              "rune": 14,
+              "damage": 2.07,
+              "enemy": 13,
+              "frozenAfter": false
+            },
+            {
+              "t": 7.183,
+              "source": "lightning",
+              "form": "gale-lance",
+              "cast": 6,
+              "sourceId": 18,
+              "rune": 18,
+              "damage": 2.07,
+              "enemy": 17,
+              "frozenAfter": false
+            }
+          ]
+        }
+      },
+      "wind>lightning": {
+        "circle": {
+          "avgKills": 17.5,
+          "avgDamage": 94.017,
+          "avgFreezes": 0,
+          "deathsBefore40Seconds": 0
+        },
+        "stand": {
+          "avgKills": 17,
+          "avgDamage": 79.558,
+          "avgFreezes": 0,
+          "deathsBefore40Seconds": 6
+        },
+        "geometryAtOfficialSeed": {
+          "shape": [
+            "storm-cloud"
+          ],
+          "castsObserved": 25,
+          "longestPath": 0,
+          "maxHalfWidth": 0,
+          "maxBurningTail": 0,
+          "maxPulsesOfOneArea": 3,
+          "maxTargetsFromOnePhysicalSource": 2,
+          "exampleHits": [
+            {
+              "t": 1.017,
+              "source": "lightning",
+              "form": "storm-cloud",
+              "cast": 1,
+              "sourceId": 8,
+              "rune": 7,
+              "damage": 1.15,
+              "enemy": 6,
+              "frozenAfter": false
+            },
+            {
+              "t": 1.667,
+              "source": "lightning",
+              "form": "storm-cloud",
+              "cast": 1,
+              "sourceId": 10,
+              "rune": 7,
+              "damage": 1.15,
+              "enemy": 6,
+              "frozenAfter": false
+            },
+            {
+              "t": 2.317,
+              "source": "lightning",
+              "form": "storm-cloud",
+              "cast": 1,
+              "sourceId": 11,
+              "rune": 7,
+              "damage": 1.15,
+              "enemy": 6,
+              "frozenAfter": false
+            },
+            {
+              "t": 2.583,
+              "source": "lightning",
+              "form": "storm-cloud",
+              "cast": 2,
+              "sourceId": 14,
+              "rune": 12,
+              "damage": 0.55,
+              "enemy": 6,
+              "frozenAfter": false
+            }
+          ]
+        }
+      }
+    },
+    "formal": {
+      "fire>wind": {
+        "wins": 3,
+        "clearSeconds": [
+          262.217,
+          264.467,
+          262.267
+        ],
+        "reachedLoadoutAt": [
+          44.85,
+          41.95,
+          42.267
+        ],
+        "schoolsAvailable": [
+          "ice",
+          "wind",
+          "fire"
+        ]
+      },
+      "ice": {
+        "wins": 3,
+        "clearSeconds": [
+          297.05,
+          297.067,
+          289.217
+        ],
+        "reachedLoadoutAt": [
+          null,
+          null,
+          null
+        ],
+        "schoolsAvailable": [
+          "ice",
+          "wind",
+          "fire"
+        ]
+      },
+      "ice>wind": {
+        "wins": 3,
+        "clearSeconds": [
+          271.917,
+          274.85,
+          276.767
+        ],
+        "reachedLoadoutAt": [
+          20.267,
+          22.05,
+          23.9
+        ],
+        "schoolsAvailable": [
+          "ice",
+          "wind",
+          "fire"
+        ]
+      },
+      "ice>wind>fire": {
+        "wins": 3,
+        "clearSeconds": [
+          280.25,
+          271.95,
+          273.433
+        ],
+        "reachedLoadoutAt": [
+          44.85,
+          41.95,
+          42.267
+        ],
+        "schoolsAvailable": [
+          "ice",
+          "wind",
+          "fire"
+        ]
+      },
+      "wind>fire": {
+        "wins": 3,
+        "clearSeconds": [
+          275.883,
+          286.233,
+          271.767
+        ],
+        "reachedLoadoutAt": [
+          44.85,
+          41.95,
+          42.267
+        ],
+        "schoolsAvailable": [
+          "ice",
+          "wind",
+          "fire"
+        ]
+      },
+      "wind>fire>ice": {
+        "wins": 3,
+        "clearSeconds": [
+          290.25,
+          289.683,
+          304.667
+        ],
+        "reachedLoadoutAt": [
+          44.85,
+          41.95,
+          42.267
+        ],
+        "schoolsAvailable": [
+          "ice",
+          "wind",
+          "fire"
+        ]
+      },
+      "wind>ice": {
+        "wins": 3,
+        "clearSeconds": [
+          316.983,
+          306.35,
+          305.433
+        ],
+        "reachedLoadoutAt": [
+          20.267,
+          22.05,
+          23.9
+        ],
+        "schoolsAvailable": [
+          "ice",
+          "wind",
+          "fire"
+        ]
+      }
+    },
+    "limitations": "Overlap in early kill counts is expected. The stationary cases include natural defeats before 40s. The experiment keeps enemy spawning, cooldowns and collision live, so kills can influence encounter timings. It does not measure human difficulty or device frame rate."
+  }
+}
