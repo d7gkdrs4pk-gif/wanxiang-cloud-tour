@@ -14,13 +14,13 @@ const C = {
   lightning: '#c9f5fa', coral: '#ef927e', warm: '#ffdcab', mist: '#d8eef5'
 };
 const SPELL_COLORS=Object.freeze({ice:'#45caff',fire:'#ff6c24',lightning:'#7f43ff',wind:'#3bd5a5',mirror:'#f16fb8'});
-const VISUAL_BUDGET=Object.freeze({version:'W.05.2',maxPools:18,instancedPools:16,electricRibbonBatches:1,fireRibbonBatches:1,fxToneMapped:false,bloom:false,
+const VISUAL_BUDGET=Object.freeze({version:'W.05.3',maxPools:18,instancedPools:16,electricRibbonBatches:1,fireRibbonBatches:0,fireAtlasBatches:1,fxToneMapped:false,bloom:false,
   chainTrailSeconds:.78,chainOuterWorldWidth:.48,chainCoreWorldWidth:.055,
   projectileTrailSeconds:.3,hitFlowerSeconds:.45,steamSeconds:.95,
   referenceViewHeight:31,referenceCSSHeight:844,
   referenceCSSPixels:{chainGlow:13.07,chainCore:1.5,swordFullLength:39.2},
   electricity:{vertices:36864,maxTriangles:12288,requests:256,nodeCount:'12–16 uneven points',jitterSeconds:.05,glow:'procedural ribbon edge gradient; no bloom'},
-  fire:{vertices:32768,maxTriangles:10922,requests:256,noiseTexture:[128,128],burstVisualSeconds:.85,groundFlow:'cosmetic only; original event radius',shape:'curled hot-core tongues, ragged spiral groundflow, embers and short smoke',bloom:false},
+  fire:{vertices:32768,maxTriangles:10922,requests:256,atlas:[1254,1254],atlasFrames:4,burstVisualSeconds:.85,groundFlow:'cosmetic only; original event radius',shape:'authored crimson-orange-gold S-curves, fine forked tips and transparent gaps; subdivided animated cards',bloom:false},
   sword:{fullLength:1.44,geometry:'closed diamond cross-section, ridge, pointed blade, gold guard, purple grip and pommel',pools:2},
   tornado:{worldHeight:3.75,iceSwordFullLength:1.13,damageRadius:'snapshot area.r unchanged'},
   shapes:['sword','fireball','chain','tornado','mirror-bolts'],physicalCopies:'snapshot IDs only',
@@ -140,105 +140,95 @@ function createElectricRibbonBatch(group,cameraNormal,right,front){
   return{queue,flush,clear,snapshot,reset,dispose(){geometry.dispose();material.dispose();mesh.removeFromParent();}};
 }
 
-// W05.2 original fire art: one bounded transparent mesh, no bloom or image asset.
-// Curved strips carry a hot centre, orange body and red edge; a tiny repeating
-// value-noise texture tears the tips and advects upward through every tongue.
+// W05.3 authored ornate fire. One bounded, depth-tested mesh carries cropped
+// atlas sprites. Curves/colour separations are in the original RGBA artwork;
+// a subdivided card gently bends the tips without rebuilding them from noise.
 function createFireRibbonBatch(group,cameraNormal,right,front){
-  const capacity=32768,requestCapacity=256,positions=new Float32Array(capacity*3),colors=new Float32Array(capacity*3),alphas=new Float32Array(capacity),uvs=new Float32Array(capacity*2),seeds=new Float32Array(capacity),modes=new Float32Array(capacity);
+  const capacity=32768,requestCapacity=256,positions=new Float32Array(capacity*3),uvs=new Float32Array(capacity*2),alphas=new Float32Array(capacity),localUVs=new Float32Array(capacity*2),emberFlags=new Float32Array(capacity);
   const geometry=new THREE.BufferGeometry();
-  for(const[name,array,size]of[['position',positions,3],['color',colors,3],['fireAlpha',alphas,1],['fireUV',uvs,2],['fireSeed',seeds,1],['fireMode',modes,1]])geometry.setAttribute(name,new THREE.BufferAttribute(array,size).setUsage(THREE.DynamicDrawUsage));
-  const size=128,noiseBytes=new Uint8Array(size*size*4);
-  const hash=(x,y)=>{let k=Math.imul(x+31,374761393)^Math.imul(y+73,668265263);k=Math.imul(k^(k>>>13),1274126177);return((k^(k>>>16))>>>0)/4294967295;};
-  const value=(x,y,scale)=>{x/=scale;y/=scale;const ix=Math.floor(x),iy=Math.floor(y),u=smooth(x-ix),v=smooth(y-iy),a=hash(ix,iy),b=hash(ix+1,iy),c=hash(ix,iy+1),d=hash(ix+1,iy+1);return(a+(b-a)*u)*(1-v)+(c+(d-c)*u)*v;};
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++){const n=.56*value(x,y,18)+.29*value(x,y,7)+.15*value(x,y,3),i=(y*size+x)*4;noiseBytes[i]=noiseBytes[i+1]=noiseBytes[i+2]=Math.round(n*255);noiseBytes[i+3]=255;}
-  const noiseMap=new THREE.DataTexture(noiseBytes,size,size,THREE.RGBAFormat);noiseMap.wrapS=noiseMap.wrapT=THREE.RepeatWrapping;noiseMap.magFilter=noiseMap.minFilter=THREE.LinearFilter;noiseMap.needsUpdate=true;
-  const material=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,depthTest:true,side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false});
-  const timeUniform={value:0};
+  for(const[name,array,size]of[['position',positions,3],['uv',uvs,2],['fireAlpha',alphas,1],['fireLocalUV',localUVs,2],['fireEmber',emberFlags,1]])geometry.setAttribute(name,new THREE.BufferAttribute(array,size).setUsage(THREE.DynamicDrawUsage));
+  const material=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,alphaTest:.004,depthWrite:false,depthTest:true,side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false});
   material.onBeforeCompile=shader=>{
-    shader.uniforms.fireNoise={value:noiseMap};shader.uniforms.fireTime=timeUniform;
-    shader.vertexShader='attribute float fireAlpha; attribute vec2 fireUV; attribute float fireSeed; attribute float fireMode; varying float vFireAlpha; varying vec2 vFireUV; varying float vFireSeed; varying float vFireMode;\n'+shader.vertexShader;
-    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFireAlpha=fireAlpha;vFireUV=fireUV;vFireSeed=fireSeed;vFireMode=fireMode;');
-    shader.fragmentShader='uniform sampler2D fireNoise; uniform float fireTime; varying float vFireAlpha; varying vec2 vFireUV; varying float vFireSeed; varying float vFireMode;\n'+shader.fragmentShader;
-    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      // Both existing noise reads advect upward. Their warped heat field,
-      // rather than a fixed white centre stripe, makes yellow fire wisps.
-      vec2 fireP=vec2(vFireUV.x*.75+vFireSeed,vFireUV.y*.36-fireTime*.5+vFireSeed*.37);
-      float fireN=texture2D(fireNoise,fireP).r;
-      float fireFine=texture2D(fireNoise,fireP*vec2(2.3,1.65)+vec2(fireN*.27+fireTime*.07,0.)).r;
-      float fireField=fireN*.7+fireFine*.3;
-      float fireEdge=1.-smoothstep(.64+fireN*.13,1.,abs(vFireUV.x)+fireFine*.035);
-      float fireTear=mix(1.,smoothstep(.29,.55,fireField+.15*(1.-vFireUV.y)),smoothstep(.48,.96,vFireUV.y));
-      float fireEmber=step(1.5,vFireMode)*step(vFireMode,2.5);
-      float fireMask=mix(fireEdge*fireTear,fireEdge,fireEmber);
-      float fireHeat=smoothstep(.36,.64,fireField+.045*(1.-vFireUV.y));
-      fireHeat*=1.-smoothstep(.68,.99,abs(vFireUV.x));
-      vec3 fireCool=mix(vec3(.47,.009,.001),vec3(1.,.13,.002),smoothstep(.22,.61,fireField));
-      vec3 fireHot=mix(vec3(1.,.55,.025),vec3(1.,.83,.16),smoothstep(.58,.76,fireField));
-      vec3 fireColor=mix(fireCool,fireHot,fireHeat);
-      diffuseColor.rgb=mix(fireColor,vec3(1.,.82,.18),fireEmber);
-      diffuseColor.a*=vFireAlpha*fireMask;
-
-    `);
+    shader.vertexShader='attribute float fireAlpha; attribute vec2 fireLocalUV; attribute float fireEmber; varying float vFireAlpha; varying vec2 vFireLocalUV; varying float vFireEmber;\n'+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFireAlpha=fireAlpha;vFireLocalUV=fireLocalUV;vFireEmber=fireEmber;');
+    shader.fragmentShader='varying float vFireAlpha; varying vec2 vFireLocalUV; varying float vFireEmber;\n'+shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`if(vFireEmber>.5){
+      float d=length(vec2((vFireLocalUV.x-.5)*1.55,(vFireLocalUV.y-.5)*.8));
+      diffuseColor=vec4(1.,.56,.035,1.-smoothstep(.17,.56,d));
+    }else{
+      #include <map_fragment>
+    }`);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a*=vFireAlpha;');
   };
-  material.customProgramCacheKey=()=> 'w052-advected-fire-heat-v3';
-  const mesh=new THREE.Mesh(geometry,material);mesh.name='W052-curled-flame-flow-batch';mesh.frustumCulled=false;mesh.renderOrder=9;mesh.visible=false;geometry.setDrawRange(0,0);group.add(mesh);
-  const requests=Array.from({length:requestCapacity},()=>({x:0,y:0,z:0,dx:0,dy:1,dz:0,length:1,width:1,seed:0,phase:0,alpha:1,mode:0}));
-  const points=new Float64Array(45),sideVectors=new Float64Array(45),widths=new Float64Array(15),cross=[-1,-.55,0,.55,1];
-  const edge=new THREE.Color('#b62808'),body=new THREE.Color('#f85a08'),hot=new THREE.Color('#ffd24b'),tint=new THREE.Color();
-  const tangent=new THREE.Vector3(),side=new THREE.Vector3();
-  let n=0,count=0,frameDrops=0,totalDrops=0,peakVertices=0,tongues=0,groundFlows=0,embers=0;
+  material.customProgramCacheKey=()=> 'w053-authored-fire-atlas-v1';
+  const mesh=new THREE.Mesh(geometry,material);mesh.name='W053-ornate-fire-atlas-batch';mesh.frustumCulled=false;mesh.renderOrder=9;mesh.visible=false;geometry.setDrawRange(0,0);group.add(mesh);
+  // Source-pixel crops include a two-pixel transparent gutter and a half-texel
+  // sampling inset. PNG rows are top-origin; Texture.flipY maps them to GL UVs.
+  const sourceSize=1254,frameData=[['plumeA',136,29,526,593],['plumeB',766,45,1147,579],['comet',20,798,609,1081],['ground',670,689,1214,1145]];
+  const frames=frameData.map(([name,x0,y0,x1,y1])=>({name,u0:(x0-1.5)/sourceSize,u1:(x1+1.5)/sourceSize,v0:1-(y1+1.5)/sourceSize,v1:1-(y0-1.5)/sourceSize,aspect:(x1-x0+3)/(y1-y0+3),bbox:[x0,y0,x1,y1]}));
+  const atlasURL=new URL('./assets/ornate-fire-atlas.png?v=w053',import.meta.url).href;
+  let atlas=null,assetLoaded=false,assetError=null,disposed=false,atlasWidth=0,atlasHeight=0,rgbaBytes=0,mipRGBABytes=0;
+  const ready=new THREE.TextureLoader().loadAsync(atlasURL).then(texture=>{
+    if(disposed){texture.dispose();return;}
+    texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.ClampToEdgeWrapping;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.flipY=true;
+    texture.needsUpdate=true;atlas=texture;atlasWidth=texture.image?.naturalWidth||texture.image?.width||0;atlasHeight=texture.image?.naturalHeight||texture.image?.height||0;rgbaBytes=atlasWidth*atlasHeight*4;
+    for(let w=atlasWidth,h=atlasHeight;w&&h;w=Math.floor(w/2),h=Math.floor(h/2))mipRGBABytes+=w*h*4;
+    material.map=atlas;material.needsUpdate=true;assetLoaded=true;
+  }).catch(()=>{assetError='火焰资源没能读出来，请重新召唤。';throw new Error(assetError);});
+  const requests=Array.from({length:requestCapacity},()=>({x:0,y:0,z:0,dx:0,dy:1,dz:0,length:1,width:1,seed:0,phase:0,alpha:1,mode:0,depth:0}));
+  const order=new Uint16Array(requestCapacity),axis=new THREE.Vector3(),side=new THREE.Vector3(),screenUp=new THREE.Vector3().crossVectors(cameraNormal,right).normalize();
+  let n=0,count=0,frameDrops=0,totalDrops=0,peakVertices=0,tongues=0,groundFlows=0,embers=0,projectileCards=0;
   function queue(x,y,z,dx,dy,dz,length,width,seed,phase,alpha=1,mode=0){
-    if(alpha<=.005||length<=.001||width<=.001)return;
+    if(disposed||alpha<=.005||length<=.001||width<=.001)return;
     if(count>=requestCapacity){frameDrops++;return;}
-    const r=requests[count++];r.x=x;r.y=y;r.z=z;r.dx=dx;r.dy=dy;r.dz=dz;r.length=length;r.width=width;r.seed=seed;r.phase=phase;r.alpha=clamp(alpha);r.mode=mode;
+    const r=requests[count++];r.x=x;r.y=y;r.z=z;r.dx=dx;r.dy=dy;r.dz=dz;r.length=length;r.width=width;r.seed=seed;r.phase=phase;r.alpha=clamp(alpha);r.mode=mode;r.depth=x*cameraNormal.x+y*cameraNormal.y+z*cameraNormal.z+(mode===0?length*.35:0);
   }
-  function vertex(index,j,r,N){
-    const u=index/(N-1),c=cross[j],i=n++,p=index*3,s=sideVectors[p]*c,sy=sideVectors[p+1]*c,sz=sideVectors[p+2]*c;
-    positions[i*3]=points[p]+s;positions[i*3+1]=points[p+1]+sy;positions[i*3+2]=points[p+2]+sz;
-    const heat=Math.max(0,1-Math.abs(c)*2.8)*(1-u*.71);
-    tint.copy(edge).lerp(body,clamp(1-Math.abs(c)*.8));tint.lerp(hot,smooth((heat-.42)/.54));
-    if(r.mode===2)tint.copy(hot);
-    colors[i*3]=tint.r;colors[i*3+1]=tint.g;colors[i*3+2]=tint.b;
-    alphas[i]=r.alpha*(r.mode===2?1:1-smooth((u-.9)/.1));uvs[i*2]=c;uvs[i*2+1]=u;seeds[i]=r.seed*.173;modes[i]=r.mode;
+  function vertex(r,u,v,frame,width,height){
+    const i=n++,mode=r.mode,tip=smooth((v-.15)/.85),bend=Math.sin(r.phase*3.3+r.seed+v*4.1)*tip*height*.045;
+    let x,y,z;
+    if(mode===1){
+      const a=r.phase,rx=right.x*Math.cos(a)+front.x*Math.sin(a),rz=right.z*Math.cos(a)+front.z*Math.sin(a),fx=-right.x*Math.sin(a)+front.x*Math.cos(a),fz=-right.z*Math.sin(a)+front.z*Math.cos(a);
+      x=r.x+rx*(u-.5)*width+fx*(v-.5)*height;y=r.y+.006;z=r.z+rz*(u-.5)*width+fz*(v-.5)*height;
+    }else if(mode===3){
+      // Atlas comet points right. Its rightmost tip (u=1,v=.43) is registered
+      // to the actual projectile front; every painted tail stays behind it.
+      const sway=Math.sin(r.phase*5+r.seed+u*5)*(1-u)*height*.045;
+      x=r.x+axis.x*(u-1)*width+side.x*((v-.43)*height+sway);y=r.y+axis.y*(u-1)*width+side.y*((v-.43)*height+sway);z=r.z+axis.z*(u-1)*width+side.z*((v-.43)*height+sway);
+    }else if(mode===2){
+      x=r.x+right.x*(u-.5)*width+screenUp.x*(v-.5)*height;y=r.y+screenUp.y*(v-.5)*height;z=r.z+right.z*(u-.5)*width+screenUp.z*(v-.5)*height;
+    }else{
+      const breathe=1+Math.sin(r.phase*2.7+r.seed)*.022*tip;
+      x=r.x+axis.x*v*height+side.x*((u-.5)*width*breathe+bend);y=r.y+axis.y*v*height+side.y*((u-.5)*width*breathe+bend);z=r.z+axis.z*v*height+side.z*((u-.5)*width*breathe+bend);
+    }
+    positions[i*3]=x;positions[i*3+1]=y;positions[i*3+2]=z;
+    uvs[i*2]=frame.u0+(frame.u1-frame.u0)*u;uvs[i*2+1]=frame.v0+(frame.v1-frame.v0)*v;
+    localUVs[i*2]=u;localUVs[i*2+1]=v;alphas[i]=r.alpha;emberFlags[i]=mode===2?1:0;
   }
   function draw(r){
-    const N=r.mode===1?15:r.mode===2?4:9,needed=(N-1)*24;
+    const frame=frames[r.mode===1?3:r.mode===3?2:(Math.abs(Math.floor(r.seed))%2)],cols=r.mode===3?8:r.mode===2?1:2,rows=r.mode===1?4:r.mode===2?1:r.mode===3?2:8,needed=cols*rows*6;
     if(n+needed>capacity){frameDrops++;return;}
-    const norm=Math.hypot(r.dx,r.dy,r.dz)||1,ax=r.dx/norm,ay=r.dy/norm,az=r.dz/norm;
-    for(let i=0;i<N;i++){
-      const u=i/(N-1),p=i*3;
-      if(r.mode===1){
-        const angle=r.phase+u*1.16,radius=r.length*(.43+.54*u),wave=Math.sin(u*17+r.seed+r.phase*2)*r.width*.23;
-        points[p]=r.x+(right.x*Math.cos(angle)+front.x*Math.sin(angle))*(radius+wave);
-        points[p+1]=r.y+.012+Math.sin(u*12+r.phase)*.014;
-        points[p+2]=r.z+(right.z*Math.cos(angle)+front.z*Math.sin(angle))*(radius+wave);
-        widths[i]=r.width*(.18+.82*Math.sin(u*Math.PI)**.55);
-      }else{
-        const tipCurl=smooth((u-.5)/.5),wiggle=(Math.sin(u*5.4-r.phase*6+r.seed)*tipCurl*.37+Math.sin(r.phase*3+r.seed)*u*.045)*r.width;
-        const depth=Math.sin(u*5-r.phase*5+r.seed)*tipCurl*r.width*.12;
-        points[p]=r.x+ax*r.length*u+right.x*wiggle+front.x*depth;
-        points[p+1]=r.y+ay*r.length*u+Math.sin(u*Math.PI)*r.width*.12;
-        points[p+2]=r.z+az*r.length*u+right.z*wiggle+front.z*depth;
-        const shape=r.mode===3?Math.sin(Math.PI*u)**.48*(1-u*.42):(.74+.26*Math.sin(Math.PI*u))*(1-u)**.45;
-        widths[i]=r.width*(r.mode===2?.6:Math.max(.008,shape));
-      }
+    let width,height;
+    if(r.mode===1){width=r.length*2;height=width/frame.aspect;}
+    else if(r.mode===3){width=r.length;height=width/frame.aspect;axis.set(-r.dx,-r.dy,-r.dz).addScaledVector(cameraNormal,r.dx*cameraNormal.x+r.dy*cameraNormal.y+r.dz*cameraNormal.z);if(axis.lengthSq()<1e-8)axis.copy(right);else axis.normalize();side.crossVectors(cameraNormal,axis).normalize();}
+    else if(r.mode===2){width=r.width;height=r.length;}
+    else{height=r.length;width=height*frame.aspect;axis.set(r.dx,r.dy,r.dz);if(axis.lengthSq()<1e-8)axis.set(0,1,0);else axis.normalize();side.crossVectors(axis,cameraNormal);if(side.lengthSq()<1e-8)side.copy(right);else side.normalize();if(side.dot(right)<0)side.negate();}
+    for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+      const u0=col/cols,u1=(col+1)/cols,v0=row/rows,v1=(row+1)/rows;
+      vertex(r,u0,v0,frame,width,height);vertex(r,u1,v0,frame,width,height);vertex(r,u1,v1,frame,width,height);vertex(r,u0,v0,frame,width,height);vertex(r,u1,v1,frame,width,height);vertex(r,u0,v1,frame,width,height);
     }
-    for(let i=0;i<N;i++){
-      const lo=Math.max(0,i-1)*3,hi=Math.min(N-1,i+1)*3;tangent.set(points[hi]-points[lo],points[hi+1]-points[lo+1],points[hi+2]-points[lo+2]);
-      if(r.mode===1)side.set(-tangent.z,0,tangent.x);else side.crossVectors(cameraNormal,tangent);
-      if(side.lengthSq()<1e-8)side.copy(right);else side.normalize();side.multiplyScalar(widths[i]*.5);sideVectors[i*3]=side.x;sideVectors[i*3+1]=side.y;sideVectors[i*3+2]=side.z;
-    }
-    for(let i=0;i<N-1;i++)for(let j=0;j<4;j++){vertex(i,j,r,N);vertex(i,j+1,r,N);vertex(i+1,j+1,r,N);vertex(i,j,r,N);vertex(i+1,j+1,r,N);vertex(i+1,j,r,N);}
-    if(r.mode===1)groundFlows++;else if(r.mode===2)embers++;else tongues++;
+    if(r.mode===1)groundFlows++;else if(r.mode===2)embers++;else if(r.mode===3)projectileCards++;else tongues++;
   }
-  function clear(){count=n=frameDrops=tongues=groundFlows=embers=0;geometry.setDrawRange(0,0);mesh.visible=false;}
-  function flush(time){timeUniform.value=time;for(let i=0;i<count;i++)draw(requests[i]);geometry.setDrawRange(0,n);mesh.visible=n>0;
-    if(n)for(const name of['position','color','fireAlpha','fireUV','fireSeed','fireMode']){const a=geometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
+  function clear(){count=n=frameDrops=tongues=groundFlows=embers=projectileCards=0;geometry.setDrawRange(0,0);mesh.visible=false;}
+  function flush(){
+    for(let i=0;i<count;i++){let j=i;while(j>0&&requests[order[j-1]].depth>requests[i].depth){order[j]=order[j-1];j--;}order[j]=i;}
+    for(let i=0;i<count;i++)draw(requests[order[i]]);
+    geometry.setDrawRange(0,n);mesh.visible=n>0&&assetLoaded&&!disposed;
+    if(n)for(const name of['position','uv','fireAlpha','fireLocalUV','fireEmber']){const a=geometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
     peakVertices=Math.max(peakVertices,n);totalDrops+=frameDrops;
   }
-  function snapshot(){return{vertices:n,capacity,triangles:n/3,drawCalls:n?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,tongues,groundFlows,embers,noiseTexture:[size,size],noiseBytes:noiseBytes.byteLength};}
+  function snapshot(){return{version:'W.05.3',vertices:n,capacity,triangles:mesh.visible?n/3:0,drawCalls:mesh.visible?1:0,requests:count,requestCapacity,peakVertices,optionalBudgetDrops:frameDrops,totalOptionalBudgetDrops:totalDrops,overflow:0,tongues,groundFlows,embers,projectileCards,assetLoaded,assetError,atlasURL,atlasDimensions:[atlasWidth,atlasHeight],atlasRGBABytes:rgbaBytes,estimatedRGBABytesIncludingMips:mipRGBABytes,atlasFrames:frames.map(f=>({name:f.name,bbox:[...f.bbox],aspect:f.aspect})),spriteGeometry:'single bounded dynamic subdivided-card mesh; vertices are actual active buffer vertices',projectileAnchor:'rightmost painted tip at original projectile front',depthTest:true,depthWrite:false};}
   function reset(){clear();peakVertices=totalDrops=0;}
-  return{queue,clear,flush,snapshot,reset,dispose(){geometry.dispose();material.dispose();noiseMap.dispose();mesh.removeFromParent();}};
+  return{ready,queue,clear,flush,snapshot,reset,dispose(){if(disposed)return;disposed=true;geometry.dispose();material.dispose();atlas?.dispose();mesh.removeFromParent();}};
 }
 
 function swordBladeGeometry(){
@@ -337,7 +327,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   const flames=createFireRibbonBatch(group,cameraNormal,right,front);
   let visualNow=0, runId=null, disposed=false, aliveMap=new Map(),lastMuzzle=-99,latestSpell=null,latestConfigVersion=null;
   const coverage=Object.fromEntries(COVERAGE_KEYS.map(k=>[k,0])),peakCoverage={...coverage};
-  const stats={version:'W.05.2',softwareRendering,frames:0,eventCount:0,visibleEnemies:0,visibleModels:0,frozenEnemies:0,
+  const stats={version:'W.05.3',softwareRendering,frames:0,eventCount:0,visibleEnemies:0,visibleModels:0,frozenEnemies:0,
     activeEffects:0,drawCalls:0,triangles:0,peakDrawCalls:0,peakTriangles:0,poolOverflows:0,
     cosmeticBudgetDrops:0,cosmeticEventEvictions:0,lastActualHit:null,lastChainHit:null,lastSteam:null,lastEliteImpact:null,lastSpellHit:null,lastFireBurst:null};
 
@@ -437,10 +427,6 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     // The pointed front is registered to the actual projectile; every flame
     // behind it is decoration, not a second projectile or collision body.
     flames.queue(at.x,at.y,at.z,dx,dy,dz,1.8*scale,1.08*scale,seed,phase,alpha,3);
-    for(let j=0;j<2;j++){
-      const back=(.2+j*.23)*scale,side=(j-.5)*.26*scale;
-      flames.queue(at.x+dx*back+right.x*side,at.y+.06,at.z+dz*back+right.z*side,dx*.34,.82,dz*.34,(.82+j*.22)*scale,(.58-j*.065)*scale,seed+j*2.7,phase+j*.31,alpha*.93);
-    }
     for(let j=0;j<3;j++){
       const u=(phase*(.8+j*.17)+j*.37)%1,back=(.35+u*1.6)*scale;
       flames.queue(at.x+dx*back+right.x*Math.sin(seed+j*7)*u*.23,at.y+u*.35,at.z+dz*back+right.z*Math.sin(seed+j*7)*u*.23,0,1,0,.08*scale,.045*scale,seed+j,phase,alpha*(1-u),2);
@@ -486,8 +472,9 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         aWorld.fromArray(l.points,from*3);bWorld.fromArray(l.points,to*3);
         const theme=l.carrier||'ice';
         if(theme==='fire'){
-          v2.subVectors(aWorld,bWorld);const length=v2.length();
-          flames.queue(bWorld.x,bWorld.y,bWorld.z,v2.x,v2.y+.07,v2.z,length+.14,.2,(i+l.born)*3,visualNow,alpha*.76,3);
+          // The authored comet already contains its full tapered trail.
+          // Retain a few physical-path sparks instead of stacked mini plumes.
+          if(i%3===0)flames.queue(bWorld.x,bWorld.y,bWorld.z,0,1,0,.08,.035,(i+l.born)*3,visualNow,alpha*.7,2);
         }else{
           segment(aWorld,bWorld,.1,theme==='ice'?'#6034db':SPELL_COLORS[theme],alpha);
           segment(aWorld,bWorld,.038,theme==='mirror'?'#fff0fa':theme==='wind'?'#e1fff6':'#8eeaff',alpha*.88);
@@ -668,18 +655,12 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       const before=flames.snapshot().requests;
       // This is the one real, instantaneous fireBurst event. The torn spiral
       // and rising tongues last .85s as decoration, never a persistent hazard.
-      for(let j=0;j<3;j++){
-        world(e.x,e.y,.04,aWorld);
-        flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*(.92+(j%2)*.08),r*(.33+(j%2)*.045),seed+j*3.1,seed*.13+j*TAU/3+age*.65,fade*.97,1);
-      }
-      world(e.x,e.y,.055,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*1.98*grow*(1-age*.27),r*1.5,seed+17,age,fade*.99);
-      for(let j=0;j<4;j++){
-        const angle=j*TAU/4+seed*.37,rr=r*(.17+(j%2)*.18)*grow;
-        world(e.x+Math.cos(angle)*rr,e.y+Math.sin(angle)*rr,.055,aWorld);
-        const length=r*(1.16+(j%3)*.23)*grow*(1-age*.35);
-        flames.queue(aWorld.x,aWorld.y,aWorld.z,(right.x*Math.cos(angle)+front.x*Math.sin(angle))*.24,1,(right.z*Math.cos(angle)+front.z*Math.sin(angle))*.24,length,r*(.87+(j%2)*.14),seed+j*1.9,age+j*.17,fade*.97);
-      }
-      for(let j=0;j<12;j++){
+      world(e.x,e.y,.04,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*.95,r*.34,seed,seed*.13+age*.65,fade*.9,1);
+      // Each authored plume already contains multiple nested flame tongues.
+      // One main and one smaller offset rear plume preserve the negative gaps.
+      world(e.x-.22*r,e.y-.2*r,.055,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,-right.x*.08,1,-right.z*.08,r*1.4*grow*(1-age*.27),r,seed+18,age+.51,fade*.83);
+      world(e.x+.08*r,e.y+.06*r,.055,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,right.x*.06,1,right.z*.06,r*1.98*grow*(1-age*.27),r*1.5,seed+17,age,fade*.98);
+      for(let j=0;j<7;j++){
         const u=clamp((age-.025*(j%3))/.75),angle=j*2.399+seed*.21,rr=(.12+u*(.8+(j%3)*.3))*r;
         world(e.x+Math.cos(angle)*rr,e.y+Math.sin(angle)*rr,.2+(u*2.9-u*u*1.6)*r,aWorld);
         flames.queue(aWorld.x,aWorld.y,aWorld.z,(right.x*Math.cos(angle)+front.x*Math.sin(angle))*.4,1,(right.z*Math.cos(angle)+front.z*Math.sin(angle))*.4,.11+(j%3)*.025,.035+(j%2)*.012,seed+j,age,(1-u)**1.4,2);
@@ -850,14 +831,15 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         if(!burning){ribbon(a.x,a.y,.07,r,height,'#159b79',fade*.84,rot);ribbon(a.x,a.y,.12,r*.82,height*.97,'#83ffe0',fade*.9,rot+2.1);ribbon(a.x,a.y,.06,r*.68,height*.94,'#ddfff1',fade*.72,rot+4.2);}
         floor(shadows,a.x,a.y,.012,r*.8,r*.54,'#245f56',fade*.16);
         if(carrier==='fire'||mods.fire){
-          world(a.x,a.y,.06,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,worldHeight*.9,r*1.65,(a.id||0)+29,a.age||0,fade*.99);
-          for(let j=0;j<4;j++){
-            const angle=rot+j*TAU/4,rr=r*(.2+(j%2)*.2),h=.08+(j%2)*.2;
+          // Three staggered artwork layers keep a real spatial arrangement,
+          // rather than covering one another with five opaque flame stamps.
+          for(let j=0;j<2;j++){
+            const angle=rot+j*Math.PI,rr=r*.37,h=.055+j*.08;
             world(a.x+Math.cos(angle)*rr,a.y+Math.sin(angle)*rr,h,aWorld);
-            const dx=-Math.sin(angle)*right.x+Math.cos(angle)*front.x,dz=-Math.sin(angle)*right.z+Math.cos(angle)*front.z;
-            flames.queue(aWorld.x,aWorld.y,aWorld.z,dx*.18,1,dz*.18,worldHeight*(.5+(j%3)*.105),r*(.9+(j%2)*.17),(a.id||0)+j*3.7,a.age||0,fade*.95);
+            flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,worldHeight*(j?.59:.7),r,(a.id||0)+j+16,(a.age||0)+j*.37,fade*(j?.72:.84));
           }
-          world(a.x,a.y,.05,aWorld);for(let j=0;j<3;j++)flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*.98,r*.34,(a.id||0)+j,rot+j*2.1,fade*.9,1);
+          world(a.x,a.y,.06,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,worldHeight*.9,r*1.65,(a.id||0)+29,a.age||0,fade*.98);
+          world(a.x,a.y,.05,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,r*.98,r*.34,a.id||0,rot,fade*.85,1);
           for(let j=0;j<5;j++){const u=((a.age||0)*.7+j*.21)%1,angle=rot+j*2.399;world(a.x+Math.cos(angle)*r*(.35+u*.7),a.y+Math.sin(angle)*r*(.35+u*.7),.4+u*worldHeight,aWorld);flames.queue(aWorld.x,aWorld.y,aWorld.z,0,1,0,.13,.045,j,rot,fade*(1-u),2);}
 
         }
@@ -957,5 +939,5 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     for(const p of pools){p.geometry.dispose();p.material.dispose();}
     electricity.dispose();flames.dispose();cloudMap.dispose();shadowMap.dispose();spellMap.dispose();reset();
   }
-  return {update,snapshot,reset,dispose};
+  return {ready:flames.ready,update,snapshot,reset,dispose};
 }

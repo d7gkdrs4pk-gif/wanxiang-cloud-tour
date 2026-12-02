@@ -1,0 +1,109 @@
+{
+  "image": "ornate-fire-atlas.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "mode": "RGBA",
+  "bytes": 827272,
+  "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "cornerPixel": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "frames": {
+    "plumeA": {
+      "cell": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "alphaBBoxInCell": [
+        136,
+        29,
+        526,
+        593
+      ],
+      "imageBBox": [
+        136,
+        29,
+        526,
+        593
+      ]
+    },
+    "plumeB": {
+      "cell": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "alphaBBoxInCell": [
+        139,
+        45,
+        520,
+        579
+      ],
+      "imageBBox": [
+        766,
+        45,
+        1147,
+        579
+      ]
+    },
+    "comet": {
+      "cell": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "alphaBBoxInCell": [
+        20,
+        171,
+        609,
+        454
+      ],
+      "imageBBox": [
+        20,
+        798,
+        609,
+        1081
+      ]
+    },
+    "ground": {
+      "cell": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "alphaBBoxInCell": [
+        43,
+        62,
+        587,
+        518
+      ],
+      "imageBBox": [
+        670,
+        689,
+        1214,
+        1145
+      ]
+    }
+  },
+  "provenance": {
+    "tool": "OpenAI image_gen.imagegen",
+    "generatedUTCDate": "2026-12-02",
+    "reference": "User-provided ornamentalfire image in this chat, used as shape/linequality/palette guidance; original asymmetrical four motif atlas, no sourceimage pasted into game.",
+    "originalGeneratedFile": "/workspace/generated_images/exec-e879ca93-e9fe-439a-b0ca-a2bd0dc19ade.png",
+    "runtimeUsage": "Texture UV crops/animated layered quads at existing real fire entities; originalasset remains unmodified."
+  }
+}

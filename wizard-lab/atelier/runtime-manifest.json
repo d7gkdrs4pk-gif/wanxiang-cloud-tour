@@ -1,17 +1,17 @@
 {
-  "version": "W.05.2",
-  "entry": "wizard-lab/spell-garden.html?v=w052",
-  "scope": "Reference-inspired curling fire projectile, ragged groundflows, rising tongues/embers/short smoke and flame tornado; branchingelectricity/gameplay/world preserved.",
+  "version": "W.05.3",
+  "entry": "wizard-lab/spell-garden.html?v=w053",
+  "scope": "Original authored ornamental red/orange/gold flame atlas, animated layered 2.5D fire at real existing projectiles/bursts/areas; W052 gameplay/world/electricity preserved.",
   "runtimeFiles": [
     {
       "path": "wizard-lab/spell-garden.html",
       "bytes": 5611,
-      "SHA256": "d13f47c36264dcfeef0419f4c3cf356ca3e21fc98c8b05522bf108676d6d2b14"
+      "SHA256": "bf551604c3029fb2e350bf5c90c694bea966f2ac9187ec9a1d8614aa007c066a"
     },
     {
       "path": "wizard-lab/atelier/main.js",
-      "bytes": 22302,
-      "SHA256": "b83cf0c515c2493f03e1271b3019712640493f36a9ee310d69be56d305c61565"
+      "bytes": 22454,
+      "SHA256": "d83d814b8f9e1c347bd785e4955d6c30fd6d4e1a1ac7c7f99525e77c6052eec6"
     },
     {
       "path": "wizard-lab/atelier/style.css",
@@ -50,8 +50,8 @@
     },
     {
       "path": "wizard-lab/atelier/combat-renderer.js",
-      "bytes": 70577,
-      "SHA256": "1628e22bcea297dcbb9c869960668186619b823f472e2d6c656c6b1ad4b496a9"
+      "bytes": 70776,
+      "SHA256": "39ca01104c036841e9d61f2dc536da0709448fdc252de23cc718d2ebf5ba154a"
     },
     {
       "path": "wizard-lab/atelier/audio.js",
@@ -92,14 +92,19 @@
       "path": "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js",
       "bytes": 31768,
       "SHA256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    },
+    {
+      "path": "wizard-lab/atelier/assets/ornate-fire-atlas.png",
+      "bytes": 827272,
+      "SHA256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e"
     }
   ],
   "qualityProfiles": {
     "software": "DPR0.75/MSAA4/baked contact AO and shadows",
     "hardware": "DPR<=2/MSAA/dynamic shadow pass",
-    "effects": "16 original fixed instance pools +1 bounded electric ribbon batch (36,864 vertices) +1 bounded fire batch (32,768 vertices/256 requests); original128x128 programnoise texture; no bloom",
+    "effects": "16 originalfixedinstancepools +1 originalelectricbatch +1 boundedfireatlasbatch; originaltransparent1254x1254RGBAatlas827272B; no bloom",
     "electricDecor": "Phone-readable fine fork cores and sustained first.2s brightness; root actual-capture correction, fixed geometry budget unchanged",
-    "fire": "Yellow hot core/orangebody/rededge, curling advected tongues, tapered fiery projectile/trail, ragged groundflows, embers and briefdarksmoke at actual existing fireBurst events; cosmetic residuals do not deal damage"
+    "fire": "Authored crimsonouter/orangebody/goldinner curvedforktips andnegativegaps. Alpha atlasUVcropped per4sprites, lightly animated3D quads with realdepthtest; embers/groundplumes follow same existing simulation events; loadedbeforestart."
   },
   "map": {
     "bounds": {
