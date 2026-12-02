@@ -1,0 +1,719 @@
+{
+  "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/garden-trial.html?v=w06",
+  "startedUTC": "2026-12-02T06:37:44.780523+00:00",
+  "checks": {
+    "newEntry": {
+      "pass": true,
+      "detail": "怪诞小法师 · 花园试炼 W.06"
+    },
+    "entryCharacterClear": {
+      "pass": true,
+      "detail": {
+        "sheet": {
+          "x": 16,
+          "y": 542.09375,
+          "width": 358,
+          "height": 287.90625
+        },
+        "footCSS": [
+          195.00000000000006,
+          459.15222576046017
+        ]
+      }
+    },
+    "introSafeArea": {
+      "pass": true,
+      "detail": {
+        "x": 37,
+        "y": 690.125,
+        "width": 316,
+        "height": 48
+      }
+    },
+    "starter": {
+      "pass": true,
+      "detail": {
+        "phase": "play",
+        "paused": false,
+        "runId": 1,
+        "time": 0.10009999999999991,
+        "player": {
+          "x": 0,
+          "y": 2.3,
+          "hp": 80
+        },
+        "runLevel": 1,
+        "xp": 0,
+        "ranks": {
+          "ice": 1,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 0
+        },
+        "chain": [
+          "ice"
+        ],
+        "stats": {
+          "kills": 0,
+          "casts": 0,
+          "spellHits": 0,
+          "actualDamage": 0
+        }
+      }
+    },
+    "xpFreezesBattle": {
+      "pass": true,
+      "detail": {
+        "phase": "upgrade",
+        "paused": true,
+        "runId": 1,
+        "time": 18.24936666666693,
+        "player": {
+          "x": 0,
+          "y": 2.3078240000000014,
+          "hp": 80
+        },
+        "runLevel": 2,
+        "xp": 1,
+        "ranks": {
+          "ice": 1,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 0
+        },
+        "chain": [
+          "ice"
+        ],
+        "stats": {
+          "kills": 12,
+          "casts": 21,
+          "spellHits": 38,
+          "actualDamage": 59.6
+        }
+      }
+    },
+    "firstOffer": {
+      "pass": true,
+      "detail": {
+        "gameTime": 18.24936666666693,
+        "kills": 12,
+        "cards": [
+          {
+            "id": "2:learn:wind",
+            "kind": "learn",
+            "spellId": "wind",
+            "title": "习得旋风",
+            "description": "放出追敌旋风；接在冰剑后形成剑轮，接在火球后形成火风。"
+          },
+          {
+            "id": "2:train:ice",
+            "kind": "train",
+            "spellId": "ice",
+            "title": "冰剑 · 2 阶",
+            "description": "作主体时提高威力，作辅咒时也增强命中。本局可接入 2 枚。"
+          },
+          {
+            "key": "stride",
+            "title": "弹簧鞋跟",
+            "description": "本局移速从 2.40 提高到 2.59。",
+            "id": "2:utility:stride",
+            "kind": "utility"
+          }
+        ]
+      }
+    },
+    "learnedRune": {
+      "pass": true,
+      "detail": {
+        "phase": "compose",
+        "paused": true,
+        "runId": 1,
+        "time": 18.24936666666693,
+        "player": {
+          "x": 0,
+          "y": 2.3078240000000014,
+          "hp": 80
+        },
+        "runLevel": 2,
+        "xp": 1,
+        "ranks": {
+          "ice": 1,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 1,
+          "mirror": 0
+        },
+        "chain": [
+          "ice"
+        ],
+        "stats": {
+          "kills": 12,
+          "casts": 21,
+          "spellHits": 38,
+          "actualDamage": 59.6
+        }
+      }
+    },
+    "editorManual": {
+      "pass": true,
+      "detail": {
+        "owned": [
+          "ice",
+          "wind"
+        ],
+        "draft": [
+          "ice",
+          "wind"
+        ],
+        "active": [
+          "ice"
+        ]
+      }
+    },
+    "earnedComboEquipped": {
+      "pass": true,
+      "detail": {
+        "phase": "play",
+        "paused": false,
+        "runId": 1,
+        "time": 18.51386666666916,
+        "player": {
+          "x": 0,
+          "y": 2.3078240000000014,
+          "hp": 80
+        },
+        "runLevel": 2,
+        "xp": 1,
+        "ranks": {
+          "ice": 1,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 1,
+          "mirror": 0
+        },
+        "chain": [
+          "ice",
+          "wind"
+        ],
+        "stats": {
+          "kills": 12,
+          "casts": 21,
+          "spellHits": 38,
+          "actualDamage": 59.6
+        }
+      }
+    },
+    "joystickMovement": {
+      "pass": true,
+      "detail": {
+        "maxDisplacement": 3.48,
+        "nativeTouches": 13
+      }
+    },
+    "actualCombinedCastAndHit": {
+      "pass": true,
+      "detail": {
+        "sampleCasts": [
+          {
+            "id": 208,
+            "type": "spellCast",
+            "castId": 22,
+            "chain": [
+              "ice",
+              "wind"
+            ],
+            "enemyId": null,
+            "damage": null,
+            "time": 18.96376666666914
+          },
+          {
+            "id": 212,
+            "type": "spellCast",
+            "castId": 23,
+            "chain": [
+              "ice",
+              "wind"
+            ],
+            "enemyId": null,
+            "damage": null,
+            "time": 20.130466666669086
+          }
+        ],
+        "sampleHits": [
+          {
+            "id": 214,
+            "type": "spellHit",
+            "castId": 22,
+            "chain": [
+              "ice",
+              "wind"
+            ],
+            "enemyId": 45,
+            "damage": 0.4,
+            "time": 20.130466666669086
+          }
+        ],
+        "first": {
+          "id": "2:learn:wind",
+          "kind": "learn",
+          "spellId": "wind",
+          "title": "习得旋风",
+          "description": "放出追敌旋风；接在冰剑后形成剑轮，接在火球后形成火风。"
+        }
+      }
+    },
+    "pause": {
+      "pass": true,
+      "detail": {
+        "phase": "play",
+        "paused": true,
+        "runId": 1,
+        "time": 21.14706666666903,
+        "player": {
+          "x": 0.014971477267500609,
+          "y": 1.1878440621134208,
+          "hp": 80
+        },
+        "runLevel": 2,
+        "xp": 2,
+        "ranks": {
+          "ice": 1,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 1,
+          "mirror": 0
+        },
+        "chain": [
+          "ice",
+          "wind"
+        ],
+        "stats": {
+          "kills": 13,
+          "casts": 23,
+          "spellHits": 39,
+          "actualDamage": 60
+        }
+      }
+    },
+    "settlement": {
+      "pass": true,
+      "detail": {
+        "state": {
+          "phase": "retired",
+          "paused": false,
+          "runId": 1,
+          "time": 21.14706666666903,
+          "player": {
+            "x": 0.014971477267500609,
+            "y": 1.1878440621134208,
+            "hp": 80
+          },
+          "runLevel": 2,
+          "xp": 2,
+          "ranks": {
+            "ice": 1,
+            "fire": 0,
+            "lightning": 0,
+            "wind": 1,
+            "mirror": 0
+          },
+          "chain": [
+            "ice",
+            "wind"
+          ],
+          "stats": {
+            "kills": 13,
+            "casts": 23,
+            "spellHits": 39,
+            "actualDamage": 60
+          }
+        },
+        "journal": {
+          "runs": 1,
+          "wins": 0,
+          "bestKills": 13,
+          "totalKills": 13,
+          "knownChains": [
+            [
+              "ice"
+            ],
+            [
+              "ice",
+              "wind"
+            ]
+          ],
+          "goals": [
+            {
+              "id": "ember",
+              "title": "余烬手记",
+              "description": "累计收割 12 只怪物，解锁火球起手。",
+              "current": 12,
+              "target": 12,
+              "done": true
+            },
+            {
+              "id": "pair",
+              "title": "双色墨迹",
+              "description": "把两种不同法术接起来，实际施放一次。",
+              "current": 2,
+              "target": 2,
+              "done": true
+            },
+            {
+              "id": "trio",
+              "title": "三色墨迹",
+              "description": "在同一次施法中接入三种不同法术。",
+              "current": 2,
+              "target": 3,
+              "done": false
+            },
+            {
+              "id": "warden",
+              "title": "守园人",
+              "description": "击败一次花园守卫。",
+              "current": 0,
+              "target": 1,
+              "done": false
+            }
+          ],
+          "starters": [
+            "ice",
+            "fire"
+          ],
+          "persistent": true,
+          "nextGoal": "在同一次施法中接入三种不同法术。"
+        },
+        "text": "万色魔法园 · 霜尖杖\n本次探索已结算\n\n主动收杖 · 收杖时装备旋霜剑轮\n\n2\n法师等级\n13\n收割怪物\n00:21\n探索用时\n\n研究完成 · 余烬手记，已解锁余烬杖。\n\n研究完成 · 双色墨迹\n\n下个研究 · 三色墨迹 2 / 3\n\n在同一次施法中接入三种不同法术。\n\n研究手记 · 已记录 2 种组合\n同杖再来一局 ↗\n返回法杖选择"
+      }
+    },
+    "journalShowsActualCombination": {
+      "pass": true,
+      "detail": {
+        "text": "研究手记 · 已记录 2 种组合\n冰剑\n冰剑\n旋霜剑轮\n冰剑 → 旋风\n余烬手记\n已达成\n双色墨迹\n已达成\n三色墨迹\n2 / 3\n守园人\n0 / 1\n\n1 次探索 · 0 次击败守卫",
+        "knownChains": [
+          [
+            "ice"
+          ],
+          [
+            "ice",
+            "wind"
+          ]
+        ]
+      }
+    },
+    "storedInBrowser": {
+      "pass": true,
+      "detail": [
+        "wanxiang.wizard.garden.trial.v1.run.e5b73f31-50f4-44c9-bd00-7f26a464bb45"
+      ]
+    },
+    "reloadSave": {
+      "pass": true,
+      "detail": {
+        "runs": 1,
+        "wins": 0,
+        "bestKills": 13,
+        "totalKills": 13,
+        "knownChains": [
+          [
+            "ice"
+          ],
+          [
+            "ice",
+            "wind"
+          ]
+        ],
+        "goals": [
+          {
+            "id": "ember",
+            "title": "余烬手记",
+            "description": "累计收割 12 只怪物，解锁火球起手。",
+            "current": 12,
+            "target": 12,
+            "done": true
+          },
+          {
+            "id": "pair",
+            "title": "双色墨迹",
+            "description": "把两种不同法术接起来，实际施放一次。",
+            "current": 2,
+            "target": 2,
+            "done": true
+          },
+          {
+            "id": "trio",
+            "title": "三色墨迹",
+            "description": "在同一次施法中接入三种不同法术。",
+            "current": 2,
+            "target": 3,
+            "done": false
+          },
+          {
+            "id": "warden",
+            "title": "守园人",
+            "description": "击败一次花园守卫。",
+            "current": 0,
+            "target": 1,
+            "done": false
+          }
+        ],
+        "starters": [
+          "ice",
+          "fire"
+        ],
+        "persistent": true,
+        "nextGoal": "在同一次施法中接入三种不同法术。"
+      }
+    },
+    "freshReplay": {
+      "pass": true,
+      "detail": {
+        "phase": "play",
+        "paused": false,
+        "runId": 1,
+        "time": 0.501999999999255,
+        "player": {
+          "x": 0,
+          "y": 2.3,
+          "hp": 80
+        },
+        "runLevel": 1,
+        "xp": 0,
+        "ranks": {
+          "ice": 1,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 0
+        },
+        "chain": [
+          "ice"
+        ],
+        "stats": {
+          "kills": 0,
+          "casts": 0,
+          "spellHits": 0,
+          "actualDamage": 0
+        }
+      }
+    }
+  },
+  "method": "Native Chromium touches and gameplay only; JS diagnostics are read-only. Full browser screenshots, mobile viewport.",
+  "mode": "public-smoke",
+  "browser": "156.0.8078.79",
+  "gl": {
+    "webgl2": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "samples": 4,
+    "contextAttributes": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "drawingBuffer": [
+      292,
+      633
+    ],
+    "canvasCSS": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 1,
+    "lost": false
+  },
+  "entryFraming": {
+    "sheet": {
+      "x": 16,
+      "y": 542.09375,
+      "width": 358,
+      "height": 287.90625
+    },
+    "footCSS": [
+      195.00000000000006,
+      459.15222576046017
+    ]
+  },
+  "performance": {
+    "sampleCount": 196,
+    "startGameTime": 2.0666999999999978,
+    "endGameTime": 7.499799999999998,
+    "wallWindowSec": 5.4331,
+    "submissionsPerSecond": 35.89,
+    "p95Ms": 66.6,
+    "scope": "unpaused 2–7.5s of run #1; render submissions on software WebGL2"
+  },
+  "saveBeforeReload": {
+    "wanxiang.wizard.garden.trial.v1.run.e5b73f31-50f4-44c9-bd00-7f26a464bb45": "{\"outcome\":\"retired\",\"kills\":13,\"chains\":[\"ice\",\"ice>wind\"]}"
+  },
+  "researchAfterReload": "下个研究 · 三色墨迹 2 / 3\n\n在同一次施法中接入三种不同法术。\n\n研究手记 · 已记录 2 种组合",
+  "finishedUTC": "2026-12-02T06:38:16.326954+00:00",
+  "finalState": {
+    "phase": "play",
+    "paused": false,
+    "runId": 1,
+    "time": 0.6518999999992551,
+    "player": {
+      "x": 0,
+      "y": 2.3,
+      "hp": 80
+    },
+    "runLevel": 1,
+    "xp": 0,
+    "ranks": {
+      "ice": 1,
+      "fire": 0,
+      "lightning": 0,
+      "wind": 0,
+      "mirror": 0
+    },
+    "chain": [
+      "ice"
+    ],
+    "stats": {
+      "kills": 0,
+      "casts": 0,
+      "spellHits": 0,
+      "actualDamage": 0
+    }
+  },
+  "contextLost": false,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "responses": {
+    "wizard-lab/garden-trial.html": {
+      "status": 200,
+      "sha256": "10afa062540c514afa132211925632e523c80dfd68e580269a7e15d4e3cbe428",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/style.css": {
+      "status": 200,
+      "sha256": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/trial.css": {
+      "status": 200,
+      "sha256": "45e49c78892f7291df2317f65d9c160617afcea00948d557c9a675b835c3a710",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/trial-main.js": {
+      "status": 200,
+      "sha256": "b443f50b77133eb40e56cd4d7f851288c13cf17b5912bd22ff5b2ff929e625d1",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/joystick.js": {
+      "status": 200,
+      "sha256": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+      "matchesWorkspace": true
+    },
+    "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": {
+      "status": 200,
+      "sha256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/motion.js": {
+      "status": 200,
+      "sha256": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/garden.js": {
+      "status": 200,
+      "sha256": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/spells.js": {
+      "status": 200,
+      "sha256": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/audio.js": {
+      "status": 200,
+      "sha256": "85300a688f27860faff91352ae90d43b1698873d4ff9598c2b9a99c2c453d270",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/rules.js": {
+      "status": 200,
+      "sha256": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/world.js": {
+      "status": 200,
+      "sha256": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/hero-book.js": {
+      "status": 200,
+      "sha256": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/mirror-echoes.js": {
+      "status": 200,
+      "sha256": "4fc0670da5f0076d094619678dbcd603bd80b1cf4d83bd01b8b2a42b7d9bc283",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/combat-renderer.js": {
+      "status": 200,
+      "sha256": "a06af90222ea72b488f7c1b73299a683d7f04715b3b315a542ecceb6f8c52da4",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/garden-layout.js": {
+      "status": 200,
+      "sha256": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/trial-journal.js": {
+      "status": 200,
+      "sha256": "e1c3279552ec4820ccd0b7bba6d916ffcb58bace6da52f15a41ce0961d2c5bbd",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/trial-battle.js": {
+      "status": 200,
+      "sha256": "81913397cd41195ca240e504231eb00401cc74c58c71b0c6454c4be68d05ac51",
+      "matchesWorkspace": true
+    },
+    "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": {
+      "status": 200,
+      "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+      "matchesWorkspace": true
+    },
+    "fengming-v2-scene-a/vendor/three/three.module.js": {
+      "status": 200,
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/simulation.js": {
+      "status": 200,
+      "sha256": "4d3af33053e8ce945180f2801c7fb6ffda55d3e27c9d75ee12e069f0ea03dc73",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": {
+      "status": 200,
+      "sha256": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/assets/ornate-fire-atlas.png": {
+      "status": 200,
+      "sha256": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+      "matchesWorkspace": true
+    },
+    "wizard-lab/atelier/assets/ivory-wind-atlas.png": {
+      "status": 200,
+      "sha256": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+      "matchesWorkspace": true
+    }
+  },
+  "pass": true,
+  "runtimeCommit": "fa68560",
+  "deployment": "048183f",
+  "physicalIPhone": false
+}
