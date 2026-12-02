@@ -1,3 +1,27 @@
+# W.05.5｜风卷火焰
+
+新版试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w055&spell=firewind
+
+反向组合：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w055&spell=windfire
+
+W.05.4固定对照：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden-w054.html?v=w054&spell=fire （进入后可在“魔法组合”接入旋风）
+
+[原速实录、时序原帧与数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w055/) · [来源](atelier/SOURCES.md)
+
+把原先的直立火簇换成三股错峰升起的卷焰：火头沿三维风路旋转上升，焰尾留在后下方，配合浅白风线与上升余烬。火→风、风→火都采用这套融合表现；首位法术的施放节奏和伤害规则照旧。新链接只预选已有组合，仍可自由改配。
+
+复用上一轮两张原图集；单系火焰0.88缩放、纯风、角色、地图、相机、碰撞、电弧和自由组合规则保留。新增螺旋与原火焰共用32768顶点／256请求的单批次，无新纹理或绘制通道。11固定模块、63份旧版归档资源和两张PNG逐字核对；三维火带是装饰，不扩充伤害半径。
+
+运行源 `7d4a219`。两种顺序各做20秒实际触控走位：火→风 / 风→火分别 21 / 16 次施放、53 / 57 次法术命中、156 / 122 次区域脉冲，结束HP 80 / 80。20项实际加载响应字节与SHA匹配，源码测试前后相同；无脚本错误、console错误、请求失败或WebGL上下文丢失，风火批次无溢出丢弃。测试包括组合界面暂停、换序、重开与暂停恢复；没有重跑整局或155条配置。
+
+测试环境为云端Linux / Chromium156 / SwiftShader软件WebGL2，390×844 CSS、DPR .75、内部292×633、MSAA4。两窗口实测绘制提交率 24.32 / 25.49 次/秒，P95帧间隔 83.4 / 83.3ms；这是软件环境提交率，不是GPU呈现或iPhone帧率，本轮未做iPhone／微信真机测试。
+
+两段15.00 / 14.96秒原速连续实录为390×844、H264、25fps编码、静音；无变速、插帧、拼接或后补特效，游戏音效保留。数据20秒窗口与交付15秒片段分别记录。连续原帧和选帧来源见 selected-frames.json；CPU/mock几何检查与原生浏览器栅格、实测帧率分开。
+
+以下保留W.05.4及历史记录；同路径旧参数随当前入口更新，固定对照请用独立HTML。
+
+---
+
 # 怪诞小法师 W.05.4｜浅白风环与小幅收焰
 
 当前风魔法试玩：https://wanxiang-cloud-tour.pages.dev/wizard-lab/spell-garden.html?v=w054&spell=wind

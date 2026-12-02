@@ -1,0 +1,108 @@
+{
+  "status": "passed-focused-final-mode4-ground-boundary",
+  "sourceSHA256": "d9425bf824944f6c09219b186486204425cbd0f3e0d12b52c1b6cb224333828b",
+  "candidateASHA256": "ac0433b5c5f1852ce4333b09626a8a57056ee7ce63165e52e5113b8eb571d13d",
+  "scope": "Final isolated real queueHelix geometry-unit check over40 progress values, mock texture load. Source outside the mode4 vertex branch is byte-identical to candidatea; candidatea5-family actual CPU simulation and standalone W054 exact comparisons carried unchanged, not rerun. No PNGdecode, shadercompile, raster, nativeinput, FPS or physicalphone test.",
+  "outsideMode4BranchByteIdentical": true,
+  "carryoverRecord": "contract-candidate-a-geometry.json",
+  "checkedAttributeValues": 101088,
+  "headHeightStrictlyIncreasing": true,
+  "wrapStartEmpty": true,
+  "endFadeObserved": true,
+  "belowEmitterVerticesWithNonzeroAlpha": 0,
+  "bounds": {
+    "scope": "Measured request radius1.15,height3.6,40 phases. Includes sheet cross width, not just centerline. AllGeometry includes zero-alpha vertices; nonzeroAlpha uses vertex alpha only, not decoded texture/raster visibility. These sampled bounds are not a universal analytic bound or damage-radius proof.",
+    "requestedRadius": 1.15,
+    "requestedHeight": 3.6,
+    "scale": 0.88,
+    "allGeometry": {
+      "minYOffset": -0.3269696605205536,
+      "maxYOffset": 3.216909341812134,
+      "maxRadius": 1.1226946229892716
+    },
+    "nonzeroAlphaGeometry": {
+      "minYOffset": 0.0021158459782600336,
+      "maxYOffset": 3.216909341812134,
+      "maxRadius": 1.10600889856374
+    }
+  },
+  "phaseExamples": [
+    {
+      "progress": 0,
+      "empty": true
+    },
+    {
+      "progress": 0.125,
+      "maxAlpha": 1,
+      "head": [
+        2.756035532951355,
+        0.45732024729251863,
+        -2.711084289550781
+      ]
+    },
+    {
+      "progress": 0.25,
+      "maxAlpha": 1,
+      "head": [
+        2.2594838190078734,
+        0.8754133689403534,
+        -2.3084882354736327
+      ]
+    },
+    {
+      "progress": 0.375,
+      "maxAlpha": 1,
+      "head": [
+        1.6316758298873901,
+        1.2521512198448181,
+        -2.3826191091537474
+      ]
+    },
+    {
+      "progress": 0.5,
+      "maxAlpha": 1,
+      "head": [
+        1.3817815017700195,
+        1.6497730469703675,
+        -2.8943255710601807
+      ]
+    },
+    {
+      "progress": 0.625,
+      "maxAlpha": 1,
+      "head": [
+        1.5478559041023254,
+        2.051169650554657,
+        -3.3783904314041138
+      ]
+    },
+    {
+      "progress": 0.75,
+      "maxAlpha": 1,
+      "head": [
+        1.9901755356788635,
+        2.454693441390991,
+        -3.5367308712005614
+      ]
+    },
+    {
+      "progress": 0.875,
+      "maxAlpha": 1,
+      "head": [
+        2.386391348838806,
+        2.8406745100021364,
+        -3.3195908880233764
+      ]
+    },
+    {
+      "progress": 0.975,
+      "maxAlpha": 0.18861454725265503,
+      "head": [
+        2.4301798963546752,
+        3.148412628173828,
+        -2.9893535470962522
+      ]
+    }
+  ],
+  "resetAndDispose": true
+}

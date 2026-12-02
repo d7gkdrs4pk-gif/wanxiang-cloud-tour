@@ -1,0 +1,218 @@
+{
+  "scope": "CPU actual simulation 5 families x3 seconds and actual dynamic buffers finite/budget/cleanup. Two standalone families compare every existing active attribute with W054 at identical snapshots. Mock two texture loads and Canvas2D; no PNGdecode, real WebGLshader/raster, nativeinput, FPS or phone result.",
+  "sourceSHA256": "ac0433b5c5f1852ce4333b09626a8a57056ee7ce63165e52e5113b8eb571d13d",
+  "baselineSHA256": "e97fafb30703315d9dfc2dcc4a44fddfa91a002a370ed93f6740b8c8efdf8d0a",
+  "checkedValues": 7331022,
+  "standaloneComparedValues": 1291158,
+  "transportProof": {
+    "scope": "Direct queueHelix isolated CPU request over40 uniformly spaced head-progress values; actual generated vertex buffers and alpha. No rendered opacity or smartphone silhouette claim.",
+    "headHeightStrictlyIncreasing": true,
+    "wrapStartEmpty": true,
+    "endFadeObserved": true,
+    "allGeometryRadialMaximum": 1.10600889856374,
+    "activeGeometryHeightMaximum": 3.216909341812134,
+    "activeGeometryHeightMinimum": -0.318508095741272,
+    "requestedRadius": 1.15,
+    "requestedHeight": 3.6,
+    "visualScale": 0.88,
+    "centrelineHasRealXZAndY": true,
+    "phaseExamples": [
+      {
+        "progress": 0,
+        "alpha": 0
+      },
+      {
+        "progress": 0.125,
+        "maxAlpha": 1,
+        "head": [
+          2.756035532951355,
+          0.45732024729251863,
+          -2.711084289550781
+        ],
+        "activeYSpan": [
+          -0.26317908585071564,
+          0.6072153973579406
+        ]
+      },
+      {
+        "progress": 0.25,
+        "maxAlpha": 1,
+        "head": [
+          2.2594838190078734,
+          0.8754133689403534,
+          -2.3084882354736327
+        ],
+        "activeYSpan": [
+          -0.271472282409668,
+          0.9772208261489868
+        ]
+      },
+      {
+        "progress": 0.375,
+        "maxAlpha": 1,
+        "head": [
+          1.6316758298873901,
+          1.2521512198448181,
+          -2.3826191091537474
+        ],
+        "activeYSpan": [
+          -0.272460914850235,
+          1.2493367719650268
+        ]
+      },
+      {
+        "progress": 0.5,
+        "maxAlpha": 1,
+        "head": [
+          1.3817815017700195,
+          1.6497730469703675,
+          -2.8943255710601807
+        ],
+        "activeYSpan": [
+          -0.07039404729614035,
+          1.6718080568313598
+        ]
+      },
+      {
+        "progress": 0.625,
+        "maxAlpha": 1,
+        "head": [
+          1.5478559041023254,
+          2.051169650554657,
+          -3.3783904314041138
+        ],
+        "activeYSpan": [
+          0.4240938055515289,
+          2.1759800243377687
+        ]
+      },
+      {
+        "progress": 0.75,
+        "maxAlpha": 1,
+        "head": [
+          1.9901755356788635,
+          2.454693441390991,
+          -3.5367308712005614
+        ],
+        "activeYSpan": [
+          0.9754581975936889,
+          2.606896333694458
+        ]
+      },
+      {
+        "progress": 0.875,
+        "maxAlpha": 1,
+        "head": [
+          2.386391348838806,
+          2.8406745100021364,
+          -3.3195908880233764
+        ],
+        "activeYSpan": [
+          1.297248773574829,
+          2.8034955787658693
+        ]
+      },
+      {
+        "progress": 0.975,
+        "maxAlpha": 0.18861454725265503,
+        "head": [
+          2.4301798963546752,
+          3.148412628173828,
+          -2.9893535470962522
+        ],
+        "activeYSpan": [
+          1.565125994682312,
+          3.216909341812134
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "chain": [
+        "fire"
+      ],
+      "seconds": 3,
+      "peakFireVertices": 408,
+      "peakWindVertices": 0,
+      "peakFireRequests": 16,
+      "peakWindRequests": 0,
+      "peakHelicalRibbons": 0,
+      "peakOrbitAreas": 0,
+      "peakTornadoAreas": 0,
+      "stepsWithFire": 134,
+      "stepsWithWind": 0,
+      "standaloneGeometryExact": true,
+      "staleConfigResetDispose": true
+    },
+    {
+      "chain": [
+        "wind"
+      ],
+      "seconds": 3,
+      "peakFireVertices": 0,
+      "peakWindVertices": 1800,
+      "peakFireRequests": 0,
+      "peakWindRequests": 15,
+      "peakHelicalRibbons": 0,
+      "peakOrbitAreas": 0,
+      "peakTornadoAreas": 2,
+      "stepsWithFire": 0,
+      "stepsWithWind": 134,
+      "standaloneGeometryExact": true,
+      "staleConfigResetDispose": true
+    },
+    {
+      "chain": [
+        "fire",
+        "wind"
+      ],
+      "seconds": 3,
+      "peakFireVertices": 3426,
+      "peakWindVertices": 1152,
+      "peakFireRequests": 53,
+      "peakWindRequests": 6,
+      "peakHelicalRibbons": 9,
+      "peakOrbitAreas": 0,
+      "peakTornadoAreas": 3,
+      "stepsWithFire": 134,
+      "stepsWithWind": 134,
+      "staleConfigResetDispose": true
+    },
+    {
+      "chain": [
+        "wind",
+        "fire"
+      ],
+      "seconds": 3,
+      "peakFireVertices": 2472,
+      "peakWindVertices": 960,
+      "peakFireRequests": 42,
+      "peakWindRequests": 5,
+      "peakHelicalRibbons": 6,
+      "peakOrbitAreas": 0,
+      "peakTornadoAreas": 2,
+      "stepsWithFire": 134,
+      "stepsWithWind": 134,
+      "staleConfigResetDispose": true
+    },
+    {
+      "chain": [
+        "ice",
+        "wind",
+        "fire"
+      ],
+      "seconds": 3,
+      "peakFireVertices": 1440,
+      "peakWindVertices": 576,
+      "peakFireRequests": 15,
+      "peakWindRequests": 3,
+      "peakHelicalRibbons": 0,
+      "peakOrbitAreas": 3,
+      "peakTornadoAreas": 0,
+      "stepsWithFire": 134,
+      "stepsWithWind": 134,
+      "staleConfigResetDispose": true
+    }
+  ]
+}
