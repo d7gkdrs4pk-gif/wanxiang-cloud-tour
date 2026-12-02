@@ -63,6 +63,10 @@ function updateGauge(gauge, enemy, prefix) {
 
 // World-space damage labels move with the camera even while a hit is fading.
 // The guardian's meter instead stays in the HUD when the player moves away.
+// The corridor elites have different silhouettes in the fixed oblique view.
+// Give the floating bell handle and the ram's swept horns a clear margin.
+const corridorLabelHeight = {summoner:1.77, charger:1.49, warden:2.87};
+
 export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
   const layer = element('div', 'trial-feedback');
   layer.id = 'trial-feedback';
@@ -112,7 +116,7 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
     lastEventId = 0;
   }
 
-  function addHit(event, ranked) {
+  function addHit(event, ranked, role) {
     const echo = event.mirrorEchoId != null;
     let slot = pool.find(s => s.active && s.enemyId === event.enemyId && s.echo === echo &&
       event.time - s.born <= MERGE_WINDOW);
@@ -131,6 +135,7 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
       slot.node.dataset.enemyId = String(event.enemyId);
       slot.node.classList.toggle('echo-damage', echo);
     }
+    slot.labelHeight = corridorLabelHeight[role] ?? (ranked === 'boss' ? 2.12 : 1.02);
     slot.x = event.x;
     slot.y = event.y;
     slot.lastEventId = event.id;
@@ -161,7 +166,7 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
       const elite = elites[i], champion = champions[i];
       updateGauge(elite, champion || null, '精英');
       if (!champion) continue;
-      const onScreen = project(champion.x, champion.y, 1.08, camera, width, height);
+      const onScreen = project(champion.x, champion.y, corridorLabelHeight[champion.chapterRole] ?? 1.08, camera, width, height);
       setHidden(elite.node, !onScreen);
       if (onScreen) {
         // Percentages here include the actual label width and its HP digits.
@@ -182,7 +187,8 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
       if (event.type !== 'enemyHurt' || !(event.damage > 0) || s.time - event.time >= NUMBER_LIFE) continue;
       const ranked = event.combatRank || (event.enemyId === guardian?.id || event.elite ? 'boss' :
         champions.some(champion => champion.id === event.enemyId) ? 'elite' : '');
-      addHit(event, ranked);
+      const role = ranked === 'boss' ? guardian?.chapterRole : ranked === 'elite' ? champions.find(e => e.id === event.enemyId)?.chapterRole : undefined;
+      addHit(event, ranked, event.chapterRole ?? role);
     }
     // Stagger close hits into short rows. Avoid covering the elite's overhead
     // meter and leave the enemy's feet and the ground warning unobstructed.
@@ -190,7 +196,7 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
     for (const slot of pool) {
       if (!slot.active) continue;
       const age = Math.max(0, s.time - slot.born) / NUMBER_LIFE;
-      const onScreen = project(slot.x, slot.y, slot.ranked === 'boss' ? 2.12 : 1.02, camera, width, height);
+      const onScreen = project(slot.x, slot.y, slot.labelHeight, camera, width, height);
       setHidden(slot.node, !onScreen);
       if (!onScreen) continue;
       const drift = (slot.firstEventId % 2 ? 1 : -1) * (3 + 8 * age);

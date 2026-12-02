@@ -1,4 +1,4 @@
-import { WindChapterBattle } from './wind-battle.js?v=w071';
+import { WindChapterBattle } from './wind-battle.js?v=w081';
 import { TrialBattle } from './trial-battle.js?v=w062';
 import { compileSpellChain } from './spells.js?v=w057a';
 

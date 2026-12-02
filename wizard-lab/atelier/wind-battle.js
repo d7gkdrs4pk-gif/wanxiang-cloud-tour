@@ -1,4 +1,4 @@
-import { ChapterBattle } from './chapter-battle.js?v=w07';
+import { ChapterBattle } from './chapter-battle.js?v=w081';
 import { windFormFor, windProfile } from './wind-forms.js?v=w071';
 
 const newAreas = new Set(['frost-front', 'gale-lance', 'storm-cloud', 'ember-stream']);

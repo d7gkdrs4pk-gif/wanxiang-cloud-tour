@@ -1,3 +1,4 @@
+import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w081';
 import { WizardBattle } from './simulation.js?v=w057a';
 import { TrialBattle } from './trial-battle.js?v=w062';
 import { compileSpellChain, SPELLS } from './spells.js?v=w057a';
@@ -5,27 +6,27 @@ import { compileSpellChain, SPELLS } from './spells.js?v=w057a';
 const chapters = {
   1: { title: '万色温室', objective: '击败花园守卫，取回雷电书页', bossName: '花园守卫',
     experiment: { id: 'wind-order', label: '把冰剑和旋风换序，两种组合各施放一次', target: 2 } },
-  2: { title: '琉璃回廊', objective: '击败镜叶园主，取回镜像书页', bossName: '镜叶园主',
+  2: { title: '琉璃回廊', objective: '击败镜翅蛾后，取回镜像书页', bossName: '镜翅蛾后',
     experiment: { id: 'triple-arc', label: '让同一道雷电连中三只敌人', target: 3 } },
 };
 const corridorWaves = [
   { label: '裂镜初鸣', cap: 11, interval: 1.35 },
-  { label: '孢铃回声', cap: 14, interval: 1.18 },
+  { label: '潮铃回声', cap: 14, interval: 1.18 },
   { label: '角影过廊', cap: 17, interval: 1.03 },
   { label: '双廊汇流', cap: 19, interval: .94 },
-  { label: '镜叶苏醒', cap: 21, interval: .9 },
+  { label: '蛾后展翼', cap: 21, interval: .9 },
 ];
 const chiefPlans = [
-  { at: 68, kind: 'summoner', name: '铜铃孢母', hp: 25, type: 'sprout' },
-  { at: 190, kind: 'charger', name: '琉璃角兽', hp: 33, type: 'mote' },
+  { at: 68, kind: 'summoner', name: '唤潮铜铃', hp: 25, type: 'sprout' },
+  { at: 190, kind: 'charger', name: '棱角晶羊', hp: 33, type: 'mote' },
 ];
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 export class ChapterBattle extends TrialBattle {
-  constructor({ chapter = 1, starter = 'ice', lightningUnlocked = false, mirrorUnlocked = false, startWithMirror = false, ...options } = {}) {
+  constructor({ chapter = 1, starter = 'ice', lightningUnlocked = false, mirrorUnlocked = false, startWithMirror = false, corridorHazards = true, ...options } = {}) {
     super({ ...options, starter });
     this.chapter = chapter === 2 ? 2 : 1;
-    this.chapterOptions = { chapter: this.chapter, starter, lightningUnlocked, mirrorUnlocked, startWithMirror };
+    this.chapterOptions = { chapter: this.chapter, starter, lightningUnlocked, mirrorUnlocked, startWithMirror, corridorHazards };
     this.availableSchools = ['ice', 'wind', 'fire'];
     if (this.chapter === 2 || lightningUnlocked || mirrorUnlocked) this.availableSchools.push('lightning');
     if (mirrorUnlocked) this.availableSchools.push('mirror');
@@ -42,6 +43,10 @@ export class ChapterBattle extends TrialBattle {
     this.champions = (this.chapter === 2 ? chiefPlans : [{ kind: 'garden', name: '晶冠菇卫' }])
       .map(({kind, name}) => ({ kind, name, id: null, spawned: false, defeated: false }));
     this.charge = null;
+    this.corridorHazards = this.chapter === 2 && corridorHazards;
+    this.rays = [];
+    this.rayVolley = 0;
+    this.nextRayAt = 11;
     this.nextChampion = 0;
     this.nextSpecialCheck = 0;
     this.growthCount = 0;
@@ -55,9 +60,9 @@ export class ChapterBattle extends TrialBattle {
       // Seed initial contacts using the same legal growth and damage rules as later packs.
       this.enemies = [];
       this.events = [];
-      const first = super._spawnMob(this._laneEntrance(-1), 'sprout');
+      const first = this._corridorMob(this._laneEntrance(-1), 'sprout');
       if (first) this._growNeighbors(first, false, [1]);
-      super._spawnMob(this._laneEntrance(1), 'mote');
+      this._corridorMob(this._laneEntrance(1), 'mote');
     }
     this._refreshCombo();
   }
@@ -69,7 +74,7 @@ export class ChapterBattle extends TrialBattle {
   learningHint() {
     if (this.ownedSpells.length < this.learningLimit()) return '';
     if (!this.availableSchools.includes('lightning')) return '首胜取回雷电书页，下一关可带雷电入场。';
-    if (!this.availableSchools.includes('mirror')) return '击败第二关镜叶园主，可带镜像重新探索。';
+    if (!this.availableSchools.includes('mirror')) return '击败第二关镜翅蛾后，可带镜像重新探索。';
     return '';
   }
 
@@ -117,11 +122,11 @@ export class ChapterBattle extends TrialBattle {
             this.enemies.some(e => !e.dead && distance(e, point) < e.r + .28)) continue;
         // Page fragments are a boss attack and use two reserved enemy slots
         // even when the ordinary post-boss reinforcement throttle is closed.
-        const enemy = reflection ? WizardBattle.prototype._spawnMob.call(this, point, 'mote') : super._spawnMob(point, 'mote');
+        const enemy = reflection ? WizardBattle.prototype._spawnMob.call(this, point, 'mote') : this._corridorMob(point, 'mote');
         if (!enemy) break;
         if (reflection) {
           enemy.chapterRole = 'reflection';
-          enemy.combatName = '镜叶分株';
+          enemy.combatName = '镜翅残影';
           enemy.hp = enemy.maxHp = 4;
           enemy.speed = .92;
         }
@@ -143,11 +148,26 @@ export class ChapterBattle extends TrialBattle {
     const corridorGrowth = !position && !this.elite.spawned;
     const next = this.growthCount + 1;
     const point = corridorGrowth && next % 3 !== 0 ? this._laneEntrance(next % 2 ? -1 : 1) : position;
-    const enemy = super._spawnMob(point, type);
+    const enemy = this._corridorMob(point, type);
     if (enemy && corridorGrowth) {
       this.growthCount = next;
       if (next % 5 === 0 && this.enemies.filter(e => !e.dead && !e.elite).length + 2 <= cap)
         this._growNeighbors(enemy, false);
+    }
+    return enemy;
+  }
+
+  _corridorMob(position, type) {
+    const enemy = super._spawnMob(position, type);
+    if (!enemy) return enemy;
+    enemy.combatName = enemy.type === 'mote' ? '碎镜飞蛾' : '铜螯爬虫';
+    if (this.corridorHazards) {
+      if (enemy.type === 'mote') enemy.speed *= this.waveIndex > 0 ? 1.18 : 1.04;
+      else if (this.waveIndex > 0) {
+        enemy.maxHp += 1;
+        enemy.hp = enemy.maxHp;
+        enemy.damage += 1;
+      }
     }
     return enemy;
   }
@@ -174,6 +194,11 @@ export class ChapterBattle extends TrialBattle {
     if (this.chapter === 2) {
       const boss = this.enemies.find(e => e.id === this.elite.id);
       Object.assign(boss, { chapterRole: 'warden', combatName: chapters[2].bossName });
+      if (this.corridorHazards) {
+        boss.attackCooldown = Number.MAX_SAFE_INTEGER;
+        this.rays = [];
+        this.nextRayAt = this.time + 1.1;
+      }
     }
     return true;
   }
@@ -241,6 +266,22 @@ export class ChapterBattle extends TrialBattle {
   _move(entity, dx, dy) {
     // Keep the warning and its physical path locked while other agents separate.
     if (this.charge && this.charge.enemyId === entity.id) return 0;
+    if (entity.chapterRole === 'warden' && this.corridorHazards) {
+      if (this.rays.length) return 0;
+      const distance = Math.hypot(this.player.x - entity.x, this.player.y - entity.y);
+      const step = Math.hypot(dx, dy) || entity.speed * this.rules.maxStep;
+      const aim = distance > .0001 ? Math.atan2(this.player.y - entity.y, this.player.x - entity.x) : 0;
+      if (entity.flankUntil > this.time) {
+        // A solid column blocked the light. Move laterally to reopen sight.
+        const sx = -Math.sin(aim) * step, sy = Math.cos(aim) * step;
+        if (!this.terrainLegal(entity.x + sx * entity.flankSide * 2, entity.y + sy * entity.flankSide * 2, entity.r))
+          entity.flankSide *= -1;
+        return super._move(entity, sx * entity.flankSide, sy * entity.flankSide);
+      }
+      // Maintain bow range so standing on the caster cannot shut down her attacks.
+      if (distance < 1.95) return super._move(entity, -Math.cos(aim) * step, -Math.sin(aim) * step);
+      if (distance <= 2.5) return 0;
+    }
     return super._move(entity, dx, dy);
   }
 
@@ -274,6 +315,46 @@ export class ChapterBattle extends TrialBattle {
     }
   }
 
+  _updateCorridorRays(dt) {
+    if (!this.corridorHazards) return;
+    for (const ray of this.rays) {
+      ray.remaining -= dt;
+      if (ray.phase === 'warning' && ray.remaining <= 1e-8) {
+        ray.phase = 'flash';
+        ray.duration = .32;
+        ray.remaining = ray.duration;
+        this._event('corridorRayFire', { rayId: ray.id, ownerId: ray.ownerId }, ray.duration);
+        if (insideCorridorRay(this.player, ray)) {
+          this._hurtPlayer(ray.damage, { x: ray.fromX, y: ray.fromY }, 'corridor-ray', ray.id);
+          if (this.phase !== 'play') return;
+        }
+      }
+    }
+    this.rays = this.rays.filter(ray => ray.remaining > 0);
+    if (this.rays.length || this.time < this.nextRayAt) return;
+    // The sheep's moving charge gets the floor to itself.
+    if (this.enemies.some(e => !e.dead && e.chapterRole === 'charger')) return;
+    const queen = this.enemies.find(e => !e.dead && e.chapterRole === 'warden');
+    const twin = queen && queen.hp <= queen.maxHp * 2 / 3;
+    const paths = corridorPaths(this, queen, twin, this.rayVolley % 2);
+    if (!paths.length) {
+      const range = queen && distance(queen, this.player);
+      if (range >= 1.55 && range <= 7.6) {
+        queen.flankSide ??= 1;
+        queen.flankUntil = this.time + .62;
+      }
+      this.nextRayAt = this.time + .6;
+      return;
+    }
+    const duration = queen ? (twin ? 1.32 : 1.05) : this.rayVolley ? 1.25 : 1.55;
+    const damage = queen ? 11 : this.rayVolley ? 7 : 5;
+    this.rays = paths.map(path => ({ ...path, id: ++this._id, ownerId: queen?.id ?? null,
+      phase: 'warning', remaining: duration, duration, damage }));
+    this._event('corridorRayWarn', { volley: ++this.rayVolley, twin: this.rays.length > 1,
+      originKind: queen ? 'queen' : 'gate', ownerId: queen?.id ?? null }, duration);
+    this.nextRayAt = this.time + (queen ? 5.1 : this.finalSurge ? 17 : this.waveIndex ? 23 : 29);
+  }
+
   _updateEnemies(dt) {
     if (this.chapter !== 2) return super._updateEnemies(dt);
     this._spawnChief();
@@ -298,6 +379,7 @@ export class ChapterBattle extends TrialBattle {
       }
       if (this.phase !== 'play') return;
     }
+    this._updateCorridorRays(dt);
   }
 
   _tick(dt, input) {
@@ -309,6 +391,7 @@ export class ChapterBattle extends TrialBattle {
   }
 
   _finish(phase) {
+    this.rays = [];
     this.charge = null;
     super._finish(phase);
   }
@@ -323,6 +406,6 @@ export class ChapterBattle extends TrialBattle {
     const { title, objective, bossName } = chapters[this.chapter];
     return { ...super.snapshot(), chapterInfo: { number: this.chapter, title, objective, bossName,
       availableSchools: [...this.availableSchools], experiment: { ...this.experiment },
-      champions: this.champions.map(c => ({ ...c })), charge: this.charge && { ...this.charge } } };
+      champions: this.champions.map(c => ({ ...c })), rays: this.rays.map(ray => ({ ...ray })), charge: this.charge && { ...this.charge } } };
   }
 }

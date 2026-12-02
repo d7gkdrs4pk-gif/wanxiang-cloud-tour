@@ -84,11 +84,11 @@ test('a corridor charge locks its line, allows a sidestep and clears the warning
   assert.equal(hit.snapshot().chapterInfo.charge, null);
 });
 
-test('mirror-leaf guardian sheds killable reflections at distinct HP thresholds', () => {
+test('glasswing queen sheds killable reflections at distinct HP thresholds', () => {
   const battle = new ChapterBattle({ chapter: 2, seed: 7, obstacles: [] });
   assert.ok(battle._spawnElite());
   const boss = battle.enemies.find(e => e.id === battle.elite.id);
-  assert.equal(boss.combatName, '镜叶园主');
+  assert.equal(boss.combatName, '镜翅蛾后');
   const attack = amount => battle._damageEnemy(boss, amount, 'sword', 123, battle.player);
   for (const layer of [1, 2]) {
     attack(39);
@@ -104,4 +104,88 @@ test('mirror-leaf guardian sheds killable reflections at distinct HP thresholds'
   attack(99);
   assert.equal(battle.phase, 'won');
   assert.equal(battle.elite.defeated, true);
+});
+
+test('the corridor warns before it fires, locks the position, and only hurts once on the flash', () => {
+  const field = () => new ChapterBattle({ chapter: 2, seed: 7, obstacles: [] });
+  const run = (dodge) => {
+    const battle = field();
+    battle.time = battle.nextRayAt;
+    battle._updateCorridorRays(1 / 60);
+    const [ray] = battle.snapshot().chapterInfo.rays;
+    assert.equal(ray.phase, 'warning');
+    assert.ok(ray.duration >= 1.5);
+    const dx = ray.toX - ray.fromX, dy = ray.toY - ray.fromY;
+    if (dodge) {
+      const len = Math.hypot(dx, dy);
+      battle._move(battle.player, -dy / len, dx / len);
+    }
+    battle._updateCorridorRays(ray.duration - .02);
+    assert.equal(battle.player.hp, 80);
+    assert.equal(battle.rays[0].toX, ray.toX);
+    battle._updateCorridorRays(.02);
+    assert.equal(battle.rays[0].phase, 'flash');
+    assert.equal(battle.player.hp, dodge ? 80 : 75);
+    battle.player.invulnT = 0;
+    battle._updateCorridorRays(.20);
+    assert.equal(battle.player.hp, dodge ? 80 : 75);
+    battle.retire();
+    assert.deepEqual(battle.snapshot().chapterInfo.rays, []);
+  };
+  run(true);
+  run(false);
+  for (const config of [{chapter: 1}, {chapter: 2, corridorHazards: false}]) {
+    const quiet = new ChapterBattle(config);
+    quiet.time = 11.1;
+    quiet._updateCorridorRays(1 / 60);
+    assert.deepEqual(quiet.rays, []);
+  }
+});
+
+test('the queen needs line of sight and refracts into a locked cross below two thirds health', () => {
+  const battle = new ChapterBattle({ chapter: 2, seed: 7, obstacles: [] });
+  assert.ok(battle._spawnElite());
+  const queen = battle.enemies.find(e => e.id === battle.elite.id);
+  Object.assign(queen, { x: battle.player.x - 4, y: battle.player.y });
+  battle.obstacles.push({x: queen.x + 2, y: queen.y, r: .5});
+  battle.time = battle.nextRayAt;
+  battle._updateCorridorRays(.02);
+  assert.equal(battle.rays.length, 0);
+  battle.obstacles.length = 0;
+  battle.time = battle.nextRayAt;
+  battle._updateCorridorRays(.02);
+  assert.equal(battle.rays.length, 1);
+  assert.equal(battle.rays[0].ownerId, queen.id);
+  assert.equal(battle.rays[0].fromX, queen.x);
+  battle._updateCorridorRays(1.1);
+  battle._updateCorridorRays(.33);
+  battle._damageEnemy(queen, 40, 'lightning', 123, battle.player);
+  battle.time = battle.nextRayAt;
+  battle._updateCorridorRays(.02);
+  assert.equal(battle.rays.length, 2);
+  const [a,b] = battle.rays;
+  assert.ok(Math.abs((a.toX-a.fromX)*(b.toX-b.fromX) + (a.toY-a.fromY)*(b.toY-b.fromY)) < 1e-6);
+  battle.player.invulnT = 0;
+  const hp = battle.player.hp;
+  battle._updateCorridorRays(a.duration);
+  assert.equal(battle.player.hp, hp - 11, 'both rays crossing a foot count as one damaging pulse');
+});
+
+test('keeping still at the queen’s feet cannot disable her later volleys', () => {
+  const battle = new ChapterBattle({ chapter: 2, seed: 832, obstacles: [] });
+  assert.ok(battle._spawnElite());
+  const queen = battle.enemies.find(e => e.id === battle.elite.id);
+  queen.x = battle.player.x;
+  queen.y = battle.player.y;
+  battle.enemies = [queen];
+  const seen = new Set();
+  for (let i = 0; i < 1200 && battle.phase === 'play'; i++) {
+    battle.time += 1 / 60;
+    battle.player.invulnT = Math.max(0, battle.player.invulnT - 1 / 60);
+    battle._updateEnemies(1 / 60);
+    for (const r of battle.rays) if (r.phase === 'flash') seen.add(r.id);
+  }
+  assert.ok(Math.hypot(queen.x-battle.player.x,queen.y-battle.player.y) >= 1.55);
+  assert.ok(seen.size >= 3);
+  assert.ok(battle.stats.playerDamage >= 33);
 });

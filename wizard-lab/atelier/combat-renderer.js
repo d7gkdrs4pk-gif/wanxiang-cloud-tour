@@ -470,7 +470,7 @@ function spellTexture(){
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
 
-export function createCombatRenderer({ scene, toWorld, softwareRendering = false }) {
+export function createCombatRenderer({ scene, toWorld, softwareRendering = false, enemyArt = null }) {
   const group=new THREE.Group();group.name='W05-atelier-fixed-pools';scene.add(group);
   const origin=toWorld(0,0,0), right=toWorld(1,0,0).sub(origin).normalize();
   const front=toWorld(0,1,0).sub(origin).normalize(), up=new THREE.Vector3(0,1,0);
@@ -666,6 +666,15 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     const recover=e.mode==='recover'?Math.sin(clamp((e.attackT||0)/.16)*Math.PI):0;
     const squash=1-wind*.12-recover*.1-death*.55, lean=(hit?hit.dx:0)*Math.sin(clamp(hurtAge/.18)*Math.PI)*.09;
     const lift=(mushroom?.012:.035)*Math.abs(walk)*(1-death), stemColor=mushroom?C.stem:C.ink;
+    const chapterShadow=enemyArt?.shadowSize(e);
+    if(chapterShadow) {
+      const size=chapterShadow*birth*scale;
+      floor(shadows,e.x,e.y,.013,size,size*.63,C.dark,.37*(1-death));
+      enemyArt.draw(e,birth*scale,death,flash,wind);
+      stats.visibleModels++;
+      if(frozen&&!e.visualDeath)stats.frozenEnemies++;
+      return;
+    }
     floor(shadows,e.x,e.y,.009,.55*unit*(1+wind*.15),.35*unit,C.dark,.22*(1-death));
     const sy=unit*squash, hz=v=>v*sy+lift;
     // Rounded bodies and planted toes use one shared toy geometry.

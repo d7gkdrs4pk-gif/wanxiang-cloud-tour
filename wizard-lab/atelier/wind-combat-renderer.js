@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { createCombatRenderer as createGardenRenderer } from './combat-renderer.js?v=w057a';
+import { createCombatRenderer as createGardenRenderer } from './combat-renderer.js?v=w081';
+import { createCorridorCreatures } from './corridor-creatures.js?v=w081';
 
 const TAU = 2 * Math.PI;
 const clamp = value => Math.min(1, Math.max(0, value));
@@ -249,22 +250,25 @@ function gardenEvent(e) {
   return !(forms.has(e.windForm) && (e.type === 'spellArea' || e.type === 'areaPulse' || customHit(e)));
 }
 export function createCombatRenderer(options) {
-  const garden = createGardenRenderer(options), wind = createWindArt(options);
+  const corridor = createCorridorCreatures(options);
+  const garden = createGardenRenderer({...options, enemyArt:corridor}), wind = createWindArt(options);
   let peakDrawCalls = 0, peakTriangles = 0;
   return {
     ready: Promise.all([garden.ready, wind.ready]),
     update(s, dt, time, events = [], opts = {}) {
+      corridor.begin(s, time);
       garden.update(s, dt, time, events.filter(gardenEvent), opts);
+      corridor.finish();
       wind.update(s, events, opts.runId);
     },
     snapshot() {
-      const result = garden.snapshot(), extra = wind.snapshot();
-      const drawCalls = result.drawCalls + extra.drawCalls, triangles = result.triangles + extra.triangles;
+      const result = garden.snapshot(), extra = wind.snapshot(), creatures = corridor.snapshot();
+      const drawCalls = result.drawCalls + extra.drawCalls + creatures.drawCalls, triangles = result.triangles + extra.triangles + creatures.triangles;
       peakDrawCalls = Math.max(peakDrawCalls, result.peakDrawCalls, drawCalls);
       peakTriangles = Math.max(peakTriangles, result.peakTriangles, triangles);
-      return {...result, drawCalls, triangles, peakDrawCalls, peakTriangles, windForms: extra};
+      return {...result, drawCalls, triangles, peakDrawCalls, peakTriangles, windForms: extra, corridorCreatures: creatures};
     },
-    reset(id) { garden.reset(id); wind.reset(); peakDrawCalls = peakTriangles = 0; },
-    dispose() { garden.dispose(); wind.dispose(); }
+    reset(id) { garden.reset(id); wind.reset(); corridor.reset(); peakDrawCalls = peakTriangles = 0; },
+    dispose() { garden.dispose(); wind.dispose(); corridor.dispose(); }
   };
 }
