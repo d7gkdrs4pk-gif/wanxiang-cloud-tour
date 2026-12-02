@@ -742,7 +742,7 @@ async function boot() {
     let createChapterArt,createCombatRenderer;
     if(campaign){
       const [battle,saves,art,visuals,readout,practiceModule,tower,bossPracticeModule]=await Promise.all([import('./wind-battle.js?v=w081'),
-        import('./chapter-journal.js?v=w08'),import('./tower-art.js?v=w081'),import('./wind-combat-renderer.js?v=w081'),
+        import('./chapter-journal.js?v=w08'),import('./tower-art.js?v=w081b'),import('./wind-combat-renderer.js?v=w081'),
         import('./wind-readout.js?v=w071'),windPractice?import('./wind-practice.js?v=w081'):null,
         import('./mirror-chapter.js?v=w081'),queenPractice?import('./corridor-boss-practice.js?v=w081'):null]);
       ChapterBattle=battle.WindChapterBattle;

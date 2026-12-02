@@ -268,15 +268,70 @@ function floorTexture() {
   return tex;
 }
 
+// The low corner of the orthographic portrait can lie behind the near plane.
+// Keep horizontal scenery projected through that limit without moving the camera
+// or the character. The water paints first, under the depth-tested play area.
+function projectGround(material) {
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',
+      '#include <project_vertex>\n gl_Position.z=max(gl_Position.z,-.9999*gl_Position.w);');
+  };
+}
+
+function reservoir(rim,batch) {
+  const size=144, canvas=document.createElement('canvas');canvas.width=canvas.height=960;
+  const c=canvas.getContext('2d');
+  c.setTransform(960/size,0,0,960/size,480,480);
+  const depth=c.createLinearGradient(-39,-49,44,43);
+  depth.addColorStop(0,'#285568');depth.addColorStop(.57,'#386b77');depth.addColorStop(1,'#254c61');
+  c.fillStyle=depth;c.fillRect(-size/2,-size/2,size,size);
+  const random=(a)=>{const t=Math.sin(a*19.781+1.721)*12572.65;return t-Math.floor(t);};
+  c.lineCap='round';
+  for(let j=-35;j<=35;j++){
+    const z=j*2.18;
+    // Translucent long bands are softer than the small interrupted surface glints.
+    c.beginPath();c.moveTo(-72,z);
+    for(let x=-64;x<=72;x+=8)c.lineTo(x,z+.66*Math.sin(x*.11+j*.44)+.16*Math.cos(x*.46+j*.21));
+    c.lineWidth=.74+random(j+91)*1.2;c.strokeStyle=j%2?'#91c5ba0d':'#153c5614';c.stroke();
+    for(let k=-9;k<=9;k++){
+      const n=j*191+k*17, x=k*8+random(n)*4.2,y=z+random(n+2)*1.4,l=.65+random(n+3)*2.9;
+      c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+l*.35,y-.19,x+l,y-.06);
+      c.strokeStyle=k%3?'#a1cfc020':'#8ccacc36';c.lineWidth=.073+random(n+4)*.085;c.stroke();
+    }
+  }
+  // Paint the breakwater against the actual garden slab contour so its edge
+  // meets the built floor at every bend, even near the four outer corners.
+  c.beginPath();c.moveTo(rim[0].x,-rim[0].y);
+  for(const pt of rim.slice(1))c.lineTo(pt.x,-pt.y);
+  c.closePath();c.lineJoin='round';
+  for(const [width,col] of [[3.6,'#163e5723'],[1.7,'#345a6a'],[1.05,'#658b8c'],[.76,'#729899'],[.56,'#345969']]) {
+    c.lineWidth=width;c.strokeStyle=col;c.stroke();
+  }
+  for(let i=0;i<rim.length;i++) {
+    const a=rim[i],e=rim[(i+1)%rim.length];
+    if(a.equals(e))continue;
+    batch.panel([[a.x,-.015,-a.y],[e.x,-.015,-e.y],[e.x,-.54,-e.y],[a.x,-.54,-a.y]],i%5===0?'#345568':'#3b5968');
+  }
+  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+  const material=new THREE.MeshBasicMaterial({map:texture,toneMapped:false,depthTest:false,depthWrite:false});
+  projectGround(material);
+  const surface=new THREE.Mesh(new THREE.PlaneGeometry(size,size).rotateX(-Math.PI/2),material);
+  surface.name='场外蓄水池与石砌暗岸';surface.position.y=-.52;surface.renderOrder=-20;
+  return surface;
+}
+
 export function createCorridorScenery(batchFactory, oldFloor, softwareRendering) {
   const root=new THREE.Group();root.name='琉璃回廊 · 彩窗水闸';
   const texture=floorTexture();
   const floorMaterial=new THREE.MeshLambertMaterial({map:texture});
+  projectGround(floorMaterial);
   const floor=new THREE.Mesh(oldFloor.geometry,floorMaterial);
   floor.position.y=oldFloor.position.y;floor.name='铜桥、釉砖与双水渠';floor.receiveShadow=!softwareRendering;
   root.add(floor);
   const structure=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
   const b=batchFactory(), glassBatch=batchFactory();
+  const slab=oldFloor.geometry.parameters;
+  const pool=reservoir(slab.shapes.getPoints(slab.curveSegments),b);root.add(pool);
   const glassMaterial=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,toneMapped:false});
   for(const [x,z,scale] of [[0,-6.5,1],[12,-16,.61],[-12,15,.61]])lockHouse(b,glassBatch,x,z,scale);
   const glass=glassBatch.finish('九瓣彩窗 · 透光玻璃',glassMaterial);
@@ -300,6 +355,7 @@ export function createCorridorScenery(batchFactory, oldFloor, softwareRendering)
     update(time){wheel.rotation.z=time*.46;},
     dispose(){
       root.removeFromParent();fixed.geometry.dispose();wheel.geometry.dispose();
+      pool.geometry.dispose();pool.material.map.dispose();pool.material.dispose();
       structure.dispose();glass.geometry.dispose();glassMaterial.dispose();texture.dispose();floorMaterial.dispose();
     }
   };

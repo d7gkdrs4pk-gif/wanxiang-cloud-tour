@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
-import { createCorridorScenery } from './corridor-scenery.js?v=w081';
+import { createCorridorScenery } from './corridor-scenery.js?v=w081b';
 import { createCorridorRays } from './corridor-rays.js?v=w081';
 
 export function geometryBatch() {
