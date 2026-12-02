@@ -2,7 +2,7 @@
 // book stays in its own namespace; only a chapter battle unlocks a story page.
 const runPrefix = 'wanxiang.wizard.chapters.v1.run.';
 const validRunId = /^[a-zA-Z0-9_-]{1,90}$/;
-const chapterExperiments = new Map([[1, 'wind-order'], [2, 'triple-arc']]);
+const chapterExperiments = new Map([[1, 'wind-order'], [2, 'triple-arc'], [3, 'echo-strike']]);
 const outcomes = new Set(['won', 'lost', 'retired']);
 
 function readReceipt(raw) {
@@ -55,27 +55,33 @@ export function createChapterJournal(storage) {
   }
 
   function view() {
-    const chapters = victories.has(1) ? [1] : [];
-    if (chapters.length && victories.has(2)) chapters.push(2);
+    const chapters = [];
+    for (const chapter of chapterExperiments.keys()) {
+      if (!victories.has(chapter)) break;
+      chapters.push(chapter);
+    }
+    const unlockedChapter = Math.min(chapters.length + 1, chapterExperiments.size);
     return {
-      unlockedChapter: chapters.length ? 2 : 1,
+      unlockedChapter,
       lightningUnlocked: chapters.length >= 1,
-      mirrorUnlocked: chapters.length === 2,
+      mirrorUnlocked: chapters.length >= 2,
+      towerSealUnlocked: chapters.length >= 3,
       completedChapters: chapters,
       completedExperiments: [...chapterExperiments].filter(([chapter, id]) =>
-        (chapter === 1 || victories.has(1)) && experiments.has(id)).map(([, id]) => id),
+        chapter <= unlockedChapter && experiments.has(id)).map(([, id]) => id),
       persistent,
     };
   }
 
   function settle(id, snapshot) {
     const info = snapshot?.chapterInfo;
-    if (typeof id !== 'string' || !validRunId.test(id) || !chapterExperiments.has(info?.number)
+    if (snapshot?.practice === true || typeof id !== 'string' || !validRunId.test(id) || !chapterExperiments.has(info?.number)
         || !outcomes.has(snapshot.phase) || (snapshot.phase === 'won' && snapshot.elite?.defeated !== true)) {
       return view();
     }
     sync();
-    if (records.has(id) || (info.number === 2 && !victories.has(1))) return view();
+    const current = view();
+    if (records.has(id) || info.number > current.unlockedChapter) return current;
     const record = {
       chapter: info.number, outcome: snapshot.phase,
       experiment: info.experiment?.id === chapterExperiments.get(info.number) && info.experiment.done === true,

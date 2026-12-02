@@ -16,7 +16,7 @@ function snapshot(chapter, phase, experimentDone = false) {
     phase, elite: { defeated: phase === 'won' },
     chapterInfo: {
       number: chapter,
-      experiment: { id: chapter === 1 ? 'wind-order' : 'triple-arc', done: experimentDone },
+      experiment: { id: ['wind-order', 'triple-arc', 'echo-strike'][chapter - 1], done: experimentDone },
     },
   };
 }
@@ -79,4 +79,50 @@ test('blocked saves remain playable and a later successful save retries all rece
   assert.equal(result.persistent, true);
   assert.equal(result.mirrorUnlocked, true);
   assert.deepEqual(createChapterJournal(storage).view(), result);
+});
+
+test('existing W.07 chapter receipts open the tower and its separate mark survives reload', () => {
+  const storage = new MemoryStorage();
+  storage.setItem('wanxiang.wizard.chapters.v1.run.garden', '{"chapter":1,"outcome":"won","experiment":false}');
+  storage.setItem('wanxiang.wizard.chapters.v1.run.corridor', '{"chapter":2,"outcome":"won","experiment":true}');
+  const original = [...storage.data];
+  const book = createChapterJournal(storage);
+  assert.equal(book.view().unlockedChapter, 3);
+  assert.deepEqual(storage.data, new Map(original));
+  assert.equal(book.view().towerSealUnlocked, false);
+  assert.equal(book.settle('practice', { ...snapshot(3, 'won', true), practice: true }).towerSealUnlocked, false);
+  assert.equal(book.settle('midboss', snapshot(3, 'upgrade')).towerSealUnlocked, false);
+  assert.deepEqual([...storage.data], original);
+
+  const retired = book.settle('tower1', snapshot(3, 'retired', true));
+  assert.deepEqual(retired.completedExperiments, ['triple-arc', 'echo-strike']);
+  assert.equal(retired.towerSealUnlocked, false);
+  assert.equal(book.settle('tower1', snapshot(3, 'won')).towerSealUnlocked, false);
+  const mark = book.settle('tower2', snapshot(3, 'won'));
+  assert.deepEqual(mark.completedChapters, [1, 2, 3]);
+  assert.equal(mark.towerSealUnlocked, true);
+  assert.equal(mark.mirrorUnlocked, true);
+  assert.equal(mark.lightningUnlocked, true);
+  assert.equal(mark.unlockedChapter, 3);
+  assert.deepEqual(createChapterJournal(storage).view(), mark);
+  assert.equal(storage.length, original.length + 2);
+});
+
+test('tower settlement requires both earlier clears and recovers from a failed save', () => {
+  const storage = new MemoryStorage();
+  const book = createChapterJournal(storage);
+  assert.equal(book.settle('premature', snapshot(3, 'won', true)).towerSealUnlocked, false);
+  book.settle('garden', snapshot(1, 'won'));
+  assert.deepEqual(book.settle('premature', snapshot(3, 'lost', true)).completedExperiments, []);
+  assert.equal(storage.length, 1);
+  book.settle('corridor', snapshot(2, 'won'));
+  storage.setItem = () => { throw new Error('quota'); };
+  const inMemory = book.settle('tower', snapshot(3, 'won', true));
+  assert.equal(inMemory.towerSealUnlocked, true);
+  assert.equal(inMemory.persistent, false);
+  delete storage.setItem;
+  const saved = book.settle('tower', snapshot(3, 'retired'));
+  assert.equal(saved.persistent, true);
+  assert.deepEqual(createChapterJournal(storage).view(), saved);
+  assert.deepEqual(saved.completedExperiments, ['echo-strike']);
 });

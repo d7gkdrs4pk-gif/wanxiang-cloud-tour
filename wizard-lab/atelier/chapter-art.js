@@ -10,7 +10,7 @@ const C = {
   blue:'#779eca', aqua:'#82d9d3', pearl:'#e3e6bf', pink:'#cc91af'
 };
 
-function geometryBatch() {
+export function geometryBatch() {
   const parts = [];
   const transform = new THREE.Object3D();
   function put(geometry,color,position=[0,0,0],rotation=[0,0,0],scale=[1,1,1]) {

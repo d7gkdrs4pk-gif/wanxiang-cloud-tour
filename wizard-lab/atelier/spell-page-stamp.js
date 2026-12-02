@@ -4,10 +4,58 @@ const page = new Path2D('M-28 -30 Q-15 -39 -2 -32 Q12 -26 27 -34 Q29 -17 25 -6 L
 const eye = new Path2D('M-13 -5 Q-5 -15 6 -10 Q14 -8 17 -3 Q9 7 -2 6 Q-10 5 -13 -5 Z');
 const bolt = new Path2D('M-1 -27 L9 -26 L4 -20 L10 -20 L-1 -12 L1 -19 L-6 -20 Z');
 const reflection = new Path2D('M-1 -27 L6 -22 L4 -14 L-4 -17 L-7 -23 Z');
+const ribbon = new Path2D('M-25 12 L-10 18 L-19 41 L-24 33 L-32 34 Z M9 19 L24 11 L31 34 L22 31 L18 40 Z');
+const bell = new Path2D('M-3 -17 Q-3 -22 0 -22 Q4 -22 3 -17 C12 -15 12 -7 13 1 Q14 9 19 13 Q1 19 -18 13 Q-13 7 -12 0 C-11 -9 -11 -14 -3 -17Z');
+
+function paintTowerSeal(canvas, ctx, time) {
+  ctx.setTransform(canvas.width / 140, 0, 0, canvas.height / 100, 0, 0);
+  ctx.clearRect(0, 0, 140, 100);
+  ctx.save();
+  ctx.translate(70, 48 + 5 * (1 - time));
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#473548';
+  ctx.lineWidth = 2;
+  ctx.fillStyle = '#703c66';
+  ctx.fill(ribbon);ctx.stroke(ribbon);
+  const brass = ctx.createLinearGradient(-32, -28, 24, 30);
+  brass.addColorStop(0, '#fff2b1');
+  brass.addColorStop(.36, '#d4a159');
+  brass.addColorStop(.67, '#b37541');
+  brass.addColorStop(1, '#f1ca7d');
+  ctx.fillStyle = brass;
+  ctx.beginPath();
+  for (let tooth = 0; tooth < 12; tooth++) {
+    for (const [corner, r] of [[0, 31], [.18, 35], [.59, 35], [.77, 31]]) {
+      const angle = (tooth + corner) * Math.PI / 6;
+      const x = r * Math.sin(angle), y = -r * Math.cos(angle);
+      if (tooth === 0 && corner === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+  }
+  ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(0, 0, 28, 0, Math.PI * 2);
+  ctx.fillStyle = '#2e686b';ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(0, 0, 24, 0, Math.PI * 2);
+  ctx.strokeStyle = '#84b4a7';ctx.lineWidth = 1;ctx.stroke();
+  ctx.save();
+  ctx.translate(0, -13);
+  ctx.rotate(Math.sin(time * Math.PI * 5) * (1 - time) * .52);
+  ctx.translate(0, 15);
+  ctx.fillStyle = '#e7a458';
+  ctx.beginPath();ctx.arc(1, 15, 4.4, 0, Math.PI * 2);ctx.fill();
+  ctx.fillStyle = brass;ctx.strokeStyle = '#593e43';ctx.lineWidth = 1.6;
+  ctx.fill(bell);ctx.stroke(bell);
+  ctx.strokeStyle = '#ffebaa';
+  ctx.stroke(new Path2D('M-7 -9 Q-9 -5 -9 -1 M-14 11 Q-2 15 13 11'));
+  ctx.restore();
+  ctx.restore();
+}
 
 function paint(canvas, school, time) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  if (school === 'clock') return paintTowerSeal(canvas, ctx, time);
   const electric = school === 'lightning';
   const accent = electric ? '#158d98' : '#99528d';
   const phase = time * 3 * Math.PI * 2;

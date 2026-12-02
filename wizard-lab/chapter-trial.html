@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ecebdc">
-  <title>怪诞小法师 · 万色魔法园 W.07.1</title>
+  <title>怪诞小法师 · 万色魔法园 W.08</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23453156'/%3E%3Cellipse cx='34' cy='32' rx='9' ry='17' fill='%23ffd85a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="atelier/style.css?v=w051">
   <link rel="stylesheet" href="atelier/trial.css?v=w06">
   <link rel="stylesheet" href="atelier/trial-feedback.css?v=w061">
-  <link rel="stylesheet" href="atelier/chapter.css?v=w071">
+  <link rel="stylesheet" href="atelier/chapter.css?v=w08">
   <script type="importmap">{"imports":{"three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
 </head>
 <body data-campaign="true">
@@ -45,13 +45,17 @@
       <div id="chapter-list" class="chapter-list" aria-label="选择章节">
         <button type="button" class="chapter-tab" data-chapter="1"><small>第一关</small><strong>万色温室</strong></button>
         <button type="button" class="chapter-tab" data-chapter="2"><small>第二关</small><strong>琉璃回廊</strong></button>
+        <button type="button" class="chapter-tab" data-chapter="3"><small>第三关</small><strong>倒影钟楼</strong></button>
       </div>
       <p id="entry-copy" class="sheet-copy"></p>
       <div id="starter-list" class="starter-list" aria-label="选择起始法杖"></div>
       <button id="start" class="primary">进入试炼 <span aria-hidden="true">↗</span></button>
       <details id="start-notes" class="chapter-notebook"><summary>查看冒险手记</summary><div id="start-research" class="field-notes"></div><p id="chapter-record"></p></details>
-      <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w071" hidden>返回正式冒险</a>
-      <a id="wind-entry" class="text-link" href="chapter-trial.html?v=w071&amp;practice=wind">试试风系组合</a>
+      <nav class="entry-links" aria-label="试玩入口">
+        <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w08" hidden>返回正式冒险</a>
+        <a id="tower-entry" class="text-link" href="chapter-trial.html?v=w08&amp;practice=3">单独试玩钟楼</a>
+        <a id="wind-entry" class="text-link" href="chapter-trial.html?v=w08&amp;practice=wind">试试风系组合</a>
+      </nav>
     </div>
   </section>
 
@@ -93,9 +97,9 @@
   </section>
   <section id="loading" class="overlay loading"><div class="loading-eye" aria-hidden="true">◉</div><h2>小法师正在整理帽子</h2><p id="load-copy">准备花园与法术…</p><button id="retry" class="secondary" hidden>重新载入</button></section>
   <div id="spell-drag-ghost" hidden aria-hidden="true"></div>
-  <script type="module" src="atelier/spell-page-stamp.js?v=w07"></script>
+  <script type="module" src="atelier/spell-page-stamp.js?v=w08"></script>
   <script type="module">
-    import('./atelier/trial-main.js?v=w071').catch(error => {
+    import('./atelier/trial-main.js?v=w08').catch(error => {
       document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';
       const retry = document.getElementById('retry');
       retry.hidden = false;
