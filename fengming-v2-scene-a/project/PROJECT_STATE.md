@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.83
+
+**怪诞小法师 W.14 · 温室唤花**（2026-12-03）。[从第一关试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w14&practice=garden) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w14) · [原速实录、法术换序与满级拾取数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w14/)
+
+运行源 `3f4f6a1`。正式温室和独立首关都有两株可唤醒的铃花，以及分别给移速和施法节奏的自选宝箱。走近两株铃花后可以回花冠祭台主动召唤守卫，首胜取得雷电书页。另行收集两种宝箱不会推进唤花计数。对应被动已有五级时，宝箱会预告并发放杖芯磨砺，提高本局法术伤害。两次正常选卡的战斗模拟均先升满对应被动，再实际拾取转换奖励。原有首关精英和三阶精修仍供玩家挑战。
+
+组合工坊可展开查看轮换一位后的形态与数值。十二种配方进行同一场地与站位的一级伤害对照。冰→风对一只近敌六次接触合计扣 6.48 血，风→冰扣 1.80。在固定五怪阵型中，前者只触及最近一只，后者扫到五只，合计分别为 6.48、9.00。冰和镜像互换，单目标含复放实测均为 5.04。表中列出逐目标伤害、命中方式、间隔和阵型。
+
+公网正式空档用触控输入走完取宝、唤花、召唤、击败守卫和进入第二关，受控时钟下在游戏时间 37.0 秒击败首领。移动 WebKit 完成兼容验证。390×844 云端 Chromium 两段原速录像的战斗软件渲染帧率分别为 22.52 和 23.64 帧/秒。91 项自动测试通过。实体 iPhone 与微信真机尚未测试。
+
 # 凤鸣山门｜项目状态 V1.82
 
 **怪诞小法师 W.13 · 破印与觉醒**（2026-12-03）。[直接试玩回廊破印](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w13&practice=explore) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w13) · [原速录像、整屏对照与实测](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w13/)

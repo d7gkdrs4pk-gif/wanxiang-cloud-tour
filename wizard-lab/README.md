@@ -1,3 +1,9 @@
+# W.14 · 温室唤花
+
+[从第一关试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w14&practice=garden) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w14) · [冰风换序试招](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w14&practice=wind&pair=ice&lead=element) · [原速录像与换序伤害](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w14/)
+
+走近两株铃花，回到花冠祭台即可召唤花园守卫。弹簧鞋和节奏齿轮宝匣可绕路拾取，对应被动已满会换为本局法术增伤。组合工坊里可以查看轮换顺序后的攻击形态和施法间隔。
+
 # W.13 · 破印与觉醒
 
 [直接试玩回廊破印](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w13&practice=explore) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w13) · [整屏对照与原速录像](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w13/)

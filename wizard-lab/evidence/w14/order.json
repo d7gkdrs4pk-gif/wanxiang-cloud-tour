@@ -1,0 +1,600 @@
+{
+  "scope": "正式首关战斗伤害受控对照。用于比较在给定阵型下的配方。镜像、雷电及三枚符文配方需要相应书页或觉醒。",
+  "setup": {
+    "seed": 14057,
+    "mode": "createCampaignBattle · 万色温室 · 标准杖头",
+    "playerAndTargets": "角色静止，同种普通敌人静止、每只1000血，所有配方复用同样位置。关闭额外刷怪，没有场景阻挡。各符文一阶，节奏和增伤被动0。",
+    "targetsRelativeToPlayerMeters": {
+      "single": [
+        [
+          2.35,
+          0
+        ]
+      ],
+      "school": [
+        [
+          2.35,
+          0
+        ],
+        [
+          3.25,
+          0.25
+        ],
+        [
+          4.15,
+          -0.15
+        ],
+        [
+          2.95,
+          1.1
+        ],
+        [
+          3.9,
+          1.15
+        ]
+      ]
+    },
+    "protocol": "使用实际战斗自动索敌，60Hz步进。第1次本体自动放出后暂缓下一次施法，继续5秒以结算剑芒、爆燃、持续伤害、分身。总量取逐目标实际失血，并与所有enemyHurt事件核对。不把冻结或冰堤拦截计为伤害。另开相同空白配置独立实测连续两发的实际间隔。",
+    "display": "数值按4位小数四舍五入，第一击为本体首次非爆燃伤害；总失血可依敌人的位置、移动、数量、装备与成长改变。"
+  },
+  "recipes": [
+    {
+      "nodes": [
+        "ice",
+        "wind"
+      ],
+      "single": {
+        "form": "sword-wheel",
+        "castIntervalSeconds": 1.15,
+        "firstDirectHit": 1.08,
+        "firstPrimaryContactSource": "orbit",
+        "totalHpRemoved": 6.48,
+        "perTargetHpRemoved": [
+          6.48
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "orbit": 6.48
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 6
+      },
+      "school": {
+        "form": "sword-wheel",
+        "castIntervalSeconds": 1.15,
+        "firstDirectHit": 1.08,
+        "firstPrimaryContactSource": "orbit",
+        "totalHpRemoved": 6.48,
+        "perTargetHpRemoved": [
+          6.48,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "orbit": 6.48
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 6
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.1667
+    },
+    {
+      "nodes": [
+        "wind",
+        "ice"
+      ],
+      "single": {
+        "form": "frost-front",
+        "castIntervalSeconds": 1.55,
+        "firstDirectHit": 1.8,
+        "firstPrimaryContactSource": "frost-front",
+        "totalHpRemoved": 1.8,
+        "perTargetHpRemoved": [
+          1.8
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "frost-front": 1.8
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 1
+      },
+      "school": {
+        "form": "frost-front",
+        "castIntervalSeconds": 1.55,
+        "firstDirectHit": 1.8,
+        "firstPrimaryContactSource": "frost-front",
+        "totalHpRemoved": 9,
+        "perTargetHpRemoved": [
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8
+        ],
+        "targetsHit": 5,
+        "damageSources": {
+          "frost-front": 9
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 5
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.5667
+    },
+    {
+      "nodes": [
+        "fire",
+        "wind"
+      ],
+      "single": {
+        "form": "fire-vortex",
+        "castIntervalSeconds": 1.25,
+        "firstDirectHit": 1.32,
+        "firstPrimaryContactSource": "tornado",
+        "totalHpRemoved": 5.384,
+        "perTargetHpRemoved": [
+          5.384
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "tornado": 3.96,
+          "fire-burst": 1.4244
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 4
+      },
+      "school": {
+        "form": "fire-vortex",
+        "castIntervalSeconds": 1.25,
+        "firstDirectHit": 1.32,
+        "firstPrimaryContactSource": "tornado",
+        "totalHpRemoved": 9.552,
+        "perTargetHpRemoved": [
+          5.384,
+          2.744,
+          0,
+          1.424,
+          0
+        ],
+        "targetsHit": 3,
+        "damageSources": {
+          "tornado": 5.28,
+          "fire-burst": 4.2732
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 7
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.2667
+    },
+    {
+      "nodes": [
+        "wind",
+        "fire"
+      ],
+      "single": {
+        "form": "ember-stream",
+        "castIntervalSeconds": 1.55,
+        "firstDirectHit": 1.144,
+        "firstPrimaryContactSource": "ember-stream",
+        "totalHpRemoved": 3.638,
+        "perTargetHpRemoved": [
+          3.638
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "ember-stream": 2.288,
+          "fire-burst": 1.3505
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 3
+      },
+      "school": {
+        "form": "ember-stream",
+        "castIntervalSeconds": 1.55,
+        "firstDirectHit": 1.144,
+        "firstPrimaryContactSource": "ember-stream",
+        "totalHpRemoved": 10.914,
+        "perTargetHpRemoved": [
+          3.638,
+          3.638,
+          2.288,
+          1.35,
+          0
+        ],
+        "targetsHit": 4,
+        "damageSources": {
+          "ember-stream": 6.864,
+          "fire-burst": 4.0515
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 9
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.5667
+    },
+    {
+      "nodes": [
+        "ice",
+        "lightning"
+      ],
+      "single": {
+        "form": "ice>lightning",
+        "castIntervalSeconds": 1.15,
+        "firstDirectHit": 1.8,
+        "firstPrimaryContactSource": "sword",
+        "totalHpRemoved": 3.6,
+        "perTargetHpRemoved": [
+          3.6
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "sword": 3.6
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 2
+      },
+      "school": {
+        "form": "ice>lightning",
+        "castIntervalSeconds": 1.15,
+        "firstDirectHit": 1.8,
+        "firstPrimaryContactSource": "sword",
+        "totalHpRemoved": 3.6,
+        "perTargetHpRemoved": [
+          1.8,
+          0,
+          0,
+          1.8,
+          0
+        ],
+        "targetsHit": 2,
+        "damageSources": {
+          "sword": 3.6
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 2
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.1667
+    },
+    {
+      "nodes": [
+        "lightning",
+        "ice"
+      ],
+      "single": {
+        "form": "lightning>ice",
+        "castIntervalSeconds": 1.35,
+        "firstDirectHit": 2.3,
+        "firstPrimaryContactSource": "lightning",
+        "totalHpRemoved": 2.3,
+        "perTargetHpRemoved": [
+          2.3
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "lightning": 2.3
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 1
+      },
+      "school": {
+        "form": "lightning>ice",
+        "castIntervalSeconds": 1.35,
+        "firstDirectHit": 2.3,
+        "firstPrimaryContactSource": "lightning",
+        "totalHpRemoved": 6.9,
+        "perTargetHpRemoved": [
+          2.3,
+          2.3,
+          0,
+          2.3,
+          0
+        ],
+        "targetsHit": 3,
+        "damageSources": {
+          "lightning": 6.9
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 3
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.3667
+    },
+    {
+      "nodes": [
+        "ice",
+        "mirror"
+      ],
+      "single": {
+        "form": "ice",
+        "castIntervalSeconds": 1.15,
+        "firstDirectHit": 1.8,
+        "firstPrimaryContactSource": "sword",
+        "totalHpRemoved": 5.04,
+        "perTargetHpRemoved": [
+          5.04
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "sword": 5.04
+        },
+        "echoHpRemoved": 1.44,
+        "echoCasts": 1,
+        "hitCount": 4
+      },
+      "school": {
+        "form": "ice",
+        "castIntervalSeconds": 1.15,
+        "firstDirectHit": 1.8,
+        "firstPrimaryContactSource": "sword",
+        "totalHpRemoved": 5.04,
+        "perTargetHpRemoved": [
+          2.52,
+          0,
+          0,
+          2.52,
+          0
+        ],
+        "targetsHit": 2,
+        "damageSources": {
+          "sword": 5.04
+        },
+        "echoHpRemoved": 1.44,
+        "echoCasts": 1,
+        "hitCount": 4
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.1667
+    },
+    {
+      "nodes": [
+        "mirror",
+        "ice"
+      ],
+      "single": {
+        "form": "ice",
+        "castIntervalSeconds": 1.15,
+        "firstDirectHit": 1.8,
+        "firstPrimaryContactSource": "sword",
+        "totalHpRemoved": 5.04,
+        "perTargetHpRemoved": [
+          5.04
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "sword": 5.04
+        },
+        "echoHpRemoved": 1.44,
+        "echoCasts": 1,
+        "hitCount": 4
+      },
+      "school": {
+        "form": "ice",
+        "castIntervalSeconds": 1.15,
+        "firstDirectHit": 1.8,
+        "firstPrimaryContactSource": "sword",
+        "totalHpRemoved": 5.04,
+        "perTargetHpRemoved": [
+          2.52,
+          0,
+          0,
+          2.52,
+          0
+        ],
+        "targetsHit": 2,
+        "damageSources": {
+          "sword": 5.04
+        },
+        "echoHpRemoved": 1.44,
+        "echoCasts": 1,
+        "hitCount": 4
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.1667
+    },
+    {
+      "nodes": [
+        "fire",
+        "lightning",
+        "ice"
+      ],
+      "single": {
+        "form": "fire",
+        "castIntervalSeconds": 1.55,
+        "firstDirectHit": 2.35,
+        "firstPrimaryContactSource": "fireball",
+        "totalHpRemoved": 4.207,
+        "perTargetHpRemoved": [
+          4.207
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "fireball": 2.35,
+          "fire-burst": 1.857
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 2
+      },
+      "school": {
+        "form": "fire",
+        "castIntervalSeconds": 1.55,
+        "firstDirectHit": 2.35,
+        "firstPrimaryContactSource": "fireball",
+        "totalHpRemoved": 25.26,
+        "perTargetHpRemoved": [
+          7.329,
+          6.624,
+          1.561,
+          6.624,
+          3.122
+        ],
+        "targetsHit": 5,
+        "damageSources": {
+          "fireball": 2.35,
+          "fire-burst": 19.6191,
+          "lightning": 3.29
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 15
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.5667
+    },
+    {
+      "nodes": [
+        "fire",
+        "ice",
+        "lightning"
+      ],
+      "single": {
+        "form": "fire",
+        "castIntervalSeconds": 1.55,
+        "firstDirectHit": 2.35,
+        "firstPrimaryContactSource": "fireball",
+        "totalHpRemoved": 4.207,
+        "perTargetHpRemoved": [
+          4.207
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "fireball": 2.35,
+          "fire-burst": 1.857
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 2
+      },
+      "school": {
+        "form": "fire",
+        "castIntervalSeconds": 1.55,
+        "firstDirectHit": 2.35,
+        "firstPrimaryContactSource": "fireball",
+        "totalHpRemoved": 25.26,
+        "perTargetHpRemoved": [
+          7.329,
+          6.624,
+          1.561,
+          6.624,
+          3.122
+        ],
+        "targetsHit": 5,
+        "damageSources": {
+          "fireball": 2.35,
+          "fire-burst": 19.6191,
+          "lightning": 3.29
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 15
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.5667
+    },
+    {
+      "nodes": [
+        "wind",
+        "ice",
+        "fire"
+      ],
+      "single": {
+        "form": "frost-front",
+        "castIntervalSeconds": 1.85,
+        "firstDirectHit": 1.8,
+        "firstPrimaryContactSource": "frost-front",
+        "totalHpRemoved": 3.426,
+        "perTargetHpRemoved": [
+          3.426
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "frost-front": 1.8,
+          "fire-burst": 1.626
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 2
+      },
+      "school": {
+        "form": "frost-front",
+        "castIntervalSeconds": 1.85,
+        "firstDirectHit": 1.8,
+        "firstPrimaryContactSource": "frost-front",
+        "totalHpRemoved": 13.878,
+        "perTargetHpRemoved": [
+          3.426,
+          3.426,
+          1.8,
+          3.426,
+          1.8
+        ],
+        "targetsHit": 5,
+        "damageSources": {
+          "frost-front": 9,
+          "fire-burst": 4.878
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 8
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.8667
+    },
+    {
+      "nodes": [
+        "wind",
+        "fire",
+        "ice"
+      ],
+      "single": {
+        "form": "ember-stream",
+        "castIntervalSeconds": 1.85,
+        "firstDirectHit": 1.144,
+        "firstPrimaryContactSource": "ember-stream",
+        "totalHpRemoved": 3.638,
+        "perTargetHpRemoved": [
+          3.638
+        ],
+        "targetsHit": 1,
+        "damageSources": {
+          "ember-stream": 2.288,
+          "fire-burst": 1.3505
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 3
+      },
+      "school": {
+        "form": "ember-stream",
+        "castIntervalSeconds": 1.85,
+        "firstDirectHit": 1.144,
+        "firstPrimaryContactSource": "ember-stream",
+        "totalHpRemoved": 10.914,
+        "perTargetHpRemoved": [
+          3.638,
+          3.638,
+          2.288,
+          1.35,
+          0
+        ],
+        "targetsHit": 4,
+        "damageSources": {
+          "ember-stream": 6.864,
+          "fire-burst": 4.0515
+        },
+        "echoHpRemoved": 0,
+        "echoCasts": 0,
+        "hitCount": 9
+      },
+      "measuredAutoIntervalSeconds60Hz": 1.8667
+    }
+  ]
+}
