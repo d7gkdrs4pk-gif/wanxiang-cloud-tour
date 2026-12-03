@@ -1,3 +1,11 @@
+# W.09 · 杖头与诱饵
+
+[同场试用两种杖头和发条蛙](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w09&practice=gear) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w09) · [原速录像与实测记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w09/)
+
+正式冒险通关万色温室后获得分岔杖头与发条诱饵。已有首关胜利记录可直接使用。出发前可以在原装杖头与分岔杖头中选择，下一次打开仍保留正式装备选择。分岔会把直接施放的雷链打向两个分开的目标，每支少跳一次，每段威力为原装的 85%。雷冰与雷火保留附加效果，镜像从自己的位置复放。雷枪、雷云按各自的法术形态出手。
+
+点一次发条诱饵，法师面前会落下一只跳舞的锡青蛙。五秒内，同侧可到达它的 5.5 米内普通怪会改变追击目标；障碍可以隔断诱引，精英和首领继续追击法师。每局恢复一枚，暂停冻结计时。独立装备练习每次面对相同两群敌人，换装和练习均不写入正式进度。
+
 # W.08.1 · 琉璃回廊
 
 [第二关完整试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081&practice=2) · [直接挑战镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081&practice=queen) · [继续正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081) · [新旧两关画面与实录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w081/)

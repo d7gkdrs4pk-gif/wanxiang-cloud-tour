@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.78
+
+**怪诞小法师 W.09 · 杖头与诱饵**（2026-12-03）。[直接试装备](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w09&practice=gear) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w09) · [14 秒触控录像与实测记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w09/)
+
+运行源 `8d46d3c`。第一关首胜除雷电书页外，还开放出发前可选的分岔杖头、每局补满一枚的发条蛙。旧版正式胜利收据同样有效。装备只改变打法，人物仍可自由组合已有法术。独立装备练习默认使用分岔杖头，每次两路各三只普通怪从同一位置出场。可在结算后换装重试，练习不改写正式进度。
+
+第一发普通雷链在一侧连续击中三只，每次实际伤害 2.30；分岔从同一次施法起点打向两侧，分别再跳一次，四只怪各受 1.955。密集单群中，原装可连续命中三个目标，分岔只走一条短链。锡青蛙向法师面前落地，每个方向都检查水闸阻挡；五秒内吸引 5.5 米内能接近它的普通怪。精英、首领及其特殊攻击继续锁定玩家。两类装备与触控、真实伤害、冻结、镜像和已有正式章节共用原战斗规则。[装备规划](../../wizard-lab/DEVELOPMENT_PLAN.md#装备与道具候选)
+
+公网正式冒险从空存档击败花园守卫，游戏内用时 4 分 34 秒。首胜结算页换上分岔杖头，直接进入第二关便打出分岔雷，刷新后仍记得所选杖头。这次通关使用浏览器测试时钟。另用原速触控录下 14 秒装备练习，先后有 10 只普通怪改追发条蛙。390×844 云端 Chromium 软件渲染实测 24.19 帧/秒，录像保留游戏原声。公开试玩加载的 49 个文件与运行源一致。52 项自动测试通过，Linux WebKit 在 390×844 与 320×640 两种手机画幅通过触控及存档验证。尚未测试实体 iPhone 或微信真机。[截图、实录和详细记录](../../wizard-lab/evidence/w09/)
+
 # 凤鸣山门｜项目状态 V1.77
 
 **怪诞小法师 W.08.1 · 琉璃回廊重制**（2026-12-02）。[第二关完整试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081&practice=2) · [直接挑战镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081&practice=queen) · [继续正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w081) · [同机位对照与触控录像](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w081/)
