@@ -1,6 +1,6 @@
 # W.17 · 怪潮与反咒瓶
 
-[继续正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a) · [独立试玩琉璃回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=wards&chapter=2) · [直接练习镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=queen) · [同种子难度对照](evidence/w17/balance.json)
+[继续正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a) · [独立试玩琉璃回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=wards&chapter=2) · [直接练习镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=queen) · [原速实录与实测](evidence/w17/) · [同种子难度对照](evidence/w17/balance.json)
 
 温室、回廊、钟楼现在会从行进方向的两翼分批来怪。在后排可以找到绒灯孢手、棱镜弩蛾和发条针手。瞄准线定形后可以侧移，用掩体挡住射线，或在发射前冰冻射手。击倒射手后可绕进战场拾取反咒瓶。一次能带一瓶，主动使用可以清除身边正在飞行的普通魔弹，并震退、伤害身边的小怪。
 

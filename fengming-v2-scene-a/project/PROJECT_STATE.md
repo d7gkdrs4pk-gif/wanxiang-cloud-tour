@@ -6,6 +6,8 @@
 
 W.16 与 W.17 的正式战斗逻辑采用相同的三组种子。固定半径绕敌从九胜变为零胜，针对预警换向的策略在 W.17 赢八局。正式冒险沿用原存档，法杖主动觉醒后永久开放第三个连接位。
 
+战斗源码 `6a27c07`，水闸遮挡修订 `1ff3c43`。115 项逻辑测试通过。公网手机画幅 Chromium 录到温室的瞄准、飞弹和蛾后的错拍折光。两段 15 秒触控实录的软件渲染帧率为 19.93 和 14.34 FPS。移动 WebKit 已验证版本入口与操作界面，实体 iPhone 和微信真机尚未测试。[实录与整屏截图](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w17/)
+
 # 凤鸣山门｜项目状态 V1.85
 
 **怪诞小法师 W.16 · 结界与法杖觉醒**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16) · [温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=1) · [回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=2) · [钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=3) · [绕台实录、旧版对照与觉醒截图](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w16/)
