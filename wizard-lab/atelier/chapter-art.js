@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
-import { createCorridorScenery } from './corridor-scenery.js?v=w11';
+import { createCorridorScenery } from './corridor-scenery.js?v=w17a';
 import { createCorridorRays } from './corridor-rays.js?v=w12';
 import { createGardenBellsArt } from './garden-bells-art.js?v=w14';
 import { createTideRelicArt } from './tide-relic-art.js?v=w13';
@@ -134,7 +134,7 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
       return;
     }
     if(!root.visible)return;
-    corridor.update(time);
+    corridor.update(time,s.player);
     rays.update(s.chapterInfo?.rays||[]);
     const exploration=s.chapterInfo?.exploration;
     const legacySeals=exploration && !exploration.seals?.[0]?.guardTotal ? exploration : null;

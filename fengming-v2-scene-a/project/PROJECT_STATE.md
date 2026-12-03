@@ -1,3 +1,11 @@
+# 凤鸣山门｜项目状态 V1.86
+
+**怪诞小法师 W.17 · 怪潮与反咒瓶**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a) · [独立试玩回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=wards&chapter=2) · [蛾后练习](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=queen) · [同种子三关战斗记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w17/balance.json)
+
+三关加入分批从前方侧翼进场的怪群、会锁定射线的后排射手，以及可以主动觅取和使用的反咒瓶。四座结界的精英增加追击和中距离攻势。温室首领远处放棘根，回廊首领会错开两道光轨，钟楼首领改变钟波圆心并在半血后加一拍。
+
+W.16 与 W.17 的正式战斗逻辑采用相同的三组种子。固定半径绕敌从九胜变为零胜，针对预警换向的策略在 W.17 赢八局。正式冒险沿用原存档，法杖主动觉醒后永久开放第三个连接位。
+
 # 凤鸣山门｜项目状态 V1.85
 
 **怪诞小法师 W.16 · 结界与法杖觉醒**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16) · [温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=1) · [回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=2) · [钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=3) · [绕台实录、旧版对照与觉醒截图](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w16/)

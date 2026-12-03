@@ -322,6 +322,31 @@ function reservoir(rim,batch) {
   return surface;
 }
 
+// At this oblique angle a legal path behind a glass fan can put the entire
+// wizard behind its crown. Open a small sightline through foreground pixels
+// in the hero's image plane. The gate's footprint and collision stay solid.
+function revealWalker(material, heroWorld) {
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.corridorWalker={value:heroWorld};
+    shader.vertexShader='uniform vec3 corridorWalker; varying vec3 walkerDelta;\n'+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',
+      '#include <project_vertex>\nwalkerDelta=mvPosition.xyz-(viewMatrix*vec4(corridorWalker,1.0)).xyz;');
+    shader.fragmentShader='varying vec3 walkerDelta;\n'+shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
+      #include <clipping_planes_fragment>
+      vec2 windowXY=walkerDelta.xy/vec2(.86,.88);
+      float cut=(1.0-smoothstep(.68,1.14,length(windowXY)))*smoothstep(.02,.30,walkerDelta.z);
+      if(cut>.0){
+        vec2 pixel=floor(gl_FragCoord.xy);
+        float low=mod(dot(vec2(2.0,3.0),mod(pixel,2.0)),4.0);
+        float high=mod(dot(vec2(2.0,3.0),mod(floor(pixel*.5),2.0)),4.0);
+        if((low*4.0+high+.5)/16.0<cut)discard;
+      }
+    `);
+  };
+  material.customProgramCacheKey=()=> 'w17-glass-walker-window';
+}
+
 export function createCorridorScenery(batchFactory, oldFloor, softwareRendering) {
   const root=new THREE.Group();root.name='琉璃回廊 · 彩窗水闸';
   const texture=floorTexture();
@@ -335,6 +360,9 @@ export function createCorridorScenery(batchFactory, oldFloor, softwareRendering)
   const slab=oldFloor.geometry.parameters;
   const pool=reservoir(slab.shapes.getPoints(slab.curveSegments),b);root.add(pool);
   const glassMaterial=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,toneMapped:false});
+  const heroWorld=new THREE.Vector3(0,-1000,0);
+  revealWalker(structure,heroWorld);
+  revealWalker(glassMaterial,heroWorld);
   for(const [x,z,scale] of [[0,-6.5,1],[12,-16,.61],[-12,15,.61]])lockHouse(b,glassBatch,x,z,scale);
   const glass=glassBatch.finish('九瓣彩窗 · 透光玻璃',glassMaterial);
   root.add(glass);
@@ -363,7 +391,10 @@ export function createCorridorScenery(batchFactory, oldFloor, softwareRendering)
   root.add(fixed,wheel);
   return {
     root,triangles:(fixed.geometry.attributes.position.count+glass.geometry.attributes.position.count+wheel.geometry.attributes.position.count)/3,
-    update(time){wheel.rotation.z=time*.46;},
+    update(time,player){
+      wheel.rotation.z=time*.46;
+      if(player)root.localToWorld(heroWorld.set(player.x,.73,player.y));
+    },
     dispose(){
       root.removeFromParent();fixed.geometry.dispose();wheel.geometry.dispose();
       pool.geometry.dispose();pool.material.map.dispose();pool.material.dispose();

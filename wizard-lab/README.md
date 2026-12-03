@@ -1,3 +1,11 @@
+# W.17 · 怪潮与反咒瓶
+
+[继续正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a) · [独立试玩琉璃回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=wards&chapter=2) · [直接练习镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=queen) · [同种子难度对照](evidence/w17/balance.json)
+
+温室、回廊、钟楼现在会从行进方向的两翼分批来怪。在后排可以找到绒灯孢手、棱镜弩蛾和发条针手。瞄准线定形后可以侧移，用掩体挡住射线，或在发射前冰冻射手。击倒射手后可绕进战场拾取反咒瓶。一次能带一瓶，主动使用可以清除身边正在飞行的普通魔弹，并震退、伤害身边的小怪。
+
+花园守卫除了近身横扫，还会在玩家行进方向引爆棘根。镜翅蛾后受伤后用先后两道光轨截住原来的路线。失拍钟王的第二拍换了圆心，半血后还有第三拍。三关继续要求打破四座结界、回祭台手动召唤首领。正式进度沿用原存档。
+
 # W.16 · 结界间距与法杖觉醒
 
 [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16) · [温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=1) · [回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=2) · [钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=3)

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w15';
+import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w17a';
 import { createWardCourt } from './ward-court-art.js?v=w17';
 import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w05';
 

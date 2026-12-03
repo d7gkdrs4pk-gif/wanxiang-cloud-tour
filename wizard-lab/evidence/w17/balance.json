@@ -1,0 +1,318 @@
+{
+  "title": "怪诞小法师 W.16 / W.17 怪潮与战斗难度对照",
+  "method": {
+    "factory": "正式战役的 createCampaignBattle，完整地形与伤害规则；固定60Hz敌我模拟，每0.4秒更新一次合法移动输入。角色从出生点走到宝箱、四个结界和祭坛，通过正常升级、召唤与自动攻击完成遭遇。",
+    "maps": "三关各36×48米。钟楼主样本已主动觉醒三格，另有两格样本。",
+    "metric": "每游戏秒采样角色5米半径内存活普通怪（不含守卫、精英和首领）；统计出生后0–29秒均值，然后取每关三种子的中位数。",
+    "base": "W.16 cd9e866",
+    "seeds": {
+      "1": [
+        16042,
+        16063,
+        17043
+      ],
+      "2": [
+        16043,
+        16064,
+        17044
+      ],
+      "3": [
+        16044,
+        16065,
+        17045
+      ]
+    },
+    "policies": {
+      "matched": "同一寻路和战术。读原有激光和钟波，绕近身敌人，未针对新增攻击改动。",
+      "fixedOrbit": "保持与结界守卫及首领的固定半径顺时针绕圈，交战时不看预警。",
+      "cueAware": "额外观察已锁定的地面落点和弹道，按预警方向移动。",
+      "bossStanding": "破掉四个结界、召出首领再完全松手，不移动。"
+    },
+    "notes": "各局无生命、经验或敌人注入，未额外操作反制药瓶。结果是特定策略的逻辑测试，不代表人类胜率、画面FPS或真机表现。"
+  },
+  "frozenUTC": "2026-12-03T12:51:16.307280+00:00",
+  "logicSHA256": {
+    "equipment-runs.js": "aba0097a2b2b9184bec26f24e78e2447523a69a2a383ee874024fa546a101f80",
+    "ranged-pressure.js": "07d18ac2d42c5e3f06c38bcb2290bd336529ffcea277576ab10d83c42c3aad1f",
+    "counter-flask.js": "a83a054540010a9d541c3b1ac588e25679122328bfc2d5691529294167cc4777",
+    "chapter-packs.js": "d55992d185e6d320cc4f8cbf4d5f5341bc46653dc585d9ff95dab8967863212d",
+    "trial-battle.js": "56a0ef72d75ec522e0d9a2e3ea5be0b764fd796f03e02f32355717251fba936e",
+    "ward-hunt.js": "f4501049c762de001ab8a8a528475f172a28429ecd2d458865d028eb32b8f17d",
+    "mirror-chapter.js": "f682972d8ab12efeb85c3b1c021a671e64553074c304377e89093b2c4f2081d1",
+    "chapter-battle.js": "4214df238476b4366c20ec5c1b15817ded2cbe683f68da8f057242ae8be0ae57",
+    "encounter-aim.js": "f29620c218d8067e3d28ea5aa49ab06f561e03a4390435193b2a9e8c29af4472"
+  },
+  "main": {
+    "W.16": {
+      "matched": {
+        "wins": 9,
+        "runs": 9,
+        "noDamageWins": 6,
+        "byChapter": [
+          {
+            "chapter": 1,
+            "wins": 3,
+            "damageTakenMedian": 2,
+            "ordinaryNear5mOpening30sMedian": 3.1,
+            "fightSecondsForWinsMedian": 13.88
+          },
+          {
+            "chapter": 2,
+            "wins": 3,
+            "damageTakenMedian": 0,
+            "ordinaryNear5mOpening30sMedian": 5.43,
+            "fightSecondsForWinsMedian": 32.15
+          },
+          {
+            "chapter": 3,
+            "wins": 3,
+            "damageTakenMedian": 0,
+            "ordinaryNear5mOpening30sMedian": 1.33,
+            "fightSecondsForWinsMedian": 32.28
+          }
+        ]
+      },
+      "fixedOrbit": {
+        "wins": 9,
+        "runs": 9,
+        "noDamageWins": 0,
+        "byChapter": [
+          {
+            "chapter": 1,
+            "wins": 3,
+            "damageTakenMedian": 16,
+            "ordinaryNear5mOpening30sMedian": 3.6,
+            "fightSecondsForWinsMedian": 20.62
+          },
+          {
+            "chapter": 2,
+            "wins": 3,
+            "damageTakenMedian": 50,
+            "ordinaryNear5mOpening30sMedian": 5.47,
+            "fightSecondsForWinsMedian": 34.13
+          },
+          {
+            "chapter": 3,
+            "wins": 3,
+            "damageTakenMedian": 10,
+            "ordinaryNear5mOpening30sMedian": 1.63,
+            "fightSecondsForWinsMedian": 39.33
+          }
+        ]
+      },
+      "bossStanding": {
+        "wins": 2,
+        "runs": 3,
+        "noDamageWins": 1,
+        "byChapter": [
+          {
+            "chapter": 1,
+            "wins": 1,
+            "damageTakenMedian": 68,
+            "ordinaryNear5mOpening30sMedian": 3.43,
+            "fightSecondsForWinsMedian": 18.97
+          },
+          {
+            "chapter": 2,
+            "wins": 0,
+            "damageTakenMedian": 84,
+            "ordinaryNear5mOpening30sMedian": 5.43,
+            "fightSecondsForWinsMedian": null
+          },
+          {
+            "chapter": 3,
+            "wins": 1,
+            "damageTakenMedian": 0,
+            "ordinaryNear5mOpening30sMedian": 1.33,
+            "fightSecondsForWinsMedian": 25.1
+          }
+        ]
+      }
+    },
+    "W.17": {
+      "matched": {
+        "wins": 6,
+        "runs": 9,
+        "noDamageWins": 0,
+        "byChapter": [
+          {
+            "chapter": 1,
+            "wins": 3,
+            "damageTakenMedian": 76,
+            "ordinaryNear5mOpening30sMedian": 11.57,
+            "fightSecondsForWinsMedian": 26.99
+          },
+          {
+            "chapter": 2,
+            "wins": 0,
+            "damageTakenMedian": 94,
+            "ordinaryNear5mOpening30sMedian": 9.63,
+            "fightSecondsForWinsMedian": null
+          },
+          {
+            "chapter": 3,
+            "wins": 3,
+            "damageTakenMedian": 88,
+            "ordinaryNear5mOpening30sMedian": 14.8,
+            "fightSecondsForWinsMedian": 43.27
+          }
+        ]
+      },
+      "fixedOrbit": {
+        "wins": 0,
+        "runs": 9,
+        "noDamageWins": 0,
+        "byChapter": [
+          {
+            "chapter": 1,
+            "wins": 0,
+            "damageTakenMedian": 108,
+            "ordinaryNear5mOpening30sMedian": 12.5,
+            "fightSecondsForWinsMedian": null
+          },
+          {
+            "chapter": 2,
+            "wins": 0,
+            "damageTakenMedian": 80,
+            "ordinaryNear5mOpening30sMedian": 9.53,
+            "fightSecondsForWinsMedian": null
+          },
+          {
+            "chapter": 3,
+            "wins": 0,
+            "damageTakenMedian": 108,
+            "ordinaryNear5mOpening30sMedian": 15.17,
+            "fightSecondsForWinsMedian": null
+          }
+        ]
+      },
+      "bossStanding": {
+        "wins": 0,
+        "runs": 3,
+        "noDamageWins": 0,
+        "byChapter": [
+          {
+            "chapter": 1,
+            "wins": 0,
+            "damageTakenMedian": 94,
+            "ordinaryNear5mOpening30sMedian": 10.83,
+            "fightSecondsForWinsMedian": null
+          },
+          {
+            "chapter": 2,
+            "wins": 0,
+            "damageTakenMedian": 80,
+            "ordinaryNear5mOpening30sMedian": 9.93,
+            "fightSecondsForWinsMedian": null
+          },
+          {
+            "chapter": 3,
+            "wins": 0,
+            "damageTakenMedian": 122,
+            "ordinaryNear5mOpening30sMedian": 13.43,
+            "fightSecondsForWinsMedian": null
+          }
+        ]
+      },
+      "cueAware": {
+        "wins": 8,
+        "runs": 9,
+        "noDamageWins": 0,
+        "byChapter": [
+          {
+            "chapter": 1,
+            "wins": 3,
+            "damageTakenMedian": 25,
+            "ordinaryNear5mOpening30sMedian": 13.33,
+            "fightSecondsForWinsMedian": 24.27
+          },
+          {
+            "chapter": 2,
+            "wins": 2,
+            "damageTakenMedian": 94,
+            "ordinaryNear5mOpening30sMedian": 9.47,
+            "fightSecondsForWinsMedian": 43.24
+          },
+          {
+            "chapter": 3,
+            "wins": 3,
+            "damageTakenMedian": 67,
+            "ordinaryNear5mOpening30sMedian": 15.9,
+            "fightSecondsForWinsMedian": 42.23
+          }
+        ]
+      }
+    }
+  },
+  "W17UnawakenedTower": [
+    {
+      "seed": 16044,
+      "phase": "won",
+      "hp": 33,
+      "wardSitesCleared": 4,
+      "slots": 2
+    },
+    {
+      "seed": 16065,
+      "phase": "lost",
+      "hp": 0,
+      "wardSitesCleared": 3,
+      "slots": 2
+    },
+    {
+      "seed": 17045,
+      "phase": "won",
+      "hp": 18,
+      "wardSitesCleared": 4,
+      "slots": 2
+    }
+  ],
+  "exposure": {
+    "W.16": [
+      {
+        "chapter": 1,
+        "movingOpeningNear": 3.43,
+        "rangedShotCount": 0,
+        "hpDamage": 0,
+        "bossPhaseSeconds": 15.65
+      },
+      {
+        "chapter": 2,
+        "movingOpeningNear": 5.43,
+        "rangedShotCount": 0,
+        "hpDamage": 0,
+        "bossPhaseSeconds": 31.76
+      },
+      {
+        "chapter": 3,
+        "movingOpeningNear": 1.33,
+        "rangedShotCount": 0,
+        "hpDamage": 0,
+        "bossPhaseSeconds": 32.28
+      }
+    ],
+    "W.17": [
+      {
+        "chapter": 1,
+        "movingOpeningNear": 10.83,
+        "rangedShotCount": 7,
+        "hpDamage": 44,
+        "bossPhaseSeconds": 27.67
+      },
+      {
+        "chapter": 2,
+        "movingOpeningNear": 9.93,
+        "rangedShotCount": 14,
+        "hpDamage": 80,
+        "bossPhaseSeconds": 36.48
+      },
+      {
+        "chapter": 3,
+        "movingOpeningNear": 13.43,
+        "rangedShotCount": 28,
+        "hpDamage": 88,
+        "bossPhaseSeconds": 43.27
+      }
+    ]
+  }
+}
