@@ -1,0 +1,3558 @@
+{
+  "source": "57b1883",
+  "unitTests": 92,
+  "publicRoutes": {
+    "host": "https://wanxiang-cloud-tour.pages.dev/",
+    "browser": "mobile Chromium 390×844 touch, Linux software WebGL",
+    "version": "W.15",
+    "verifiedFiles": [
+      "wizard-lab/atelier/audio.js",
+      "wizard-lab/atelier/chapter-art.js",
+      "wizard-lab/atelier/chapter-battle.js",
+      "wizard-lab/atelier/chapter-packs.js",
+      "wizard-lab/atelier/corridor-boss-practice.js",
+      "wizard-lab/atelier/corridor-creatures.js",
+      "wizard-lab/atelier/equipment-art.js",
+      "wizard-lab/atelier/equipment-runs.js",
+      "wizard-lab/atelier/exploration-ui.js",
+      "wizard-lab/atelier/exploration.css",
+      "wizard-lab/atelier/field-relic-art.js",
+      "wizard-lab/atelier/field-relic-ui.js",
+      "wizard-lab/atelier/mirror-chapter.js",
+      "wizard-lab/atelier/tower-art.js",
+      "wizard-lab/atelier/trial-feedback.js",
+      "wizard-lab/atelier/trial-main.js",
+      "wizard-lab/atelier/ward-bestiary.js",
+      "wizard-lab/atelier/ward-court-art.js",
+      "wizard-lab/atelier/ward-hunt.js",
+      "wizard-lab/atelier/ward-relics.js",
+      "wizard-lab/atelier/wind-battle.js",
+      "wizard-lab/atelier/wind-combat-renderer.js",
+      "wizard-lab/atelier/wind-practice.js",
+      "wizard-lab/chapter-trial.html"
+    ],
+    "routes": [
+      {
+        "route": "practice=wards&chapter=1",
+        "version": "怪诞小法师 · 万色魔法园 W.15",
+        "slots": 2,
+        "chain": [
+          "ice"
+        ],
+        "guards": [
+          [
+            "角冠菇卫"
+          ],
+          [
+            "晶冠菇卫"
+          ],
+          [
+            "绯棘卫"
+          ],
+          [
+            "金伞卫"
+          ]
+        ],
+        "distanceMoved": 1.502,
+        "pinned": "萤藤遗物匣",
+        "loadedVersionedSources": 22
+      },
+      {
+        "route": "practice=wards&chapter=2",
+        "version": "怪诞小法师 · 万色魔法园 W.15",
+        "slots": 2,
+        "chain": [
+          "lightning"
+        ],
+        "guards": [
+          [
+            "唤潮铜铃"
+          ],
+          [
+            "棱角晶羊"
+          ],
+          [
+            "巡桥槌卫",
+            "铜铃侍"
+          ],
+          [
+            "棱镜角卫"
+          ]
+        ],
+        "distanceMoved": 1.525,
+        "pinned": "潮钟遗物匣",
+        "loadedVersionedSources": 22
+      },
+      {
+        "route": "practice=wards&chapter=3",
+        "version": "怪诞小法师 · 万色魔法园 W.15",
+        "slots": 3,
+        "chain": [
+          "ice",
+          "mirror",
+          "lightning"
+        ],
+        "guards": [
+          [
+            "晨钟守卫"
+          ],
+          [
+            "双面司钟",
+            "报时矛卫"
+          ],
+          [
+            "铜槌重卫"
+          ],
+          [
+            "逆拍钟侍",
+            "长针角卫"
+          ]
+        ],
+        "distanceMoved": 1.433,
+        "pinned": "星轮遗物匣",
+        "loadedVersionedSources": 22
+      },
+      {
+        "route": "campaign",
+        "version": "怪诞小法师 · 万色魔法园 W.15",
+        "slots": 2,
+        "chain": [
+          "ice"
+        ],
+        "guards": [
+          [
+            "角冠菇卫"
+          ],
+          [
+            "晶冠菇卫"
+          ],
+          [
+            "绯棘卫"
+          ],
+          [
+            "金伞卫"
+          ]
+        ],
+        "distanceMoved": 1.363,
+        "pinned": "萤藤遗物匣",
+        "loadedVersionedSources": 22
+      },
+      {
+        "route": "practice=queen",
+        "version": "怪诞小法师 · 万色魔法园 W.15",
+        "slots": 3,
+        "chain": [
+          "lightning",
+          "ice"
+        ],
+        "loadedVersionedSources": 23
+      },
+      {
+        "route": "practice=wind",
+        "version": "怪诞小法师 · 万色魔法园 W.15",
+        "slots": 3,
+        "chain": [
+          "wind",
+          "ice"
+        ],
+        "loadedVersionedSources": 23
+      },
+      {
+        "route": "practice=bridge",
+        "version": "怪诞小法师 · 万色魔法园 W.15",
+        "slots": 3,
+        "chain": [
+          "ice",
+          "lightning"
+        ],
+        "loadedVersionedSources": 22
+      }
+    ]
+  },
+  "noLootCampaignSimulation": {
+    "protocol": "60 Hz original campaign battle, standard terrain, normal directional inputs/XP choices/UI-equivalent summon, no HP, progress, seed state or enemy writes in play. Each chapter starts with its normal page and slots.",
+    "runs": [
+      {
+        "chapter": 1,
+        "seed": 15063,
+        "steps": [
+          {
+            "t": 0,
+            "p": [
+              0,
+              2.3
+            ],
+            "hp": 80,
+            "q": "角冠结界",
+            "w": 0,
+            "k": 0
+          },
+          {
+            "engaged": "角冠结界",
+            "t": 1.2000000000000006,
+            "guards": [
+              "角冠菇卫"
+            ]
+          },
+          {
+            "engaged": "孢灯结界",
+            "t": 10.400000000000096,
+            "guards": [
+              "晶冠菇卫"
+            ]
+          },
+          {
+            "t": 18.2,
+            "p": [
+              -6,
+              9.8
+            ],
+            "hp": 80,
+            "q": "绯棘结界",
+            "w": 2,
+            "k": 17
+          },
+          {
+            "engaged": "绯棘结界",
+            "t": 23.01666666666664,
+            "guards": [
+              "绯棘卫"
+            ]
+          },
+          {
+            "engaged": "花粉结界",
+            "t": 31.016666666666186,
+            "guards": [
+              "金伞卫"
+            ]
+          },
+          {
+            "t": 36.3,
+            "p": [
+              1,
+              -1.7
+            ],
+            "hp": 80,
+            "q": "花冠祭台",
+            "w": 4,
+            "k": 43
+          }
+        ],
+        "cards": [
+          {
+            "t": 17.41666666666696,
+            "card": "冰剑 · 2 阶"
+          },
+          {
+            "t": 31.483333333332826,
+            "card": "冰剑 · 3 阶"
+          }
+        ],
+        "wards": [
+          {
+            "id": "horn",
+            "name": "角冠结界",
+            "t": 7.999999999999977,
+            "hp": 80,
+            "guards": 1,
+            "detail": [
+              {
+                "id": 4,
+                "name": "角冠菇卫",
+                "hp": 0,
+                "maxHp": 13,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "id": "spore",
+            "name": "孢灯结界",
+            "t": 17.41666666666696,
+            "hp": 80,
+            "guards": 1,
+            "detail": [
+              {
+                "id": 5,
+                "name": "晶冠菇卫",
+                "hp": 0,
+                "maxHp": 16,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "id": "briar",
+            "name": "绯棘结界",
+            "t": 26.21666666666646,
+            "hp": 80,
+            "guards": 1,
+            "detail": [
+              {
+                "id": 6,
+                "name": "绯棘卫",
+                "hp": 0,
+                "maxHp": 15,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "id": "pollen",
+            "name": "花粉结界",
+            "t": 33.88333333333269,
+            "hp": 80,
+            "guards": 1,
+            "detail": [
+              {
+                "id": 7,
+                "name": "金伞卫",
+                "hp": 0,
+                "maxHp": 16,
+                "dead": true
+              }
+            ]
+          }
+        ],
+        "guards": [
+          {
+            "site": "horn",
+            "id": 4,
+            "name": "角冠菇卫",
+            "hp": 13,
+            "first": 0,
+            "dead": 7.999999999999977
+          },
+          {
+            "site": "spore",
+            "id": 5,
+            "name": "晶冠菇卫",
+            "hp": 16,
+            "first": 0,
+            "dead": 17.41666666666696
+          },
+          {
+            "site": "briar",
+            "id": 6,
+            "name": "绯棘卫",
+            "hp": 15,
+            "first": 0,
+            "dead": 26.21666666666646
+          },
+          {
+            "site": "pollen",
+            "id": 7,
+            "name": "金伞卫",
+            "hp": 16,
+            "first": 0,
+            "dead": 33.88333333333269
+          }
+        ],
+        "sharp": [],
+        "summon": {
+          "t": 36.683333333332534,
+          "hp": 100,
+          "max": 100,
+          "name": "花园守卫",
+          "mode": "manual"
+        },
+        "start": [
+          "ice"
+        ],
+        "passed": true,
+        "end": {
+          "phase": "won",
+          "seconds": 53.59999999999824,
+          "kills": 46,
+          "hp": 80,
+          "minHP": 80,
+          "tiers": {
+            "ice": 3,
+            "wind": 0,
+            "fire": 0
+          },
+          "utility": {
+            "vitality": 0,
+            "stride": 0,
+            "tempo": 0,
+            "focus": 0
+          },
+          "defeated": true,
+          "peak": 20,
+          "fieldRelic": {
+            "id": null,
+            "title": null,
+            "cofferName": null,
+            "charged": false,
+            "chargeDistance": 0,
+            "chargeGoal": 16,
+            "blocks": 0,
+            "trailHits": 0,
+            "trailDamage": 0
+          }
+        }
+      },
+      {
+        "chapter": 2,
+        "seed": 15064,
+        "steps": [
+          {
+            "t": 0,
+            "p": [
+              0,
+              2.3
+            ],
+            "hp": 80,
+            "q": "东闸结界",
+            "w": 0,
+            "k": 0
+          },
+          {
+            "engaged": "东闸结界",
+            "t": 1.2000000000000006,
+            "guards": [
+              "唤潮铜铃"
+            ]
+          },
+          {
+            "t": 18.4,
+            "p": [
+              8.5,
+              -2.3
+            ],
+            "hp": 76,
+            "q": "北钟结界",
+            "w": 1,
+            "k": 26
+          },
+          {
+            "engaged": "北钟结界",
+            "t": 20.383333333333457,
+            "guards": [
+              "巡桥槌卫",
+              "铜铃侍"
+            ]
+          },
+          {
+            "engaged": "碎镜结界",
+            "t": 32.81666666666609,
+            "guards": [
+              "棱镜角卫"
+            ]
+          },
+          {
+            "t": 36.4,
+            "p": [
+              -6.3,
+              -6.9
+            ],
+            "hp": 69,
+            "q": "棱镜角卫",
+            "w": 2,
+            "k": 40
+          },
+          {
+            "engaged": "西炉结界",
+            "t": 41.61666666666559,
+            "guards": [
+              "棱角晶羊"
+            ]
+          },
+          {
+            "t": 54.8,
+            "p": [
+              -0.4,
+              -1.8
+            ],
+            "hp": 69,
+            "q": "镜翅蛾后",
+            "w": 4,
+            "k": 53,
+            "boss": 111.366
+          },
+          {
+            "t": 72.9,
+            "p": [
+              -6.4,
+              0.4
+            ],
+            "hp": 47,
+            "q": "镜翅蛾后",
+            "w": 4,
+            "k": 66,
+            "boss": 49.588
+          }
+        ],
+        "cards": [
+          {
+            "t": 13.583333333333588,
+            "card": "雷电 · 2 阶"
+          },
+          {
+            "t": 27.61666666666638,
+            "card": "雷电 · 3 阶"
+          },
+          {
+            "t": 64.86666666666427,
+            "card": "弹簧鞋跟 · 1/5"
+          }
+        ],
+        "wards": [
+          {
+            "id": "sluice",
+            "name": "东闸结界",
+            "t": 13.583333333333588,
+            "hp": 76,
+            "guards": 1,
+            "detail": [
+              {
+                "id": 7,
+                "name": "唤潮铜铃",
+                "hp": 0,
+                "maxHp": 19,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "id": "belfry",
+            "name": "北钟结界",
+            "t": 27.583333333333048,
+            "hp": 76,
+            "guards": 2,
+            "detail": [
+              {
+                "id": 9,
+                "name": "巡桥槌卫",
+                "hp": 0,
+                "maxHp": 17,
+                "dead": true
+              },
+              {
+                "id": 10,
+                "name": "铜铃侍",
+                "hp": 0,
+                "maxHp": 12,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "id": "glass",
+            "name": "碎镜结界",
+            "t": 39.21666666666572,
+            "hp": 69,
+            "guards": 1,
+            "detail": [
+              {
+                "id": 11,
+                "name": "棱镜角卫",
+                "hp": 0,
+                "maxHp": 24,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "id": "foundry",
+            "name": "西炉结界",
+            "t": 48.81666666666518,
+            "hp": 69,
+            "guards": 1,
+            "detail": [
+              {
+                "id": 8,
+                "name": "棱角晶羊",
+                "hp": 0,
+                "maxHp": 22,
+                "dead": true
+              }
+            ]
+          }
+        ],
+        "guards": [
+          {
+            "site": "sluice",
+            "id": 7,
+            "name": "唤潮铜铃",
+            "hp": 19,
+            "first": 0,
+            "dead": 13.583333333333588
+          },
+          {
+            "site": "foundry",
+            "id": 8,
+            "name": "棱角晶羊",
+            "hp": 22,
+            "first": 0,
+            "dead": 48.81666666666518
+          },
+          {
+            "site": "belfry",
+            "id": 9,
+            "name": "巡桥槌卫",
+            "hp": 17,
+            "first": 0,
+            "dead": 27.583333333333048
+          },
+          {
+            "site": "belfry",
+            "id": 10,
+            "name": "铜铃侍",
+            "hp": 12,
+            "first": 0,
+            "dead": 25.58333333333316
+          },
+          {
+            "site": "glass",
+            "id": 11,
+            "name": "棱镜角卫",
+            "hp": 24,
+            "first": 0,
+            "dead": 39.21666666666572
+          }
+        ],
+        "sharp": [],
+        "summon": {
+          "t": 54.01666666666488,
+          "hp": 115,
+          "max": 115,
+          "name": "镜翅蛾后",
+          "mode": "manual"
+        },
+        "start": [
+          "lightning"
+        ],
+        "passed": true,
+        "end": {
+          "phase": "won",
+          "seconds": 87.18333333332967,
+          "kills": 84,
+          "hp": 47,
+          "minHP": 47,
+          "tiers": {
+            "ice": 0,
+            "wind": 0,
+            "fire": 0,
+            "lightning": 3
+          },
+          "utility": {
+            "vitality": 0,
+            "stride": 1,
+            "tempo": 0,
+            "focus": 0
+          },
+          "defeated": true,
+          "peak": 41,
+          "fieldRelic": {
+            "id": null,
+            "title": null,
+            "cofferName": null,
+            "charged": false,
+            "chargeDistance": 0,
+            "chargeGoal": 16,
+            "blocks": 0,
+            "trailHits": 0,
+            "trailDamage": 0
+          }
+        }
+      },
+      {
+        "chapter": 3,
+        "seed": 15065,
+        "steps": [
+          {
+            "t": 0,
+            "p": [
+              0,
+              2.3
+            ],
+            "hp": 80,
+            "q": "钟舌结界",
+            "w": 0,
+            "k": 0
+          },
+          {
+            "engaged": "钟舌结界",
+            "t": 1.2000000000000006,
+            "guards": [
+              "晨钟守卫"
+            ]
+          },
+          {
+            "t": 18.2,
+            "p": [
+              2.2,
+              3
+            ],
+            "hp": 74,
+            "q": "晨钟守卫",
+            "w": 0,
+            "k": 26
+          },
+          {
+            "engaged": "天平结界",
+            "t": 24.216666666666573,
+            "guards": [
+              "双面司钟",
+              "报时矛卫"
+            ]
+          },
+          {
+            "t": 36.5,
+            "p": [
+              -7.2,
+              11.5
+            ],
+            "hp": 54,
+            "q": "双面司钟",
+            "w": 1,
+            "k": 46
+          },
+          {
+            "engaged": "时盘结界",
+            "t": 48.91666666666517,
+            "guards": [
+              "铜槌重卫"
+            ]
+          },
+          {
+            "t": 54.9,
+            "p": [
+              -8.5,
+              -3.4
+            ],
+            "hp": 62,
+            "q": "铜槌重卫",
+            "w": 2,
+            "k": 69
+          },
+          {
+            "engaged": "分针结界",
+            "t": 64.49999999999763,
+            "guards": [
+              "逆拍钟侍",
+              "长针角卫"
+            ]
+          },
+          {
+            "t": 73.3,
+            "p": [
+              7.8,
+              -8.9
+            ],
+            "hp": 62,
+            "q": "长针角卫",
+            "w": 3,
+            "k": 88
+          },
+          {
+            "t": 91.6,
+            "p": [
+              9.7,
+              -8.1
+            ],
+            "hp": 62,
+            "q": "失拍钟王",
+            "w": 4,
+            "k": 116,
+            "boss": 100.533
+          },
+          {
+            "t": 110,
+            "p": [
+              14.4,
+              -19.7
+            ],
+            "hp": 62,
+            "q": "失拍钟王",
+            "w": 4,
+            "k": 125,
+            "boss": 42.754
+          }
+        ],
+        "cards": [
+          {
+            "t": 11.016666666666794,
+            "card": "镜像 · 2 阶"
+          },
+          {
+            "t": 26.516666666666442,
+            "card": "冰剑 · 2 阶"
+          },
+          {
+            "t": 42.11666666666556,
+            "card": "护心钟摆"
+          },
+          {
+            "t": 53.699999999998234,
+            "card": "补帽花蜜"
+          },
+          {
+            "t": 76.0333333333303,
+            "card": "冰剑 · 3 阶"
+          },
+          {
+            "t": 116.21666666666135,
+            "card": "镜像 · 3 阶"
+          }
+        ],
+        "wards": [
+          {
+            "id": "clapper",
+            "name": "钟舌结界",
+            "t": 21.416666666666732,
+            "hp": 68,
+            "guards": 1,
+            "detail": [
+              {
+                "id": 4,
+                "name": "晨钟守卫",
+                "hp": 0,
+                "maxHp": 24,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "id": "balance",
+            "name": "天平结界",
+            "t": 42.11666666666556,
+            "hp": 48,
+            "guards": 2,
+            "detail": [
+              {
+                "id": 5,
+                "name": "双面司钟",
+                "hp": 0,
+                "maxHp": 31,
+                "dead": true
+              },
+              {
+                "id": 6,
+                "name": "报时矛卫",
+                "hp": 0,
+                "maxHp": 17,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "id": "dial",
+            "name": "时盘结界",
+            "t": 60.09999999999787,
+            "hp": 62,
+            "guards": 1,
+            "detail": [
+              {
+                "id": 7,
+                "name": "铜槌重卫",
+                "hp": 0,
+                "maxHp": 29,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "id": "gear",
+            "name": "分针结界",
+            "t": 74.89999999999704,
+            "hp": 62,
+            "guards": 2,
+            "detail": [
+              {
+                "id": 8,
+                "name": "逆拍钟侍",
+                "hp": 0,
+                "maxHp": 23,
+                "dead": true
+              },
+              {
+                "id": 9,
+                "name": "长针角卫",
+                "hp": 0,
+                "maxHp": 20,
+                "dead": true
+              }
+            ]
+          }
+        ],
+        "guards": [
+          {
+            "site": "clapper",
+            "id": 4,
+            "name": "晨钟守卫",
+            "hp": 24,
+            "first": 0,
+            "dead": 21.416666666666732
+          },
+          {
+            "site": "balance",
+            "id": 5,
+            "name": "双面司钟",
+            "hp": 31,
+            "first": 0,
+            "dead": 42.11666666666556
+          },
+          {
+            "site": "balance",
+            "id": 6,
+            "name": "报时矛卫",
+            "hp": 17,
+            "first": 0,
+            "dead": 31.716666666666146
+          },
+          {
+            "site": "dial",
+            "id": 7,
+            "name": "铜槌重卫",
+            "hp": 29,
+            "first": 0,
+            "dead": 60.09999999999787
+          },
+          {
+            "site": "gear",
+            "id": 8,
+            "name": "逆拍钟侍",
+            "hp": 23,
+            "first": 0,
+            "dead": 70.49999999999729
+          },
+          {
+            "site": "gear",
+            "id": 9,
+            "name": "长针角卫",
+            "hp": 20,
+            "first": 0,
+            "dead": 74.89999999999704
+          }
+        ],
+        "sharp": [],
+        "summon": {
+          "t": 78.43333333333017,
+          "hp": 152,
+          "max": 152,
+          "name": "失拍钟王",
+          "mode": "manual"
+        },
+        "start": [
+          "ice",
+          "mirror",
+          "lightning"
+        ],
+        "passed": true,
+        "end": {
+          "phase": "won",
+          "seconds": 120.36666666666112,
+          "kills": 134,
+          "hp": 62,
+          "minHP": 48,
+          "tiers": {
+            "ice": 3,
+            "wind": 0,
+            "fire": 0,
+            "lightning": 1,
+            "mirror": 3
+          },
+          "utility": {
+            "vitality": 1,
+            "stride": 0,
+            "tempo": 0,
+            "focus": 0
+          },
+          "defeated": true,
+          "peak": 24,
+          "fieldRelic": {
+            "id": null,
+            "title": null,
+            "cofferName": null,
+            "charged": false,
+            "chargeDistance": 0,
+            "chargeGoal": 16,
+            "blocks": 0,
+            "trailHits": 0,
+            "trailDamage": 0
+          }
+        }
+      }
+    ],
+    "journal": {
+      "unlockedChapter": 3,
+      "lightningUnlocked": true,
+      "equipmentUnlocked": true,
+      "staffTip": "plain",
+      "frostBookmark": null,
+      "frostRecords": {
+        "bestShellHits": 8,
+        "bestBlocked": 0
+      },
+      "mirrorUnlocked": true,
+      "comboAwakened": true,
+      "spellSlots": 3,
+      "towerSealUnlocked": true,
+      "completedChapters": [
+        1,
+        2,
+        3
+      ],
+      "completedExperiments": [
+        "triple-arc",
+        "echo-strike"
+      ],
+      "persistent": true
+    }
+  },
+  "campaign": {
+    "url": "https://d7gkdrs4pk-gif.github.io/wanxiang-cloud-tour/wizard-lab/chapter-trial.html?v=w15",
+    "ref": "57b1883",
+    "passed": true,
+    "environment": "Chromium 390x844 mobile/touch emulation, fresh local storage, SwiftShader WebGL, controlled game time and native joystick, no file or save injections.",
+    "iPhoneHardware": false,
+    "wechatHardware": false,
+    "runs": [
+      {
+        "chapter": 1,
+        "seed": 212144812,
+        "slots": 2,
+        "start": {
+          "version": "怪诞小法师 · 万色魔法园 W.15",
+          "chapter": 1,
+          "practice": false,
+          "slots": 2,
+          "owned": [
+            "ice"
+          ],
+          "chain": [
+            "ice"
+          ],
+          "t": 0.24000000000000005,
+          "p": [
+            0,
+            2.3
+          ],
+          "hp": 80,
+          "max": 80,
+          "peak": 7,
+          "k": 0,
+          "phase": "play",
+          "guard": [
+            {
+              "id": 4,
+              "n": "角冠菇卫",
+              "h": 13
+            },
+            {
+              "id": 5,
+              "n": "晶冠菇卫",
+              "h": 16
+            },
+            {
+              "id": 6,
+              "n": "绯棘卫",
+              "h": 15
+            },
+            {
+              "id": 7,
+              "n": "金伞卫",
+              "h": 16
+            }
+          ],
+          "boss": null,
+          "hunt": {
+            "required": 4,
+            "total": 1,
+            "destroyed": 0,
+            "collected": 0,
+            "canSummon": false,
+            "summoned": false,
+            "wards": [
+              {
+                "id": "horn",
+                "name": "角冠结界",
+                "engaged": false,
+                "done": false,
+                "total": 1,
+                "left": 1,
+                "x": 6.4,
+                "y": 7.1,
+                "guards": [
+                  {
+                    "id": 4,
+                    "name": "角冠菇卫",
+                    "hp": 13,
+                    "maxHp": 13,
+                    "dead": false
+                  }
+                ]
+              },
+              {
+                "id": "spore",
+                "name": "孢灯结界",
+                "engaged": false,
+                "done": false,
+                "total": 1,
+                "left": 1,
+                "x": -8.5,
+                "y": 8.2,
+                "guards": [
+                  {
+                    "id": 5,
+                    "name": "晶冠菇卫",
+                    "hp": 16,
+                    "maxHp": 16,
+                    "dead": false
+                  }
+                ]
+              },
+              {
+                "id": "briar",
+                "name": "绯棘结界",
+                "engaged": false,
+                "done": false,
+                "total": 1,
+                "left": 1,
+                "x": -9,
+                "y": -6.6,
+                "guards": [
+                  {
+                    "id": 6,
+                    "name": "绯棘卫",
+                    "hp": 15,
+                    "maxHp": 15,
+                    "dead": false
+                  }
+                ]
+              },
+              {
+                "id": "pollen",
+                "name": "花粉结界",
+                "engaged": false,
+                "done": false,
+                "total": 1,
+                "left": 1,
+                "x": 7.8,
+                "y": -7.2,
+                "guards": [
+                  {
+                    "id": 7,
+                    "name": "金伞卫",
+                    "hp": 16,
+                    "maxHp": 16,
+                    "dead": false
+                  }
+                ]
+              }
+            ],
+            "loot": []
+          },
+          "study": {
+            "schools": 1,
+            "limit": 2,
+            "openingLimit": 2,
+            "maxSchools": 2,
+            "maxRank": 2,
+            "champion": "晶冠菇卫",
+            "advanced": false
+          },
+          "book": {
+            "unlockedChapter": 1,
+            "lightningUnlocked": false,
+            "equipmentUnlocked": false,
+            "staffTip": "plain",
+            "frostBookmark": null,
+            "frostRecords": {
+              "bestShellHits": 0,
+              "bestBlocked": 0
+            },
+            "mirrorUnlocked": false,
+            "comboAwakened": false,
+            "spellSlots": 2,
+            "towerSealUnlocked": false,
+            "completedChapters": [],
+            "completedExperiments": [],
+            "persistent": true
+          },
+          "awakened": false,
+          "tower": null,
+          "end": {
+            "spawned": false,
+            "id": null,
+            "defeated": false,
+            "spawnedAt": null,
+            "defeatedAt": null
+          },
+          "run": 1,
+          "idx": 1,
+          "seed": 212144812,
+          "joystick": false,
+          "relic": {
+            "id": null,
+            "title": null,
+            "cofferName": null,
+            "charged": false,
+            "chargeDistance": 0,
+            "chargeGoal": 16,
+            "blocks": 0,
+            "trailHits": 0,
+            "trailDamage": 0,
+            "segments": []
+          },
+          "event": []
+        },
+        "checkpoints": [],
+        "upgrades": [
+          {
+            "t": 2.06,
+            "label": "引线鞋"
+          },
+          {
+            "t": 16.7,
+            "label": "冰剑 · 2 阶"
+          },
+          {
+            "t": 34.46,
+            "label": "补帽花蜜"
+          },
+          {
+            "t": 42.07,
+            "label": "冰剑 · 3 阶"
+          }
+        ],
+        "peak": 20,
+        "minimumHP": 80,
+        "inputStart": 0,
+        "shatters": [
+          {
+            "t": 9.71,
+            "site": "角冠结界",
+            "id": "horn",
+            "guards": 1,
+            "detail": [
+              {
+                "id": 4,
+                "name": "角冠菇卫",
+                "hp": 0,
+                "maxHp": 13,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "t": 20.25,
+            "site": "花粉结界",
+            "id": "pollen",
+            "guards": 1,
+            "detail": [
+              {
+                "id": 7,
+                "name": "金伞卫",
+                "hp": 0,
+                "maxHp": 16,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "t": 30.29,
+            "site": "绯棘结界",
+            "id": "briar",
+            "guards": 1,
+            "detail": [
+              {
+                "id": 6,
+                "name": "绯棘卫",
+                "hp": 0,
+                "maxHp": 15,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "t": 42.07,
+            "site": "孢灯结界",
+            "id": "spore",
+            "guards": 1,
+            "detail": [
+              {
+                "id": 5,
+                "name": "晶冠菇卫",
+                "hp": 0,
+                "maxHp": 16,
+                "dead": true
+              }
+            ]
+          }
+        ],
+        "engaged": [
+          {
+            "t": 3.78,
+            "site": "horn",
+            "guards": [
+              {
+                "id": 4,
+                "name": "角冠菇卫",
+                "hp": 13,
+                "maxHp": 13,
+                "dead": false
+              }
+            ]
+          },
+          {
+            "t": 12.9,
+            "site": "pollen",
+            "guards": [
+              {
+                "id": 7,
+                "name": "金伞卫",
+                "hp": 16,
+                "maxHp": 16,
+                "dead": false
+              }
+            ]
+          },
+          {
+            "t": 25.27,
+            "site": "briar",
+            "guards": [
+              {
+                "id": 6,
+                "name": "绯棘卫",
+                "hp": 15,
+                "maxHp": 15,
+                "dead": false
+              }
+            ]
+          },
+          {
+            "t": 36.64,
+            "site": "spore",
+            "guards": [
+              {
+                "id": 5,
+                "name": "晶冠菇卫",
+                "hp": 16,
+                "maxHp": 16,
+                "dead": false
+              }
+            ]
+          }
+        ],
+        "bossSamples": [
+          {
+            "t": 46.39,
+            "hp": 100
+          },
+          {
+            "t": 47.76,
+            "hp": 88.624
+          },
+          {
+            "t": 49.13,
+            "hp": 77.248
+          },
+          {
+            "t": 50.95,
+            "hp": 63.972
+          },
+          {
+            "t": 52.78,
+            "hp": 50.696
+          },
+          {
+            "t": 54.6,
+            "hp": 37.42
+          },
+          {
+            "t": 56.43,
+            "hp": 25.094
+          },
+          {
+            "t": 57.79,
+            "hp": 12.768
+          },
+          {
+            "t": 59.62,
+            "hp": 0.442
+          }
+        ],
+        "summon": {
+          "t": 45.74466666666535,
+          "boss": {
+            "id": 396,
+            "n": "花园守卫",
+            "h": 100,
+            "max": 100,
+            "r": 0.55,
+            "x": -4.055463453895895,
+            "y": -4.780596720760522,
+            "frozen": 0,
+            "nearby": 0,
+            "windup": 0
+          },
+          "label": "召唤花园守卫"
+        },
+        "passed": true,
+        "firstChest": {
+          "t": 2.06,
+          "loot": [
+            {
+              "reward": "自选逃生铃或引线鞋",
+              "id": "field-coffer",
+              "name": "萤藤遗物匣",
+              "x": 3.8,
+              "y": -1.2,
+              "collected": true,
+              "collectedAt": 2.0566666666666653
+            }
+          ],
+          "wards": 0
+        },
+        "fieldCoffer": {
+          "t": 2.42,
+          "relic": "引线鞋",
+          "site": "萤藤遗物匣",
+          "wards": 0
+        },
+        "combatShot": {
+          "t": 47.76,
+          "hp": 88.624,
+          "max": 100
+        },
+        "clearShot": {
+          "t": 48.67,
+          "hp": 82.936,
+          "max": 100,
+          "score": 17.471,
+          "distance": 2.77,
+          "frozenT": 0,
+          "nearby": 0
+        },
+        "won": {
+          "t": 60.4233333333312,
+          "hp": 88,
+          "k": 55,
+          "end": {
+            "spawned": true,
+            "id": 396,
+            "defeated": true,
+            "spawnedAt": 45.74466666666535,
+            "defeatedAt": 60.4233333333312
+          },
+          "book": {
+            "unlockedChapter": 2,
+            "lightningUnlocked": true,
+            "equipmentUnlocked": true,
+            "staffTip": "plain",
+            "frostBookmark": null,
+            "frostRecords": {
+              "bestShellHits": 0,
+              "bestBlocked": 0
+            },
+            "mirrorUnlocked": false,
+            "comboAwakened": false,
+            "spellSlots": 2,
+            "towerSealUnlocked": false,
+            "completedChapters": [
+              1
+            ],
+            "completedExperiments": [],
+            "persistent": true
+          },
+          "chain": [
+            "ice"
+          ],
+          "idx": 4,
+          "study": {
+            "schools": 1,
+            "limit": 2,
+            "openingLimit": 2,
+            "maxSchools": 2,
+            "maxRank": 3,
+            "champion": "晶冠菇卫",
+            "advanced": true
+          },
+          "relic": {
+            "id": "fuse-shoes",
+            "title": "引线鞋",
+            "cofferName": "萤藤遗物匣",
+            "charged": false,
+            "chargeDistance": 0,
+            "chargeGoal": 16,
+            "blocks": 0,
+            "trailHits": 16,
+            "trailDamage": 14.65,
+            "segments": [
+              {
+                "id": 485,
+                "x": 7.8161288543114935,
+                "y": -6.481496971478192,
+                "x2": 7.822775515603843,
+                "y2": -6.878241133982096,
+                "expiresAt": 60.509999999997994
+              },
+              {
+                "id": 486,
+                "x": 7.822775515603843,
+                "y": -6.878241133982096,
+                "x2": 7.697091114951565,
+                "y2": -7.248368402245959,
+                "expiresAt": 60.68399999999799
+              },
+              {
+                "id": 487,
+                "x": 7.697091114951565,
+                "y": -7.248368402245959,
+                "x2": 7.44050169657137,
+                "y2": -7.551043253677218,
+                "expiresAt": 60.84933333333131
+              },
+              {
+                "id": 490,
+                "x": 7.44050169657137,
+                "y": -7.551043253677218,
+                "x2": 7.181843008688108,
+                "y2": -7.856159031329696,
+                "expiresAt": 61.015999999997966
+              },
+              {
+                "id": 491,
+                "x": 7.181843008688108,
+                "y": -7.856159031329696,
+                "x2": 6.913179324004975,
+                "y2": -8.175859805739748,
+                "expiresAt": 61.18999999999796
+              },
+              {
+                "id": 492,
+                "x": 6.913179324004975,
+                "y": -8.175859805739748,
+                "x2": 6.65829612760385,
+                "y2": -8.479972936321676,
+                "expiresAt": 61.35533333333128
+              },
+              {
+                "id": 493,
+                "x": 6.65829612760385,
+                "y": -8.479972936321676,
+                "x2": 6.3781055022087765,
+                "y2": -8.782905823391385,
+                "expiresAt": 61.52933333333127
+              },
+              {
+                "id": 494,
+                "x": 6.3781055022087765,
+                "y": -8.782905823391385,
+                "x2": 6.001700633365522,
+                "y2": -8.918254903066885,
+                "expiresAt": 61.69599999999793
+              },
+              {
+                "id": 497,
+                "x": 6.001700633365522,
+                "y": -8.918254903066885,
+                "x2": 5.628307003473014,
+                "y2": -9.05252119010498,
+                "expiresAt": 61.86133333333125
+              },
+              {
+                "id": 498,
+                "x": 5.628307003473014,
+                "y": -9.05252119010498,
+                "x2": 5.897186821254009,
+                "y2": -9.360172590179797,
+                "expiresAt": 62.20066666666457
+              },
+              {
+                "id": 499,
+                "x": 5.897186821254009,
+                "y": -9.360172590179797,
+                "x2": 6.264488942889103,
+                "y2": -9.518568130958386,
+                "expiresAt": 62.367333333331224
+              },
+              {
+                "id": 502,
+                "x": 6.264488942889103,
+                "y": -9.518568130958386,
+                "x2": 5.938713778309796,
+                "y2": -9.734242637142478,
+                "expiresAt": 62.624666666664545
+              }
+            ]
+          }
+        },
+        "inputCount": 140,
+        "receipt": {
+          "unlockedChapter": 2,
+          "lightningUnlocked": true,
+          "equipmentUnlocked": true,
+          "staffTip": "plain",
+          "frostBookmark": null,
+          "frostRecords": {
+            "bestShellHits": 0,
+            "bestBlocked": 0
+          },
+          "mirrorUnlocked": false,
+          "comboAwakened": false,
+          "spellSlots": 2,
+          "towerSealUnlocked": false,
+          "completedChapters": [
+            1
+          ],
+          "completedExperiments": [],
+          "persistent": true
+        }
+      },
+      {
+        "chapter": 2,
+        "seed": 1807802577,
+        "slots": 2,
+        "start": {
+          "version": "怪诞小法师 · 万色魔法园 W.15",
+          "chapter": 2,
+          "practice": false,
+          "slots": 2,
+          "owned": [
+            "lightning"
+          ],
+          "chain": [
+            "lightning"
+          ],
+          "t": 0.4,
+          "p": [
+            0,
+            2.3
+          ],
+          "hp": 80,
+          "max": 80,
+          "peak": 8,
+          "k": 0,
+          "phase": "play",
+          "guard": [
+            {
+              "id": 7,
+              "n": "唤潮铜铃",
+              "h": 19
+            },
+            {
+              "id": 8,
+              "n": "棱角晶羊",
+              "h": 22
+            },
+            {
+              "id": 9,
+              "n": "巡桥槌卫",
+              "h": 17
+            },
+            {
+              "id": 10,
+              "n": "铜铃侍",
+              "h": 12
+            },
+            {
+              "id": 11,
+              "n": "棱镜角卫",
+              "h": 24
+            }
+          ],
+          "boss": null,
+          "hunt": {
+            "required": 4,
+            "total": 3,
+            "destroyed": 0,
+            "collected": 0,
+            "canSummon": false,
+            "summoned": false,
+            "wards": [
+              {
+                "id": "sluice",
+                "name": "东闸结界",
+                "engaged": false,
+                "done": false,
+                "total": 1,
+                "left": 1,
+                "x": 7.1,
+                "y": 6.8,
+                "guards": [
+                  {
+                    "id": 7,
+                    "name": "唤潮铜铃",
+                    "hp": 19,
+                    "maxHp": 19,
+                    "dead": false
+                  }
+                ]
+              },
+              {
+                "id": "foundry",
+                "name": "西炉结界",
+                "engaged": false,
+                "done": false,
+                "total": 1,
+                "left": 1,
+                "x": -9.5,
+                "y": 4.9,
+                "guards": [
+                  {
+                    "id": 8,
+                    "name": "棱角晶羊",
+                    "hp": 22,
+                    "maxHp": 22,
+                    "dead": false
+                  }
+                ]
+              },
+              {
+                "id": "belfry",
+                "name": "北钟结界",
+                "engaged": false,
+                "done": false,
+                "total": 2,
+                "left": 2,
+                "x": 5.3,
+                "y": -11.4,
+                "guards": [
+                  {
+                    "id": 9,
+                    "name": "巡桥槌卫",
+                    "hp": 17,
+                    "maxHp": 17,
+                    "dead": false
+                  },
+                  {
+                    "id": 10,
+                    "name": "铜铃侍",
+                    "hp": 12,
+                    "maxHp": 12,
+                    "dead": false
+                  }
+                ]
+              },
+              {
+                "id": "glass",
+                "name": "碎镜结界",
+                "engaged": false,
+                "done": false,
+                "total": 1,
+                "left": 1,
+                "x": -8.5,
+                "y": -9,
+                "guards": [
+                  {
+                    "id": 11,
+                    "name": "棱镜角卫",
+                    "hp": 24,
+                    "maxHp": 24,
+                    "dead": false
+                  }
+                ]
+              }
+            ],
+            "loot": []
+          },
+          "study": {
+            "schools": 1,
+            "limit": 3,
+            "openingLimit": 3,
+            "maxSchools": 3,
+            "maxRank": 2,
+            "champion": "唤潮铜铃",
+            "advanced": false
+          },
+          "book": {
+            "unlockedChapter": 2,
+            "lightningUnlocked": true,
+            "equipmentUnlocked": true,
+            "staffTip": "plain",
+            "frostBookmark": null,
+            "frostRecords": {
+              "bestShellHits": 0,
+              "bestBlocked": 0
+            },
+            "mirrorUnlocked": false,
+            "comboAwakened": false,
+            "spellSlots": 2,
+            "towerSealUnlocked": false,
+            "completedChapters": [
+              1
+            ],
+            "completedExperiments": [],
+            "persistent": true
+          },
+          "awakened": false,
+          "tower": null,
+          "end": {
+            "spawned": false,
+            "id": null,
+            "defeated": false,
+            "spawnedAt": null,
+            "defeatedAt": null
+          },
+          "run": 2,
+          "idx": 1,
+          "seed": 1807802577,
+          "joystick": false,
+          "relic": {
+            "id": null,
+            "title": null,
+            "cofferName": null,
+            "charged": false,
+            "chargeDistance": 0,
+            "chargeGoal": 16,
+            "blocks": 0,
+            "trailHits": 0,
+            "trailDamage": 0,
+            "segments": []
+          },
+          "event": []
+        },
+        "checkpoints": [],
+        "upgrades": [
+          {
+            "t": 9.82,
+            "label": "逃生铃"
+          },
+          {
+            "t": 14.76,
+            "label": "雷电 · 2 阶"
+          },
+          {
+            "t": 24.29,
+            "label": "雷电 · 3 阶"
+          },
+          {
+            "t": 57.61,
+            "label": "补帽花蜜"
+          }
+        ],
+        "peak": 40,
+        "minimumHP": 73,
+        "inputStart": 141,
+        "shatters": [
+          {
+            "t": 24.29,
+            "site": "东闸结界",
+            "id": "sluice",
+            "guards": 1,
+            "detail": [
+              {
+                "id": 7,
+                "name": "唤潮铜铃",
+                "hp": 0,
+                "maxHp": 19,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "t": 34.22,
+            "site": "北钟结界",
+            "id": "belfry",
+            "guards": 2,
+            "detail": [
+              {
+                "id": 9,
+                "name": "巡桥槌卫",
+                "hp": 0,
+                "maxHp": 17,
+                "dead": true
+              },
+              {
+                "id": 10,
+                "name": "铜铃侍",
+                "hp": 0,
+                "maxHp": 12,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "t": 44.71,
+            "site": "碎镜结界",
+            "id": "glass",
+            "guards": 1,
+            "detail": [
+              {
+                "id": 11,
+                "name": "棱镜角卫",
+                "hp": 0,
+                "maxHp": 24,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "t": 55.65,
+            "site": "西炉结界",
+            "id": "foundry",
+            "guards": 1,
+            "detail": [
+              {
+                "id": 8,
+                "name": "棱角晶羊",
+                "hp": 0,
+                "maxHp": 22,
+                "dead": true
+              }
+            ]
+          }
+        ],
+        "engaged": [
+          {
+            "t": 4.5,
+            "site": "belfry",
+            "guards": [
+              {
+                "id": 9,
+                "name": "巡桥槌卫",
+                "hp": 17,
+                "maxHp": 17,
+                "dead": false
+              },
+              {
+                "id": 10,
+                "name": "铜铃侍",
+                "hp": 12,
+                "maxHp": 12,
+                "dead": false
+              }
+            ]
+          },
+          {
+            "t": 16.94,
+            "site": "sluice",
+            "guards": [
+              {
+                "id": 7,
+                "name": "唤潮铜铃",
+                "hp": 19,
+                "maxHp": 19,
+                "dead": false
+              }
+            ]
+          },
+          {
+            "t": 36.96,
+            "site": "glass",
+            "guards": [
+              {
+                "id": 11,
+                "name": "棱镜角卫",
+                "hp": 24,
+                "maxHp": 24,
+                "dead": false
+              }
+            ]
+          },
+          {
+            "t": 47.45,
+            "site": "foundry",
+            "guards": [
+              {
+                "id": 8,
+                "name": "棱角晶羊",
+                "hp": 22,
+                "maxHp": 22,
+                "dead": false
+              }
+            ]
+          }
+        ],
+        "bossSamples": [
+          {
+            "t": 62.39,
+            "hp": 115
+          },
+          {
+            "t": 65.12,
+            "hp": 104.098
+          },
+          {
+            "t": 68.32,
+            "hp": 93.196
+          },
+          {
+            "t": 71.51,
+            "hp": 82.294
+          },
+          {
+            "t": 74.7,
+            "hp": 71.392
+          },
+          {
+            "t": 77.89,
+            "hp": 60.49
+          },
+          {
+            "t": 81.08,
+            "hp": 49.588
+          },
+          {
+            "t": 84.28,
+            "hp": 38.686
+          },
+          {
+            "t": 87.47,
+            "hp": 27.784
+          },
+          {
+            "t": 90.66,
+            "hp": 16.882
+          },
+          {
+            "t": 93.85,
+            "hp": 5.98
+          }
+        ],
+        "summon": {
+          "t": 61.738666666664464,
+          "boss": {
+            "id": 170,
+            "n": "镜翅蛾后",
+            "h": 115,
+            "max": 115,
+            "r": 0.55,
+            "x": 2.0742187367172042,
+            "y": -4.444536508860972,
+            "frozen": 0,
+            "nearby": 0,
+            "windup": 0
+          },
+          "label": "召唤镜翅蛾后"
+        },
+        "passed": true,
+        "firstChest": {
+          "t": 9.82,
+          "loot": [
+            {
+              "reward": "自选逃生铃或引线鞋",
+              "id": "field-coffer",
+              "name": "潮钟遗物匣",
+              "x": 9.8,
+              "y": -13.8,
+              "collected": true,
+              "collectedAt": 9.818666666666731
+            }
+          ],
+          "wards": 0
+        },
+        "fieldCoffer": {
+          "t": 10.18,
+          "relic": "逃生铃",
+          "site": "潮钟遗物匣",
+          "wards": 0
+        },
+        "clearShot": {
+          "t": 68.77,
+          "hp": 93.196,
+          "max": 115,
+          "score": 18.752,
+          "distance": 3.27,
+          "frozenT": 0,
+          "nearby": 0
+        },
+        "combatShot": {
+          "t": 66.04,
+          "hp": 100.464,
+          "max": 115
+        },
+        "won": {
+          "t": 95.95866666666257,
+          "hp": 88,
+          "k": 87,
+          "end": {
+            "spawned": true,
+            "id": 170,
+            "defeated": true,
+            "spawnedAt": 61.738666666664464,
+            "defeatedAt": 95.95866666666257
+          },
+          "book": {
+            "unlockedChapter": 3,
+            "lightningUnlocked": true,
+            "equipmentUnlocked": true,
+            "staffTip": "plain",
+            "frostBookmark": null,
+            "frostRecords": {
+              "bestShellHits": 0,
+              "bestBlocked": 0
+            },
+            "mirrorUnlocked": true,
+            "comboAwakened": true,
+            "spellSlots": 3,
+            "towerSealUnlocked": false,
+            "completedChapters": [
+              1,
+              2
+            ],
+            "completedExperiments": [
+              "triple-arc"
+            ],
+            "persistent": true
+          },
+          "chain": [
+            "lightning"
+          ],
+          "idx": 4,
+          "study": {
+            "schools": 1,
+            "limit": 3,
+            "openingLimit": 3,
+            "maxSchools": 3,
+            "maxRank": 3,
+            "champion": "唤潮铜铃",
+            "advanced": true
+          },
+          "relic": {
+            "id": "escape-bell",
+            "title": "逃生铃",
+            "cofferName": "潮钟遗物匣",
+            "charged": true,
+            "chargeDistance": 16,
+            "chargeGoal": 16,
+            "blocks": 2,
+            "trailHits": 0,
+            "trailDamage": 0,
+            "segments": []
+          }
+        },
+        "inputCount": 219,
+        "receipt": {
+          "unlockedChapter": 3,
+          "lightningUnlocked": true,
+          "equipmentUnlocked": true,
+          "staffTip": "plain",
+          "frostBookmark": null,
+          "frostRecords": {
+            "bestShellHits": 0,
+            "bestBlocked": 0
+          },
+          "mirrorUnlocked": true,
+          "comboAwakened": true,
+          "spellSlots": 3,
+          "towerSealUnlocked": false,
+          "completedChapters": [
+            1,
+            2
+          ],
+          "completedExperiments": [
+            "triple-arc"
+          ],
+          "persistent": true
+        }
+      },
+      {
+        "chapter": 3,
+        "seed": 866522854,
+        "slots": 3,
+        "start": {
+          "version": "怪诞小法师 · 万色魔法园 W.15",
+          "chapter": 3,
+          "practice": false,
+          "slots": 3,
+          "owned": [
+            "ice",
+            "mirror",
+            "lightning"
+          ],
+          "chain": [
+            "ice",
+            "mirror",
+            "lightning"
+          ],
+          "t": 0.4,
+          "p": [
+            0,
+            2.3
+          ],
+          "hp": 80,
+          "max": 80,
+          "peak": 9,
+          "k": 0,
+          "phase": "play",
+          "guard": [
+            {
+              "id": 4,
+              "n": "晨钟守卫",
+              "h": 24
+            },
+            {
+              "id": 5,
+              "n": "双面司钟",
+              "h": 31
+            },
+            {
+              "id": 6,
+              "n": "报时矛卫",
+              "h": 17
+            },
+            {
+              "id": 7,
+              "n": "铜槌重卫",
+              "h": 29
+            },
+            {
+              "id": 8,
+              "n": "逆拍钟侍",
+              "h": 23
+            },
+            {
+              "id": 9,
+              "n": "长针角卫",
+              "h": 20
+            }
+          ],
+          "boss": null,
+          "hunt": {
+            "required": 4,
+            "total": 1,
+            "destroyed": 0,
+            "collected": 0,
+            "canSummon": false,
+            "summoned": false,
+            "wards": [
+              {
+                "id": "clapper",
+                "name": "钟舌结界",
+                "engaged": false,
+                "done": false,
+                "total": 1,
+                "left": 1,
+                "x": 6.8,
+                "y": 6.7,
+                "guards": [
+                  {
+                    "id": 4,
+                    "name": "晨钟守卫",
+                    "hp": 24,
+                    "maxHp": 24,
+                    "dead": false
+                  }
+                ]
+              },
+              {
+                "id": "balance",
+                "name": "天平结界",
+                "engaged": false,
+                "done": false,
+                "total": 2,
+                "left": 2,
+                "x": -8.6,
+                "y": 8.3,
+                "guards": [
+                  {
+                    "id": 5,
+                    "name": "双面司钟",
+                    "hp": 31,
+                    "maxHp": 31,
+                    "dead": false
+                  },
+                  {
+                    "id": 6,
+                    "name": "报时矛卫",
+                    "hp": 17,
+                    "maxHp": 17,
+                    "dead": false
+                  }
+                ]
+              },
+              {
+                "id": "dial",
+                "name": "时盘结界",
+                "engaged": false,
+                "done": false,
+                "total": 1,
+                "left": 1,
+                "x": -9,
+                "y": -7.6,
+                "guards": [
+                  {
+                    "id": 7,
+                    "name": "铜槌重卫",
+                    "hp": 29,
+                    "maxHp": 29,
+                    "dead": false
+                  }
+                ]
+              },
+              {
+                "id": "gear",
+                "name": "分针结界",
+                "engaged": false,
+                "done": false,
+                "total": 2,
+                "left": 2,
+                "x": 8.6,
+                "y": -9.4,
+                "guards": [
+                  {
+                    "id": 8,
+                    "name": "逆拍钟侍",
+                    "hp": 23,
+                    "maxHp": 23,
+                    "dead": false
+                  },
+                  {
+                    "id": 9,
+                    "name": "长针角卫",
+                    "hp": 20,
+                    "maxHp": 20,
+                    "dead": false
+                  }
+                ]
+              }
+            ],
+            "loot": []
+          },
+          "study": {
+            "schools": 3,
+            "limit": 3,
+            "openingLimit": 3,
+            "maxSchools": 4,
+            "maxRank": 2,
+            "champion": "双面司钟",
+            "advanced": false
+          },
+          "book": {
+            "unlockedChapter": 3,
+            "lightningUnlocked": true,
+            "equipmentUnlocked": true,
+            "staffTip": "plain",
+            "frostBookmark": null,
+            "frostRecords": {
+              "bestShellHits": 0,
+              "bestBlocked": 0
+            },
+            "mirrorUnlocked": true,
+            "comboAwakened": true,
+            "spellSlots": 3,
+            "towerSealUnlocked": false,
+            "completedChapters": [
+              1,
+              2
+            ],
+            "completedExperiments": [
+              "triple-arc"
+            ],
+            "persistent": true
+          },
+          "awakened": true,
+          "tower": {
+            "relic": null,
+            "shield": false,
+            "echoHits": 0,
+            "rings": []
+          },
+          "end": {
+            "spawned": false,
+            "id": null,
+            "defeated": false,
+            "spawnedAt": null,
+            "defeatedAt": null
+          },
+          "run": 3,
+          "idx": 1,
+          "seed": 866522854,
+          "joystick": false,
+          "relic": {
+            "id": null,
+            "title": null,
+            "cofferName": null,
+            "charged": false,
+            "chargeDistance": 0,
+            "chargeGoal": 16,
+            "blocks": 0,
+            "trailHits": 0,
+            "trailDamage": 0,
+            "segments": []
+          },
+          "event": []
+        },
+        "checkpoints": [],
+        "upgrades": [
+          {
+            "t": 4.9,
+            "label": "逃生铃"
+          },
+          {
+            "t": 17.25,
+            "label": "冰剑 · 2 阶"
+          },
+          {
+            "t": 34.67,
+            "label": "镜像 · 2 阶"
+          },
+          {
+            "t": 42.22,
+            "label": "护心钟摆"
+          },
+          {
+            "t": 61.25,
+            "label": "冰剑 · 3 阶"
+          },
+          {
+            "t": 74.44,
+            "label": "镜像 · 3 阶"
+          }
+        ],
+        "peak": 24,
+        "minimumHP": 80,
+        "inputStart": 361,
+        "shatters": [
+          {
+            "t": 22.17,
+            "site": "钟舌结界",
+            "id": "clapper",
+            "guards": 1,
+            "detail": [
+              {
+                "id": 4,
+                "name": "晨钟守卫",
+                "hp": 0,
+                "maxHp": 24,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "t": 42.22,
+            "site": "天平结界",
+            "id": "balance",
+            "guards": 2,
+            "detail": [
+              {
+                "id": 5,
+                "name": "双面司钟",
+                "hp": 0,
+                "maxHp": 31,
+                "dead": true
+              },
+              {
+                "id": 6,
+                "name": "报时矛卫",
+                "hp": 0,
+                "maxHp": 17,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "t": 58.08,
+            "site": "时盘结界",
+            "id": "dial",
+            "guards": 1,
+            "detail": [
+              {
+                "id": 7,
+                "name": "铜槌重卫",
+                "hp": 0,
+                "maxHp": 29,
+                "dead": true
+              }
+            ]
+          },
+          {
+            "t": 75.26,
+            "site": "分针结界",
+            "id": "gear",
+            "guards": 2,
+            "detail": [
+              {
+                "id": 8,
+                "name": "逆拍钟侍",
+                "hp": 0,
+                "maxHp": 23,
+                "dead": true
+              },
+              {
+                "id": 9,
+                "name": "长针角卫",
+                "hp": 0,
+                "maxHp": 20,
+                "dead": true
+              }
+            ]
+          }
+        ],
+        "engaged": [
+          {
+            "t": 4.05,
+            "site": "dial",
+            "guards": [
+              {
+                "id": 7,
+                "name": "铜槌重卫",
+                "hp": 29,
+                "maxHp": 29,
+                "dead": false
+              }
+            ]
+          },
+          {
+            "t": 10.73,
+            "site": "clapper",
+            "guards": [
+              {
+                "id": 4,
+                "name": "晨钟守卫",
+                "hp": 24,
+                "maxHp": 24,
+                "dead": false
+              }
+            ]
+          },
+          {
+            "t": 25.36,
+            "site": "balance",
+            "guards": [
+              {
+                "id": 5,
+                "name": "双面司钟",
+                "hp": 31,
+                "maxHp": 31,
+                "dead": false
+              },
+              {
+                "id": 6,
+                "name": "报时矛卫",
+                "hp": 17,
+                "maxHp": 17,
+                "dead": false
+              }
+            ]
+          },
+          {
+            "t": 62.06,
+            "site": "gear",
+            "guards": [
+              {
+                "id": 8,
+                "name": "逆拍钟侍",
+                "hp": 23,
+                "maxHp": 23,
+                "dead": false
+              },
+              {
+                "id": 9,
+                "name": "长针角卫",
+                "hp": 20,
+                "maxHp": 20,
+                "dead": false
+              }
+            ]
+          }
+        ],
+        "bossSamples": [
+          {
+            "t": 79.68,
+            "hp": 152
+          },
+          {
+            "t": 82.87,
+            "hp": 139.828
+          },
+          {
+            "t": 85.6,
+            "hp": 123.548
+          },
+          {
+            "t": 88.8,
+            "hp": 113.31
+          },
+          {
+            "t": 91.53,
+            "hp": 103.072
+          },
+          {
+            "t": 93.36,
+            "hp": 86.096
+          },
+          {
+            "t": 97.0,
+            "hp": 75.858
+          },
+          {
+            "t": 98.83,
+            "hp": 65.72
+          },
+          {
+            "t": 101.11,
+            "hp": 55.128
+          },
+          {
+            "t": 104.76,
+            "hp": 42.956
+          },
+          {
+            "t": 107.95,
+            "hp": 32.718
+          },
+          {
+            "t": 109.77,
+            "hp": 18.991
+          },
+          {
+            "t": 112.05,
+            "hp": 7.729
+          }
+        ],
+        "summon": {
+          "t": 79.02666666666352,
+          "boss": {
+            "id": 517,
+            "n": "失拍钟王",
+            "h": 152,
+            "max": 152,
+            "r": 0.55,
+            "x": -3.5979808976468473,
+            "y": -5.712461293587441,
+            "frozen": 0,
+            "nearby": 0,
+            "windup": 0
+          },
+          "label": "召唤失拍钟王"
+        },
+        "passed": true,
+        "firstChest": {
+          "t": 4.9,
+          "loot": [
+            {
+              "reward": "自选逃生铃或引线鞋",
+              "id": "field-coffer",
+              "name": "星轮遗物匣",
+              "x": -5.7,
+              "y": -7.6,
+              "collected": true,
+              "collectedAt": 4.902666666666657
+            }
+          ],
+          "wards": 0
+        },
+        "fieldCoffer": {
+          "t": 5.26,
+          "relic": "逃生铃",
+          "site": "星轮遗物匣",
+          "wards": 0
+        },
+        "clearShot": {
+          "t": 95.64,
+          "hp": 80.522,
+          "max": 152,
+          "score": 19.714,
+          "distance": 4.16,
+          "frozenT": 0,
+          "nearby": 0
+        },
+        "combatShot": {
+          "t": 84.24,
+          "hp": 135.164,
+          "max": 152
+        },
+        "won": {
+          "t": 114.98866666666152,
+          "hp": 80,
+          "k": 128,
+          "end": {
+            "spawned": true,
+            "id": 517,
+            "defeated": true,
+            "spawnedAt": 79.02666666666352,
+            "defeatedAt": 114.98866666666152
+          },
+          "book": {
+            "unlockedChapter": 3,
+            "lightningUnlocked": true,
+            "equipmentUnlocked": true,
+            "staffTip": "plain",
+            "frostBookmark": null,
+            "frostRecords": {
+              "bestShellHits": 8,
+              "bestBlocked": 0
+            },
+            "mirrorUnlocked": true,
+            "comboAwakened": true,
+            "spellSlots": 3,
+            "towerSealUnlocked": true,
+            "completedChapters": [
+              1,
+              2,
+              3
+            ],
+            "completedExperiments": [
+              "triple-arc",
+              "echo-strike"
+            ],
+            "persistent": true
+          },
+          "chain": [
+            "ice",
+            "mirror",
+            "lightning"
+          ],
+          "idx": 5,
+          "study": {
+            "schools": 3,
+            "limit": 4,
+            "openingLimit": 3,
+            "maxSchools": 4,
+            "maxRank": 3,
+            "champion": "双面司钟",
+            "advanced": true
+          },
+          "relic": {
+            "id": "escape-bell",
+            "title": "逃生铃",
+            "cofferName": "星轮遗物匣",
+            "charged": true,
+            "chargeDistance": 16,
+            "chargeGoal": 16,
+            "blocks": 2,
+            "trailHits": 0,
+            "trailDamage": 0,
+            "segments": []
+          }
+        },
+        "inputCount": 263,
+        "receipt": {
+          "unlockedChapter": 3,
+          "lightningUnlocked": true,
+          "equipmentUnlocked": true,
+          "staffTip": "plain",
+          "frostBookmark": null,
+          "frostRecords": {
+            "bestShellHits": 8,
+            "bestBlocked": 0
+          },
+          "mirrorUnlocked": true,
+          "comboAwakened": true,
+          "spellSlots": 3,
+          "towerSealUnlocked": true,
+          "completedChapters": [
+            1,
+            2,
+            3
+          ],
+          "completedExperiments": [
+            "triple-arc",
+            "echo-strike"
+          ],
+          "persistent": true
+        }
+      }
+    ],
+    "sources": {
+      "wizard-lab/chapter-trial.html": "903b92a1c8e9e2a168c28ff3fedb83629bc2cf24a64cc836f1cd6add6f453dfe",
+      "wizard-lab/atelier/trial-feedback.css": "7c8cfcd222dd5ca8fbf7cad8f78591319fa48d38f5d64b4eb0fd32473f160976",
+      "wizard-lab/atelier/equipment.css": "ed7a971f8b940a4bd8b948c620b04546cfaa37b4c0dfc80b593bfa03ad9bb6cc",
+      "wizard-lab/atelier/exploration.css": "351c30a83d4b7699aee53fb33b30083a3737b1bf89b399a2c8c5f63c2995534f",
+      "wizard-lab/atelier/style.css": "55c91beecff3394acf1336bbce7013ae59e50f96aff4f2eb0dd74182af7b5a07",
+      "wizard-lab/atelier/spell-page-stamp.js": "91300374fba3dd938c20f8ddd42f7b27e933fec03a8869ab9b3e69fbb5e28db0",
+      "wizard-lab/atelier/chapter.css": "72fc2b685ef3a5fd11c4da615c212781a7b3a37b8acd041bc2dba022382393ea",
+      "wizard-lab/atelier/trial.css": "45e49c78892f7291df2317f65d9c160617afcea00948d557c9a675b835c3a710",
+      "wizard-lab/atelier/trial-main.js": "3f9704385279946cdaa558b857dc65a581d496b2d81b3ea39e74632a96401221",
+      "wizard-lab/motion.js": "e96ded335d009e3aa5928703e6876ebe5ef81650ae071222245ef5f2c3dc4e3b",
+      "wizard-lab/joystick.js": "ad0e4fd8843c4f099f523cbf00dcfa51a9ce9a11bd94d4583b644deca6739ac4",
+      "fengming-v2-scene-a/vendor/three/addons/loaders/GLTFLoader.js": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+      "wizard-lab/atelier/rules.js": "f57319d265cd12ea71918ace0b94a7e72dd0cf8a6309b47ea8a9b0fcafdea6f0",
+      "wizard-lab/atelier/spells.js": "4bd5fe535447fef10f83678872050b86994b83be5eda239a60af5c0038976099",
+      "wizard-lab/atelier/trial-readout.js": "afaeef027d6e67518da0415cb11c8d64f3885618ced711b73404190a717b0b76",
+      "wizard-lab/atelier/trial-battle.js": "f9f569b388190e7e35375f115b9df943b8189f2d1f3d502a1fd021e3e9ff1f84",
+      "wizard-lab/atelier/trial-feedback.js": "8ed09e4e8847f906633a561576cf69c864a9d36563e9b7f27c16ba62ca5f41a9",
+      "wizard-lab/atelier/garden.js": "73131c84f2cf6ce836f83ce638cf003ceb5a31c978423da70d400a51b97f6b6b",
+      "wizard-lab/atelier/world.js": "6ecf1c9b47cd7ecd0777cf3c7d221826a8d8c0aac9d23bb5e5098c778bb81604",
+      "wizard-lab/atelier/trial-journal.js": "e1c3279552ec4820ccd0b7bba6d916ffcb58bace6da52f15a41ce0961d2c5bbd",
+      "wizard-lab/atelier/hero-book.js": "9a4e79b7e141e97e1f5189473abc0fda9f0e7808646edccaa2e02974d23040aa",
+      "wizard-lab/atelier/mirror-echoes.js": "4fc0670da5f0076d094619678dbcd603bd80b1cf4d83bd01b8b2a42b7d9bc283",
+      "wizard-lab/atelier/audio.js": "470905709015139b5fd65e95eb51bb7fec37d522651e0c05873933e78ed6292f",
+      "fengming-v2-scene-a/vendor/three/addons/utils/BufferGeometryUtils.js": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+      "wizard-lab/atelier/garden-layout.js": "bcbd8f0235c7f9af7b598c29123e13498c3fc67b3a3f37af5dc4900f807dc4ae",
+      "wizard-lab/atelier/simulation.js": "815cf02195c724960fe9b3491998e5052be42d2d112b5b4fc60635f69ead76fc",
+      "fengming-v2-scene-a/vendor/three/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+      "wizard-lab/atelier/equipment-runs.js": "55965d97c721e8946201299df00632f0c59f062802fa576312e43f1796d7e214",
+      "wizard-lab/atelier/chapter-journal.js": "4a97845eb67d54f1fd310b5fc14c3bee1aff870d084bea1375c9298433e39282",
+      "wizard-lab/atelier/wind-combat-renderer.js": "32516fb3671fe2397f5b35c5bbcb4956a14fdffe61d41d12185902add5707546",
+      "wizard-lab/atelier/equipment-ui.js": "4d95b1627b99bdc52b8898107e48fad4cc93d5d1522c6d3f8c2f698012801ded",
+      "wizard-lab/atelier/equipment-art.js": "13ac8f29b47e227b86c23278358194f243eb40739908d5286a7c9b19b2ac3a0e",
+      "wizard-lab/atelier/exploration-ui.js": "9dd9249141453080b722eb27787ef02f6bc38b880198b2f8fb0a7bdc1f822bb8",
+      "wizard-lab/atelier/field-relic-ui.js": "106f5b87d29f1274b9a9e6f7de15ce70fc9544f44b644d6bf75054a22bf1ee42",
+      "wizard-lab/atelier/wind-readout.js": "44694f8cbde74808c091d3c2684cc873cd71c33e31856176c88ae57db04be4eb",
+      "wizard-lab/atelier/tower-art.js": "616e5e5bcfcc456ec7255efa3089c0d8e78b6d8687b8a5f3f0263ef3e9222b19",
+      "wizard-lab/atelier/bridge-recipes.js": "1df87d6f5776a2aacc0961b05969970127fc728c339f71fa34281e3abc154d4e",
+      "wizard-lab/atelier/bridge-encounter.js": "e042ede8bbc6f5e2b2ea1831fa6cefb231237056c7cd8b8d63f51665f5812a83",
+      "wizard-lab/atelier/wind-battle.js": "00f344b79d33e7859ef7604c5ed0f1b19ca63a0b5b5ab146f292a415e1b1899e",
+      "wizard-lab/atelier/mirror-chapter.js": "7f5a0f18526aafa4018455d9ca0e1eea0230d731b6f15952ce8a9aafbb46742e",
+      "wizard-lab/atelier/equipment-battle.js": "419850e8ac5a864e46d526062e744e1137df3bf22b41f7502c94b65c6af7492c",
+      "wizard-lab/atelier/ward-hunt.js": "00c8b69b1e9c91dbce129fd54ee0094d729d5ea16cba55bc1dd3585a7a9de0b4",
+      "wizard-lab/atelier/combat-renderer.js": "170eb5b2466cb7aedebc85eaed5222b941c15db3f837bd776197e5cbb5438782",
+      "wizard-lab/atelier/clockwork-lure.js": "cd093436555168597d5ca80d7da0373620c287ce47d014b9b03c78b1dfdb48c6",
+      "wizard-lab/atelier/stormglass-art.js": "9bd234ccffaf1c6e9a6dfeee3a6e4846a3d1496c2aec52948d6dae5a2841660e",
+      "wizard-lab/atelier/corridor-creatures.js": "7187bcde1be31e69755d3eec76d1769b28da4c2fc389b11a20482c212d263e9e",
+      "wizard-lab/atelier/field-relic-art.js": "1422d3a11b4767ba6d015a94c44266c02ad814f37d17629acccd8dbbedb56609",
+      "wizard-lab/atelier/chapter-art.js": "562edbc60f79aafac993f90799f1c7ab506287495ded91413dc75002640986ff",
+      "wizard-lab/atelier/ice-lightning.js": "571c61b422b2752a473cbc77f194f0d99bd3ad6c36eb939511b9abcd48975723",
+      "wizard-lab/atelier/wind-forms.js": "3619e2a6d1f1ab597d7999dc974c5b9799e372e9229d62e33629af5a6f45eb62",
+      "wizard-lab/atelier/ward-court-art.js": "9dbb270c91edf3247657091dec3eed7998bf61534aa3c81ad8b1cb7a43617646",
+      "wizard-lab/atelier/corridor-bridges.js": "b093e8016addd90afb50eb405c43c3a7f2b605531a2cd13855cf56756d3563e9",
+      "wizard-lab/atelier/corridor-optics.js": "c56065b79438f9d13ae729880218c02c73097c4f71677f7e25f374aaae97e6f0",
+      "wizard-lab/atelier/chapter-battle.js": "e6a10de31599b6f2bbfe09f3b7e1e0e6118b2c49756b6c771f6caff3520ba154",
+      "wizard-lab/atelier/ward-relics.js": "fed672f404f8499b73422e874031f56be991e57b57173e6bb1ff1ca6d524d6a4",
+      "wizard-lab/atelier/ward-bestiary.js": "ae879fd5865fd443d795f0f48cfd7d11164dda6980fbdeb9faff6cb4aeb962f8",
+      "wizard-lab/atelier/tide-props.js": "c40120a91b7bca5fcd261dbd1e87739c57833dd5694b8f4039df9b8ccde514f4",
+      "wizard-lab/atelier/corridor-rays.js": "ad6f2a36a427ecba0b11ad9cc263c4c2c2a62516dfb49f573b9752ce1a6ae74f",
+      "wizard-lab/atelier/corridor-scenery.js": "de3fdd7488f7106a0f2e2445c256cffb43e025d1d2ead2dd53cb83ec2974ad59",
+      "wizard-lab/atelier/garden-bells-art.js": "a2db0a688d3a68b40a2a5a95c274551aea14f7a1fe022e8e46556abd2960558e",
+      "wizard-lab/atelier/tide-relic-art.js": "926160208dc520c79abf3f48270d19658faa5f0f6cdb3ec1470045fc14b3eeed",
+      "wizard-lab/atelier/chapter-packs.js": "2e33a35e9abdee188c6f889ffa9297053ae5134924c01d0383931bb5839f107c",
+      "wizard-lab/atelier/assets/ivory-wind-atlas.png": "07b9719721226421b7c787ab497fb3f1df20d80b71478af73543ef75e4393266",
+      "wizard-lab/atelier/assets/wind-forms.png": "dd637b8253d088e7c4a9369236414ee06f56c939b5120f7fa950ecbb4a638d75",
+      "wizard-lab/atelier/assets/ornate-fire-atlas.png": "7739ba155840144732fd22e29f0f097944921b8861fcebcaf12ac5b24771d82e",
+      "wizard-lab/battle/hero-lod/odd-wizard-lod.glb": "1b6db6657ddd56ce84ed80d32280080d99151b57c4722b009edeb89e2e63124d"
+    },
+    "storageFresh": true,
+    "protocol": "Manual summon only via accessible control after all distinct guard sets defeated; lookahead bot drives real joystick and normal upgrade/relic controls.",
+    "browser": "156.0.8078.79",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "refresh": {
+      "unlockedChapter": 3,
+      "lightningUnlocked": true,
+      "equipmentUnlocked": true,
+      "staffTip": "plain",
+      "frostBookmark": null,
+      "frostRecords": {
+        "bestShellHits": 8,
+        "bestBlocked": 0
+      },
+      "mirrorUnlocked": true,
+      "comboAwakened": true,
+      "spellSlots": 3,
+      "towerSealUnlocked": true,
+      "completedChapters": [
+        1,
+        2,
+        3
+      ],
+      "completedExperiments": [
+        "triple-arc",
+        "echo-strike"
+      ],
+      "persistent": true
+    },
+    "receipts": {
+      "wanxiang.wizard.chapters.v1.run.d4367e62-90d9-4d60-bcf5-57db513b00ea": {
+        "chapter": 2,
+        "outcome": "won",
+        "experiment": true
+      },
+      "wanxiang.wizard.chapters.v1.run.68b6d0f5-1f37-4867-9b56-1a33c9aaad01": {
+        "chapter": 1,
+        "outcome": "won",
+        "experiment": false
+      },
+      "wanxiang.wizard.chapters.v1.run.79e8b625-f73f-44e9-a0ca-a39717cd5cec": {
+        "chapter": 3,
+        "outcome": "won",
+        "experiment": true,
+        "frost": {
+          "bestShellHits": 8,
+          "bestBlocked": 0
+        }
+      }
+    },
+    "verified": true,
+    "errors": [],
+    "consoleErrors": [],
+    "requestsFailed": [],
+    "contextLoss": [],
+    "actions": 625,
+    "mismatches": []
+  },
+  "practiceMovies": [
+    {
+      "chapter": 1,
+      "source": "https://d7gkdrs4pk-gif.github.io/wanxiang-cloud-tour/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=1",
+      "reference": "57b1883",
+      "browser": "156.0.8078.79",
+      "environment": "Linux Chromium mobile emulation, WebGL, real clock and native CDP touches. An unmodified practice run.",
+      "physicalPhone": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "engine": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "originalSpeed": true,
+      "intervalContinuous": true,
+      "itsOwnGameAudio": true,
+      "seconds": 15,
+      "containerFPS": 25.0,
+      "measuredPlayFPS": 19.08,
+      "p95FrameMs": 116.7,
+      "gamePlaySecondsMeasured": 14.52,
+      "visibleGuardSamples": 30,
+      "frames": 279,
+      "eventsDuringClip": [
+        {
+          "id": 53,
+          "type": "wardWarn",
+          "time": 3.683333333333326,
+          "age": 0.3833666666666665,
+          "duration": 0.95,
+          "ttl": 0.95,
+          "enemyId": 4,
+          "wardId": "horn",
+          "move": "rush",
+          "x": 6.4381501422795475,
+          "y": 7.5388860596617775,
+          "observedNow": 7915.29999999702
+        },
+        {
+          "id": 68,
+          "type": "wardStrike",
+          "time": 4.633333333333324,
+          "age": 0.11656666666666814,
+          "duration": 0.7600000000000003,
+          "ttl": 0.7600000000000003,
+          "enemyId": 4,
+          "wardId": "horn",
+          "move": "rush",
+          "x": 6.4381501422795475,
+          "y": 7.5388860596617775,
+          "observedNow": 8624.79999999702
+        },
+        {
+          "id": 132,
+          "type": "wardBroken",
+          "time": 9.533166666666725,
+          "age": 0.016633333333332608,
+          "duration": 1.5,
+          "ttl": 1.5,
+          "wardId": "horn",
+          "name": "角冠结界",
+          "x": 6.4,
+          "y": 7.1,
+          "destroyed": 1,
+          "required": 4,
+          "observedNow": 13505.89999999851
+        },
+        {
+          "id": 168,
+          "type": "wardEngaged",
+          "time": 12.633000000000202,
+          "age": 0.13339999999999966,
+          "duration": 1.2,
+          "ttl": 1.2,
+          "wardId": "spore",
+          "name": "孢灯结界",
+          "x": -8.5,
+          "y": 8.2,
+          "observedNow": 16668.79999999702
+        },
+        {
+          "id": 183,
+          "type": "wardWarn",
+          "time": 13.782900000000256,
+          "age": 0.13340000000000146,
+          "duration": 1.05,
+          "ttl": 1.05,
+          "enemyId": 5,
+          "wardId": "spore",
+          "move": "pulse",
+          "x": -7.630168840725571,
+          "y": 8.821091209167784,
+          "observedNow": 17829.10000000149
+        },
+        {
+          "id": 203,
+          "type": "wardStrike",
+          "time": 14.832966666666975,
+          "age": 0.13323333333333115,
+          "duration": 0.32,
+          "ttl": 0.32,
+          "enemyId": 5,
+          "wardId": "spore",
+          "move": "pulse",
+          "x": -7.630168840725571,
+          "y": 8.821091209167784,
+          "observedNow": 18879.10000000149
+        },
+        {
+          "id": 240,
+          "type": "wardBroken",
+          "time": 18.266133333333595,
+          "age": 0,
+          "duration": 1.5,
+          "ttl": 1.5,
+          "wardId": "spore",
+          "name": "孢灯结界",
+          "x": -8.5,
+          "y": 8.2,
+          "destroyed": 2,
+          "required": 4,
+          "observedNow": 22202.69999999553
+        }
+      ],
+      "startingWards": [
+        {
+          "name": "角冠结界",
+          "guardNames": [
+            "角冠菇卫"
+          ],
+          "guardTotal": 1
+        },
+        {
+          "name": "孢灯结界",
+          "guardNames": [
+            "晶冠菇卫"
+          ],
+          "guardTotal": 1
+        },
+        {
+          "name": "绯棘结界",
+          "guardNames": [
+            "绯棘卫"
+          ],
+          "guardTotal": 1
+        },
+        {
+          "name": "花粉结界",
+          "guardNames": [
+            "金伞卫"
+          ],
+          "guardTotal": 1
+        }
+      ],
+      "selectedCandidateSeconds": [
+        0.5173999999970201,
+        1.56929999999553,
+        10.43120000000149,
+        11.48120000000149,
+        2.4904999999985105,
+        4.01220000000149
+      ],
+      "sourceGameTimeRange": [
+        3.62,
+        18.27
+      ],
+      "endingWardsBroken": 2,
+      "nativeTouches": 46,
+      "sourcesMatch": true,
+      "resourcesChecked": 66,
+      "saveUnchanged": true,
+      "errors": [],
+      "sha256": "5402c0005841275e351f33241b9711b8fde0ff9a479593bf0267216f05e56c4b",
+      "posterSourceSeconds": 2.49,
+      "posterReviewed": "正常机位同时可见角冠菇卫、结界石、法师与多只普通怪。",
+      "posterSha256": "b25b632236948706de01e91b1bc952829246b928e5354f03f5b7e06b17d12338"
+    },
+    {
+      "chapter": 2,
+      "source": "https://d7gkdrs4pk-gif.github.io/wanxiang-cloud-tour/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=2",
+      "reference": "57b1883",
+      "browser": "156.0.8078.79",
+      "environment": "Linux Chromium mobile emulation, WebGL, real clock and native CDP touches. An unmodified practice run.",
+      "physicalPhone": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "engine": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "originalSpeed": true,
+      "intervalContinuous": true,
+      "itsOwnGameAudio": true,
+      "seconds": 15,
+      "containerFPS": 25.0,
+      "measuredPlayFPS": 17.41,
+      "p95FrameMs": 116.7,
+      "gamePlaySecondsMeasured": 13.78,
+      "visibleGuardSamples": 28,
+      "frames": 243,
+      "eventsDuringClip": [
+        {
+          "id": 42,
+          "type": "wardEngaged",
+          "time": 3.1832333333333276,
+          "age": 0.016666666666666666,
+          "duration": 1.2,
+          "ttl": 1.2,
+          "wardId": "sluice",
+          "name": "东闸结界",
+          "x": 7.1,
+          "y": 6.8,
+          "observedNow": 8878.10000000149
+        },
+        {
+          "id": 46,
+          "type": "wardWarn",
+          "time": 3.749833333333326,
+          "age": 0.36666666666666675,
+          "duration": 1.15,
+          "ttl": 1.15,
+          "enemyId": 7,
+          "wardId": "sluice",
+          "move": "summon",
+          "x": 7.183649695803025,
+          "y": 7.296960273658097,
+          "observedNow": 9774.19999999553
+        },
+        {
+          "id": 59,
+          "type": "wardStrike",
+          "time": 4.89989999999999,
+          "age": 0.0833000000000011,
+          "duration": 0.32,
+          "ttl": 0.32,
+          "enemyId": 7,
+          "wardId": "sluice",
+          "move": "summon",
+          "x": 7.183649695803025,
+          "y": 7.296960273658097,
+          "observedNow": 10634.39999999851
+        },
+        {
+          "id": 157,
+          "type": "wardWarn",
+          "time": 13.166200000000234,
+          "age": 0,
+          "duration": 1.15,
+          "ttl": 1.15,
+          "enemyId": 7,
+          "wardId": "sluice",
+          "move": "summon",
+          "x": 6.849020754887835,
+          "y": 9.712432844289044,
+          "observedNow": 18834
+        },
+        {
+          "id": 165,
+          "type": "wardBroken",
+          "time": 13.56616666666692,
+          "age": 0,
+          "duration": 1.5,
+          "ttl": 1.5,
+          "wardId": "sluice",
+          "name": "东闸结界",
+          "x": 7.1,
+          "y": 6.8,
+          "destroyed": 1,
+          "required": 4,
+          "observedNow": 19702.10000000149
+        }
+      ],
+      "startingWards": [
+        {
+          "name": "东闸结界",
+          "guardNames": [
+            "唤潮铜铃"
+          ],
+          "guardTotal": 1
+        },
+        {
+          "name": "西炉结界",
+          "guardNames": [
+            "棱角晶羊"
+          ],
+          "guardTotal": 1
+        },
+        {
+          "name": "北钟结界",
+          "guardNames": [
+            "巡桥槌卫",
+            "铜铃侍"
+          ],
+          "guardTotal": 2
+        },
+        {
+          "name": "碎镜结界",
+          "guardNames": [
+            "棱镜角卫"
+          ],
+          "guardTotal": 1
+        }
+      ],
+      "selectedCandidateSeconds": [
+        2.3216999999955297,
+        3.18189999999851,
+        11.3815,
+        4.28710000000149,
+        5.54310000000149,
+        6.42929999999702
+      ],
+      "sourceGameTimeRange": [
+        2.25,
+        15.36
+      ],
+      "endingWardsBroken": 1,
+      "nativeTouches": 45,
+      "sourcesMatch": true,
+      "resourcesChecked": 66,
+      "saveUnchanged": true,
+      "errors": [],
+      "sha256": "6da9eba677e222d1c88b76f3467630db5d8df4e09aefdf1f5ee655a0acb4748a",
+      "posterSourceSeconds": 9.9,
+      "posterReviewed": "普通飞蛾与铜螯围向玩家，唤潮铜铃现身东闸结界前，紫袍法师从侧面以雷电反击。",
+      "posterSha256": "64db60c44b3599f0b7210fd5ca74749818577e09821ce7eb806843aabafcffd0"
+    },
+    {
+      "chapter": 3,
+      "source": "https://d7gkdrs4pk-gif.github.io/wanxiang-cloud-tour/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=3",
+      "reference": "57b1883",
+      "browser": "156.0.8078.79",
+      "environment": "Linux Chromium mobile emulation, WebGL, real clock and native CDP touches. An unmodified practice run.",
+      "physicalPhone": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "engine": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "originalSpeed": true,
+      "intervalContinuous": true,
+      "itsOwnGameAudio": true,
+      "seconds": 15,
+      "containerFPS": 25.0,
+      "measuredPlayFPS": 20.17,
+      "p95FrameMs": 83.4,
+      "gamePlaySecondsMeasured": 13.78,
+      "visibleGuardSamples": 35,
+      "frames": 281,
+      "eventsDuringClip": [
+        {
+          "id": 58,
+          "type": "wardEngaged",
+          "time": 3.1165999999999943,
+          "age": 0.01659999999999946,
+          "duration": 1.2,
+          "ttl": 1.2,
+          "wardId": "clapper",
+          "name": "钟舌结界",
+          "x": 6.8,
+          "y": 6.7,
+          "observedNow": 7175.70000000298
+        },
+        {
+          "id": 294,
+          "type": "wardBroken",
+          "time": 15.582766666667,
+          "age": 0,
+          "duration": 1.5,
+          "ttl": 1.5,
+          "wardId": "clapper",
+          "name": "钟舌结界",
+          "x": 6.8,
+          "y": 6.7,
+          "destroyed": 1,
+          "required": 4,
+          "observedNow": 19652.39999999851
+        }
+      ],
+      "startingWards": [
+        {
+          "name": "钟舌结界",
+          "guardNames": [
+            "晨钟守卫"
+          ],
+          "guardTotal": 1
+        },
+        {
+          "name": "天平结界",
+          "guardNames": [
+            "双面司钟",
+            "报时矛卫"
+          ],
+          "guardTotal": 2
+        },
+        {
+          "name": "时盘结界",
+          "guardNames": [
+            "铜槌重卫"
+          ],
+          "guardTotal": 1
+        },
+        {
+          "name": "分针结界",
+          "guardNames": [
+            "逆拍钟侍",
+            "长针角卫"
+          ],
+          "guardTotal": 2
+        }
+      ],
+      "selectedCandidateSeconds": [
+        1.6602999999985095,
+        2.76170000000447,
+        3.82620000000447,
+        4.8024,
+        5.9098999999999995,
+        6.97520000000447
+      ],
+      "sourceGameTimeRange": [
+        1.87,
+        15.58
+      ],
+      "endingWardsBroken": 1,
+      "nativeTouches": 49,
+      "sourcesMatch": true,
+      "resourcesChecked": 66,
+      "saveUnchanged": true,
+      "errors": [],
+      "sha256": "5132c2a324792040248f0f5f39f6c864a07aa7837dfc1b44693bfd28f92ea49f",
+      "posterSourceSeconds": 10.4,
+      "posterReviewed": "晨钟守卫和法师分别站在钟舌结界前，金色钟波扩开，数只走针甲虫在环外。",
+      "posterSha256": "48d9b73dd03a560ade383cfe3ade0c793678c205b7dd1e7ee389c3f69b9abaa8"
+    }
+  ],
+  "webkit": {
+    "reference": "57b1883",
+    "origin": "https://d7gkdrs4pk-gif.github.io/wanxiang-cloud-tour",
+    "browser": "26.5",
+    "mobileWebKit": true,
+    "physicalIPhone": false,
+    "weChatPhone": false,
+    "flows": [
+      {
+        "url": "https://d7gkdrs4pk-gif.github.io/wanxiang-cloud-tour/wizard-lab/chapter-trial.html?v=w15",
+        "chapter": 1,
+        "size": [
+          390,
+          844
+        ],
+        "formal": true,
+        "altar": {
+          "id": "altar",
+          "name": "花冠祭台",
+          "x": 0,
+          "y": -0.4,
+          "r": 1.55
+        },
+        "shards": [
+          "萤藤遗物匣"
+        ],
+        "move": {
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.45088267216122957,
+            2.9273150221373667
+          ],
+          "distance": 0.7725408216103897,
+          "held": {
+            "x": 0.37573556013435816,
+            "y": 0.5227625184478026,
+            "active": true
+          }
+        },
+        "sites": [
+          "1角冠结界8米精英 1/1 · 角冠菇卫",
+          "2孢灯结界11米精英 1/1 · 晶冠菇卫",
+          "3绯棘结界14米精英 1/1 · 绯棘卫",
+          "4花粉结界13米精英 1/1 · 金伞卫"
+        ],
+        "map": {
+          "x": 41,
+          "y": 267.578125,
+          "width": 308,
+          "height": 282.328125
+        },
+        "tracker": "萤藤遗物匣",
+        "touch": {
+          "start": 7,
+          "move": 2,
+          "end": 7,
+          "untrusted": 0,
+          "contextLost": false
+        },
+        "assetCount": 66,
+        "assetMismatches": [],
+        "passed": true,
+        "errors": [],
+        "networkErrors": []
+      },
+      {
+        "url": "https://d7gkdrs4pk-gif.github.io/wanxiang-cloud-tour/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=1",
+        "chapter": 1,
+        "size": [
+          320,
+          640
+        ],
+        "formal": false,
+        "altar": {
+          "id": "altar",
+          "name": "花冠祭台",
+          "x": 0,
+          "y": -0.4,
+          "r": 1.55
+        },
+        "shards": [
+          "萤藤遗物匣"
+        ],
+        "move": {
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.6048426089967718,
+            3.141520151647681
+          ],
+          "distance": 1.0363352485017376,
+          "held": {
+            "x": 0.5040355074973099,
+            "y": 0.7012667930397353,
+            "active": true
+          }
+        },
+        "sites": [
+          "1角冠结界8米精英 1/1 · 角冠菇卫",
+          "2孢灯结界11米精英 1/1 · 晶冠菇卫",
+          "3绯棘结界14米精英 1/1 · 绯棘卫",
+          "4花粉结界13米精英 1/1 · 金伞卫"
+        ],
+        "map": {
+          "x": 30,
+          "y": 185.984375,
+          "width": 260,
+          "height": 275.328125
+        },
+        "tracker": "萤藤遗物匣",
+        "touch": {
+          "start": 7,
+          "move": 2,
+          "end": 7,
+          "untrusted": 0,
+          "contextLost": false
+        },
+        "assetCount": 66,
+        "assetMismatches": [],
+        "passed": true,
+        "errors": [],
+        "networkErrors": []
+      },
+      {
+        "url": "https://d7gkdrs4pk-gif.github.io/wanxiang-cloud-tour/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=2",
+        "chapter": 2,
+        "size": [
+          390,
+          844
+        ],
+        "formal": false,
+        "altar": {
+          "id": "altar",
+          "name": "潮镜祭台",
+          "x": 0,
+          "y": -0.4,
+          "r": 1.55
+        },
+        "shards": [
+          "沉晶池",
+          "旧水轮",
+          "潮钟遗物匣"
+        ],
+        "move": {
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.45088267216122957,
+            2.9273150221373667
+          ],
+          "distance": 0.7725408216103897,
+          "held": {
+            "x": 0.37573556013435816,
+            "y": 0.5227625184478026,
+            "active": true
+          }
+        },
+        "sites": [
+          "1东闸结界8米精英 1/1 · 唤潮铜铃",
+          "2西炉结界11米精英 1/1 · 棱角晶羊",
+          "3北钟结界16米精英 2/2 · 巡桥槌卫、铜铃侍",
+          "4碎镜结界15米精英 1/1 · 棱镜角卫"
+        ],
+        "map": {
+          "x": 41,
+          "y": 267.578125,
+          "width": 308,
+          "height": 282.328125
+        },
+        "tracker": "沉晶池",
+        "touch": {
+          "start": 7,
+          "move": 2,
+          "end": 7,
+          "untrusted": 0,
+          "contextLost": false
+        },
+        "assetCount": 66,
+        "assetMismatches": [],
+        "passed": true,
+        "errors": [],
+        "networkErrors": []
+      },
+      {
+        "url": "https://d7gkdrs4pk-gif.github.io/wanxiang-cloud-tour/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=3",
+        "chapter": 3,
+        "size": [
+          320,
+          640
+        ],
+        "formal": false,
+        "altar": {
+          "id": "altar",
+          "name": "定音钟座",
+          "x": 0,
+          "y": -0.4,
+          "r": 1.55
+        },
+        "shards": [
+          "星轮遗物匣"
+        ],
+        "move": {
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.7064561673082297,
+            3.2828955371244914
+          ],
+          "distance": 1.2104395702500295,
+          "held": {
+            "x": 0.5040355074973099,
+            "y": 0.7012667930397353,
+            "active": true
+          }
+        },
+        "sites": [
+          "1钟舌结界7米精英 1/1 · 晨钟守卫",
+          "2天平结界11米精英 2/2 · 双面司钟、报时矛卫",
+          "3时盘结界15米精英 1/1 · 铜槌重卫",
+          "4分针结界15米精英 2/2 · 逆拍钟侍、长针角卫"
+        ],
+        "map": {
+          "x": 30,
+          "y": 185.984375,
+          "width": 260,
+          "height": 275.328125
+        },
+        "tracker": "星轮遗物匣",
+        "touch": {
+          "start": 7,
+          "move": 2,
+          "end": 7,
+          "untrusted": 0,
+          "contextLost": false
+        },
+        "assetCount": 66,
+        "assetMismatches": [],
+        "passed": true,
+        "errors": [],
+        "networkErrors": []
+      }
+    ],
+    "perResourceErrors": [],
+    "failed": false,
+    "startUTC": "2026-12-03T10:22:37.447Z",
+    "pass": true
+  }
+}

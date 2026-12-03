@@ -1,3 +1,11 @@
+# 凤鸣山门｜项目状态 V1.84
+
+**怪诞小法师 W.15 · 四方破界**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15) · [单独试玩温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=1) · [单独试玩回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=2) · [单独试玩钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=3) · [三关原速录像与实测](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w15/)
+
+运行源 `57b1883`。正式三章都要击败四座结界的守卫才能手动召唤首领。温室共 4 名守卫，回廊 5 名，钟楼 6 名。各关的野外遗物匣均可选逃生铃或引线鞋。首胜依次记录雷电书页、镜像与第三个连接位、钟楼印记。三关独立试玩使用临时存档。
+
+使用手机画幅的公网 Chromium 从空存档连续通过三关，刷新后再次读取章节进度。三段 390×844 原速录像使用软件渲染，分关帧率为 19.08、17.41、20.17。移动 WebKit 通过。实体 iPhone 与微信真机尚未测试。92 项自动测试通过。
+
 # 凤鸣山门｜项目状态 V1.83
 
 **怪诞小法师 W.14 · 温室唤花**（2026-12-03）。[从第一关试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w14&practice=garden) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w14) · [原速实录、法术换序与满级拾取数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w14/)
