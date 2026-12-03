@@ -1,0 +1,545 @@
+{
+  "baseline": "c2a00d8",
+  "method": "正式冒险工厂。相同种子、正常出生点、八字路线，以 60 Hz 输入移动；正常生命、碰撞、自动攻击、升级。统计普通怪出生事件（含射手），排除守界精英与首领。每秒记录在场与玩家五米内的存活普通怪。",
+  "fiveSeeds25Seconds": [
+    {
+      "chapter": 1,
+      "seeds": [
+        16042,
+        16063,
+        17043,
+        18420,
+        18008
+      ],
+      "bothCompleted25Seconds": true,
+      "averagePathMeters": {
+        "w19": 40.54,
+        "w19_1": 40.54,
+        "changePct": 0.0
+      },
+      "meanOrdinaryBirths": {
+        "w19": 45,
+        "w19_1": 45,
+        "changePct": 0.0
+      },
+      "birthsBySeed": [
+        [
+          47,
+          47,
+          42,
+          44,
+          45
+        ],
+        [
+          47,
+          47,
+          42,
+          44,
+          45
+        ]
+      ],
+      "meanLiveOnMap": {
+        "w19": 19.74,
+        "w19_1": 19.74,
+        "changePct": 0.0
+      },
+      "meanLiveWithin5m": {
+        "w19": 17.94,
+        "w19_1": 17.94,
+        "changePct": 0.0
+      },
+      "identicalAllSampledSeconds": true
+    },
+    {
+      "chapter": 2,
+      "seeds": [
+        16043,
+        16064,
+        17044,
+        18421,
+        18009
+      ],
+      "bothCompleted25Seconds": true,
+      "averagePathMeters": {
+        "w19": 40.41,
+        "w19_1": 40.41,
+        "changePct": 0.0
+      },
+      "meanOrdinaryBirths": {
+        "w19": 62.6,
+        "w19_1": 62.6,
+        "changePct": 0.0
+      },
+      "birthsBySeed": [
+        [
+          59,
+          59,
+          62,
+          68,
+          65
+        ],
+        [
+          59,
+          59,
+          62,
+          68,
+          65
+        ]
+      ],
+      "meanLiveOnMap": {
+        "w19": 16.85,
+        "w19_1": 16.85,
+        "changePct": 0.0
+      },
+      "meanLiveWithin5m": {
+        "w19": 12.8,
+        "w19_1": 12.8,
+        "changePct": 0.0
+      },
+      "identicalAllSampledSeconds": true
+    },
+    {
+      "chapter": 3,
+      "seeds": [
+        16044,
+        16065,
+        17045,
+        18422,
+        18010
+      ],
+      "bothCompleted25Seconds": true,
+      "averagePathMeters": {
+        "w19": 40.54,
+        "w19_1": 40.54,
+        "changePct": 0.0
+      },
+      "meanOrdinaryBirths": {
+        "w19": 81,
+        "w19_1": 72.8,
+        "changePct": -10.12
+      },
+      "birthsBySeed": [
+        [
+          86,
+          86,
+          75,
+          80,
+          78
+        ],
+        [
+          70,
+          74,
+          72,
+          77,
+          71
+        ]
+      ],
+      "meanLiveOnMap": {
+        "w19": 17.43,
+        "w19_1": 15.32,
+        "changePct": -12.12
+      },
+      "meanLiveWithin5m": {
+        "w19": 15.02,
+        "w19_1": 12.9,
+        "changePct": -14.12
+      },
+      "identicalAllSampledSeconds": false
+    }
+  ],
+  "independent25Seeds20Seconds": {
+    "chapter": 3,
+    "seeds": [
+      19204,
+      19217,
+      19230,
+      19243,
+      19256,
+      19269,
+      19282,
+      19295,
+      19308,
+      19321,
+      19334,
+      19347,
+      19360,
+      19373,
+      19386,
+      19399,
+      19412,
+      19425,
+      19438,
+      19451,
+      19464,
+      19477,
+      19490,
+      19503,
+      19516
+    ],
+    "meanOrdinaryBirths": {
+      "w19": 68.96,
+      "w19_1": 64.24,
+      "changePct": -6.84
+    },
+    "note": "两个版本中，另取的 25 个种子均走完前 20 秒。"
+  },
+  "controlledBossEscorts": {
+    "method": "破坏四座结界，使用正式召唤入口。首领保持满血，清空护卫场地后调用十次到点的编队逻辑，独立统计实际出现的普通援兵。",
+    "before": [
+      {
+        "chapter": 1,
+        "boss": "花园守卫",
+        "maxHP": 154,
+        "guardianCount": 4,
+        "escorts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "chapter": 2,
+        "boss": "镜翅蛾后",
+        "maxHP": 172,
+        "guardianCount": 5,
+        "escorts": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "chapter": 3,
+        "boss": "失拍钟王",
+        "maxHP": 226,
+        "guardianCount": 6,
+        "escorts": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    ],
+    "after": [
+      {
+        "chapter": 1,
+        "boss": "花园守卫",
+        "maxHP": 154,
+        "guardianCount": 4,
+        "escorts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "chapter": 2,
+        "boss": "镜翅蛾后",
+        "maxHP": 172,
+        "guardianCount": 5,
+        "escorts": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "chapter": 3,
+        "boss": "失拍钟王",
+        "maxHP": 226,
+        "guardianCount": 6,
+        "escorts": [
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4,
+          5,
+          4
+        ]
+      }
+    ]
+  },
+  "normalCampaignCompletion": [
+    {
+      "chapter": 3,
+      "seed": 16065,
+      "seconds": 204.95,
+      "phase": "won",
+      "wards": 4,
+      "bossCombat": 53.05,
+      "hp": 19,
+      "countMobs": 556,
+      "mobsByPhase": {
+        "wards0": 165,
+        "wards1": 88,
+        "wards2": 134,
+        "wards3": 91,
+        "wards4": 38,
+        "boss": 40
+      },
+      "shots": 33
+    },
+    {
+      "chapter": 3,
+      "seed": 16065,
+      "seconds": 164.22,
+      "phase": "won",
+      "wards": 4,
+      "bossCombat": 45.69,
+      "hp": 37,
+      "countMobs": 391,
+      "mobsByPhase": {
+        "wards0": 104,
+        "wards1": 61,
+        "wards2": 81,
+        "wards3": 91,
+        "wards4": 22,
+        "boss": 32
+      },
+      "shots": 13
+    }
+  ],
+  "matchedPlayThrough75Seconds": {
+    "method": "另外以 12 个种子分别进入正式第三关，依同一走位、升级、破界和闪避策略运行；从出生统计到两版共同完成采样的第 74 秒。战场变化可能令实际走位不同。",
+    "seeds": 12,
+    "pairsWithCommonSeconds": [
+      {
+        "seed": 16044,
+        "seconds": 74,
+        "w19": 224,
+        "w19_1": 209
+      },
+      {
+        "seed": 16065,
+        "seconds": 74,
+        "w19": 224,
+        "w19_1": 197
+      },
+      {
+        "seed": 17045,
+        "seconds": 74,
+        "w19": 247,
+        "w19_1": 204
+      },
+      {
+        "seed": 18010,
+        "seconds": 74,
+        "w19": 237,
+        "w19_1": 210
+      },
+      {
+        "seed": 18136,
+        "seconds": 74,
+        "w19": 230,
+        "w19_1": 216
+      },
+      {
+        "seed": 18336,
+        "seconds": 74,
+        "w19": 231,
+        "w19_1": 235
+      },
+      {
+        "seed": 18422,
+        "seconds": 74,
+        "w19": 244,
+        "w19_1": 212
+      },
+      {
+        "seed": 18646,
+        "seconds": 74,
+        "w19": 258,
+        "w19_1": 204
+      },
+      {
+        "seed": 19004,
+        "seconds": 74,
+        "w19": 244,
+        "w19_1": 201
+      },
+      {
+        "seed": 19222,
+        "seconds": 74,
+        "w19": 243,
+        "w19_1": 217
+      },
+      {
+        "seed": 19366,
+        "seconds": 74,
+        "w19": 194,
+        "w19_1": 218
+      },
+      {
+        "seed": 19864,
+        "seconds": 74,
+        "w19": 261,
+        "w19_1": 211
+      }
+    ],
+    "totalCommonSeconds": 888,
+    "summedOrdinaryBirths": {
+      "w19": 2837,
+      "w19_1": 2534,
+      "changePct": -10.68
+    }
+  },
+  "release": "W.19.1",
+  "controlledRegularPulses": {
+    "chapter": 3,
+    "method": "分别在清掉 0 至 4 座结界时调用正式普通怪编队逻辑。每批前腾空场地避免地图容量掩盖编队预算，各测 40 拍（10 轮）。数量取实际创建的敌人。",
+    "w19": [
+      {
+        "destroyedWards": 0,
+        "populationLimitBeforeBossReserves": 31,
+        "firstFourBeats": [
+          7,
+          8,
+          8,
+          8
+        ],
+        "arrivalsOver40ClearBeats": 310
+      },
+      {
+        "destroyedWards": 1,
+        "populationLimitBeforeBossReserves": 33,
+        "firstFourBeats": [
+          8,
+          9,
+          9,
+          9
+        ],
+        "arrivalsOver40ClearBeats": 350
+      },
+      {
+        "destroyedWards": 2,
+        "populationLimitBeforeBossReserves": 34,
+        "firstFourBeats": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "arrivalsOver40ClearBeats": 360
+      },
+      {
+        "destroyedWards": 3,
+        "populationLimitBeforeBossReserves": 36,
+        "firstFourBeats": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "arrivalsOver40ClearBeats": 360
+      },
+      {
+        "destroyedWards": 4,
+        "populationLimitBeforeBossReserves": 37,
+        "firstFourBeats": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "arrivalsOver40ClearBeats": 360
+      }
+    ],
+    "w19_1": [
+      {
+        "destroyedWards": 0,
+        "populationLimitBeforeBossReserves": 28,
+        "firstFourBeats": [
+          6,
+          8,
+          7,
+          7
+        ],
+        "arrivalsOver40ClearBeats": 279
+      },
+      {
+        "destroyedWards": 1,
+        "populationLimitBeforeBossReserves": 30,
+        "firstFourBeats": [
+          7,
+          8,
+          8,
+          9
+        ],
+        "arrivalsOver40ClearBeats": 315
+      },
+      {
+        "destroyedWards": 2,
+        "populationLimitBeforeBossReserves": 31,
+        "firstFourBeats": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "arrivalsOver40ClearBeats": 324
+      },
+      {
+        "destroyedWards": 3,
+        "populationLimitBeforeBossReserves": 32,
+        "firstFourBeats": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "arrivalsOver40ClearBeats": 324
+      },
+      {
+        "destroyedWards": 4,
+        "populationLimitBeforeBossReserves": 33,
+        "firstFourBeats": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "arrivalsOver40ClearBeats": 324
+      }
+    ]
+  },
+  "normalCampaignCompletionNote": "包含一对从出生、破坏四结界到击败钟王的完整运行。因通关时长不同，全局总数不作为等时下降百分比。"
+}

@@ -1,3 +1,9 @@
+# 凤鸣山门｜项目状态 V1.89
+
+**怪诞小法师 W.19.1 · 倒影钟楼怪量微调**（2026-12-03）。[直接试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w191&practice=wards&chapter=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w191) · [怪量对照数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w191/tower-density.json)
+
+运行源 `fe363af`。第三关减少普通怪与钟王援兵。五组种子走同一条 25 秒路线，平均普通怪出生数从 81.0 降至 72.8（−10.1%）。另用十二组种子实跑相同的 74 秒，合计从 2837 降到 2534（−10.7%）。钟王的十批普通援兵由 50 只降至 45 只。前两关五组种子的逐秒统计一致。127 项自动测试通过。
+
 # 凤鸣山门｜项目状态 V1.88
 
 **怪诞小法师 W.19 · 三关首领魔法**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19) · [练习花园守卫](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=1) · [练习镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=2) · [练习失拍钟王](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=3) · [手机画幅实录与对照](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w19/)

@@ -1,3 +1,9 @@
+# W.19.1 · 倒影钟楼怪量微调
+
+[直接试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w191&practice=wards&chapter=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w191) · [怪量对照数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w191/tower-density.json)
+
+第三关普通怪减少约 10%。四个结界仍有六名精英镇守，破界后可以召唤失拍钟王。
+
 # W.19 · 三关首领魔法
 
 [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19) · [花园守卫](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=1) · [镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=2) · [失拍钟王](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=3) · [手机画幅实录与对照](evidence/w19/)
