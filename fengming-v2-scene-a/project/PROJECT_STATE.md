@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.81
+
+**怪诞小法师 W.12 · 回廊寻宝**（2026-12-03）。[直接进入第二关寻宝](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w12&practice=explore) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w12) · [两段原速录像与验证数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w12/)
+
+运行源 `78e1633`。第二关有三处可自由决定顺序的实物地标。沉晶池增加 4 点生命上限并回复至多 8 点生命。旧水轮多给一只可实际投放的发条蛙。潮钟台使本局节奏齿轮提高一级，缩短施法间隔。碎片集齐后，走回中央祭台可以主动召唤满血镜翅蛾后。玩家可以在暂停地图查看收益并改选罗盘指向的地点。正式胜利取得镜像书页，并继续进入倒影钟楼。
+
+在三组相同走位和起手下，召唤前逐秒统计的平均在场活怪由 17.3 只增至 31.6 只，三局峰值由 23 只增至 40 只。相同时段的水闸折光从每局 2 道升至 4–7 道。双轨锁定后相差 0.9 秒击发。独立交叉点测试里，原地会受到两次共 14 点伤害，横移一秒可全部避开。此对照使用确定性战斗模拟。
+
+公网原速触控完成三次拾取和祭台召唤，独立试玩没有写入正式存档。390×844 云端 Chromium 两段录像的战斗软件渲染实测分别为 18.33 与 17.61 帧/秒。公网正式首胜旧档另外用受控时钟走完第二关，在游戏时间 89.8 秒击败蛾后，带着冰剑和镜像进入第三关。移动 WebKit 另验了 320×640 的寻宝地图和 390×844 的首关、铜桥、钟楼及蛾后练习。79 项自动测试通过。实体 iPhone 与微信真机尚未测试。
+
 # 凤鸣山门｜项目状态 V1.80
 
 **怪诞小法师 W.11 · 冰雷桥头**（2026-12-03）。[两种咒序直接试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11&practice=bridge) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11) · [两段原速录像与实测记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w11/)

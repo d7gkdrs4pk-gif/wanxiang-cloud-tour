@@ -1,3 +1,9 @@
+# W.12 · 回廊寻宝
+
+[直接进入第二关寻宝](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w12&practice=explore) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w12) · [原速录像与实测记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w12/)
+
+沉晶池补生命，旧水轮给发条蛙，潮钟台让自动施法更快。罗盘显示距离，暂停可查看地图并改选目的地。三枚潮镜碎片集齐后，回到中央祭台，点「召唤蛾后」。水闸会随着寻宝进度加压，先锁定线路，再依次击发。正式首胜继续取得镜像书页和钟楼入口。
+
 # W.11 · 冰雷桥头
 
 [试玩铜桥两种咒序](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11&practice=bridge) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11) · [原速实玩与测试记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w11/)

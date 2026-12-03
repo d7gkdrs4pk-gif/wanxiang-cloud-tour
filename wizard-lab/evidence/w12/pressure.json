@@ -1,0 +1,162 @@
+{
+  "method": "Headless deterministic combat using normal inputs, no player or combat state writes. Three second-chapter seeds. Fresh starter with equipment unlocked, same joystick stream replayed on 4b0292b/W.11, same earned card preference. One sample per simulated second, second-zero sample included. Visible counts use the 390×844 camera ground footprint centered on player, without HUD or art occlusion; excludes dead enemies. Pre-boss comparison stops at W.12 summon. Standing means no input, earned upgrades still chosen.",
+  "fromCommit": "4b0292b",
+  "results": [
+    {
+      "seed": 29911,
+      "untilSummon": 37.73,
+      "w11": {
+        "frames": 38,
+        "meanAlive": 17.68,
+        "meanVisible": 12.21,
+        "peakAlive": 23,
+        "peakVisible": 22,
+        "rayVolleys": 2,
+        "rayLines": 2,
+        "rayDamage": 0,
+        "totalDamage": 26
+      },
+      "w12": {
+        "frames": 38,
+        "meanAlive": 31.95,
+        "meanVisible": 22.42,
+        "peakAlive": 40,
+        "peakVisible": 39,
+        "rayVolleys": 4,
+        "rayLines": 7,
+        "rayDamage": 0,
+        "totalDamage": 0
+      },
+      "standingVsWalking": {
+        "through": 22.54,
+        "standing": 80,
+        "walking": 0
+      },
+      "w12Outcome": {
+        "phase": "won",
+        "time": 76.56,
+        "kills": 92,
+        "hp": 100,
+        "tideShardsAt": [
+          [
+            4.48,
+            1
+          ],
+          [
+            9.12,
+            2
+          ],
+          [
+            24.24,
+            3
+          ]
+        ],
+        "rayVolleys": 11
+      }
+    },
+    {
+      "seed": 37071,
+      "untilSummon": 36.82,
+      "w11": {
+        "frames": 37,
+        "meanAlive": 16.49,
+        "meanVisible": 12.14,
+        "peakAlive": 23,
+        "peakVisible": 23,
+        "rayVolleys": 2,
+        "rayLines": 2,
+        "rayDamage": 0,
+        "totalDamage": 16
+      },
+      "w12": {
+        "frames": 37,
+        "meanAlive": 31.05,
+        "meanVisible": 24.38,
+        "peakAlive": 40,
+        "peakVisible": 40,
+        "rayVolleys": 3,
+        "rayLines": 4,
+        "rayDamage": 0,
+        "totalDamage": 0
+      },
+      "standingVsWalking": {
+        "through": 23.38,
+        "standing": 80,
+        "walking": 0
+      },
+      "w12Outcome": {
+        "phase": "won",
+        "time": 76.11,
+        "kills": 77,
+        "hp": 92,
+        "tideShardsAt": [
+          [
+            4.48,
+            1
+          ],
+          [
+            8.96,
+            2
+          ],
+          [
+            29.78,
+            3
+          ]
+        ],
+        "rayVolleys": 11
+      }
+    },
+    {
+      "seed": 32017,
+      "untilSummon": 35.38,
+      "w11": {
+        "frames": 36,
+        "meanAlive": 17.86,
+        "meanVisible": 13.08,
+        "peakAlive": 23,
+        "peakVisible": 22,
+        "rayVolleys": 2,
+        "rayLines": 2,
+        "rayDamage": 0,
+        "totalDamage": 8
+      },
+      "w12": {
+        "frames": 36,
+        "meanAlive": 31.72,
+        "meanVisible": 24.78,
+        "peakAlive": 40,
+        "peakVisible": 40,
+        "rayVolleys": 3,
+        "rayLines": 5,
+        "rayDamage": 0,
+        "totalDamage": 0
+      },
+      "standingVsWalking": {
+        "through": 24.17,
+        "standing": 80,
+        "walking": 0
+      },
+      "w12Outcome": {
+        "phase": "won",
+        "time": 73.93,
+        "kills": 78,
+        "hp": 92,
+        "tideShardsAt": [
+          [
+            4.48,
+            1
+          ],
+          [
+            9.12,
+            2
+          ],
+          [
+            26.74,
+            3
+          ]
+        ],
+        "rayVolleys": 10
+      }
+    }
+  ]
+}
