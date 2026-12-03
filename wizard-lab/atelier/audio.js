@@ -293,6 +293,10 @@ export function createBattleAudio() {
       } else if (type === 'corridorRayFire') {
         tone(1568, 349, .51, .21);
         tone(1047, 262, .29, .17, .015, 'triangle');
+        if (event.ownerId != null) {
+          tone(1976, 1480, .23, .16, .06);
+          tone(2637, 2093, .13, .12, .10);
+        }
       } else if (type === 'bellWarning') {
         // A short escapement click precedes the sustained bronze strike.
         const pitch = event.beat === 3 ? 1245 : event.beat === 2 ? 988 : 740;
@@ -304,6 +308,7 @@ export function createBattleAudio() {
         tone(pitch * 2.39, pitch * 2.36, .42, .52);
         tone(pitch * 4.17, pitch * 4.11, .23, .31);
         hiss(2300, 640, .22, .05);
+        if (event.sovereign) tone(pitch * .5, pitch * .49, .44, .68, .012, 'triangle');
       } else if (type === 'bellGuard') {
         tone(784, 1046, .36, .18);
         tone(1568, 2093, .16, .15, .035);
@@ -316,8 +321,10 @@ export function createBattleAudio() {
         tone(1046, 1046, .45, .3, .14);
       } else if (type === 'eliteWindup') {
         tone(132, 206, .5, .25, 0, 'triangle'); tone(264, 310, .15, .15, .08);
+        if (event.move === 'sweep') hiss(410, 1800, .34, .23);
       } else if (type === 'eliteImpact') {
         tone(152, 48, .8, .25, 0, 'triangle'); hiss(950, 200, .55, .23, 0, 'lowpass');
+        if (event.move === 'sweep') tone(930, 466, .27, .17, .06);
       } else if (type === 'choice') {
         tone(880, 1046, .5, .17); tone(1320, 1568, .2, .14, .055);
       } else if (type === 'choiceMade') {

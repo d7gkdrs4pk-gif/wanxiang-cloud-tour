@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w18';
-import { createWardCourt } from './ward-court-art.js?v=w18';
+import { createClockSovereign } from './clock-sovereign-art.js?v=w19';
+import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w19';
+import { createWardCourt } from './ward-court-art.js?v=w19';
 import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w05';
 
 const TAU = Math.PI * 2;
@@ -338,7 +339,8 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
   root.position.copy(garden.position);root.quaternion.copy(garden.quaternion);
   root.visible=false;scene.add(root);
   let chapter=1,scenery,pendulum,hands,shield,king,keeper,originalBackground,originalGardenVisible;
-  let rings=[],visibleRoles=[],shieldVisible=false,visibleRings=0;
+  const clockMagic=createClockSovereign(root,geometryBatch);
+  let rings=[],visibleRoles=[],shieldVisible=false,visibleRings=0,kingRings=0;
   const courts=new Map(), wardParent=new THREE.Group();
   wardParent.position.copy(garden.position);wardParent.quaternion.copy(garden.quaternion);scene.add(wardParent);
   function build() {
@@ -357,6 +359,7 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
     if(chapter===3) {
       root.visible=false;garden.visible=originalGardenVisible;scene.background=originalBackground;
       for(const r of rings)r.group.visible=false;
+      kingRings=clockMagic.update([],null);
       keeper.visible=king.visible=shield.visible=false;shieldVisible=false;visibleRings=0;visibleRoles=[];
     }
     chapter=number;
@@ -377,10 +380,12 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
     hands.rotation.z=-time*.18;
     pendulum.rotation.z=Math.sin(time*2.7)*.295;
     visibleRoles=[];keeper.visible=king.visible=false;
+    let kingId=null;
     for(const e of s.enemies) {
       if(e.dead)continue;
       const costume=e.chapterRole==='bell-keeper'?keeper:e.chapterRole==='bell-king'?king:null;
       if(!costume)continue;
+      if(costume===king)kingId=e.id;
       if(wardRun){visibleRoles.push(e.chapterRole);continue;}
       costume.position.set(e.x,.025*Math.abs(Math.sin(time*5+e.id)),e.y);
       costume.scale.setScalar(Math.max(.12,1-(e.spawnT||0)/.35));
@@ -389,13 +394,16 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
     }
     const ended=['won','lost','retired'].includes(s.phase);
     const active=ended?[]:(tower?.rings||[]);
-    while(rings.length<active.length){
-      const ring=waveArt();rings.push(ring);root.add(ring.group);
+    kingRings=clockMagic.update(active,kingId);
+    let ordinary=0;
+    for(const r of active) {
+      if(r.ownerId===kingId)continue;
+      if(!rings[ordinary]){
+        const ring=waveArt();rings.push(ring);root.add(ring.group);
+      }
+      rings[ordinary].group.visible=true;rings[ordinary++].update(r);
     }
-    for(let i=0;i<rings.length;i++){
-      rings[i].group.visible=i<active.length;
-      if(i<active.length)rings[i].update(active[i]);
-    }
+    for(let i=ordinary;i<rings.length;i++)rings[i].group.visible=false;
     visibleRings=active.length;
     shield.visible=shieldVisible=Boolean(tower?.shield && !ended);
     if(shield.visible) {
@@ -414,7 +422,7 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
   }
   return {setChapter,update,dispose,snapshot:()=>chapter!==3?({...old.snapshot(),...(courts.get(chapter)?.snapshot()?{exploration:courts.get(chapter).snapshot()}:{})}):({
     exploration:courts.get(chapter)?.snapshot()||null,
-    chapter:3,visible:root.visible,eliteRoles:[...visibleRoles],ringCount:visibleRings,shieldVisible,
+    chapter:3,visible:root.visible,eliteRoles:[...visibleRoles],ringCount:visibleRings,kingClockDials:kingRings,shieldVisible,
     clockhouseTriangles:scenery.geometry.attributes.position.count/3
   })};
 }

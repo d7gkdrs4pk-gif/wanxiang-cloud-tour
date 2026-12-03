@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 import { createCorridorScenery } from './corridor-scenery.js?v=w17a';
-import { createCorridorRays } from './corridor-rays.js?v=w18';
+import { createCorridorRays } from './corridor-rays.js?v=w19';
 import { createGardenBellsArt } from './garden-bells-art.js?v=w14';
 import { createTideRelicArt } from './tide-relic-art.js?v=w13';
 
@@ -135,7 +135,8 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
     }
     if(!root.visible)return;
     corridor.update(time,s.player);
-    rays.update(s.chapterInfo?.rays||[]);
+    const queen=s.enemies.find(enemy=>!enemy.dead && enemy.chapterRole==='warden');
+    rays.update(s.chapterInfo?.rays||[],queen,s.time);
     const exploration=s.chapterInfo?.exploration;
     const legacySeals=exploration && !exploration.seals?.[0]?.guardTotal ? exploration : null;
     if(legacySeals && !relicArt)relicArt=createTideRelicArt(root,geometryBatch,legacySeals);

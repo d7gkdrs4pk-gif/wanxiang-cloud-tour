@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createGardenSovereignArt } from './garden-sovereign-art.js?v=w19';
 import { treasureChest, treasureIcon, sealBase, boundSeal, sealRubble } from './tide-props.js?v=w13';
 
 const TAU=Math.PI*2;
@@ -145,7 +146,7 @@ function newWarning(makeBatch) {
     }
     root.scale.set(t.radius,1,rush?Math.max(.01,Math.hypot(dx,dy)):t.radius);
     const fraction=1-Math.min(1,t.remaining/Math.max(.001,t.duration));
-    const bloom=t.pattern==='root-bloom'||t.pattern==='root-echo'||t.pattern==='seed-burst';
+    const bloom=t.pattern==='seed-burst';
     if(bloom && !thorns){thorns=flowerThorns(makeBatch);root.add(thorns);}
     if(thorns){
       thorns.visible=bloom;
@@ -203,6 +204,7 @@ export function createWardCourt(parent,batchFactory,data,chapter) {
     const item=part(g,'宝匣信物',b=>choice?chestIcon(b):treasureIcon(b,shard.id),enamel);
     return {shell,item,pulse:ripple(g)};
   });
+  let sovereignArt;
   const warnings=[];let filled=0,remaining=0,engaged=0,activeWarnings=0;
   function update(s) {
     const d=s.chapterInfo?.exploration;
@@ -230,19 +232,24 @@ export function createWardCourt(parent,batchFactory,data,chapter) {
     const sinceCall=d.summoned?Math.max(0,now-d.summonedAt):Infinity;
     call.visible=beacon.visible&&(!d.summoned||sinceCall<1);
     if(call.visible)call.scale.setScalar(d.summoned?1.1+sinceCall*1.9:1.2+.08*Math.sin(now*3.4));
+    let sovereign;
     if(!['won','lost','retired'].includes(s.phase)){
       for(const e of s.enemies){
+        if(!e.dead && chapter===1 && e.chapterRole==='garden-sovereign')sovereign=e;
         if(e.dead||!e.wardTell||e.wardMove==='chime')continue;
         if(activeWarnings===warnings.length){const w=newWarning(batchFactory);warnings.push(w);root.add(w.root);}
         warnings[activeWarnings++].update(e,now);
       }
     }
+    if(sovereign?.wardTell && !sovereignArt)sovereignArt=createGardenSovereignArt(root);
+    sovereignArt?.update(sovereign,now);
     for(let i=activeWarnings;i<warnings.length;i++)warnings[i].root.visible=false;
   }
   function dispose(){
+    sovereignArt?.dispose();
     const geos=new Set(),mats=new Set();
     root.traverse(o=>{if(o.isMesh){geos.add(o.geometry);mats.add(o.material);}});
     geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());root.removeFromParent();
   }
-  return {root,update,dispose,snapshot:()=>root.visible?{anchors:sites.length,sites:caches.length,remaining,filled,engaged,beacon:beacon.visible,wardWarnings:activeWarnings}:null};
+  return {root,update,dispose,snapshot:()=>root.visible?{anchors:sites.length,sites:caches.length,remaining,filled,engaged,beacon:beacon.visible,wardWarnings:activeWarnings,sovereignSpell:sovereignArt?.snapshot()??null}:null};
 }

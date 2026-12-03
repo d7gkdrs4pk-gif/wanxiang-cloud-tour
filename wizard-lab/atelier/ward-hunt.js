@@ -363,7 +363,11 @@ export function withWardHunt(Base) {
     }
 
     summonBoss() {
-      if(!this._canSummon() || !super._spawnElite())return false;
+      return this._canSummon() && this._beginWardBoss();
+    }
+
+    _beginWardBoss() {
+      if(!super._spawnElite())return false;
       const hunt=this.exploration;
       hunt.summoned=true;hunt.summonedAt=this.time;
       if(this.chapter===1) {

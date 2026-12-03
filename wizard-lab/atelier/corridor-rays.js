@@ -1,4 +1,9 @@
 import * as THREE from 'three';
+import { createQueenSpellArt } from './queen-spell-art.js?v=w19';
+
+const sluiceGlass = ['#702544','#ffbd56','#fa654c','#fff0bd'];
+const queenGlass = ['#4c215e','#ffc575','#9c4a9e','#fff2ce'];
+const echoGlass = ['#53284e','#f9a1c0','#b64076','#ffefd2'];
 
 // A strip follows exactly the clipped segment used by the simulation. Its
 // border and travelling notches remain readable on both water and ivory tile.
@@ -102,7 +107,10 @@ export function createCorridorRays(parent) {
     return mesh;
   });
 
-  function update(rays) {
+  let queenSpell;
+  function update(rays, queen, time=0) {
+    if (!queenSpell && queen && rays.some(ray => ray.ownerId === queen.id)) queenSpell=createQueenSpellArt(parent);
+    queenSpell?.update(rays,queen,time);
     let lit = 0;
     for (const ray of rays) {
       if (ray.ownerId != null || lit >= slots.length) continue;
@@ -125,6 +133,11 @@ export function createCorridorRays(parent) {
       mesh.rotation.y = Math.atan2(dx, dz);
       mesh.scale.set(ray.radius * 2, 1, length);
       const u = mesh.material.uniforms;
+      const palette=ray.ownerId == null ? sluiceGlass : ray.relocked ? echoGlass : queenGlass;
+      if (mesh.userData.palette !== palette) {
+        [u.darkInk,u.amber,u.coral,u.ivory].forEach((uniform,index) => uniform.value.set(palette[index]));
+        mesh.userData.palette=palette;
+      }
       u.span.value = length;
       u.progress.value = 1 - ray.remaining / ray.duration;
       u.flash.value = Number(ray.phase === 'flash');
@@ -132,6 +145,7 @@ export function createCorridorRays(parent) {
     });
   }
   function dispose() {
+    queenSpell?.dispose();
     lens.removeFromParent();
     lens.dispose();
     lens.geometry.dispose();
