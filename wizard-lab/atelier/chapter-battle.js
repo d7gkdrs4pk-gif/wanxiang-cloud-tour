@@ -1,6 +1,6 @@
 import { bridgePiers } from './corridor-bridges.js?v=w11';
 import { BATTLE_OBSTACLES } from './rules.js?v=w05';
-import { advanceChapterPacks } from './chapter-packs.js?v=w18';
+import { advanceChapterPacks } from './chapter-packs.js?v=w191';
 import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w18';
 import { WizardBattle } from './simulation.js?v=w13';
 import { TrialBattle } from './trial-battle.js?v=w17';

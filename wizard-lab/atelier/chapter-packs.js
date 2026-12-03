@@ -5,6 +5,7 @@ const formations = {
   2: [[-.28, 0], [.28, .12], [-.79, .4], [.83, .48], [-1.25, .77], [1.3, .83]],
   3: [[0, 0], [-.5, .37], [.5, .37], [-.94, .76], [.94, .76], [0, .92]],
 };
+const rankIntervals = {1: 1.24, 2: 1.12, 3: 1.16};
 const approachAngles = [-1.88, -1.26, 1.87, -1.53, 1.24];
 const fieldRanks = {
   1: [...formations[1], [-1.6, .75], [1.6, .75], [-.58, 1.03], [.58, 1.03]],
@@ -58,15 +59,15 @@ function advanceHuntPacks(battle, input) {
   // gap before the next group. Boss escorts come in a single, smaller pulse.
   const beats = boss ? 1 : chapter === 1 ? 3 : 4;
   const rest = boss ? 5.8 : Math.max(2.7, 4.8 - .3 * chapter - .29 * seals);
-  const repeat = chapter === 1 ? 1.24 : 1.12;
-  state.nextAt = battle.time + (beat + 1 >= beats ? rest : repeat);
+  state.nextAt = battle.time + (beat + 1 >= beats ? rest : rankIntervals[chapter]);
   state.beat = (beat + 1) % beats;
   if (state.beat === 0) state.cycle++;
 
   // Keep the four-beat tower march, but leave room between the wedges for
   // the king's rings and his wardens. Only ordinary arrivals use this scale.
   const crowd = chapter === 3 ? .86 : 1;
-  const closeLimit = Math.round((boss ? 9 : 10 + 2 * chapter + seals) * crowd);
+  const share = battle.rules.mobs.rankShare ?? 1;
+  const closeLimit = Math.round((boss ? 9 : 10 + 2 * chapter + seals) * crowd * share);
   if (countNearby(battle, 2.9) >= closeLimit) return;
   // Leave the final part of a floor telegraph clear for the dodge.
   if (battle.rays?.some(r => r.phase === 'flash' || r.remaining < .42) ||
@@ -84,7 +85,7 @@ function advanceHuntPacks(battle, input) {
     enemy.speed = enemy.marchSpeed + Math.max(0, Math.min(1.35, (distance-5.5)*.24));
   }
   const nearby = countNearby(battle, 6.8);
-  const wanted = Math.round((boss ? 8 + chapter * 2 : 22 + chapter * 3 + seals * 2) * crowd);
+  const wanted = Math.round((boss ? 8 + chapter * 2 : 22 + chapter * 3 + seals * 2) * crowd * share);
   const rankSize = boss ? 3 + chapter : 5 + chapter + Number(beat !== 0) + Math.min(2, seals);
   const count = Math.min(wanted - nearby, Math.round(rankSize * crowd));
   if (count <= 0) return;
@@ -93,6 +94,13 @@ function advanceHuntPacks(battle, input) {
   const flank = boss ? .84 : flankOffsets[beat % flankOffsets.length];
   const angle = bearing + (cycle % 2 ? -flank : flank);
   const sites = spawnSites(battle, count, angle, fieldRanks[chapter]);
+  if (share < 1 && sites.length) {
+    // Carry the fractional rank forward so even a five-mob boss escort
+    // alternates between five and four. Blocked beats do not spend a rank.
+    const quota = sites.length * share + (state.rankRemainder ?? .5);
+    sites.length = Math.floor(quota + 1e-8);
+    state.rankRemainder = quota - sites.length;
+  }
 
   for (let i = 0; i < sites.length; i++) {
     const rearGuard = !boss && beat > 0 && i === sites.length-1;

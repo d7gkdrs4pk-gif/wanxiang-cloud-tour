@@ -1,11 +1,13 @@
 import {forecastFoot} from './encounter-aim.js?v=w17';
-import { WindChapterBattle } from './wind-battle.js?v=w18';
+import { WindChapterBattle } from './wind-battle.js?v=w191';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const relics = [
   { id: 'prism', title: '回声棱镜', description: '本局分身的复放伤害提高 35%。每一位分身都会受益。' },
   { id: 'pendulum', title: '护心钟摆', description: '分身命中时为你套上一层护盾，抵挡一次伤害。破盾 10 秒后，分身再次命中可补盾。' },
 ];
+// The ward campaign admits nine of every ten ordinary arrivals.
+const towerMobShare = .9;
 const waves = [
   { at: 0, label: '初声试钟', cap: 24, interval: 1.33 },
   { at: 75, label: '铜面列阵', cap: 28, interval: 1.13 },
@@ -50,8 +52,11 @@ export class MirrorChapterBattle extends WindChapterBattle {
     if (this.chapter !== 3) return super._applyWaveRules();
     const wave = waves[this.wave];
     this.progress.waveLabel = wave.label;
-    this.rules.mobs = { ...this.rules.mobs, initialCap: (this.exploration ? 31 + Math.round(1.5 * this.exploration.destroyed) : wave.cap) + 2,
-      initialInterval: wave.interval, finalInterval: wave.interval };
+    const share = this.exploration ? towerMobShare : 1;
+    const cap = this.exploration ? 31 + Math.round(1.5 * this.exploration.destroyed) : wave.cap;
+    const interval = wave.interval / share;
+    this.rules.mobs = { ...this.rules.mobs, initialCap: Math.round(cap * share) + 2,
+      rankShare: share, initialInterval: interval, finalInterval: interval };
   }
 
   _spawnMob(position, type) {
