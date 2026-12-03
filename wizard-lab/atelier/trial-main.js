@@ -1001,7 +1001,7 @@ async function boot() {
       const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes,expedition,relicUI]=await Promise.all([
         import('./equipment-runs.js?v=w15'),import('./chapter-journal.js?v=w13'),import('./tower-art.js?v=w15'),
         import('./wind-combat-renderer.js?v=w15'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w15'):null,
-        queenPractice?import('./corridor-boss-practice.js?v=w15'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15')]);
+        queenPractice?import('./corridor-boss-practice.js?v=w15'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15')]);
       renderFieldRelicChoices=relicUI.renderFieldRelicChoices;
       createExplorationUI=expedition.createExplorationUI;
       recipeBook=recipes;

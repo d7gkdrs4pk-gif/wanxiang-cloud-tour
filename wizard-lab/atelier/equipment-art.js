@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFieldRelicArt } from './field-relic-art.js?v=w15';
+import { createFieldRelicArt } from './field-relic-art.js?v=w15a';
 import { geometryBatch } from './chapter-art.js?v=w15';
 
 const TAU = Math.PI * 2;

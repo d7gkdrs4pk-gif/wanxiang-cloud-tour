@@ -53,6 +53,21 @@ export function createFieldRelicArt(scene,toWorld) {
 
   function shield(p,now) {
     const bob = .035*Math.sin(4*now), phi = now*.95;
+    // The shield's glancing edge stays readable around both the brim and boots.
+    // Its plane follows the game's fixed camera, while the orbit curls around the body.
+    const point = (angle,r,color,a) => {
+      const vertical = Math.sin(angle)*r*1.04;
+      vertex(p.x+Math.cos(angle)*r*.89,1.03+bob+vertical*.78,p.y+.08-vertical*.625,color,a);
+    };
+    for (let i=0;i<36;i++) {
+      const a = i*TAU/36, b = (i+1)*TAU/36;
+      const light = Math.max(0,Math.cos(a-2.35)), accent = .60+.28*light;
+      point(a,.76,palette.turquoise,.028); point(a,1,palette.teal,.26); point(b,1,palette.teal,.26);
+      point(a,.76,palette.turquoise,.028); point(b,1,palette.teal,.26); point(b,.76,palette.turquoise,.028);
+      const stroke = i>8 && i<17 || i>21 && i<26 ? palette.butter : palette.turquoise;
+      point(a,.966,stroke,accent); point(a,1.014,stroke,accent); point(b,1.014,stroke,accent);
+      point(a,.966,stroke,accent); point(b,1.014,stroke,accent); point(b,.966,stroke,accent);
+    }
     for (let k=0;k<4;k++) {
       const a = phi+k*TAU/4, radius = .60;
       ring(p.x,p.y,radius,.69+bob,.66,a,1.13,.045,palette.teal,.92,7);
