@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { geometryBatch } from './chapter-art.js?v=w14';
+import { createFieldRelicArt } from './field-relic-art.js?v=w15';
+import { geometryBatch } from './chapter-art.js?v=w15';
 
 const TAU = Math.PI * 2;
 const enamel = {
@@ -178,6 +179,7 @@ function lureSignals() {
 }
 
 export function createEquipmentArt({scene,toWorld,staffTip}) {
+  const fieldRelic = createFieldRelicArt(scene,toWorld);
   const surface=new THREE.MeshPhongMaterial({vertexColors:true,shininess:44,specular:'#6a8a78'});
   const brass=new THREE.MeshPhongMaterial({vertexColors:true,shininess:54,specular:'#9f917a'});
   const root=new THREE.Group();
@@ -195,10 +197,12 @@ export function createEquipmentArt({scene,toWorld,staffTip}) {
     shadow=contactShadow();signals=lureSignals();root.add(shadow,signals.mesh);
   }
   function reset() {
+    fieldRelic.reset();
     if(head){head.visible=false;brass.emissive.setHex(0);head.scale.setScalar(1);}
     root.visible=false;lastLure=null;marked=0;lastPulse=-1;pulseCount=0;
   }
   function update(s,time,events=[]) {
+    fieldRelic.update(s,events);
     const fork=s.staffTip==='fork';
     if(fork && !head && staffTip) {head=forkedFerrule(brass);staffTip.add(head);}
     if(head) {
@@ -236,10 +240,11 @@ export function createEquipmentArt({scene,toWorld,staffTip}) {
     marked=signals.update(active,s.enemies);lastLure=active.id;
   }
   function dispose() {
+    fieldRelic.dispose();
     if(head){head.removeFromParent();head.geometry.dispose();}
     root.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material!==surface)o.material.dispose();}});
     root.removeFromParent();surface.dispose();brass.dispose();
   }
   return {update,reset,dispose,snapshot:()=>({forkVisible:!!head?.visible,forkPulses:pulseCount,lureVisible:root.visible,
-    lureId:lastLure,markedTargets:marked,drawCalls:Number(!!head?.visible)+(root.visible?6:0)})};
+    lureId:lastLure,markedTargets:marked,fieldRelicVisible:fieldRelic.visible(),drawCalls:Number(!!head?.visible)+(root.visible?6:0)+Number(fieldRelic.visible())})};
 }

@@ -32,7 +32,7 @@ export function advanceChapterPacks(battle) {
   const { beat, cycle } = state;
   const wave = battle.chapter === 3 ? battle.wave : battle.waveIndex;
   const seals = battle.exploration?.destroyed;
-  const pursuit = seals != null;
+  const pursuit = battle.chapter === 2 && seals != null;
   const beats = pursuit ? 4 : 3;
   const count = pursuit ? 7 + Number(seals >= 2) : Math.min(6, 4 + Number(battle.chapter > 1) + Number(wave > 0));
   const rest = pursuit ? 5.6 - seals * .35 : Math.max(5, 8.1 - wave * .65);

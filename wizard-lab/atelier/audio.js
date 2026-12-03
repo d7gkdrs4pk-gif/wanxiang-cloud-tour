@@ -2,7 +2,9 @@
 // constructed until unlock() is called from a real user gesture.
 const MAX_VOICES = 8, MAX_TRACE = 120, MAX_KEYS = 1024;
 const number = (x, fallback = null) => Number.isFinite(x) ? x : fallback;
-const aliases = { dead: 'enemyDead', winner: 'won', win: 'won', eliteImpact: 'eliteImpact' };
+const aliases = { dead: 'enemyDead', winner: 'won', win: 'won', wardBroken: 'tideSealBreak', wardSummoned: 'tideSummoned',
+  wardTreasure: 'gardenTreasure', fieldRelicChosen: 'relicChosen', fieldBellReady: 'bellGuard',
+  fieldBellBlock: 'bellBlock', wardWarn: 'eliteWindup', wardStrike: 'eliteImpact' };
 const notes = [523.25, 659.25, 783.99, 1046.5, 1174.66, 1318.51, 1567.98];
 const elements = ['ice', 'fire', 'lightning', 'wind', 'mirror'];
 const elementNotes = { ice: 880, fire: 392, lightning: 1046.5, wind: 587.33, mirror: 1396.91 };

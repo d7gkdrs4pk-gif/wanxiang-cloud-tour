@@ -1,3 +1,9 @@
+# W.15 · 四方破界
+
+[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15) · [万色温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=1) · [琉璃回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=2) · [倒影钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=3)
+
+每关四座结界，击败同一结界的全部守卫即可破界。暂停地图可自选目标。四处全清后回祭台手动召唤首领。三个独立入口提供本关起手配置，正式冒险继承现有书页和觉醒进度。野外遗物匣可选逃生铃或引线鞋。
+
 # W.14 · 温室唤花
 
 [从第一关试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w14&practice=garden) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w14) · [冰风换序试招](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w14&practice=wind&pair=ice&lead=element) · [原速录像与换序伤害](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w14/)

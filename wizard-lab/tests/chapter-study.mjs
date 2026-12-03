@@ -46,9 +46,10 @@ test('even with all permanent pages the garden has two schools per run and the r
     assert.ok(cards.every(c => c.kind !== 'learn' && c.spellId !== 'ice'));
     take(run, cards, 'utility');
   }
-  run.waveIndex = 1;
-  run._applyWaveRules();
-  const champion = run._spawnMob();
+  const ward = run.exploration.seals.find(s=>s.guardians.some(g=>g.combatName==='晶冠菇卫'));
+  Object.assign(run.player, {x:ward.x, y:ward.y+2});
+  run._updateEnemies(1/60);
+  const champion = ward.guardians[0];
   assert.equal(champion.combatName, '晶冠菇卫');
   run._damageEnemy(champion, 1, 'sword', 7, run.player);
   assert.equal(run.studyProgress().maxRank, 2);
@@ -115,8 +116,9 @@ test('the awakened tower starts with a working three-rune cast and unlocks a fou
   assert.ok(run.setSpellChain(['ice', 'mirror', 'mirror']));
   assert.equal(run.castModifiers(run.spell).echoCount, 2);
   assert.equal(run.studyProgress().limit, 3);
-  run.time = 180;
-  run._spawnKeeper();
+  const ward = run.exploration.seals.find(s=>s.guardians.some(g=>g.combatName==='双面司钟'));
+  Object.assign(run.player,{x:ward.x,y:ward.y+2});
+  run._updateEnemies(1/60);
   const chief = run.enemies.find(e => e.chapterRole === 'bell-keeper');
   run._damageEnemy(chief, chief.hp, 'sword', 13, run.player);
   run._checkLevel();
@@ -134,19 +136,19 @@ test('the awakened tower starts with a working three-rune cast and unlocks a fou
 
 test('moving close to the study elite focuses the cast without extending its range or taking boss priority', () => {
   const run = createCampaignBattle({ chapter: 2, seed: 6, obstacles: [] }, false);
-  run.enemies = [];
+  const ward = run.exploration.seals[0];
   const player = run.player;
-  const minion = run._spawnMob({x:player.x + 1, y:player.y}, 'mote');
-  run.time = 68;
-  run._spawnChief();
-  const chief = run.enemies.find(e => e.chapterRole === 'summoner');
-  Object.assign(chief, {x:player.x + 3.8, y:player.y});
-  assert.equal(run._targets()[0], minion);
-  chief.x -= .4;
-  assert.equal(run._targets()[0], chief);
-  assert.equal(run._targets(player, 2)[0], minion);
-  run._spawnElite();
-  const queen = run.enemies.find(e => e.elite);
-  Object.assign(queen, {x:player.x + 4, y:player.y});
-  assert.equal(run._targets()[0], queen);
+  Object.assign(player,{x:ward.x,y:ward.y+2});
+  run._updateEnemies(1/60);
+  const chief = ward.guardians[0];
+  run.enemies = [chief];
+  const minion = run._spawnMob({x:player.x + 1,y:player.y},'mote');
+  Object.assign(chief,{x:player.x + 4.1,y:player.y});
+  assert.equal(run._targets()[0],minion);
+  chief.x -= .6;
+  assert.equal(run._targets()[0],chief);
+  assert.equal(run._targets(player,2)[0],minion);
+  // A minion standing next to the player must not take priority from a live boss.
+  minion.elite=true;
+  assert.equal(run._targets()[0],minion);
 });

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w14';
+import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w15';
+import { createWardCourt } from './ward-court-art.js?v=w15';
 import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w05';
 
 const TAU = Math.PI * 2;
@@ -336,6 +337,8 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
   root.visible=false;scene.add(root);
   let chapter=1,scenery,pendulum,hands,shield,king,keeper,originalBackground,originalGardenVisible;
   let rings=[],visibleRoles=[],shieldVisible=false,visibleRings=0;
+  const courts=new Map(), wardParent=new THREE.Group();
+  wardParent.position.copy(garden.position);wardParent.quaternion.copy(garden.quaternion);scene.add(wardParent);
   function build() {
     const material=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
     const floor=new THREE.Mesh(oldFloor.geometry,new THREE.MeshLambertMaterial({map:paintedCourt()}));
@@ -347,6 +350,8 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
   }
   function setChapter(number) {
     if(chapter===number)return;
+    const previousCourt=courts.get(chapter);
+    if(previousCourt)previousCourt.root.visible=false;
     if(chapter===3) {
       root.visible=false;garden.visible=originalGardenVisible;scene.background=originalBackground;
       for(const r of rings)r.group.visible=false;
@@ -361,6 +366,10 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
     }
   }
   function update(s,time=s.time) {
+    const expedition=s.chapterInfo?.exploration;
+    const wardRun=Boolean(expedition?.seals?.[0]?.guardTotal);
+    if(wardRun && !courts.has(chapter))courts.set(chapter,createWardCourt(wardParent,geometryBatch,expedition,chapter));
+    courts.get(chapter)?.update(s);
     if(chapter!==3){old.update(s,time);return;}
     const tower=s.chapterInfo?.tower;
     hands.rotation.z=-time*.18;
@@ -370,6 +379,7 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
       if(e.dead)continue;
       const costume=e.chapterRole==='bell-keeper'?keeper:e.chapterRole==='bell-king'?king:null;
       if(!costume)continue;
+      if(wardRun){visibleRoles.push(e.chapterRole);continue;}
       costume.position.set(e.x,.025*Math.abs(Math.sin(time*5+e.id)),e.y);
       costume.scale.setScalar(Math.max(.12,1-(e.spawnT||0)/.35));
       costume.rotation.z=Math.sin(time*3+e.id)*.044;
@@ -398,8 +408,10 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
     for(const g of geometries)g.dispose();
     for(const m of materials){m.map?.dispose();m.dispose();}
     root.removeFromParent();old.dispose();
+    for(const court of courts.values())court.dispose();wardParent.removeFromParent();
   }
-  return {setChapter,update,dispose,snapshot:()=>chapter!==3?old.snapshot():({
+  return {setChapter,update,dispose,snapshot:()=>chapter!==3?({...old.snapshot(),...(courts.get(chapter)?.snapshot()?{exploration:courts.get(chapter).snapshot()}:{})}):({
+    exploration:courts.get(chapter)?.snapshot()||null,
     chapter:3,visible:root.visible,eliteRoles:[...visibleRoles],ringCount:visibleRings,shieldVisible,
     clockhouseTriangles:scenery.geometry.attributes.position.count/3
   })};

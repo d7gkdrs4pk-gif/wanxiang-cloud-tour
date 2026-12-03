@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createCombatRenderer as createGardenRenderer } from './combat-renderer.js?v=w10';
 import { createStormglassArt } from './stormglass-art.js?v=w11';
-import { createCorridorCreatures } from './corridor-creatures.js?v=w10';
+import { createCorridorCreatures } from './corridor-creatures.js?v=w15';
 
 const TAU = 2 * Math.PI;
 const clamp = value => Math.min(1, Math.max(0, value));

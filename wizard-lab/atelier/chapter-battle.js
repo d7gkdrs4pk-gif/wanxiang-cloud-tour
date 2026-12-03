@@ -1,6 +1,6 @@
 import { bridgePiers } from './corridor-bridges.js?v=w11';
 import { BATTLE_OBSTACLES } from './rules.js?v=w05';
-import { advanceChapterPacks } from './chapter-packs.js?v=w13';
+import { advanceChapterPacks } from './chapter-packs.js?v=w15';
 import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w11';
 import { WizardBattle } from './simulation.js?v=w13';
 import { TrialBattle } from './trial-battle.js?v=w14';
@@ -137,7 +137,7 @@ export class ChapterBattle extends TrialBattle {
     const wave = corridorWaves[this.finalSurge ? 4 : this.waveIndex];
     this.progress.waveLabel = wave.label;
     const seals = this.exploration?.destroyed;
-    const cap = seals == null ? wave.cap : Math.max(wave.cap, [32, 35, 38, 40][seals]);
+    const cap = seals == null ? wave.cap : Math.max(wave.cap, [32, 35, 38, 40, 40][seals]);
     const interval = seals == null ? wave.interval : Math.min(wave.interval, 1.02 - seals * .08);
     // Two reserved places allow the normal enemy pool to also carry boss reflections.
     this.rules.mobs = { ...this.rules.mobs, initialCap: cap + 3,
@@ -419,7 +419,7 @@ export class ChapterBattle extends TrialBattle {
     });
     this._event('corridorRayWarn', { volley: ++this.rayVolley, twin: this.rays.length > 1,
       staggered: stagger && this.rays.length > 1, originKind: queen ? 'queen' : 'gate', ownerId: queen?.id ?? null }, duration);
-    const interval = seals == null ? (this.finalSurge ? 17 : this.waveIndex ? 23 : 29) : [13.5, 11, 9.5, 8.2][seals];
+    const interval = seals == null ? (this.finalSurge ? 17 : this.waveIndex ? 23 : 29) : [13.5, 11, 9.5, 8.2, 8.2][seals];
     this.nextRayAt = this.time + (queen ? 5.1 : interval);
   }
 

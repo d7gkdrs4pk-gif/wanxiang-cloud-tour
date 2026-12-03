@@ -1,15 +1,16 @@
 import { withBridgeEncounter, startBridgePractice } from './bridge-encounter.js?v=w11';
-import { WindChapterBattle } from './wind-battle.js?v=w14';
-import { MirrorChapterBattle } from './mirror-chapter.js?v=w14';
+import { WindChapterBattle } from './wind-battle.js?v=w15';
+import { MirrorChapterBattle } from './mirror-chapter.js?v=w15';
 import { withForkedTip } from './equipment-battle.js?v=w13';
 import { withClockworkLure } from './clockwork-lure.js?v=w12';
-import { withGardenHunt } from './garden-hunt.js?v=w14a';
-import { withTideHunt } from './tide-hunt.js?v=w14';
+import { withWardHunt } from './ward-hunt.js?v=w15';
 
 const EquippedChapter = withClockworkLure(withForkedTip(WindChapterBattle));
-const GardenHunt = withGardenHunt(WindChapterBattle);
-const EquippedGardenHunt = withGardenHunt(EquippedChapter);
+const GardenHunt = withWardHunt(WindChapterBattle);
+const EquippedGardenHunt = withWardHunt(EquippedChapter);
 const EquippedTower = withClockworkLure(withForkedTip(MirrorChapterBattle));
+const TowerHunt = withWardHunt(MirrorChapterBattle);
+const EquippedTowerHunt = withWardHunt(EquippedTower);
 
 const BridgeChapter = withBridgeEncounter(WindChapterBattle);
 const EquippedBridgeChapter = withBridgeEncounter(EquippedChapter);
@@ -20,15 +21,20 @@ class SalvageChapter extends withClockworkLure(WindChapterBattle) {
     return this.clockworkLure?.enabled ? super.deployLure : undefined;
   }
 }
-const SalvageHunt = withTideHunt(withBridgeEncounter(SalvageChapter));
-const EquippedHunt = withTideHunt(EquippedBridgeChapter);
+const SalvageHunt = withWardHunt(withBridgeEncounter(SalvageChapter));
+const EquippedHunt = withWardHunt(EquippedBridgeChapter);
 
-export function createGardenPractice({obstacles, seed = 14021} = {}) {
-  return new GardenHunt({chapter:1, seed, obstacles, spellSlots:2, gardenPractice:true});
+export function createWardPractice({chapter = 1, obstacles, seed = 15021} = {}) {
+  return createCampaignBattle({chapter, seed, obstacles, wardPractice: true, staffTip: 'plain',
+    spellSlots: chapter === 3 ? 3 : 2, lightningUnlocked: chapter > 1, mirrorUnlocked: chapter === 3}, chapter > 1);
 }
 
-export function createExplorePractice({obstacles, seed = 12021} = {}) {
-  return new EquippedHunt({chapter: 2, seed, obstacles, staffTip: 'plain', spellSlots: 2, explorationPractice: true});
+export function createGardenPractice(options) {
+  return createWardPractice({...options, chapter: 1});
+}
+
+export function createExplorePractice(options) {
+  return createWardPractice({...options, chapter: 2});
 }
 
 export function createCampaignBattle(options, equipmentUnlocked) {
@@ -38,7 +44,8 @@ export function createCampaignBattle(options, equipmentUnlocked) {
   options = {...options, spellSlots: awakened ? 3 : 2};
   if (options.chapter === 3) {
     const tower = {...options, awakenedOpening: options.exploration !== false};
-    return equipmentUnlocked ? new EquippedTower(tower) : new MirrorChapterBattle(tower);
+    if (options.exploration === false) return equipmentUnlocked ? new EquippedTower(tower) : new MirrorChapterBattle(tower);
+    return equipmentUnlocked ? new EquippedTowerHunt(tower) : new TowerHunt(tower);
   }
   if (options.chapter === 2) {
     if (options.exploration === false) return equipmentUnlocked ? new EquippedBridgeChapter(options) : new BridgeChapter(options);

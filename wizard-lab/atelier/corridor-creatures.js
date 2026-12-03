@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { thornWarden, gardenRegent, clockSentry, clockMite, clockRegent, malletGuard } from './ward-bestiary.js?v=w15';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const ink = '#243148', iron = '#354a60', brass = '#b56c36', gold = '#efb950';
@@ -235,7 +236,16 @@ function jointMaterial() {
         float kind = abs(corridorJoint.w);
         if (kind < .5) return v;
         float side = sign(corridorJoint.w);
-        if (kind < 1.5) {
+        if (kind > 3.5) {
+          float selected=step(.001,side*corridorPose.y);
+          float phase=abs(corridorPose.y);
+          float lift=phase<=1. ? smoothstep(0.,1.,phase) : 1.-smoothstep(1.,1.65,phase);
+          float swing=phase<=1. ? -.18*lift : sin((phase-1.)*3.14159)*.91;
+          float a=side*(.042*corridorPose.x+lift*.78*selected);
+          v.xy=vec2(cos(a)*v.x-sin(a)*v.y,sin(a)*v.x+cos(a)*v.y);
+          a=side*swing*selected;
+          v.xz=vec2(cos(a)*v.x-sin(a)*v.z,sin(a)*v.x+cos(a)*v.z);
+        } else if (kind < 1.5) {
           float flap = side * (corridorPose.x * .22 + corridorPose.y * .34);
           float fold = side * (.10 + corridorPose.x * .36 - corridorPose.y * .22);
           float a = cos(flap), b = sin(flap);
@@ -259,15 +269,30 @@ function jointMaterial() {
       diffuseColor.rgb = mix(diffuseColor.rgb,vec3(1.,.89,.64),corridorTint.x);
     `);
   };
-  material.customProgramCacheKey = () => 'w081-corridor-wing-leg-joints';
+  material.customProgramCacheKey = () => 'w15-ward-limb-joints';
   return material;
 }
 
-const speciesNames = {moth:'碎镜飞蛾',crab:'铜螯爬虫',summoner:'唤潮铜铃',charger:'棱角晶羊',warden:'镜翅蛾后'};
-const builders={moth,crab,summoner,charger:ram,warden:()=>moth(true)};
-const capacities={moth:48,crab:48,summoner:2,charger:2,warden:10};
-const shadowSizes={moth:.72,crab:.91,summoner:1.21,charger:1.25,warden:1.76,reflection:.65};
-const faction = e => e.chapterRole || (e.type === 'sprout' ? 'crab' : 'moth');
+const speciesNames = {moth:'碎镜飞蛾',crab:'铜螯爬虫',summoner:'唤潮铜铃',charger:'棱角晶羊',warden:'镜翅蛾后',
+  thorn:'角冠菇卫',bloom:'绽瓣菇卫',regent:'花园守卫',lancer:'执针卫',cantor:'双铃铸卫',mite:'走针甲虫',tick:'摆翼机蛾',king:'失拍钟王',mallet:'巡桥槌卫',maul:'铜槌重卫'};
+const builders={moth,crab,summoner,charger:ram,warden:()=>moth(true),
+  thorn:()=>thornWarden(sculpt),bloom:()=>thornWarden(sculpt,true),regent:()=>gardenRegent(sculpt),
+  lancer:()=>clockSentry(sculpt),cantor:()=>clockSentry(sculpt,true),mite:()=>clockMite(sculpt),tick:()=>clockMite(sculpt,true),king:()=>clockRegent(sculpt),mallet:()=>malletGuard(sculpt),maul:()=>malletGuard(sculpt,true)};
+const capacities={moth:48,crab:48,summoner:10,charger:10,warden:10,thorn:8,bloom:8,regent:2,lancer:10,cantor:10,mite:48,tick:48,king:2,mallet:8,maul:8};
+const shadowSizes={moth:.72,crab:.91,summoner:1.21,charger:1.25,warden:1.91,reflection:.65,
+  thorn:1.02,bloom:1.0,regent:2.04,lancer:1.06,cantor:1.08,king:1.99,mite:.59,tick:.63,mallet:1.07,maul:1.07};
+function faction(e,chapter,wardRun) {
+  if(e.wardId) {
+    if(chapter===1)return e.wardMove==='rush'?'thorn':'bloom';
+    if(chapter===2)return e.wardMove==='rush'?'charger':e.wardMove==='pulse'?'mallet':'summoner';
+    return e.wardMove==='chime'?'cantor':e.wardMove==='pulse'?'maul':'lancer';
+  }
+  if(chapter===2)return e.chapterRole || (e.type==='sprout'?'crab':'moth');
+  if(!wardRun)return null;
+  if(chapter===1)return e.combatRank==='boss'?'regent':e.combatRank==='elite'?'thorn':null;
+  if(chapter===3)return e.combatRank==='boss'?'king':e.combatRank==='elite'?'cantor':e.type==='sprout'?'mite':'tick';
+  return null;
+}
 
 export function createCorridorCreatures({scene,toWorld}) {
   const group=new THREE.Group();
@@ -278,7 +303,7 @@ export function createCorridorCreatures({scene,toWorld}) {
   group.visible=false;scene.add(group);
   const pools = new Map(), dummy = new THREE.Object3D();
   const facing = new Map(), present = new Set(), counts = {};
-  let material, snapshot, time=0, dropped=0, drawCalls=0, triangles=0;
+  let material, snapshot, chapter, wardRun, time=0, dropped=0, drawCalls=0, triangles=0;
   function pool(kind) {
     if (pools.has(kind)) return pools.get(kind);
     const geo=builders[kind](), capacity=capacities[kind];
@@ -294,42 +319,52 @@ export function createCorridorCreatures({scene,toWorld}) {
   }
   function begin(s,now) {
     snapshot=s;time=now;
-    group.visible=s.chapterInfo?.number===2;
+    chapter=s.chapterInfo?.number;
+    wardRun=Boolean(s.chapterInfo?.exploration?.seals?.[0]?.guardTotal);
+    group.visible=chapter===2 || wardRun;
     for(const p of pools.values()) p.mesh.count=0;
     for(const k of Object.keys(counts)) counts[k]=0;
     present.clear();drawCalls=triangles=dropped=0;
   }
   function draw(e,scale,death,flash,windup) {
     if (!group.visible) return false;
-    const role=faction(e), kind=role==='reflection'?'warden':role;
+    const role=faction(e,chapter,wardRun), kind=role==='reflection'?'warden':role;
     const p=pool(kind), index=p.mesh.count;
     if(index>=p.capacity){dropped++;return true;}
     const frozen=(e.frozenT||0)>0;
     const hover=kind==='moth'||kind==='warden'||kind==='summoner', wave=kind==='warden'?3.65:kind==='summoner'?4.25:8;
     const swing = frozen ? 0 : Math.sin(time*wave + e.id*2.3);
     let tension=windup;
-    const aimed=snapshot.chapterInfo.charge?.enemyId===e.id ? snapshot.chapterInfo.charge : null;
+    const aimed=e.wardMove==='rush' && e.wardTell ? e.wardTell : snapshot.chapterInfo.charge?.enemyId===e.id ? snapshot.chapterInfo.charge : null;
+    if(e.wardTell)tension=e.wardTell.phase==='warning'?.84:-.35;
     const ray=kind==='warden' && snapshot.chapterInfo.rays?.find(r=>r.ownerId===e.id);
     if (ray) tension=ray.phase==='warning'?.92:-.45;
-    if (aimed) tension=aimed.phase==='dash'?-.28:.92;
+    if (aimed) tension=aimed.phase==='warning'?.92:-.28;
     const noted=facing.get(e.id);
     const heading=aimed ? Math.atan2(aimed.toX-aimed.fromX,aimed.toY-aimed.fromY)
       : Math.atan2(e.dirX||0,e.dirY??1);
     // A moth banks toward the caster but keeps both ocelli in view. The ram
     // points exactly down its locked attack lane, including the backswing.
-    let angle=hover?Math.sin(heading)*(kind==='warden'?.34:.46):heading;
+    const frontal=hover||kind==='regent'||kind==='king'||kind==='cantor'||kind==='lancer'||kind==='bloom'||kind==='maul'||kind==='mallet';
+    let angle=frontal?Math.sin(heading)*(kind==='warden'?.34:.46):heading;
     if (noted && !aimed) {
       const delta=Math.atan2(Math.sin(angle-noted.angle),Math.cos(angle-noted.angle));
       angle=noted.angle + delta * clamp((time-noted.time)*12);
     }
     if (!death) { facing.set(e.id,{angle,time});present.add(e.id); }
-    const size=scale*(role==='reflection'?.36:1);
+    const bossScale=kind==='regent'||kind==='king'?1.23:kind==='warden'&&wardRun?1.16:1;
+    const size=scale*(role==='reflection'?.36:bossScale);
     const lift=hover?(frozen?0:.035+.032*swing):.012*Math.abs(swing);
     dummy.position.set(e.x,lift*size,e.y);
     dummy.rotation.set(aimed?tension*.16:0,angle,hover?.038*swing:0,'YXZ');
     dummy.scale.set(size,size*(1-.48*death-.07*tension),size);
     dummy.updateMatrix();p.mesh.setMatrixAt(index,dummy.matrix);
-    p.pose.setXYZW(index,swing,tension,flash,role==='reflection'?.86:Number(frozen));
+    let limb=tension;
+    if(kind==='regent'){
+      const call=e.wardTell;
+      limb=call ? (call.side||1)*((call.phase==='strike'?1:.07)+(1-call.remaining/call.duration)*(call.phase==='strike'?1:.93)) : 0;
+    }
+    p.pose.setXYZW(index,swing,limb,flash,role==='reflection'?.86:Number(frozen));
     p.mesh.count++;counts[role]=(counts[role]||0)+1;
     return true;
   }
@@ -349,6 +384,6 @@ export function createCorridorCreatures({scene,toWorld}) {
     group.removeFromParent();for(const p of pools.values()){p.mesh.geometry.dispose();p.mesh.dispose();}
     material?.dispose();pools.clear();
   }
-  return {begin,draw,finish,reset,dispose,shadowSize:e=>group.visible?shadowSizes[faction(e)]:null,
+  return {begin,draw,finish,reset,dispose,shadowSize:e=>group.visible?shadowSizes[faction(e,chapter,wardRun)]:null,
     snapshot:()=>({visible:group.visible,counts:{...counts},drawCalls,triangles,dropped})};
 }

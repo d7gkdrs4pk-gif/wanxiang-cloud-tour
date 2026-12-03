@@ -128,16 +128,18 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
   function update(s,time=s.time) {
     if(chapter===1){
       const expedition=s.chapterInfo?.exploration;
-      if(expedition?.kind==='garden' && !gardenArt)gardenArt=createGardenBellsArt(garden,geometryBatch,expedition);
-      gardenArt?.update(expedition?.kind==='garden'?expedition:null,s.time,s.player);
+      const bells=expedition?.kind==='garden' && !expedition.seals?.[0]?.guardTotal ? expedition : null;
+      if(bells && !gardenArt)gardenArt=createGardenBellsArt(garden,geometryBatch,bells);
+      gardenArt?.update(bells,s.time,s.player);
       return;
     }
     if(!root.visible)return;
     corridor.update(time);
     rays.update(s.chapterInfo?.rays||[]);
     const exploration=s.chapterInfo?.exploration;
-    if(exploration && !relicArt)relicArt=createTideRelicArt(root,geometryBatch,exploration);
-    relicArt?.update(exploration,s.time,s.player);
+    const legacySeals=exploration && !exploration.seals?.[0]?.guardTotal ? exploration : null;
+    if(legacySeals && !relicArt)relicArt=createTideRelicArt(root,geometryBatch,legacySeals);
+    relicArt?.update(legacySeals,s.time,s.player);
     shown=s.enemies.filter(e=>!e.dead && e.chapterRole).map(e=>e.chapterRole);
     lastCharge=null;
     const charge=s.chapterInfo?.charge;

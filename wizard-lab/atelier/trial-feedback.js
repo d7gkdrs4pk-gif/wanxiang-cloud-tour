@@ -159,22 +159,29 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
   function update(s, events, camera) {
     if (s.phase !== 'play' && s.phase !== 'upgrade') { reset(); return; }
     const width = window.innerWidth, height = window.innerHeight;
-    const champions = s.enemies.filter(e => !e.dead && e.hp > 0 && e.combatRank === 'elite');
+    const champions = s.enemies.filter(e => !e.dead && e.hp > 0 && e.combatRank === 'elite' && (!e.wardId || e.wardActive));
     const guardian = s.enemies.find(e => !e.dead && e.hp > 0 && (e.combatRank === 'boss' || e.elite)) || null;
     updateGauge(boss, guardian, '首领');
     displayBoss();
+    // The four wards coexist across the map. Reserve the available labels for
+    // opponents that the player can actually see, nearest first.
+    const anchors = [];
+    for (const enemy of champions) {
+      const labelHeight = corridorLabelHeight[enemy.chapterRole] ?? (enemy.wardId ? 1.7 : 1.08);
+      if (project(enemy.x, enemy.y, labelHeight, camera, width, height))
+        anchors.push({enemy, x:point.x, y:point.y, distance:Math.hypot(enemy.x-s.player.x, enemy.y-s.player.y)});
+    }
+    anchors.sort((a,b) => a.distance-b.distance);
     for (let i = 0; i < elites.length; i++) {
-      const elite = elites[i], champion = champions[i];
+      const elite = elites[i], anchor = anchors[i], champion = anchor?.enemy;
       updateGauge(elite, champion || null, '精英');
       if (!champion) continue;
-      const onScreen = project(champion.x, champion.y, corridorLabelHeight[champion.chapterRole] ?? 1.08, camera, width, height);
-      setHidden(elite.node, !onScreen);
-      if (onScreen) {
-        // Percentages here include the actual label width and its HP digits.
-        const x = 'clamp(4px, calc(' + Math.round(point.x) + 'px - 50%), calc(100vw - 100% - 4px))';
-        const y = 'clamp(4px, calc(' + Math.round(point.y - 3) + 'px - 100%), calc(100vh - 100% - 4px))';
-        elite.node.style.transform = 'translate(' + x + ',' + y + ')';
-      }
+      if (i && Math.abs(anchor.x-anchors[0].x) < 108 && Math.abs(anchor.y-anchors[0].y) < 29)
+        anchor.y = anchors[0].y + (anchor.y >= anchors[0].y ? 29 : -29);
+      setHidden(elite.node, false);
+      const x = 'clamp(4px, calc(' + Math.round(anchor.x) + 'px - 50%), calc(100vw - 100% - 4px))';
+      const y = 'clamp(4px, calc(' + Math.round(anchor.y - 3) + 'px - 100%), calc(100vh - 100% - 4px))';
+      elite.node.style.transform = 'translate(' + x + ',' + y + ')';
     }
     for (const slot of pool) {
       if (slot.active && s.time - slot.born >= NUMBER_LIFE) {

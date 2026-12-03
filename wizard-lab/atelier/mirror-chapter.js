@@ -1,4 +1,4 @@
-import { WindChapterBattle } from './wind-battle.js?v=w14';
+import { WindChapterBattle } from './wind-battle.js?v=w15';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const relics = [

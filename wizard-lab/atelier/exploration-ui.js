@@ -1,4 +1,4 @@
-// Distances are measured on the floor. The arrow follows its projection into the fixed game camera.
+// Floor positions also drive the compass; project depth before rotating its arrow.
 export function createExplorationUI(bounds, screenDepth) {
   const byId = id => document.getElementById(id);
   const compass = byId('explore-compass'), arrow = byId('compass-arrow');
@@ -6,62 +6,69 @@ export function createExplorationUI(bounds, screenDepth) {
   const meter = byId('seal-health'), fill = byId('seal-health-fill'), life = byId('seal-life');
   const summon = byId('summon-queen'), feedback = byId('explore-feedback');
   const map = byId('expedition-map'), chart = map.querySelector('.expedition-chart'), key = map.querySelector('.expedition-key');
-  const text = (node, message) => { if (node.textContent !== message) node.textContent = message; };
+  const themes = {
+    garden: {map:'万色温室', tactic:'留意守卫抬臂，从侧面绕开。'},
+    corridor: {map:'琉璃回廊', tactic:'看准蛾后的光轨，横向躲开。'},
+    tower: {map:'倒影钟楼', tactic:'钟纹亮起时，先撤出它的范围。'},
+  };
+  const text = (node, value) => { if (node.textContent !== value) node.textContent = value; };
   const hide = (node, value) => { if (node.hasAttribute('hidden') !== value) node.toggleAttribute('hidden', value); };
   const range = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-  const garden = {
-    map:'温室地图', task:'唤醒铃花', type:'bloom', verb:'已醒', altar:'花冠祭台',
-    summon:'召唤守卫', boss:'花园守卫', bossId:'guardian',
-    hint:'粉花是铃花，走近即可唤醒。金色方块是可选补给，可以点选地点追踪。',
-    fight:'花园守卫已现身，边移动边施法。',
-  };
-  const corridor = {
-    map:'回廊地图', task:'破坏封印', type:'seal', verb:'已破', altar:'潮镜祭台',
-    summon:'召唤蛾后', boss:'镜翅蛾后', bossId:'queen',
-    hint:'红菱是封印，金方是宝物。点选地点更改罗盘。', fight:'镜翅蛾后已现身，横移躲开她的光轨。',
-  };
-  const labels = expedition => expedition.kind === 'garden' ? garden : corridor;
-  const altar = expedition => ({...expedition.altar, id:'altar', name:labels(expedition).altar});
+  const canReturn = expedition => expedition.destroyed === expedition.required;
+  const altar = expedition => ({...expedition.altar, id:'altar'});
+  const summonLabel = expedition => '召唤' + expedition.bossName;
+  const names = site => [...new Set(site.guardNames)].join('、');
+  key.setAttribute('role', 'group');
+  // The smaller encounter meters in the playfield already show the individual elite's HP.
+  meter.querySelector('b').parentNode.replaceChildren(life);
+
+  const legend = document.createElement('div');
+  legend.className = 'expedition-legend';
+  for (const [kind, label] of [['ward','结界'],['loot','宝匣'],['altar','祭台'],['player','你']]) {
+    const entry = document.createElement('span'), symbol = document.createElement('i');
+    symbol.className = kind; symbol.setAttribute('aria-hidden','true');
+    entry.append(symbol, label); legend.append(entry);
+  }
+  map.append(legend);
+  let pinned = null, tab = 'seal', mapState = null, feedbackUntil = -1;
+  let current = null;
+
   function objective(expedition) {
-    const copy = labels(expedition);
-    if (expedition.summoned) return copy.fight;
-    if (expedition.destroyed === expedition.required) return '返回' + copy.altar + '，点「' + copy.summon + '」。';
-    return copy.hint;
+    if (expedition.summoned) return expedition.bossName + '已现身。' + themes[expedition.kind].tactic;
+    if (canReturn(expedition)) return '回' + expedition.altar.name + '，点「' + summonLabel(expedition) + '」。';
+    return '击败每处结界的守界精英。四处结界全破后，回' + expedition.altar.name + '召唤首领。';
   }
   function summary(expedition) {
-    const goal = expedition.kind === 'garden' ? '已醒铃花' : '已破封印';
-    return goal + ' ' + expedition.destroyed + '/' + expedition.required + ' · 宝物 ' + expedition.collected + '/' + expedition.total;
+    return '结界已破 ' + expedition.destroyed + '/' + expedition.required +
+      ' · 宝匣 ' + expedition.collected + '/' + expedition.total;
   }
-  let pinned = null, tab = 'seal', mapState = null, feedbackUntil = -1;
-
   function targetOf(expedition, player) {
-    if (pinned === 'altar' && expedition.destroyed === expedition.required) return altar(expedition);
     const pinnedSite = expedition.seals.find(s => s.id === pinned && !s.destroyed) ||
       expedition.shards.find(s => s.id === pinned && !s.collected);
     if (pinnedSite) return pinnedSite;
-    if (expedition.destroyed === expedition.required) return altar(expedition);
-    return expedition.seals.reduce((best, seal) => !seal.destroyed &&
-      (!best || range(seal, player) < range(best, player)) ? seal : best, null);
+    if (expedition.summoned) return null;
+    if (canReturn(expedition)) return altar(expedition);
+    return expedition.seals.reduce((best, site) => !site.destroyed &&
+      (!best || range(site, player) < range(best, player)) ? site : best, null);
   }
 
   function hud(expedition, player, time, active) {
+    current = expedition;
     hide(byId('chapter-goal'), Boolean(expedition));
     hide(compass, !expedition);
     hide(summon, !(expedition?.canSummon && active));
     hide(feedback, !expedition || !active || time >= feedbackUntil);
     if (!expedition) return;
-    const copy = labels(expedition);
-    text(byId('summon-label'), copy.summon);
-    text(progress, copy.verb + ' ' + expedition.destroyed + '/' + expedition.required);
-    if (expedition.summoned) {
+    text(byId('summon-label'), summonLabel(expedition));
+    text(progress, expedition.summoned ? '首领战' : '破界 ' + expedition.destroyed + '/' + expedition.required);
+    const target = targetOf(expedition, player);
+    if (!target) {
       hide(arrow, true); hide(meter, true);
-      compass.dataset.target = copy.bossId; compass.dataset.kind = 'boss';
-      text(title, '击败' + copy.boss); text(distance, '');
+      compass.dataset.target = 'boss'; compass.dataset.kind = 'boss';
+      text(title, expedition.bossName); text(distance, '');
       return;
     }
-    const target = targetOf(expedition, player);
-    if (!target) return;
-    const kind = target.id === 'altar' ? 'altar' : 'reward' in target ? 'loot' : copy.type;
+    const kind = target.id === 'altar' ? 'altar' : 'guardsLeft' in target ? 'ward' : 'loot';
     const dx = target.x - player.x, dy = target.y - player.y, meters = Math.ceil(Math.hypot(dx, dy));
     const facing = 'rotate(' + Math.round(Math.atan2(dx, -dy * screenDepth) * 180 / Math.PI) + 'deg)';
     if (arrow.style.transform !== facing) arrow.style.transform = facing;
@@ -70,38 +77,42 @@ export function createExplorationUI(bounds, screenDepth) {
     if (compass.dataset.kind !== kind) compass.dataset.kind = kind;
     text(title, target.name);
     text(distance, kind === 'altar' && expedition.canSummon ? '已抵达' : meters + ' 米');
-    const engaged = kind === 'seal' && meters <= 6;
-    hide(meter, !engaged);
-    if (engaged) {
-      const health = Math.ceil(target.hp) + '/' + target.maxHp;
-      text(life, health);
-      const scale = 'scaleX(' + Math.max(0, target.hp / target.maxHp) + ')';
+    const fighting = kind === 'ward' && target.engaged && meters <= 8;
+    hide(meter, !fighting);
+    if (fighting) {
+      text(life, '守界精英 ' + target.guardsLeft + '/' + target.guardTotal);
+      const scale = 'scaleX(' + Math.max(0, Math.min(1, target.hp / target.maxHp)) + ')';
       if (fill.style.transform !== scale) fill.style.transform = scale;
     }
   }
 
   function picked(event, time) {
-    if (event.type === 'gardenBloom') {
-      if (event.awakened === event.required) pinned = 'altar';
-      feedback.dataset.kind = 'bloom';
-      text(feedback, event.awakened === event.required ? '铃花已齐鸣 · 返回花冠祭台' :
-        event.name + '已苏醒 · ' + event.awakened + '/' + event.required);
-    } else if (event.type === 'tideSealBreak') {
-      pinned = event.destroyed === event.required ? 'altar' : pinned;
-      feedback.dataset.kind = 'seal';
-      text(feedback, event.destroyed === event.required ? '三座封印已破 · 返回潮镜祭台' :
-        event.name + '已破 · ' + event.destroyed + '/' + event.required);
-    } else {
-      feedback.dataset.kind = 'loot';
-      text(feedback, event.name + ' · ' + event.reward);
-    }
-    feedbackUntil = time + 3;
+    let kind = 'ward', message;
+    if (event.type === 'wardBroken') {
+      if (event.destroyed === event.required) {
+        pinned = 'altar';
+        message = '四处结界已破 · 返回' + (current?.altar.name ?? '祭台');
+      } else {
+        message = event.name + '已破 · ' + event.destroyed + '/' + event.required;
+      }
+    } else if (event.type === 'wardEngaged') {
+      message = (event.name ?? '结界') + ' · 守界精英迎战';
+    } else if (event.type === 'wardSummoned') {
+      kind = 'boss';
+      message = (current?.bossName ?? '首领') + '降临';
+    } else if (event.type === 'wardTreasure') {
+      kind = 'loot'; message = event.name + (event.reward ? ' · ' + event.reward : '');
+    } else return;
+    feedback.dataset.kind = kind;
+    text(feedback, message);
+    feedbackUntil = time + 2.6;
   }
 
-  function pin(point, kind, label, visited = false, tracked = false) {
+  function pin(point, kind, label, {visited, tracked, number} = {}) {
     const marker = document.createElement('i');
-    marker.className = kind + (visited ? ' visited' : '') + (tracked ? ' tracked' : '');
+    marker.className = [kind, visited && 'visited', tracked && 'tracked'].filter(Boolean).join(' ');
     marker.title = label;
+    if (number) marker.textContent = visited ? '✓' : number;
     const x = (point.x - bounds.minX) / (bounds.maxX - bounds.minX);
     const y = (point.y - bounds.minY) / (bounds.maxY - bounds.minY);
     marker.style.left = (5 + 90 * x) + '%';
@@ -109,36 +120,59 @@ export function createExplorationUI(bounds, screenDepth) {
     return marker;
   }
 
+  function siteRow(site, number, tracked, player, expedition) {
+    const button = document.createElement('button'), heading = document.createElement('strong');
+    const label = document.createElement('span'), detail = document.createElement('small');
+    const done = site.destroyed || site.collected;
+    button.type = 'button'; button.dataset.site = site.id; button.disabled = Boolean(done);
+    button.setAttribute('aria-pressed', String(tracked));
+    label.textContent = site.name;
+    if (number) {
+      const mark = document.createElement('i'); mark.className = 'ward-index';
+      mark.setAttribute('aria-hidden','true'); mark.textContent = done ? '✓' : number;
+      heading.append(mark);
+    }
+    heading.append(label);
+    if (site.id === 'altar') detail.textContent = summonLabel(expedition);
+    else if (tab === 'loot') detail.textContent = done ? '已领取' : site.reward;
+    else if (done) detail.textContent = '已破界';
+    else detail.textContent = '精英 ' + site.guardsLeft + '/' + site.guardTotal + ' · ' + names(site);
+    if (!done) {
+      const meters = document.createElement('em'); meters.textContent = Math.ceil(range(site, player)) + '米';
+      heading.append(meters);
+    }
+    button.append(heading, detail);
+    return button;
+  }
+
   function pause(expedition, player) {
     mapState = expedition ? {expedition, player} : null;
-    hide(map, !expedition || expedition.summoned);
+    hide(map, !expedition);
     if (map.hidden) return;
-    const target = targetOf(expedition, player), copy = labels(expedition), marks = [], rows = [];
-    map.dataset.theme = copy.type; text(byId('tide-map-heading'), copy.map);
+    const target = targetOf(expedition, player), marks = [], rows = [];
+    map.dataset.theme = expedition.kind;
+    text(byId('tide-map-heading'), themes[expedition.kind].map + '地图');
     for (const button of map.querySelectorAll('button[data-kind]')) {
-      const kind = button.dataset.kind;
-      button.setAttribute('aria-pressed', String(kind === tab));
-      text(button, (kind === 'seal' ? copy.task : '可选宝物') + ' ' + (kind === 'seal' ? expedition.destroyed + '/' + expedition.required :
-        expedition.collected + '/' + expedition.total));
+      const isWard = button.dataset.kind === 'seal';
+      button.setAttribute('aria-pressed', String(button.dataset.kind === tab));
+      text(button, isWard ? '结界 ' + expedition.destroyed + '/' + expedition.required :
+        '可选宝匣 ' + expedition.collected + '/' + expedition.total);
     }
-    const sites = tab === 'seal' ? [...expedition.seals] : expedition.shards;
-    if (tab === 'seal' && expedition.destroyed === expedition.required) sites.unshift(altar(expedition));
-    for (const site of sites) {
-      const tracked = target?.id === site.id, done = site.destroyed || site.collected;
-      const button = document.createElement('button'), detail = document.createElement('small');
-      button.type = 'button'; button.dataset.site = site.id; button.disabled = Boolean(done);
-      button.setAttribute('aria-pressed', String(tracked));
-      button.textContent = (done ? '✓ ' : tracked ? '➤ ' : '') + site.name +
-        (done ? '' : ' · ' + Math.ceil(range(site, player)) + ' 米');
-      if (site.id === 'altar') detail.textContent = copy.summon;
-      else if (tab === 'loot') detail.textContent = site.reward;
-      else if (copy === garden) detail.textContent = done ? '铃花已开' : '靠近即可唤醒';
-      else detail.textContent = done ? '封印已破' : '耐久 ' + Math.ceil(site.hp) + '/' + site.maxHp;
-      button.append(detail); rows.push(button);
+    expedition.seals.forEach((site, index) => {
+      const number = index + 1, tracked = target?.id === site.id;
+      marks.push(pin(site, 'ward', site.name, {number, visited:site.destroyed, tracked}));
+      if (tab === 'seal') rows.push(siteRow(site, number, tracked, player, expedition));
+    });
+    for (const site of expedition.shards) {
+      const tracked = target?.id === site.id;
+      marks.push(pin(site, 'loot', site.name, {visited:site.collected, tracked}));
+      if (tab === 'loot') rows.push(siteRow(site, null, tracked, player, expedition));
     }
-    marks.push(pin(expedition.altar, 'altar', '祭台', false, target?.id === 'altar'));
-    for (const s of expedition.seals) marks.push(pin(s, copy.type, s.name, s.destroyed, s.id === target?.id));
-    for (const s of expedition.shards) marks.push(pin(s, 'loot', s.name, s.collected, s.id === target?.id));
+    const home = altar(expedition);
+    marks.push(pin(home, 'altar', home.name, {tracked:target?.id === 'altar'}));
+    if (tab === 'seal' && canReturn(expedition) && !expedition.summoned) {
+      rows.unshift(siteRow(home, null, target?.id === 'altar', player, expedition));
+    }
     marks.push(pin(player, 'player', '你的位置'));
     chart.replaceChildren(...marks); key.replaceChildren(...rows);
   }
@@ -152,7 +186,7 @@ export function createExplorationUI(bounds, screenDepth) {
     if (button.dataset.site) key.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
   });
   function reset() {
-    pinned = null; tab = 'seal'; feedbackUntil = -1; mapState = null;
+    current = null; pinned = null; tab = 'seal'; feedbackUntil = -1; mapState = null;
     hide(feedback, true); hide(summon, true); hide(map, true);
   }
   return {hud, pause, picked, reset, objective, summary};
