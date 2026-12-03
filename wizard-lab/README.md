@@ -1,3 +1,9 @@
+# W.19 · 三关首领魔法
+
+[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19) · [花园守卫](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=1) · [镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=2) · [失拍钟王](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=3) · [手机画幅实录与对照](evidence/w19/)
+
+温室守卫举起藤臂，蔷薇从预警圈中破土展开。琉璃回廊里，蛾后从双翅聚光，切出一道棱镜长矛。倒影钟楼的指针走完一圈，悬钟落下，钟面边缘随伤害波向外扩张。独立练习从首领满血开始，可直接试走位或重打。
+
 # W.18 · 守界精英与首领追击
 
 [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18) · [直达钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=wards&chapter=3) · [练习镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=queen) · [手机画幅实录与难度对照](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w18/)

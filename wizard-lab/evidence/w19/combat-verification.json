@@ -1,0 +1,907 @@
+{
+ "runtimeCommit": "cfa3651",
+ "baseline": "cc9bef1",
+ "validatedAtUTC": "2026-12-03",
+ "hardware": "Cloud Linux; WebKitGTK mobile emulation and Chromium software WebGL. Physical iPhone and WeChat not tested.",
+ "matchedFullCampaignDeterministicRuns": [
+  {
+   "chapter": 1,
+   "seed": 16063,
+   "phase": "won",
+   "wards": 4,
+   "hp": 64,
+   "bossHP": 0,
+   "seconds": 104.57,
+   "traceSHA": "9344105ac19ca8395ab69fbbd3c1ad854c2f459c993033c8a2d8cfd4d400d2ef",
+   "bossDamage": 10,
+   "damageTaken": 30,
+   "populationPeak": 38
+  },
+  {
+   "chapter": 2,
+   "seed": 16064,
+   "phase": "lost",
+   "wards": 4,
+   "hp": 0,
+   "bossHP": 113.856,
+   "seconds": 129.17,
+   "traceSHA": "a039e1741290b15ddbb8ca3e72062b87ddaa6bebf08516dfa65ccfb569e0766b",
+   "bossDamage": 41,
+   "damageTaken": 122,
+   "populationPeak": 44
+  },
+  {
+   "chapter": 3,
+   "seed": 16065,
+   "phase": "won",
+   "wards": 4,
+   "hp": 19,
+   "bossHP": 0,
+   "seconds": 204.95,
+   "traceSHA": "f97cd7eed923acab02891ded9597f60fd68ef3ddc98bacb412a33ea23cd99c56",
+   "bossDamage": 13,
+   "damageTaken": 89,
+   "populationPeak": 37
+  },
+  {
+   "chapter": 2,
+   "seed": 17044,
+   "phase": "won",
+   "wards": 4,
+   "hp": 2,
+   "bossHP": 0,
+   "seconds": 156.28,
+   "traceSHA": "c8740d2b7c5c8e24e0cad47590173d942807ccb2c1dbae54888531ee7e7c4289",
+   "bossDamage": 36,
+   "damageTaken": 100,
+   "populationPeak": 41
+  }
+ ],
+ "practice30sPriorAndCurrent": [
+  {
+   "ch": 1,
+   "mode": "wards",
+   "sha": "3be4c27828caf494557cb6787ee7847ae1766ec18dc2520674de2e1a6fd0eaa3",
+   "time": 19.05,
+   "hp": 70
+  },
+  {
+   "ch": 2,
+   "mode": "wards",
+   "sha": "1a7e3a3f7a7c0ce9cc104fd787ea54f8964e7b329b89626f702fea8e4a57b3dd",
+   "time": 9.4,
+   "hp": 64
+  },
+  {
+   "ch": 3,
+   "mode": "wards",
+   "sha": "e6310aaf5328a2c49a1c2e77782acb5fa175e600fb70bdfa67a0e89841b74897",
+   "time": 17.1667,
+   "hp": 48
+  },
+  {
+   "ch": 2,
+   "mode": "queen",
+   "sha": "f7a9abb7405dbc9e5dd4a9f014da7a82d6a4137f0485c293d3fd47b1c3ad0dd4",
+   "time": 30,
+   "hp": 47
+  }
+ ],
+ "formalVsPracticeMatchedFixtures": [
+  {
+   "ch": 1,
+   "frac": 1,
+   "d": 1.9,
+   "samePractice": true,
+   "sameAB": true,
+   "tellAndFireTracks": [
+    [
+     0.0167,
+     "wardWarn",
+     "sweep",
+     false,
+     0,
+     0
+    ],
+    [
+     1,
+     "wardStrike",
+     "sweep",
+     false,
+     0,
+     0
+    ],
+    [
+     3.7,
+     "wardWarn",
+     "sweep",
+     false,
+     0,
+     0
+    ]
+   ],
+   "realGeometry": [
+    [
+     "sweep",
+     0,
+     0,
+     2.65,
+     0.26,
+     1.15,
+     0.98
+    ],
+    [
+     "sweep",
+     0,
+     0,
+     2.65,
+     -0.26,
+     1.15,
+     0.98
+    ]
+   ],
+   "hpDebits": [
+    [
+     1,
+     "garden-root-sweep",
+     12
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "frac": 1,
+   "d": 3.8,
+   "samePractice": true,
+   "sameAB": true,
+   "tellAndFireTracks": [
+    [
+     0.0167,
+     "wardWarn",
+     "root-bloom",
+     false,
+     3.8,
+     0
+    ],
+    [
+     1.15,
+     "wardStrike",
+     "root-bloom",
+     false,
+     3.8,
+     0
+    ],
+    [
+     3.85,
+     "wardWarn",
+     "root-bloom",
+     false,
+     3.8,
+     0
+    ]
+   ],
+   "realGeometry": [
+    [
+     "root-bloom",
+     3.8,
+     0,
+     1.54,
+     null,
+     null,
+     1.12
+    ],
+    [
+     "root-bloom",
+     3.8,
+     0,
+     1.54,
+     null,
+     null,
+     1.12
+    ]
+   ],
+   "hpDebits": [
+    [
+     1.15,
+     "garden-root-bloom",
+     12
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "frac": 0.45,
+   "d": 1.9,
+   "samePractice": true,
+   "sameAB": true,
+   "tellAndFireTracks": [
+    [
+     0.0167,
+     "wardWarn",
+     "sweep",
+     false,
+     0,
+     0
+    ],
+    [
+     1,
+     "wardStrike",
+     "sweep",
+     false,
+     0,
+     0
+    ],
+    [
+     1.5,
+     "wardWarn",
+     "root-echo",
+     false,
+     1.9,
+     0
+    ],
+    [
+     2.4667,
+     "wardStrike",
+     "root-echo",
+     false,
+     1.9,
+     0
+    ]
+   ],
+   "realGeometry": [
+    [
+     "sweep",
+     0,
+     0,
+     2.65,
+     0.26,
+     1.15,
+     0.98
+    ],
+    [
+     "root-echo",
+     1.9,
+     0,
+     1.4,
+     null,
+     null,
+     0.96
+    ]
+   ],
+   "hpDebits": [
+    [
+     1,
+     "garden-root-sweep",
+     12
+    ],
+    [
+     2.4667,
+     "garden-root-bloom",
+     12
+    ]
+   ]
+  },
+  {
+   "ch": 1,
+   "frac": 0.45,
+   "d": 3.8,
+   "samePractice": true,
+   "sameAB": true,
+   "tellAndFireTracks": [
+    [
+     0.0167,
+     "wardWarn",
+     "root-bloom",
+     false,
+     3.8,
+     0
+    ],
+    [
+     1.15,
+     "wardStrike",
+     "root-bloom",
+     false,
+     3.8,
+     0
+    ],
+    [
+     1.65,
+     "wardWarn",
+     "root-echo",
+     false,
+     3.8,
+     0
+    ],
+    [
+     2.6167,
+     "wardStrike",
+     "root-echo",
+     false,
+     3.8,
+     0
+    ]
+   ],
+   "realGeometry": [
+    [
+     "root-bloom",
+     3.8,
+     0,
+     1.54,
+     null,
+     null,
+     1.12
+    ],
+    [
+     "root-echo",
+     3.8,
+     0,
+     1.4,
+     null,
+     null,
+     0.96
+    ]
+   ],
+   "hpDebits": [
+    [
+     1.15,
+     "garden-root-bloom",
+     12
+    ],
+    [
+     2.6167,
+     "garden-root-bloom",
+     12
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "frac": 1,
+   "d": 3.8,
+   "samePractice": true,
+   "sameAB": true,
+   "tellAndFireTracks": [
+    [
+     0.0167,
+     "corridorRayWarn",
+     false,
+     false,
+     null,
+     null
+    ],
+    [
+     1.05,
+     "corridorRayFire",
+     null,
+     false,
+     null,
+     null
+    ],
+    [
+     3.8833,
+     "corridorRayWarn",
+     false,
+     false,
+     null,
+     null
+    ]
+   ],
+   "realGeometry": [
+    [
+     "ray",
+     0,
+     0,
+     7.6,
+     0,
+     0.235,
+     1.02,
+     11
+    ],
+    [
+     "ray",
+     0,
+     0,
+     7.6,
+     0,
+     0.235,
+     1.02,
+     11
+    ]
+   ],
+   "hpDebits": [
+    [
+     1.05,
+     "corridor-ray",
+     11
+    ]
+   ]
+  },
+  {
+   "ch": 2,
+   "frac": 0.3,
+   "d": 3.8,
+   "samePractice": true,
+   "sameAB": true,
+   "tellAndFireTracks": [
+    [
+     0.0167,
+     "corridorRayWarn",
+     false,
+     false,
+     null,
+     null
+    ],
+    [
+     1.05,
+     "corridorRayFire",
+     null,
+     false,
+     null,
+     null
+    ],
+    [
+     1.05,
+     "corridorRayWarn",
+     true,
+     true,
+     null,
+     null
+    ],
+    [
+     2.1,
+     "corridorRayFire",
+     null,
+     false,
+     null,
+     null
+    ],
+    [
+     4.2833,
+     "corridorRayWarn",
+     false,
+     false,
+     null,
+     null
+    ]
+   ],
+   "realGeometry": [
+    [
+     "ray",
+     0,
+     0,
+     7.6,
+     0,
+     0.235,
+     1.02,
+     11
+    ],
+    [
+     "ray",
+     3.8,
+     -4.9,
+     3.8,
+     3.0884,
+     0.27,
+     1.04,
+     12
+    ],
+    [
+     "ray",
+     0,
+     0,
+     7.6,
+     0,
+     0.235,
+     1.02,
+     11
+    ]
+   ],
+   "hpDebits": [
+    [
+     1.05,
+     "corridor-ray",
+     11
+    ],
+    [
+     2.1,
+     "corridor-ray",
+     12
+    ],
+    [
+     3.1667,
+     "contact",
+     4
+    ],
+    [
+     3.9167,
+     "contact",
+     4
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "frac": 1,
+   "d": 3.8,
+   "samePractice": true,
+   "sameAB": true,
+   "tellAndFireTracks": [
+    [
+     0.0167,
+     "bellWarning",
+     1,
+     false,
+     0,
+     0
+    ],
+    [
+     0.9,
+     "bellWarning",
+     2,
+     false,
+     5.2067,
+     0.8624
+    ],
+    [
+     1.1167,
+     "bellStrike",
+     1,
+     false,
+     0,
+     0
+    ],
+    [
+     2,
+     "bellStrike",
+     2,
+     false,
+     5.2067,
+     0.8624
+    ]
+   ],
+   "realGeometry": [
+    [
+     "bell",
+     1,
+     0,
+     0,
+     0.85,
+     5.75,
+     0.17,
+     13
+    ],
+    [
+     "bell",
+     2,
+     5.2067,
+     0.8624,
+     0.85,
+     3.6,
+     0.17,
+     10
+    ]
+   ],
+   "hpDebits": [
+    [
+     1.9333,
+     "bell-wave",
+     13
+    ]
+   ]
+  },
+  {
+   "ch": 3,
+   "frac": 0.45,
+   "d": 3.8,
+   "samePractice": true,
+   "sameAB": true,
+   "tellAndFireTracks": [
+    [
+     0.0167,
+     "bellWarning",
+     1,
+     false,
+     0,
+     0
+    ],
+    [
+     0.9,
+     "bellWarning",
+     2,
+     false,
+     5.2067,
+     0.8624
+    ],
+    [
+     1.1167,
+     "bellStrike",
+     1,
+     false,
+     0,
+     0
+    ],
+    [
+     2,
+     "bellStrike",
+     2,
+     false,
+     5.2067,
+     0.8624
+    ],
+    [
+     2.0833,
+     "bellWarning",
+     3,
+     true,
+     2.356,
+     0
+    ],
+    [
+     3.1833,
+     "bellStrike",
+     3,
+     false,
+     2.356,
+     0
+    ]
+   ],
+   "realGeometry": [
+    [
+     "bell",
+     1,
+     0,
+     0,
+     0.85,
+     5.75,
+     0.17,
+     13
+    ],
+    [
+     "bell",
+     2,
+     5.2067,
+     0.8624,
+     0.85,
+     3.6,
+     0.17,
+     10
+    ],
+    [
+     "bell",
+     3,
+     2.356,
+     0,
+     0.85,
+     5.4,
+     0.17,
+     13
+    ]
+   ],
+   "hpDebits": [
+    [
+     1.9333,
+     "bell-wave",
+     13
+    ],
+    [
+     3.2333,
+     "bell-wave",
+     13
+    ]
+   ]
+  }
+ ],
+ "matchedFrameMethod": "390×844 complete game UI and normal fixed-angle follow camera, Chromium software WebGL, deterministic real ward encounter. QA fixed player and boss pose/HP, suspended regular auto-fire and stepped real game/renderer at 60 Hz. Matched time, camera, HP, geometry and event fields asserted. This is a reproducible comparison fixture separate from live touch footage.",
+ "matchedMobileRendererFrames": [
+  {
+   "chapter": 1,
+   "image": "compare-garden.webp",
+   "referenceFrame": "strike",
+   "sameCameraStateHPAndEventTime": true,
+   "frameDrawCallsAndTriangles": [
+    {
+     "state": "warn",
+     "seconds": 0.5833,
+     "old": [
+      50,
+      42552
+     ],
+     "new": [
+      52,
+      44504
+     ]
+    },
+    {
+     "state": "strike",
+     "seconds": 1.25,
+     "old": [
+      49,
+      42488
+     ],
+     "new": [
+      51,
+      44840
+     ]
+    },
+    {
+     "state": "reprise",
+     "seconds": 2.45,
+     "old": [
+      49,
+      42488
+     ],
+     "new": [
+      51,
+      44440
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "image": "compare-queen.webp",
+   "referenceFrame": "reprise",
+   "sameCameraStateHPAndEventTime": true,
+   "frameDrawCallsAndTriangles": [
+    {
+     "state": "warn",
+     "seconds": 0.6167,
+     "old": [
+      39,
+      30477
+     ],
+     "new": [
+      40,
+      30613
+     ]
+    },
+    {
+     "state": "strike",
+     "seconds": 1.6833,
+     "old": [
+      39,
+      30415
+     ],
+     "new": [
+      40,
+      30703
+     ]
+    },
+    {
+     "state": "reprise",
+     "seconds": 2.7167,
+     "old": [
+      38,
+      30413
+     ],
+     "new": [
+      39,
+      30689
+     ]
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "image": "compare-tower.webp",
+   "referenceFrame": "strike",
+   "sameCameraStateHPAndEventTime": true,
+   "frameDrawCallsAndTriangles": [
+    {
+     "state": "charge",
+     "seconds": 0.7833,
+     "old": [
+      42,
+      27715
+     ],
+     "new": [
+      42,
+      29181
+     ]
+    },
+    {
+     "state": "strike",
+     "seconds": 1.3667,
+     "old": [
+      43,
+      27843
+     ],
+     "new": [
+      44,
+      30823
+     ]
+    },
+    {
+     "state": "reprise",
+     "seconds": 2.9167,
+     "old": [
+      41,
+      27651
+     ],
+     "new": [
+      41,
+      29117
+     ]
+    }
+   ]
+  }
+ ],
+ "webKitPublic": {
+  "engine": "Linux WebKitGTK 26.5",
+  "viewport": [
+   390,
+   844
+  ],
+  "routes": [
+   {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19",
+    "chapter": 1,
+    "isPractice": false,
+    "fullHP": null,
+    "joystickTouchDistance": 0.46,
+    "errors": [],
+    "trustedTouch": true,
+    "sourceFilesVerified": 11
+   },
+   {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=1",
+    "chapter": 1,
+    "isPractice": true,
+    "encounter": "花园守卫",
+    "fullHP": 154,
+    "joystickTouchDistance": 0.46,
+    "errors": [],
+    "trustedTouch": true,
+    "sourceFilesVerified": 12
+   },
+   {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=2",
+    "chapter": 2,
+    "isPractice": true,
+    "encounter": "镜翅蛾后",
+    "fullHP": 172,
+    "joystickTouchDistance": 0.46,
+    "errors": [],
+    "trustedTouch": true,
+    "sourceFilesVerified": 12
+   },
+   {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=3",
+    "chapter": 3,
+    "isPractice": true,
+    "encounter": "失拍钟王",
+    "fullHP": 226,
+    "joystickTouchDistance": 0.46,
+    "errors": [],
+    "trustedTouch": true,
+    "sourceFilesVerified": 12
+   },
+   {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=queen",
+    "chapter": 2,
+    "isPractice": true,
+    "encounter": "镜翅蛾后",
+    "fullHP": 172,
+    "joystickTouchDistance": 0.46,
+    "errors": [],
+    "trustedTouch": true,
+    "sourceFilesVerified": 12
+   }
+  ],
+  "trustedStartAndComboPauseResume": true,
+  "loadedSourceSha256": {
+   "chapter-trial.html": "89aac32f14a6272094b0f594abc7fe81f7b2d7b0c9ce3d67d2c27a2b9e1b0bb2",
+   "atelier/trial-main.js": "04d0782334333bc8062efcb02b2073daa0a4091fe00d614b085fddaa94e14c18",
+   "atelier/audio.js": "52d0c973b02049e6011d8ec4f73712ae4e032a1f02a787779bdc9cfdfa5751a1",
+   "atelier/tower-art.js": "b3723a09e8d4d75925c129e647d71bc59f5f87318e51464cded33b5a3eb3c805",
+   "atelier/chapter-boss-practice.js": "a0ec4c9aa721f081c0b49945a00f786aa3df24538fcba215130397a92d5c3864",
+   "atelier/ward-hunt.js": "2ec13bafa13976101a9911f170bc9f8e2b98db075bf68b25337fd08b61e59807",
+   "atelier/clock-sovereign-art.js": "c6739749659aca73ae06473019ff91566791be8d97951d275ecef4a934b27da5",
+   "atelier/chapter-art.js": "47f8e58507f493c6f4c7a5cea91b45110292000c4f5ea65368e3fedd517e4f08",
+   "atelier/ward-court-art.js": "af0b15ac7832126512de1da2556638307ebeecf38733c0b811f858ee24c766f2",
+   "atelier/corridor-rays.js": "8a994366b465d50bc623e67a2b45157b504b6bb7f4d42717b3b1d6a4ba6f0b20",
+   "atelier/garden-sovereign-art.js": "083a33f522bdb605f9fb02d889f01e6e27ed0eca9b50454c44c43b9aec81aec9",
+   "atelier/queen-spell-art.js": "ec44e1bf9a066befb87b56a96f81eeacfc7bc38f7d684cde9000fab35ef9ae87"
+  }
+ }
+}

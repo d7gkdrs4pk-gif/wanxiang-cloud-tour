@@ -1,3 +1,11 @@
+# 凤鸣山门｜项目状态 V1.88
+
+**怪诞小法师 W.19 · 三关首领魔法**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19) · [练习花园守卫](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=1) · [练习镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=2) · [练习失拍钟王](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=boss&chapter=3) · [手机画幅实录与对照](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w19/)
+
+运行源 `cfa3651`。温室守卫在锁点展开蔷薇和金色花蕊，近身用带刺藤镰横扫。蛾后展开彩窗翼冠，将折光汇成一束有亮芯的棱镜长矛。钟王召出悬钟与旋转时盘，带冠齿的波峰沿实际攻击半径向外扩张。三个独立入口从首领满血开始，练习结果单独结算。
+
+127 项自动测试通过。用同一组移动和施法输入复跑 W.18 与 W.19，三关正式战斗的出招时刻、命中与结算一致。公网 390×844 云端 Chromium 软件渲染录制三段连续 15 秒触控实战，温室、回廊、钟楼分别测得 21.00、23.21、21.52 FPS。移动 WebKit 已验证正式入口与三个首领练习的触控操作。实体 iPhone 和微信真机尚未实测。
+
 # 凤鸣山门｜项目状态 V1.87
 
 **怪诞小法师 W.18 · 守界精英与首领追击**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18) · [第三关倒影钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=wards&chapter=3) · [直接练习蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=queen) · [手机画幅实录与测试](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w18/)

@@ -2,15 +2,15 @@
 
 玩家扮演一名边走边扭、帽子几乎要掉下来的小法师。在一座明亮的彩色花园里，靠走位把怪群引到合适的位置，再把这局学会的法术接在同一把杖上。第一发冰剑就该好看。到守卫出现时，玩家应该能说出自己改过哪两个连接，以及为什么这样打。
 
-## 章节冒险 · W.18
+## 章节冒险 · W.19
 
-玩家可以选择攻打结界的顺序，沿途寻找本局遗物。四处守界精英全部击败后，回到祭台手动召唤本关首领。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18)
+玩家可以选择攻打结界的顺序，沿途寻找本局遗物。四处守界精英全部击败后，回到祭台手动召唤本关首领。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19)
 
 | 关卡 | 地图与遭遇 | 首胜奖励 |
 | --- | --- | --- |
-| [万色温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=wards&chapter=1) | 四处各一只精英。角冠菇卫冲锋，晶冠菇卫和金伞卫在近处蓄力震地。玩家从霜尖杖和两枚组合位起步。 | 花园守卫掉落雷电书页，开放分岔杖头与发条诱饵。 |
-| [琉璃回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=wards&chapter=2) | 四处共五只守卫。北钟结界有槌卫与铜铃侍，走位时还需避开水闸光轨。可绕去沉晶池恢复，或从旧水轮取发条蛙。 | 镜翅蛾后掉落镜像书页，并赋予法杖觉醒资格。玩家可在结算页或章节入口点「觉醒法杖」。 |
-| [倒影钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=wards&chapter=3) | 四处共六只守卫。天平和分针结界有两只守卫，钟波和冲锋会交错。双面司钟仍提供钟楼专属遗物。 | 击败失拍钟王，收藏钟楼印记。 |
+| [万色温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=wards&chapter=1) | 四处各一只精英。角冠菇卫冲锋，晶冠菇卫和金伞卫在近处蓄力震地。玩家从霜尖杖和两枚组合位起步。 | 花园守卫掉落雷电书页，开放分岔杖头与发条诱饵。 |
+| [琉璃回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=wards&chapter=2) | 四处共五只守卫。北钟结界有槌卫与铜铃侍，走位时还需避开水闸光轨。可绕去沉晶池恢复，或从旧水轮取发条蛙。 | 镜翅蛾后掉落镜像书页，并赋予法杖觉醒资格。玩家可在结算页或章节入口点「觉醒法杖」。 |
+| [倒影钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w19&practice=wards&chapter=3) | 四处共六只守卫。天平和分针结界有两只守卫，钟波和冲锋会交错。双面司钟仍提供钟楼专属遗物。 | 击败失拍钟王，收藏钟楼印记。 |
 
 首胜把新法术永久写入可选法术池。每局重新学习和精修。选做实验按实际施放、实际扣血判定，完成后即使倒下或主动收杖，也可以在结算时保存发现。正式试玩观察首胜后是否主动续关、第二关首分钟是否重编法术、阵亡原因与通关后是否带镜像重玩。跨局金币商店排在有可选法杖或外观商品的阶段。
 
