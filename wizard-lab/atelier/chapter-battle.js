@@ -1,9 +1,9 @@
 import { bridgePiers } from './corridor-bridges.js?v=w11';
 import { BATTLE_OBSTACLES } from './rules.js?v=w05';
-import { advanceChapterPacks } from './chapter-packs.js?v=w15';
-import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w11';
+import { advanceChapterPacks } from './chapter-packs.js?v=w17';
+import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w17';
 import { WizardBattle } from './simulation.js?v=w13';
-import { TrialBattle } from './trial-battle.js?v=w14';
+import { TrialBattle } from './trial-battle.js?v=w17';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const chapters = {
@@ -63,7 +63,7 @@ export class ChapterBattle extends TrialBattle {
     this._applyWaveRules();
     if (this.chapter === 2) {
       this.championSpawned = true; // The two corridor chiefs have their own clock.
-      this.rules.elite = { ...this.rules.elite, at: 390, hp: 115, radius: 1.45, cooldown: 2.65 };
+      this.rules.elite = { ...this.rules.elite, at: 390, hp: 155, radius: 1.45, cooldown: 2.65 };
       // Seed initial contacts using the same legal growth and damage rules as later packs.
       this.enemies = [];
       this.events = [];
@@ -131,13 +131,16 @@ export class ChapterBattle extends TrialBattle {
   _applyWaveRules() {
     if (this.chapter !== 2) {
       super._applyWaveRules();
-      if (this.chapter === 1) this.rules.mobs.initialCap = [20, 25, 30, 34][this.waveIndex] + 1;
+      if (this.chapter === 1) {
+        const extra = this.exploration ? 33 + 2 * this.exploration.destroyed : 0;
+        this.rules.mobs.initialCap = Math.max([20, 25, 30, 34][this.waveIndex], extra) + 1;
+      }
       return;
     }
     const wave = corridorWaves[this.finalSurge ? 4 : this.waveIndex];
     this.progress.waveLabel = wave.label;
     const seals = this.exploration?.destroyed;
-    const cap = seals == null ? wave.cap : Math.max(wave.cap, [32, 35, 38, 40, 40][seals]);
+    const cap = seals == null ? wave.cap : Math.max(wave.cap, [32, 38, 40, 42, 44][seals]);
     const interval = seals == null ? wave.interval : Math.min(wave.interval, 1.02 - seals * .08);
     // Two reserved places allow the normal enemy pool to also carry boss reflections.
     this.rules.mobs = { ...this.rules.mobs, initialCap: cap + 3,
@@ -196,6 +199,12 @@ export class ChapterBattle extends TrialBattle {
     const cap = this.rules.mobs.initialCap - 3;
     if (this.enemies.filter(e => !e.dead && !e.elite).length >= cap) return false;
     const corridorGrowth = !position && !this.elite.spawned;
+    // Reserve the remaining places for the incoming ranks. Slow stragglers
+    // behind bridge piers otherwise occupy the pool throughout a crossing.
+    if (corridorGrowth && this.wardPaths) {
+      const stragglers = this.enemies.filter(e => !e.dead && !e.packMember && !e.combatRank && !e.bridgeGroup);
+      if (stragglers.length >= 6 + this.exploration.destroyed) return false;
+    }
     const next = this.growthCount + 1;
     const point = corridorGrowth && next % 3 !== 0 ? this._laneEntrance(next % 2 ? -1 : 1) : position;
     const enemy = this._corridorMob(point, type);
@@ -400,7 +409,8 @@ export class ChapterBattle extends TrialBattle {
     const seals = !queen && this.exploration ? this.exploration.destroyed : null;
     const stagger = seals != null && this.rayVolley > 0 && (seals >= 2 || this.rayVolley % 2 === 1);
     const twin = queen ? queen.hp <= queen.maxHp * 2 / 3 : stagger;
-    const paths = corridorPaths(this, queen, twin, this.rayVolley % 2);
+    const counter = queen && this.regentPressure;
+    const paths = corridorPaths(this, queen, twin, this.rayVolley % 2, counter);
     if (!paths.length) {
       const range = queen && distance(queen, this.player);
       if (range >= 1.55 && range <= 7.6) {
@@ -410,17 +420,18 @@ export class ChapterBattle extends TrialBattle {
       this.nextRayAt = this.time + .6;
       return;
     }
-    const duration = queen ? (twin ? 1.32 : 1.05) : this.rayVolley ? 1.25 : 1.55;
+    const duration = counter ? 1.02 : queen ? (twin ? 1.32 : 1.05) : this.rayVolley ? 1.25 : 1.55;
     const damage = queen ? 11 : this.rayVolley ? 7 : 5;
     this.rays = paths.map((path, index) => {
-      const warning = duration + (stagger && index === 1 ? .9 : 0);
+      const delay = counter ? .82 : stagger ? .9 : 0;
+      const warning = duration + (index === 1 ? delay : 0);
       return { ...path, id: ++this._id, ownerId: queen?.id ?? null,
         phase: 'warning', remaining: warning, duration: warning, damage };
     });
     this._event('corridorRayWarn', { volley: ++this.rayVolley, twin: this.rays.length > 1,
-      staggered: stagger && this.rays.length > 1, originKind: queen ? 'queen' : 'gate', ownerId: queen?.id ?? null }, duration);
+      staggered: (stagger || Boolean(counter)) && this.rays.length > 1, originKind: queen ? 'queen' : 'gate', ownerId: queen?.id ?? null }, duration);
     const interval = seals == null ? (this.finalSurge ? 17 : this.waveIndex ? 23 : 29) : [13.5, 11, 9.5, 8.2, 8.2][seals];
-    this.nextRayAt = this.time + (queen ? 5.1 : interval);
+    this.nextRayAt = this.time + (counter ? (twin ? 4.65 : 4.25) : queen ? 5.1 : interval);
   }
 
   _updateEnemies(dt) {
@@ -452,7 +463,10 @@ export class ChapterBattle extends TrialBattle {
   }
 
   _tick(dt, input) {
-    advanceChapterPacks(this);
+    this.strideX = this.player.x;
+    this.strideY = this.player.y;
+    this.strideSeconds = dt;
+    advanceChapterPacks(this, input);
     if (this.chapter === 2 && this.phase === 'play' && !this.finalSurge && this.time + dt >= 310) {
       this.finalSurge = true;
       this._applyWaveRules();

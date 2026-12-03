@@ -1,4 +1,4 @@
-import { WindChapterBattle } from './wind-battle.js?v=w16';
+import { WindChapterBattle } from './wind-battle.js?v=w17';
 
 export class CorridorBossPractice extends WindChapterBattle {
   constructor({ seed = 832, obstacles, comboAwakened = false } = {}) {
@@ -9,6 +9,7 @@ export class CorridorBossPractice extends WindChapterBattle {
     this.events.length = 0;
     this.stats.maxEnemies = 0;
     this.nextChampion = this.champions.length;
+    this.regentPressure = true;
     this._spawnClock = Infinity;
     this.finalSurge = true;
     this._applyWaveRules();

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ecebdc">
-  <title>怪诞小法师 · 万色魔法园 W.16</title>
+  <title>怪诞小法师 · 万色魔法园 W.17</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23453156'/%3E%3Cellipse cx='34' cy='32' rx='9' ry='17' fill='%23ffd85a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="atelier/style.css?v=w051">
   <link rel="stylesheet" href="atelier/trial.css?v=w06">
   <link rel="stylesheet" href="atelier/trial-feedback.css?v=w061">
   <link rel="stylesheet" href="atelier/chapter.css?v=w16">
   <link rel="stylesheet" href="atelier/equipment.css?v=w09">
-  <link rel="stylesheet" href="atelier/exploration.css?v=w15">
+  <link rel="stylesheet" href="atelier/exploration.css?v=w17">
   <script type="importmap">{"imports":{"three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
 </head>
 <body data-campaign="true">
@@ -75,6 +75,10 @@
         <svg aria-hidden="true" viewBox="0 0 22 24"><path d="m11 1 7 10-7 8-7-8Z M2 17l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m11 6 3 5-3 4-3-4Z" fill="currentColor"/></svg>
         <span id="summon-label">召唤守卫</span>
       </button>
+      <button id="counter-flask" class="counter-flask" type="button" aria-label="掷反咒瓶，清除身边飞弹并震退小怪" hidden>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m13 3 7 1-1 6 4 5c6 9-4 15-12 11-6-3-5-9 0-13l2-2Z" fill="#a4edda" stroke="#274e55" stroke-width="2"/><path d="m9 18 6 1 6-2c5 8-6 11-10 7Z" fill="#208987"/><path d="m16 13-4 8h4l-1 4 6-9h-5l2-3Z" fill="#fff1ac"/><path d="m13 4 7 1" stroke="#c88844" stroke-width="4"/></svg>
+        <span>掷反咒瓶</span>
+      </button>
       <button id="deploy-lure" class="lure-action" type="button" aria-label="放下发条诱饵，剩余一枚" disabled hidden>
         <svg aria-hidden="true" focusable="false" viewBox="0 0 40 40"><use href="#gear-symbol-frog"></use></svg>
         <span><strong>发条诱饵</strong><small id="lure-status">放置 ×1</small></span>
@@ -116,15 +120,15 @@
       <button id="start" class="primary">进入试炼 <span aria-hidden="true">↗</span></button>
       <details id="start-notes" class="chapter-notebook"><summary>查看冒险手记</summary><div id="start-research" class="field-notes"></div><p id="chapter-record"></p><p id="bridge-record" hidden></p></details>
       <nav class="entry-links" aria-label="试玩入口">
-        <a id="garden-entry" class="text-link" href="chapter-trial.html?v=w16&amp;practice=wards&amp;chapter=1">试玩温室结界</a>
-        <a id="explore-entry" class="text-link" href="chapter-trial.html?v=w16&amp;practice=wards&amp;chapter=2">试玩回廊结界</a>
-        <a id="bridge-entry" class="text-link" href="chapter-trial.html?v=w16&amp;practice=bridge">试试冰雷桥头</a>
-        <a id="equipment-entry" class="text-link" href="chapter-trial.html?v=w16&amp;practice=gear">试用杖头与诱饵</a>
-        <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w16" hidden>返回正式冒险</a>
-        <a id="corridor-entry" class="text-link" href="chapter-trial.html?v=w16&amp;practice=2">单独试玩回廊</a>
-        <a id="tower-entry" class="text-link" href="chapter-trial.html?v=w16&amp;practice=wards&amp;chapter=3">试玩钟楼结界</a>
-        <a id="queen-entry" class="text-link" href="chapter-trial.html?v=w16&amp;practice=queen" hidden>直接练习回廊首领</a>
-        <a id="wind-entry" class="text-link" href="chapter-trial.html?v=w16&amp;practice=wind">试试风系组合</a>
+        <a id="garden-entry" class="text-link" href="chapter-trial.html?v=w17&amp;practice=wards&amp;chapter=1">试玩温室结界</a>
+        <a id="explore-entry" class="text-link" href="chapter-trial.html?v=w17&amp;practice=wards&amp;chapter=2">试玩回廊结界</a>
+        <a id="bridge-entry" class="text-link" href="chapter-trial.html?v=w17&amp;practice=bridge">试试冰雷桥头</a>
+        <a id="equipment-entry" class="text-link" href="chapter-trial.html?v=w17&amp;practice=gear">试用杖头与诱饵</a>
+        <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w17" hidden>返回正式冒险</a>
+        <a id="corridor-entry" class="text-link" href="chapter-trial.html?v=w17&amp;practice=2">单独试玩回廊</a>
+        <a id="tower-entry" class="text-link" href="chapter-trial.html?v=w17&amp;practice=wards&amp;chapter=3">试玩钟楼结界</a>
+        <a id="queen-entry" class="text-link" href="chapter-trial.html?v=w17&amp;practice=queen" hidden>直接练习回廊首领</a>
+        <a id="wind-entry" class="text-link" href="chapter-trial.html?v=w17&amp;practice=wind">试试风系组合</a>
       </nav>
     </div>
   </section>
@@ -194,7 +198,7 @@
   <div id="spell-drag-ghost" hidden aria-hidden="true"></div>
   <script type="module" src="atelier/spell-page-stamp.js?v=w08"></script>
   <script type="module">
-    import('./atelier/trial-main.js?v=w16').catch(error => {
+    import('./atelier/trial-main.js?v=w17').catch(error => {
       document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';
       const retry = document.getElementById('retry');
       retry.hidden = false;

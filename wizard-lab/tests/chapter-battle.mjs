@@ -91,7 +91,7 @@ test('glasswing queen sheds killable reflections at distinct HP thresholds', () 
   assert.equal(boss.combatName, '镜翅蛾后');
   const attack = amount => battle._damageEnemy(boss, amount, 'sword', 123, battle.player);
   for (const layer of [1, 2]) {
-    attack(39);
+    attack(boss.maxHp/3 + 1);
     battle._updateEnemies(1 / 60);
     const event = battle.events.filter(e => e.type === 'chapterSplit').at(-1);
     assert.equal(event.split, layer);
@@ -159,7 +159,7 @@ test('the queen needs line of sight and refracts into a locked cross below two t
   assert.equal(battle.rays[0].fromX, queen.x);
   battle._updateCorridorRays(1.1);
   battle._updateCorridorRays(.33);
-  battle._damageEnemy(queen, 40, 'lightning', 123, battle.player);
+  battle._damageEnemy(queen, queen.maxHp/3 + 1, 'lightning', 123, battle.player);
   battle.time = battle.nextRayAt;
   battle._updateCorridorRays(.02);
   assert.equal(battle.rays.length, 2);

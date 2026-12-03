@@ -1,25 +1,26 @@
+import { forecastFoot } from './encounter-aim.js?v=w17';
 import { guardianClearance, WardNavigation } from './ward-navigation.js?v=w16';
 import { WizardBattle } from './simulation.js?v=w13';
 import { createWardChests, openWardChest, withWardRelics } from './ward-relics.js?v=w15';
 
 const chapters = {
   1: { kind:'garden', altar:'花冠祭台', boss:'花园守卫', wards:[
-    ['horn','角冠结界', 12.4,14.3, [['角冠菇卫','rush',13]]],
-    ['spore','孢灯结界', -13,9.3, [['晶冠菇卫','pulse',16,0]]],
-    ['briar','绯棘结界', -12.2,-14.4, [['绯棘卫','rush',15]]],
-    ['pollen','花粉结界', 13.8,-9.8, [['金伞卫','pulse',16]]],
+    ['horn','角冠结界', 12.4,14.3, [['角冠菇卫','rush',19]]],
+    ['spore','孢灯结界', -13,9.3, [['晶冠菇卫','pulse',23,0]]],
+    ['briar','绯棘结界', -12.2,-14.4, [['绯棘卫','rush',22]]],
+    ['pollen','花粉结界', 13.8,-9.8, [['金伞卫','pulse',23]]],
   ]},
   2: { kind:'corridor', altar:'潮镜祭台', boss:'镜翅蛾后', wards:[
-    ['sluice','东闸结界', 13.2,12.8, [['唤潮铜铃','summon',19,0]]],
-    ['foundry','西炉结界', -13,10.4, [['棱角晶羊','rush',22,1]]],
-    ['belfry','北钟结界', 12,-10.9, [['巡桥槌卫','pulse',17],['铜铃侍','summon',12]]],
-    ['glass','碎镜结界', -12.8,-16.4, [['棱镜角卫','rush',24]]],
+    ['sluice','东闸结界', 13.2,12.8, [['唤潮铜铃','summon',28,0]]],
+    ['foundry','西炉结界', -13,10.4, [['棱角晶羊','rush',31,1]]],
+    ['belfry','北钟结界', 12,-10.9, [['巡桥槌卫','pulse',25],['铜铃侍','summon',18]]],
+    ['glass','碎镜结界', -12.8,-16.4, [['棱镜角卫','rush',34]]],
   ]},
   3: { kind:'tower', altar:'定音钟座', boss:'失拍钟王', wards:[
-    ['clapper','钟舌结界', 10.9,16.9, [['晨钟守卫','chime',24]]],
-    ['balance','天平结界', -13.4,9.8, [['双面司钟','chime',31,0],['报时矛卫','rush',17]]],
-    ['dial','时盘结界', -14.1,-14.9, [['铜槌重卫','pulse',29]]],
-    ['gear','分针结界', 11.8,-10.6, [['逆拍钟侍','chime',23],['长针角卫','rush',20]]],
+    ['clapper','钟舌结界', 10.9,16.9, [['晨钟守卫','chime',34]]],
+    ['balance','天平结界', -13.4,9.8, [['双面司钟','chime',43,0],['报时矛卫','rush',25]]],
+    ['dial','时盘结界', -14.1,-14.9, [['铜槌重卫','pulse',40]]],
+    ['gear','分针结界', 11.8,-10.6, [['逆拍钟侍','chime',32],['长针角卫','rush',28]]],
   ]},
 };
 const engageRadius = 5.8;
@@ -45,7 +46,7 @@ function createSeals(battle, layout) {
       const guard = WizardBattle.prototype._spawnMob.call(battle,start,move === 'rush' ? 'mote' : 'sprout');
       Object.assign(guard, {wardId:id,wardMove:move,wardX:start.x,wardY:start.y,wardMode:'idle',wardActive:false,wardTell:null,
         study, combatRank:'elite', combatName:guardName, chapterRole:guardName === '双面司钟' ? 'bell-keeper' : 'ward-'+move,
-        hp,maxHp:hp, r:.35, speed:move === 'rush' ? .76 : .54, damage:3 + battle.chapter,
+        hp,maxHp:hp, r:.35, speed:move === 'rush' ? 1.12 : .94, damage:3 + battle.chapter,
         wardReady:0});
       return guard;
     });
@@ -63,24 +64,31 @@ function sealView(seal) {
 
 function startTell(battle, guard) {
   const move = guard.wardMove, p = battle.player, dist = distance(p,guard);
-  if (dist > (move === 'pulse' ? 2.35 : 5.4)) return;
+  if (dist > 6.15) return;
   if (move === 'chime') {
     battle._scheduleChime(guard.id,guard,4.45,6);
-    guard.wardReady = battle.time + 6.8;
+    guard.wardReady = battle.time + 5.6;
     return;
   }
   let toX = guard.x, toY = guard.y;
   const duration = move === 'rush' ? .95 : move === 'pulse' ? 1.05 : 1.15;
   if (move === 'rush') {
     if (dist < .1) return;
-    const ux=(p.x-guard.x)/dist, uy=(p.y-guard.y)/dist;
+    const mark=forecastFoot(battle,.72);
+    const dx=mark.x-guard.x,dy=mark.y-guard.y,aimDistance=Math.hypot(dx,dy);
+    if(aimDistance<.1)return;
+    const ux=dx/aimDistance,uy=dy/aimDistance;
     if(!battle.wardPaths.get(guard.wardId).canTravel(guard,p))return;
-    for(let step=.12;step <= Math.min(4.6,dist+.6);step+=.12) {
+    for(let step=.12;step <= Math.min(6.1,aimDistance+.65);step+=.12) {
       const x = guard.x + ux*step, y = guard.y + uy*step;
       if (!battle.terrainLegal(x,y,guardianClearance)) break;
       toX=x;toY=y;
     }
     if (Math.hypot(toX-guard.x,toY-guard.y)<.45) return;
+  }
+  if(move==='pulse' && dist>2.55) {
+    setEruption(battle,guard,'seed-burst',1.14,1.07);
+    return;
   }
   guard.wardTell = {phase:'warning',fromX:guard.x,fromY:guard.y,toX,toY,
     radius:move === 'rush' ? .42 : move === 'pulse' ? 1.9 : .9, duration,remaining:duration,hit:false};
@@ -93,6 +101,14 @@ function startTell(battle, guard) {
   battle._event('wardWarn',{enemyId:guard.id,wardId:guard.wardId,move,x:guard.x,y:guard.y},duration);
 }
 
+function setEruption(battle, enemy, pattern, radius, duration) {
+  const mark=forecastFoot(battle,duration*.85);
+  enemy.wardTell={pattern,phase:'warning',fromX:mark.x,fromY:mark.y,toX:mark.x,toY:mark.y,
+    radius,duration,remaining:duration,hit:false};
+  battle._event('wardWarn',{enemyId:enemy.id,wardId:enemy.wardId,move:enemy.wardMove,
+    pattern,x:mark.x,y:mark.y},duration);
+}
+
 function advanceTell(battle,guard,dt) {
   const tell=guard.wardTell, move=guard.wardMove;
   tell.remaining=Math.max(0,tell.remaining-dt);
@@ -100,7 +116,15 @@ function advanceTell(battle,guard,dt) {
     if(tell.remaining>0)return;
     tell.phase='strike';
     tell.duration=tell.remaining=move==='rush' ? Math.max(.22,Math.hypot(tell.toX-tell.fromX,tell.toY-tell.fromY)/6) : .32;
-    battle._event('wardStrike',{enemyId:guard.id,wardId:guard.wardId,move,x:guard.x,y:guard.y},tell.duration);
+    const origin={x:tell.fromX,y:tell.fromY};
+    battle._event('wardStrike',{enemyId:guard.id,wardId:guard.wardId,move,pattern:tell.pattern,x:origin.x,y:origin.y},tell.duration);
+    if(tell.pattern) {
+      if(distance(origin,battle.player)<=tell.radius+battle.player.r) {
+        const root=move==='sweep';
+        tell.hit=battle._hurtPlayer(root?guard.damage:6+battle.chapter,origin,root?'garden-root-bloom':'ward-seed-burst',guard.id);
+      }
+      return;
+    }
     if(move==='pulse' && distance(guard,battle.player)<=tell.radius+battle.player.r &&
        (tell.gapAngle===undefined || !withinArc(guard,battle.player,tell.gapAngle,tell.gapHalfAngle)))
       battle._hurtPlayer(5+battle.chapter,guard,'ward-pulse',guard.id);
@@ -121,7 +145,7 @@ function advanceTell(battle,guard,dt) {
   }
   if(tell.remaining===0) {
     guard.wardTell=null;
-    guard.wardReady=battle.time+(move==='summon'?7.5:move==='sweep'?2.55:4.5);
+    guard.wardReady=battle.time+(guard.rootEcho ? .16 : move==='summon'?5.6:move==='sweep'?2.35:3.45);
   }
 }
 
@@ -131,7 +155,19 @@ function updateRootSweep(battle, boss, dt) {
     return;
   }
   const p=battle.player, radius=2.35;
-  if(battle.time<boss.wardReady || distance(boss,p)>radius+p.r)return;
+  if(battle.time<boss.wardReady)return;
+  if(boss.rootEcho) {
+    boss.rootEcho=false;
+    setEruption(battle,boss,'root-echo',1.26,.94);
+    return;
+  }
+  const range=distance(boss,p);
+  if(range>7.8)return;
+  if(range>radius+p.r) {
+    boss.rootEcho=boss.hp<=boss.maxHp*.5;
+    setEruption(battle,boss,'root-bloom',1.47,1.12);
+    return;
+  }
   const side=boss.sweepSide;
   const angle=Math.atan2(p.y-boss.y,p.x-boss.x)+side*.26;
   const duration=.98;
@@ -154,7 +190,8 @@ export function withWardHunt(Base) {
       this.wardPaths=new Map(seals.map(seal=>[seal.id,new WardNavigation(this,seal)]));
       this.guardAims=new WeakMap();
       this.championSpawned=true;
-      this.rules.elite={...this.rules.elite,at:Infinity};
+      this.regentPressure=true;
+      this.rules.elite={...this.rules.elite,at:Infinity,hp:[140,155,206][this.chapter-1]};
       if(this.chapter===2)this.nextRayAt=7;
       this._applyWaveRules();
     }
@@ -257,9 +294,15 @@ export function withWardHunt(Base) {
         if(!seal.engaged)continue;
         for(const g of seal.guardians) {
           if(g.dead)continue;
-          if(playerDistance<=engageRadius)g.wardMode='pursue';
-          else if(playerDistance>=retreatRadius && g.wardMode==='pursue')g.wardMode='return';
-          if(g.wardMode==='return' && Math.hypot(g.x-g.wardX,g.y-g.wardY)<.015)g.wardMode='idle';
+          if(playerDistance<=engageRadius) {
+            if(!g.wardActive)g.wardReady=this.time+.55;
+            g.wardActive=true;
+            g.wardMode='pursue';
+          } else if(playerDistance>=retreatRadius && g.wardMode==='pursue')g.wardMode='return';
+          if(g.wardMode==='return' && !g.wardTell && Math.hypot(g.x-g.wardX,g.y-g.wardY)<.015) {
+            g.wardMode='idle';
+            g.wardActive=false;
+          }
           if(g.wardTell)advanceTell(this,g,dt);
           else if(this.time>=g.wardReady && g.frozenT<=0 && g.wardMode==='pursue')startTell(this,g);
           if(this.phase!=='play')return;

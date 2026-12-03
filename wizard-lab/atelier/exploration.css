@@ -94,3 +94,15 @@
 #order-comparison { margin:6px 0; padding:3px 9px; border-left:2px solid #b49fbb; color:#514258; font-size:12px; }
 #order-comparison summary { cursor:pointer; min-height:28px; line-height:28px; font-weight:650; }
 #order-comparison p { font-size:12px; margin:3px 0; }
+
+.counter-flask {
+  position:absolute; right:calc(100% + 2px); bottom:calc(100% + 11px);
+  display:flex; align-items:center; gap:2px; white-space:nowrap;
+  min-height:46px; padding:3px 8px 3px 4px; border:1px solid #85bbad; border-radius:15px;
+  line-height:1.2; font-family:inherit; font-size:12px; font-weight:700; color:#214c50;
+  background:linear-gradient(150deg,#eff9d6,#a8dfcc); box-shadow:0 2px 0 #497e78;
+  pointer-events:auto; touch-action:manipulation;
+}
+.counter-flask svg { width:28px; height:28px; }
+.counter-flask:active { transform:translateY(2px); }
+.counter-flask[hidden] { display:none; }

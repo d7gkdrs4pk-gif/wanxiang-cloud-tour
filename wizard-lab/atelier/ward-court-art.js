@@ -108,7 +108,20 @@ function arcBand(inner,outer,trimEnds,material){
   }
   return {mesh,update};
 }
-function newWarning() {
+// The same marked place on the floor opens into pitched rose thorns on impact.
+// Only the height changes, so the visible ring always keeps its damage radius.
+function flowerThorns(makeBatch) {
+  const batch=makeBatch();
+  for(let i=0;i<7;i++){
+    const a=.48+i*TAU/7;
+    const base=point(a,.18,.014), broad=point(a,.42,.26);
+    const tip=point(a+.16,.69+.10*(i%2),.60+.22*(i%3));
+    leaf(batch,base,broad,tip,.095,a,'#933c5a',i%2?'#f9af78':'#ee835e');
+  }
+  const stone=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
+  return batch.finish('破土的绯棘',stone);
+}
+function newWarning(makeBatch) {
   const root=new THREE.Group(), flat=g=>g.rotateX(-Math.PI/2);
   const material=(c,opacity)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true});
   const ink=material('#ffcd82',.94),wash=material('#a44251',.18);
@@ -117,7 +130,7 @@ function newWarning() {
   const circle=new THREE.Group();
   const disk=arcBand(0,1,false,wash),rim=arcBand(.935,1,true,ink);
   circle.add(disk.mesh,rim.mesh);rim.mesh.position.y=.004;
-  root.add(lane,circle);root.visible=false;root.renderOrder=2;
+  root.add(lane,circle);let thorns;root.visible=false;root.renderOrder=2;
   function update(e,now){
     const t=e.wardTell, rush=e.wardMove==='rush',strike=t.phase==='strike';
     root.visible=true;lane.visible=rush;circle.visible=!rush;
@@ -132,6 +145,16 @@ function newWarning() {
     }
     root.scale.set(t.radius,1,rush?Math.max(.01,Math.hypot(dx,dy)):t.radius);
     const fraction=1-Math.min(1,t.remaining/Math.max(.001,t.duration));
+    const bloom=t.pattern==='root-bloom'||t.pattern==='root-echo'||t.pattern==='seed-burst';
+    if(bloom && !thorns){thorns=flowerThorns(makeBatch);root.add(thorns);}
+    if(thorns){
+      thorns.visible=bloom;
+      if(bloom){
+        const spread=strike?.92+.08*Math.sin(Math.PI*fraction):.42+.29*fraction;
+        const height=strike?.30+.84*Math.sin(Math.PI*(.13+fraction*.86)):.08+.15*fraction;
+        thorns.scale.set(spread,height,spread);
+      }
+    }
     ink.color.set(strike?'#fff3ae':e.wardMove==='summon'?'#d8afff':'#ffa266');
     ink.opacity=strike?.98:.76+fraction*.21;
     wash.opacity=strike?.36:.12+fraction*.12+.027*Math.sin(now*9);
@@ -208,7 +231,7 @@ export function createWardCourt(parent,batchFactory,data,chapter) {
     if(!['won','lost','retired'].includes(s.phase)){
       for(const e of s.enemies){
         if(e.dead||!e.wardTell||e.wardMove==='chime')continue;
-        if(activeWarnings===warnings.length){const w=newWarning();warnings.push(w);root.add(w.root);}
+        if(activeWarnings===warnings.length){const w=newWarning(batchFactory);warnings.push(w);root.add(w.root);}
         warnings[activeWarnings++].update(e,now);
       }
     }

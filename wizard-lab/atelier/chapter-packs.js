@@ -6,7 +6,11 @@ const formations = {
   3: [[0, 0], [-.5, .37], [.5, .37], [-.94, .76], [.94, .76], [0, .92]],
 };
 const approachAngles = [-1.88, -1.26, 1.87, -1.53, 1.24];
-const pursuitRanks = [...formations[2], [-.52, 1.18], [.52, 1.30]];
+const fieldRanks = {
+  1: [...formations[1], [-1.6, .75], [1.6, .75], [-.58, 1.03], [.58, 1.03]],
+  2: [...formations[2], [-.52, 1.18], [.52, 1.30], [-1.66, 1.2], [1.68, 1.2]],
+  3: [...formations[3], [-1.4, 1.14], [1.4, 1.14], [-.63, 1.45], [.63, 1.45]],
+};
 // Two advancing flanks leave the opposite half of the aisle free.
 const flankOffsets = [-.91, 1.04, -.62, .77];
 
@@ -25,10 +29,89 @@ function packSites(battle, count, angle, formation) {
   return sites;
 }
 
-export function advanceChapterPacks(battle) {
+function spawnSites(battle, count, angle, formation) {
+  let best = [];
+  for (const turn of [0, -.45, .45, -1.4, 1.4, Math.PI]) {
+    const sites = packSites(battle, count, angle + turn, formation);
+    if (sites.length > best.length) best = sites;
+    if (best.length === count) break;
+  }
+  return best;
+}
+
+function countNearby(battle, radius) {
+  const {x, y} = battle.player;
+  return battle.enemies.reduce((n, e) => n + Number(!e.dead && (e.x-x)**2 + (e.y-y)**2 < radius**2), 0);
+}
+
+function advanceHuntPacks(battle, input) {
+  const state = battle.packClock, {beat, cycle} = state;
+  const chapter = battle.chapter, seals = battle.exploration.destroyed;
+  const boss = battle.elite.spawned, wave = chapter === 3 ? battle.wave : battle.waveIndex;
+  if (boss && battle.time < battle.elite.spawnedAt + 3) {
+    state.nextAt = battle.elite.spawnedAt + 3;
+    return;
+  }
+
+  // The garden rolls a broad line, the corridor feeds two offset files, and
+  // the tower advances in wedges. Each burst leaves an unoccupied flank and a
+  // gap before the next group. Boss escorts come in a single, smaller pulse.
+  const beats = boss ? 1 : chapter === 1 ? 3 : 4;
+  const rest = boss ? 5.8 : Math.max(2.7, 4.8 - .3 * chapter - .29 * seals);
+  const repeat = chapter === 1 ? 1.24 : chapter === 2 ? 1.12 : .98;
+  state.nextAt = battle.time + (beat + 1 >= beats ? rest : repeat);
+  state.beat = (beat + 1) % beats;
+  if (state.beat === 0) state.cycle++;
+
+  const closeLimit = boss ? 9 : 10 + 2 * chapter + seals;
+  if (countNearby(battle, 2.9) >= closeLimit) return;
+  // Leave the final part of a floor telegraph clear for the dodge.
+  if (battle.rays?.some(r => r.phase === 'flash' || r.remaining < .42) ||
+      battle.rings?.some(r => !r.hit && Math.abs(r.strikeAt - battle.time) < .38)) {
+    state.nextAt = battle.time + .65;
+    state.beat = beat; state.cycle = cycle;
+    return;
+  }
+
+  // Stragglers on a long crossing can catch up under their own movement and
+  // collision rules. Restore marching speed before they reach contact range.
+  for (const enemy of battle.enemies) {
+    if (enemy.dead || !enemy.marchSpeed || enemy.rangedCaster) continue;
+    const distance = Math.hypot(enemy.x-battle.player.x, enemy.y-battle.player.y);
+    enemy.speed = enemy.marchSpeed + Math.max(0, Math.min(1.35, (distance-5.5)*.24));
+  }
+  const nearby = countNearby(battle, 6.8);
+  const wanted = boss ? 8 + chapter * 2 : 22 + chapter * 3 + seals * 2;
+  const count = Math.min(wanted - nearby, boss ? 3 + chapter : 5 + chapter + Number(beat !== 0) + Math.min(2, seals));
+  if (count <= 0) return;
+  const moving = Math.hypot(input?.x || 0, input?.y || 0) > .18 && battle.player.moving;
+  const bearing = moving ? Math.atan2(input.y, input.x) : approachAngles[cycle % approachAngles.length];
+  const flank = boss ? .84 : flankOffsets[beat % flankOffsets.length];
+  const angle = bearing + (cycle % 2 ? -flank : flank);
+  const sites = spawnSites(battle, count, angle, fieldRanks[chapter]);
+
+  for (let i = 0; i < sites.length; i++) {
+    const rearGuard = !boss && beat > 0 && i === sites.length-1;
+    const enemy = battle._spawnMob(sites[i], rearGuard ? 'sprout' : 'mote');
+    if (!enemy) break;
+    if (enemy.combatRank) continue;
+    enemy.packMember = true;
+    if (boss) enemy.bossEscort = true;
+    const fresh = cycle === 0 && beat === 0;
+    const hp = fresh ? 1.65 : 1.7 + .18 * chapter + .26 * seals + .18 * wave;
+    enemy.r = rearGuard ? .23 : .19;
+    enemy.hp = enemy.maxHp = rearGuard ? hp + 2.2 : hp;
+    enemy.damage = rearGuard ? 4 + chapter : chapter === 1 ? 2 : 2 + chapter;
+    const pace = rearGuard ? .96 : chapter === 2 ? 1.51 : 1.24;
+    enemy.speed = enemy.marchSpeed = pace + .055 * chapter + .055 * seals + .07 * wave;
+  }
+}
+
+export function advanceChapterPacks(battle, input) {
   const state = battle.packClock;
-  if (battle.phase !== 'play' || !state || battle.time < state.nextAt ||
-      battle.elite.spawned || !Number.isFinite(battle._spawnClock) || battle.time + 14 >= battle.rules.elite.at) return;
+  if (battle.phase !== 'play' || !state || battle.time < state.nextAt || !Number.isFinite(battle._spawnClock)) return;
+  if (battle.wardPaths) return advanceHuntPacks(battle, input);
+  if (battle.elite.spawned || battle.time + 14 >= battle.rules.elite.at) return;
   const { beat, cycle } = state;
   const wave = battle.chapter === 3 ? battle.wave : battle.waveIndex;
   const seals = battle.exploration?.destroyed;
@@ -46,18 +129,9 @@ export function advanceChapterPacks(battle) {
   // A player already fighting at close range gets the gap between arrivals.
   // The tower needs more clearance to read its expanding rings.
   const closeLimit = battle.chapter === 3 ? 8 : pursuit ? 17 + seals : 14;
-  let close = 0;
-  for (const enemy of battle.enemies) {
-    const dx = enemy.x - battle.player.x, dy = enemy.y - battle.player.y;
-    if (!enemy.dead && dx * dx + dy * dy < 8.4 && ++close >= closeLimit) return;
-  }
+  if (countNearby(battle, Math.sqrt(8.4)) >= closeLimit) return;
   const angle = approachAngles[cycle % approachAngles.length] + (pursuit ? flankOffsets : [-.56, .52, -.05])[beat];
-  let sites = [];
-  for (const turn of [0, -.45, .45, -1.4, 1.4, Math.PI]) {
-    const candidate = packSites(battle, count, angle + turn, pursuit ? pursuitRanks : formations[battle.chapter]);
-    if (candidate.length > sites.length) sites = candidate;
-    if (sites.length === count) break;
-  }
+  const sites = spawnSites(battle, count, angle, pursuit ? fieldRanks[2] : formations[battle.chapter]);
   for (const site of sites) {
     const enemy = battle._spawnMob(site, 'mote');
     if (!enemy) break;

@@ -97,9 +97,13 @@ export class TrialBattle extends WizardBattle {
   }
 
   _spawnMob(position, type) {
-    // Once the guardian arrives, the existing pack stays alive. Reinforcements
-    // resume only after the player thins its escort enough to get a clear shot.
-    if (this.elite?.spawned && this.enemies.filter(e => !e.elite && !e.dead).length >= 5) return false;
+    // In a ward hunt, the pack director places the entire escort on a readable
+    // flank. Timed battles keep their original small reinforcement trickle.
+    if (this.elite?.spawned) {
+      if (this.wardPaths) {
+        if (!position) return false;
+      } else if (this.enemies.filter(e => !e.elite && !e.dead).length >= 5) return false;
+    }
     // The second wave increases the population cap from 10 to 15. Use its
     // first successful growth slot so an existing enemy never gains HP mid-hit.
     const spawnChampion = !this.elite?.spawned && this.waveIndex >= 1 && !this.championSpawned;

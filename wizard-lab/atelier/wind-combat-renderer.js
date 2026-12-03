@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { createCombatRenderer as createGardenRenderer } from './combat-renderer.js?v=w10';
 import { createStormglassArt } from './stormglass-art.js?v=w11';
-import { createCorridorCreatures } from './corridor-creatures.js?v=w15';
+import { createCorridorCreatures } from './corridor-creatures.js?v=w17';
+import { createHostileShotArt } from './hostile-shot-art.js?v=w17';
 
 const TAU = 2 * Math.PI;
 const clamp = value => Math.min(1, Math.max(0, value));
@@ -252,6 +253,7 @@ function gardenEvent(e) {
 }
 export function createCombatRenderer(options) {
   const corridor = createCorridorCreatures(options), stormglass = createStormglassArt(options);
+  const pressure = createHostileShotArt(options);
   const garden = createGardenRenderer({...options, enemyArt:corridor}), wind = createWindArt(options);
   let peakDrawCalls = 0, peakTriangles = 0;
   return {
@@ -262,15 +264,16 @@ export function createCombatRenderer(options) {
       corridor.finish();
       wind.update(s, events, opts.runId);
       stormglass.update(s, events, opts.runId);
+      pressure.update(s);
     },
     snapshot() {
-      const result = garden.snapshot(), extra = wind.snapshot(), creatures = corridor.snapshot(), frost = stormglass.snapshot();
-      const drawCalls = result.drawCalls + extra.drawCalls + creatures.drawCalls + frost.drawCalls, triangles = result.triangles + extra.triangles + creatures.triangles + frost.triangles;
+      const result = garden.snapshot(), extra = wind.snapshot(), creatures = corridor.snapshot(), frost = stormglass.snapshot(), threats = pressure.snapshot();
+      const drawCalls = result.drawCalls + extra.drawCalls + creatures.drawCalls + frost.drawCalls + threats.drawCalls, triangles = result.triangles + extra.triangles + creatures.triangles + frost.triangles + threats.triangles;
       peakDrawCalls = Math.max(peakDrawCalls, result.peakDrawCalls, drawCalls);
       peakTriangles = Math.max(peakTriangles, result.peakTriangles, triangles);
-      return {...result, drawCalls, triangles, peakDrawCalls, peakTriangles, windForms: extra, corridorCreatures: creatures, frostCircuitArt: frost};
+      return {...result, drawCalls, triangles, peakDrawCalls, peakTriangles, windForms: extra, corridorCreatures: creatures, frostCircuitArt: frost, pressureArt: threats};
     },
-    reset(id) { garden.reset(id); wind.reset(); corridor.reset(); stormglass.reset(); peakDrawCalls = peakTriangles = 0; },
-    dispose() { garden.dispose(); wind.dispose(); corridor.dispose(); stormglass.dispose(); }
+    reset(id) { garden.reset(id); wind.reset(); corridor.reset(); stormglass.reset(); pressure.reset(); peakDrawCalls = peakTriangles = 0; },
+    dispose() { garden.dispose(); wind.dispose(); corridor.dispose(); stormglass.dispose(); pressure.dispose(); }
   };
 }

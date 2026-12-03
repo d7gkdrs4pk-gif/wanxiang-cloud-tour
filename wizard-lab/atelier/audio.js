@@ -4,6 +4,7 @@ const MAX_VOICES = 8, MAX_TRACE = 120, MAX_KEYS = 1024;
 const number = (x, fallback = null) => Number.isFinite(x) ? x : fallback;
 const aliases = { dead: 'enemyDead', winner: 'won', win: 'won', wardBroken: 'tideSealBreak', wardSummoned: 'tideSummoned',
   wardTreasure: 'gardenTreasure', fieldRelicChosen: 'relicChosen', fieldBellReady: 'bellGuard',
+  flaskCaught: 'tideShard', flaskBurst: 'bellBlock',
   fieldBellBlock: 'bellBlock', wardWarn: 'eliteWindup', wardStrike: 'eliteImpact' };
 const notes = [523.25, 659.25, 783.99, 1046.5, 1174.66, 1318.51, 1567.98];
 const elements = ['ice', 'fire', 'lightning', 'wind', 'mirror'];

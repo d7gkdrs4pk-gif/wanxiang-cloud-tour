@@ -1,4 +1,5 @@
-import { WindChapterBattle } from './wind-battle.js?v=w16';
+import {forecastFoot} from './encounter-aim.js?v=w17';
+import { WindChapterBattle } from './wind-battle.js?v=w17';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const relics = [
@@ -49,7 +50,7 @@ export class MirrorChapterBattle extends WindChapterBattle {
     if (this.chapter !== 3) return super._applyWaveRules();
     const wave = waves[this.wave];
     this.progress.waveLabel = wave.label;
-    this.rules.mobs = { ...this.rules.mobs, initialCap: wave.cap + 2,
+    this.rules.mobs = { ...this.rules.mobs, initialCap: (this.exploration ? 36 + 2 * this.exploration.destroyed : wave.cap) + 2,
       initialInterval: wave.interval, finalInterval: wave.interval };
   }
 
@@ -61,7 +62,8 @@ export class MirrorChapterBattle extends WindChapterBattle {
       const guards = this.enemies.filter(e => !e.dead && !e.packMember && !e.combatRank).length;
       if (guards >= [6, 7, 8, 9, 10][this.wave]) return false;
     }
-    const escortLimit = this.champions[0].spawned && !this.champions[0].defeated ? 6 : waves[this.wave].cap;
+    const escortLimit = this.exploration ? this.rules.mobs.initialCap - 2 :
+      this.champions[0].spawned && !this.champions[0].defeated ? 6 : waves[this.wave].cap;
     if (this.enemies.filter(e => !e.dead && !e.elite).length >= escortLimit) return false;
     return super._spawnMob(position, type);
   }
@@ -202,8 +204,23 @@ export class MirrorChapterBattle extends WindChapterBattle {
     }
     for (const enemy of this.enemies) {
       if (enemy.dead || enemy.nextChime === undefined || this.time < enemy.nextChime) continue;
-      if (Math.hypot(this.player.x - enemy.x, this.player.y - enemy.y) > 6.8) continue;
       const isKing = enemy.chapterRole === 'bell-king';
+      if (Math.hypot(this.player.x - enemy.x, this.player.y - enemy.y) > (isKing && this.regentPressure ? 8 : 6.8)) continue;
+      if (isKing && this.regentPressure) {
+        const downbeat=enemy.hp<=enemy.maxHp*.5;
+        this._scheduleChime(enemy.id,enemy,5.5,12);
+        const mark=forecastFoot(this,1.25);
+        const dx=this.player.x-enemy.x,dy=this.player.y-enemy.y;
+        const bearing=Math.atan2(dy,dx),side=enemy.echoSide ?? 1;
+        // Leave the first eye and its echo at different points. A stationary
+        // player on the king is struck by the echo; either eye is still safe.
+        const echo=this._legalPoint(mark.x+1.65*Math.cos(bearing+side*.55),mark.y+1.65*Math.sin(bearing+side*.55),.15);
+        enemy.echoSide=-side;
+        this._scheduleChime(enemy.id,echo,3.35,9,2,.88);
+        if(downbeat)this._scheduleChime(enemy.id,enemy,5.9,12,3,2.06);
+        enemy.nextChime=this.time+(downbeat?6.35:5.65);
+        continue;
+      }
       this._scheduleChime(enemy.id, enemy, isKing ? 5.5 : 4.5, isKing ? 11 : 7);
       if (isKing) this._scheduleChime(enemy.id, enemy, 5.5, 11, 2, 1.15);
       enemy.nextChime = this.time + (isKing ? 6.6 : 7.5);
