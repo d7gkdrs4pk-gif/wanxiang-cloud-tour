@@ -136,7 +136,7 @@ export function withFrostCircuit(Base) {
     }
 
     _dischargeShell(shell, trigger) {
-      const nearby = this.enemies.filter(e => !e.dead && within(shell,e,shell.burstRadius) &&
+      const nearby = this._spellBodies().filter(e => !e.dead && within(shell,e,shell.burstRadius) &&
         clearSpellPath(this.obstacles,shell,e));
       nearby.sort((a,b) => Number(b === trigger)-Number(a === trigger) ||
         distanceSq(a,shell)-distanceSq(b,shell) || a.id-b.id);

@@ -1,4 +1,4 @@
-import { WindChapterBattle } from './wind-battle.js?v=w12';
+import { WindChapterBattle } from './wind-battle.js?v=w13';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const relics = [
@@ -19,14 +19,15 @@ const innerRadius = .85;
 const EPS = 1e-7;
 
 export class MirrorChapterBattle extends WindChapterBattle {
-  constructor({ seed, obstacles } = {}) {
-    super({ seed, obstacles, starter: 'ice', mirrorUnlocked: true });
+  constructor({ seed, obstacles, awakenedOpening = false } = {}) {
+    super({ seed, obstacles, starter: 'ice', mirrorUnlocked: true, spellSlots: awakenedOpening ? 3 : undefined });
+    this.awakenedOpening = awakenedOpening;
     this.chapter = 3;
     this.rules = { ...this.rules, version: 'W.08',
       elite: { ...this.rules.elite, at: kingAt, hp: 152, speed: 1.12 } };
     this.availableSchools = [...schoolIds];
-    this.ownedSpells = ['ice', 'mirror'];
-    this.progress.ranks.mirror = 1;
+    this.ownedSpells = awakenedOpening ? ['ice', 'mirror', 'lightning'] : ['ice', 'mirror'];
+    for (const id of this.ownedSpells) this.progress.ranks[id] = 1;
     this.spellChain = [...this.ownedSpells];
     this.spell = compileSpellChain(this.spellChain);
     this.champions = [{ kind: 'bell-keeper', name: '双面司钟', id: null, spawned: false, defeated: false }];
@@ -226,7 +227,7 @@ export class MirrorChapterBattle extends WindChapterBattle {
   }
 
   restart({ seed = this.seed } = {}) {
-    Object.assign(this, new MirrorChapterBattle({ seed, obstacles: this.obstacles }));
+    Object.assign(this, new MirrorChapterBattle({ seed, obstacles: this.obstacles, awakenedOpening: this.awakenedOpening }));
     return this.snapshot();
   }
 

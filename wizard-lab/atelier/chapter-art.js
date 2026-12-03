@@ -3,7 +3,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 import { createCorridorScenery } from './corridor-scenery.js?v=w11';
 import { createCorridorRays } from './corridor-rays.js?v=w12';
-import { createTideRelicArt } from './tide-relic-art.js?v=w12';
+import { createTideRelicArt } from './tide-relic-art.js?v=w13';
 
 export function geometryBatch() {
   const parts = [];

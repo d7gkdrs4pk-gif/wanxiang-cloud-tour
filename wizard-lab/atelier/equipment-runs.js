@@ -1,9 +1,9 @@
 import { withBridgeEncounter, startBridgePractice } from './bridge-encounter.js?v=w11';
-import { WindChapterBattle } from './wind-battle.js?v=w12';
-import { MirrorChapterBattle } from './mirror-chapter.js?v=w12';
-import { withForkedTip } from './equipment-battle.js?v=w09';
+import { WindChapterBattle } from './wind-battle.js?v=w13';
+import { MirrorChapterBattle } from './mirror-chapter.js?v=w13';
+import { withForkedTip } from './equipment-battle.js?v=w13';
 import { withClockworkLure } from './clockwork-lure.js?v=w12';
-import { withTideHunt } from './tide-hunt.js?v=w12';
+import { withTideHunt } from './tide-hunt.js?v=w13';
 
 const EquippedChapter = withClockworkLure(withForkedTip(WindChapterBattle));
 const EquippedTower = withClockworkLure(withForkedTip(MirrorChapterBattle));
@@ -21,12 +21,17 @@ const SalvageHunt = withTideHunt(withBridgeEncounter(SalvageChapter));
 const EquippedHunt = withTideHunt(EquippedBridgeChapter);
 
 export function createExplorePractice({obstacles, seed = 12021} = {}) {
-  return new EquippedHunt({chapter: 2, seed, obstacles, staffTip: 'plain', explorationPractice: true});
+  return new EquippedHunt({chapter: 2, seed, obstacles, staffTip: 'plain', spellSlots: 2, explorationPractice: true});
 }
 
 export function createCampaignBattle(options, equipmentUnlocked) {
+  // Existing corridor victory receipts already unlock the mirror page.
+  // The tower always starts on the awakened side of that same milestone.
+  const awakened = options.chapter === 3 || options.spellSlots === 3 || options.mirrorUnlocked;
+  options = {...options, spellSlots: awakened ? 3 : 2};
   if (options.chapter === 3) {
-    return equipmentUnlocked ? new EquippedTower(options) : new MirrorChapterBattle(options);
+    const tower = {...options, awakenedOpening: options.exploration !== false};
+    return equipmentUnlocked ? new EquippedTower(tower) : new MirrorChapterBattle(tower);
   }
   if (options.chapter === 2) {
     if (options.exploration === false) return equipmentUnlocked ? new EquippedBridgeChapter(options) : new BridgeChapter(options);

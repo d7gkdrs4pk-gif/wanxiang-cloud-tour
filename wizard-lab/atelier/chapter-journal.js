@@ -92,6 +92,8 @@ export function createChapterJournal(storage) {
       frostBookmark: chapters.length ? frostBookmark : null,
       frostRecords: {...frostRecords},
       mirrorUnlocked: chapters.length >= 2,
+      comboAwakened: chapters.length >= 2,
+      spellSlots: chapters.length >= 2 ? 3 : 2,
       towerSealUnlocked: chapters.length >= 3,
       completedChapters: chapters,
       completedExperiments: [...chapterExperiments].filter(([chapter, id]) =>

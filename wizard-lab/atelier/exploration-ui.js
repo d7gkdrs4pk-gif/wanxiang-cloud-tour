@@ -1,93 +1,127 @@
-// The compass follows the same screen-right and screen-down axes as the virtual stick.
+// Distances are measured on the floor. The arrow follows its projection into the fixed game camera.
 export function createExplorationUI(bounds, screenDepth) {
   const byId = id => document.getElementById(id);
   const compass = byId('explore-compass'), arrow = byId('compass-arrow');
   const title = byId('compass-title'), distance = byId('compass-distance'), progress = byId('compass-progress');
+  const meter = byId('seal-health'), fill = byId('seal-health-fill'), life = byId('seal-life');
   const summon = byId('summon-queen'), feedback = byId('explore-feedback');
   const map = byId('expedition-map'), chart = map.querySelector('.expedition-chart'), key = map.querySelector('.expedition-key');
   const text = (node, message) => { if (node.textContent !== message) node.textContent = message; };
   const hide = (node, value) => { if (node.hasAttribute('hidden') !== value) node.toggleAttribute('hidden', value); };
-  const range = (point, player) => Math.hypot(point.x - player.x, point.y - player.y);
-  let pinned = null, mapState = null, feedbackUntil = -1;
+  const range = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const altar = expedition => ({...expedition.altar, id:'altar', name:'潮镜祭台'});
+  const types = {seal:'破坏封印', loot:'可选宝物'};
+  let pinned = null, tab = 'seal', mapState = null, feedbackUntil = -1;
 
   function targetOf(expedition, player) {
-    if (expedition.collected === expedition.total) return {id:'altar', name:'潮镜祭台', ...expedition.altar};
-    const remaining = expedition.shards.filter(site => !site.collected);
-    return remaining.find(site => site.id === pinned) || remaining.reduce((best, site) =>
-      !best || range(site, player) < range(best, player) ? site : best, null);
+    if (pinned === 'altar' && expedition.destroyed === expedition.required) return altar(expedition);
+    const pinnedSite = expedition.seals.find(s => s.id === pinned && !s.destroyed) ||
+      expedition.shards.find(s => s.id === pinned && !s.collected);
+    if (pinnedSite) return pinnedSite;
+    if (expedition.destroyed === expedition.required) return altar(expedition);
+    return expedition.seals.reduce((best, seal) => !seal.destroyed &&
+      (!best || range(seal, player) < range(best, player)) ? seal : best, null);
   }
+
   function hud(expedition, player, time, active) {
     hide(byId('chapter-goal'), Boolean(expedition));
     hide(compass, !expedition);
     hide(summon, !(expedition?.canSummon && active));
     hide(feedback, !expedition || !active || time >= feedbackUntil);
     if (!expedition) return;
-    text(progress, '潮镜 ' + expedition.collected + '/' + expedition.total);
+    text(progress, '已破 ' + expedition.destroyed + '/' + expedition.required);
     if (expedition.summoned) {
-      hide(arrow, true);
-      compass.dataset.target = 'queen';
-      text(title, '击败镜翅蛾后');
-      text(distance, '');
+      hide(arrow, true); hide(meter, true);
+      compass.dataset.target = 'queen'; compass.dataset.kind = 'boss';
+      text(title, '击败镜翅蛾后'); text(distance, '');
       return;
     }
     const target = targetOf(expedition, player);
     if (!target) return;
-    const dx = target.x - player.x, dy = target.y - player.y;
-    const angle = Math.round(Math.atan2(dx, -dy * screenDepth) * 180 / Math.PI);
-    const facing = 'rotate(' + angle + 'deg)';
+    const kind = target.id === 'altar' ? 'altar' : target.maxHp ? 'seal' : 'loot';
+    const dx = target.x - player.x, dy = target.y - player.y, meters = Math.ceil(Math.hypot(dx, dy));
+    const facing = 'rotate(' + Math.round(Math.atan2(dx, -dy * screenDepth) * 180 / Math.PI) + 'deg)';
     if (arrow.style.transform !== facing) arrow.style.transform = facing;
     hide(arrow, false);
     if (compass.dataset.target !== target.id) compass.dataset.target = target.id;
+    if (compass.dataset.kind !== kind) compass.dataset.kind = kind;
     text(title, target.name);
-    text(distance, expedition.canSummon ? '已抵达' : Math.ceil(range(target, player)) + ' 米');
+    text(distance, kind === 'altar' && expedition.canSummon ? '已抵达' : meters + ' 米');
+    const engaged = kind === 'seal' && meters <= 6;
+    hide(meter, !engaged);
+    if (engaged) {
+      const health = Math.ceil(target.hp) + '/' + target.maxHp;
+      text(life, health);
+      const scale = 'scaleX(' + Math.max(0, target.hp / target.maxHp) + ')';
+      if (fill.style.transform !== scale) fill.style.transform = scale;
+    }
   }
+
   function picked(event, time) {
-    text(feedback, event.name + ' · ' + event.reward);
+    if (event.type === 'tideSealBreak') {
+      pinned = event.destroyed === event.required ? 'altar' : pinned;
+      feedback.dataset.kind = 'seal';
+      text(feedback, event.destroyed === event.required ? '三座封印已破 · 返回潮镜祭台' :
+        event.name + '已破 · ' + event.destroyed + '/' + event.required);
+    } else {
+      feedback.dataset.kind = 'loot';
+      text(feedback, event.name + ' · ' + event.reward);
+    }
     feedbackUntil = time + 3;
   }
-  function pin(point, kind, title) {
+
+  function pin(point, kind, label, visited = false, tracked = false) {
     const marker = document.createElement('i');
-    marker.className = kind;
-    marker.title = title;
+    marker.className = kind + (visited ? ' visited' : '') + (tracked ? ' tracked' : '');
+    marker.title = label;
     const x = (point.x - bounds.minX) / (bounds.maxX - bounds.minX);
     const y = (point.y - bounds.minY) / (bounds.maxY - bounds.minY);
     marker.style.left = (5 + 90 * x) + '%';
     marker.style.top = (5 + 90 * y) + '%';
     return marker;
   }
+
   function pause(expedition, player) {
     mapState = expedition ? {expedition, player} : null;
     hide(map, !expedition || expedition.summoned);
     if (map.hidden) return;
-    const target = targetOf(expedition, player);
-    const marks = [pin(expedition.altar, 'altar', '潮镜祭台')];
-    const rows = [];
-    for (const site of expedition.shards) {
-      const tracked = target?.id === site.id;
-      marks.push(pin(site, site.collected ? 'visited' : tracked ? 'tracked' : '', site.name));
-      const button = document.createElement('button'), reward = document.createElement('small');
-      button.type = 'button';
-      button.dataset.site = site.id;
-      button.disabled = site.collected;
-      button.setAttribute('aria-pressed', String(tracked));
-      button.textContent = (site.collected ? '✓ ' : tracked ? '➤ ' : '') + site.name + (site.collected ? '' : ' · ' + Math.ceil(range(site, player)) + ' 米');
-      reward.textContent = site.reward;
-      button.append(reward);
-      rows.push(button);
+    const target = targetOf(expedition, player), marks = [], rows = [];
+    for (const button of map.querySelectorAll('button[data-kind]')) {
+      const kind = button.dataset.kind;
+      button.setAttribute('aria-pressed', String(kind === tab));
+      text(button, types[kind] + ' ' + (kind === 'seal' ? expedition.destroyed + '/' + expedition.required :
+        expedition.collected + '/' + expedition.total));
     }
+    const sites = tab === 'seal' ? [...expedition.seals] : expedition.shards;
+    if (tab === 'seal' && expedition.destroyed === expedition.required) sites.unshift(altar(expedition));
+    for (const site of sites) {
+      const tracked = target?.id === site.id, done = site.destroyed || site.collected;
+      const button = document.createElement('button'), detail = document.createElement('small');
+      button.type = 'button'; button.dataset.site = site.id; button.disabled = Boolean(done);
+      button.setAttribute('aria-pressed', String(tracked));
+      button.textContent = (done ? '✓ ' : tracked ? '➤ ' : '') + site.name +
+        (done ? '' : ' · ' + Math.ceil(range(site, player)) + ' 米');
+      detail.textContent = site.id === 'altar' ? '召唤镜翅蛾后' : tab === 'loot' ? site.reward :
+        done ? '封印已破' : '耐久 ' + Math.ceil(site.hp) + '/' + site.maxHp;
+      button.append(detail); rows.push(button);
+    }
+    marks.push(pin(expedition.altar, 'altar', '祭台', false, target?.id === 'altar'));
+    for (const s of expedition.seals) marks.push(pin(s, 'seal', s.name, s.destroyed, s.id === target?.id));
+    for (const s of expedition.shards) marks.push(pin(s, 'loot', s.name, s.collected, s.id === target?.id));
     marks.push(pin(player, 'player', '你的位置'));
-    chart.replaceChildren(...marks);
-    key.replaceChildren(...rows);
+    chart.replaceChildren(...marks); key.replaceChildren(...rows);
   }
-  key.addEventListener('click', event => {
+  map.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || button.disabled || !mapState) return;
-    pinned = button.dataset.site;
+    if (button.dataset.kind) tab = button.dataset.kind;
+    else if (button.dataset.site) pinned = button.dataset.site;
+    else return;
     pause(mapState.expedition, mapState.player);
-    key.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    if (button.dataset.site) key.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
   });
   function reset() {
-    pinned = null; feedbackUntil = -1; mapState = null;
+    pinned = null; tab = 'seal'; feedbackUntil = -1; mapState = null;
     hide(feedback, true); hide(summon, true); hide(map, true);
   }
   return {hud, pause, picked, reset};

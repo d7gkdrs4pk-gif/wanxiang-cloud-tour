@@ -1,4 +1,4 @@
-import { WizardBattle } from './simulation.js?v=w10';
+import { WizardBattle } from './simulation.js?v=w13';
 import { BATTLE_RULES } from './rules.js?v=w05';
 import { SPELLS, SPELL_ORDER, compileSpellChain } from './spells.js?v=w057a';
 
@@ -11,14 +11,14 @@ const waves = [
 const bossAt = 255;
 const boss = { ...BATTLE_RULES.elite, at: bossAt, hp: 100, speed: 1.08, radius: 1.3 };
 const maxRank = 3;
-const requiredXp = level => Math.min(46, 19 + (level - 1) * 4);
-const strideBonus = count => .4 * (1 - .8 ** count);
-const tempoBonus = count => .25 * (1 - .8 ** count);
-const utilities = [
-  { key: 'vitality', title: '补帽花蜜', description: '本局生命上限增加 8，立即回复 14 点生命。' },
-  { key: 'stride', title: '弹簧鞋跟' },
-  { key: 'tempo', title: '节奏齿轮' },
-];
+function requiredXp(level) {
+  const levelsGained = level - 1;
+  return 19 + 5 * levelsGained + Math.floor(levelsGained ** 2 / 2);
+}
+const maxPassiveRank = 5;
+const strideBonus = count => .08 * Math.min(maxPassiveRank, count);
+const tempoBonus = count => .04 * Math.min(maxPassiveRank, count);
+const utilityTitles = { vitality: '补帽花蜜', stride: '弹簧鞋跟', tempo: '节奏齿轮', focus: '杖芯磨砺' };
 
 // Prospective rewards have their own seeded stream so reading the cards never
 // changes the positions or order of upcoming monsters.
@@ -38,7 +38,7 @@ function mirrorCast(rank, runeCount) {
   return { echoCount, echoShare: echoCount ? mirrorStrength[rank] * runeCount / echoCount : 0 };
 }
 
-function trainText(spellId, rank) {
+function trainText(spellId, rank, slots = 3) {
   if (spellId === 'mirror') {
     const single = Math.round(mirrorCast(rank, 1).echoShare * 100);
     const double = Math.round(mirrorCast(rank, 2).echoShare * 100);
@@ -48,7 +48,7 @@ function trainText(spellId, rank) {
     wind: '旋风转得更久，覆盖更宽。',
     fire: rank === 3 ? '火风每次施放最多可触发两次爆燃。' : '',
   };
-  return '作主体时提高威力，作辅咒时也增强命中。' + (special[spellId] || '') + '本局可接入 ' + rank + ' 枚。';
+  return '作主体时提高威力，作辅咒时也增强命中。' + (special[spellId] || '') + '当前可接入 ' + Math.min(rank, slots) + ' 枚。';
 }
 
 const learnText = {
@@ -70,7 +70,7 @@ export class TrialBattle extends WizardBattle {
     this.progress = {
       level: 1, xp: 0, nextXp: requiredXp(1), totalXp: 0, waveLabel: waves[0].label, championDefeated: false,
       ranks: Object.fromEntries(SPELL_ORDER.map(id => [id, Number(id === this.starter)])),
-      choices: [], upgrades: [], usedChains: [], utility: { vitality: 0, stride: 0, tempo: 0 },
+      choices: [], upgrades: [], usedChains: [], utility: { vitality: 0, stride: 0, tempo: 0, focus: 0 },
     };
     this.rewardRandom = rewardRandom(this.seed);
     this.castKeys = new Set();
@@ -164,7 +164,7 @@ export class TrialBattle extends WizardBattle {
     for (const id of SPELL_ORDER) {
       if (id !== carrier && id !== 'mirror' && spell.counts[id]) power += .1 * (ranks[id] - 1);
     }
-    return { trialPower: power, ...mirrorCast(ranks.mirror, spell.counts.mirror),
+    return { trialPower: power * (1 + .08 * this.progress.utility.focus), ...mirrorCast(ranks.mirror, spell.counts.mirror),
       fireLimit: ranks.fire === 3 ? 2 : 1 };
   }
 
@@ -240,13 +240,52 @@ export class TrialBattle extends WizardBattle {
     return '';
   }
 
+  _utilityCard(key) {
+    const p = this.progress, rank = p.utility[key] + 1;
+    let title = utilityTitles[key], description;
+    if (key === 'vitality') {
+      description = '生命上限 ' + this.player.maxHp + ' → ' + (this.player.maxHp + 8) + '。立即回复至多 14 点生命。';
+    } else if (key === 'focus') {
+      description = '本局杖芯提供的法术威力加成从 ' + ((rank - 1) * 8) + '% 提高到 ' + (rank * 8) + '%。';
+    } else {
+      title += ' · ' + rank + '/' + maxPassiveRank;
+      if (key === 'stride') {
+        const speed = this.rules.player.speed * (1 + strideBonus(rank));
+        description = '移动速度 ' + this.player.speed.toFixed(2) + ' → ' + speed.toFixed(2) + ' 米/秒。';
+      } else {
+        description = '当前组合的施法间隔 ' + this.castInterval(this.spellChain).toFixed(2)
+          + ' → ' + this.castInterval(this.spellChain, rank).toFixed(2) + ' 秒。';
+      }
+    }
+    return { id: p.level + ':utility:' + key, kind: 'utility', key, title, description };
+  }
+
+  grantTempoTreasure() {
+    const p = this.progress;
+    const key = p.utility.tempo < maxPassiveRank ? 'tempo' : 'focus';
+    p.utility[key]++;
+    // A pickup and a level can happen on the same combat tick. Keep the
+    // offered schools, and update only the card whose real effect changed.
+    const card = p.choices.findIndex(choice => choice.kind === 'utility' && choice.key === key);
+    if (card !== -1) {
+      if (key === 'tempo' && p.utility.tempo === maxPassiveRank) {
+        if (p.choices.some(choice => choice.key === 'focus')) p.choices.splice(card, 1);
+        else p.choices[card] = this._utilityCard('focus');
+      } else p.choices[card] = this._utilityCard(key);
+    }
+    return key === 'tempo' ? utilityTitles.tempo + ' · ' + p.utility.tempo + '/' + maxPassiveRank : '杖芯磨砺 · 法术威力 +8%';
+  }
+
   _offerChoices({ rankCap = maxRank, openingSchool, preferredTraining } = {}) {
     const p = this.progress;
     const newSpells = this.ownedSpells.length < this.learningLimit()
       ? SPELL_ORDER.filter(id => p.ranks[id] === 0)
       : [];
     const trainable = this.ownedSpells.filter(id => p.ranks[id] < rankCap);
-    const availableUtilities = [...utilities];
+    const availableUtilities = ['vitality'];
+    if (p.utility.stride < maxPassiveRank) availableUtilities.push('stride');
+    if (p.utility.tempo < maxPassiveRank) availableUtilities.push('tempo');
+    if (availableUtilities.length < 3) availableUtilities.push('focus');
     const choices = [];
     const offerSpell = (pool, kind, preferred) => {
       if (!pool.length) return;
@@ -256,20 +295,11 @@ export class TrialBattle extends WizardBattle {
       const rank = p.ranks[spellId] + 1;
       choices.push({ id: p.level + ':' + kind + ':' + spellId, kind, spellId,
         title: kind === 'learn' ? '习得' + SPELLS[spellId].name : SPELLS[spellId].name + ' · ' + rank + ' 阶',
-        description: kind === 'learn' ? learnText[spellId] : trainText(spellId, rank) });
+        description: kind === 'learn' ? learnText[spellId] : trainText(spellId, rank, this.spellSlots) });
     };
     const offerUtility = () => {
       const index = Math.floor(this.rewardRandom() * availableUtilities.length);
-      const [item] = availableUtilities.splice(index, 1);
-      let description = item.description;
-      if (item.key === 'stride') {
-        const speed = this.rules.player.speed * (1 + strideBonus(p.utility.stride + 1));
-        description = '本局移速从 ' + this.player.speed.toFixed(2) + ' 提高到 ' + speed.toFixed(2) + '。';
-      } else if (item.key === 'tempo') {
-        description = '当前组合的施法间隔从 ' + this.castInterval(this.spellChain).toFixed(2)
-          + ' 秒降到 ' + this.castInterval(this.spellChain, p.utility.tempo + 1).toFixed(2) + ' 秒。';
-      }
-      choices.push({ ...item, description, id: p.level + ':utility:' + item.key, kind: 'utility' });
+      choices.push(this._utilityCard(availableUtilities.splice(index, 1)[0]));
     };
     offerSpell(newSpells, 'learn', openingSchool);
     if (openingSchool) offerSpell(newSpells, 'learn');

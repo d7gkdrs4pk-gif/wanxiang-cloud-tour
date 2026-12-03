@@ -31,7 +31,7 @@ export function advanceChapterPacks(battle) {
       battle.elite.spawned || !Number.isFinite(battle._spawnClock) || battle.time + 14 >= battle.rules.elite.at) return;
   const { beat, cycle } = state;
   const wave = battle.chapter === 3 ? battle.wave : battle.waveIndex;
-  const seals = battle.exploration?.collected;
+  const seals = battle.exploration?.destroyed;
   const pursuit = seals != null;
   const beats = pursuit ? 4 : 3;
   const count = pursuit ? 7 + Number(seals >= 2) : Math.min(6, 4 + Number(battle.chapter > 1) + Number(wave > 0));

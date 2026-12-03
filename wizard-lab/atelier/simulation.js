@@ -171,6 +171,8 @@ export class WizardBattle {
       mods:{...spell.mods},counts:{...spell.counts},configVersion:this.configVersion,castId};
   }
 
+  _spellBodies() { return this.enemies; }
+
   _targets(origin=this.player, range=this.rules.auto.range) {
     return this.enemies.filter(e=>!e.dead&&e.hp>0&&distance(e,origin)<=range+EPS)
       .sort((a,b)=>Number(b.elite)-Number(a.elite)||distance(a,origin)-distance(b,origin)||a.id-b.id);
@@ -220,6 +222,7 @@ export class WizardBattle {
   _damageEnemy(e,amount,source,sourceId,origin,specialType=null,specialFields={}){
     if(this.phase!=='play'||!e||e.dead||e.hp<=0)return{damage:0,killed:false};
     const damage=Math.min(e.hp,Math.max(0,finite(amount)));if(damage<=0)return{damage:0,killed:false};
+    if(e.destructible)return this._damageScenery(e,damage,source,sourceId,origin,specialType,specialFields);
     const dx=e.x-origin.x,dy=e.y-origin.y,d=Math.hypot(dx,dy)||1;
     e.hp=Math.max(0,rounded(e.hp-damage));e.hurtT=.16;
     this.stats.actualDamage=rounded(this.stats.actualDamage+damage);
@@ -258,7 +261,7 @@ export class WizardBattle {
   _explode(origin,sourceId,payload,level,baseDamage){
     if(this.phase!=='play')return;
     const r=.82+.24*level,damage=.65+baseDamage*.42+.22*level;
-    const hits=this.enemies.filter(e=>!e.dead&&distance(e,origin)<=r+e.r+EPS);
+    const hits=this._spellBodies().filter(e=>!e.dead&&distance(e,origin)<=r+e.r+EPS);
     this.stats.fireBursts++;this.stats.steamBursts++;
     const areaFields=payload.kind==='orbit'||payload.kind==='tornado'?
       {areaId:payload.id,pulseIndex:payload.pulseIndex}:{};
@@ -431,12 +434,12 @@ export class WizardBattle {
     if(skipFirst){const next=this._chainTarget(c);if(!next)return;c.targetId=next.id;}
     this._chains.push(c);this.stats.chainCasts++;this._chainHit(c);return c;
   }
-  _chainTarget(c){return this.enemies.filter(e=>!e.dead&&!c.visited.has(e.id)&&
+  _chainTarget(c){return this._spellBodies().filter(e=>!e.dead&&!c.visited.has(e.id)&&
     Math.hypot(e.x-c.fromX,e.y-c.fromY)<=this.rules.combo.chainRange+EPS)
     .sort((a,b)=>Math.hypot(a.x-c.fromX,a.y-c.fromY)-Math.hypot(b.x-c.fromX,b.y-c.fromY)||a.id-b.id)[0];}
   _chainHit(c){
     if(c.done||this.phase!=='play'||c.configVersion!==this.configVersion){c.done=true;return;}
-    let target=this.enemies.find(e=>e.id===c.targetId&&!e.dead&&!c.visited.has(e.id));
+    let target=this._spellBodies().find(e=>e.id===c.targetId&&!e.dead&&!c.visited.has(e.id));
     if(c.index>0||c.visited.size>0){if(!target||Math.hypot(target.x-c.fromX,target.y-c.fromY)>this.rules.combo.chainRange+EPS)target=this._chainTarget(c);}
     if(!target){c.done=true;return;}
     const x=target.x,y=target.y;c.visited.add(target.id);
@@ -444,7 +447,7 @@ export class WizardBattle {
       ...this._payloadFrom(c),index:c.index,fromX:c.fromX,fromY:c.fromY,
       ...(c.mirrorEchoId!==undefined?{fromCaster:c.index===0&&c.fromCaster}:{}),
       ...(c.originAreaId!==null?{areaId:c.originAreaId,pulseIndex:c.originPulseIndex}:{})});
-    if(hit.damage>0){this.stats.chainHits++;this._freeze(target,c);
+    if(hit.damage>0){this.stats.chainHits++;if(target.destructible)c.sceneryHits=(c.sceneryHits||0)+1;this._freeze(target,c);
       const fire=(c.carrier==='fire'?1:0)+c.mods.fire;if(fire&&!c.suppressFire)this._explode({x,y},c.id,c,fire,c.damage);}
     c.fromX=x;c.fromY=y;c.index++;
     if(c.index>=c.maxTargets||this.phase!=='play'){c.done=true;return;}
@@ -459,7 +462,7 @@ export class WizardBattle {
   _updateProjectiles(dt){
     for(const p of this.projectiles){if(p.dead)continue;p.age+=dt;
       if(p.configVersion!==this.configVersion||p.age>=p.life){p.dead=true;continue;}
-      let target=this.enemies.find(e=>e.id===p.targetId&&!e.dead);
+      let target=this._spellBodies().find(e=>e.id===p.targetId&&!e.dead);
       if(!target){target=this._targets(p,this.rules.auto.range)[0];if(target)p.targetId=target.id;}
       if(!target){p.dead=true;continue;}
       const dx=target.x-p.x,dy=target.y-p.y,d=Math.hypot(dx,dy)||1;
@@ -473,7 +476,7 @@ export class WizardBattle {
       if(next.y<b.minY+p.r)block=Math.min(block,(b.minY+p.r-old.y)/vy);
       if(next.y>b.maxY-p.r)block=Math.min(block,(b.maxY-p.r-old.y)/vy);
       let victim=null,contact=Infinity;
-      for(const e of this.enemies)if(!e.dead){const t=segmentCircle(old,next,e,e.r+p.r);
+      for(const e of this._spellBodies())if(!e.dead){const t=segmentCircle(old,next,e,e.r+p.r);
         if(t<contact){contact=t;victim=e;}}
       if(victim&&contact<=block+EPS){
         p.x=old.x+vx*contact;p.y=old.y+vy*contact;p.dead=true;
@@ -497,7 +500,7 @@ export class WizardBattle {
           if(this.phase!=='play')break;
           const angle=a.rotation+i*Math.PI*2/a.bladeCount,b={index:i,x:a.x+Math.cos(angle)*a.r,y:a.y+Math.sin(angle)*a.r,angle,r:.21};a.blades.push(b);
           if(!this.terrainLegal(b.x,b.y,b.r))continue;
-          for(const e of this.enemies){if(e.dead||(a.lastHit.get(e.id)||-99)+.30>this.time)continue;
+          for(const e of this._spellBodies()){if(e.dead||(a.lastHit.get(e.id)||-99)+.30>this.time)continue;
             if(distance(e,b)>e.r+b.r+EPS)continue;
             a.lastHit.set(e.id,this.time);hitIds.push(e.id);
             const sideEffects=a.sideEffectStamp!==a.pulseIndex;a.sideEffectStamp=a.pulseIndex;
@@ -509,12 +512,12 @@ export class WizardBattle {
         if(hitIds.length){this.stats.areaPulses++;this._event('areaPulse',{...this._payloadFrom(a),x:a.x,y:a.y,areaId:a.id,pulseIndex:a.pulseIndex,r:a.r+.21,hitIds},.25);}
       }else{
         if(a.followPlayer){const angle=a.rotation+a.copyIndex*2.1;a.x=p.x+Math.cos(angle)*1.05;a.y=p.y+Math.sin(angle)*1.05;}
-        else {const target=this.enemies.find(e=>e.id===a.targetId&&!e.dead)||this._targets(a)[0];
+        else {const target=this._spellBodies().find(e=>e.id===a.targetId&&!e.dead)||this._targets(a)[0];
           if(target){a.targetId=target.id;const dx=target.x-a.x,dy=target.y-a.y,d=Math.hypot(dx,dy)||1;
             a.dirX=dx/d;a.dirY=dy/d;
             this._move({get x(){return a.x;},set x(v){a.x=v;},get y(){return a.y;},set y(v){a.y=v;},r:.12},a.dirX*a.speed*dt,a.dirY*a.speed*dt);}}
         if(a.age+EPS>=a.nextPulse){a.nextPulse=a.age+.32;a.pulseIndex++;
-          const hits=this.enemies.filter(e=>!e.dead&&distance(e,a)<=a.r+e.r+EPS);const ids=[];
+          const hits=this._spellBodies().filter(e=>!e.dead&&distance(e,a)<=a.r+e.r+EPS);const ids=[];
           for(const e of hits){ids.push(e.id);const sideEffects=a.sideEffectStamp!==a.pulseIndex;a.sideEffectStamp=a.pulseIndex;
             this._resolveHit(e,'tornado',a.id,a,a,a.damage,{areaId:a.id,pulseIndex:a.pulseIndex},sideEffects,sideEffects);if(this.phase!=='play')break;}
           this.stats.areaPulses++;this._event('areaPulse',{...this._payloadFrom(a),x:a.x,y:a.y,areaId:a.id,pulseIndex:a.pulseIndex,r:a.r,hitIds:ids},.3);

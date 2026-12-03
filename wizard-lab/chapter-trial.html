@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ecebdc">
-  <title>怪诞小法师 · 万色魔法园 W.12</title>
+  <title>怪诞小法师 · 万色魔法园 W.13</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23453156'/%3E%3Cellipse cx='34' cy='32' rx='9' ry='17' fill='%23ffd85a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="atelier/style.css?v=w051">
   <link rel="stylesheet" href="atelier/trial.css?v=w06">
   <link rel="stylesheet" href="atelier/trial-feedback.css?v=w061">
   <link rel="stylesheet" href="atelier/chapter.css?v=w11">
   <link rel="stylesheet" href="atelier/equipment.css?v=w09">
-  <link rel="stylesheet" href="atelier/exploration.css?v=w12">
+  <link rel="stylesheet" href="atelier/exploration.css?v=w13">
   <script type="importmap">{"imports":{"three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
 </head>
 <body data-campaign="true">
@@ -51,8 +51,11 @@
     <div class="trial-xp"><b id="level-label">等级 1</b><div class="xp-track"><i id="xp-fill"></i></div><span id="xp-value"></span></div>
     <div id="chapter-goal" class="chapter-goal"></div>
     <div id="explore-compass" hidden>
+      <div class="compass-bearing">
       <svg id="compass-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 19 21 12 17 5 21Z" fill="#fad793"/><path d="m12 2 0 15-7 4Z" fill="#c7ded1"/></svg>
       <strong id="compass-title"></strong><span id="compass-distance"></span><span id="compass-progress"></span>
+      </div>
+      <div id="seal-health" hidden><span class="seal-track"><i id="seal-health-fill"></i></span><span>耐久 <b id="seal-life"></b></span></div>
     </div>
     <div class="run-row"><span id="route-label"></span><span id="kill-label"></span></div>
     <div id="wind-controls" role="group" aria-label="风系试招" hidden>
@@ -109,14 +112,14 @@
       <button id="start" class="primary">进入试炼 <span aria-hidden="true">↗</span></button>
       <details id="start-notes" class="chapter-notebook"><summary>查看冒险手记</summary><div id="start-research" class="field-notes"></div><p id="chapter-record"></p><p id="bridge-record" hidden></p></details>
       <nav class="entry-links" aria-label="试玩入口">
-        <a id="explore-entry" class="text-link" href="chapter-trial.html?v=w12&amp;practice=explore">试玩潮镜寻宝</a>
-        <a id="bridge-entry" class="text-link" href="chapter-trial.html?v=w12&amp;practice=bridge">试试冰雷桥头</a>
-        <a id="equipment-entry" class="text-link" href="chapter-trial.html?v=w12&amp;practice=gear">试用杖头与诱饵</a>
-        <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w12" hidden>返回正式冒险</a>
-        <a id="corridor-entry" class="text-link" href="chapter-trial.html?v=w12&amp;practice=2">单独试玩回廊</a>
-        <a id="tower-entry" class="text-link" href="chapter-trial.html?v=w12&amp;practice=3">单独试玩钟楼</a>
-        <a id="queen-entry" class="text-link" href="chapter-trial.html?v=w12&amp;practice=queen" hidden>直接练习回廊首领</a>
-        <a id="wind-entry" class="text-link" href="chapter-trial.html?v=w12&amp;practice=wind">试试风系组合</a>
+        <a id="explore-entry" class="text-link" href="chapter-trial.html?v=w13&amp;practice=explore">试玩回廊破印</a>
+        <a id="bridge-entry" class="text-link" href="chapter-trial.html?v=w13&amp;practice=bridge">试试冰雷桥头</a>
+        <a id="equipment-entry" class="text-link" href="chapter-trial.html?v=w13&amp;practice=gear">试用杖头与诱饵</a>
+        <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w13" hidden>返回正式冒险</a>
+        <a id="corridor-entry" class="text-link" href="chapter-trial.html?v=w13&amp;practice=2">单独试玩回廊</a>
+        <a id="tower-entry" class="text-link" href="chapter-trial.html?v=w13&amp;practice=3">单独试玩钟楼</a>
+        <a id="queen-entry" class="text-link" href="chapter-trial.html?v=w13&amp;practice=queen" hidden>直接练习回廊首领</a>
+        <a id="wind-entry" class="text-link" href="chapter-trial.html?v=w13&amp;practice=wind">试试风系组合</a>
       </nav>
     </div>
   </section>
@@ -136,7 +139,8 @@
       <button id="apply-bookmark" class="recipe-bookmark" type="button" hidden></button>
       <p class="workbench-hint" id="workbench-hint"></p>
       <div id="spell-library" class="spell-library" aria-label="本局已习得法术"></div>
-      <div id="chain-slots" class="chain-slots" aria-label="三个法术连接位"></div>
+      <p id="chain-capacity" class="chain-capacity" hidden></p>
+      <div id="chain-slots" class="chain-slots" aria-label="法术连接位"></div>
       <div class="chain-actions"><button id="rotate-chain" class="secondary">轮换顺序 ⇄</button><button id="split-chain" class="secondary">保留首位</button></div>
       <article id="spell-preview" class="spell-preview"><span id="preview-chain"></span><h3 id="preview-name"></h3><p id="preview-description"></p><p id="preview-numbers"></p><div id="preview-colors" aria-hidden="true"></div></article>
       <button id="apply-chain" class="primary">装好，继续试炼 <span aria-hidden="true">↗</span></button>
@@ -147,7 +151,8 @@
     <div class="panel pause-panel">
       <h2>冒险暂停</h2><p id="pause-route"></p><p id="pause-objective"></p>
       <section id="expedition-map" aria-labelledby="tide-map-heading" hidden>
-        <h3 id="tide-map-heading">回廊寻宝图</h3>
+        <h3 id="tide-map-heading">回廊地图</h3>
+        <div class="expedition-tabs" aria-label="选择追踪类别"><button type="button" data-kind="seal">破坏封印</button><button type="button" data-kind="loot">可选宝物</button></div>
         <div class="expedition-chart" aria-hidden="true"></div>
         <div class="expedition-key" aria-label="追踪地点"></div>
       </section>
@@ -179,7 +184,7 @@
   <div id="spell-drag-ghost" hidden aria-hidden="true"></div>
   <script type="module" src="atelier/spell-page-stamp.js?v=w08"></script>
   <script type="module">
-    import('./atelier/trial-main.js?v=w12a').catch(error => {
+    import('./atelier/trial-main.js?v=w13').catch(error => {
       document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';
       const retry = document.getElementById('retry');
       retry.hidden = false;

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {treasureChest,treasureIcon,sealBase,boundSeal,sealCracks,sealRubble} from './tide-props.js?v=w13';
 
 const stone = '#365965', bronze = '#976340', brass = '#ecc585', ink = '#193d51';
 const glazes = {
@@ -27,46 +28,11 @@ function jewel(b, id, x, y, z, size, lean = 0) {
   }
 }
 
-function landmark(batch, id) {
-  pedestal(batch,.82,.94,.13,.10,ink);
-  pedestal(batch,.83,.85,.085,.204,bronze);
-  pedestal(batch,.69,.80,.095,.293,stone);
-  pedestal(batch,.56,.63,.07,.366,glazes[id][0]);
-  batch.ring(0,.4,0,.53,.035,brass);
-  if (id === 'prism') {
-    for (const [x,z,size,lean] of [[-.46,-.15,.66,-.32],[.37,-.24,.87,.32],[.58,.07,.42,.43]]) {
-      jewel(batch,id,x,.57,z,size,lean);
-    }
-  } else if (id === 'wheel') {
-    const z=-.32, h=.91, x=.65;
-    for (const side of [-1,1]) batch.rod([x+side*.34,.26,z],[x,h,z],.085,stone,6);
-    batch.ring(x,h,z,.56,.078,brass,[0,0,0]);
-    for (let i=0;i<6;i++) {
-      const a=i*full/6;
-      batch.rod([x,h,z],[x+.56*Math.cos(a),h+.56*Math.sin(a),z],.051,bronze,5);
-      batch.put(new THREE.BoxGeometry(.27,.12,.22),glazes.wheel[1],
-        [x+.59*Math.cos(a),h+.59*Math.sin(a),z],[0,0,a+.62]);
-    }
-    batch.put(new THREE.SphereGeometry(.12,7,4),brass,[x,h,z+.10]);
-  } else {
-    const z=-.39, x=-.55;
-    for (const side of [-1,1]) {
-      batch.rod([x+side*.46,.17,z],[x+side*.47,1.24,z],.091,stone,6);
-      batch.rod([x+side*.47,1.24,z],[x+side*.31,1.76,z],.078,brass,6);
-    }
-    batch.rod([x-.35,1.74,z],[x+.35,1.74,z],.078,brass,8);
-    pedestal(batch,.14,.21,.36,1.39,glazes.bell[0],8,x,z);
-    pedestal(batch,.20,.38,.27,1.11,brass,8,x,z);
-    pedestal(batch,.34,.37,.065,.96,bronze,8,x,z);
-    batch.put(new THREE.SphereGeometry(.113,7,4),glazes.bell[2],[x,.88,z]);
-  }
-}
-
 const direction = angle => [Math.sin(angle), Math.cos(angle)];
 function sector(b, index, filled) {
   const center = index*full/3;
   const polar = (a,r,y) => [Math.sin(a)*r,y,Math.cos(a)*r];
-  const colors=glazes[ids[index]];
+  const colors=['#553249','#b95d6d','#e69270','#ffe8ac'];
   for (let i=0;i<4;i++) {
     const a=center-.85+i*.425, c=a+.425;
     const y=filled ? .325 : .281;
@@ -109,63 +75,133 @@ function softFootprints(parent, locations) {
   return texture;
 }
 
+// A soft gold column ends below the icon's highest glint. The floor and monsters
+// remain visible through it. One small texture is shared by all reward caches.
+function rewardLight(){
+  const canvas=document.createElement('canvas'); canvas.width=64;canvas.height=128;
+  const ctx=canvas.getContext('2d');
+  ctx.scale(32,100);ctx.translate(1,1.04);
+  const gradient=ctx.createRadialGradient(0,0,0,0,0,1);
+  gradient.addColorStop(0,'rgba(255,235,142,.73)');
+  gradient.addColorStop(.30,'rgba(255,217,110,.31)');
+  gradient.addColorStop(.80,'rgba(255,207,114,.065)');
+  gradient.addColorStop(1,'rgba(255,207,114,0)');
+  ctx.fillStyle=gradient;ctx.fillRect(-1,-1.04,2,1.28);
+  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+  return texture;
+}
+function glints(b){
+  for(const[x,y,s]of[[-.69,.08,.13],[.50,.49,.16],[.64,-.16,.077]]){
+    b.panel([[x,y+s,.07],[x+s*.26,y+.030,.07],[x+s*.77,y,.07],[x,y-.035,.07]],'#fff4ab');
+    b.panel([[x,y-s,.07],[x-s*.25,y-.028,.07],[x-s*.70,y,.07],[x,y+.036,.07]],'#fff9df');
+  }
+}
+
 export function createTideRelicArt(parent, batchFactory, data) {
-  const root=new THREE.Group();parent.add(root);root.name='潮印 · 三处遗物与祭台';
+  const root=new THREE.Group();parent.add(root);root.name='回廊宝匣与潮镜封印';
   const stoneMat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
   const enamel=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,toneMapped:false});
-  const wash=new THREE.MeshBasicMaterial({color:'#bbffdf',transparent:true,opacity:.75,depthWrite:false,toneMapped:false});
-  const rippleGeometry=new THREE.RingGeometry(.91,1,32).rotateX(-Math.PI/2);
-  const texture=softFootprints(root,[...data.shards,data.altar]);
-  function ring(parent) {const obj=new THREE.Mesh(rippleGeometry,wash);obj.visible=false;parent.add(obj);return obj;}
-  const sites=new Map();
-  for(const shard of data.shards) {
-    const group=new THREE.Group();group.position.set(shard.x,0,shard.y);root.add(group);
-    const base=batchFactory();landmark(base,shard.id);group.add(base.finish(shard.name,stoneMat));
-    const cut=batchFactory();jewel(cut,shard.id,0,0,0,.80,.08);
-    const gem=cut.finish(shard.name+' · 悬浮印片',enamel);group.add(gem);
-    sites.set(shard.id,{group,gem,ripple:ring(group)});
+  const wash=new THREE.MeshBasicMaterial({color:'#ffdb80',transparent:true,opacity:.70,depthWrite:false,toneMapped:false});
+  const rippleGeometry=new THREE.RingGeometry(.94,1,32).rotateX(-Math.PI/2);
+  const rewardTexture=rewardLight();
+  const shafts=new THREE.MeshBasicMaterial({map:rewardTexture,transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide});
+  const lightPlane=new THREE.PlaneGeometry(1.79,2.78);
+  const footprintTexture=softFootprints(root,[...data.shards,...data.seals,data.altar]);
+  function groupAt(name,x,y){
+    const group=new THREE.Group();group.position.set(x,0,y);group.name=name;root.add(group);return group;
   }
-  const plate=new THREE.Group();plate.position.set(data.altar.x,0,data.altar.y);root.add(plate);
-  const base=batchFactory();altar(base);plate.add(base.finish('三槽共鸣盘',stoneMat));
-  const inserts=ids.map((id,i)=>{
-    const cut=batchFactory();sector(cut,i,true);
-    const tile=cut.finish(id+' · 归位釉片',enamel);plate.add(tile);return tile;
-  });
-  const crown=batchFactory();jewel(crown,'prism',0,0,0,.71);
-  const beacon=crown.finish('合拢的潮印',enamel);plate.add(beacon);
-  const wave=ring(plate);
-  let filled=0;
-  function update(data, time, player) {
+  function ringInto(group){
+    const obj=new THREE.Mesh(rippleGeometry,wash);obj.visible=false;group.add(obj);return obj;
+  }
+  function part(group,label,material,draw){
+    const batch=batchFactory();draw(batch);const mesh=batch.finish(label,material);group.add(mesh);return mesh;
+  }
+  const sites=new Map(),anchors=new Map();
+  for(const shard of data.shards){
+    const group=groupAt(shard.name,shard.x,shard.y);
+    const shell=part(group,'金扣宝匣',stoneMat.clone(),b=>treasureChest(b,shard.id));
+    const floated=new THREE.Group();group.add(floated);
+    const icon=part(floated,'匣中宝物',enamel,b=>treasureIcon(b,shard.id));
+    part(floated,'拾取星芒',enamel,glints);
+    const light=new THREE.Mesh(lightPlane,shafts);
+    light.position.set(0,1.93,-.19);group.add(light);
+    sites.set(shard.id,{shell,floated,icon,light,ripple:ringInto(group)});
+  }
+  const barGeometry=new THREE.PlaneGeometry(1,1).rotateX(-.68);
+  const barBack=new THREE.MeshBasicMaterial({color:'#322439',toneMapped:false});
+  const barRed=new THREE.MeshBasicMaterial({color:'#fd786d',toneMapped:false});
+  for(const seal of data.seals){
+    const group=groupAt(seal.name,seal.x,seal.y);
+    part(group,'镣环和封印座',stoneMat,sealBase);
+    const coreMaterial=stoneMat.clone();
+    const core=part(group,'赤眼暗晶',coreMaterial,boundSeal);
+    const cracks=part(group,'断裂的封纹',enamel,sealCracks);cracks.visible=false;
+    const rubble=part(group,'封印残片',stoneMat,sealRubble);rubble.visible=false;
+    const health=new THREE.Group();health.position.set(0,2.74,-.08);group.add(health);
+    const back=new THREE.Mesh(barGeometry,barBack);back.scale.set(1.36,.17,.17);health.add(back);
+    const bar=new THREE.Mesh(barGeometry,barRed);bar.position.set(0,.023,.031);
+    bar.scale.set(1.24,.072,.072);health.add(bar);
+    anchors.set(seal.id,{core,coreMaterial,cracks,rubble,health,bar,ripple:ringInto(group)});
+  }
+  const plate=groupAt('潮镜祭台',data.altar.x,data.altar.y);
+  part(plate,'三槽共鸣盘',stoneMat,altar);
+  const inserts=data.seals.map((s,i)=>part(plate,'破封印记',enamel,b=>sector(b,i,true)));
+  const beacon=part(plate,'祭台主晶',enamel,b=>jewel(b,'bell',0,0,0,.88));
+  const wave=ringInto(plate);
+  let filled=0,remaining=0,damaged=0;
+  function update(data,time,player){
     root.visible=Boolean(data);
     if(!data)return;
-    filled=0;
-    for(const shard of data.shards) {
-      const {gem,ripple}=sites.get(shard.id),i=ids.indexOf(shard.id);
+    remaining=0;
+    for(const [i,shard] of data.shards.entries()){
+      const {shell,floated,icon,light,ripple}=sites.get(shard.id);
       const age=shard.collected?Math.max(0,time-shard.collectedAt):Infinity;
-      inserts[i].visible=shard.collected;
-      if(shard.collected)filled++;
-      gem.visible=!shard.collected || age<.54;
-      if(gem.visible) {
-        const t=shard.collected?Math.min(1,age/.54):0;
-        const offset=shard.id==='bell' ? .24 : shard.id==='wheel' ? -.24 : 0;
-        gem.position.set(offset*(1-t)+(player.x-shard.x)*t,1.30+.095*Math.sin(time*2.6+i)+Math.sin(t*Math.PI)*.53,(player.y-shard.y)*t);
-        gem.rotation.y=time*1.28+i;gem.scale.setScalar(1-t*t);
+      const spent=shard.collected?Math.min(1,age/.5):0;
+      shell.material.color.setRGB(1-.69*spent,1-.65*spent,1-.58*spent);
+      if(!shard.collected)remaining++;
+      floated.visible=!shard.collected||age<.50;
+      light.visible=!shard.collected;
+      if(floated.visible){
+        const t=spent;
+        floated.position.set((player.x-shard.x)*t,1.94+.09*Math.sin(time*2.7+i)+Math.sin(t*Math.PI)*.49,(player.y-shard.y)*t);
+        icon.rotation.y=.28*Math.sin(time*2.2+i);
+        floated.scale.setScalar(1.20*(1-t*t));
       }
-      ripple.visible=age<.57;
-      if(ripple.visible){ripple.position.y=.421;ripple.scale.setScalar(.28+age*2.46);}
+      ripple.visible=age<.56;
+      if(ripple.visible){ripple.position.y=.32;ripple.scale.setScalar(.52+age*2.3);}
     }
-    beacon.visible=filled===3;wave.visible=false;
-    if(beacon.visible) {
-      const t=time-data.summonedAt;
-      beacon.position.y=.88+.075*Math.sin(time*3.1);beacon.rotation.y=time*1.3;
-      const summonWave=data.summoned && t>=0 && t<1.45;
-      if(!data.summoned||summonWave) {
-        wave.visible=true;wave.position.y=.34;
-        wave.scale.setScalar(summonWave?1.03+t*2.95:1.15+.08*Math.sin(time*4.2));
+    filled=0;damaged=0;
+    data.seals.forEach((seal,i)=>{
+      const {core,coreMaterial,cracks,health,bar,rubble,ripple}=anchors.get(seal.id);
+      const alive=!seal.destroyed, ratio=Math.max(0,Math.min(1,seal.hp/seal.maxHp));
+      const sinceHit=seal.lastHitAt==null?Infinity:Math.max(0,time-seal.lastHitAt);
+      const sinceBreak=alive?Infinity:Math.max(0,time-seal.destroyedAt);
+      core.visible=health.visible=alive; rubble.visible=!alive;
+      cracks.visible=alive&&ratio<=.60;inserts[i].visible=!alive;
+      if(alive){
+        if(ratio<1)damaged++;
+        const flash=Math.max(0,1-sinceHit/.18);
+        coreMaterial.emissive.setRGB(.75*flash,.27*flash,.12*flash);
+        core.position.x=Math.sin(sinceHit<.18?sinceHit*78:0)*flash*.12;
+        cracks.position.x=core.position.x;
+        bar.scale.x=1.24*ratio;bar.position.x=-.62*(1-ratio);
+      }else{
+        filled++;
+        const t=Math.min(1,sinceBreak/.38);
+        rubble.scale.set(.6+.4*t,1,.6+.4*t);
+        rubble.position.y=.39*Math.sin(t*Math.PI);
       }
+      ripple.visible=sinceBreak<.45;
+      if(ripple.visible){ripple.position.y=.335;ripple.scale.setScalar(.42+sinceBreak*3.55);}
+    });
+    beacon.visible=filled===data.required;wave.visible=false;
+    if(beacon.visible){
+      const t=time-data.summonedAt;
+      beacon.position.y=.95+.08*Math.sin(time*3.1);beacon.rotation.y=time*1.3;
+      if(!data.summoned||t<1.45){wave.visible=true;wave.position.y=.34;wave.scale.setScalar(data.summoned?1.03+t*2.95:1.15+.08*Math.sin(time*4.2));}
     }
   }
-  function dispose() {
+  function dispose(){
     root.removeFromParent();
     const materials=new Set(),geometries=new Set();
     root.traverse(obj=>{
@@ -173,7 +209,7 @@ export function createTideRelicArt(parent, batchFactory, data) {
       if(obj.material)materials.add(obj.material);
       if(obj.geometry)geometries.add(obj.geometry);
     });
-    materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());texture.dispose();
+    materials.forEach(m=>m.dispose());geometries.forEach(g=>g.dispose());footprintTexture.dispose();rewardTexture.dispose();
   }
-  return {update,dispose,snapshot:()=>root.visible?{sites:sites.size,filled,beacon:beacon.visible}:null};
+  return {update,dispose,snapshot:()=>root.visible?{sites:sites.size,remaining,anchors:anchors.size,damaged,filled,beacon:beacon.visible}:null};
 }

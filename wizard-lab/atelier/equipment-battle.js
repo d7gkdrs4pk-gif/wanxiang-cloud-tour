@@ -70,7 +70,10 @@ export function withForkedTip(Base) {
       if (this.stats.chainHits === before) return;
       for (const id of chain.visited) chain.forkContacts.add(id);
       this.equipmentFork.branchHits++;
-      if (this.chapter === 2) this._setExperiment(chain.forkContacts.size);
+      if (this.chapter === 2) {
+        const sealHits = this.exploration?.seals.filter(seal => chain.forkContacts.has(seal.id)).length || 0;
+        this._setExperiment(chain.forkContacts.size - sealHits);
+      }
     }
 
     _payloadFrom(payload) {

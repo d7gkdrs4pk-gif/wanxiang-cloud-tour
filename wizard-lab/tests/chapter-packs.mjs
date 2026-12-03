@@ -6,8 +6,9 @@ import { advanceChapterPacks } from '../atelier/chapter-packs.js';
 test('each chapter admits real, killable cohorts from one sector with a clear approach', () => {
   for (const chapter of [1, 2, 3]) {
     const run = createCampaignBattle({ chapter, seed: 29911 }, false);
-    // Step through the regular clock and inspect the first new cohort before
-    // the next automatic cast has time to hit it.
+    // The awakened tower's ice-lightning shell can clear this entire cohort
+    // in its spawn tick. Use a single starting rune to inspect the formation.
+    assert.ok(run.setSpellChain([run.ownedSpells[0]]));
     for (let i = 0; i < 27; i++) run.step(.1);
     const pack = run.enemies.filter(e => e.packMember);
     assert.ok(pack.length >= 3, 'chapter ' + chapter);

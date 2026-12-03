@@ -1,6 +1,6 @@
-import { withFrostCircuit } from './ice-lightning.js?v=w11';
+import { withFrostCircuit } from './ice-lightning.js?v=w13';
 import { clearSpellPath } from './corridor-optics.js?v=w11';
-import { ChapterBattle } from './chapter-battle.js?v=w12';
+import { ChapterBattle } from './chapter-battle.js?v=w13';
 import { windFormFor, windProfile } from './wind-forms.js?v=w071';
 
 const newAreas = new Set(['frost-front', 'gale-lance', 'storm-cloud', 'ember-stream']);
@@ -81,7 +81,7 @@ export class WindChapterBattle extends withFrostCircuit(ChapterBattle) {
     if (a.age < a.nextPulse) return;
     a.nextPulse += a.cadence;
     a.pulseIndex++;
-    const within = this.enemies.filter(e => !e.dead && Math.hypot(e.x - a.x, e.y - a.y) <= a.r + e.r);
+    const within = this._spellBodies().filter(e => !e.dead && Math.hypot(e.x - a.x, e.y - a.y) <= a.r + e.r);
     within.sort((u, v) => Math.hypot(u.x - a.x, u.y - a.y) - Math.hypot(v.x - a.x, v.y - a.y) || u.id - v.id);
     if (within.length) this._startChain(within[0], a, a.maxContacts, a.baseDamage, false, false, a);
     this.stats.areaPulses++;
@@ -100,7 +100,7 @@ export class WindChapterBattle extends withFrostCircuit(ChapterBattle) {
       a.trailLength = Math.min(a.maxTrail, travel);
     }
     const hits = [];
-    for (const enemy of this.enemies) {
+    for (const enemy of this._spellBodies()) {
       if (enemy.dead) continue;
       const prior = a.lastHit.get(enemy.id);
       if (prior && (a.kind !== 'ember-stream' || prior.count >= 2 || this.time < prior.time + a.cadence)) continue;

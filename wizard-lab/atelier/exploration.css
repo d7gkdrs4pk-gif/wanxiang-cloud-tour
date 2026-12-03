@@ -1,9 +1,10 @@
 #explore-compass {
-  display: flex; align-items: center; width: max-content; max-width: 100%; gap: 5px;
+  display: grid; width: max-content; max-width: 100%;
   margin: 4px 0 0 2px; padding: 3px 8px 3px 5px; border-radius: 8px;
   background: #223f48eb; color: #fff9e8; font-size: 12px; line-height: 1.45;
   font-variant-numeric: tabular-nums;
 }
+.compass-bearing { display:flex; align-items:center; gap:5px; }
 #compass-arrow { width: 18px; height: 18px; flex: none; }
 #compass-progress { margin-left: 3px; padding-left: 7px; border-left: 1px solid #abc8b97a; color: #f7dd9e; }
 #explore-feedback {
@@ -32,6 +33,8 @@
     repeating-linear-gradient(90deg,transparent 0 18px,#f3f6dd70 18px 19px);
 }
 .expedition-chart i { position:absolute; width:9px; height:9px; transform:translate(-50%,-50%) rotate(45deg); background:#ba843d; border:1px solid #5b4d35; }
+.expedition-chart i.seal { background:#bc425c; border-color:#652b4c; }
+.expedition-chart i.loot { background:#f5c45b; border-color:#816126; border-radius:2px; transform:translate(-50%,-50%); }
 .expedition-chart i.visited { background:#d8ddca; border-color:#697b72; }
 .expedition-chart i.altar { width:12px; height:10px; border:2px double #476e73; background:#dbf0e3; border-radius:50%; transform:translate(-50%,-50%); }
 .expedition-chart i.player { border-radius:50%; width:10px; height:10px; border:2px solid #fffae5; background:#405b8c; box-shadow:0 0 0 1px #405b8c; }
@@ -46,3 +49,21 @@
 .expedition-key small { display:block; font-size:10px; margin-top:1px; }
 .pause-panel:has(#expedition-map:not([hidden])) { max-height:calc(100dvh - 35px); overflow:auto; }
 @media(max-height:640px) { .summon-action { bottom:calc(100% + 64px); } }
+
+#seal-health { display:flex; gap:6px; align-items:center; padding:0 0 2px 23px; color:#ffd5dc; font-size:10px; }
+.seal-track { height:4px; width:48px; overflow:hidden; border-radius:5px; background:#0b2830; }
+#seal-health-fill { display:block; width:100%; height:100%; background:#ff9aaa; transform-origin:left; }
+#explore-compass[data-kind=seal] #compass-arrow path:first-child { fill:#ff8e9f; }
+#explore-compass[data-kind=seal] #compass-arrow path:last-child { fill:#f2bfd0; }
+#explore-feedback[data-kind=seal] { background:#542938f2; border-color:#f6b7c4; }
+.expedition-tabs { grid-column:1/-1; display:flex; gap:5px; margin:0 0 5px; }
+.expedition-tabs button { min-height:35px; flex:1; border:1px solid #a3b0aa; background:#f6f8ef; color:#395357; border-radius:6px; font:600 12px/1.3 system-ui,sans-serif; touch-action:manipulation; }
+.expedition-tabs [data-kind=seal][aria-pressed=true] { background:#6b3348; border-color:#6b3348; color:#fff3f4; }
+.expedition-tabs [data-kind=loot][aria-pressed=true] { background:#725729; border-color:#725729; color:#fff7de; }
+.chain-capacity { color:#523b61; font-weight:650; font-size:12px!important; margin:12px 0 4px!important; }
+.chain-capacity:not([hidden]) + .chain-slots { margin-top:0; }
+.chain-slot.slot-locked { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:#6b6774; border-style:solid; border-color:#b9b3bb; background:repeating-linear-gradient(135deg,#eae6e955 0 5px,#e2e0df88 5px 7px); }
+.slot-locked svg { width:24px; height:25px; margin-bottom:3px; }
+.slot-locked .chain-role { max-width:65px; color:#635c68; font-weight:600; line-height:1.35; }
+.chain-slot.pick-slot { outline:2px solid #968045; outline-offset:1px; }
+.library-spell[aria-pressed=true] { outline:2px solid #8a6f33; border-radius:9px; }

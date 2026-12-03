@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { createCampaignBattle, createExplorePractice } from '../atelier/equipment-runs.js';
 import assert from 'node:assert/strict';
 import { createChapterJournal } from '../atelier/chapter-journal.js';
 import { createTrialJournal } from '../atelier/trial-journal.js';
@@ -166,4 +167,32 @@ test('frost recipe bookmarks and personal bests survive reload without unlocking
   assert.equal(reloaded.frostBookmark, 'lightning');
   assert.equal(reloaded.mirrorUnlocked, false);
   assert.equal(reloaded.staffTip, 'plain');
+});
+
+test('the third socket follows the original campaign win receipts through reloads and chapter replays', () => {
+  const storage = new MemoryStorage();
+  const key = chapter => 'wanxiang.wizard.chapters.v1.run.w12-' + chapter;
+  storage.setItem(key(1), JSON.stringify({chapter:1, outcome:'won', experiment:false}));
+  const journal = createChapterJournal(storage);
+  assert.equal(journal.view().spellSlots, 2);
+  assert.equal(journal.view().comboAwakened, false);
+  assert.equal(journal.settle('practice-queen', {...snapshot(2,'won'), practice:true}).spellSlots, 2);
+  assert.equal(journal.settle('retired-queen', snapshot(2,'retired')).spellSlots, 2);
+  const afterVictory = journal.settle('new-queen', snapshot(2,'won'));
+  assert.equal(afterVictory.comboAwakened, true);
+  assert.equal(afterVictory.spellSlots, 3);
+
+  // The same entitlement is reconstructed from an untouched pre-awakening save.
+  storage.data.delete('wanxiang.wizard.chapters.v1.run.new-queen');
+  storage.setItem(key(2), JSON.stringify({chapter:2, outcome:'won', experiment:true}));
+  const original = new Map(storage.data);
+  const view = createChapterJournal(storage).view();
+  for (const chapter of [3, 1, 2]) {
+    const run = createCampaignBattle({chapter, ...view}, view.equipmentUnlocked);
+    assert.equal(run.snapshot().spellSlots, 3);
+    assert.equal(run.snapshot().comboAwakened, true);
+    assert.equal(run.restart().spellSlots, 3);
+  }
+  assert.deepEqual(storage.data, original);
+  assert.equal(createExplorePractice().snapshot().spellSlots, 2);
 });

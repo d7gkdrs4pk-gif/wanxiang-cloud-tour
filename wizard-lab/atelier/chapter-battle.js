@@ -1,9 +1,9 @@
 import { bridgePiers } from './corridor-bridges.js?v=w11';
 import { BATTLE_OBSTACLES } from './rules.js?v=w05';
-import { advanceChapterPacks } from './chapter-packs.js?v=w12';
+import { advanceChapterPacks } from './chapter-packs.js?v=w13';
 import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w11';
-import { WizardBattle } from './simulation.js?v=w10';
-import { TrialBattle } from './trial-battle.js?v=w10';
+import { WizardBattle } from './simulation.js?v=w13';
+import { TrialBattle } from './trial-battle.js?v=w13';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const chapters = {
@@ -26,12 +26,13 @@ const chiefPlans = [
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 export class ChapterBattle extends TrialBattle {
-  constructor({ chapter = 1, starter = 'ice', lightningUnlocked = false, mirrorUnlocked = false, startWithMirror = false, corridorHazards = true, ...options } = {}) {
+  constructor({ chapter = 1, starter = 'ice', lightningUnlocked = false, mirrorUnlocked = false, startWithMirror = false, corridorHazards = true, spellSlots, ...options } = {}) {
     const floor = options.obstacles ?? BATTLE_OBSTACLES;
     const obstacles = chapter === 2 && floor === BATTLE_OBSTACLES ? [...floor, ...bridgePiers] : floor;
     super({ ...options, obstacles, starter });
     this.chapter = chapter === 2 ? 2 : 1;
-    this.chapterOptions = { chapter: this.chapter, starter, lightningUnlocked, mirrorUnlocked, startWithMirror, corridorHazards };
+    this.chapterOptions = { chapter: this.chapter, starter, lightningUnlocked, mirrorUnlocked, startWithMirror, corridorHazards, spellSlots };
+    this.spellSlots = spellSlots === 2 ? 2 : 3;
     this.availableSchools = ['ice', 'wind', 'fire'];
     if (this.chapter === 2 || lightningUnlocked || mirrorUnlocked) this.availableSchools.push('lightning');
     if (mirrorUnlocked) this.availableSchools.push('mirror');
@@ -75,9 +76,13 @@ export class ChapterBattle extends TrialBattle {
 
   studyProgress() {
     const firstElite = this.champions[0];
-    const maxSchools = this.chapter === 1 ? 2 : 3;
-    return { schools: this.ownedSpells.length, limit: firstElite.defeated ? maxSchools : 2,
-      maxSchools, maxRank: firstElite.defeated ? 3 : 2, champion: firstElite.name, advanced: firstElite.defeated };
+    // Comparison rooms keep their original learning curve. The campaign
+    // factory sets a slot limit and lets players build a separate library.
+    const campaign = this.chapterOptions.spellSlots != null;
+    const openingLimit = campaign && this.chapter !== 1 ? 3 : 2;
+    const maxSchools = this.chapter === 1 ? 2 : campaign && this.chapter === 3 ? 4 : 3;
+    return { schools: this.ownedSpells.length, limit: firstElite.defeated ? maxSchools : openingLimit,
+      openingLimit, maxSchools, maxRank: firstElite.defeated ? 3 : 2, champion: firstElite.name, advanced: firstElite.defeated };
   }
 
   learningLimit() {
@@ -96,12 +101,21 @@ export class ChapterBattle extends TrialBattle {
     return targets;
   }
 
+  setSpellChain(nodes) {
+    if (Array.isArray(nodes) && nodes.length > this.spellSlots) {
+      this.lastRejectReason = 'locked-slot';
+      return false;
+    }
+    return super.setSpellChain(nodes);
+  }
+
   learningHint() {
     const study = this.studyProgress();
-    if (study.advanced && study.schools < study.limit) return '已开放三阶精修，也可研习本局第' + (study.schools === 1 ? '二' : '三') + '系。';
-    if (study.advanced) return '本局学派已选定，可升至三阶、重复同系符文或换序组合。';
-    const reward = study.maxSchools === 2 ? '开放三阶精修' : '开放第三系与三阶精修';
-    return '本局先选两系。击败' + study.champion + '，' + reward + '。';
+    const library = '本局可修 ' + study.limit + ' 系，组合可装 ' + this.spellSlots + ' 格。';
+    if (study.advanced) return library + '已开放三阶精修。';
+    const reward = study.maxSchools > study.limit
+      ? '开放第' + study.maxSchools + '系与三阶精修' : '开放三阶精修';
+    return library + '击败' + study.champion + '，' + reward + '。';
   }
 
   _offerChoices() {
@@ -122,7 +136,7 @@ export class ChapterBattle extends TrialBattle {
     }
     const wave = corridorWaves[this.finalSurge ? 4 : this.waveIndex];
     this.progress.waveLabel = wave.label;
-    const seals = this.exploration?.collected;
+    const seals = this.exploration?.destroyed;
     const cap = seals == null ? wave.cap : Math.max(wave.cap, [32, 35, 38, 40][seals]);
     const interval = seals == null ? wave.interval : Math.min(wave.interval, 1.02 - seals * .08);
     // Two reserved places allow the normal enemy pool to also carry boss reflections.
@@ -268,7 +282,7 @@ export class ChapterBattle extends TrialBattle {
     for (let i = this.events.length - 1; i >= 0 && this.events[i].id > previousId; i--) {
       const event = this.events[i];
       if (event.type === 'enemyHurt' && event.source === 'lightning' && event.sourceId === chain.id && event.damage > 0) {
-        this._setExperiment(chain.index);
+        this._setExperiment(chain.index - (chain.sceneryHits || 0));
         return;
       }
     }
@@ -383,7 +397,7 @@ export class ChapterBattle extends TrialBattle {
     const charger = this.enemies.find(e => !e.dead && e.chapterRole === 'charger');
     if (charger && (!this.exploration || (!this.elite.spawned && this.charge))) return;
     const queen = this.enemies.find(e => !e.dead && e.chapterRole === 'warden');
-    const seals = !queen && this.exploration ? this.exploration.collected : null;
+    const seals = !queen && this.exploration ? this.exploration.destroyed : null;
     const stagger = seals != null && this.rayVolley > 0 && (seals >= 2 || this.rayVolley % 2 === 1);
     const twin = queen ? queen.hp <= queen.maxHp * 2 / 3 : stagger;
     const paths = corridorPaths(this, queen, twin, this.rayVolley % 2);
@@ -465,6 +479,6 @@ export class ChapterBattle extends TrialBattle {
       champions: this.champions.map(c => ({ ...c })), rays: this.rays.map(ray => ({ ...ray })), charge: this.charge && { ...this.charge } };
   }
   snapshot() {
-    return { ...super.snapshot(), chapterInfo:this.chapterInfo() };
+    return { ...super.snapshot(), spellSlots: this.spellSlots, comboAwakened: this.spellSlots === 3, chapterInfo:this.chapterInfo() };
   }
 }

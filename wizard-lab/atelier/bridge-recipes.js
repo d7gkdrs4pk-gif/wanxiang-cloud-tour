@@ -1,4 +1,4 @@
-import { frostNames, frostOrder } from './ice-lightning.js?v=w11';
+import { frostNames, frostOrder } from './ice-lightning.js?v=w13';
 
 export const bridgeRecipes = {
   ice: { name: frostNames['ice>lightning'], order: '冰剑 → 雷电', nodes: ['ice', 'lightning'],

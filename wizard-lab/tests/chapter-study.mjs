@@ -63,49 +63,73 @@ test('even with all permanent pages the garden has two schools per run and the r
   assert.equal(run.snapshot().chapterInfo.study.limit, 2);
 });
 
-test('regular corridor and equipment practice require the summoner for the third school and stop there', () => {
-  const returning = createCampaignBattle({ chapter: 2, seed: 17, mirrorUnlocked: true, startWithMirror: true }, true);
-  const practice = new EquipmentPractice();
-  take(practice, upgrade(practice), 'learn', 'ice');
-  for (const run of [practice, returning]) {
-    assert.equal(run.studyProgress().schools, 2);
-    for (let i = 0; i < 5; i++) {
-      const cards = upgrade(run);
-      assert.ok(cards.every(c => c.kind !== 'learn'));
-      take(run, cards, 'utility');
-    }
-    run.time = 68;
-    run._spawnChief();
-    const chief = run.enemies.find(e => e.chapterRole === 'summoner');
-    run._damageEnemy(chief, chief.hp, 'lightning', 37, run.player);
-    run._checkLevel();
-    assert.equal(run.phase, 'upgrade');
-    take(run, run.progress.choices, 'learn');
-    assert.equal(run.ownedSpells.length, 3);
-    assert.ok(run.setSpellChain(run.ownedSpells));
-    const cards = upgrade(run);
-    assert.ok(cards.every(c => c.kind !== 'learn'));
+test('the default corridor learns a reserve school early but only casts an ordered pair', () => {
+  const run = createCampaignBattle({chapter: 2, seed: 17}, true);
+  assert.equal(run.spellSlots, 2);
+  take(run, upgrade(run), 'learn', 'ice');
+  take(run, upgrade(run), 'learn');
+  const [first, second, reserve] = run.ownedSpells;
+  assert.equal(run.champions[0].spawned, false);
+  assert.ok(!upgrade(run).some(card => card.kind === 'learn'));
+  take(run, run.progress.choices, 'train', first);
+  assert.ok(run.setSpellChain([reserve, second]));
+  assert.ok(run.setSpellChain([second, reserve]));
+  assert.ok(run.setSpellChain([first, first]));
+  const version = run.configVersion;
+  for (const chain of [[first,second,reserve], [first,first,reserve]]) {
+    assert.equal(run.setSpellChain(chain), false);
+    assert.equal(run.lastRejectReason, 'locked-slot');
   }
+  assert.deepEqual(run.spellChain, [first,first]);
+  assert.equal(run.configVersion, version);
+  assert.equal(run.restart().spellSlots, 2);
 });
 
-test('the tower retains the double-echo lesson and a distinct relic choice before its third school', () => {
+test('the original equipment rehearsal still requires the summoner to learn its third school', () => {
+  const run = new EquipmentPractice();
+  take(run, upgrade(run), 'learn', 'ice');
+  const cards = upgrade(run);
+  assert.ok(cards.every(c => c.kind !== 'learn'));
+  take(run, cards, 'utility');
+  run.time = 68;
+  run._spawnChief();
+  const chief = run.enemies.find(e => e.chapterRole === 'summoner');
+  run._damageEnemy(chief, chief.hp, 'lightning', 37, run.player);
+  run._checkLevel();
+  take(run, run.progress.choices, 'learn');
+  assert.ok(run.setSpellChain(run.ownedSpells));
+  assert.ok(!upgrade(run).some(c => c.kind === 'learn'));
+});
+
+test('the awakened tower starts with a working three-rune cast and unlocks a fourth reserve after the keeper', () => {
   const run = createCampaignBattle({ chapter: 3, seed: 71 }, true);
+  assert.deepEqual(run.spellChain, ['ice', 'mirror', 'lightning']);
+  const opening = [...run.spellChain];
+  while (run.phase === 'play' && run.time < 12 && !run.events.some(e => e.type === 'spellCast')) run.step(1/60);
+  assert.deepEqual(run.events.find(e => e.type === 'spellCast').chain, opening);
+  assert.ok(run.setSpellChain(['lightning', 'ice']));
+  assert.ok(run.setSpellChain(['ice', 'lightning', 'mirror']));
   const firstChoice = upgrade(run);
   assert.ok(!firstChoice.some(c => c.kind === 'learn'));
   take(run, firstChoice, 'train', 'mirror');
+  assert.ok(run.setSpellChain(['ice', 'mirror', 'mirror']));
   assert.equal(run.castModifiers(run.spell).echoCount, 2);
-  assert.equal(run.studyProgress().limit, 2);
+  assert.equal(run.studyProgress().limit, 3);
   run.time = 180;
   run._spawnKeeper();
   const chief = run.enemies.find(e => e.chapterRole === 'bell-keeper');
   run._damageEnemy(chief, chief.hp, 'sword', 13, run.player);
   run._checkLevel();
   take(run, run.progress.choices, 'relic');
-  const cards = upgrade(run);
-  assert.ok(cards.some(c => c.kind === 'learn'));
-  take(run, cards, 'learn');
-  assert.equal(run.studyProgress().limit, 3);
+  take(run, upgrade(run), 'learn');
+  assert.equal(run.studyProgress().limit, 4);
+  assert.ok(!run.setSpellChain(run.ownedSpells));
+  assert.ok(run.setSpellChain([run.ownedSpells[3], 'mirror', 'ice']));
   assert.ok(!upgrade(run).some(c => c.kind === 'learn'));
+  assert.deepEqual(run.restart().spellChain, opening);
+  const rehearsal = createCampaignBattle({chapter: 3, exploration:false}, false);
+  assert.deepEqual(rehearsal.snapshot().spellChain, ['ice', 'mirror']);
+  assert.equal(rehearsal.studyProgress().limit, 2);
 });
 
 test('moving close to the study elite focuses the cast without extending its range or taking boss priority', () => {
