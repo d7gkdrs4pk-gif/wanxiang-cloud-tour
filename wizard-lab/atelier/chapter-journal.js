@@ -1,6 +1,7 @@
 // W.06 receipts did not distinguish a story run from practice. Its research
 // book stays in its own namespace; only a chapter battle unlocks a story page.
 const runPrefix = 'wanxiang.wizard.chapters.v1.run.';
+const tipKey = 'wanxiang.wizard.chapters.v1.staffTip';
 const validRunId = /^[a-zA-Z0-9_-]{1,90}$/;
 const chapterExperiments = new Map([[1, 'wind-order'], [2, 'triple-arc'], [3, 'echo-strike']]);
 const outcomes = new Set(['won', 'lost', 'retired']);
@@ -20,11 +21,18 @@ export function createChapterJournal(storage) {
   const victories = new Set();
   const experiments = new Set();
   let persistent = false;
+  let selectedTip = 'plain', tipPending = false;
 
   function sync() {
     try {
       if (storage === undefined) storage = globalThis.localStorage;
       if (storage) {
+        if (tipPending) {
+          storage.setItem(tipKey, selectedTip);
+          tipPending = false;
+        } else {
+          selectedTip = storage.getItem(tipKey) === 'fork' ? 'fork' : 'plain';
+        }
         for (let i = 0; i < storage.length; i++) {
           const key = storage.key(i);
           if (!key?.startsWith(runPrefix)) continue;
@@ -64,6 +72,8 @@ export function createChapterJournal(storage) {
     return {
       unlockedChapter,
       lightningUnlocked: chapters.length >= 1,
+      equipmentUnlocked: chapters.length >= 1,
+      staffTip: chapters.length ? selectedTip : 'plain',
       mirrorUnlocked: chapters.length >= 2,
       towerSealUnlocked: chapters.length >= 3,
       completedChapters: chapters,
@@ -94,6 +104,14 @@ export function createChapterJournal(storage) {
     return view();
   }
 
+  function equipTip(tip) {
+    if (!victories.has(1) || (tip !== 'fork' && tip !== 'plain')) return false;
+    selectedTip = tip;
+    tipPending = true;
+    sync();
+    return true;
+  }
+
   sync();
-  return { view, settle };
+  return { view, settle, equipTip };
 }

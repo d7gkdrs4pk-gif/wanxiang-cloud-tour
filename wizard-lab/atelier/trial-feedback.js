@@ -3,7 +3,8 @@ const NUMBER_LIFE = .68;
 const MERGE_WINDOW = .12;
 
 function formatValue(value) {
-  const rounded = Math.round(value * 100) / 100;
+  // Combat applies several multipliers; 2.3 × .85 falls just below 1.955 in binary.
+  const rounded = Math.round((value + Number.EPSILON * Math.max(1, value) * 2) * 100) / 100;
   if (value > 0 && rounded === 0) return String(Math.round(value * 1000) / 1000 || '<0.001');
   return String(rounded);
 }

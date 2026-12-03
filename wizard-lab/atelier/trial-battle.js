@@ -1,4 +1,4 @@
-import { WizardBattle } from './simulation.js?v=w057a';
+import { WizardBattle } from './simulation.js?v=w09';
 import { BATTLE_RULES } from './rules.js?v=w05';
 import { SPELLS, SPELL_ORDER, compileSpellChain } from './spells.js?v=w057a';
 

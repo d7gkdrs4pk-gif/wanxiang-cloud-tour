@@ -2,14 +2,14 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createWizardAnimator} from '../motion.js?v=w01';
 import {createJoystick} from '../joystick.js?v=w021';
-import {TrialBattle} from './trial-battle.js?v=w062';
-import {createTrialFeedback} from './trial-feedback.js?v=w081';
-import {describeTrialSpell} from './trial-readout.js?v=w062';
+import {TrialBattle} from './trial-battle.js?v=w09';
+import {createTrialFeedback} from './trial-feedback.js?v=w09';
+import {describeTrialSpell} from './trial-readout.js?v=w09';
 import {createTrialJournal, createTrialId} from './trial-journal.js?v=w06';
 import {BATTLE_RULES,BATTLE_OBSTACLES} from './rules.js?v=w05';
 import {SPELLS,SPELL_LIST,compileSpellChain} from './spells.js?v=w057a';
 import {createGarden} from './garden.js?v=w05';
-import {createBattleAudio} from './audio.js?v=w081';
+import {createBattleAudio} from './audio.js?v=w09';
 import {createHeroBook} from './hero-book.js?v=w05';
 import {createMirrorEchoes} from './mirror-echoes.js?v=w057a';
 import {RIGHT,DOWN,VIEW_HEIGHT,MIN_VIEW_WIDTH,toWorld,createBattleCamera,followBattleCamera} from './world.js?v=w05';
@@ -21,9 +21,10 @@ const hud = document.querySelector('.hud');
 const controls = document.querySelector('.controls');
 const campaign = document.body.hasAttribute('data-campaign');
 const query = new URLSearchParams(location.search);
+const equipmentPractice = campaign && query.get('practice') === 'gear';
 const queenPractice = campaign && query.get('practice') === 'queen';
 const windPractice = campaign && query.get('practice') === 'wind';
-const practiceChapter = !campaign ? 0 : query.get('practice') === '3' ? 3 : query.get('practice') === '2' || windPractice || queenPractice ? 2 : 0;
+const practiceChapter = !campaign ? 0 : query.get('practice') === '3' ? 3 : query.get('practice') === '2' || windPractice || queenPractice || equipmentPractice ? 2 : 0;
 const practice = practiceChapter !== 0;
 const partners = ['ice','fire','lightning','mirror'];
 const openingPartner = partners.includes(query.get('pair')) ? query.get('pair') : 'ice';
@@ -31,7 +32,7 @@ const openingWindFirst = query.get('lead') !== 'element';
 document.body.classList.toggle('wind-practice', windPractice);
 if (queenPractice) document.querySelector('.trial-xp').hidden=true;
 const journal = createTrialJournal(practice ? null : undefined);
-const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.08.1' : '怪诞小法师 · 花园试炼 W.06.2';
+const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.09' : '怪诞小法师 · 花园试炼 W.06.2';
 const mirrorRoute = !campaign && query.get('route') === 'mirror';
 const mirrorOpeningSeed = 29911;
 const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1});
@@ -46,7 +47,8 @@ const state = {ready:false,started:false,paused:false,composing:false,returnToPa
   runId:0,visualTime:0,lastNow:0,renderFrameCounter:0,viewHeight:VIEW_HEIGHT,heading:Math.atan2(DOWN.x,DOWN.z),
   lastPhase:'start',inputLockUntil:0,sound:true};
 let renderer,scene,camera,cameraTarget,actor,model,animator,garden,combat,book,run,lastMotion,modelInfo,sun,mirrorEchoes;
-let ChapterBattle, PracticeBattle, BossPractice, MirrorChapterBattle, chapterJournal, chapterArt, windReadout;
+let campaignRuns, PracticeBattle, BossPractice, chapterJournal, chapterArt, windReadout, equipmentUI, equipmentArt;
+let practiceTip='fork';
 let rayHintStage=0;
 let chapter=practiceChapter||1, starter=startingStaff(chapter), journalId, lastSettlement, draft=[], drag=null;
 let renderedEventId=0, animatedEventId=0, noticeUntil=0, calloutUntil=0, hurtStart=-99;
@@ -133,6 +135,7 @@ function availableStaffs(view) {
   return !practice && chapterJournal.view().mirrorUnlocked ? ['lightning','mirror'] : ['lightning'];
 }
 function chapterIntro() {
+  if(equipmentPractice)return '两边各有一群怪。试试两种杖头，再放下发条蛙，把追兵引到一起。两次出发的敌人相同，本次练习不写进度。';
   if(queenPractice)return '带着雷电三阶、冰剑二阶迎战满血蛾后。光轨锁定后横移避开。本次练习不记录进度。';
   if(windPractice)return '同一群怪、同为一阶。点冰剑、火球或雷电，再对调风的位置，看攻击会落在哪里。镜像可以让分身再放一次。';
   if(chapter===3)return '镜像书页听见了第二声钟。带分身穿过钟楼，击败双面司钟选一件遗物，再去找失拍钟王。'+(practice?'本次试玩不记录进度。':'');
@@ -151,18 +154,20 @@ function renderChapterSelection() {
     button.querySelector('small').textContent=locked?chapterNumber(n-1)+'后开放':label+(cleared?' ✓':'');
     button.setAttribute('aria-label',label+' '+chapterTitles[n]+(locked?'，通关'+chapterNumber(n-1)+'开放':cleared?'，已通关':''));
   }
-  setHidden('chapter-list',windPractice||queenPractice);
-  setHidden('starter-list',windPractice||queenPractice);
-  setHidden('wind-entry',windPractice);
+  setHidden('chapter-list',windPractice||queenPractice||equipmentPractice);
+  setHidden('starter-list',windPractice||queenPractice||equipmentPractice);
+  setHidden('wind-entry',windPractice||equipmentPractice);
   setHidden('tower-entry',practice);
   setHidden('corridor-entry',practice&&!queenPractice);
-  setHidden('queen-entry',practiceChapter!==2||windPractice||queenPractice);
-  setText('entry-kicker',queenPractice?'琉璃回廊 · 独立首领练习':windPractice?'琉璃回廊 · 独立试玩':practice?chapterNumber(chapter)+' · 独立试玩':'怪诞小法师');
-  $('start-panel').querySelector('h1').textContent=queenPractice?'镜翅蛾后':windPractice?'风系试招':practice?chapterTitles[practiceChapter]:'万色魔法园';
+  setHidden('queen-entry',practiceChapter!==2||windPractice||queenPractice||equipmentPractice);
+  setText('entry-kicker',equipmentPractice?'琉璃回廊 · 独立练习':queenPractice?'琉璃回廊 · 独立首领练习':windPractice?'琉璃回廊 · 独立试玩':practice?chapterNumber(chapter)+' · 独立试玩':'怪诞小法师');
+  $('start-panel').querySelector('h1').textContent=equipmentPractice?'杖头与诱饵':queenPractice?'镜翅蛾后':windPractice?'风系试招':practice?chapterTitles[practiceChapter]:'万色魔法园';
   setText('entry-copy',chapterIntro());
-  setText('start',queenPractice?'挑战镜翅蛾后':windPractice?'开始风系试招':practice?'开始'+chapterNumber(chapter)+'试玩':'进入'+chapterTitles[chapter]);
+  setText('start',equipmentPractice?'带装备进回廊':queenPractice?'挑战镜翅蛾后':windPractice?'开始风系试招':practice?'开始'+chapterNumber(chapter)+'试玩':'进入'+chapterTitles[chapter]);
   setHidden('normal-entry',!practice);
   setHidden('start-notes',practice);
+  equipmentUI.entry({visible:equipmentPractice||(!practice&&progress.equipmentUnlocked),
+    locked:!practice&&!progress.equipmentUnlocked,tip:equipmentPractice?practiceTip:progress.staffTip,practice:equipmentPractice});
   if(!practice){
     const words=progress.completedChapters.map(n=>chapterTitles[n]);
     const names={'wind-order':'冰风换序','triple-arc':'一雷三响','echo-strike':'分身三响'};
@@ -259,7 +264,7 @@ function renderChapterResult(s,prior) {
   const progress=practice?prior:chapterJournal.settle(journalId,s);
   const firstClear=won && !prior.completedChapters.includes(chapter);
   const reward={1:'雷电书页',2:'镜像书页',3:'钟楼印记'}[chapter];
-  const found={1:'雷电书页爬了出来，琉璃回廊已开放。',2:'镜像书页回到了杖上。第三关倒影钟楼已开放。',3:'两声钟终于合拍。钟楼印记已收入你的冒险手记。'};
+  const found={1:'雷电书页回到了杖上。已获得分岔杖头和发条诱饵，可带进琉璃回廊。',2:'镜像书页回到了杖上。第三关倒影钟楼已开放。',3:'两声钟终于合拍。钟楼印记已收入你的冒险手记。'};
   const text=practice?'本次独立试玩结束。在正式冒险中可保存'+reward+'。':
     won?(firstClear?found[chapter]:'已收藏 · '+reward):reward+'仍由'+info.bossName+'守护。';
   setText('chapter-reward',text);
@@ -269,6 +274,12 @@ function renderChapterResult(s,prior) {
   const experiment=info.experiment;
   setText('result-experiment',(experiment.done?'实验完成':'本局实验')+' · '+experiment.label+'　'+experiment.current+'/'+experiment.target);
   setHidden('result-experiment',windPractice||queenPractice);
+  setHidden('equipment-result',!s.lure?.enabled);
+  if(s.lure?.enabled) {
+    const discharge=s.staffTip==='fork'?'分岔放电 '+s.equipmentFork.splitCasts+' 次':'原装杖头';
+    const lure=s.lure.charges?'诱饵未用':'发条蛙引开 '+s.lure.attractedCount+' 只怪';
+    setText('equipment-result',discharge+' · '+lure);
+  }
   setHidden('result-notes',practice);
   $('result-notes').open=false;
   const forward=won&&!practice&&chapter<progress.unlockedChapter;
@@ -276,7 +287,8 @@ function renderChapterResult(s,prior) {
   setText('next-chapter',chapter===1?'带雷电进第二关　↗':'带镜像进倒影钟楼　↗');
   $('restart').className=forward?'secondary':'primary';
   setText('restart',queenPractice?'再战镜翅蛾后':windPractice?'重开风系试招':practice?'再次试玩'+chapterTitles[chapter]:won&&chapter===2?'带镜像重返回廊':'重玩本关');
-  setText('change-starter',practice?'前往正式冒险':'返回章节选择');
+  equipmentUI.entry({visible:forward,afterVictory:forward,tip:progress.staffTip,practice:equipmentPractice});
+  setText('change-starter',equipmentPractice?'返回选择杖头':practice?'前往正式冒险':'返回章节选择');
 }
 function finishRun() {
   if(lastSettlement===journalId)return;
@@ -327,6 +339,7 @@ function gateMenus() {
   setHidden('workshop',!state.composing);
   setHidden('result-panel',!ended(phase));
   $('pause').disabled=!playing||state.composing;
+  updateLureButton();
 }
 function setPaused(value) {
   if(!state.started||run.phase!=='play'||state.composing)return;
@@ -343,11 +356,32 @@ function makeBattle(seed=(Math.random()*0x100000000)>>>0) {
   if(queenPractice)return new BossPractice({obstacles:BATTLE_OBSTACLES});
   if(windPractice)return new PracticeBattle({obstacles:BATTLE_OBSTACLES,
     opening:openingWindFirst?['wind',openingPartner]:[openingPartner,'wind']});
-  if(chapter===3)return new MirrorChapterBattle({seed,obstacles:BATTLE_OBSTACLES});
+  if(equipmentPractice)return new campaignRuns.EquipmentPractice({obstacles:BATTLE_OBSTACLES,staffTip:practiceTip});
   const progress=chapterJournal.view();
-  return new ChapterBattle({seed,chapter,starter:starter==='mirror'?'lightning':starter,obstacles:BATTLE_OBSTACLES,
-    lightningUnlocked:!practice&&progress.lightningUnlocked,mirrorUnlocked:!practice&&progress.mirrorUnlocked,
-    startWithMirror:!practice&&starter==='mirror'});
+  return campaignRuns.createCampaignBattle({seed,chapter,starter:starter==='mirror'?'lightning':starter,obstacles:BATTLE_OBSTACLES,
+    staffTip:progress.staffTip,lightningUnlocked:!practice&&progress.lightningUnlocked,mirrorUnlocked:!practice&&progress.mirrorUnlocked,
+    startWithMirror:!practice&&starter==='mirror'},!practice&&progress.equipmentUnlocked);
+}
+function canUseLure() {
+  return state.started && !state.paused && !state.composing && run.phase==='play' &&
+    performance.now()>=state.inputLockUntil;
+}
+function updateLureButton() {
+  if(!equipmentUI)return;
+  const lure=run.clockworkLure;
+  equipmentUI.battle({enabled:state.started&&Boolean(lure?.enabled),canAct:canUseLure(),
+    charges:lure?.charges??0,active:Boolean(lure?.active)});
+}
+function deployLure() {
+  if(!canUseLure() || !run.deployLure?.())return;
+  void audio.unlock();
+  updateLureButton();
+}
+function changeTip(tip) {
+  if(state.started&&!ended(run.phase))return;
+  if(equipmentPractice)practiceTip=tip;
+  else if(practice||!chapterJournal.equipTip(tip))return;
+  if(!state.started)run=makeBattle();
 }
 function newRun() {
   const staffs=availableStaffs(journal.view());
@@ -364,7 +398,7 @@ function newRun() {
   rayHintStage=0;
   renderedEventId=animatedEventId=0;hurtStart=-99;noticeUntil=calloutUntil=0;
   journalId=createTrialId();run=makeBattle(seed);draft=[];
-  audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();feedback.reset();
+  audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();equipmentArt?.reset();feedback.reset();
   toWorld(run.player.x,run.player.y,HERO_FOOT_Y,actor.position);state.heading=Math.atan2(DOWN.x,DOWN.z);
   actor.rotation.y=state.heading;actor.updateMatrixWorld(true);animator.reset();
   lastMotion=animator.update(0,{moving:false,speed:0,heading:state.heading});
@@ -372,7 +406,7 @@ function newRun() {
   state.inputLockUntil=performance.now()+140;
   if(windPractice)syncWindControls();
   const chapterHint={1:'拖动摇杆走位，击败守卫取回雷电书页。',2:'引怪靠近，让雷电接连跳跃。',3:'冰剑出手后，倒影会从你身旁再出一剑。'};
-  gateMenus();notice(queenPractice?'地面的光轨锁定后，横移避开。':windPractice?'拖动走位，点「对调顺序」试另一种打法。':campaign?chapterHint[chapter]:'拖动摇杆走位，击败怪物积累经验。',3);
+  gateMenus();notice(equipmentPractice?'点发条诱饵，再拉开距离，留意追兵转向。':queenPractice?'地面的光轨锁定后，横移避开。':windPractice?'拖动走位，点「对调顺序」试另一种打法。':campaign?chapterHint[chapter]:'拖动摇杆走位，击败怪物积累经验。',3);
 }
 function currentPartner() {
   const nodes=run.spellChain;
@@ -538,9 +572,9 @@ if(campaign)onPress('next-chapter',()=>{
 });
 onPress('change-starter',()=>{
   if(!ended(run.phase))return;
-  if(practice){location.assign('chapter-trial.html?v=w081');return;}
+  if(practice&&!equipmentPractice){location.assign('chapter-trial.html?v=w09');return;}
   state.started=false;state.paused=false;state.composing=false;
-  audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();run=makeBattle();
+  audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();equipmentArt?.reset();run=makeBattle();
   noticeUntil=calloutUntil=0;hurtStart=-99;renderedEventId=animatedEventId=0;
   actor.rotation.y=state.heading=Math.atan2(DOWN.x,DOWN.z);
   toWorld(run.player.x,run.player.y,HERO_FOOT_Y,actor.position);animator.reset();
@@ -648,6 +682,7 @@ function updateHUD(s) {
   setText('timer',clock(s.time));setText('wave-label',s.elite.spawned&&!s.elite.defeated?(chapter===2?'蛾后战':chapter===3?'钟王战':'守卫战'):s.progress.waveLabel);
   setText('route-label',s.spell.chainLabel);setText('kill-label','收割 '+s.stats.kills);
   setText('combo-name',spellName(s.spell).replace('分身复咒',s.progress.ranks.mirror>=2?'双分身':'分身'));
+  updateLureButton();
   const playing=state.started&&s.phase==='play';
   $('notice').classList.toggle('show',playing&&performance.now()<noticeUntil);
   $('combo-callout').classList.toggle('show',playing&&performance.now()<calloutUntil);
@@ -677,6 +712,7 @@ function draw(now) {
   combat.update(s,dt,state.visualTime,events,{staffTip:tipWorld,runId:state.runId,configVersion:run.configVersion,getMirrorStaffTip:resolveMirrorStaffTip});
   garden.update(state.visualTime,run.player,{cameraX:cameraTarget.dot(RIGHT),halfWidth:state.viewHeight*innerWidth/innerHeight/2});
   chapterArt?.update(s,state.visualTime);
+  equipmentArt?.update(s,state.visualTime,events);
   const chargeWarning=campaign&&events.some(e=>e.type==='chapterCharge');
   audio.consume(chargeWarning?events.map(e=>e.type==='chapterCharge'?{...e,type:'eliteWindup'}:e):events);
   for(const e of events){
@@ -713,7 +749,7 @@ function snapshot() {
   const s=run?.snapshot()||{},gl=renderer?.getContext(),ext=gl?.getExtension('WEBGL_debug_renderer_info');
   if (windReadout && s.spell) s.spell.name=spellName(s.spell);
   const p=actor?.getWorldPosition(new THREE.Vector3()),clip=p?.clone().project(camera);
-  return {...s,...(campaign?{practice,windPractice,queenPractice,campaignProgress:chapterJournal?.view(),chapterVisual:chapterArt?.snapshot()}:{}),
+  return {...s,...(campaign?{practice,windPractice,queenPractice,equipmentPractice,equipmentVisual:equipmentArt?.snapshot(),campaignProgress:chapterJournal?.view(),chapterVisual:chapterArt?.snapshot()}:{}),
     version:stageVersion,ready:state.ready,started:state.started,starter,journal:journal.view(),
     paused:state.paused||s.phase==='upgrade',phase:state.composing?'compose':state.started?s.phase:'start',simulationPhase:s.phase,
     composition:{open:state.composing,draft:[...draft],saved:[...(s.spellChain||[])]},runId:state.runId,
@@ -739,14 +775,15 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('图形�
 async function boot() {
   const timer=setTimeout(()=>{setText('load-copy','还在准备花园，可以稍候或重新载入。');setHidden('retry',false);},20000);
   try {
-    let createChapterArt,createCombatRenderer;
+    let createChapterArt,createCombatRenderer,createEquipmentArt;
     if(campaign){
-      const [battle,saves,art,visuals,readout,practiceModule,tower,bossPracticeModule]=await Promise.all([import('./wind-battle.js?v=w081'),
-        import('./chapter-journal.js?v=w08'),import('./tower-art.js?v=w081b'),import('./wind-combat-renderer.js?v=w081'),
-        import('./wind-readout.js?v=w071'),windPractice?import('./wind-practice.js?v=w081'):null,
-        import('./mirror-chapter.js?v=w081'),queenPractice?import('./corridor-boss-practice.js?v=w081'):null]);
-      ChapterBattle=battle.WindChapterBattle;
-      MirrorChapterBattle=tower.MirrorChapterBattle;
+      const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt]=await Promise.all([
+        import('./equipment-runs.js?v=w09'),import('./chapter-journal.js?v=w09'),import('./tower-art.js?v=w081b'),
+        import('./wind-combat-renderer.js?v=w081'),import('./wind-readout.js?v=w09'),windPractice?import('./wind-practice.js?v=w09'):null,
+        queenPractice?import('./corridor-boss-practice.js?v=w09'):null,import('./equipment-ui.js?v=w09'),import('./equipment-art.js?v=w09')]);
+      campaignRuns=battle;
+      equipmentUI=loadout.createEquipmentUI({onTipChange:changeTip,onDeploy:deployLure});
+      createEquipmentArt=gearArt.createEquipmentArt;
       PracticeBattle=practiceModule?.WindPracticeBattle;
       BossPractice=bossPracticeModule?.CorridorBossPractice;
       windReadout=readout;
@@ -782,6 +819,7 @@ async function boot() {
     const socket=model.getObjectByName('bookSocket');
     if(socket){book=createHeroBook();socket.add(book);}
     mirrorEchoes=createMirrorEchoes({scene,toWorld,model,visualScale:HERO_VISUAL_SCALE});
+    if(createEquipmentArt)equipmentArt=createEquipmentArt({scene,toWorld,staffTip:model.getObjectByName('staffTip')});
     animator=createWizardAnimator(model,{reducedMotion:reduced.matches,maxGroundSpeed:BATTLE_RULES.player.speed});
     animator.setMode('auto');reduced.addEventListener('change',e=>animator.setReducedMotion(e.matches));
     footShadows();lastMotion=animator.update(0,{moving:false,speed:0,heading:state.heading});updateShadows();

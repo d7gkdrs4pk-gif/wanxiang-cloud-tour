@@ -17,19 +17,19 @@ const priorities = { frostShot: 1, frostHit: 2, freeze: 3, comboWindup: 3, combo
   chainHit: 2, steamBurst: 4, enemyHurt: 0, enemyDead: 1, playerHurt: 4,
   eliteWindup: 3, eliteImpact: 4, choice: 5, choiceMade: 5, won: 6, lost: 6,
   spellWindup: 2, spellCast: 2, spellShot: 1, spellArea: 2, areaPulse: 0, spellHit: 2,
-  fireBurst: 3, chainChanged: 5, corridorRayWarn: 4, corridorRayFire: 5, bellWarning: 4, bellStrike: 5, bellGuard: 2, bellBlock: 5, relicChosen: 5 };
+  fireBurst: 3, chainChanged: 5, lurePlaced: 4, lureExpired: 2, corridorRayWarn: 4, corridorRayFire: 5, bellWarning: 4, bellStrike: 5, bellGuard: 2, bellBlock: 5, relicChosen: 5 };
 const durations = { frostShot: .145, frostHit: .115, freeze: .29, comboWindup: .48,
   comboRelease: .25, chainHit: .18, steamBurst: .31, enemyHurt: .09, enemyDead: .16,
   playerHurt: .21, eliteWindup: .29, eliteImpact: .28, choice: .24, choiceMade: .25,
   won: .68, lost: .5, spellWindup: .18, spellCast: .16, spellShot: .16,
   spellArea: .19, areaPulse: .09, spellHit: .16, fireBurst: .24, chainChanged: .21,
-  corridorRayWarn: .34, corridorRayFire: .25, bellWarning: .38, bellStrike: .72, bellGuard: .20, bellBlock: .35, relicChosen: .46 };
+  lurePlaced: .39, lureExpired: .24, corridorRayWarn: .34, corridorRayFire: .25, bellWarning: .38, bellStrike: .72, bellGuard: .20, bellBlock: .35, relicChosen: .46 };
 const levels = { frostShot: .023, frostHit: .026, freeze: .03, comboWindup: .028,
   comboRelease: .039, chainHit: .025, steamBurst: .045, enemyHurt: .012, enemyDead: .021,
   playerHurt: .026, eliteWindup: .026, eliteImpact: .044, choice: .024, choiceMade: .024,
   won: .033, lost: .026, spellWindup: .012, spellCast: .024, spellShot: .024,
   spellArea: .024, areaPulse: .009, spellHit: .025, fireBurst: .032, chainChanged: .022,
-  corridorRayWarn: .040, corridorRayFire: .042, bellWarning: .035, bellStrike: .048, bellGuard: .018, bellBlock: .034, relicChosen: .030 };
+  lurePlaced: .036, lureExpired: .018, corridorRayWarn: .040, corridorRayFire: .042, bellWarning: .035, bellStrike: .048, bellGuard: .018, bellBlock: .034, relicChosen: .030 };
 
 export function createBattleAudio() {
   let context = null, input = null, master = null, capture = null, compressor = null;
@@ -245,6 +245,14 @@ export function createBattleAudio() {
         tone(470, 190, .55, .135, 0, 'triangle'); tone(820, 420, .16, .08, .025);
       } else if (type === 'playerHurt') {
         tone(224, 106, .65, .18, 0, 'triangle'); hiss(520, 260, .18, .11);
+      } else if (type === 'lurePlaced') {
+        // A winding ratchet snaps shut, followed by a pair of hollow frog notes.
+        hiss(2700, 1300, .25, .055);
+        tone(392, 784, .53, .12, .02, 'triangle');
+        tone(554, 247, .53, .19, .13, 'triangle');
+      } else if (type === 'lureExpired') {
+        tone(523, 262, .42, .13, 0, 'triangle');
+        tone(349, 196, .25, .13, .08);
       } else if (type === 'corridorRayWarn') {
         tone(554, 784, .5, .22);
         tone(831, event.twin ? 1397 : 1175, .37, .19, .09);

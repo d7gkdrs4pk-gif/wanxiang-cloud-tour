@@ -1,13 +1,13 @@
 import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w081';
-import { WizardBattle } from './simulation.js?v=w057a';
-import { TrialBattle } from './trial-battle.js?v=w062';
+import { WizardBattle } from './simulation.js?v=w09';
+import { TrialBattle } from './trial-battle.js?v=w09';
 import { compileSpellChain, SPELLS } from './spells.js?v=w057a';
 
 const chapters = {
   1: { title: '万色温室', objective: '击败花园守卫，取回雷电书页', bossName: '花园守卫',
     experiment: { id: 'wind-order', label: '把冰剑和旋风换序，两种组合各施放一次', target: 2 } },
   2: { title: '琉璃回廊', objective: '击败镜翅蛾后，取回镜像书页', bossName: '镜翅蛾后',
-    experiment: { id: 'triple-arc', label: '让同一道雷电连中三只敌人', target: 3 } },
+    experiment: { id: 'triple-arc', label: '让同一次雷链击中三只不同的怪', target: 3 } },
 };
 const corridorWaves = [
   { label: '裂镜初鸣', cap: 11, interval: 1.35 },

@@ -33,6 +33,11 @@ export function describeTrialSpell(run, spell) {
     }
   }
 
+  const fork = run.forkProfile?.(spell);
+  if (fork) {
+    damage *= fork.damageScale;
+    motion = '分岔杖头朝分开的敌群放出两路雷，每路最多命中 '+fork.maxTargetsPerBranch+' 个目标';
+  }
   const effects = [];
   if (counts.ice) effects.push('冻结目标');
   if (counts.fire) effects.push('引发爆燃');

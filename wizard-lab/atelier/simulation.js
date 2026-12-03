@@ -523,13 +523,18 @@ export class WizardBattle {
     }
     this.areas=this.areas.filter(a=>!a.dead);
   }
+  _enemyChaseTarget(enemy) {
+    return this.player;
+  }
+
   _updateEnemies(dt) {
     const p = this.player;
     for (const e of this.enemies) {
       if (e.dead) continue;
       e.hurtT = Math.max(0, e.hurtT - dt); e.spawnT = Math.max(0, e.spawnT - dt);
       e.frozenT = Math.max(0, e.frozenT - dt);
-      const dx = p.x - e.x, dy = p.y - e.y, d = Math.hypot(dx, dy) || 1;
+      const target = this._enemyChaseTarget(e);
+      const dx = target.x - e.x, dy = target.y - e.y, d = Math.hypot(dx, dy) || 1;
       e.dirX = dx / d; e.dirY = dy / d;
       if (e.elite) {
         e.attackCooldown = Math.max(0, e.attackCooldown - dt);

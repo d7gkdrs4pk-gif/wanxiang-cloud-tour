@@ -126,3 +126,24 @@ test('tower settlement requires both earlier clears and recovers from a failed s
   assert.deepEqual(createChapterJournal(storage).view(), saved);
   assert.deepEqual(saved.completedExperiments, ['echo-strike']);
 });
+
+test('a first story clear grants loadout choices, persisted independently of win receipts', () => {
+  const storage = new MemoryStorage();
+  const fresh = createChapterJournal(storage);
+  assert.equal(fresh.view().equipmentUnlocked, false);
+  assert.equal(fresh.equipTip('fork'), false);
+  assert.equal(storage.length, 0);
+  fresh.settle('practice', {...snapshot(1,'won'), practice: true});
+  assert.equal(fresh.equipTip('fork'), false);
+  fresh.settle('actual', snapshot(1,'won'));
+  const receipt = storage.getItem('wanxiang.wizard.chapters.v1.run.actual');
+  const returning = createChapterJournal(storage);
+  assert.equal(returning.view().staffTip, 'plain');
+  assert.equal(returning.view().equipmentUnlocked, true);
+  assert.equal(returning.equipTip('fork'), true);
+  assert.equal(createChapterJournal(storage).view().staffTip, 'fork');
+  assert.equal(returning.equipTip('unknown'), false);
+  assert.equal(returning.equipTip('plain'), true);
+  assert.equal(createChapterJournal(storage).view().staffTip, 'plain');
+  assert.equal(storage.getItem('wanxiang.wizard.chapters.v1.run.actual'), receipt);
+});

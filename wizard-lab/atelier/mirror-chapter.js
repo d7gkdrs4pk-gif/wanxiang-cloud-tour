@@ -1,5 +1,5 @@
-import { WindChapterBattle } from './wind-battle.js?v=w081';
-import { TrialBattle } from './trial-battle.js?v=w062';
+import { WindChapterBattle } from './wind-battle.js?v=w09';
+import { TrialBattle } from './trial-battle.js?v=w09';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const relics = [

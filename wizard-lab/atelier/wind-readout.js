@@ -1,5 +1,5 @@
 import { windFormFor, windProfile } from './wind-forms.js?v=w071';
-import { describeTrialSpell } from './trial-readout.js?v=w062';
+import { describeTrialSpell } from './trial-readout.js?v=w09';
 
 const forms = {
   'sword-wheel': {
