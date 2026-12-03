@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { geometryBatch } from './chapter-art.js?v=w13';
+import { geometryBatch } from './chapter-art.js?v=w14';
 
 const TAU = Math.PI * 2;
 const enamel = {

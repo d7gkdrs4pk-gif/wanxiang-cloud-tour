@@ -102,7 +102,7 @@ export class TrialBattle extends WizardBattle {
     if (this.elite?.spawned && this.enemies.filter(e => !e.elite && !e.dead).length >= 5) return false;
     // The second wave increases the population cap from 10 to 15. Use its
     // first successful growth slot so an existing enemy never gains HP mid-hit.
-    const spawnChampion = this.waveIndex >= 1 && !this.championSpawned;
+    const spawnChampion = !this.elite?.spawned && this.waveIndex >= 1 && !this.championSpawned;
     const enemy = super._spawnMob(position, spawnChampion ? 'sprout' : type);
     if (enemy) {
       // The base constructor also creates three initial visitors through this method.
@@ -260,20 +260,40 @@ export class TrialBattle extends WizardBattle {
     return { id: p.level + ':utility:' + key, kind: 'utility', key, title, description };
   }
 
-  grantTempoTreasure() {
+  _applyUtility(key) {
+    const utility = this.progress.utility;
+    utility[key]++;
+    if (key === 'stride') this.player.speed = this.rules.player.speed * (1 + strideBonus(utility.stride));
+    if (key === 'vitality') {
+      this.player.maxHp += 8;
+      this.player.hp = Math.min(this.player.maxHp, this.player.hp + 14);
+    }
+  }
+
+  passiveTreasureLabel(passive) {
+    const rank = this.progress.utility[passive];
+    if (rank >= maxPassiveRank) return utilityTitles[passive] + '已满 · 杖芯磨砺 · 法术威力 +8%';
+    return utilityTitles[passive] + ' · ' + (rank + 1) + '/' + maxPassiveRank;
+  }
+
+  grantPassiveTreasure(passive) {
     const p = this.progress;
-    const key = p.utility.tempo < maxPassiveRank ? 'tempo' : 'focus';
-    p.utility[key]++;
-    // A pickup and a level can happen on the same combat tick. Keep the
-    // offered schools, and update only the card whose real effect changed.
+    const reward = this.passiveTreasureLabel(passive);
+    const key = p.utility[passive] < maxPassiveRank ? passive : 'focus';
+    this._applyUtility(key);
+    // Pickups can coincide with a level. Update that choice without rerolling the player's other cards.
     const card = p.choices.findIndex(choice => choice.kind === 'utility' && choice.key === key);
     if (card !== -1) {
-      if (key === 'tempo' && p.utility.tempo === maxPassiveRank) {
+      if (key === passive && p.utility[key] === maxPassiveRank) {
         if (p.choices.some(choice => choice.key === 'focus')) p.choices.splice(card, 1);
         else p.choices[card] = this._utilityCard('focus');
       } else p.choices[card] = this._utilityCard(key);
     }
-    return key === 'tempo' ? utilityTitles.tempo + ' · ' + p.utility.tempo + '/' + maxPassiveRank : '杖芯磨砺 · 法术威力 +8%';
+    return reward;
+  }
+
+  grantTempoTreasure() {
+    return this.grantPassiveTreasure('tempo');
   }
 
   _offerChoices({ rankCap = maxRank, openingSchool, preferredTraining } = {}) {
@@ -336,12 +356,7 @@ export class TrialBattle extends WizardBattle {
     const choice = p.choices.find(option => option.id === id);
     if (!choice) return false;
     if (choice.kind === 'utility') {
-      p.utility[choice.key]++;
-      if (choice.key === 'vitality') {
-        this.player.maxHp += 8;
-        this.player.hp = Math.min(this.player.maxHp, this.player.hp + 14);
-      }
-      if (choice.key === 'stride') this.player.speed = this.rules.player.speed * (1 + strideBonus(p.utility.stride));
+      this._applyUtility(choice.key);
     } else {
       p.ranks[choice.spellId]++;
       if (choice.spellId === 'mirror' && this._pendingAuto?.spell.counts.mirror) {

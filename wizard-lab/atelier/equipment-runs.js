@@ -1,11 +1,14 @@
 import { withBridgeEncounter, startBridgePractice } from './bridge-encounter.js?v=w11';
-import { WindChapterBattle } from './wind-battle.js?v=w13';
-import { MirrorChapterBattle } from './mirror-chapter.js?v=w13';
+import { WindChapterBattle } from './wind-battle.js?v=w14';
+import { MirrorChapterBattle } from './mirror-chapter.js?v=w14';
 import { withForkedTip } from './equipment-battle.js?v=w13';
 import { withClockworkLure } from './clockwork-lure.js?v=w12';
-import { withTideHunt } from './tide-hunt.js?v=w13';
+import { withGardenHunt } from './garden-hunt.js?v=w14';
+import { withTideHunt } from './tide-hunt.js?v=w14';
 
 const EquippedChapter = withClockworkLure(withForkedTip(WindChapterBattle));
+const GardenHunt = withGardenHunt(WindChapterBattle);
+const EquippedGardenHunt = withGardenHunt(EquippedChapter);
 const EquippedTower = withClockworkLure(withForkedTip(MirrorChapterBattle));
 
 const BridgeChapter = withBridgeEncounter(WindChapterBattle);
@@ -19,6 +22,10 @@ class SalvageChapter extends withClockworkLure(WindChapterBattle) {
 }
 const SalvageHunt = withTideHunt(withBridgeEncounter(SalvageChapter));
 const EquippedHunt = withTideHunt(EquippedBridgeChapter);
+
+export function createGardenPractice({obstacles, seed = 14021} = {}) {
+  return new GardenHunt({chapter:1, seed, obstacles, spellSlots:2, gardenPractice:true});
+}
 
 export function createExplorePractice({obstacles, seed = 12021} = {}) {
   return new EquippedHunt({chapter: 2, seed, obstacles, staffTip: 'plain', spellSlots: 2, explorationPractice: true});
@@ -37,7 +44,8 @@ export function createCampaignBattle(options, equipmentUnlocked) {
     if (options.exploration === false) return equipmentUnlocked ? new EquippedBridgeChapter(options) : new BridgeChapter(options);
     return equipmentUnlocked ? new EquippedHunt(options) : new SalvageHunt({...options, lureEnabled: false});
   }
-  return equipmentUnlocked ? new EquippedChapter(options) : new WindChapterBattle(options);
+  if (options.exploration === false) return equipmentUnlocked ? new EquippedChapter(options) : new WindChapterBattle(options);
+  return equipmentUnlocked ? new EquippedGardenHunt(options) : new GardenHunt(options);
 }
 
 export class EquipmentPractice extends EquippedChapter {

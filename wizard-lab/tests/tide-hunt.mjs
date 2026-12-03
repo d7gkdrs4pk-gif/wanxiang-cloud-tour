@@ -56,7 +56,7 @@ test('the three optional chests grant distinct rewards without advancing the sea
   assert.equal(fresh.player.maxHp, maxHp);
 });
 
-test('waiting at the old boss clock never completes exploration, and old practice and earlier chapters retain their objectives', () => {
+test('waiting at the old boss clock never completes exploration, while old corridor practice retains its timed boss', () => {
   const formal = createCampaignBattle({chapter: 2, seed: 91}, true);
   formal.time = 390;
   formal.step(.1);
@@ -64,7 +64,7 @@ test('waiting at the old boss clock never completes exploration, and old practic
   assert.equal(formal.snapshot().chapterInfo.exploration.collected, 0);
   assert.notEqual(formal.snapshot().practice, true);
   for (const run of [createCampaignBattle({chapter: 2, exploration: false}, false),
-    createBridgePractice(), new EquipmentPractice(), createCampaignBattle({chapter: 1}, false), createCampaignBattle({chapter: 3}, true)]) {
+    createBridgePractice(), new EquipmentPractice(), createCampaignBattle({chapter: 3}, true)]) {
     assert.equal(run.snapshot().chapterInfo.exploration, undefined);
   }
   const legacy = createCampaignBattle({chapter: 2, exploration: false}, false);

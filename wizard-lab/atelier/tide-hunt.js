@@ -124,8 +124,8 @@ export function withTideHunt(Base) {
     snapshot() {
       const snap = super.snapshot();
       const hunt = this.exploration;
-      const shards = hunt.shards.map(site => ({...site, reward:site.id === 'bell' && !site.collected &&
-        this.progress.utility.tempo >= 5 ? '杖芯磨砺 · 法术威力 +8%' : site.reward}));
+      const shards = hunt.shards.map(site => ({...site, reward:site.id === 'bell' && !site.collected ?
+        this.passiveTreasureLabel('tempo') : site.reward}));
       const seals = hunt.seals.map(({id,sealId,dead,destructible,...seal})=>({...seal,id:sealId,targetId:id,destroyed:dead}));
       snap.chapterInfo.exploration = {...hunt, altar:{...hunt.altar}, shards, seals,
         nearAltar: within(this.player, hunt.altar, hunt.altar.r), canSummon: this._canSummon()};

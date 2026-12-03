@@ -3,7 +3,7 @@ import { BATTLE_OBSTACLES } from './rules.js?v=w05';
 import { advanceChapterPacks } from './chapter-packs.js?v=w13';
 import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w11';
 import { WizardBattle } from './simulation.js?v=w13';
-import { TrialBattle } from './trial-battle.js?v=w13';
+import { TrialBattle } from './trial-battle.js?v=w14';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const chapters = {

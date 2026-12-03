@@ -67,3 +67,12 @@
 .slot-locked .chain-role { max-width:65px; color:#635c68; font-weight:600; line-height:1.35; }
 .chain-slot.pick-slot { outline:2px solid #968045; outline-offset:1px; }
 .library-spell[aria-pressed=true] { outline:2px solid #8a6f33; border-radius:9px; }
+
+.expedition-chart i.bloom { border-radius:50% 50% 18% 50%; border-color:#7b345a; background:#ed91ac; }
+.expedition-chart i.bloom.visited { background:#fcdae2; border-color:#aa7a89; }
+#explore-compass[data-kind=bloom] #compass-arrow path:first-child { fill:#ffaece; }
+#explore-feedback[data-kind=bloom] { background:#4d344ff2; border-color:#f4bbd4; }
+#expedition-map[data-theme=bloom] .expedition-tabs [data-kind=seal][aria-pressed=true] { background:#64435e; }
+#order-comparison { margin:6px 0; padding:3px 9px; border-left:2px solid #b49fbb; color:#514258; font-size:12px; }
+#order-comparison summary { cursor:pointer; min-height:28px; line-height:28px; font-weight:650; }
+#order-comparison p { font-size:12px; margin:3px 0; }
