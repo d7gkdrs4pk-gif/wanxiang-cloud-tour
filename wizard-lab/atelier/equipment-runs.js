@@ -1,5 +1,5 @@
-import { WindChapterBattle } from './wind-battle.js?v=w09';
-import { MirrorChapterBattle } from './mirror-chapter.js?v=w09';
+import { WindChapterBattle } from './wind-battle.js?v=w10';
+import { MirrorChapterBattle } from './mirror-chapter.js?v=w10';
 import { withForkedTip } from './equipment-battle.js?v=w09';
 import { withClockworkLure } from './clockwork-lure.js?v=w09';
 

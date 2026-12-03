@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w081b';
+import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w10';
 import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w05';
 
 const TAU = Math.PI * 2;

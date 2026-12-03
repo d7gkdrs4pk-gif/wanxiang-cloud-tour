@@ -1,5 +1,5 @@
-import { WindChapterBattle } from './wind-battle.js?v=w09';
-import { TrialBattle } from './trial-battle.js?v=w09';
+import { WindChapterBattle } from './wind-battle.js?v=w10';
+import { TrialBattle } from './trial-battle.js?v=w10';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const relics = [
@@ -7,11 +7,11 @@ const relics = [
   { id: 'pendulum', title: '护心钟摆', description: '分身命中时为你套上一层护盾，抵挡一次伤害。破盾 10 秒后，分身再次命中可补盾。' },
 ];
 const waves = [
-  { at: 0, label: '初声试钟', cap: 11, interval: 1.33 },
-  { at: 75, label: '铜面列阵', cap: 15, interval: 1.13 },
-  { at: 155, label: '司钟出巡', cap: 17, interval: 1.02 },
-  { at: 225, label: '镜廊合奏', cap: 20, interval: .92 },
-  { at: 380, label: '暮钟追影', cap: 23, interval: .87 },
+  { at: 0, label: '初声试钟', cap: 24, interval: 1.33 },
+  { at: 75, label: '铜面列阵', cap: 28, interval: 1.13 },
+  { at: 155, label: '司钟出巡', cap: 33, interval: 1.02 },
+  { at: 225, label: '镜廊合奏', cap: 36, interval: .92 },
+  { at: 380, label: '暮钟追影', cap: 38, interval: .87 },
 ];
 const openingChimes = [8, 45];
 const schoolIds = ['ice', 'wind', 'fire', 'lightning', 'mirror'];
@@ -56,6 +56,12 @@ export class MirrorChapterBattle extends WindChapterBattle {
 
   _spawnMob(position, type) {
     if (this.chapter !== 3) return super._spawnMob(position, type);
+    // Leave most of a rank for fragile mirror motes. Dense armored escorts
+    // can pin a caster against the rim during the keeper's moving rings.
+    if (!position && !this.elite.spawned) {
+      const guards = this.enemies.filter(e => !e.dead && !e.packMember && !e.combatRank).length;
+      if (guards >= [6, 7, 8, 9, 10][this.wave]) return false;
+    }
     const escortLimit = this.champions[0].spawned && !this.champions[0].defeated ? 6 : waves[this.wave].cap;
     if (this.enemies.filter(e => !e.dead && !e.elite).length >= escortLimit) return false;
     return super._spawnMob(position, type);
@@ -82,14 +88,6 @@ export class MirrorChapterBattle extends WindChapterBattle {
 
   _offerChoices() {
     super._offerChoices();
-    if (this.progress.level === 2) {
-      const train = this.progress.choices.find(choice => choice.kind === 'train');
-      // The opening lesson lets the player try two successive casters as soon as the first upgrade.
-      if (train?.spellId === 'ice' && this.progress.ranks.mirror === 1) {
-        Object.assign(train, { id: '2:train:mirror', spellId: 'mirror', title: '镜像 · 2 阶',
-          description: '一枚镜像即可召出左右两位分身，各继承 26% 伤害，依次复放。' });
-      }
-    }
     if (this.relic === 'prism') {
       const train = this.progress.choices.find(choice => choice.kind === 'train' && choice.spellId === 'mirror');
       if (train) train.description += '回声棱镜额外提高这些基础伤害的 35%。';
@@ -238,7 +236,7 @@ export class MirrorChapterBattle extends WindChapterBattle {
     // older chapters keep their own fixed lookup table for chapter metadata.
     return { ...TrialBattle.prototype.snapshot.call(this), chapterInfo: {
       number: 3, title: '倒影钟楼', bossName: '失拍钟王', objective: '击败失拍钟王，让钟楼重新合拍',
-      availableSchools: [...this.availableSchools], experiment: { ...this.experiment },
+      availableSchools: [...this.availableSchools], study: this.studyProgress(), experiment: { ...this.experiment },
       champions: this.champions.map(chief => ({ ...chief })), charge: null,
       tower: { relic: this.relic, shield: this.shield, echoHits: this.experiment.current,
         rings: this.rings.filter(ring => ring.phase !== 'queued').map(ring => ({ ...ring })) },

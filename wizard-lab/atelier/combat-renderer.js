@@ -3,6 +3,11 @@ import * as THREE from 'three';
 // W05 atelier only: fixed shared geometry pools. Gameplay owns every hit and target; this
 // module only visualises the supplied snapshot and already-occurred events.
 const TAU = Math.PI * 2;
+// Chapter swarms can hold 38 ordinary enemies plus champions, a boss and reflections.
+// Reserve space for their full silhouettes and a few simultaneous death poses.
+const CROWD_MODELS = 48;
+const DEATH_POSES = 4;
+const swarmScale = enemy => enemy?.packMember ? enemy.r / .22 : 1;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = x => 1 - (1 - clamp(x)) ** 3;
 const smooth = x => { const k = clamp(x); return k * k * (3 - 2 * k); };
@@ -500,17 +505,17 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     return out.copy(origin).addScaledVector(right,x).addScaledVector(front,y).addScaledVector(up,h);
   }
   function pool(name, geometry, material, capacity, faded=false, order=0) {
-    if(faded){geometry.setAttribute('visualAlpha',new THREE.InstancedBufferAttribute(new Float32Array(capacity),1));alphaMaterial(material);}
+    if(faded){geometry.setAttribute('visualAlpha',new THREE.InstancedBufferAttribute(new Float32Array(capacity),1).setUsage(THREE.DynamicDrawUsage));alphaMaterial(material);}
     const mesh=new THREE.InstancedMesh(geometry,material,capacity);mesh.name='combat-'+name;
     mesh.count=0;mesh.frustumCulled=false;mesh.castShadow=false;mesh.receiveShadow=false;mesh.renderOrder=order;
-    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.setColorAt(0,new THREE.Color('#ffffff'));group.add(mesh);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.setColorAt(0,new THREE.Color('#ffffff'));mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);group.add(mesh);
     const p={name,mesh,geometry,material,capacity,n:0,faded,triangles:(geometry.index?geometry.index.count:geometry.attributes.position.count)/3};
     pools.push(p);return p;
   }
   const lambert=()=>new THREE.MeshLambertMaterial({color:'#ffffff'});
   const basic=()=>new THREE.MeshBasicMaterial({color:'#ffffff'});
   const fxBasic=()=>new THREE.MeshBasicMaterial({color:'#ffffff',toneMapped:false});
-  const body=pool('bodies',new THREE.IcosahedronGeometry(1,0),lambert(),200);
+  const body=pool('bodies',new THREE.IcosahedronGeometry(1,0),lambert(),CROWD_MODELS*8);
   const profile=[[0,-.12],[.65,-.12],[.98,-.02],[1.03,.13],[.84,.43],[.45,.7],[0,.77]].map(p=>new THREE.Vector2(...p));
   const capGeometry=new THREE.LatheGeometry(profile,10),capVertexColors=[];
   for(let i=0;i<capGeometry.attributes.position.count;i++){
@@ -519,17 +524,17 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   }
   capGeometry.setAttribute('color',new THREE.Float32BufferAttribute(capVertexColors,3));
   const capMaterial=lambert();capMaterial.vertexColors=true;
-  const cap=pool('bevel-caps',capGeometry,capMaterial,30);
-  const eyes=pool('eyes',new THREE.SphereGeometry(1,6,3),basic(),64);
-  const ink=pool('brows-pupils-mouths',new THREE.BoxGeometry(1,1,1),basic(),180);
-  const ice=pool('crystal-coats',new THREE.OctahedronGeometry(1,0),lambert(),120,true,6);
+  const cap=pool('bevel-caps',capGeometry,capMaterial,CROWD_MODELS);
+  const eyes=pool('eyes',new THREE.SphereGeometry(1,6,3),basic(),CROWD_MODELS*2);
+  const ink=pool('brows-pupils-mouths',new THREE.BoxGeometry(1,1,1),basic(),CROWD_MODELS*5);
+  const ice=pool('crystal-coats',new THREE.OctahedronGeometry(1,0),lambert(),CROWD_MODELS*3,true,6);
   const shards=pool('needles-teeth-chips',new THREE.ConeGeometry(1,1,5),fxBasic(),512,true,9);
   const lines=pool('spell-lines',new THREE.BoxGeometry(1,1,1),fxBasic(),768,true,10);
   const orbs=pool('warm-cores',new THREE.SphereGeometry(1,8,4),fxBasic(),320,true,7);
   const mist=pool('cold-steam',new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:'#ffffff',map:cloudMap,side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false}),64,true,12);
   const halos=pool('saturated-spell-halos',new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:'#ffffff',map:spellMap,side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false}),160,true,11);
   const rings=pool('ground-telegraphs',new THREE.RingGeometry(.91,1,32),new THREE.MeshBasicMaterial({color:'#ffffff',side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false}),64,true,30);
-  const shadows=pool('contact-shadows',new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:'#ffffff',map:shadowMap}),30,true,1);
+  const shadows=pool('contact-shadows',new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:'#ffffff',map:shadowMap}),CROWD_MODELS+8,true,1);
   const blades=pool('faceted-sword-blades',swordBladeGeometry(),new THREE.MeshPhongMaterial({color:'#ffffff',vertexColors:true,shininess:65,specular:'#e8fbff',toneMapped:false}),224,true,8);
   const fittings=pool('gold-guards-purple-grips',swordFittingsGeometry(),new THREE.MeshPhongMaterial({color:'#ffffff',vertexColors:true,shininess:45,specular:'#fff0b0',toneMapped:false}),112,true,8);
   const wind=pool('three-dimensional-wind-ribbons',windRibbonGeometry(),new THREE.MeshBasicMaterial({color:'#ffffff',vertexColors:true,side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false}),48,true,8);
@@ -654,6 +659,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     baseColor.lerp(flashColor,clamp(flash));return baseColor;
   }
   function monster(e,scale=1,death=0,deathFlash=0) {
+    scale *= swarmScale(e);
     const elite=!!e.elite||e.type==='elite', mushroom=elite||e.type==='sprout';
     const birth=(e.spawnT||0)>0?.18+.82*smooth(1-clamp(e.spawnT/.32)):1;
     const unit=(elite?2.14:1)*scale*birth, frozen=(e.frozenT||0)>0;
@@ -720,7 +726,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   }
   function impactHeight(enemyId) {
     const e=aliveMap.get(enemyId)||history.get(enemyId);
-    return e?.elite||e?.type==='elite'?1.94:(e?.frozenT||0)>0?.99:.95;
+    return e?.elite||e?.type==='elite'?1.94:((e?.frozenT||0)>0?.99:.95)*swarmScale(e);
   }
   let latestSnapshotTime=0;
   function emitterTip(e,out=emitterWorld){
@@ -929,7 +935,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       floor(rings,e.x,e.y,.029,wave*.86,wave*.86,C.cream,(1-k)*.5);
     }else if(f.type==='death'){
       const model=e.model,pop=smooth(age/.22);
-      if(age<.22&&stats.visibleModels<27&&body.n+8<=body.capacity)
+      if(age<.22&&stats.visibleModels-stats.visibleEnemies<DEATH_POSES&&stats.visibleModels<CROWD_MODELS)
         monster(model,Math.max(.02,1-pop),pop,1-clamp(age/.08));
       if(age>.055)chipBurst(e,age-.055,.31,5,model.type==='sprout'?C.spots:C.inkLight,.65);
     }else if(f.type==='gather'||f.type==='autoGather'||f.type==='muzzle'){
@@ -1145,7 +1151,15 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     for(const [id,l]of launches)if(visualNow-l.born>3)launches.delete(id);
     if(history.size>96)for(const id of history.keys()){if(!aliveMap.has(id))history.delete(id);if(history.size<=64)break;}
     stats.drawCalls=stats.triangles=0;
-    for(const p of pools){p.mesh.count=p.n;if(p.n){p.mesh.instanceMatrix.needsUpdate=true;p.mesh.instanceColor.needsUpdate=true;if(p.faded)p.geometry.attributes.visualAlpha.needsUpdate=true;stats.drawCalls++;stats.triangles+=p.n*p.triangles;}}
+    for(const p of pools){
+      p.mesh.count=p.n;
+      p.mesh.visible=p.n>0;
+      if(!p.n)continue;
+      uploadInstances(p.mesh.instanceMatrix,p.n);
+      uploadInstances(p.mesh.instanceColor,p.n);
+      if(p.faded)uploadInstances(p.geometry.attributes.visualAlpha,p.n);
+      stats.drawCalls++;stats.triangles+=p.n*p.triangles;
+    }
     const electric=electricity.snapshot(),fire=flames.snapshot(),windArt=air.snapshot();stats.drawCalls+=electric.drawCalls+fire.drawCalls+windArt.drawCalls;stats.triangles+=electric.triangles+fire.triangles+windArt.triangles;
     coverage.windRingStrips=windArt.ringStrips;coverage.windHelicalBands=windArt.helicalBands;coverage.windColumns=windArt.columns;coverage.windWisps=windArt.wisps;coverage.windGroundSweeps=windArt.groundSweeps;coverage.windRibbons=windArt.ringStrips+windArt.helicalBands;
     coverage.fireTongues=fire.tongues;coverage.fireGroundFlows=fire.groundFlows;coverage.fireEmbers=fire.embers;
@@ -1153,6 +1167,11 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     coverage.electricAmbientArcs=electric.ambient;coverage.electricSecondaryBranches=electric.secondary;coverage.electricGroundCrawls=electric.ground;
     coverage.haloInstances=halos.n;for(const k of COVERAGE_KEYS)peakCoverage[k]=Math.max(peakCoverage[k],coverage[k]);
     stats.frames++;stats.activeEffects=effects.length;stats.peakDrawCalls=Math.max(stats.peakDrawCalls,stats.drawCalls);stats.peakTriangles=Math.max(stats.peakTriangles,stats.triangles);
+  }
+  function uploadInstances(attribute,count) {
+    attribute.clearUpdateRanges();
+    attribute.addUpdateRange(0,count*attribute.itemSize);
+    attribute.needsUpdate=true;
   }
   function snapshot() {
     return {...stats,drawCalls:stats.drawCalls,triangles:Math.round(stats.triangles),

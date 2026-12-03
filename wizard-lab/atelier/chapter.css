@@ -42,6 +42,22 @@
 .chapter-notebook summary { cursor: pointer; width: fit-content; padding: 5px 0; }
 .chapter-notebook .field-notes { margin: 4px 0; }
 .chapter-notebook #chapter-record { margin-bottom: 4px; }
+.trial-sheet .entry-study {
+  margin: 0 0 10px; padding-left: 9px; border-left: 2px solid #be9b56;
+  color: #545843; font-size: 12px; line-height: 1.45; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.study-spells { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 12px 0 5px; }
+.study-caption { color: #4d5a4e; font-size: 12px; font-variant-numeric: tabular-nums; }
+.study-chip {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px 6px 2px 3px; border: 1px solid #c9c5b1; border-radius: 7px;
+  background: #fcf7e9; color: #38453e; font-size: 12px; line-height: 1.4;
+}
+.study-chip svg { width: 19px; height: 21px; }
+.folio #learning-hint { margin: 7px 0; }
+.result .study-spells { justify-content: center; }
+.result .result-unlock { margin: 5px 0 9px; color: #35614c; font-size: 13px; font-weight: 650; }
 .reward-line {
   display: flex;
   align-items: center;

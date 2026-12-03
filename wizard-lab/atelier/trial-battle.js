@@ -1,4 +1,4 @@
-import { WizardBattle } from './simulation.js?v=w09';
+import { WizardBattle } from './simulation.js?v=w10';
 import { BATTLE_RULES } from './rules.js?v=w05';
 import { SPELLS, SPELL_ORDER, compileSpellChain } from './spells.js?v=w057a';
 
@@ -240,17 +240,18 @@ export class TrialBattle extends WizardBattle {
     return '';
   }
 
-  _offerChoices() {
+  _offerChoices({ rankCap = maxRank, openingSchool, preferredTraining } = {}) {
     const p = this.progress;
     const newSpells = this.ownedSpells.length < this.learningLimit()
       ? SPELL_ORDER.filter(id => p.ranks[id] === 0)
       : [];
-    const trainable = this.ownedSpells.filter(id => p.ranks[id] < maxRank);
+    const trainable = this.ownedSpells.filter(id => p.ranks[id] < rankCap);
     const availableUtilities = [...utilities];
     const choices = [];
-    const offerSpell = (pool, kind) => {
+    const offerSpell = (pool, kind, preferred) => {
       if (!pool.length) return;
-      const index = Math.floor(this.rewardRandom() * pool.length);
+      const preferredIndex = pool.indexOf(preferred);
+      const index = preferredIndex >= 0 ? preferredIndex : Math.floor(this.rewardRandom() * pool.length);
       const [spellId] = pool.splice(index, 1);
       const rank = p.ranks[spellId] + 1;
       choices.push({ id: p.level + ':' + kind + ':' + spellId, kind, spellId,
@@ -270,13 +271,14 @@ export class TrialBattle extends WizardBattle {
       }
       choices.push({ ...item, description, id: p.level + ':utility:' + item.key, kind: 'utility' });
     };
-    offerSpell(newSpells, 'learn');
+    offerSpell(newSpells, 'learn', openingSchool);
+    if (openingSchool) offerSpell(newSpells, 'learn');
     const active = trainable.filter(id => this.spellChain.includes(id));
-    if (active.length) {
+    if (active.length && !trainable.includes(preferredTraining)) {
       offerSpell(active, 'train');
       trainable.splice(trainable.indexOf(choices.at(-1).spellId), 1);
-    } else offerSpell(trainable, 'train');
-    offerUtility();
+    } else offerSpell(trainable, 'train', preferredTraining);
+    if (choices.length < 3) offerUtility();
     while (choices.length < 3) {
       if (newSpells.length) offerSpell(newSpells, 'learn');
       else if (trainable.length) offerSpell(trainable, 'train');

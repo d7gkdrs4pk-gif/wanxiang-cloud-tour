@@ -1,7 +1,8 @@
+import { advanceChapterPacks } from './chapter-packs.js?v=w10';
 import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w081';
-import { WizardBattle } from './simulation.js?v=w09';
-import { TrialBattle } from './trial-battle.js?v=w09';
-import { compileSpellChain, SPELLS } from './spells.js?v=w057a';
+import { WizardBattle } from './simulation.js?v=w10';
+import { TrialBattle } from './trial-battle.js?v=w10';
+import { compileSpellChain } from './spells.js?v=w057a';
 
 const chapters = {
   1: { title: '万色温室', objective: '击败花园守卫，取回雷电书页', bossName: '花园守卫',
@@ -10,11 +11,11 @@ const chapters = {
     experiment: { id: 'triple-arc', label: '让同一次雷链击中三只不同的怪', target: 3 } },
 };
 const corridorWaves = [
-  { label: '裂镜初鸣', cap: 11, interval: 1.35 },
-  { label: '潮铃回声', cap: 14, interval: 1.18 },
-  { label: '角影过廊', cap: 17, interval: 1.03 },
-  { label: '双廊汇流', cap: 19, interval: .94 },
-  { label: '蛾后展翼', cap: 21, interval: .9 },
+  { label: '裂镜初鸣', cap: 23, interval: 1.35 },
+  { label: '潮铃回声', cap: 28, interval: 1.18 },
+  { label: '角影过廊', cap: 32, interval: 1.03 },
+  { label: '双廊汇流', cap: 36, interval: .94 },
+  { label: '蛾后展翼', cap: 38, interval: .9 },
 ];
 const chiefPlans = [
   { at: 68, kind: 'summoner', name: '唤潮铜铃', hp: 25, type: 'sprout' },
@@ -44,6 +45,7 @@ export class ChapterBattle extends TrialBattle {
       .map(({kind, name}) => ({ kind, name, id: null, spawned: false, defeated: false }));
     this.charge = null;
     this.corridorHazards = this.chapter === 2 && corridorHazards;
+    this.packClock = { nextAt: 2.6, beat: 0, cycle: 0 };
     this.rays = [];
     this.rayVolley = 0;
     this.nextRayAt = 11;
@@ -53,10 +55,10 @@ export class ChapterBattle extends TrialBattle {
     this.splitCount = 0;
     this.finalSurge = false;
     this.rules = { ...this.rules, version: 'W.07' };
+    this._applyWaveRules();
     if (this.chapter === 2) {
       this.championSpawned = true; // The two corridor chiefs have their own clock.
       this.rules.elite = { ...this.rules.elite, at: 390, hp: 115, radius: 1.45, cooldown: 2.65 };
-      this._applyWaveRules();
       // Seed initial contacts using the same legal growth and damage rules as later packs.
       this.enemies = [];
       this.events = [];
@@ -67,30 +69,53 @@ export class ChapterBattle extends TrialBattle {
     this._refreshCombo();
   }
 
+  studyProgress() {
+    const firstElite = this.champions[0];
+    const maxSchools = this.chapter === 1 ? 2 : 3;
+    return { schools: this.ownedSpells.length, limit: firstElite.defeated ? maxSchools : 2,
+      maxSchools, maxRank: firstElite.defeated ? 3 : 2, champion: firstElite.name, advanced: firstElite.defeated };
+  }
+
   learningLimit() {
-    return this.availableSchools?.length ?? super.learningLimit();
+    return this.studyProgress().limit;
+  }
+
+  _targets(origin = this.player, range = this.rules.auto.range) {
+    const targets = super._targets(origin, range);
+    const elite = this.champions?.[0];
+    if (!elite?.spawned || elite.defeated || targets[0]?.elite) return targets;
+    const index = targets.findIndex(enemy => enemy.id === elite.id);
+    if (index > 0 && distance(origin, targets[index]) <= 3.6) {
+      const [focus] = targets.splice(index, 1);
+      targets.unshift(focus);
+    }
+    return targets;
   }
 
   learningHint() {
-    if (this.ownedSpells.length < this.learningLimit()) return '';
-    if (!this.availableSchools.includes('lightning')) return '首胜取回雷电书页，下一关可带雷电入场。';
-    if (!this.availableSchools.includes('mirror')) return '击败第二关镜翅蛾后，可带镜像重新探索。';
-    return '';
+    const study = this.studyProgress();
+    if (study.advanced && study.schools < study.limit) return '已开放三阶精修，也可研习本局第' + (study.schools === 1 ? '二' : '三') + '系。';
+    if (study.advanced) return '本局学派已选定，可升至三阶、重复同系符文或换序组合。';
+    const reward = study.maxSchools === 2 ? '开放三阶精修' : '开放第三系与三阶精修';
+    return '本局先选两系。击败' + study.champion + '，' + reward + '。';
   }
 
   _offerChoices() {
-    super._offerChoices();
-    if (this.progress.level !== 2) return;
-    const id = this.chapter === 2 ? 'ice' : 'wind';
-    const learn = this.progress.choices.find(choice => choice.kind === 'learn');
-    if (learn && !this.ownedSpells.includes(id)) {
-      Object.assign(learn, { id: '2:learn:' + id, spellId: id, title: '习得' + SPELLS[id].name,
-        description: SPELLS[id].modifierDescription + SPELLS[id].description });
-    }
+    const study = this.studyProgress();
+    const opening = this.progress.level === 2;
+    const ranks = this.progress.ranks;
+    const preferredTraining = this.chapter === 3 && opening ? 'mirror' :
+      study.advanced && this.spellChain.find(id => ranks[id] === 2);
+    super._offerChoices({ rankCap: study.maxRank, preferredTraining,
+      openingSchool: opening && this.chapter !== 3 ? (this.chapter === 1 ? 'wind' : 'ice') : undefined });
   }
 
   _applyWaveRules() {
-    if (this.chapter !== 2) return super._applyWaveRules();
+    if (this.chapter !== 2) {
+      super._applyWaveRules();
+      if (this.chapter === 1) this.rules.mobs.initialCap = [20, 25, 30, 34][this.waveIndex] + 1;
+      return;
+    }
     const wave = corridorWaves[this.finalSurge ? 4 : this.waveIndex];
     this.progress.waveLabel = wave.label;
     // Two reserved places allow the normal enemy pool to also carry boss reflections.
@@ -139,6 +164,10 @@ export class ChapterBattle extends TrialBattle {
 
   _spawnMob(position, type) {
     if (this.chapter !== 2) {
+      if (this.chapter === 1 && !position && !this.elite.spawned && (this.waveIndex === 0 || this.championSpawned)) {
+        const guards = this.enemies.filter(e => !e.dead && !e.packMember && !e.combatRank).length;
+        if (guards >= [7, 9, 10, 12][this.waveIndex]) return false;
+      }
       const enemy = super._spawnMob(position, type);
       if (this.chapter === 1 && enemy?.combatRank === 'elite') this._markChampion(0, enemy);
       return enemy;
@@ -240,7 +269,16 @@ export class ChapterBattle extends TrialBattle {
     const hit = super._damageEnemy(enemy, amount, source, sourceId, origin, specialType, fields);
     if (hit.killed && enemy?.combatRank === 'elite') {
       const record = this.champions.find(c => c.id === enemy.id);
-      if (record) record.defeated = true;
+      if (record) {
+        record.defeated = true;
+        // The garden and corridor award an immediate study choice. The tower
+        // already grants a distinct relic choice for defeating its keeper.
+        if (record === this.champions[0] && this.chapter !== 3) {
+          const bonus = Math.max(0, this.progress.nextXp - this.progress.xp);
+          this.progress.xp += bonus;
+          this.progress.totalXp += bonus;
+        }
+      }
       if (this.charge?.enemyId === enemy.id) this.charge = null;
     }
     return hit;
@@ -383,6 +421,7 @@ export class ChapterBattle extends TrialBattle {
   }
 
   _tick(dt, input) {
+    advanceChapterPacks(this);
     if (this.chapter === 2 && this.phase === 'play' && !this.finalSurge && this.time + dt >= 310) {
       this.finalSurge = true;
       this._applyWaveRules();
@@ -405,7 +444,7 @@ export class ChapterBattle extends TrialBattle {
   snapshot() {
     const { title, objective, bossName } = chapters[this.chapter];
     return { ...super.snapshot(), chapterInfo: { number: this.chapter, title, objective, bossName,
-      availableSchools: [...this.availableSchools], experiment: { ...this.experiment },
+      availableSchools: [...this.availableSchools], study: this.studyProgress(), experiment: { ...this.experiment },
       champions: this.champions.map(c => ({ ...c })), rays: this.rays.map(ray => ({ ...ray })), charge: this.charge && { ...this.charge } } };
   }
 }

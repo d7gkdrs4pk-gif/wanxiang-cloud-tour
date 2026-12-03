@@ -20,7 +20,7 @@ uniform vec3 coral;
 uniform vec3 ivory;
 void main() {
   float side = abs(coord.x * 2.0 - 1.0);
-  float distanceAlong = coord.y * span;
+  float distanceAlong = (1.0 - coord.y) * span;
   float inset = min(distanceAlong, span - distanceAlong);
   float notch = abs(fract(distanceAlong / .70 + abs(coord.x - .5) * .8 - progress * 1.5) - .5);
   float outline = smoothstep(.60, .76, side) * (1.0 - smoothstep(.87, .98, side));
@@ -38,8 +38,44 @@ void main() {
 }
 `;
 
+// The metal foot, ferrule and faceted glass lens share one mobile draw call.
+function sluiceLensGeometry() {
+  const profile = [
+    [.02, 0, '#435751'], [.39, .03, '#514b4a'], [.39, .11, '#bc8a57'],
+    [.29, .16, '#ddbb7e'], [.21, .18, '#596a64'], [.22, .3, '#736956'],
+    [.33, .33, '#c79665'], [.32, .4, '#e9bf75'], [.21, .42, '#893f55'],
+    [.25, .57, '#ec7970'], [.12, .73, '#ffbc6e'], [.009, .81, '#fff1b2'],
+  ];
+  const facets = 8, positions = [], colors = [];
+  const ink = new THREE.Color();
+  function point(ring, side) {
+    const [radius, height] = profile[ring], angle = Math.PI * 2 * side / facets;
+    return [Math.sin(angle) * radius, height, Math.cos(angle) * radius];
+  }
+  for (let ring = 1; ring < profile.length; ring++) {
+    for (let side = 0; side < facets; side++) {
+      const a = point(ring - 1, side), b = point(ring - 1, side + 1);
+      const c = point(ring, side), d = point(ring, side + 1);
+      positions.push(...a, ...b, ...c, ...b, ...d, ...c);
+      ink.set(profile[ring][2]).multiplyScalar(ring < 8 || side % 3 ? 1 : .69);
+      for (let i = 0; i < 6; i++) colors.push(ink.r, ink.g, ink.b);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 export function createCorridorRays(parent) {
   const quad = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+  const lens = new THREE.Mesh(sluiceLensGeometry(), new THREE.MeshLambertMaterial({
+    vertexColors: true, emissive: '#8c4426', toneMapped: false,
+  }));
+  lens.name = 'sluice_prism_emitter';
+  lens.visible = false;
+  parent.add(lens);
   const slots = Array.from({ length: 2 }, () => {
     const material = new THREE.ShaderMaterial({
       vertexShader, fragmentShader, transparent: true, depthWrite: false, toneMapped: false,
@@ -58,6 +94,15 @@ export function createCorridorRays(parent) {
   });
 
   function update(rays) {
+    const gateRay = rays.find(ray => ray.ownerId == null);
+    lens.visible = Boolean(gateRay);
+    if (gateRay) {
+      const progress = 1 - gateRay.remaining / gateRay.duration;
+      const firing = gateRay.phase === 'flash';
+      lens.position.set(gateRay.fromX, 0, gateRay.fromY);
+      lens.scale.setScalar(firing ? 1 : .68 + .32 * Math.min(1, progress * 5));
+      lens.material.emissiveIntensity = firing ? .85 : .12 + .32 * progress;
+    }
     slots.forEach((mesh, i) => {
       const ray = rays[i];
       mesh.visible = Boolean(ray);
@@ -74,6 +119,9 @@ export function createCorridorRays(parent) {
     });
   }
   function dispose() {
+    lens.removeFromParent();
+    lens.geometry.dispose();
+    lens.material.dispose();
     for (const mesh of slots) {
       mesh.removeFromParent();
       mesh.material.dispose();

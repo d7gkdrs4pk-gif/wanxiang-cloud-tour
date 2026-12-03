@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ecebdc">
-  <title>怪诞小法师 · 万色魔法园 W.09</title>
+  <title>怪诞小法师 · 万色魔法园 W.10</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23453156'/%3E%3Cellipse cx='34' cy='32' rx='9' ry='17' fill='%23ffd85a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="atelier/style.css?v=w051">
   <link rel="stylesheet" href="atelier/trial.css?v=w06">
   <link rel="stylesheet" href="atelier/trial-feedback.css?v=w061">
-  <link rel="stylesheet" href="atelier/chapter.css?v=w08">
+  <link rel="stylesheet" href="atelier/chapter.css?v=w10">
   <link rel="stylesheet" href="atelier/equipment.css?v=w09">
   <script type="importmap">{"imports":{"three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
 </head>
@@ -78,6 +78,7 @@
         <button type="button" class="chapter-tab" data-chapter="3"><small>第三关</small><strong>倒影钟楼</strong></button>
       </div>
       <p id="entry-copy" class="sheet-copy"></p>
+      <p id="entry-study" class="entry-study" hidden></p>
       <div id="starter-list" class="starter-list" aria-label="选择起始法杖"></div>
       <section id="equipment-loadout" class="equipment-loadout" aria-labelledby="gear-heading" hidden>
         <div class="gear-heading"><span id="gear-heading">选择杖头</span><small><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#gear-symbol-frog"></use></svg>随身 · 发条诱饵 ×1</small></div>
@@ -91,12 +92,12 @@
       <button id="start" class="primary">进入试炼 <span aria-hidden="true">↗</span></button>
       <details id="start-notes" class="chapter-notebook"><summary>查看冒险手记</summary><div id="start-research" class="field-notes"></div><p id="chapter-record"></p></details>
       <nav class="entry-links" aria-label="试玩入口">
-        <a id="equipment-entry" class="text-link" href="chapter-trial.html?v=w09&amp;practice=gear">试用杖头与诱饵</a>
-        <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w09" hidden>返回正式冒险</a>
-        <a id="corridor-entry" class="text-link" href="chapter-trial.html?v=w09&amp;practice=2">单独试玩回廊</a>
-        <a id="tower-entry" class="text-link" href="chapter-trial.html?v=w09&amp;practice=3">单独试玩钟楼</a>
-        <a id="queen-entry" class="text-link" href="chapter-trial.html?v=w09&amp;practice=queen" hidden>直接练习回廊首领</a>
-        <a id="wind-entry" class="text-link" href="chapter-trial.html?v=w09&amp;practice=wind">试试风系组合</a>
+        <a id="equipment-entry" class="text-link" href="chapter-trial.html?v=w10&amp;practice=gear">试用杖头与诱饵</a>
+        <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w10" hidden>返回正式冒险</a>
+        <a id="corridor-entry" class="text-link" href="chapter-trial.html?v=w10&amp;practice=2">单独试玩回廊</a>
+        <a id="tower-entry" class="text-link" href="chapter-trial.html?v=w10&amp;practice=3">单独试玩钟楼</a>
+        <a id="queen-entry" class="text-link" href="chapter-trial.html?v=w10&amp;practice=queen" hidden>直接练习回廊首领</a>
+        <a id="wind-entry" class="text-link" href="chapter-trial.html?v=w10&amp;practice=wind">试试风系组合</a>
       </nav>
     </div>
   </section>
@@ -104,6 +105,7 @@
   <section id="upgrade-panel" class="overlay decision-overlay" role="dialog" aria-modal="true" aria-labelledby="upgrade-title" hidden>
     <div class="panel folio">
       <div class="sheet-head"><span class="kicker" id="upgrade-level"></span><h2 id="upgrade-title">选一份魔法心得</h2></div>
+      <div id="study-spells" class="study-spells" aria-label="本局已修法术" hidden></div>
       <p class="sheet-copy" id="learning-hint" hidden></p>
       <div id="upgrade-list" class="upgrade-list"></div>
     </div>
@@ -128,7 +130,9 @@
     <div class="panel folio result">
       <div class="sheet-head"><span id="result-kicker" class="kicker"></span><h2 id="result-title"></h2></div>
       <div class="reward-line"><p id="chapter-reward"></p><spell-page-stamp hidden aria-hidden="true"></spell-page-stamp></div>
+      <p id="result-unlock" class="result-unlock" hidden></p>
       <p id="result-route"></p>
+      <div id="result-study" class="study-spells" aria-label="收杖时的修习成果" hidden></div>
       <div class="results"><div><strong id="result-level"></strong><small>法师等级</small></div><div><strong id="result-kills"></strong><small>收割怪物</small></div><div><strong id="result-time"></strong><small>探索用时</small></div></div>
       <p id="result-experiment" class="experiment-result"></p>
       <p id="equipment-result" class="experiment-result" hidden></p>
@@ -142,7 +146,7 @@
   <div id="spell-drag-ghost" hidden aria-hidden="true"></div>
   <script type="module" src="atelier/spell-page-stamp.js?v=w08"></script>
   <script type="module">
-    import('./atelier/trial-main.js?v=w09').catch(error => {
+    import('./atelier/trial-main.js?v=w10').catch(error => {
       document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';
       const retry = document.getElementById('retry');
       retry.hidden = false;

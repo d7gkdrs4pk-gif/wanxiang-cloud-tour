@@ -1,4 +1,4 @@
-import { WindChapterBattle } from './wind-battle.js?v=w09';
+import { WindChapterBattle } from './wind-battle.js?v=w10';
 
 export class CorridorBossPractice extends WindChapterBattle {
   constructor({ seed = 832, obstacles } = {}) {

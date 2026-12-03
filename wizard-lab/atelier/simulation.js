@@ -71,8 +71,9 @@ export class WizardBattle {
     y = clamp(finite(y), b.minY + r, b.maxY - r);
     for (let n = 0; n < 4; n++) {
       for (const o of this.obstacles) {
-        const dx = x - o.x, dy = y - o.y, d = Math.hypot(dx, dy), min = o.r + r + .001;
-        if (d < min) {
+        const dx = x - o.x, dy = y - o.y, min = o.r + r + .001;
+        if (dx * dx + dy * dy < min * min) {
+          const d = Math.hypot(dx, dy);
           const ux = d > EPS ? dx / d : 1, uy = d > EPS ? dy / d : 0;
           x = o.x + ux * min; y = o.y + uy * min;
         }
@@ -565,8 +566,10 @@ export class WizardBattle {
     // Frozen enemies keep their authored foot; mobile neighbours go around them.
     for (let i = 0; i < this.enemies.length; i++) for (let j = i + 1; j < this.enemies.length; j++) {
       const a = this.enemies[i], b = this.enemies[j]; if (a.dead || b.dead) continue;
-      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), min = a.r + b.r;
-      if (d >= min || d <= EPS) continue;
+      const dx = b.x - a.x, dy = b.y - a.y, min = a.r + b.r;
+      const d2 = dx * dx + dy * dy;
+      if (d2 >= min * min || d2 <= EPS * EPS) continue;
+      const d = Math.hypot(dx, dy);
       const moveA = !a.elite && a.frozenT <= EPS, moveB = !b.elite && b.frozenT <= EPS;
       const push = Math.min(.06, (min - d) * .55), ux = dx / d, uy = dy / d;
       if (moveA) this._move(a, -ux * push, -uy * push);
