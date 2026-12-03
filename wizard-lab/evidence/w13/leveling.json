@@ -1,0 +1,836 @@
+{
+  "scope": "First chapter, three seeds, game simulation at 60 Hz with real kills and collision. Each W.12 joystick stream replayed unaltered on W.13 at the same frames. Both start with one ice sword; same deterministic card preferences. A run stops at 240s or death. Per-level cost table separately isolates the normal level transition.",
+  "sourceW12": "a5fa691",
+  "curve": {
+    "w12": [
+      {
+        "level": 1,
+        "xp": 19
+      },
+      {
+        "level": 2,
+        "xp": 23
+      },
+      {
+        "level": 3,
+        "xp": 27
+      },
+      {
+        "level": 4,
+        "xp": 31
+      },
+      {
+        "level": 5,
+        "xp": 35
+      },
+      {
+        "level": 6,
+        "xp": 39
+      },
+      {
+        "level": 7,
+        "xp": 43
+      },
+      {
+        "level": 8,
+        "xp": 46
+      },
+      {
+        "level": 9,
+        "xp": 46
+      },
+      {
+        "level": 10,
+        "xp": 46
+      },
+      {
+        "level": 11,
+        "xp": 46
+      },
+      {
+        "level": 12,
+        "xp": 46
+      },
+      {
+        "level": 13,
+        "xp": 46
+      },
+      {
+        "level": 14,
+        "xp": 46
+      },
+      {
+        "level": 15,
+        "xp": 46
+      },
+      {
+        "level": 16,
+        "xp": 46
+      },
+      {
+        "level": 17,
+        "xp": 46
+      },
+      {
+        "level": 18,
+        "xp": 46
+      },
+      {
+        "level": 19,
+        "xp": 46
+      },
+      {
+        "level": 20,
+        "xp": 46
+      },
+      {
+        "level": 21,
+        "xp": 46
+      },
+      {
+        "level": 22,
+        "xp": 46
+      },
+      {
+        "level": 23,
+        "xp": 46
+      },
+      {
+        "level": 24,
+        "xp": 46
+      },
+      {
+        "level": 25,
+        "xp": 46
+      },
+      {
+        "level": 26,
+        "xp": 46
+      },
+      {
+        "level": 27,
+        "xp": 46
+      },
+      {
+        "level": 28,
+        "xp": 46
+      },
+      {
+        "level": 29,
+        "xp": 46
+      },
+      {
+        "level": 30,
+        "xp": 46
+      }
+    ],
+    "w13": [
+      {
+        "level": 1,
+        "xp": 19
+      },
+      {
+        "level": 2,
+        "xp": 24
+      },
+      {
+        "level": 3,
+        "xp": 31
+      },
+      {
+        "level": 4,
+        "xp": 38
+      },
+      {
+        "level": 5,
+        "xp": 47
+      },
+      {
+        "level": 6,
+        "xp": 56
+      },
+      {
+        "level": 7,
+        "xp": 67
+      },
+      {
+        "level": 8,
+        "xp": 78
+      },
+      {
+        "level": 9,
+        "xp": 91
+      },
+      {
+        "level": 10,
+        "xp": 104
+      },
+      {
+        "level": 11,
+        "xp": 119
+      },
+      {
+        "level": 12,
+        "xp": 134
+      },
+      {
+        "level": 13,
+        "xp": 151
+      },
+      {
+        "level": 14,
+        "xp": 168
+      },
+      {
+        "level": 15,
+        "xp": 187
+      },
+      {
+        "level": 16,
+        "xp": 206
+      },
+      {
+        "level": 17,
+        "xp": 227
+      },
+      {
+        "level": 18,
+        "xp": 248
+      },
+      {
+        "level": 19,
+        "xp": 271
+      },
+      {
+        "level": 20,
+        "xp": 294
+      },
+      {
+        "level": 21,
+        "xp": 319
+      },
+      {
+        "level": 22,
+        "xp": 344
+      },
+      {
+        "level": 23,
+        "xp": 371
+      },
+      {
+        "level": 24,
+        "xp": 398
+      },
+      {
+        "level": 25,
+        "xp": 427
+      },
+      {
+        "level": 26,
+        "xp": 456
+      },
+      {
+        "level": 27,
+        "xp": 487
+      },
+      {
+        "level": 28,
+        "xp": 518
+      },
+      {
+        "level": 29,
+        "xp": 551
+      },
+      {
+        "level": 30,
+        "xp": 584
+      }
+    ]
+  },
+  "results": [
+    {
+      "seed": 1847,
+      "w12": {
+        "time": 240,
+        "phase": "play",
+        "hp": 116,
+        "kills": 343,
+        "level": 11,
+        "levels": [
+          {
+            "level": 2,
+            "at": 13.02,
+            "next": 23,
+            "selected": "ice",
+            "kills": 17
+          },
+          {
+            "level": 3,
+            "at": 26.87,
+            "next": 27,
+            "selected": "wind",
+            "kills": 36
+          },
+          {
+            "level": 4,
+            "at": 43.35,
+            "next": 31,
+            "selected": "wind",
+            "kills": 61
+          },
+          {
+            "level": 5,
+            "at": 59.82,
+            "next": 35,
+            "selected": "vitality",
+            "kills": 88
+          },
+          {
+            "level": 6,
+            "at": 81.48,
+            "next": 39,
+            "selected": "vitality",
+            "kills": 118
+          },
+          {
+            "level": 7,
+            "at": 107.52,
+            "next": 43,
+            "selected": "vitality",
+            "kills": 154
+          },
+          {
+            "level": 8,
+            "at": 133.63,
+            "next": 46,
+            "selected": "ice",
+            "kills": 190
+          },
+          {
+            "level": 9,
+            "at": 157.73,
+            "next": 46,
+            "selected": "wind",
+            "kills": 231
+          },
+          {
+            "level": 10,
+            "at": 187.2,
+            "next": 46,
+            "selected": "vitality",
+            "kills": 273
+          },
+          {
+            "level": 11,
+            "at": 214.95,
+            "next": 46,
+            "selected": "vitality",
+            "kills": 312
+          }
+        ],
+        "stops": [
+          {
+            "time": 60,
+            "kills": 88,
+            "level": 5,
+            "xp": 1,
+            "next": 35
+          },
+          {
+            "time": 120,
+            "kills": 172,
+            "level": 7,
+            "xp": 22,
+            "next": 43
+          },
+          {
+            "time": 180,
+            "kills": 263,
+            "level": 9,
+            "xp": 34,
+            "next": 46
+          },
+          {
+            "time": 240,
+            "kills": 343,
+            "level": 11,
+            "xp": 33,
+            "next": 46
+          }
+        ]
+      },
+      "w13": {
+        "time": 240,
+        "phase": "play",
+        "hp": 94,
+        "kills": 343,
+        "level": 9,
+        "levels": [
+          {
+            "level": 2,
+            "at": 13.02,
+            "next": 24,
+            "selected": "ice",
+            "kills": 17
+          },
+          {
+            "level": 3,
+            "at": 26.9,
+            "next": 31,
+            "selected": "wind",
+            "kills": 37
+          },
+          {
+            "level": 4,
+            "at": 45.08,
+            "next": 38,
+            "selected": "wind",
+            "kills": 66
+          },
+          {
+            "level": 5,
+            "at": 66.77,
+            "next": 47,
+            "selected": "vitality",
+            "kills": 98
+          },
+          {
+            "level": 6,
+            "at": 98.82,
+            "next": 56,
+            "selected": "vitality",
+            "kills": 139
+          },
+          {
+            "level": 7,
+            "at": 133.63,
+            "next": 67,
+            "selected": "ice",
+            "kills": 190
+          },
+          {
+            "level": 8,
+            "at": 169.87,
+            "next": 78,
+            "selected": "wind",
+            "kills": 250
+          },
+          {
+            "level": 9,
+            "at": 218.4,
+            "next": 91,
+            "selected": "vitality",
+            "kills": 318
+          }
+        ],
+        "stops": [
+          {
+            "time": 60,
+            "kills": 88,
+            "level": 4,
+            "xp": 27,
+            "next": 38
+          },
+          {
+            "time": 120,
+            "kills": 172,
+            "level": 6,
+            "xp": 37,
+            "next": 56
+          },
+          {
+            "time": 180,
+            "kills": 263,
+            "level": 8,
+            "xp": 14,
+            "next": 78
+          },
+          {
+            "time": 240,
+            "kills": 343,
+            "level": 9,
+            "xp": 27,
+            "next": 91
+          }
+        ]
+      }
+    },
+    {
+      "seed": 5203,
+      "w12": {
+        "time": 110.62,
+        "phase": "lost",
+        "hp": 0,
+        "kills": 144,
+        "level": 7,
+        "levels": [
+          {
+            "level": 2,
+            "at": 12.17,
+            "next": 23,
+            "selected": "ice",
+            "kills": 16
+          },
+          {
+            "level": 3,
+            "at": 26.9,
+            "next": 27,
+            "selected": "wind",
+            "kills": 34
+          },
+          {
+            "level": 4,
+            "at": 41.6,
+            "next": 31,
+            "selected": "wind",
+            "kills": 55
+          },
+          {
+            "level": 5,
+            "at": 58.08,
+            "next": 35,
+            "selected": "vitality",
+            "kills": 82
+          },
+          {
+            "level": 6,
+            "at": 78.88,
+            "next": 39,
+            "selected": "vitality",
+            "kills": 111
+          },
+          {
+            "level": 7,
+            "at": 102.18,
+            "next": 43,
+            "selected": "ice",
+            "kills": 136
+          }
+        ],
+        "stops": [
+          {
+            "time": 60,
+            "kills": 84,
+            "level": 5,
+            "xp": 2,
+            "next": 35
+          }
+        ]
+      },
+      "w13": {
+        "time": 110.8,
+        "phase": "play",
+        "hp": 4,
+        "kills": 144,
+        "level": 7,
+        "levels": [
+          {
+            "level": 2,
+            "at": 12.17,
+            "next": 24,
+            "selected": "ice",
+            "kills": 16
+          },
+          {
+            "level": 3,
+            "at": 27.73,
+            "next": 31,
+            "selected": "wind",
+            "kills": 35
+          },
+          {
+            "level": 4,
+            "at": 44.22,
+            "next": 38,
+            "selected": "wind",
+            "kills": 60
+          },
+          {
+            "level": 5,
+            "at": 66.73,
+            "next": 47,
+            "selected": "vitality",
+            "kills": 93
+          },
+          {
+            "level": 6,
+            "at": 94.38,
+            "next": 56,
+            "selected": "vitality",
+            "kills": 131
+          },
+          {
+            "level": 7,
+            "at": 102.18,
+            "next": 67,
+            "selected": "ice",
+            "kills": 136
+          }
+        ],
+        "stops": [
+          {
+            "time": 60,
+            "kills": 84,
+            "level": 4,
+            "xp": 28,
+            "next": 38
+          }
+        ]
+      }
+    },
+    {
+      "seed": 19211,
+      "w12": {
+        "time": 240,
+        "phase": "play",
+        "hp": 120,
+        "kills": 321,
+        "level": 11,
+        "levels": [
+          {
+            "level": 2,
+            "at": 15.62,
+            "next": 23,
+            "selected": "ice",
+            "kills": 18
+          },
+          {
+            "level": 3,
+            "at": 28.6,
+            "next": 27,
+            "selected": "wind",
+            "kills": 40
+          },
+          {
+            "level": 4,
+            "at": 44.22,
+            "next": 31,
+            "selected": "wind",
+            "kills": 63
+          },
+          {
+            "level": 5,
+            "at": 61.57,
+            "next": 35,
+            "selected": "vitality",
+            "kills": 90
+          },
+          {
+            "level": 6,
+            "at": 82.35,
+            "next": 39,
+            "selected": "vitality",
+            "kills": 121
+          },
+          {
+            "level": 7,
+            "at": 111.8,
+            "next": 43,
+            "selected": "vitality",
+            "kills": 157
+          },
+          {
+            "level": 8,
+            "at": 141.35,
+            "next": 46,
+            "selected": "ice",
+            "kills": 190
+          },
+          {
+            "level": 9,
+            "at": 168.15,
+            "next": 46,
+            "selected": "wind",
+            "kills": 232
+          },
+          {
+            "level": 10,
+            "at": 197.65,
+            "next": 46,
+            "selected": "vitality",
+            "kills": 271
+          },
+          {
+            "level": 11,
+            "at": 226.22,
+            "next": 46,
+            "selected": "vitality",
+            "kills": 308
+          }
+        ],
+        "stops": [
+          {
+            "time": 60,
+            "kills": 86,
+            "level": 4,
+            "xp": 27,
+            "next": 31
+          },
+          {
+            "time": 120,
+            "kills": 168,
+            "level": 7,
+            "xp": 13,
+            "next": 43
+          },
+          {
+            "time": 180,
+            "kills": 246,
+            "level": 9,
+            "xp": 16,
+            "next": 46
+          },
+          {
+            "time": 240,
+            "kills": 321,
+            "level": 11,
+            "xp": 13,
+            "next": 46
+          }
+        ]
+      },
+      "w13": {
+        "time": 240,
+        "phase": "play",
+        "hp": 104,
+        "kills": 321,
+        "level": 9,
+        "levels": [
+          {
+            "level": 2,
+            "at": 15.62,
+            "next": 24,
+            "selected": "ice",
+            "kills": 18
+          },
+          {
+            "level": 3,
+            "at": 29.47,
+            "next": 31,
+            "selected": "wind",
+            "kills": 41
+          },
+          {
+            "level": 4,
+            "at": 46.82,
+            "next": 38,
+            "selected": "wind",
+            "kills": 69
+          },
+          {
+            "level": 5,
+            "at": 68.47,
+            "next": 47,
+            "selected": "vitality",
+            "kills": 102
+          },
+          {
+            "level": 6,
+            "at": 99.65,
+            "next": 56,
+            "selected": "vitality",
+            "kills": 143
+          },
+          {
+            "level": 7,
+            "at": 141.35,
+            "next": 67,
+            "selected": "ice",
+            "kills": 190
+          },
+          {
+            "level": 8,
+            "at": 181.98,
+            "next": 78,
+            "selected": "wind",
+            "kills": 251
+          },
+          {
+            "level": 9,
+            "at": 232.28,
+            "next": 91,
+            "selected": "vitality",
+            "kills": 315
+          }
+        ],
+        "stops": [
+          {
+            "time": 60,
+            "kills": 86,
+            "level": 4,
+            "xp": 22,
+            "next": 38
+          },
+          {
+            "time": 120,
+            "kills": 168,
+            "level": 6,
+            "xp": 28,
+            "next": 56
+          },
+          {
+            "time": 180,
+            "kills": 246,
+            "level": 7,
+            "xp": 62,
+            "next": 67
+          },
+          {
+            "time": 240,
+            "kills": 321,
+            "level": 9,
+            "xp": 6,
+            "next": 91
+          }
+        ]
+      }
+    }
+  ],
+  "passives": {
+    "environment": "Isolated travel and sustained automatic lightning against a stationary durable target at 60 Hz. Power-ups obtained via actual card selection; rank 0 is baseline.",
+    "ranks": [
+      {
+        "rank": 0,
+        "speedActualMetersPerSecond": 2.4,
+        "iceTargetInterval": 0.85,
+        "lightningTargetInterval": 1.05,
+        "lightningObservedInterval": 1.0667
+      },
+      {
+        "rank": 1,
+        "speedActualMetersPerSecond": 2.592,
+        "iceTargetInterval": 0.816,
+        "lightningTargetInterval": 1.008,
+        "lightningObservedInterval": 1.0167
+      },
+      {
+        "rank": 2,
+        "speedActualMetersPerSecond": 2.784,
+        "iceTargetInterval": 0.782,
+        "lightningTargetInterval": 0.966,
+        "lightningObservedInterval": 0.9833
+      },
+      {
+        "rank": 3,
+        "speedActualMetersPerSecond": 2.976,
+        "iceTargetInterval": 0.748,
+        "lightningTargetInterval": 0.924,
+        "lightningObservedInterval": 0.9333
+      },
+      {
+        "rank": 4,
+        "speedActualMetersPerSecond": 3.168,
+        "iceTargetInterval": 0.714,
+        "lightningTargetInterval": 0.882,
+        "lightningObservedInterval": 0.9
+      },
+      {
+        "rank": 5,
+        "speedActualMetersPerSecond": 3.36,
+        "iceTargetInterval": 0.68,
+        "lightningTargetInterval": 0.84,
+        "lightningObservedInterval": 0.85
+      }
+    ]
+  }
+}

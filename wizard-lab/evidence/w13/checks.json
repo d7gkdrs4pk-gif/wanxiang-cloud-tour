@@ -1,0 +1,1987 @@
+{
+  "sourceCommit": "3a19245",
+  "unitTestsPassed": 87,
+  "physicalIPhone": false,
+  "wechatDevice": false,
+  "portraitComparison": {
+    "old": {
+      "x": 6.460973263980377,
+      "y": -1.491821829696983,
+      "t": 5.799999999999985,
+      "p": "play",
+      "hp": 76,
+      "v": "怪诞小法师 · 万色魔法园 W.12",
+      "altar": {
+        "x": 0,
+        "y": -0.3,
+        "r": 1.4
+      },
+      "prism": {
+        "id": "prism",
+        "name": "沉晶池",
+        "x": 8.8,
+        "y": -3.6,
+        "reward": "生命上限 +4，回复至多 8",
+        "collected": false,
+        "collectedAt": null
+      }
+    },
+    "new": {
+      "x": 6.460973263980377,
+      "y": -1.491821829696983,
+      "t": 5.799999999999985,
+      "p": "play",
+      "hp": 76,
+      "v": "怪诞小法师 · 万色魔法园 W.13",
+      "altar": {
+        "x": 0,
+        "y": -0.3,
+        "r": 1.4
+      },
+      "prism": {
+        "id": "prism",
+        "name": "沉晶池",
+        "x": 8.8,
+        "y": -3.6,
+        "reward": "生命上限 +4，回复至多 8",
+        "collected": false,
+        "collectedAt": null
+      }
+    }
+  },
+  "recording": {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w13&practice=explore",
+    "version": "怪诞小法师 · 万色魔法园 W.13",
+    "sourceCommit": "3a19245",
+    "environment": "Original browser time with Chromium mobile 390x844, real CDP touch, passive game snapshot.",
+    "browser": "156.0.8078.79",
+    "physicalIPhoneTested": false,
+    "physicalWeChatTested": false,
+    "assetCount": 60,
+    "assetMismatches": [],
+    "nativeTouchEvents": 48,
+    "storageUnchanged": true,
+    "pickup": {
+      "t": 6.2,
+      "now": 13382.89999999851,
+      "phase": "play",
+      "xy": [
+        9.07,
+        -3.45
+      ],
+      "hp": 84,
+      "alive": 25,
+      "visibleCrowd": 15,
+      "rays": [],
+      "collected": 1,
+      "broken": 0,
+      "seals": [
+        [
+          "sluice",
+          8
+        ],
+        [
+          "foundry",
+          8
+        ],
+        [
+          "belfry",
+          8
+        ]
+      ],
+      "relicArt": {
+        "sites": 3,
+        "remaining": 2,
+        "anchors": 3,
+        "damaged": 0,
+        "filled": 0,
+        "beacon": false
+      },
+      "summoned": false,
+      "compass": {
+        "arrowCSS": "block",
+        "title": "东闸封印",
+        "distance": "9 米",
+        "progress": "已破 0/3"
+      },
+      "feedback": "沉晶池 · 生命上限 +4，回复至多 8",
+      "summonVisible": false,
+      "overflows": 0,
+      "stick": true
+    },
+    "firstBreak": {
+      "now": 19724.199999999255,
+      "at": 12.4996000000002,
+      "state": {
+        "t": 12.5,
+        "now": 19724.199999999255,
+        "phase": "play",
+        "xy": [
+          8.06,
+          4.3
+        ],
+        "hp": 76,
+        "alive": 32,
+        "visibleCrowd": 32,
+        "rays": [],
+        "collected": 1,
+        "broken": 1,
+        "seals": [
+          [
+            "sluice",
+            0
+          ],
+          [
+            "foundry",
+            8
+          ],
+          [
+            "belfry",
+            8
+          ]
+        ],
+        "relicArt": {
+          "sites": 3,
+          "remaining": 2,
+          "anchors": 3,
+          "damaged": 0,
+          "filled": 1,
+          "beacon": false
+        },
+        "summoned": false,
+        "compass": {
+          "arrowCSS": "block",
+          "title": "西炉封印",
+          "distance": "18 米",
+          "progress": "已破 1/3"
+        },
+        "feedback": "东闸封印已破 · 1/3",
+        "summonVisible": false,
+        "overflows": 0,
+        "stick": true
+      }
+    },
+    "errors": [],
+    "end": {
+      "t": 23.31,
+      "now": 31266.5,
+      "phase": "play",
+      "xy": [
+        -9.42,
+        0.36
+      ],
+      "hp": 76,
+      "alive": 37,
+      "visibleCrowd": 3,
+      "rays": [],
+      "collected": 1,
+      "broken": 2,
+      "seals": [
+        [
+          "sluice",
+          0
+        ],
+        [
+          "foundry",
+          0
+        ],
+        [
+          "belfry",
+          8
+        ]
+      ],
+      "relicArt": {
+        "sites": 3,
+        "remaining": 2,
+        "anchors": 3,
+        "damaged": 0,
+        "filled": 2,
+        "beacon": false
+      },
+      "summoned": false,
+      "compass": {
+        "arrowCSS": "block",
+        "title": "北钟封印",
+        "distance": "19 米",
+        "progress": "已破 2/3"
+      },
+      "feedback": "西炉封印已破 · 2/3",
+      "summonVisible": false,
+      "overflows": 0,
+      "stick": false
+    },
+    "clips": {
+      "supplies": {
+        "originalSpeed": true,
+        "singleInterval": true,
+        "gameAudio": true,
+        "startSourceSeconds": 8.64,
+        "durationSeconds": 12,
+        "frameSeconds": 4.33,
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 390,
+            "height": 844,
+            "avg_frame_rate": "25/1",
+            "duration": "12.000000",
+            "nb_frames": "300"
+          },
+          {
+            "codec_name": "aac",
+            "avg_frame_rate": "0/0",
+            "duration": "12.000000",
+            "nb_frames": "526"
+          }
+        ],
+        "playFPS": 15.17,
+        "playSecondsMeasured": 11.93,
+        "p95FrameMs": 133.3,
+        "phaseFrames": {
+          "play": 182
+        },
+        "aliveRange": [
+          4,
+          34
+        ],
+        "maxProjectedWithinPlayArea": 34,
+        "maxSimultaneousRays": 1,
+        "maxShownCount": 1,
+        "sha256": "420e27be89dc15eb51f2204efce682c2baa22b097f4d425921a04fe06c655bcc",
+        "screenshotSHA256": "c0c77ededeb6732a583ccf351d5f07f1f9c728fcaa3b84581d1f6336c53664d7"
+      },
+      "seal": {
+        "originalSpeed": true,
+        "singleInterval": true,
+        "gameAudio": true,
+        "startSourceSeconds": 13.48,
+        "durationSeconds": 15,
+        "frameSeconds": 6.3,
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 390,
+            "height": 844,
+            "avg_frame_rate": "25/1",
+            "duration": "15.000000",
+            "nb_frames": "375"
+          },
+          {
+            "codec_name": "aac",
+            "avg_frame_rate": "0/0",
+            "duration": "15.000000",
+            "nb_frames": "651"
+          }
+        ],
+        "playFPS": 16.9,
+        "playSecondsMeasured": 14.97,
+        "p95FrameMs": 116.8,
+        "phaseFrames": {
+          "play": 254
+        },
+        "aliveRange": [
+          30,
+          35
+        ],
+        "maxProjectedWithinPlayArea": 35,
+        "maxSimultaneousRays": 2,
+        "maxShownCount": 1,
+        "sha256": "2d27293d07b98c9afcbf6ba5dcb7f946828cc40302042500180ad906ad1c6526",
+        "screenshotSHA256": "d05dd33f1105363ba6f87bacb817183332fd6bed8bfcc77988085c274cc0366c"
+      }
+    },
+    "volleyStill": {
+      "sourceSeconds": 28.31,
+      "simulationSeconds": 21.88,
+      "sample": {
+        "t": 21.88,
+        "now": 29058.599999997765,
+        "phase": "play",
+        "xy": [
+          -11.26,
+          2.8
+        ],
+        "hp": 76,
+        "alive": 35,
+        "visibleCrowd": 1,
+        "rays": [
+          [
+            79,
+            "flash"
+          ],
+          [
+            80,
+            "warning"
+          ]
+        ],
+        "collected": 1,
+        "broken": 1,
+        "seals": [
+          [
+            "sluice",
+            0
+          ],
+          [
+            "foundry",
+            1.1
+          ],
+          [
+            "belfry",
+            8
+          ]
+        ],
+        "relicArt": {
+          "sites": 3,
+          "remaining": 2,
+          "anchors": 3,
+          "damaged": 1,
+          "filled": 1,
+          "beacon": false
+        },
+        "summoned": false,
+        "compass": {
+          "arrowCSS": "block",
+          "title": "西炉封印",
+          "distance": "2 米",
+          "progress": "已破 1/3"
+        },
+        "feedback": "东闸封印已破 · 1/3",
+        "summonVisible": false,
+        "overflows": 0,
+        "stick": true
+      },
+      "sha256": "44b9c4b7be40815e21110006af04fa5de0e01f4248fdf7f68bd99eef74d6ae83"
+    }
+  },
+  "formal": {
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w13",
+    "reference": "3a19245",
+    "browser": "Linux Chromium, WebGL2, 390×844 CSS px, 1x DPR, touch emulation",
+    "clock": "Playwright controlled time; only game inputs are native touches; no game-state writes.",
+    "actualIPhone": false,
+    "actualWeChat": false,
+    "practice": false,
+    "checkpoints": [
+      {
+        "name": "opening",
+        "time": 0.24,
+        "position": [
+          0,
+          2.3
+        ],
+        "health": 80,
+        "maxHealth": 80,
+        "alive": 3,
+        "kills": 0,
+        "exploration": {
+          "shards": [
+            {
+              "id": "prism",
+              "name": "沉晶池",
+              "x": 8.8,
+              "y": -3.6,
+              "reward": "生命上限 +4，回复至多 8",
+              "collected": false,
+              "collectedAt": null
+            },
+            {
+              "id": "wheel",
+              "name": "旧水轮",
+              "x": -10.5,
+              "y": 13,
+              "reward": "发条蛙 +1",
+              "collected": false,
+              "collectedAt": null
+            },
+            {
+              "id": "bell",
+              "name": "潮钟台",
+              "x": 9.8,
+              "y": -13.8,
+              "reward": "节奏齿轮 +1",
+              "collected": false,
+              "collectedAt": null
+            }
+          ],
+          "collected": 0,
+          "total": 3,
+          "pickupRadius": 0.85,
+          "seals": [
+            {
+              "name": "东闸封印",
+              "x": 6.3,
+              "y": 4.3,
+              "r": 0.58,
+              "hp": 8,
+              "maxHp": 8,
+              "lastHitAt": null,
+              "destroyedAt": null,
+              "id": "sluice",
+              "targetId": 7,
+              "destroyed": false
+            },
+            {
+              "name": "西炉封印",
+              "x": -9.5,
+              "y": 3.4,
+              "r": 0.58,
+              "hp": 8,
+              "maxHp": 8,
+              "lastHitAt": null,
+              "destroyedAt": null,
+              "id": "foundry",
+              "targetId": 8,
+              "destroyed": false
+            },
+            {
+              "name": "北钟封印",
+              "x": 1.1,
+              "y": -14.4,
+              "r": 0.58,
+              "hp": 8,
+              "maxHp": 8,
+              "lastHitAt": null,
+              "destroyedAt": null,
+              "id": "belfry",
+              "targetId": 9,
+              "destroyed": false
+            }
+          ],
+          "destroyed": 0,
+          "required": 3,
+          "altar": {
+            "x": 0,
+            "y": -0.3,
+            "r": 1.4
+          },
+          "summoned": false,
+          "summonedAt": null,
+          "nearAltar": false,
+          "canSummon": false
+        },
+        "lure": 1,
+        "ranks": {
+          "ice": 0,
+          "wind": 0,
+          "fire": 0,
+          "lightning": 1
+        },
+        "utility": {
+          "vitality": 0,
+          "stride": 0,
+          "tempo": 0,
+          "focus": 0
+        },
+        "chain": [
+          "lightning"
+        ],
+        "slots": 2,
+        "owned": [
+          "lightning"
+        ],
+        "boss": null
+      },
+      {
+        "name": "collected-prism",
+        "time": 4.84,
+        "position": [
+          8.63,
+          -3.52
+        ],
+        "health": 84,
+        "maxHealth": 84,
+        "alive": 19,
+        "kills": 2,
+        "exploration": {
+          "shards": [
+            {
+              "id": "prism",
+              "name": "沉晶池",
+              "x": 8.8,
+              "y": -3.6,
+              "reward": "生命上限 +4，回复至多 8",
+              "collected": true,
+              "collectedAt": 4.581666666666656
+            },
+            {
+              "id": "wheel",
+              "name": "旧水轮",
+              "x": -10.5,
+              "y": 13,
+              "reward": "发条蛙 +1",
+              "collected": false,
+              "collectedAt": null
+            },
+            {
+              "id": "bell",
+              "name": "潮钟台",
+              "x": 9.8,
+              "y": -13.8,
+              "reward": "节奏齿轮 +1",
+              "collected": false,
+              "collectedAt": null
+            }
+          ],
+          "collected": 1,
+          "total": 3,
+          "pickupRadius": 0.85,
+          "seals": [
+            {
+              "name": "东闸封印",
+              "x": 6.3,
+              "y": 4.3,
+              "r": 0.58,
+              "hp": 8,
+              "maxHp": 8,
+              "lastHitAt": null,
+              "destroyedAt": null,
+              "id": "sluice",
+              "targetId": 7,
+              "destroyed": false
+            },
+            {
+              "name": "西炉封印",
+              "x": -9.5,
+              "y": 3.4,
+              "r": 0.58,
+              "hp": 8,
+              "maxHp": 8,
+              "lastHitAt": null,
+              "destroyedAt": null,
+              "id": "foundry",
+              "targetId": 8,
+              "destroyed": false
+            },
+            {
+              "name": "北钟封印",
+              "x": 1.1,
+              "y": -14.4,
+              "r": 0.58,
+              "hp": 8,
+              "maxHp": 8,
+              "lastHitAt": null,
+              "destroyedAt": null,
+              "id": "belfry",
+              "targetId": 9,
+              "destroyed": false
+            }
+          ],
+          "destroyed": 0,
+          "required": 3,
+          "altar": {
+            "x": 0,
+            "y": -0.3,
+            "r": 1.4
+          },
+          "summoned": false,
+          "summonedAt": null,
+          "nearAltar": false,
+          "canSummon": false
+        },
+        "lure": 1,
+        "ranks": {
+          "ice": 0,
+          "wind": 0,
+          "fire": 0,
+          "lightning": 1
+        },
+        "utility": {
+          "vitality": 0,
+          "stride": 0,
+          "tempo": 0,
+          "focus": 0
+        },
+        "chain": [
+          "lightning"
+        ],
+        "slots": 2,
+        "owned": [
+          "lightning"
+        ],
+        "boss": null
+      },
+      {
+        "name": "broken-sluice",
+        "time": 10.59,
+        "position": [
+          6.86,
+          6.38
+        ],
+        "health": 84,
+        "maxHealth": 84,
+        "alive": 32,
+        "kills": 5,
+        "exploration": {
+          "shards": [
+            {
+              "id": "prism",
+              "name": "沉晶池",
+              "x": 8.8,
+              "y": -3.6,
+              "reward": "生命上限 +4，回复至多 8",
+              "collected": true,
+              "collectedAt": 4.581666666666656
+            },
+            {
+              "id": "wheel",
+              "name": "旧水轮",
+              "x": -10.5,
+              "y": 13,
+              "reward": "发条蛙 +1",
+              "collected": false,
+              "collectedAt": null
+            },
+            {
+              "id": "bell",
+              "name": "潮钟台",
+              "x": 9.8,
+              "y": -13.8,
+              "reward": "节奏齿轮 +1",
+              "collected": false,
+              "collectedAt": null
+            }
+          ],
+          "collected": 1,
+          "total": 3,
+          "pickupRadius": 0.85,
+          "seals": [
+            {
+              "name": "东闸封印",
+              "x": 6.3,
+              "y": 4.3,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 10.365000000000094,
+              "destroyedAt": 10.365000000000094,
+              "id": "sluice",
+              "targetId": 7,
+              "destroyed": true
+            },
+            {
+              "name": "西炉封印",
+              "x": -9.5,
+              "y": 3.4,
+              "r": 0.58,
+              "hp": 8,
+              "maxHp": 8,
+              "lastHitAt": null,
+              "destroyedAt": null,
+              "id": "foundry",
+              "targetId": 8,
+              "destroyed": false
+            },
+            {
+              "name": "北钟封印",
+              "x": 1.1,
+              "y": -14.4,
+              "r": 0.58,
+              "hp": 8,
+              "maxHp": 8,
+              "lastHitAt": null,
+              "destroyedAt": null,
+              "id": "belfry",
+              "targetId": 9,
+              "destroyed": false
+            }
+          ],
+          "destroyed": 1,
+          "required": 3,
+          "altar": {
+            "x": 0,
+            "y": -0.3,
+            "r": 1.4
+          },
+          "summoned": false,
+          "summonedAt": null,
+          "nearAltar": false,
+          "canSummon": false
+        },
+        "lure": 1,
+        "ranks": {
+          "ice": 0,
+          "wind": 0,
+          "fire": 0,
+          "lightning": 1
+        },
+        "utility": {
+          "vitality": 0,
+          "stride": 0,
+          "tempo": 0,
+          "focus": 0
+        },
+        "chain": [
+          "lightning"
+        ],
+        "slots": 2,
+        "owned": [
+          "lightning"
+        ],
+        "boss": null
+      },
+      {
+        "name": "broken-foundry",
+        "time": 20.04,
+        "position": [
+          -9.54,
+          5.39
+        ],
+        "health": 84,
+        "maxHealth": 84,
+        "alive": 34,
+        "kills": 19,
+        "exploration": {
+          "shards": [
+            {
+              "id": "prism",
+              "name": "沉晶池",
+              "x": 8.8,
+              "y": -3.6,
+              "reward": "生命上限 +4，回复至多 8",
+              "collected": true,
+              "collectedAt": 4.581666666666656
+            },
+            {
+              "id": "wheel",
+              "name": "旧水轮",
+              "x": -10.5,
+              "y": 13,
+              "reward": "发条蛙 +1",
+              "collected": false,
+              "collectedAt": null
+            },
+            {
+              "id": "bell",
+              "name": "潮钟台",
+              "x": 9.8,
+              "y": -13.8,
+              "reward": "节奏齿轮 +1",
+              "collected": false,
+              "collectedAt": null
+            }
+          ],
+          "collected": 1,
+          "total": 3,
+          "pickupRadius": 0.85,
+          "seals": [
+            {
+              "name": "东闸封印",
+              "x": 6.3,
+              "y": 4.3,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 10.365000000000094,
+              "destroyedAt": 10.365000000000094,
+              "id": "sluice",
+              "targetId": 7,
+              "destroyed": true
+            },
+            {
+              "name": "西炉封印",
+              "x": -9.5,
+              "y": 3.4,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 19.95666666666681,
+              "destroyedAt": 19.95666666666681,
+              "id": "foundry",
+              "targetId": 8,
+              "destroyed": true
+            },
+            {
+              "name": "北钟封印",
+              "x": 1.1,
+              "y": -14.4,
+              "r": 0.58,
+              "hp": 8,
+              "maxHp": 8,
+              "lastHitAt": null,
+              "destroyedAt": null,
+              "id": "belfry",
+              "targetId": 9,
+              "destroyed": false
+            }
+          ],
+          "destroyed": 2,
+          "required": 3,
+          "altar": {
+            "x": 0,
+            "y": -0.3,
+            "r": 1.4
+          },
+          "summoned": false,
+          "summonedAt": null,
+          "nearAltar": false,
+          "canSummon": false
+        },
+        "lure": 1,
+        "ranks": {
+          "ice": 0,
+          "wind": 0,
+          "fire": 0,
+          "lightning": 1
+        },
+        "utility": {
+          "vitality": 0,
+          "stride": 0,
+          "tempo": 0,
+          "focus": 0
+        },
+        "chain": [
+          "lightning"
+        ],
+        "slots": 2,
+        "owned": [
+          "lightning"
+        ],
+        "boss": null
+      },
+      {
+        "name": "broken-belfry",
+        "time": 33.485,
+        "position": [
+          3.05,
+          -14.36
+        ],
+        "health": 84,
+        "maxHealth": 84,
+        "alive": 38,
+        "kills": 26,
+        "exploration": {
+          "shards": [
+            {
+              "id": "prism",
+              "name": "沉晶池",
+              "x": 8.8,
+              "y": -3.6,
+              "reward": "生命上限 +4，回复至多 8",
+              "collected": true,
+              "collectedAt": 4.581666666666656
+            },
+            {
+              "id": "wheel",
+              "name": "旧水轮",
+              "x": -10.5,
+              "y": 13,
+              "reward": "发条蛙 +1",
+              "collected": false,
+              "collectedAt": null
+            },
+            {
+              "id": "bell",
+              "name": "潮钟台",
+              "x": 9.8,
+              "y": -13.8,
+              "reward": "节奏齿轮 +1",
+              "collected": false,
+              "collectedAt": null
+            }
+          ],
+          "collected": 1,
+          "total": 3,
+          "pickupRadius": 0.85,
+          "seals": [
+            {
+              "name": "东闸封印",
+              "x": 6.3,
+              "y": 4.3,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 10.365000000000094,
+              "destroyedAt": 10.365000000000094,
+              "id": "sluice",
+              "targetId": 7,
+              "destroyed": true
+            },
+            {
+              "name": "西炉封印",
+              "x": -9.5,
+              "y": 3.4,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 19.95666666666681,
+              "destroyedAt": 19.95666666666681,
+              "id": "foundry",
+              "targetId": 8,
+              "destroyed": true
+            },
+            {
+              "name": "北钟封印",
+              "x": 1.1,
+              "y": -14.4,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 33.35999999999938,
+              "destroyedAt": 33.35999999999938,
+              "id": "belfry",
+              "targetId": 9,
+              "destroyed": true
+            }
+          ],
+          "destroyed": 3,
+          "required": 3,
+          "altar": {
+            "x": 0,
+            "y": -0.3,
+            "r": 1.4
+          },
+          "summoned": false,
+          "summonedAt": null,
+          "nearAltar": false,
+          "canSummon": false
+        },
+        "lure": 1,
+        "ranks": {
+          "ice": 1,
+          "wind": 0,
+          "fire": 0,
+          "lightning": 1
+        },
+        "utility": {
+          "vitality": 0,
+          "stride": 0,
+          "tempo": 0,
+          "focus": 0
+        },
+        "chain": [
+          "lightning",
+          "ice"
+        ],
+        "slots": 2,
+        "owned": [
+          "lightning",
+          "ice"
+        ],
+        "boss": null
+      },
+      {
+        "name": "at-altar",
+        "time": 39.81,
+        "position": [
+          0.75,
+          -0.93
+        ],
+        "health": 84,
+        "maxHealth": 84,
+        "alive": 40,
+        "kills": 32,
+        "exploration": {
+          "shards": [
+            {
+              "id": "prism",
+              "name": "沉晶池",
+              "x": 8.8,
+              "y": -3.6,
+              "reward": "生命上限 +4，回复至多 8",
+              "collected": true,
+              "collectedAt": 4.581666666666656
+            },
+            {
+              "id": "wheel",
+              "name": "旧水轮",
+              "x": -10.5,
+              "y": 13,
+              "reward": "发条蛙 +1",
+              "collected": false,
+              "collectedAt": null
+            },
+            {
+              "id": "bell",
+              "name": "潮钟台",
+              "x": 9.8,
+              "y": -13.8,
+              "reward": "节奏齿轮 +1",
+              "collected": false,
+              "collectedAt": null
+            }
+          ],
+          "collected": 1,
+          "total": 3,
+          "pickupRadius": 0.85,
+          "seals": [
+            {
+              "name": "东闸封印",
+              "x": 6.3,
+              "y": 4.3,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 10.365000000000094,
+              "destroyedAt": 10.365000000000094,
+              "id": "sluice",
+              "targetId": 7,
+              "destroyed": true
+            },
+            {
+              "name": "西炉封印",
+              "x": -9.5,
+              "y": 3.4,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 19.95666666666681,
+              "destroyedAt": 19.95666666666681,
+              "id": "foundry",
+              "targetId": 8,
+              "destroyed": true
+            },
+            {
+              "name": "北钟封印",
+              "x": 1.1,
+              "y": -14.4,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 33.35999999999938,
+              "destroyedAt": 33.35999999999938,
+              "id": "belfry",
+              "targetId": 9,
+              "destroyed": true
+            }
+          ],
+          "destroyed": 3,
+          "required": 3,
+          "altar": {
+            "x": 0,
+            "y": -0.3,
+            "r": 1.4
+          },
+          "summoned": false,
+          "summonedAt": null,
+          "nearAltar": true,
+          "canSummon": true
+        },
+        "lure": 1,
+        "ranks": {
+          "ice": 1,
+          "wind": 0,
+          "fire": 0,
+          "lightning": 1
+        },
+        "utility": {
+          "vitality": 0,
+          "stride": 0,
+          "tempo": 0,
+          "focus": 0
+        },
+        "chain": [
+          "lightning",
+          "ice"
+        ],
+        "slots": 2,
+        "owned": [
+          "lightning",
+          "ice"
+        ],
+        "boss": null
+      },
+      {
+        "name": "queen-summoned",
+        "time": 40.03,
+        "position": [
+          0.75,
+          -0.93
+        ],
+        "health": 84,
+        "maxHealth": 84,
+        "alive": 41,
+        "kills": 32,
+        "exploration": {
+          "shards": [
+            {
+              "id": "prism",
+              "name": "沉晶池",
+              "x": 8.8,
+              "y": -3.6,
+              "reward": "生命上限 +4，回复至多 8",
+              "collected": true,
+              "collectedAt": 4.581666666666656
+            },
+            {
+              "id": "wheel",
+              "name": "旧水轮",
+              "x": -10.5,
+              "y": 13,
+              "reward": "发条蛙 +1",
+              "collected": false,
+              "collectedAt": null
+            },
+            {
+              "id": "bell",
+              "name": "潮钟台",
+              "x": 9.8,
+              "y": -13.8,
+              "reward": "节奏齿轮 +1",
+              "collected": false,
+              "collectedAt": null
+            }
+          ],
+          "collected": 1,
+          "total": 3,
+          "pickupRadius": 0.85,
+          "seals": [
+            {
+              "name": "东闸封印",
+              "x": 6.3,
+              "y": 4.3,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 10.365000000000094,
+              "destroyedAt": 10.365000000000094,
+              "id": "sluice",
+              "targetId": 7,
+              "destroyed": true
+            },
+            {
+              "name": "西炉封印",
+              "x": -9.5,
+              "y": 3.4,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 19.95666666666681,
+              "destroyedAt": 19.95666666666681,
+              "id": "foundry",
+              "targetId": 8,
+              "destroyed": true
+            },
+            {
+              "name": "北钟封印",
+              "x": 1.1,
+              "y": -14.4,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 33.35999999999938,
+              "destroyedAt": 33.35999999999938,
+              "id": "belfry",
+              "targetId": 9,
+              "destroyed": true
+            }
+          ],
+          "destroyed": 3,
+          "required": 3,
+          "altar": {
+            "x": 0,
+            "y": -0.3,
+            "r": 1.4
+          },
+          "summoned": true,
+          "summonedAt": 39.809999999999015,
+          "nearAltar": true,
+          "canSummon": false
+        },
+        "lure": 1,
+        "ranks": {
+          "ice": 1,
+          "wind": 0,
+          "fire": 0,
+          "lightning": 1
+        },
+        "utility": {
+          "vitality": 0,
+          "stride": 0,
+          "tempo": 0,
+          "focus": 0
+        },
+        "chain": [
+          "lightning",
+          "ice"
+        ],
+        "slots": 2,
+        "owned": [
+          "lightning",
+          "ice"
+        ],
+        "boss": {
+          "x": -4.4530594076399295,
+          "y": 0.5289038255640979,
+          "r": 0.55,
+          "frozenT": 0,
+          "role": "warden",
+          "id": 133,
+          "hp": 115,
+          "maxHp": 115,
+          "elite": true
+        }
+      },
+      {
+        "name": "queen-defeated",
+        "time": 103.212,
+        "position": [
+          -16.28,
+          -0.99
+        ],
+        "health": 36,
+        "maxHealth": 84,
+        "alive": 5,
+        "kills": 77,
+        "exploration": {
+          "shards": [
+            {
+              "id": "prism",
+              "name": "沉晶池",
+              "x": 8.8,
+              "y": -3.6,
+              "reward": "生命上限 +4，回复至多 8",
+              "collected": true,
+              "collectedAt": 4.581666666666656
+            },
+            {
+              "id": "wheel",
+              "name": "旧水轮",
+              "x": -10.5,
+              "y": 13,
+              "reward": "发条蛙 +1",
+              "collected": false,
+              "collectedAt": null
+            },
+            {
+              "id": "bell",
+              "name": "潮钟台",
+              "x": 9.8,
+              "y": -13.8,
+              "reward": "节奏齿轮 +1",
+              "collected": false,
+              "collectedAt": null
+            }
+          ],
+          "collected": 1,
+          "total": 3,
+          "pickupRadius": 0.85,
+          "seals": [
+            {
+              "name": "东闸封印",
+              "x": 6.3,
+              "y": 4.3,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 10.365000000000094,
+              "destroyedAt": 10.365000000000094,
+              "id": "sluice",
+              "targetId": 7,
+              "destroyed": true
+            },
+            {
+              "name": "西炉封印",
+              "x": -9.5,
+              "y": 3.4,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 19.95666666666681,
+              "destroyedAt": 19.95666666666681,
+              "id": "foundry",
+              "targetId": 8,
+              "destroyed": true
+            },
+            {
+              "name": "北钟封印",
+              "x": 1.1,
+              "y": -14.4,
+              "r": 0.58,
+              "hp": 0,
+              "maxHp": 8,
+              "lastHitAt": 33.35999999999938,
+              "destroyedAt": 33.35999999999938,
+              "id": "belfry",
+              "targetId": 9,
+              "destroyed": true
+            }
+          ],
+          "destroyed": 3,
+          "required": 3,
+          "altar": {
+            "x": 0,
+            "y": -0.3,
+            "r": 1.4
+          },
+          "summoned": true,
+          "summonedAt": 39.809999999999015,
+          "nearAltar": false,
+          "canSummon": false
+        },
+        "lure": 1,
+        "ranks": {
+          "ice": 1,
+          "wind": 0,
+          "fire": 1,
+          "lightning": 2
+        },
+        "utility": {
+          "vitality": 0,
+          "stride": 0,
+          "tempo": 0,
+          "focus": 0
+        },
+        "chain": [
+          "lightning",
+          "ice"
+        ],
+        "slots": 2,
+        "owned": [
+          "lightning",
+          "ice",
+          "fire"
+        ],
+        "boss": null
+      }
+    ],
+    "upgrades": [
+      [
+        20.04,
+        "习得冰剑"
+      ],
+      [
+        52.622,
+        "习得火球"
+      ],
+      [
+        88.233,
+        "雷电 · 2 阶"
+      ]
+    ],
+    "rays": {
+      "volleys": 16,
+      "maxSimultaneous": 2
+    },
+    "peakEnemies": 41,
+    "passed": true,
+    "browserVersion": "156.0.8078.79",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "priorReceiptCount": 2,
+    "sealDamage": [
+      {
+        "id": "sluice",
+        "from": 8,
+        "to": 5.7,
+        "t": 7.714999999999981,
+        "killCount": 5
+      },
+      {
+        "id": "sluice",
+        "from": 5.7,
+        "to": 3.4,
+        "t": 8.289999999999994,
+        "killCount": 5
+      },
+      {
+        "id": "sluice",
+        "from": 3.4,
+        "to": 1.1,
+        "t": 9.44000000000005,
+        "killCount": 5
+      },
+      {
+        "id": "sluice",
+        "from": 1.1,
+        "to": 0,
+        "t": 10.590000000000105,
+        "killCount": 5
+      },
+      {
+        "id": "foundry",
+        "from": 8,
+        "to": 5.7,
+        "t": 16.915000000000315,
+        "killCount": 18
+      },
+      {
+        "id": "foundry",
+        "from": 5.7,
+        "to": 3.4,
+        "t": 18.06500000000025,
+        "killCount": 18
+      },
+      {
+        "id": "foundry",
+        "from": 3.4,
+        "to": 1.1,
+        "t": 19.215000000000185,
+        "killCount": 18
+      },
+      {
+        "id": "foundry",
+        "from": 1.1,
+        "to": 0,
+        "t": 20.040000000000138,
+        "killCount": 19
+      },
+      {
+        "id": "belfry",
+        "from": 8,
+        "to": 5.7,
+        "t": 29.459999999999603,
+        "killCount": 25
+      },
+      {
+        "id": "belfry",
+        "from": 5.7,
+        "to": 3.4,
+        "t": 31.184999999999505,
+        "killCount": 25
+      },
+      {
+        "id": "belfry",
+        "from": 3.4,
+        "to": 1.1,
+        "t": 32.33499999999944,
+        "killCount": 26
+      },
+      {
+        "id": "belfry",
+        "from": 1.1,
+        "to": 0,
+        "t": 33.484999999999374,
+        "killCount": 26
+      }
+    ],
+    "altarAndArrowHiddenAfterSummon": true,
+    "twoSlotChoice": {
+      "time": 52.62166666666495,
+      "learned": [
+        "lightning",
+        "ice",
+        "fire"
+      ],
+      "existing": [
+        "lightning",
+        "ice"
+      ],
+      "swap": [
+        "lightning",
+        "fire"
+      ],
+      "slots": 2,
+      "lockedTapUnchanged": true
+    },
+    "resultTitle": "镜翅蛾后已击败",
+    "resultInfo": "第二关 · 琉璃回廊\n镜翅蛾后已击败\n\n法杖觉醒，第三格永久开启。镜像书页已取得，进入钟楼即可施放冰剑 → 镜像 → 雷电。\n\n首领战胜利 · 已破封印 3/3 · 宝物 1/3 · 收杖时装备霜锁雷链\n\n已修 3/3 系 · 2 个连接位\n雷电 2阶\n冰剑 1阶\n火球 1阶\n单道冰障拦下 15 只\n\n伏雷冰壳 · 冰剑留下冰壳。把下一批追兵引到它旁边，冰壳会向四周放电。\n\n记住并重玩 · 冰剑 → 雷电\n只记入手记\n4\n法师等级\n77\n收割怪物\n01:43\n探索用时\n\n实验完成 · 让同一次雷链击中三只不同的怪　3/3\n\n原装杖头 · 诱饵未用\n\n查看研究手记\n选择杖头\n随身 · 发条诱饵 ×1\n原装杖头\n分岔杖头\n\n雷电沿一条长链连续跳跃，适合聚在一起的怪群。\n\n带三系组合进钟楼　↗\n带镜像重返回廊\n返回章节选择",
+    "minimumHp": 36,
+    "chapter2NewReceipts": 2,
+    "earnedMirrorInChapter3": {
+      "chapter": 3,
+      "owned": [
+        "ice",
+        "mirror",
+        "lightning"
+      ],
+      "chain": [
+        "ice",
+        "mirror",
+        "lightning"
+      ]
+    },
+    "firstThree": {
+      "time": 0.45999999999999996,
+      "preEquipped": [
+        "ice",
+        "mirror",
+        "lightning"
+      ],
+      "owned": [
+        "ice",
+        "mirror",
+        "lightning"
+      ],
+      "chosen": [
+        "mirror",
+        "lightning",
+        "ice"
+      ],
+      "ranks": {
+        "ice": 1,
+        "wind": 0,
+        "fire": 0,
+        "lightning": 1,
+        "mirror": 1
+      }
+    },
+    "towerCast": {
+      "time": 2.259999999999998,
+      "applied": [
+        "mirror",
+        "lightning",
+        "ice"
+      ],
+      "event": {
+        "id": 16,
+        "type": "spellCast",
+        "time": 2.249999999999998,
+        "age": 0.01000000000000003,
+        "duration": 0.28,
+        "ttl": 0.28,
+        "spellKey": "mirror>lightning>ice",
+        "key": "mirror>lightning>ice",
+        "chain": [
+          "mirror",
+          "lightning",
+          "ice"
+        ],
+        "carrier": "lightning",
+        "shape": "chain",
+        "colors": [
+          "#7f43ff",
+          "#45caff"
+        ],
+        "fxkey": "lightning>ice",
+        "mods": {
+          "ice": 1,
+          "fire": 0,
+          "lightning": 0,
+          "wind": 0,
+          "mirror": 0
+        },
+        "counts": {
+          "ice": 1,
+          "fire": 0,
+          "lightning": 1,
+          "wind": 0,
+          "mirror": 0
+        },
+        "configVersion": 2,
+        "castId": 3,
+        "trialPower": 1,
+        "echoCount": 1,
+        "echoShare": 0.4,
+        "fireLimit": 1,
+        "frostOrder": "lightning>ice",
+        "baseChain": [
+          "lightning",
+          "ice"
+        ],
+        "x": 1.5959997870130753,
+        "y": 2.9840002386663973,
+        "targetId": 3,
+        "targetX": 3.5797399489272674,
+        "targetY": 1.8879178708453854,
+        "targets": 1
+      },
+      "kills": 0
+    },
+    "refresh": {
+      "unlockedChapter": 3,
+      "chapter1Slots": 3,
+      "awakened": true
+    },
+    "newStoryReceipt": {
+      "chapter": 2,
+      "outcome": "won",
+      "experiment": true,
+      "frost": {
+        "bestShellHits": 0,
+        "bestBlocked": 15
+      }
+    },
+    "verified": true,
+    "pageErrors": [],
+    "requestFailures": [],
+    "contextLost": [],
+    "consoleErrors": [],
+    "assetCount": 60,
+    "assetMismatches": [],
+    "joystickTouchCount": 197
+  },
+  "portable": {
+    "reference": "3a19245",
+    "base": "https://wanxiang-cloud-tour.pages.dev",
+    "version": "W.13",
+    "dateUTC": "2026-12-03",
+    "environment": "Linux mobile WebKit. Real-time browser clock, actual on-screen taps and WebKit-native touchstart/move/end to operate the joystick. The game snapshot and storage receipts are read only.",
+    "physicalIPhone": false,
+    "wechatDevice": false,
+    "viewports": [
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        640
+      ]
+    ],
+    "flows": {
+      "bridge": {
+        "seed": 11821,
+        "iceOpening": [
+          "ice",
+          "lightning"
+        ],
+        "shell": {
+          "time": 1.744,
+          "seed": 11821,
+          "practice": true,
+          "chapter": 2,
+          "chain": [
+            "ice",
+            "lightning"
+          ],
+          "stats": {
+            "shellsPlanted": 1,
+            "shellBursts": 1,
+            "shellHits": 4,
+            "bestShellHits": 4,
+            "frostLocks": 0,
+            "blockedEnemies": 0,
+            "bestBlocked": 0
+          },
+          "events": [
+            {
+              "id": 20,
+              "type": "frostShellPlant",
+              "at": 0.9450000000000013,
+              "shell": 13,
+              "caster": 1,
+              "host": 7,
+              "hits": [],
+              "targets": [],
+              "r": 1.15
+            },
+            {
+              "id": 28,
+              "type": "frostShellBurst",
+              "at": 1.6733333333333325,
+              "shell": 13,
+              "caster": 1,
+              "trigger": 9,
+              "hits": [
+                9,
+                7,
+                8,
+                10
+              ],
+              "targets": [
+                {
+                  "id": 9,
+                  "damage": 2.6
+                },
+                {
+                  "id": 7,
+                  "damage": 2.6
+                },
+                {
+                  "id": 8,
+                  "damage": 2.6
+                },
+                {
+                  "id": 10,
+                  "damage": 2.6
+                }
+              ],
+              "r": 2.05
+            }
+          ],
+          "bridge": {
+            "phase": "incoming",
+            "x": 4.456016672639029,
+            "y": 4.82,
+            "side": 1,
+            "startedAt": 0,
+            "groups": 1,
+            "arrived": 4,
+            "kills": 0
+          },
+          "position": [
+            1.556016672639029,
+            4.82
+          ]
+        },
+        "iceResult": "一次放电击中 4 只",
+        "reverseButton": "换序再试 · 雷电 → 冰剑",
+        "reverseOpening": [
+          "lightning",
+          "ice"
+        ],
+        "frost": {
+          "time": 0.972,
+          "seed": 11821,
+          "practice": true,
+          "chapter": 2,
+          "chain": [
+            "lightning",
+            "ice"
+          ],
+          "stats": {
+            "shellsPlanted": 0,
+            "shellBursts": 0,
+            "shellHits": 0,
+            "bestShellHits": 0,
+            "frostLocks": 1,
+            "blockedEnemies": 1,
+            "bestBlocked": 1
+          },
+          "events": [
+            {
+              "id": 23,
+              "type": "frostLock",
+              "at": 0.9320000000000013,
+              "lock": 12,
+              "caster": 1,
+              "enemy": 9,
+              "hits": [],
+              "targets": [],
+              "r": 0.82
+            },
+            {
+              "id": 24,
+              "type": "frostBlock",
+              "at": 0.948666666666668,
+              "lock": 12,
+              "caster": 1,
+              "enemy": 10,
+              "hits": [],
+              "targets": []
+            }
+          ],
+          "bridge": {
+            "phase": "incoming",
+            "x": 4.456016672639029,
+            "y": 4.82,
+            "side": 1,
+            "startedAt": 0,
+            "groups": 1,
+            "arrived": 4,
+            "kills": 0
+          },
+          "position": [
+            1.556016672639029,
+            4.82
+          ]
+        },
+        "arcResult": "单道冰障拦下 1 只",
+        "startingEnemiesChecked": 4,
+        "stick": {
+          "nativeInput": {
+            "x": 0.37743204598514835,
+            "y": 0.5579430244997845,
+            "active": true
+          },
+          "from": [
+            1.556016672639029,
+            4.82
+          ],
+          "to": [
+            2.0125584754626646,
+            5.4948878824349405
+          ],
+          "moved": 0.8148
+        },
+        "formalStorageByteIdenticalAfterRetryAndReload": true,
+        "priorVictoryCount": 3,
+        "priorProfileDigest": "40cf5d7d4d8f8a62d56800272f1c7d71c723bbe5ea7322f9a3d547d21de78873",
+        "touch": {
+          "start": 9,
+          "move": 2,
+          "end": 9,
+          "untrusted": 0
+        }
+      },
+      "explore": {
+        "startingLocations": [
+          {
+            "id": "prism",
+            "name": "沉晶池",
+            "x": 8.8,
+            "y": -3.6,
+            "reward": "生命上限 +4，回复至多 8",
+            "collected": false,
+            "collectedAt": null
+          },
+          {
+            "id": "wheel",
+            "name": "旧水轮",
+            "x": -10.5,
+            "y": 13,
+            "reward": "发条蛙 +1",
+            "collected": false,
+            "collectedAt": null
+          },
+          {
+            "id": "bell",
+            "name": "潮钟台",
+            "x": 9.8,
+            "y": -13.8,
+            "reward": "节奏齿轮 +1",
+            "collected": false,
+            "collectedAt": null
+          }
+        ],
+        "pausedMap": {
+          "x": 34,
+          "y": 193.3,
+          "width": 252,
+          "height": 202.09
+        },
+        "pinnedTarget": "旧水轮",
+        "destroyed": 0,
+        "sealMap": [
+          {
+            "id": "sluice",
+            "name": "东闸封印",
+            "hp": 8,
+            "maxHp": 8
+          },
+          {
+            "id": "foundry",
+            "name": "西炉封印",
+            "hp": 8,
+            "maxHp": 8
+          },
+          {
+            "id": "belfry",
+            "name": "北钟封印",
+            "hp": 8,
+            "maxHp": 8
+          }
+        ],
+        "slots": 2,
+        "firstHit": {
+          "target": 6,
+          "time": 0.7833333333333341,
+          "damage": 2.3,
+          "source": "lightning"
+        },
+        "stick": {
+          "nativeInput": {
+            "x": 0.5063112811995893,
+            "y": 0.7484601548167841,
+            "active": true
+          },
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.7169367741786187,
+            3.3598195792205705
+          ],
+          "moved": 1.2795
+        },
+        "formalStorageByteIdenticalAfterRetireAndReload": true,
+        "priorVictoryCount": 1,
+        "priorProfileDigest": "0f9fe12b4fa4446f6f82c9e8789ee448f7d335f2981f2adceda8b9be82f71bf3",
+        "touch": {
+          "start": 10,
+          "move": 2,
+          "end": 10,
+          "untrusted": 0
+        }
+      },
+      "fresh": {
+        "chapter": 1,
+        "chapters": [],
+        "firstHit": {
+          "target": 1,
+          "time": 1.041666666666668,
+          "damage": 1.8,
+          "source": "sword"
+        },
+        "touch": {
+          "start": 1,
+          "move": 0,
+          "end": 1,
+          "untrusted": 0
+        }
+      },
+      "tower": {
+        "chapter": 3,
+        "actualMirrorHit": {
+          "target": 3,
+          "time": 1.310333333333334,
+          "damage": 0.7200000000000001,
+          "source": "sword"
+        },
+        "spellSlots": 3,
+        "migratedAwakening": true,
+        "tip": "plain",
+        "lureCharges": 1,
+        "visibleClockhouse": true,
+        "priorVictoryCount": 3,
+        "priorProfileDigest": "40cf5d7d4d8f8a62d56800272f1c7d71c723bbe5ea7322f9a3d547d21de78873",
+        "touch": {
+          "start": 3,
+          "move": 0,
+          "end": 3,
+          "untrusted": 0
+        }
+      },
+      "twoWins": {
+        "migratedSlots": 3,
+        "replayedChapter": 1,
+        "replayedSlots": 3,
+        "priorVictoryCount": 2,
+        "priorProfileDigest": "1f39c94aa396135f19b9bd251e289decfd31fd72385c7d12162c9485e9d3ef4f",
+        "touch": {
+          "start": 2,
+          "move": 0,
+          "end": 2,
+          "untrusted": 0
+        }
+      },
+      "queen": {
+        "chapter": 2,
+        "practice": true,
+        "chain": [
+          "lightning",
+          "ice"
+        ],
+        "actualHit": {
+          "target": 7,
+          "time": 0.7686666666666675,
+          "damage": 3.864,
+          "source": "lightning"
+        },
+        "priorStorageIntact": true,
+        "priorVictoryCount": 1,
+        "priorProfileDigest": "0f9fe12b4fa4446f6f82c9e8789ee448f7d335f2981f2adceda8b9be82f71bf3",
+        "touch": {
+          "start": 1,
+          "move": 0,
+          "end": 1,
+          "untrusted": 0
+        }
+      }
+    },
+    "errors": [],
+    "shaderErrors": [],
+    "requestsFailed": [],
+    "contextsLost": [],
+    "passed": true,
+    "browser": "26.5",
+    "verifiedAssetCounts": {
+      "bridge": 60,
+      "explore": 60,
+      "fresh": 60,
+      "tower": 60,
+      "twoWins": 60,
+      "queen": 61
+    }
+  },
+  "noLootCompletion": [
+    {
+      "seed": 29911,
+      "phase": "won",
+      "t": 74.79,
+      "kills": 58
+    },
+    {
+      "seed": 37071,
+      "phase": "won",
+      "t": 74.36,
+      "kills": 59
+    },
+    {
+      "seed": 32017,
+      "phase": "won",
+      "t": 75.44,
+      "kills": 63
+    }
+  ]
+}

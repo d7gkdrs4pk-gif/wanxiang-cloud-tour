@@ -1,3 +1,15 @@
+# 凤鸣山门｜项目状态 V1.82
+
+**怪诞小法师 W.13 · 破印与觉醒**（2026-12-03）。[直接试玩回廊破印](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w13&practice=explore) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w13) · [原速录像、整屏对照与实测](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w13/)
+
+运行源 `3a19245`。回廊三座绯晶封印带独立耐久，受到真实法术伤害才会被摧毁。全破后回祭台可召唤蛾后。三个金色宝箱分别给生命、发条蛙和节奏齿轮。拿取补给不会增加破印数。满级时拾取节奏补给会强化法术威力。
+
+正式前两关初始有两个法术连接位。第二关可以学会三系，并从法术库自由调配两枚符文。首胜镜翅蛾后永久觉醒第三格，正式钟楼开场已装备冰剑、镜像和雷电。已通关的旧存档与回玩章节同样认可觉醒。
+
+移速与节奏各五级，每级分别增加基础移速的 8% 或缩短基础施法间隔的 4%。满级从牌池移除。旧版从八级起每级经验固定为 46。现在升下一级在八级需 78、十级 104、十五级 187。两条存活四分钟的相同输入路线，W.12 升至十一级，W.13 升至九级。
+
+公网旧一胜档实际在二关三系选两格。单独取宝后仍需击破三座封印，在游戏时间 103.2 秒击败蛾后，进入第三关重排三格并实际施法，刷新回第一关仍保留第三格。此项采用受控时间和触控输入。另录 390×844 云端 Chromium 原速取宝与破印，实际软件渲染分别为 15.17、16.9 帧/秒。移动 WebKit 通过，87 项自动测试通过。实体 iPhone 和微信真机尚未测试。
+
 # 凤鸣山门｜项目状态 V1.81
 
 **怪诞小法师 W.12 · 回廊寻宝**（2026-12-03）。[直接进入第二关寻宝](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w12&practice=explore) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w12) · [两段原速录像与验证数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w12/)

@@ -1,3 +1,9 @@
+# W.13 · 破印与觉醒
+
+[直接试玩回廊破印](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w13&practice=explore) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w13) · [整屏对照与原速录像](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w13/)
+
+金色宝箱给补给。绯红封印有耐久，让自动法术打中三座封印，祭台就能召唤蛾后。正式二关可学三系，在两个连接位中搭配。首胜后第三格永久觉醒，钟楼开场已配好冰剑、镜像和雷电。
+
 # W.12 · 回廊寻宝
 
 [直接进入第二关寻宝](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w12&practice=explore) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w12) · [原速录像与实测记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w12/)
