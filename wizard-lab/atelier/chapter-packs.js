@@ -58,12 +58,15 @@ function advanceHuntPacks(battle, input) {
   // gap before the next group. Boss escorts come in a single, smaller pulse.
   const beats = boss ? 1 : chapter === 1 ? 3 : 4;
   const rest = boss ? 5.8 : Math.max(2.7, 4.8 - .3 * chapter - .29 * seals);
-  const repeat = chapter === 1 ? 1.24 : chapter === 2 ? 1.12 : .98;
+  const repeat = chapter === 1 ? 1.24 : 1.12;
   state.nextAt = battle.time + (beat + 1 >= beats ? rest : repeat);
   state.beat = (beat + 1) % beats;
   if (state.beat === 0) state.cycle++;
 
-  const closeLimit = boss ? 9 : 10 + 2 * chapter + seals;
+  // Keep the four-beat tower march, but leave room between the wedges for
+  // the king's rings and his wardens. Only ordinary arrivals use this scale.
+  const crowd = chapter === 3 ? .86 : 1;
+  const closeLimit = Math.round((boss ? 9 : 10 + 2 * chapter + seals) * crowd);
   if (countNearby(battle, 2.9) >= closeLimit) return;
   // Leave the final part of a floor telegraph clear for the dodge.
   if (battle.rays?.some(r => r.phase === 'flash' || r.remaining < .42) ||
@@ -81,8 +84,9 @@ function advanceHuntPacks(battle, input) {
     enemy.speed = enemy.marchSpeed + Math.max(0, Math.min(1.35, (distance-5.5)*.24));
   }
   const nearby = countNearby(battle, 6.8);
-  const wanted = boss ? 8 + chapter * 2 : 22 + chapter * 3 + seals * 2;
-  const count = Math.min(wanted - nearby, boss ? 3 + chapter : 5 + chapter + Number(beat !== 0) + Math.min(2, seals));
+  const wanted = Math.round((boss ? 8 + chapter * 2 : 22 + chapter * 3 + seals * 2) * crowd);
+  const rankSize = boss ? 3 + chapter : 5 + chapter + Number(beat !== 0) + Math.min(2, seals);
+  const count = Math.min(wanted - nearby, Math.round(rankSize * crowd));
   if (count <= 0) return;
   const moving = Math.hypot(input?.x || 0, input?.y || 0) > .18 && battle.player.moving;
   const bearing = moving ? Math.atan2(input.y, input.x) : approachAngles[cycle % approachAngles.length];

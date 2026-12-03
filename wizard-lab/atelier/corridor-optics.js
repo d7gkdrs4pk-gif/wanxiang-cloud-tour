@@ -42,7 +42,7 @@ function orbitMark(field, queen, straight) {
   return field.terrainLegal(mark.x,mark.y,p.r) ? mark : straight;
 }
 
-export function corridorPaths(field, owner, crossing, alternate, counter = false) {
+export function corridorPaths(field, owner, crossing, alternate, counter = false, crossLead = 1.81) {
   const p = field.player;
   const distance = owner ? Math.hypot(p.x - owner.x, p.y - owner.y) : 5.4;
   if (owner && (distance > 7.6 || distance < 1.55)) return [];
@@ -56,7 +56,7 @@ export function corridorPaths(field, owner, crossing, alternate, counter = false
   }
   if (!primary) return [];
   if (!crossing) return [primary];
-  const straight = counter ? forecastFoot(field, 1.81) : p;
+  const straight = counter ? forecastFoot(field, crossLead) : p;
   const mark = counter ? orbitMark(field,owner,straight) : p;
   const vx=straight.x-p.x,vy=straight.y-p.y;
   let cross=heading+Math.PI/2;

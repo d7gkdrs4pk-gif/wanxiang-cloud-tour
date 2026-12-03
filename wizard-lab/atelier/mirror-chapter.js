@@ -1,5 +1,5 @@
 import {forecastFoot} from './encounter-aim.js?v=w17';
-import { WindChapterBattle } from './wind-battle.js?v=w17';
+import { WindChapterBattle } from './wind-battle.js?v=w18';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const relics = [
@@ -50,7 +50,7 @@ export class MirrorChapterBattle extends WindChapterBattle {
     if (this.chapter !== 3) return super._applyWaveRules();
     const wave = waves[this.wave];
     this.progress.waveLabel = wave.label;
-    this.rules.mobs = { ...this.rules.mobs, initialCap: (this.exploration ? 36 + 2 * this.exploration.destroyed : wave.cap) + 2,
+    this.rules.mobs = { ...this.rules.mobs, initialCap: (this.exploration ? 31 + Math.round(1.5 * this.exploration.destroyed) : wave.cap) + 2,
       initialInterval: wave.interval, finalInterval: wave.interval };
   }
 
@@ -157,8 +157,8 @@ export class MirrorChapterBattle extends WindChapterBattle {
     return super._hurtPlayer(amount, origin, source, sourceId);
   }
 
-  _scheduleChime(ownerId, center, maxRadius, damage, beat = 1, delay = 0) {
-    this.rings.push({ id: ++this._id, ownerId, x: center.x, y: center.y, maxRadius, halfWidth: .17,
+  _scheduleChime(ownerId, center, maxRadius, damage, beat = 1, delay = 0, recenterOnWarning = false) {
+    this.rings.push({ recenterOnWarning, id: ++this._id, ownerId, x: center.x, y: center.y, maxRadius, halfWidth: .17,
       minRadius: innerRadius, radius: innerRadius, damage, beat, phase: 'queued', progress: 0, hit: false,
       warnAt: this.time + delay, strikeAt: this.time + delay + 1.1, speed: ownerId === 0 ? 2.5 : 3.1 });
   }
@@ -167,9 +167,18 @@ export class MirrorChapterBattle extends WindChapterBattle {
     for (const ring of this.rings) {
       if (this.time + EPS < ring.warnAt) continue;
       if (ring.phase === 'queued') {
+        if (ring.recenterOnWarning) {
+          // Read the escape from beat two, then commit to the new clock face.
+          const king = this.enemies.find(e=>e.id===ring.ownerId && !e.dead);
+          if (king) {
+            const mark = forecastFoot(this,.78);
+            const center = this._legalPoint(king.x+(mark.x-king.x)*.62,king.y+(mark.y-king.y)*.62,.15);
+            ring.x=center.x; ring.y=center.y; ring.relocked=true;
+          }
+        }
         ring.phase = 'warning';
         this._event('bellWarning', { ringId: ring.id, ownerId: ring.ownerId, x: ring.x, y: ring.y,
-          beat: ring.beat, maxRadius: ring.maxRadius, releaseAt: ring.strikeAt }, ring.strikeAt - ring.warnAt);
+          beat: ring.beat, relocked:Boolean(ring.relocked), maxRadius: ring.maxRadius, releaseAt: ring.strikeAt }, ring.strikeAt - ring.warnAt);
       }
       if (this.time + EPS < ring.strikeAt) {
         ring.progress = (this.time - ring.warnAt) / (ring.strikeAt - ring.warnAt);
@@ -207,8 +216,8 @@ export class MirrorChapterBattle extends WindChapterBattle {
       const isKing = enemy.chapterRole === 'bell-king';
       if (Math.hypot(this.player.x - enemy.x, this.player.y - enemy.y) > (isKing && this.regentPressure ? 8 : 6.8)) continue;
       if (isKing && this.regentPressure) {
-        const downbeat=enemy.hp<=enemy.maxHp*.5;
-        this._scheduleChime(enemy.id,enemy,5.5,12);
+        const downbeat=enemy.hp<=enemy.maxHp*.55;
+        this._scheduleChime(enemy.id,enemy,5.75,13);
         const mark=forecastFoot(this,1.25);
         const dx=this.player.x-enemy.x,dy=this.player.y-enemy.y;
         const bearing=Math.atan2(dy,dx),side=enemy.echoSide ?? 1;
@@ -216,9 +225,9 @@ export class MirrorChapterBattle extends WindChapterBattle {
         // player on the king is struck by the echo; either eye is still safe.
         const echo=this._legalPoint(mark.x+1.65*Math.cos(bearing+side*.55),mark.y+1.65*Math.sin(bearing+side*.55),.15);
         enemy.echoSide=-side;
-        this._scheduleChime(enemy.id,echo,3.35,9,2,.88);
-        if(downbeat)this._scheduleChime(enemy.id,enemy,5.9,12,3,2.06);
-        enemy.nextChime=this.time+(downbeat?6.35:5.65);
+        this._scheduleChime(enemy.id,echo,3.6,10,2,.88);
+        if(downbeat)this._scheduleChime(enemy.id,enemy,5.4,13,3,2.06,true);
+        enemy.nextChime=this.time+(downbeat?6.0:5.35);
         continue;
       }
       this._scheduleChime(enemy.id, enemy, isKing ? 5.5 : 4.5, isKing ? 11 : 7);

@@ -9,7 +9,7 @@ import {createTrialJournal, createTrialId} from './trial-journal.js?v=w06';
 import {BATTLE_RULES,BATTLE_OBSTACLES} from './rules.js?v=w05';
 import {SPELLS,SPELL_LIST,compileSpellChain} from './spells.js?v=w057a';
 import {createGarden} from './garden.js?v=w05';
-import {createBattleAudio} from './audio.js?v=w17';
+import {createBattleAudio} from './audio.js?v=w18';
 import {createHeroBook} from './hero-book.js?v=w05';
 import {createMirrorEchoes} from './mirror-echoes.js?v=w057a';
 import {RIGHT,DOWN,VIEW_HEIGHT,MIN_VIEW_WIDTH,toWorld,createBattleCamera,followBattleCamera} from './world.js?v=w05';
@@ -41,7 +41,7 @@ document.body.classList.toggle('bridge-practice', bridgePractice);
 document.body.classList.toggle('wind-practice', windPractice);
 if (queenPractice || bridgePractice) document.querySelector('.trial-xp').hidden=true;
 const journal = createTrialJournal(practice ? null : undefined);
-const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.17' : '怪诞小法师 · 花园试炼 W.06.2';
+const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.18' : '怪诞小法师 · 花园试炼 W.06.2';
 const mirrorRoute = !campaign && query.get('route') === 'mirror';
 const mirrorOpeningSeed = 29911;
 const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1});
@@ -59,7 +59,7 @@ let renderer,scene,camera,cameraTarget,actor,model,animator,garden,combat,book,r
 let recipeBook, explorationUI, renderFieldRelicChoices, updateCounterFlaskArt;
 let campaignRuns, PracticeBattle, BossPractice, chapterJournal, chapterArt, windReadout, equipmentUI, equipmentArt;
 let practiceTip='fork';
-let rayHintStage=0;
+let rayHintStage=0, thirdBellHintShown=false;
 let seenStudyBreakthrough=false;
 let chapter=practiceChapter||1, starter=startingStaff(chapter), journalId, lastSettlement, draft=[], drag=null;
 let renderedEventId=0, animatedEventId=0, noticeUntil=0, calloutUntil=0, hurtStart=-99;
@@ -429,6 +429,7 @@ function finishRun() {
     'corridor-ray':run.elite.spawned?'被蛾后的光轨击中':'被水闸机关的折光击中',
     'bell-wave':'被扩散的钟波击中',
     'caster-bolt':'被远程射手的飞弹击中',
+    'ward-resonance':'被守界铜铃的回震击中',
     'ward-rush':'被守界精英的冲锋击中',
     'ward-pulse':'被守界精英的震地击中',
     'ward-seed-burst':'被孢刺击中',
@@ -525,7 +526,7 @@ function newRun() {
   lastDrawnPhase=null;
   Object.assign(state,{runId:state.runId+1,started:true,paused:false,composing:false,returnToPause:false,
     visualTime:0,lastPhase:'new',lastNow:performance.now()});
-  rayHintStage=0;
+  rayHintStage=0;thirdBellHintShown=false;
   seenStudyBreakthrough=false;
   renderedEventId=animatedEventId=0;hurtStart=-99;noticeUntil=calloutUntil=0;
   journalId=createTrialId();run=makeBattle(seed);draft=[];
@@ -818,7 +819,7 @@ if(campaign)onPress('next-chapter',()=>{
 });
 onPress('change-starter',()=>{
   if(!ended(run.phase))return;
-  if(practice&&!equipmentPractice&&!bridgePractice){location.assign('chapter-trial.html?v=w17a');return;}
+  if(practice&&!equipmentPractice&&!bridgePractice){location.assign('chapter-trial.html?v=w18');return;}
   state.started=false;state.paused=false;state.composing=false;
   audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();equipmentArt?.reset();run=makeBattle();
   noticeUntil=calloutUntil=0;hurtStart=-99;renderedEventId=animatedEventId=0;
@@ -971,10 +972,13 @@ function draw(now) {
     if(e.type==='flaskCaught' && s.flask.picked === 1)notice('点「掷反咒瓶」清除身边飞弹，震退小怪。',2.6);
     if(e.type==='chainChanged')callout(spellName(spell()));
     if(e.type==='eliteSpawn') {
-      const warning=chapter===3?'失拍钟王现身，留意脚下的下一拍。':chapter===2?'镜翅蛾后展开了翅膀，当心脚下的光轨。':'近身绕过根臂，远处留意脚下棘根。';
+      const warning=chapter===3?'失拍钟王现身，留意脚下的下一拍。':chapter===2?'镜翅蛾后展开了翅膀，当心脚下的光轨。':'绕过根臂，留意横扫后的第二次破土。';
       notice(warning,3);
     }
     if(e.type==='bellWarning'&&s.time<15)notice('地上的亮环会向外扩散，注意它要经过的位置。',3);
+    if(e.type==='bellWarning' && e.beat===3 && e.relocked && !thirdBellHintShown){
+      thirdBellHintShown=true;notice('第三拍换了钟心，留意新亮起的金圈。',2.3);
+    }
     if(e.type==='bellBlock')notice('护心钟摆挡下了一击。',1.8);
     if(e.type==='chapterChampion'){
       const focus=e.combatName===s.chapterInfo.study.champion;
@@ -984,11 +988,11 @@ function draw(now) {
     if(e.type==='bridgeArrival')notice(e.group===1?'桥头来敌，留意铜桥出口。':'第二批上桥，留意后排追兵。',2);
     if(e.type==='chapterSplit')notice('蛾后分出了残影，将它们引近就能连锁。',2.4);
     if(e.type==='corridorRayWarn') {
-      const stage=e.originKind==='gate'?(e.staggered?2:1):(e.twin?4:3);
+      const stage=e.originKind==='gate'?(e.staggered?2:1):(e.relocked?5:e.twin?4:3);
       if(stage>rayHintStage) {
         rayHintStage=stage;
         const hint=[null,'水闸折光镜亮起，横移躲开红线。','水闸的两道红线依次击发，躲开第一道后继续走位。',
-          '蛾后正在瞄准，横移躲开红线。','蛾后射出交叉光轨，走出两道红线。'];
+          '蛾后正在瞄准，横移躲开红线。','蛾后射出交叉光轨，走出两道红线。','蛾后再次瞄准了。看准新的箭纹，再侧移。'];
         notice(hint[stage],2.5);
       }
     }
@@ -1038,9 +1042,9 @@ async function boot() {
     let createChapterArt,createCombatRenderer,createEquipmentArt,createExplorationUI,createCounterFlaskArt;
     if(campaign){
       const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes,expedition,relicUI,flaskArt]=await Promise.all([
-        import('./equipment-runs.js?v=w17'),import('./chapter-journal.js?v=w16'),import('./tower-art.js?v=w17a'),
-        import('./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w17'):null,
-        queenPractice?import('./corridor-boss-practice.js?v=w17'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import('./counter-flask-art.js?v=w17')]);
+        import('./equipment-runs.js?v=w18'),import('./chapter-journal.js?v=w16'),import('./tower-art.js?v=w18'),
+        import('./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w18'):null,
+        queenPractice?import('./corridor-boss-practice.js?v=w18'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import('./counter-flask-art.js?v=w17')]);
       renderFieldRelicChoices=relicUI.renderFieldRelicChoices;
       createExplorationUI=expedition.createExplorationUI;
       createCounterFlaskArt=flaskArt.createCounterFlaskArt;

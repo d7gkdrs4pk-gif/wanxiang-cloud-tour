@@ -288,18 +288,18 @@ export function createBattleAudio() {
         tone(523, 262, .42, .13, 0, 'triangle');
         tone(349, 196, .25, .13, .08);
       } else if (type === 'corridorRayWarn') {
-        tone(554, 784, .5, .22);
+        tone(event.relocked ? 831 : 554, event.relocked ? 1047 : 784, .5, .22);
         tone(831, event.twin ? 1397 : 1175, .37, .19, .09);
       } else if (type === 'corridorRayFire') {
         tone(1568, 349, .51, .21);
         tone(1047, 262, .29, .17, .015, 'triangle');
       } else if (type === 'bellWarning') {
         // A short escapement click precedes the sustained bronze strike.
-        const pitch = event.beat === 2 ? 988 : 740;
+        const pitch = event.beat === 3 ? 1245 : event.beat === 2 ? 988 : 740;
         tone(pitch, pitch * .99, .57, .11, 0, 'triangle');
         tone(pitch * 1.52, pitch * 1.5, .28, .22, .11);
       } else if (type === 'bellStrike') {
-        const pitch = event.beat === 2 ? 262 : 196;
+        const pitch = event.beat === 3 ? 330 : event.beat === 2 ? 262 : 196;
         tone(pitch, pitch * .985, .65, .68);
         tone(pitch * 2.39, pitch * 2.36, .42, .52);
         tone(pitch * 4.17, pitch * 4.11, .23, .31);

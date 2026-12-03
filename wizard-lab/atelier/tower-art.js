@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w17a';
-import { createWardCourt } from './ward-court-art.js?v=w17';
+import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w18';
+import { createWardCourt } from './ward-court-art.js?v=w18';
 import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w05';
 
 const TAU = Math.PI * 2;
@@ -316,14 +316,16 @@ function waveArt() {
   const fill=band('#e08259',48,false), edge=band('#ffdd80',48,true);
   return {group,update(r) {
     group.position.set(r.x,.051,r.y);
-    const second=r.beat===2;
+    const second=r.beat===2, third=r.beat===3 && r.relocked;
     if(r.phase==='warning') {
-      fill(r.maxRadius-.065,r.maxRadius+.035,.30,second?'#a34c8d':'#925736');
-      edge(r.maxRadius-.13,r.maxRadius+.06,.66+.31*r.progress,second?'#ff99c3':'#ffe6a3');
+      // Mark the new launch circle when the final beat changes centre.
+      if(third) fill(r.minRadius-.075,r.minRadius+.075,.84,'#d7903e');
+      else fill(r.maxRadius-.065,r.maxRadius+.035,.30,second?'#a34c8d':'#925736');
+      edge(r.maxRadius-.13,r.maxRadius+.06,.66+.31*r.progress,third?'#fff8c1':second?'#ff99c3':'#ffe6a3');
     } else {
       const inner=r.radius-r.halfWidth,outer=r.radius+r.halfWidth;
-      fill(inner,outer,.71,second?'#ca518c':'#e48548');
-      edge(Math.max(inner,outer-.095),outer,.98,second?'#ffdbf5':'#fff1a9');
+      fill(inner,outer,.71,third?'#bb7134':second?'#ca518c':'#e48548');
+      edge(Math.max(inner,outer-.095),outer,.98,third?'#fff8c1':second?'#ffdbf5':'#fff1a9');
     }
   }};
 }

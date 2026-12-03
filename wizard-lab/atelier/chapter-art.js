@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 import { createCorridorScenery } from './corridor-scenery.js?v=w17a';
-import { createCorridorRays } from './corridor-rays.js?v=w12';
+import { createCorridorRays } from './corridor-rays.js?v=w18';
 import { createGardenBellsArt } from './garden-bells-art.js?v=w14';
 import { createTideRelicArt } from './tide-relic-art.js?v=w13';
 

@@ -1,7 +1,7 @@
 import { bridgePiers } from './corridor-bridges.js?v=w11';
 import { BATTLE_OBSTACLES } from './rules.js?v=w05';
-import { advanceChapterPacks } from './chapter-packs.js?v=w17';
-import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w17';
+import { advanceChapterPacks } from './chapter-packs.js?v=w18';
+import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w18';
 import { WizardBattle } from './simulation.js?v=w13';
 import { TrialBattle } from './trial-battle.js?v=w17';
 import { compileSpellChain } from './spells.js?v=w057a';
@@ -63,7 +63,7 @@ export class ChapterBattle extends TrialBattle {
     this._applyWaveRules();
     if (this.chapter === 2) {
       this.championSpawned = true; // The two corridor chiefs have their own clock.
-      this.rules.elite = { ...this.rules.elite, at: 390, hp: 155, radius: 1.45, cooldown: 2.65 };
+      this.rules.elite = { ...this.rules.elite, at: 390, hp: 172, radius: 1.45, cooldown: 2.65 };
       // Seed initial contacts using the same legal growth and damage rules as later packs.
       this.enemies = [];
       this.events = [];
@@ -387,6 +387,7 @@ export class ChapterBattle extends TrialBattle {
 
   _updateCorridorRays(dt) {
     if (!this.corridorHazards) return;
+    let retortOwner = null;
     for (const ray of this.rays) {
       ray.remaining -= dt;
       if (ray.phase === 'warning' && ray.remaining <= 1e-8) {
@@ -394,6 +395,7 @@ export class ChapterBattle extends TrialBattle {
         ray.duration = .32;
         ray.remaining = ray.duration;
         this._event('corridorRayFire', { rayId: ray.id, ownerId: ray.ownerId }, ray.duration);
+        if (ray.relockOnFire) retortOwner = ray.ownerId;
         if (insideCorridorRay(this.player, ray)) {
           this._hurtPlayer(ray.damage, { x: ray.fromX, y: ray.fromY }, 'corridor-ray', ray.id);
           if (this.phase !== 'play') return;
@@ -401,6 +403,19 @@ export class ChapterBattle extends TrialBattle {
       }
     }
     this.rays = this.rays.filter(ray => ray.remaining > 0);
+    if (retortOwner !== null) {
+      const source = this.enemies.find(e => e.id === retortOwner && !e.dead);
+      // Take a new reading after the first shot. Hard cover can break this
+      // second lock as well. Once painted on the ground, the path never turns.
+      const warning = 1.04;
+      const cross = source && corridorPaths(this,source,true,false,true,warning)[1];
+      if (cross) {
+        this.rays.push({...cross,id:++this._id,ownerId:source.id,relocked:true,
+          phase:'warning',remaining:warning,duration:warning,damage:12});
+        this._event('corridorRayWarn',{volley:this.rayVolley,twin:true,staggered:true,
+          relocked:true,originKind:'queen',ownerId:source.id},warning);
+      }
+    }
     if (this.rays.length || this.time < this.nextRayAt) return;
     // The sheep's moving charge gets the floor to itself.
     const charger = this.enemies.find(e => !e.dead && e.chapterRole === 'charger');
@@ -410,7 +425,8 @@ export class ChapterBattle extends TrialBattle {
     const stagger = seals != null && this.rayVolley > 0 && (seals >= 2 || this.rayVolley % 2 === 1);
     const twin = queen ? queen.hp <= queen.maxHp * 2 / 3 : stagger;
     const counter = queen && this.regentPressure;
-    const paths = corridorPaths(this, queen, twin, this.rayVolley % 2, counter);
+    const relock = counter && queen.hp <= queen.maxHp * .40;
+    const paths = corridorPaths(this, queen, twin && !relock, this.rayVolley % 2, counter);
     if (!paths.length) {
       const range = queen && distance(queen, this.player);
       if (range >= 1.55 && range <= 7.6) {
@@ -426,12 +442,12 @@ export class ChapterBattle extends TrialBattle {
       const delay = counter ? .82 : stagger ? .9 : 0;
       const warning = duration + (index === 1 ? delay : 0);
       return { ...path, id: ++this._id, ownerId: queen?.id ?? null,
-        phase: 'warning', remaining: warning, duration: warning, damage };
+        phase: 'warning', remaining: warning, duration: warning, damage, relockOnFire:Boolean(relock) };
     });
     this._event('corridorRayWarn', { volley: ++this.rayVolley, twin: this.rays.length > 1,
       staggered: (stagger || Boolean(counter)) && this.rays.length > 1, originKind: queen ? 'queen' : 'gate', ownerId: queen?.id ?? null }, duration);
     const interval = seals == null ? (this.finalSurge ? 17 : this.waveIndex ? 23 : 29) : [13.5, 11, 9.5, 8.2, 8.2][seals];
-    this.nextRayAt = this.time + (counter ? (twin ? 4.65 : 4.25) : queen ? 5.1 : interval);
+    this.nextRayAt = this.time + (counter ? (twin ? 4.25 : 3.85) : queen ? 5.1 : interval);
   }
 
   _updateEnemies(dt) {

@@ -14,6 +14,7 @@ varying vec2 coord;
 uniform float span;
 uniform float progress;
 uniform float flash;
+uniform float relocked;
 uniform vec3 darkInk;
 uniform vec3 amber;
 uniform vec3 coral;
@@ -23,6 +24,11 @@ void main() {
   float distanceAlong = (1.0 - coord.y) * span;
   float inset = min(distanceAlong, span - distanceAlong);
   float notch = abs(fract(distanceAlong / .70 + abs(coord.x - .5) * .8 - progress * 1.5) - .5);
+  // The returning wing has a paired notch on its newly locked trajectory.
+  if (relocked > .5) {
+    float echo = abs(fract(distanceAlong / .70 + abs(coord.x - .5) * .8 - progress * 1.5 - .26) - .5);
+    notch = min(notch, echo);
+  }
   float outline = smoothstep(.60, .76, side) * (1.0 - smoothstep(.87, .98, side));
   float cuts = (1.0 - smoothstep(.07, .15, notch)) * (1.0 - smoothstep(.46, .70, side));
   float focus = (1.0 - smoothstep(.035, .10, abs(inset - .12))) * (1.0 - side);
@@ -32,6 +38,7 @@ void main() {
   float filament = (1.0 - smoothstep(.12, .43, side));
   vec3 beam = mix(coral, amber, 1.0 - side);
   beam = mix(beam, ivory, filament);
+  if (relocked > .5) warning = mix(warning, amber, .21);
   float opacity = mix(.71 + outline * .25, .98 - .42 * progress, flash);
   gl_FragColor = vec4(mix(warning, beam, flash), opacity * (1.0 - smoothstep(.93, 1.0, side)));
   #include <colorspace_fragment>
@@ -82,7 +89,7 @@ export function createCorridorRays(parent) {
     const material = new THREE.ShaderMaterial({
       vertexShader, fragmentShader, transparent: true, depthWrite: false, toneMapped: false,
       uniforms: {
-        span: { value: 1 }, progress: { value: 0 }, flash: { value: 0 },
+        span: { value: 1 }, progress: { value: 0 }, flash: { value: 0 }, relocked: { value: 0 },
         darkInk: { value: new THREE.Color('#702544') }, amber: { value: new THREE.Color('#ffbd56') },
         coral: { value: new THREE.Color('#fa654c') }, ivory: { value: new THREE.Color('#fff0bd') },
       },
@@ -121,6 +128,7 @@ export function createCorridorRays(parent) {
       u.span.value = length;
       u.progress.value = 1 - ray.remaining / ray.duration;
       u.flash.value = Number(ray.phase === 'flash');
+      u.relocked.value = Number(Boolean(ray.relocked));
     });
   }
   function dispose() {

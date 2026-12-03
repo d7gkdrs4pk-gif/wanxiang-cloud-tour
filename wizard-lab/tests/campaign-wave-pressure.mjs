@@ -44,7 +44,7 @@ test('all three boss courts admit pulsed escorts after the entry and give floor 
     run.rays = [];
     run.time = run.packClock.nextAt;
     advanceChapterPacks(run);
-    assert.equal(run.enemies.length, 3+chapter);
+    assert.equal(run.enemies.length, [4,5,5][chapter-1]);
     assert.ok(run.enemies.every(e => e.bossEscort && e.packMember && !e.combatRank));
     assert.ok(run.packClock.nextAt-run.time > 5);
     assert.equal(run._spawnMob(), false);
@@ -69,5 +69,28 @@ test('destroyed wards increase the budget inside the existing 48-model crowd poo
     assert.ok(run.enemies.length > 16);
     assert.ok([...guardIds].every(id=>run.enemies.some(e=>e.id===id)));
     assert.ok(run.enemies.length <= run.rules.mobs.initialCap);
+  }
+});
+
+test('clock tower keeps its four flanks but sends smaller wedges around the six wardens', () => {
+  for (const [chapter, firstRank, nextRank] of [[1,6,7],[2,7,8],[3,7,8]]) {
+    const run=field(chapter);
+    const wardens=run.enemies.filter(e=>e.wardId);
+    const sizes=[];
+    for(let beat=0;beat<3;beat++) {
+      // Empty each cleared rank while preserving all four courts and their physical bodies.
+      run.enemies=[...wardens];
+      run.time=run.packClock.nextAt;
+      advanceChapterPacks(run,{x:1,y:0});
+      sizes.push(run.enemies.filter(e=>e.packMember).length);
+    }
+    assert.deepEqual(sizes,[firstRank,nextRank,nextRank]);
+    if(chapter!==3)continue;
+    assert.equal(wardens.length,6);
+    assert.equal(run.packClock.beat,3);
+    assert.equal(run.rules.mobs.initialCap-2,31);
+    run.exploration.destroyed=4;
+    run._applyWaveRules();
+    assert.equal(run.rules.mobs.initialCap-2,37);
   }
 });

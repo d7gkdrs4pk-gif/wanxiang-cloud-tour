@@ -114,3 +114,72 @@ test('a ward elite answers ranged harass with a locked seed burst, and can no lo
   assert.ok(g.wardActive);
   assert.ok(b._damageEnemy(g,6,'sword',1,b.player).damage>0);
 });
+
+test('wounded garden guardian answers a close sweep with a new, dodgeable root at the escape',()=>{
+  for(const reverse of [false,true]) {
+    const {b,boss}=summit(1);
+    Object.assign(boss,{x:-1.8,y:0,wardReady:b.time,hp:boss.maxHp*.62});
+    Object.assign(b.player,{x:0,y:0});
+    const hp=b.player.hp;
+    b.step(dt,{x:1});
+    assert.ok(Number.isFinite(boss.wardTell.angle));
+    for(let i=0;i<115 && boss.wardTell?.pattern!=='root-echo';i++)b.step(dt,{x:1});
+    const echo=boss.wardTell;
+    assert.equal(echo?.pattern,'root-echo');
+    assert.ok(echo.fromX>b.player.x+1.5);
+    assert.equal(b.player.hp,hp,'the original sweep was evaded');
+    for(let i=0;i<65 && echo.phase==='warning';i++)b.step(dt,{x:reverse?-1:1});
+    assert.equal(b.player.hp<hp,!reverse,'react again to the freshly marked root');
+  }
+});
+
+test('the queen below forty percent acquires her second lane only on the first flash, with a full warning and another dodge',()=>{
+  for(const change of ['continue','reverse','cover']) {
+    const b=new CorridorBossPractice({obstacles:[]}),q=b.enemies[0];
+    Object.assign(q,{x:-3.5,y:0,hp:q.maxHp*.35});
+    Object.assign(b.player,{x:0,y:0});
+    b._autoCooldown=Infinity;b.nextRayAt=b.time;
+    const hp=b.player.hp;
+    b.step(dt,{y:1});
+    assert.equal(b.rays.length,1);
+    const first=b.rays[0];
+    for(let i=0;i<90 && first.phase==='warning';i++) {
+      if(change==='cover' && first.remaining<dt*1.1) {
+        b.obstacles.push({x:(q.x+b.player.x)/2,y:(q.y+b.player.y)/2,r:.65});
+      }
+      b.step(dt,{y:1});
+    }
+    assert.equal(first.phase,'flash');assert.equal(b.player.hp,hp);
+    const retort=b.rays.find(ray=>ray.relocked);
+    if(change==='cover'){assert.equal(retort,undefined);continue;}
+    assert.ok(retort && retort.remaining>=1 && retort.phase==='warning');
+    assert.ok(b.events.some(e=>e.type==='corridorRayWarn'&&e.relocked&&e.ownerId===q.id));
+    const end={x:retort.toX,y:retort.toY};
+    for(let i=0;i<75 && retort.phase==='warning';i++)b.step(dt,{y:change==='continue'?1:-1});
+    assert.deepEqual({x:retort.toX,y:retort.toY},end);
+    assert.equal(retort.phase,'flash');
+    assert.equal(b.player.hp<hp,change==='continue');
+  }
+});
+
+test('clock king reveals his final face on its own beat, placed from current movement, and never moves the painted ring',()=>{
+  const landing=[];
+  for(const y of [-1,1]) {
+    const {b,boss}=summit(3);
+    Object.assign(boss,{x:0,y:0,speed:0,hp:boss.maxHp*.52,nextChime:b.time});
+    Object.assign(b.player,{x:4.4,y:0});
+    b.step(dt);
+    const third=b.rings.find(r=>r.beat===3);
+    assert.ok(third && third.phase==='queued');
+    assert.ok(!b.snapshot().chapterInfo.tower.rings.some(r=>r.beat===3));
+    for(let i=0;i<135 && third.phase==='queued';i++)b.step(dt,{y});
+    const at={x:third.x,y:third.y};
+    assert.ok(third.relocked && third.phase==='warning' && third.strikeAt-b.time>1.07);
+    assert.ok(b.events.some(e=>e.type==='bellWarning' && e.beat===3 && e.relocked && e.x===at.x && e.y===at.y));
+    for(let i=0;i<70;i++)b.step(dt,{y:-y});
+    assert.deepEqual({x:third.x,y:third.y},at);
+    assert.equal(third.phase,'expanding');
+    landing.push(at);
+  }
+  assert.ok(Math.abs(landing[1].y-landing[0].y)>4);
+});

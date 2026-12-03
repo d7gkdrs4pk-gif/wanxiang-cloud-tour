@@ -155,7 +155,9 @@ function newWarning(makeBatch) {
         thorns.scale.set(spread,height,spread);
       }
     }
-    ink.color.set(strike?'#fff3ae':e.wardMove==='summon'?'#d8afff':'#ffa266');
+    const bell=t.pattern==='bell-reply';
+    ink.color.set(strike?'#fff3ae':bell?'#ffd07f':e.wardMove==='summon'?'#d8afff':'#ffa266');
+    wash.color.set(bell?'#975a30':'#a44251');
     ink.opacity=strike?.98:.76+fraction*.21;
     wash.opacity=strike?.36:.12+fraction*.12+.027*Math.sin(now*9);
   }
