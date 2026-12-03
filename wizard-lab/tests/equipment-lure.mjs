@@ -93,3 +93,21 @@ test('equipment charge and timer respect upgrade, settlement, replay and the loc
   assert.equal(tower.restart().lure.charges, 1);
   assert.deepEqual(tower.snapshot().spellChain, ['ice','mirror']);
 });
+
+test('a spare frog can be used after the first expires, and cannot replace an active lure', () => {
+  const field = quietField();
+  field.clockworkLure.charges++;
+  assert.equal(field.snapshot().lure.charges, 2);
+  assert.ok(field.deployLure());
+  const first = field.snapshot().lure;
+  assert.equal(first.charges, 1);
+  assert.equal(field.deployLure(), false);
+  assert.equal(field.snapshot().lure.active.id, first.active.id);
+  for (let i = 0; i < 152; i++) field.step(1 / 30);
+  assert.ok(field.deployLure());
+  const second = field.snapshot().lure;
+  assert.notEqual(second.active.id, first.active.id);
+  assert.equal(second.charges, 0);
+  assert.equal(second.deployed, 2);
+  assert.equal(field.restart().lure.deployed, 0);
+});

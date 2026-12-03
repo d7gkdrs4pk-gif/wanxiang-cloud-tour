@@ -48,21 +48,22 @@ export function createEquipmentUI({onTipChange, onDeploy}) {
     },
 
     battle({enabled, canAct, charges, active}) {
-      const status = !enabled ? 'off' : charges > 0 ? 'ready' : active ? 'active' : 'spent';
+      const status = !enabled ? 'off' : active ? 'active' : charges > 0 ? 'ready' : 'spent';
       const disabled = !(status === 'ready' && canAct);
-      if (status === lastView && deploy.disabled === disabled) return;
+      const view = status + ':' + charges;
+      if (view === lastView && deploy.disabled === disabled) return;
       deploy.hidden = status === 'off';
       deploy.disabled = disabled;
       deploy.dataset.state = status;
       if (status === 'ready') {
-        count.textContent = '放置 ×1';
-        deploy.setAttribute('aria-label', '放下发条诱饵，剩余一枚');
+        count.textContent = '放置 ×' + charges;
+        deploy.setAttribute('aria-label', '放下发条诱饵，剩余 ' + charges + ' 枚');
       } else {
-        const label = status === 'active' ? '引怪中' : '本局已用';
+        const label = status === 'active' ? (charges > 0 ? '引怪中 · 余' + charges : '引怪中') : '本局已用';
         count.textContent = label;
         deploy.setAttribute('aria-label', '发条诱饵，' + label);
       }
-      lastView = status;
+      lastView = view;
     }
   };
 }

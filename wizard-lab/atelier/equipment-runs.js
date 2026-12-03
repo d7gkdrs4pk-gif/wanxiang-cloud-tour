@@ -1,8 +1,9 @@
 import { withBridgeEncounter, startBridgePractice } from './bridge-encounter.js?v=w11';
-import { WindChapterBattle } from './wind-battle.js?v=w11';
-import { MirrorChapterBattle } from './mirror-chapter.js?v=w11';
+import { WindChapterBattle } from './wind-battle.js?v=w12';
+import { MirrorChapterBattle } from './mirror-chapter.js?v=w12';
 import { withForkedTip } from './equipment-battle.js?v=w09';
-import { withClockworkLure } from './clockwork-lure.js?v=w09';
+import { withClockworkLure } from './clockwork-lure.js?v=w12';
+import { withTideHunt } from './tide-hunt.js?v=w12';
 
 const EquippedChapter = withClockworkLure(withForkedTip(WindChapterBattle));
 const EquippedTower = withClockworkLure(withForkedTip(MirrorChapterBattle));
@@ -10,11 +11,27 @@ const EquippedTower = withClockworkLure(withForkedTip(MirrorChapterBattle));
 const BridgeChapter = withBridgeEncounter(WindChapterBattle);
 const EquippedBridgeChapter = withBridgeEncounter(EquippedChapter);
 
+// A starter without the workshop can use a frog salvaged at the wheel for this run.
+class SalvageChapter extends withClockworkLure(WindChapterBattle) {
+  get deployLure() {
+    return this.clockworkLure?.enabled ? super.deployLure : undefined;
+  }
+}
+const SalvageHunt = withTideHunt(withBridgeEncounter(SalvageChapter));
+const EquippedHunt = withTideHunt(EquippedBridgeChapter);
+
+export function createExplorePractice({obstacles, seed = 12021} = {}) {
+  return new EquippedHunt({chapter: 2, seed, obstacles, staffTip: 'plain', explorationPractice: true});
+}
+
 export function createCampaignBattle(options, equipmentUnlocked) {
   if (options.chapter === 3) {
     return equipmentUnlocked ? new EquippedTower(options) : new MirrorChapterBattle(options);
   }
-  if (options.chapter === 2) return equipmentUnlocked ? new EquippedBridgeChapter(options) : new BridgeChapter(options);
+  if (options.chapter === 2) {
+    if (options.exploration === false) return equipmentUnlocked ? new EquippedBridgeChapter(options) : new BridgeChapter(options);
+    return equipmentUnlocked ? new EquippedHunt(options) : new SalvageHunt({...options, lureEnabled: false});
+  }
   return equipmentUnlocked ? new EquippedChapter(options) : new WindChapterBattle(options);
 }
 

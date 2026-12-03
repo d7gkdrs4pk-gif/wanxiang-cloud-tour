@@ -70,11 +70,13 @@ function sluiceLensGeometry() {
 
 export function createCorridorRays(parent) {
   const quad = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
-  const lens = new THREE.Mesh(sluiceLensGeometry(), new THREE.MeshLambertMaterial({
-    vertexColors: true, emissive: '#8c4426', toneMapped: false,
-  }));
-  lens.name = 'sluice_prism_emitter';
-  lens.visible = false;
+  const lens = new THREE.InstancedMesh(sluiceLensGeometry(), new THREE.MeshLambertMaterial({
+    vertexColors: true, emissive: '#61331b', emissiveIntensity: .28, toneMapped: false,
+  }), 2);
+  lens.name = 'sluice_prism_emitters';
+  lens.frustumCulled = false;
+  lens.count = 0;
+  const lamp = new THREE.Object3D();
   parent.add(lens);
   const slots = Array.from({ length: 2 }, () => {
     const material = new THREE.ShaderMaterial({
@@ -94,15 +96,18 @@ export function createCorridorRays(parent) {
   });
 
   function update(rays) {
-    const gateRay = rays.find(ray => ray.ownerId == null);
-    lens.visible = Boolean(gateRay);
-    if (gateRay) {
-      const progress = 1 - gateRay.remaining / gateRay.duration;
-      const firing = gateRay.phase === 'flash';
-      lens.position.set(gateRay.fromX, 0, gateRay.fromY);
-      lens.scale.setScalar(firing ? 1 : .68 + .32 * Math.min(1, progress * 5));
-      lens.material.emissiveIntensity = firing ? .85 : .12 + .32 * progress;
+    let lit = 0;
+    for (const ray of rays) {
+      if (ray.ownerId != null || lit >= slots.length) continue;
+      const progress = 1 - ray.remaining / ray.duration;
+      lamp.position.set(ray.fromX, 0, ray.fromY);
+      lamp.scale.setScalar(ray.phase === 'flash' ? 1.08 : .72 + .28 * Math.min(1, progress * 5));
+      lamp.updateMatrix();
+      lens.setMatrixAt(lit++, lamp.matrix);
     }
+    lens.count = lit;
+    lens.visible = lit > 0;
+    if (lit) lens.instanceMatrix.needsUpdate = true;
     slots.forEach((mesh, i) => {
       const ray = rays[i];
       mesh.visible = Boolean(ray);
@@ -120,6 +125,7 @@ export function createCorridorRays(parent) {
   }
   function dispose() {
     lens.removeFromParent();
+    lens.dispose();
     lens.geometry.dispose();
     lens.material.dispose();
     for (const mesh of slots) {

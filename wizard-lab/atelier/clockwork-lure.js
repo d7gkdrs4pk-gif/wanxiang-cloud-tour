@@ -3,7 +3,7 @@ const radius = 5.5;
 const throwDistance = 1.55;
 
 function freshLure(enabled) {
-  return {enabled, charges: enabled ? 1 : 0, active: null, attracted: new Set()};
+  return {enabled, charges: enabled ? 1 : 0, active: null, deployed: 0, attracted: new Set()};
 }
 
 function landingPoint(battle) {
@@ -43,10 +43,11 @@ export function withClockworkLure(Base) {
 
     deployLure() {
       const lure = this.clockworkLure;
-      if (this.phase !== 'play' || !lure.charges) return false;
+      if (this.phase !== 'play' || !lure.enabled || !lure.charges || lure.active) return false;
       const point = landingPoint(this);
       const frog = {id: ++this._id, ...point, bornAt: this.time, targets: []};
       lure.charges--;
+      lure.deployed++;
       lure.active = frog;
       this._event('lurePlaced', {lureId: frog.id, ...point, radius, life: duration,
         fromX: this.player.x, fromY: this.player.y}, .5);
@@ -96,7 +97,7 @@ export function withClockworkLure(Base) {
       const snapshot = super.snapshot(), lure = this.clockworkLure;
       const frog = lure.active;
       const age = frog ? this.time - frog.bornAt : 0;
-      snapshot.lure = {enabled: lure.enabled, charges: lure.charges, attractedCount: lure.attracted.size,
+      snapshot.lure = {enabled: lure.enabled, charges: lure.charges, deployed: lure.deployed, attractedCount: lure.attracted.size,
         active: frog && {id: frog.id, x: frog.x, y: frog.y, age, remaining: Math.max(0, duration - age),
           duration, radius, targetIds: frog.targets.filter(e => !e.dead).map(e => e.id)}};
       return snapshot;

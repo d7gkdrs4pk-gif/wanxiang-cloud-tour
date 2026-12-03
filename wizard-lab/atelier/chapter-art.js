@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 import { createCorridorScenery } from './corridor-scenery.js?v=w11';
-import { createCorridorRays } from './corridor-rays.js?v=w10';
+import { createCorridorRays } from './corridor-rays.js?v=w12';
+import { createTideRelicArt } from './tide-relic-art.js?v=w12';
 
 export function geometryBatch() {
   const parts = [];
@@ -94,7 +95,7 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
 
   const garden=scene.getObjectByName('W05_connected_rainbow_gardens');
   const floor=scene.getObjectByName('continuous_low_contrast_garden_floor');
-  let chapter=1, corridor, lane, rays, previousBackground, previousGardenVisibility;
+  let chapter=1, corridor, lane, rays, relicArt, previousBackground, previousGardenVisibility;
   let shown=[], lastCharge=null;
   function build() {
     corridor=createCorridorScenery(geometryBatch,floor,softwareRendering);
@@ -127,6 +128,9 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
     if(!root.visible)return;
     corridor.update(time);
     rays.update(s.chapterInfo?.rays||[]);
+    const exploration=s.chapterInfo?.exploration;
+    if(exploration && !relicArt)relicArt=createTideRelicArt(root,geometryBatch,exploration);
+    relicArt?.update(exploration,s.time,s.player);
     shown=s.enemies.filter(e=>!e.dead && e.chapterRole).map(e=>e.chapterRole);
     lastCharge=null;
     const charge=s.chapterInfo?.charge;
@@ -145,6 +149,7 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
   function dispose() {
     setChapter(1);
     rays?.dispose();
+    relicArt?.dispose();
     corridor?.dispose();
     if(lane)for(const child of lane.children){
       child.geometry.dispose();child.material.dispose();
@@ -152,7 +157,7 @@ export function createChapterArt({scene,toWorld,softwareRendering=false}) {
     root.removeFromParent();
   }
   return {setChapter,update,dispose,snapshot:()=>({
-    chapter,visible:root.visible,eliteRoles:[...shown],warning:lastCharge,
+    chapter,visible:root.visible,exploration:root.visible?relicArt?.snapshot()||null:null,eliteRoles:[...shown],warning:lastCharge,
     greenhouseTriangles:corridor?.triangles||0,
     scenery:chapter===2?'glass-locks':null
   })};

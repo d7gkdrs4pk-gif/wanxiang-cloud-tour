@@ -1,6 +1,6 @@
 import { withFrostCircuit } from './ice-lightning.js?v=w11';
 import { clearSpellPath } from './corridor-optics.js?v=w11';
-import { ChapterBattle } from './chapter-battle.js?v=w11';
+import { ChapterBattle } from './chapter-battle.js?v=w12';
 import { windFormFor, windProfile } from './wind-forms.js?v=w071';
 
 const newAreas = new Set(['frost-front', 'gale-lance', 'storm-cloud', 'ember-stream']);

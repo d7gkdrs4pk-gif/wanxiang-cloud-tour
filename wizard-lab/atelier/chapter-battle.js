@@ -1,6 +1,6 @@
 import { bridgePiers } from './corridor-bridges.js?v=w11';
 import { BATTLE_OBSTACLES } from './rules.js?v=w05';
-import { advanceChapterPacks } from './chapter-packs.js?v=w10';
+import { advanceChapterPacks } from './chapter-packs.js?v=w12';
 import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w11';
 import { WizardBattle } from './simulation.js?v=w10';
 import { TrialBattle } from './trial-battle.js?v=w10';
@@ -122,9 +122,12 @@ export class ChapterBattle extends TrialBattle {
     }
     const wave = corridorWaves[this.finalSurge ? 4 : this.waveIndex];
     this.progress.waveLabel = wave.label;
+    const seals = this.exploration?.collected;
+    const cap = seals == null ? wave.cap : Math.max(wave.cap, [32, 35, 38, 40][seals]);
+    const interval = seals == null ? wave.interval : Math.min(wave.interval, 1.02 - seals * .08);
     // Two reserved places allow the normal enemy pool to also carry boss reflections.
-    this.rules.mobs = { ...this.rules.mobs, initialCap: wave.cap + 3,
-      initialInterval: wave.interval, finalInterval: wave.interval };
+    this.rules.mobs = { ...this.rules.mobs, initialCap: cap + 3,
+      initialInterval: interval, finalInterval: interval };
   }
 
   _laneEntrance(side) {
@@ -214,6 +217,7 @@ export class ChapterBattle extends TrialBattle {
   _spawnChief() {
     const plan = chiefPlans[this.nextChampion];
     if (!plan || this.time < plan.at || this.time < this.nextSpecialCheck) return;
+    if (this.exploration && (this.elite.spawned || (plan.kind === 'charger' && this.rays.length))) return;
     this.nextSpecialCheck = this.time + .6;
     const chief = super._spawnMob(null, plan.type);
     if (!chief) return;
@@ -229,6 +233,7 @@ export class ChapterBattle extends TrialBattle {
       Object.assign(boss, { chapterRole: 'warden', combatName: chapters[2].bossName });
       if (this.corridorHazards) {
         boss.attackCooldown = Number.MAX_SAFE_INTEGER;
+        if (this.exploration) this.charge = null;
         this.rays = [];
         this.nextRayAt = this.time + 1.1;
       }
@@ -375,9 +380,12 @@ export class ChapterBattle extends TrialBattle {
     this.rays = this.rays.filter(ray => ray.remaining > 0);
     if (this.rays.length || this.time < this.nextRayAt) return;
     // The sheep's moving charge gets the floor to itself.
-    if (this.enemies.some(e => !e.dead && e.chapterRole === 'charger')) return;
+    const charger = this.enemies.find(e => !e.dead && e.chapterRole === 'charger');
+    if (charger && (!this.exploration || (!this.elite.spawned && this.charge))) return;
     const queen = this.enemies.find(e => !e.dead && e.chapterRole === 'warden');
-    const twin = queen && queen.hp <= queen.maxHp * 2 / 3;
+    const seals = !queen && this.exploration ? this.exploration.collected : null;
+    const stagger = seals != null && this.rayVolley > 0 && (seals >= 2 || this.rayVolley % 2 === 1);
+    const twin = queen ? queen.hp <= queen.maxHp * 2 / 3 : stagger;
     const paths = corridorPaths(this, queen, twin, this.rayVolley % 2);
     if (!paths.length) {
       const range = queen && distance(queen, this.player);
@@ -390,11 +398,15 @@ export class ChapterBattle extends TrialBattle {
     }
     const duration = queen ? (twin ? 1.32 : 1.05) : this.rayVolley ? 1.25 : 1.55;
     const damage = queen ? 11 : this.rayVolley ? 7 : 5;
-    this.rays = paths.map(path => ({ ...path, id: ++this._id, ownerId: queen?.id ?? null,
-      phase: 'warning', remaining: duration, duration, damage }));
+    this.rays = paths.map((path, index) => {
+      const warning = duration + (stagger && index === 1 ? .9 : 0);
+      return { ...path, id: ++this._id, ownerId: queen?.id ?? null,
+        phase: 'warning', remaining: warning, duration: warning, damage };
+    });
     this._event('corridorRayWarn', { volley: ++this.rayVolley, twin: this.rays.length > 1,
-      originKind: queen ? 'queen' : 'gate', ownerId: queen?.id ?? null }, duration);
-    this.nextRayAt = this.time + (queen ? 5.1 : this.finalSurge ? 17 : this.waveIndex ? 23 : 29);
+      staggered: stagger && this.rays.length > 1, originKind: queen ? 'queen' : 'gate', ownerId: queen?.id ?? null }, duration);
+    const interval = seals == null ? (this.finalSurge ? 17 : this.waveIndex ? 23 : 29) : [13.5, 11, 9.5, 8.2][seals];
+    this.nextRayAt = this.time + (queen ? 5.1 : interval);
   }
 
   _updateEnemies(dt) {
@@ -406,7 +418,8 @@ export class ChapterBattle extends TrialBattle {
       if (enemy.dead || !enemy.chapterRole) continue;
       if (enemy.chapterRole === 'charger' && this.charge?.enemyId === enemy.id) {
         this._advanceCharge(dt, enemy);
-      } else if (enemy.chapterRole === 'charger' && enemy.nextAction <= this.time && enemy.frozenT <= 0) {
+      } else if (enemy.chapterRole === 'charger' && enemy.nextAction <= this.time && enemy.frozenT <= 0 &&
+                 !(this.exploration && (this.elite.spawned || this.rays.length))) {
         if (!this._startCharge(enemy)) enemy.nextAction = this.time + .4;
       } else if (enemy.chapterRole === 'summoner' && enemy.nextAction <= this.time) {
         const spawnedIds = this._growNeighbors(enemy, false);
