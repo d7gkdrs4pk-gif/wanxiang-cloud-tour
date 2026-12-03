@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ecebdc">
-  <title>怪诞小法师 · 万色魔法园 W.10</title>
+  <title>怪诞小法师 · 万色魔法园 W.11</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23453156'/%3E%3Cellipse cx='34' cy='32' rx='9' ry='17' fill='%23ffd85a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="atelier/style.css?v=w051">
   <link rel="stylesheet" href="atelier/trial.css?v=w06">
   <link rel="stylesheet" href="atelier/trial-feedback.css?v=w061">
-  <link rel="stylesheet" href="atelier/chapter.css?v=w10">
+  <link rel="stylesheet" href="atelier/chapter.css?v=w11">
   <link rel="stylesheet" href="atelier/equipment.css?v=w09">
   <script type="importmap">{"imports":{"three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
 </head>
@@ -79,6 +79,13 @@
       </div>
       <p id="entry-copy" class="sheet-copy"></p>
       <p id="entry-study" class="entry-study" hidden></p>
+      <div id="bridge-loadout" hidden>
+        <div class="bridge-orders" aria-label="选择冰雷顺序">
+          <button type="button" data-bridge-lead="ice" aria-pressed="false"><small>冰剑 → 雷电</small><strong>伏雷冰壳</strong></button>
+          <button type="button" data-bridge-lead="lightning" aria-pressed="false"><small>雷电 → 冰剑</small><strong>霜锁雷链</strong></button>
+        </div>
+        <p id="bridge-hint" aria-live="polite"></p>
+      </div>
       <div id="starter-list" class="starter-list" aria-label="选择起始法杖"></div>
       <section id="equipment-loadout" class="equipment-loadout" aria-labelledby="gear-heading" hidden>
         <div class="gear-heading"><span id="gear-heading">选择杖头</span><small><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#gear-symbol-frog"></use></svg>随身 · 发条诱饵 ×1</small></div>
@@ -90,14 +97,15 @@
       </section>
       <p id="equipment-unlock" class="equipment-unlock" hidden>温室首胜可解锁分岔杖头与发条诱饵。</p>
       <button id="start" class="primary">进入试炼 <span aria-hidden="true">↗</span></button>
-      <details id="start-notes" class="chapter-notebook"><summary>查看冒险手记</summary><div id="start-research" class="field-notes"></div><p id="chapter-record"></p></details>
+      <details id="start-notes" class="chapter-notebook"><summary>查看冒险手记</summary><div id="start-research" class="field-notes"></div><p id="chapter-record"></p><p id="bridge-record" hidden></p></details>
       <nav class="entry-links" aria-label="试玩入口">
-        <a id="equipment-entry" class="text-link" href="chapter-trial.html?v=w10&amp;practice=gear">试用杖头与诱饵</a>
-        <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w10" hidden>返回正式冒险</a>
-        <a id="corridor-entry" class="text-link" href="chapter-trial.html?v=w10&amp;practice=2">单独试玩回廊</a>
-        <a id="tower-entry" class="text-link" href="chapter-trial.html?v=w10&amp;practice=3">单独试玩钟楼</a>
-        <a id="queen-entry" class="text-link" href="chapter-trial.html?v=w10&amp;practice=queen" hidden>直接练习回廊首领</a>
-        <a id="wind-entry" class="text-link" href="chapter-trial.html?v=w10&amp;practice=wind">试试风系组合</a>
+        <a id="bridge-entry" class="text-link" href="chapter-trial.html?v=w11&amp;practice=bridge">试试冰雷桥头</a>
+        <a id="equipment-entry" class="text-link" href="chapter-trial.html?v=w11&amp;practice=gear">试用杖头与诱饵</a>
+        <a id="normal-entry" class="text-link" href="chapter-trial.html?v=w11" hidden>返回正式冒险</a>
+        <a id="corridor-entry" class="text-link" href="chapter-trial.html?v=w11&amp;practice=2">单独试玩回廊</a>
+        <a id="tower-entry" class="text-link" href="chapter-trial.html?v=w11&amp;practice=3">单独试玩钟楼</a>
+        <a id="queen-entry" class="text-link" href="chapter-trial.html?v=w11&amp;practice=queen" hidden>直接练习回廊首领</a>
+        <a id="wind-entry" class="text-link" href="chapter-trial.html?v=w11&amp;practice=wind">试试风系组合</a>
       </nav>
     </div>
   </section>
@@ -114,6 +122,7 @@
   <section id="workshop" class="overlay workshop" role="dialog" aria-modal="true" aria-label="魔法组合" hidden>
     <div class="panel spell-workbench">
       <div class="workbench-heading"><div><span class="kicker">本局法术</span><h2>魔法组合</h2></div><button id="workshop-close" class="close-button" aria-label="关闭魔法组合">×</button></div>
+      <button id="apply-bookmark" class="recipe-bookmark" type="button" hidden></button>
       <p class="workbench-hint" id="workbench-hint"></p>
       <div id="spell-library" class="spell-library" aria-label="本局已习得法术"></div>
       <div id="chain-slots" class="chain-slots" aria-label="三个法术连接位"></div>
@@ -133,6 +142,11 @@
       <p id="result-unlock" class="result-unlock" hidden></p>
       <p id="result-route"></p>
       <div id="result-study" class="study-spells" aria-label="收杖时的修习成果" hidden></div>
+      <section id="circuit-result" class="circuit-result" aria-label="冰雷实验" hidden>
+        <strong id="circuit-best"></strong>
+        <p id="circuit-next"></p>
+        <div class="circuit-actions"><button id="retry-recipe" type="button"></button><button type="button" id="bookmark-recipe">只记入手记</button></div>
+      </section>
       <div class="results"><div><strong id="result-level"></strong><small>法师等级</small></div><div><strong id="result-kills"></strong><small>收割怪物</small></div><div><strong id="result-time"></strong><small>探索用时</small></div></div>
       <p id="result-experiment" class="experiment-result"></p>
       <p id="equipment-result" class="experiment-result" hidden></p>
@@ -146,7 +160,7 @@
   <div id="spell-drag-ghost" hidden aria-hidden="true"></div>
   <script type="module" src="atelier/spell-page-stamp.js?v=w08"></script>
   <script type="module">
-    import('./atelier/trial-main.js?v=w10').catch(error => {
+    import('./atelier/trial-main.js?v=w11').catch(error => {
       document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';
       const retry = document.getElementById('retry');
       retry.hidden = false;

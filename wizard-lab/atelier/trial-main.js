@@ -9,7 +9,7 @@ import {createTrialJournal, createTrialId} from './trial-journal.js?v=w06';
 import {BATTLE_RULES,BATTLE_OBSTACLES} from './rules.js?v=w05';
 import {SPELLS,SPELL_LIST,compileSpellChain} from './spells.js?v=w057a';
 import {createGarden} from './garden.js?v=w05';
-import {createBattleAudio} from './audio.js?v=w09';
+import {createBattleAudio} from './audio.js?v=w11';
 import {createHeroBook} from './hero-book.js?v=w05';
 import {createMirrorEchoes} from './mirror-echoes.js?v=w057a';
 import {RIGHT,DOWN,VIEW_HEIGHT,MIN_VIEW_WIDTH,toWorld,createBattleCamera,followBattleCamera} from './world.js?v=w05';
@@ -21,18 +21,22 @@ const hud = document.querySelector('.hud');
 const controls = document.querySelector('.controls');
 const campaign = document.body.hasAttribute('data-campaign');
 const query = new URLSearchParams(location.search);
+const bridgePractice = campaign && query.get('practice') === 'bridge';
+let bridgeLead = query.get('lead') === 'lightning' ? 'lightning' : 'ice';
+let resultRecipe = null;
 const equipmentPractice = campaign && query.get('practice') === 'gear';
 const queenPractice = campaign && query.get('practice') === 'queen';
 const windPractice = campaign && query.get('practice') === 'wind';
-const practiceChapter = !campaign ? 0 : query.get('practice') === '3' ? 3 : query.get('practice') === '2' || windPractice || queenPractice || equipmentPractice ? 2 : 0;
+const practiceChapter = !campaign ? 0 : query.get('practice') === '3' ? 3 : query.get('practice') === '2' || windPractice || queenPractice || equipmentPractice || bridgePractice ? 2 : 0;
 const practice = practiceChapter !== 0;
 const partners = ['ice','fire','lightning','mirror'];
 const openingPartner = partners.includes(query.get('pair')) ? query.get('pair') : 'ice';
 const openingWindFirst = query.get('lead') !== 'element';
+document.body.classList.toggle('bridge-practice', bridgePractice);
 document.body.classList.toggle('wind-practice', windPractice);
-if (queenPractice) document.querySelector('.trial-xp').hidden=true;
+if (queenPractice || bridgePractice) document.querySelector('.trial-xp').hidden=true;
 const journal = createTrialJournal(practice ? null : undefined);
-const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.10' : '怪诞小法师 · 花园试炼 W.06.2';
+const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.11' : '怪诞小法师 · 花园试炼 W.06.2';
 const mirrorRoute = !campaign && query.get('route') === 'mirror';
 const mirrorOpeningSeed = 29911;
 const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1});
@@ -47,6 +51,7 @@ const state = {ready:false,started:false,paused:false,composing:false,returnToPa
   runId:0,visualTime:0,lastNow:0,renderFrameCounter:0,viewHeight:VIEW_HEIGHT,heading:Math.atan2(DOWN.x,DOWN.z),
   lastPhase:'start',inputLockUntil:0,sound:true};
 let renderer,scene,camera,cameraTarget,actor,model,animator,garden,combat,book,run,lastMotion,modelInfo,sun,mirrorEchoes;
+let recipeBook;
 let campaignRuns, PracticeBattle, BossPractice, chapterJournal, chapterArt, windReadout, equipmentUI, equipmentArt;
 let practiceTip='fork';
 let rayHintStage=0;
@@ -136,6 +141,7 @@ function availableStaffs(view) {
   return !practice && chapterJournal.view().mirrorUnlocked ? ['lightning','mirror'] : ['lightning'];
 }
 function chapterIntro() {
+  if(bridgePractice)return '两批追兵经过同一座铜桥。选一种咒序，守住桥头。';
   if(equipmentPractice)return '练习借你雷纹杖和一枚发条蛙。用两种杖头分别迎击同一批追兵。';
   if(queenPractice)return '借用雷电三阶、冰剑二阶迎战蛾后。她展开翅膀时，横移躲开脚下的光轨。';
   if(windPractice)return '在这里可以试用全部风系搭配。点选元素，再对调风的位置，看攻击会落在哪里。';
@@ -144,11 +150,12 @@ function chapterIntro() {
   return '法术书在温室里长出了根。击败花园守卫，带雷电书页前往第二关。';
 }
 function studyProgress() {
-  return campaign && !windPractice && !queenPractice ? run.studyProgress() : null;
+  return campaign && !windPractice && !queenPractice && !bridgePractice ? run.studyProgress() : null;
 }
 function emberGoal(view) { return view.goals.find(goal=>goal.id==='ember'); }
 function emberCount(goal) { return '累计收割 '+goal.current+'/'+goal.target+' 解锁余烬杖'; }
 function entryStudyText(view) {
+  if(bridgePractice)return '独立练习 · 冰、雷各一阶 · 发条蛙一枚';
   if(windPractice||queenPractice)return '独立试招 · 退出后保留原有冒险进度。';
   const study=studyProgress();
   const rules=study.limit===study.maxSchools?'本局最多修'+study.maxSchools+'系':
@@ -188,23 +195,38 @@ function renderChapterSelection() {
     button.querySelector('small').textContent=locked?chapterNumber(n-1)+'后开放':label+(cleared?' ✓':'');
     button.setAttribute('aria-label',label+' '+chapterTitles[n]+(locked?'，通关'+chapterNumber(n-1)+'开放':cleared?'，已通关':''));
   }
-  setHidden('chapter-list',windPractice||queenPractice||equipmentPractice);
-  setHidden('starter-list',windPractice||queenPractice||equipmentPractice);
-  setHidden('wind-entry',windPractice||equipmentPractice);
+  setHidden('bridge-entry',bridgePractice);
+  setHidden('bridge-loadout',!bridgePractice);
+  if(bridgePractice) {
+    for(const option of $('bridge-loadout').querySelectorAll('[data-bridge-lead]'))
+      option.setAttribute('aria-pressed',String(option.dataset.bridgeLead===bridgeLead));
+    setText('bridge-hint',recipeBook.bridgeRecipes[bridgeLead].hint);
+  }
+  setHidden('chapter-list',windPractice||queenPractice||equipmentPractice||bridgePractice);
+  setHidden('starter-list',windPractice||queenPractice||equipmentPractice||bridgePractice);
+  setHidden('wind-entry',windPractice||equipmentPractice||bridgePractice);
   setHidden('tower-entry',practice);
   setHidden('corridor-entry',practice&&!queenPractice);
-  setHidden('queen-entry',practiceChapter!==2||windPractice||queenPractice||equipmentPractice);
-  setText('entry-kicker',equipmentPractice?'琉璃回廊 · 装备练习':queenPractice?'琉璃回廊 · 首领练习':windPractice?'琉璃回廊 · 搭配练习':practice?chapterNumber(chapter)+' · 独立试玩':'正式冒险 · '+chapterNumber(chapter));
-  $('start-panel').querySelector('h1').textContent=equipmentPractice?'杖头与诱饵':queenPractice?'镜翅蛾后':windPractice?'风系试招':practice?chapterTitles[practiceChapter]:'万色魔法园';
+  setHidden('queen-entry',practiceChapter!==2||windPractice||queenPractice||equipmentPractice||bridgePractice);
+  setText('entry-kicker',bridgePractice?'琉璃回廊 · 咒序练习':equipmentPractice?'琉璃回廊 · 装备练习':queenPractice?'琉璃回廊 · 首领练习':windPractice?'琉璃回廊 · 搭配练习':practice?chapterNumber(chapter)+' · 独立试玩':'正式冒险 · '+chapterNumber(chapter));
+  $('start-panel').querySelector('h1').textContent=bridgePractice?'冰雷桥头':equipmentPractice?'杖头与诱饵':queenPractice?'镜翅蛾后':windPractice?'风系试招':practice?chapterTitles[practiceChapter]:'万色魔法园';
   setText('entry-copy',chapterIntro());
   setHidden('entry-study',false);
   setText('entry-study',entryStudyText(journal.view()));
-  setText('start',equipmentPractice?'带装备进回廊':queenPractice?'挑战镜翅蛾后':windPractice?'开始风系试招':practice?'开始'+chapterNumber(chapter)+'试玩':'进入'+chapterTitles[chapter]);
+  setText('start',bridgePractice?'带'+recipeBook.bridgeRecipes[bridgeLead].name+'上桥':equipmentPractice?'带装备进回廊':queenPractice?'挑战镜翅蛾后':windPractice?'开始风系试招':practice?'开始'+chapterNumber(chapter)+'试玩':'进入'+chapterTitles[chapter]);
   setHidden('normal-entry',!practice);
   setHidden('start-notes',practice);
   equipmentUI.entry({visible:equipmentPractice||(!practice&&progress.equipmentUnlocked),
     locked:!practice&&!progress.equipmentUnlocked,tip:equipmentPractice?practiceTip:progress.staffTip,practice:equipmentPractice});
+  if(bridgePractice)setHidden('equipment-entry',true);
   if(!practice){
+    const records=progress.frostRecords;
+    const notes=[];
+    if(records.bestShellHits)notes.push('冰壳最高同击 '+records.bestShellHits+' 只');
+    if(records.bestBlocked)notes.push('单障最多拦下 '+records.bestBlocked+' 只');
+    if(progress.frostBookmark)notes.push('下局配方 · '+recipeBook.bridgeRecipes[progress.frostBookmark].order);
+    setText('bridge-record',notes.join('　·　'));
+    setHidden('bridge-record',!notes.length);
     const words=progress.completedChapters.map(n=>chapterTitles[n]);
     const names={'wind-order':'冰风换序','triple-arc':'一雷三响','echo-strike':'分身三响'};
     const experiments=progress.completedExperiments.map(id=>names[id]||id);
@@ -308,13 +330,32 @@ $('upgrade-list').addEventListener('click',e=>{
   }
   else notice(choice.title+'已生效');
 });
+function renderCircuitResult(s,progress) {
+  const totals=s.frostCircuit?.totals;
+  const canRecommend=bridgePractice||(!practice&&progress.lightningUnlocked);
+  resultRecipe=canRecommend?recipeBook.nextBridgeLead(s,bridgePractice?bridgeLead:null):null;
+  setHidden('circuit-result',!resultRecipe);
+  if(!resultRecipe)return;
+  const highlights=[];
+  if(totals?.bestShellHits)highlights.push('一次放电击中 '+totals.bestShellHits+' 只');
+  if(totals?.bestBlocked)highlights.push('单道冰障拦下 '+totals.bestBlocked+' 只');
+  setText('circuit-best',highlights.join(' · ')||(totals?.shellsPlanted?'冰壳已落地，追兵尚未触发':totals?.frostLocks?'雷链末端已结冰，后排尚未撞上':'本次还没有冰雷战果'));
+  const next=recipeBook.bridgeRecipes[resultRecipe];
+  setText('circuit-next',next.name+' · '+next.hint);
+  setText('retry-recipe',(bridgePractice?'换序再试 · ':'记住并重玩 · ')+next.order);
+  const saved=progress.frostBookmark===resultRecipe;
+  setText('bookmark-recipe',saved?'已记入手记':'只记入手记');
+  $('bookmark-recipe').disabled=saved;
+  setHidden('bookmark-recipe',practice);
+}
 function renderChapterResult(s,prior,previousView) {
   const info=s.chapterInfo,won=s.phase==='won';
   const progress=practice?prior:chapterJournal.settle(journalId,s);
+  renderCircuitResult(s,progress);
   const firstClear=won && !prior.completedChapters.includes(chapter);
   const reward={1:'雷电书页',2:'镜像书页',3:'钟楼印记'}[chapter];
   const found={1:'雷电书页回到了杖上。已获得分岔杖头和发条诱饵，可带进琉璃回廊。',2:'镜像书页回到了杖上。第三关倒影钟楼已开放。',3:'两声钟终于合拍。钟楼印记已收入你的冒险手记。'};
-  const text=practice?'本次独立试玩结束。在正式冒险中可保存'+reward+'。':
+  const text=bridgePractice?'本次练习不写入正式手记。':practice?'本次独立试玩结束。在正式冒险中可保存'+reward+'。':
     firstClear?found[chapter]:prior.completedChapters.includes(chapter)?'手记已收藏 · '+reward:'击败'+info.bossName+'可永久取得'+reward+'。';
   setText('chapter-reward',text);
   renderStudySpells('result-study');
@@ -327,7 +368,7 @@ function renderChapterResult(s,prior,previousView) {
   seal.hidden=!won || practice;
   const experiment=info.experiment;
   setText('result-experiment',(experiment.done?'实验完成':'本局实验')+' · '+experiment.label+'　'+experiment.current+'/'+experiment.target);
-  setHidden('result-experiment',windPractice||queenPractice);
+  setHidden('result-experiment',windPractice||queenPractice||bridgePractice);
   setHidden('equipment-result',!s.lure?.enabled);
   if(s.lure?.enabled) {
     const discharge=s.staffTip==='fork'?'分岔放电 '+s.equipmentFork.splitCasts+' 次':'原装杖头';
@@ -340,9 +381,9 @@ function renderChapterResult(s,prior,previousView) {
   setHidden('next-chapter',!forward);
   setText('next-chapter',chapter===1?'带雷电进第二关　↗':'带镜像进倒影钟楼　↗');
   $('restart').className=forward?'secondary':'primary';
-  setText('restart',queenPractice?'再战镜翅蛾后':windPractice?'重开风系试招':practice?'再次试玩'+chapterTitles[chapter]:won&&chapter===2?'带镜像重返回廊':'重玩本关');
+  setText('restart',bridgePractice?'用同一咒序再试':queenPractice?'再战镜翅蛾后':windPractice?'重开风系试招':practice?'再次试玩'+chapterTitles[chapter]:won&&chapter===2?'带镜像重返回廊':'重玩本关');
   equipmentUI.entry({visible:forward,afterVictory:forward,tip:progress.staffTip,practice:equipmentPractice});
-  setText('change-starter',equipmentPractice?'返回选择杖头':practice?'前往正式冒险':'返回章节选择');
+  setText('change-starter',bridgePractice?'返回选择咒序':equipmentPractice?'返回选择杖头':practice?'前往正式冒险':'返回章节选择');
 }
 function finishRun() {
   if(lastSettlement===journalId)return;
@@ -360,14 +401,14 @@ function finishRun() {
     combat.reset(state.runId);
   }
   setText('result-kicker',campaign?(queenPractice?'首领练习':practice?'独立试玩':chapterNumber(chapter))+' · '+chapterTitles[chapter]:'万色魔法园 · '+starterNames[starter]);
-  setText('result-title',won?(snap.chapterInfo?.bossName||'花园守卫')+'已击败':retired?'本次探索已结算':'小法师倒下了');
+  setText('result-title',bridgePractice&&won?'桥头守住了':won?(snap.chapterInfo?.bossName||'花园守卫')+'已击败':retired?'本次探索已结算':'小法师倒下了');
   const deathCauses = {
     'elite-stomp':'倒在守卫的重击下',
     'corridor-charge':'被棱角晶羊的冲锋击中',
     'corridor-ray':run.elite.spawned?'被蛾后的光轨击中':'被水闸机关的折光击中',
     'bell-wave':'被扩散的钟波击中',
   };
-  const cause=won?'首领战胜利':retired?'主动收杖':deathCauses[run.result?.cause]||'被近身的怪物击倒';
+  const cause=bridgePractice&&won?'两批追兵已清退':won?'首领战胜利':retired?'主动收杖':deathCauses[run.result?.cause]||'被近身的怪物击倒';
   setText('result-route',cause+' · 收杖时装备'+spellName(spell()));
   setText('result-level',String(run.progress.level));
   setText('result-kills',String(run.stats.kills));setText('result-time',clock(run.time));
@@ -401,13 +442,14 @@ function setPaused(value) {
   setText('pause-route',spell().chainLabel);
   if(campaign && value) {
     const info=run.snapshot().chapterInfo;
-    setText('pause-objective',queenPractice?'击败镜翅蛾后。光轨定形后可以横移，也可以用水闸作掩护。':windPractice?'搭配练习 · 可随时换元素或对调顺序。':
+    setText('pause-objective',bridgePractice?'守住两批桥头追兵。结算后可换另一种顺序迎战同一批怪。':queenPractice?'击败镜翅蛾后。光轨定形后可以横移，也可以用水闸作掩护。':windPractice?'搭配练习 · 可随时换元素或对调顺序。':
       info.objective+'。'+run.learningHint()+'  选做实验 · '+info.experiment.label+'（'+info.experiment.current+'/'+info.experiment.target+'）。');
   }
   gateMenus();
 }
 function makeBattle(seed=(Math.random()*0x100000000)>>>0) {
   if(!campaign)return new TrialBattle({seed,starter,obstacles:BATTLE_OBSTACLES});
+  if(bridgePractice)return campaignRuns.createBridgePractice({obstacles:BATTLE_OBSTACLES,lead:bridgeLead});
   if(queenPractice)return new BossPractice({obstacles:BATTLE_OBSTACLES});
   if(windPractice)return new PracticeBattle({obstacles:BATTLE_OBSTACLES,
     opening:openingWindFirst?['wind',openingPartner]:[openingPartner,'wind']});
@@ -462,7 +504,7 @@ function newRun() {
   state.inputLockUntil=performance.now()+140;
   if(windPractice)syncWindControls();
   const chapterHint={1:'拖动摇杆走位，击败守卫取回雷电书页。',2:'引怪靠近，让雷电接连跳跃。',3:'冰剑出手后，倒影会从你身旁再出一剑。'};
-  gateMenus();notice(equipmentPractice?'点发条诱饵，再拉开距离，留意追兵转向。':queenPractice?'地面的光轨锁定后，横移避开。':windPractice?'拖动走位，点「对调顺序」试另一种打法。':campaign?chapterHint[chapter]:'拖动摇杆走位，击败怪物积累经验。',3);
+  gateMenus();notice(bridgePractice?recipeBook.bridgeRecipes[bridgeLead].hint:equipmentPractice?'点发条诱饵，再拉开距离，留意追兵转向。':queenPractice?'地面的光轨锁定后，横移避开。':windPractice?'拖动走位，点「对调顺序」试另一种打法。':campaign?chapterHint[chapter]:'拖动摇杆走位，击败怪物积累经验。',3);
 }
 function currentPartner() {
   const nodes=run.spellChain;
@@ -505,6 +547,15 @@ function orderHint() {
     : chainOrderHint;
 }
 function renderWorkbench() {
+  if(campaign) {
+    const lead=chapterJournal.view().frostBookmark;
+    setHidden('apply-bookmark',!lead||practice);
+    if(lead&&!practice){
+      const recipe=recipeBook.bridgeRecipes[lead],ready=supportsChain(recipe.nodes);
+      $('apply-bookmark').disabled=!ready;
+      setText('apply-bookmark',ready?'装上手记配方 · '+recipe.order:'手记配方 · '+recipe.order+'（本局学齐后可装）');
+    }
+  }
   const owned=SPELL_LIST.filter(s=>run.progress.ranks[s.id]>0);
   $('spell-library').replaceChildren(...owned.map(s=>{
     const b=element('button','library-spell');b.dataset.library=s.id;
@@ -619,6 +670,37 @@ onPress('restart',()=>{
   if(campaign&&!practice&&chapter===2&&run.phase==='won'&&chapterJournal.view().mirrorUnlocked)starter='mirror';
   newRun();
 });
+if(campaign){
+  $('bridge-loadout').addEventListener('click',e=>{
+    const button=e.target.closest('[data-bridge-lead]');
+    if(!bridgePractice||state.started||!button)return;
+    bridgeLead=button.dataset.bridgeLead;
+    run=makeBattle();
+    renderStarter();
+  });
+  onPress('apply-bookmark',()=>{
+    const lead=chapterJournal.view().frostBookmark;
+    if(!lead||practice||!state.composing)return;
+    const nodes=recipeBook.bridgeRecipes[lead].nodes;
+    if(!supportsChain(nodes))return;
+    draft=[...nodes];
+    applyChain();
+  });
+  onPress('bookmark-recipe',()=>{
+    if(!resultRecipe||practice||!ended(run.phase))return;
+    if(chapterJournal.bookmarkRecipe(resultRecipe)){
+      setText('bookmark-recipe','已记入手记');
+      $('bookmark-recipe').disabled=true;
+    }
+  });
+  onPress('retry-recipe',()=>{
+    if(!resultRecipe||!ended(run.phase))return;
+    if(bridgePractice)bridgeLead=resultRecipe;
+    else if(practice||!chapterJournal.bookmarkRecipe(resultRecipe))return;
+    newRun();
+    if(!practice)notice('配方已记下。本局学齐冰与雷后，可在「魔法组合」一键装上。',3.3);
+  });
+}
 if(campaign)onPress('next-chapter',()=>{
   if(practice||run.phase!=='won')return;
   const progress=chapterJournal.view();
@@ -628,7 +710,7 @@ if(campaign)onPress('next-chapter',()=>{
 });
 onPress('change-starter',()=>{
   if(!ended(run.phase))return;
-  if(practice&&!equipmentPractice){location.assign('chapter-trial.html?v=w10');return;}
+  if(practice&&!equipmentPractice&&!bridgePractice){location.assign('chapter-trial.html?v=w11');return;}
   state.started=false;state.paused=false;state.composing=false;
   audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();equipmentArt?.reset();run=makeBattle();
   noticeUntil=calloutUntil=0;hurtStart=-99;renderedEventId=animatedEventId=0;
@@ -732,7 +814,8 @@ function updateHUD(s) {
     const relic=tower?.relic==='prism'?'　回声棱镜':tower?.relic==='pendulum'?(tower.shield?'　护盾已充能':'　护心钟摆'):'';
     const study=s.chapterInfo.study;
     const location=equipmentPractice?'回廊装备练习':practice?'试玩 · '+chapterTitles[chapter]:chapterTitles[chapter];
-    setText('chapter-goal',queenPractice?'首领练习 · 琉璃回廊':windPractice?'风系搭配练习':
+    const bridge=s.chapterInfo.bridge;
+    setText('chapter-goal',bridgePractice?'冰雷桥头　'+(bridge?.groups?'第 '+bridge.groups+' 批':'守桥准备')+' · 已清退 '+(bridge?.kills||0)+' 只':queenPractice?'首领练习 · 琉璃回廊':windPractice?'风系搭配练习':
       location+'　已修 '+study.schools+'/'+study.limit+' 系　'+(study.advanced?'三阶已开':'可升二阶')+relic);
   }
   setText('timer',clock(s.time));setText('wave-label',s.elite.spawned&&!s.elite.defeated?(chapter===2?'蛾后战':chapter===3?'钟王战':'守卫战'):s.progress.waveLabel);
@@ -783,6 +866,7 @@ function draw(now) {
       const focus=e.combatName===s.chapterInfo.study.champion;
       notice(e.combatName+'现身'+(focus?'，靠近它可优先瞄准。':'。'),2.7);
     }
+    if(e.type==='bridgeArrival')notice(e.group===1?'桥头来敌，留意铜桥出口。':'第二批上桥，留意后排追兵。',2);
     if(e.type==='chapterSplit')notice('蛾后分出了残影，将它们引近就能连锁。',2.4);
     if(e.type==='corridorRayWarn') {
       const stage=e.originKind==='gate'?1:e.twin?3:2;
@@ -808,7 +892,7 @@ function snapshot() {
   const s=run?.snapshot()||{},gl=renderer?.getContext(),ext=gl?.getExtension('WEBGL_debug_renderer_info');
   if (windReadout && s.spell) s.spell.name=spellName(s.spell);
   const p=actor?.getWorldPosition(new THREE.Vector3()),clip=p?.clone().project(camera);
-  return {...s,...(campaign?{practice,windPractice,queenPractice,equipmentPractice,equipmentVisual:equipmentArt?.snapshot(),campaignProgress:chapterJournal?.view(),chapterVisual:chapterArt?.snapshot()}:{}),
+  return {...s,...(campaign?{practice,windPractice,queenPractice,equipmentPractice,bridgePractice,equipmentVisual:equipmentArt?.snapshot(),campaignProgress:chapterJournal?.view(),chapterVisual:chapterArt?.snapshot()}:{}),
     version:stageVersion,ready:state.ready,started:state.started,starter,journal:journal.view(),
     paused:state.paused||s.phase==='upgrade',phase:state.composing?'compose':state.started?s.phase:'start',simulationPhase:s.phase,
     composition:{open:state.composing,draft:[...draft],saved:[...(s.spellChain||[])]},runId:state.runId,
@@ -836,10 +920,11 @@ async function boot() {
   try {
     let createChapterArt,createCombatRenderer,createEquipmentArt;
     if(campaign){
-      const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt]=await Promise.all([
-        import('./equipment-runs.js?v=w10'),import('./chapter-journal.js?v=w09'),import('./tower-art.js?v=w10'),
-        import('./wind-combat-renderer.js?v=w10'),import('./wind-readout.js?v=w09'),windPractice?import('./wind-practice.js?v=w10'):null,
-        queenPractice?import('./corridor-boss-practice.js?v=w10'):null,import('./equipment-ui.js?v=w09'),import('./equipment-art.js?v=w10')]);
+      const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes]=await Promise.all([
+        import('./equipment-runs.js?v=w11'),import('./chapter-journal.js?v=w11'),import('./tower-art.js?v=w11'),
+        import('./wind-combat-renderer.js?v=w11'),import('./wind-readout.js?v=w11'),windPractice?import('./wind-practice.js?v=w11'):null,
+        queenPractice?import('./corridor-boss-practice.js?v=w11'):null,import('./equipment-ui.js?v=w09'),import('./equipment-art.js?v=w11'),import('./bridge-recipes.js?v=w11')]);
+      recipeBook=recipes;
       campaignRuns=battle;
       equipmentUI=loadout.createEquipmentUI({onTipChange:changeTip,onDeploy:deployLure});
       createEquipmentArt=gearArt.createEquipmentArt;

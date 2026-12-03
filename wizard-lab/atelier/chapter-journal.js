@@ -2,6 +2,9 @@
 // book stays in its own namespace; only a chapter battle unlocks a story page.
 const runPrefix = 'wanxiang.wizard.chapters.v1.run.';
 const tipKey = 'wanxiang.wizard.chapters.v1.staffTip';
+const bookmarkKey = 'wanxiang.wizard.chapters.v1.frostBookmark';
+const validRecipe = id => id === 'ice' || id === 'lightning';
+const bestCount = value => Number.isSafeInteger(value) && value > 0 ? value : 0;
 const validRunId = /^[a-zA-Z0-9_-]{1,90}$/;
 const chapterExperiments = new Map([[1, 'wind-order'], [2, 'triple-arc'], [3, 'echo-strike']]);
 const outcomes = new Set(['won', 'lost', 'retired']);
@@ -21,12 +24,21 @@ export function createChapterJournal(storage) {
   const victories = new Set();
   const experiments = new Set();
   let persistent = false;
+  let frostBookmark = null, bookmarkPending = false;
+  const frostRecords = {bestShellHits: 0, bestBlocked: 0};
   let selectedTip = 'plain', tipPending = false;
 
   function sync() {
     try {
       if (storage === undefined) storage = globalThis.localStorage;
       if (storage) {
+        if (bookmarkPending) {
+          storage.setItem(bookmarkKey, frostBookmark);
+          bookmarkPending = false;
+        } else {
+          const saved = storage.getItem(bookmarkKey);
+          frostBookmark = validRecipe(saved) ? saved : null;
+        }
         if (tipPending) {
           storage.setItem(tipKey, selectedTip);
           tipPending = false;
@@ -56,7 +68,10 @@ export function createChapterJournal(storage) {
     }
     victories.clear();
     experiments.clear();
+    frostRecords.bestShellHits = frostRecords.bestBlocked = 0;
     for (const record of records.values()) {
+      frostRecords.bestShellHits = Math.max(frostRecords.bestShellHits, bestCount(record.frost?.bestShellHits));
+      frostRecords.bestBlocked = Math.max(frostRecords.bestBlocked, bestCount(record.frost?.bestBlocked));
       if (record.outcome === 'won') victories.add(record.chapter);
       if (record.experiment) experiments.add(chapterExperiments.get(record.chapter));
     }
@@ -74,6 +89,8 @@ export function createChapterJournal(storage) {
       lightningUnlocked: chapters.length >= 1,
       equipmentUnlocked: chapters.length >= 1,
       staffTip: chapters.length ? selectedTip : 'plain',
+      frostBookmark: chapters.length ? frostBookmark : null,
+      frostRecords: {...frostRecords},
       mirrorUnlocked: chapters.length >= 2,
       towerSealUnlocked: chapters.length >= 3,
       completedChapters: chapters,
@@ -96,6 +113,10 @@ export function createChapterJournal(storage) {
       chapter: info.number, outcome: snapshot.phase,
       experiment: info.experiment?.id === chapterExperiments.get(info.number) && info.experiment.done === true,
     };
+    const scores = snapshot.frostCircuit?.totals;
+    if (current.lightningUnlocked && (bestCount(scores?.bestShellHits) || bestCount(scores?.bestBlocked))) {
+      record.frost = {bestShellHits: bestCount(scores.bestShellHits), bestBlocked: bestCount(scores.bestBlocked)};
+    }
     // Separate immutable receipts keep simultaneous runs additive. A retry of
     // the same end screen cannot turn a retirement into a chapter victory.
     records.set(id, record);
@@ -112,6 +133,14 @@ export function createChapterJournal(storage) {
     return true;
   }
 
+  function bookmarkRecipe(lead) {
+    if (!victories.has(1) || !validRecipe(lead)) return false;
+    frostBookmark = lead;
+    bookmarkPending = true;
+    sync();
+    return true;
+  }
+
   sync();
-  return { view, settle, equipTip };
+  return { view, settle, equipTip, bookmarkRecipe };
 }

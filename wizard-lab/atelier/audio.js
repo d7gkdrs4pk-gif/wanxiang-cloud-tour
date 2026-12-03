@@ -13,18 +13,18 @@ function carrierOf(event) {
   if (event.type === 'fireBurst' || event.type === 'steamBurst') return 'fire';
   return 'ice';
 }
-const priorities = { frostShot: 1, frostHit: 2, freeze: 3, comboWindup: 3, comboRelease: 4,
+const priorities = { frostLock:4, frostShellPlant:3, frostShellBurst:4, frostShot: 1, frostHit: 2, freeze: 3, comboWindup: 3, comboRelease: 4,
   chainHit: 2, steamBurst: 4, enemyHurt: 0, enemyDead: 1, playerHurt: 4,
   eliteWindup: 3, eliteImpact: 4, choice: 5, choiceMade: 5, won: 6, lost: 6,
   spellWindup: 2, spellCast: 2, spellShot: 1, spellArea: 2, areaPulse: 0, spellHit: 2,
   fireBurst: 3, chainChanged: 5, lurePlaced: 4, lureExpired: 2, corridorRayWarn: 4, corridorRayFire: 5, bellWarning: 4, bellStrike: 5, bellGuard: 2, bellBlock: 5, relicChosen: 5 };
-const durations = { frostShot: .145, frostHit: .115, freeze: .29, comboWindup: .48,
+const durations = { frostLock:.24, frostShellPlant:.28, frostShellBurst:.31, frostShot: .145, frostHit: .115, freeze: .29, comboWindup: .48,
   comboRelease: .25, chainHit: .18, steamBurst: .31, enemyHurt: .09, enemyDead: .16,
   playerHurt: .21, eliteWindup: .29, eliteImpact: .28, choice: .24, choiceMade: .25,
   won: .68, lost: .5, spellWindup: .18, spellCast: .16, spellShot: .16,
   spellArea: .19, areaPulse: .09, spellHit: .16, fireBurst: .24, chainChanged: .21,
   lurePlaced: .39, lureExpired: .24, corridorRayWarn: .34, corridorRayFire: .25, bellWarning: .38, bellStrike: .72, bellGuard: .20, bellBlock: .35, relicChosen: .46 };
-const levels = { frostShot: .023, frostHit: .026, freeze: .03, comboWindup: .028,
+const levels = { frostLock:.031, frostShellPlant:.028, frostShellBurst:.042, frostShot: .023, frostHit: .026, freeze: .03, comboWindup: .028,
   comboRelease: .039, chainHit: .025, steamBurst: .045, enemyHurt: .012, enemyDead: .021,
   playerHurt: .026, eliteWindup: .026, eliteImpact: .044, choice: .024, choiceMade: .024,
   won: .033, lost: .026, spellWindup: .012, spellCast: .024, spellShot: .024,
@@ -92,6 +92,7 @@ export function createBattleAudio() {
   function gate(type, event) {
     const gap = type === 'enemyHurt' || type === 'enemyDead' ? .055
       : type === 'frostShot' || type === 'frostHit' ? .025
+      : type === 'frostLock' || type === 'frostShellPlant' || type === 'frostShellBurst' ? .085
       : type === 'spellHit' ? .045 : type === 'freeze' ? .1 : type === 'fireBurst' ? .1
       : type === 'chainChanged' ? .075 : type === 'areaPulse' ? .17 : 0;
     if (!gap) return true;
@@ -221,6 +222,18 @@ export function createBattleAudio() {
       } else if (type === 'fireBurst') {
         hiss(1100, 230, .55, .22, 0, 'lowpass'); tone(164, 69, .62, .21, 0, 'triangle');
         tone(1340, 780, .1, .06, .025);
+      } else if (type === 'frostLock') {
+        // Falling tones settle hard into the solid barrier.
+        hiss(2600, 900, .32, .10);
+        tone(1175, 567, .48, .17, .015, 'triangle');
+        tone(784, 392, .24, .18, .033);
+      } else if (type === 'frostShellPlant') {
+        tone(587, 659, .39, .21);
+        tone(880, 1175, .28, .17, .05);
+      } else if (type === 'frostShellBurst') {
+        hiss(4200, 660, .84, .13);
+        tone(196, 66, .67, .19, .008, 'triangle');
+        tone(1760, 659, .30, .16, .045);
       } else if (type === 'frostShot') {
         tone(980, 1480, .5, .1); tone(1960, 1440, .13, .11, .018);
       } else if (type === 'frostHit') {
@@ -348,13 +361,13 @@ export function createBattleAudio() {
       if (!Array.isArray(events)) return 0;
       const fresh = [];
       for (const event of events) if (event && typeof event === 'object' && claim(event)) fresh.push(event);
-      const direct = fresh.filter(e => ['frostHit', 'spellHit', 'chainHit', 'steamBurst', 'fireBurst'].includes(e.type));
+      const direct = fresh.filter(e => ['frostHit', 'spellHit', 'chainHit', 'steamBurst', 'fireBurst', 'frostShellBurst'].includes(e.type));
       const emissions = fresh.filter(e => ['spellShot', 'spellArea'].includes(e.type));
       let played = 0;
       for (const event of fresh) {
         const type = aliases[event.type] || event.type;
         if (!(type in priorities)) {
-          if (!['steamBulge', 'enemySpawn', 'eliteSpawn', 'autoWindup', 'comboFizzle', 'mirrorWindup', 'mirrorRelease', 'mirrorSkipped'].includes(type)) stats.unknownEvents++;
+          if (!['frostBlock', 'steamBulge', 'enemySpawn', 'eliteSpawn', 'autoWindup', 'comboFizzle', 'mirrorWindup', 'mirrorRelease', 'mirrorSkipped'].includes(type)) stats.unknownEvents++;
           continue;
         }
         if (type === 'spellCast' && event.castId != null && emissions.some(e => e.castId === event.castId &&

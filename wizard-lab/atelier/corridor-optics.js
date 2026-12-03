@@ -47,3 +47,14 @@ export function insideCorridorRay(point, ray) {
   const at = Math.max(0, Math.min(1, along));
   return Math.hypot(point.x - ray.fromX - at * dx, point.y - ray.fromY - at * dy) <= point.r + ray.radius;
 }
+
+// A wide spell may brush the side of a prop. Its centre line cannot pass through it.
+export function clearSpellPath(obstacles, from, target) {
+  const dx = target.x - from.x, dy = target.y - from.y;
+  const lengthSquared = dx * dx + dy * dy;
+  return obstacles.every(rock => {
+    const t = Math.max(0, Math.min(1, ((rock.x - from.x) * dx + (rock.y - from.y) * dy) / (lengthSquared || 1)));
+    const ox = from.x + t * dx - rock.x, oy = from.y + t * dy - rock.y;
+    return ox * ox + oy * oy >= rock.r * rock.r;
+  });
+}

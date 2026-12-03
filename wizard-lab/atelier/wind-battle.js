@@ -1,21 +1,11 @@
-import { ChapterBattle } from './chapter-battle.js?v=w10';
+import { withFrostCircuit } from './ice-lightning.js?v=w11';
+import { clearSpellPath } from './corridor-optics.js?v=w11';
+import { ChapterBattle } from './chapter-battle.js?v=w11';
 import { windFormFor, windProfile } from './wind-forms.js?v=w071';
 
 const newAreas = new Set(['frost-front', 'gale-lance', 'storm-cloud', 'ember-stream']);
 
-// Travelling spells keep their bearing at release. A curved wing or a wide
-// strip can brush the side of a pot, but cannot deal damage through its centre.
-function clearLine(obstacles, from, target) {
-  const dx = target.x - from.x, dy = target.y - from.y;
-  const lengthSquared = dx * dx + dy * dy;
-  return obstacles.every(rock => {
-    const t = Math.max(0, Math.min(1, ((rock.x - from.x) * dx + (rock.y - from.y) * dy) / (lengthSquared || 1)));
-    const ox = from.x + t * dx - rock.x, oy = from.y + t * dy - rock.y;
-    return ox * ox + oy * oy >= rock.r * rock.r;
-  });
-}
-
-export class WindChapterBattle extends ChapterBattle {
+export class WindChapterBattle extends withFrostCircuit(ChapterBattle) {
   constructor(options = {}) {
     super(options);
     this.rules = { ...this.rules, version: 'W.07.1' };
@@ -127,7 +117,7 @@ export class WindChapterBattle extends ChapterBattle {
         back = -a.trailLength;
       }
       if (along < back - enemy.r || along > front + enemy.r) continue;
-      if (!clearLine(this.obstacles, { x: a.fromX, y: a.fromY }, enemy)) continue;
+      if (!clearSpellPath(this.obstacles, { x: a.fromX, y: a.fromY }, enemy)) continue;
       hits.push({ enemy, along });
     }
     if (!hits.length) return;

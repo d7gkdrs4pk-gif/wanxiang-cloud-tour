@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CorridorBossPractice } from '../atelier/corridor-boss-practice.js';
 import { WindChapterBattle } from '../atelier/wind-battle.js?v=w081';
+import { insideCorridorRay } from '../atelier/corridor-optics.js';
 import { createChapterJournal } from '../atelier/chapter-journal.js';
 
 test('the optional queen practice starts a full-health chapter-two boss at 00:00 and resets its kit', () => {
@@ -31,7 +32,7 @@ test('the optional queen practice starts a full-health chapter-two boss at 00:00
 test('actual spell hits trigger queen reflections and crossed rays; victory cannot award a chapter receipt', () => {
   const battle = new CorridorBossPractice();
   const events = [];
-  let lastId = 0;
+  let lastId = 0, previousVolley = -1, dodgeSide = 1;
   while (battle.phase === 'play' && battle.time < 120) {
     // Move across the first locked ray. At a cross, take the diagonal gap.
     const [ray, crossing] = battle.rays;
@@ -41,6 +42,22 @@ test('actual spell hits trigger queen reflections and crossed rays; victory cann
       const length = Math.hypot(dx, dy);
       x = (-dy + (crossing ? dx : 0)) / length;
       y = (dx + (crossing ? dy : 0)) / length;
+      if (battle.rayVolley !== previousVolley) {
+        previousVolley = battle.rayVolley;
+        const clearance = side => {
+          let space = 0;
+          for (let step = .1; step <= 2.5; step += .1) {
+            if (!battle.terrainLegal(battle.player.x + side*x*step, battle.player.y + side*y*step, battle.player.r+.06)) break;
+            space += .1;
+          }
+          return space;
+        };
+        dodgeSide = clearance(1) >= clearance(-1) ? 1 : -1;
+      }
+      x *= dodgeSide;
+      y *= dodgeSide;
+      const margin = {...battle.player, r:battle.player.r+.18};
+      if (battle.rays.every(ray => !insideCorridorRay(margin,ray))) x = y = 0;
     }
     battle.step(1 / 30, { x, y });
     for (const event of battle.events) {
@@ -61,4 +78,20 @@ test('actual spell hits trigger queen reflections and crossed rays; victory cann
   const firstClear = journal.settle('first', story);
   assert.equal(firstClear.unlockedChapter, 2);
   assert.deepEqual(journal.settle('practice', battle.snapshot()), firstClear);
+});
+
+test('the same queen practice overwhelms a stationary player who ignores her rays', () => {
+  const battle = new CorridorBossPractice();
+  let lastId = 0, beamDamage = 0;
+  while (battle.phase === 'play' && battle.time < 120) {
+    battle.step(.2);
+    for (const event of battle.events) {
+      if (event.id <= lastId) continue;
+      lastId = event.id;
+      if (event.type === 'playerHurt' && event.source === 'corridor-ray') beamDamage += event.damage;
+    }
+  }
+  assert.equal(battle.phase,'lost');
+  assert.ok(beamDamage > 0);
+  assert.ok(battle.stats.eliteDamage > 0 && battle.stats.eliteDamage < battle.rules.elite.hp);
 });

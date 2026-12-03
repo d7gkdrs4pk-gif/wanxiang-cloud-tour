@@ -33,7 +33,7 @@ function oneCast(positions, staffTip, nodes = ['lightning'], Battle = EquippedCo
   return { run, mobs };
 }
 
-test('fork starts two simultaneous real discharges to separate lanes and preserves frost on every contact', () => {
+test('fork starts two simultaneous real discharges and freezes the actual end of each prong', () => {
   const plain = oneCast(lanes, 'plain', ['lightning','ice']);
   const { run, mobs } = oneCast(lanes, 'fork', ['lightning','ice']);
   const first = hits(run).filter(hit => hit.index === 0);
@@ -47,7 +47,8 @@ test('fork starts two simultaneous real discharges to separate lanes and preserv
   assert.deepEqual(new Set(all.map(e => e.enemyId)), new Set(mobs.map(e => e.id)));
   assert.ok(all.every(e => e.forkTip && Math.abs(e.damage-1.955) < 1e-6));
   assert.ok(mobs.every(e => e.hp === 48.045));
-  assert.equal(run.stats.freezes, 4);
+  assert.equal(run.stats.freezes, 2);
+  assert.deepEqual(run.events.filter(e => e.type === 'frostLock').map(e => e.enemyId), [mobs[1].id,mobs[3].id]);
   assert.equal(run.snapshot().chapterInfo.experiment.done, true);
   assert.deepEqual(run.snapshot().equipmentFork,{casts:1, splitCasts:1, branchHits:4});
   assert.deepEqual(run.forkProfile(),{damageScale:.85,maxTargetsPerBranch:2});

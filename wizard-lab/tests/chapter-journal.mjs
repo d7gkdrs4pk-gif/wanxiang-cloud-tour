@@ -147,3 +147,23 @@ test('a first story clear grants loadout choices, persisted independently of win
   assert.equal(createChapterJournal(storage).view().staffTip, 'plain');
   assert.equal(storage.getItem('wanxiang.wizard.chapters.v1.run.actual'), receipt);
 });
+
+test('frost recipe bookmarks and personal bests survive reload without unlocking or equipping spells', () => {
+  const store = new MemoryStorage();
+  const book = createChapterJournal(store);
+  assert.equal(book.bookmarkRecipe('ice'), false);
+  book.settle('garden-win', snapshot(1, 'won'));
+  const encounter = { ...snapshot(2, 'retired'), frostCircuit: { totals: { bestShellHits: 4, bestBlocked: 1 } } };
+  assert.deepEqual(book.settle('practice', {...encounter, practice: true}).frostRecords, {bestShellHits: 0, bestBlocked: 0});
+  book.settle('corridor-A', encounter);
+  book.settle('corridor-A', {...encounter, frostCircuit: {totals: {bestShellHits: 10}}});
+  book.settle('corridor-B', {...encounter, frostCircuit: {totals: {bestShellHits: 1, bestBlocked: 3}}});
+  assert.equal(book.bookmarkRecipe('fire'), false);
+  assert.equal(book.bookmarkRecipe('lightning'), true);
+  const reloaded = createChapterJournal(store).view();
+  assert.deepEqual(reloaded.completedChapters, [1]);
+  assert.deepEqual(reloaded.frostRecords, {bestShellHits: 4, bestBlocked: 3});
+  assert.equal(reloaded.frostBookmark, 'lightning');
+  assert.equal(reloaded.mirrorUnlocked, false);
+  assert.equal(reloaded.staffTip, 'plain');
+});

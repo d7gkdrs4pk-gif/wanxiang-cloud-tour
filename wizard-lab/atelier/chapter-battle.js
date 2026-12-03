@@ -1,5 +1,7 @@
+import { bridgePiers } from './corridor-bridges.js?v=w11';
+import { BATTLE_OBSTACLES } from './rules.js?v=w05';
 import { advanceChapterPacks } from './chapter-packs.js?v=w10';
-import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w081';
+import { corridorPaths, insideCorridorRay } from './corridor-optics.js?v=w11';
 import { WizardBattle } from './simulation.js?v=w10';
 import { TrialBattle } from './trial-battle.js?v=w10';
 import { compileSpellChain } from './spells.js?v=w057a';
@@ -25,7 +27,9 @@ const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 export class ChapterBattle extends TrialBattle {
   constructor({ chapter = 1, starter = 'ice', lightningUnlocked = false, mirrorUnlocked = false, startWithMirror = false, corridorHazards = true, ...options } = {}) {
-    super({ ...options, starter });
+    const floor = options.obstacles ?? BATTLE_OBSTACLES;
+    const obstacles = chapter === 2 && floor === BATTLE_OBSTACLES ? [...floor, ...bridgePiers] : floor;
+    super({ ...options, obstacles, starter });
     this.chapter = chapter === 2 ? 2 : 1;
     this.chapterOptions = { chapter: this.chapter, starter, lightningUnlocked, mirrorUnlocked, startWithMirror, corridorHazards };
     this.availableSchools = ['ice', 'wind', 'fire'];
@@ -441,10 +445,13 @@ export class ChapterBattle extends TrialBattle {
     return this.snapshot();
   }
 
-  snapshot() {
+  chapterInfo() {
     const { title, objective, bossName } = chapters[this.chapter];
-    return { ...super.snapshot(), chapterInfo: { number: this.chapter, title, objective, bossName,
+    return { number: this.chapter, title, objective, bossName,
       availableSchools: [...this.availableSchools], study: this.studyProgress(), experiment: { ...this.experiment },
-      champions: this.champions.map(c => ({ ...c })), rays: this.rays.map(ray => ({ ...ray })), charge: this.charge && { ...this.charge } } };
+      champions: this.champions.map(c => ({ ...c })), rays: this.rays.map(ray => ({ ...ray })), charge: this.charge && { ...this.charge } };
+  }
+  snapshot() {
+    return { ...super.snapshot(), chapterInfo:this.chapterInfo() };
   }
 }

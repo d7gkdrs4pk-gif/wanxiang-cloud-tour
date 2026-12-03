@@ -1,5 +1,4 @@
-import { WindChapterBattle } from './wind-battle.js?v=w10';
-import { TrialBattle } from './trial-battle.js?v=w10';
+import { WindChapterBattle } from './wind-battle.js?v=w11';
 import { compileSpellChain } from './spells.js?v=w057a';
 
 const relics = [
@@ -231,15 +230,13 @@ export class MirrorChapterBattle extends WindChapterBattle {
     return this.snapshot();
   }
 
-  snapshot() {
-    // TrialBattle provides the common simulation and XP snapshot. The two
-    // older chapters keep their own fixed lookup table for chapter metadata.
-    return { ...TrialBattle.prototype.snapshot.call(this), chapterInfo: {
+  chapterInfo() {
+    return {
       number: 3, title: '倒影钟楼', bossName: '失拍钟王', objective: '击败失拍钟王，让钟楼重新合拍',
       availableSchools: [...this.availableSchools], study: this.studyProgress(), experiment: { ...this.experiment },
       champions: this.champions.map(chief => ({ ...chief })), charge: null,
       tower: { relic: this.relic, shield: this.shield, echoHits: this.experiment.current,
         rings: this.rings.filter(ring => ring.phase !== 'queued').map(ring => ({ ...ring })) },
-    } };
+    };
   }
 }

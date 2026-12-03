@@ -1,3 +1,4 @@
+import { frostNames, frostOrder, frostRules } from './ice-lightning.js?v=w11';
 import { windFormFor, windProfile } from './wind-forms.js?v=w071';
 import { describeTrialSpell } from './trial-readout.js?v=w09';
 
@@ -30,13 +31,33 @@ const forms = {
 
 export function windSpellName(spell) {
   const form = forms[windFormFor(spell.nodes)];
-  if (!form) return spell.name;
-  return spell.counts.mirror ? '分身复咒·' + form.name : form.name;
+  const name = form?.name ?? frostNames[frostOrder(spell.nodes)];
+  if (!name) return spell.name;
+  return spell.counts.mirror ? '分身复咒·' + name : name;
 }
 
 export function describeWindSpell(run, spell) {
   const profile = windProfile(spell.nodes, run.progress.ranks, run.rules.carriers);
-  if (!profile) return describeTrialSpell(run, spell);
+  if (!profile) {
+    const preview = describeTrialSpell(run, spell);
+    const order = frostOrder(spell.nodes);
+    if (!order) return preview;
+    const { trialPower, echoCount } = run.castModifiers(spell);
+    let detail;
+    if (order === 'ice>lightning') {
+      preview.description = '冰剑命中留下冰壳，把后一批追兵引近就会放电。每隔 ' + frostRules.shellRecharge + ' 秒可再埋一枚。';
+      detail = '放电每只 ' + Number((frostRules.burstDamage * trialPower).toFixed(3)) +
+        ' 伤害，最多 ' + frostRules.maxBurstTargets + ' 只';
+    } else {
+      preview.description = run.forkProfile?.(spell)
+        ? '两侧有敌人时，分岔杖头打出两路短雷。每路末端结成冰堤，拦住追兵。'
+        : '雷电跳过相邻敌人，在最后击中的位置结成冰堤。让追兵沿同一条路撞上去。';
+      detail = '冰堤拦截普通怪 ' + frostRules.lockTime + ' 秒';
+    }
+    if (echoCount) preview.description += echoCount === 1 ? '一位分身随后复放。' : '两位分身依次复放。';
+    preview.numbers += ' · ' + detail;
+    return preview;
+  }
   const form = forms[profile.form];
   const { trialPower, echoCount, echoShare } = run.castModifiers(spell);
   let description = form.description;
@@ -58,8 +79,11 @@ export function describeWindSpell(run, spell) {
 }
 
 export function windUpgradeText(choice, spell) {
-  if (choice.spellId !== 'wind' || choice.kind !== 'learn') return choice.description;
+  if (choice.kind !== 'learn') return choice.description;
   const carrier = spell.echo?.baseCarrier || spell.carrier;
+  if ((choice.spellId === 'ice' && carrier === 'lightning') || (choice.spellId === 'lightning' && carrier === 'ice'))
+    return '冰剑接雷电可以埋下冰壳，等追兵走近再放电。雷电接冰剑可以在雷链末端结冰拦怪。';
+  if (choice.spellId !== 'wind') return choice.description;
   if (carrier === 'fire') return '火球接风，烈焰龙卷会追敌。风接火球，一道火线贴地向前冲。';
   if (carrier === 'lightning') return '雷电接风会打出贯穿雷枪。风接雷电会在目标上方留下雷云。';
   return '冰剑接风，剑轮会跟着你移动。风接冰剑，一排冰刃向前横扫。';

@@ -54,3 +54,17 @@ test('the wind preview follows the first added element and counts mirrors in any
     assert.match(preview.numbers, /每位分身继承 26%/);
   }
 });
+
+test('ice and lightning show the correct field effect in either order, including a mirrored pair', () => {
+  const run = new WindChapterBattle({ chapter: 2, mirrorUnlocked: true });
+  Object.assign(run.progress.ranks, { ice: 2, lightning: 2, mirror: 1 });
+  const trap = compileSpellChain(['ice', 'lightning']);
+  const lock = compileSpellChain(['lightning', 'ice']);
+  assert.equal(windSpellName(trap), '伏雷冰壳');
+  assert.match(describeWindSpell(run, trap).numbers, /放电每只 3.614 伤害，最多 8 只/);
+  assert.equal(windSpellName(lock), '霜锁雷链');
+  assert.match(describeWindSpell(run, lock).numbers, /冰堤拦截普通怪 1.8 秒/);
+  const echo = compileSpellChain(['mirror', 'lightning', 'ice']);
+  assert.equal(windSpellName(echo), '分身复咒·霜锁雷链');
+  assert.match(describeWindSpell(run, echo).numbers, /每位分身继承 40%/);
+});

@@ -1,15 +1,20 @@
-import { WindChapterBattle } from './wind-battle.js?v=w10';
-import { MirrorChapterBattle } from './mirror-chapter.js?v=w10';
+import { withBridgeEncounter, startBridgePractice } from './bridge-encounter.js?v=w11';
+import { WindChapterBattle } from './wind-battle.js?v=w11';
+import { MirrorChapterBattle } from './mirror-chapter.js?v=w11';
 import { withForkedTip } from './equipment-battle.js?v=w09';
 import { withClockworkLure } from './clockwork-lure.js?v=w09';
 
 const EquippedChapter = withClockworkLure(withForkedTip(WindChapterBattle));
 const EquippedTower = withClockworkLure(withForkedTip(MirrorChapterBattle));
 
+const BridgeChapter = withBridgeEncounter(WindChapterBattle);
+const EquippedBridgeChapter = withBridgeEncounter(EquippedChapter);
+
 export function createCampaignBattle(options, equipmentUnlocked) {
   if (options.chapter === 3) {
     return equipmentUnlocked ? new EquippedTower(options) : new MirrorChapterBattle(options);
   }
+  if (options.chapter === 2) return equipmentUnlocked ? new EquippedBridgeChapter(options) : new BridgeChapter(options);
   return equipmentUnlocked ? new EquippedChapter(options) : new WindChapterBattle(options);
 }
 
@@ -37,4 +42,33 @@ export class EquipmentPractice extends EquippedChapter {
   snapshot() {
     return { ...super.snapshot(), practice: true };
   }
+}
+
+class BridgePractice extends EquippedBridgeChapter {
+  constructor({obstacles, lead='ice'}={}) {
+    super({chapter:2,seed:11821,obstacles,staffTip:'plain'});
+    this.lead=lead==='lightning'?'lightning':'ice';
+    this.ownedSpells=['lightning','ice'];
+    this.progress.ranks.ice=1;
+    this.setSpellChain(this.lead==='ice'?['ice','lightning']:['lightning','ice']);
+    startBridgePractice(this);
+  }
+
+  _checkLevel() { /* Both rehearsals use the same two rank-one pages. */ }
+
+  restart({lead=this.lead}={}) {
+    Object.assign(this,new BridgePractice({lead,obstacles:this.obstacles}));
+    return this.snapshot();
+  }
+
+  snapshot() {
+    const snap=super.snapshot();
+    snap.practice=true;
+    snap.chapterInfo.objective='守住铜桥，击散两批追兵';
+    return snap;
+  }
+}
+
+export function createBridgePractice(options) {
+  return new BridgePractice(options);
 }

@@ -1,3 +1,4 @@
+import { channelX, crossings, bridgePiers } from './corridor-bridges.js?v=w11';
 import * as THREE from 'three';
 import { BATTLE_OBSTACLES, BATTLE_RULES } from './rules.js?v=w05';
 
@@ -181,13 +182,10 @@ function floorTexture() {
     ctx.restore();
   }
   for(const [x,z,a,length] of [[-11,-13,-.35,8],[-10,9,-.25,5],[11,12,-.28,9],[10,-15,-.30,6],[16,-3,-.25,6],[-16,20,-.24,7]])glaze(x,z,a,length);
-  const center=(z)=>.69*Math.sin(z*.24-.7)+.32*Math.sin(z*.53);
-  const span=(z)=>3.56+.53*Math.sin(z*.29-.50);
-  function channel(z,side){return center(z)+side*span(z);}
   function strip(side,offset,from,to,step=.3){
     const pts=[];
-    for(let z=from;z<to;z+=step)pts.push([channel(z,side)+offset,z]);
-    pts.push([channel(to,side)+offset,to]);return pts;
+    for(let z=from;z<to;z+=step)pts.push([channelX(z,side)+offset,z]);
+    pts.push([channelX(to,side)+offset,to]);return pts;
   }
   function wallLine(side,offset,col,width){line(strip(side,offset,-30,30),col,width);}
   // Paving in the central nave. Re-painting the tile joints inside a shaped
@@ -213,16 +211,20 @@ function floorTexture() {
     wallLine(side,-.84,'#b39e82',.065);
     // Glazed lids cross the turquoise cut. Their lead joins show it can be crossed.
     for(let i=-16;i<=16;i++){
-      const z=i*1.87,x=channel(z,side);
+      const z=i*1.87,x=channelX(z,side);
       line([[x-.72,z],[x-.55,z-.22],[x+.53,z-.12],[x+.75,z-.34]],'#527587',.050);
       line([[x-.66,z+.16],[x-.52,z+.03],[x-.22,z+.07]],'#6f9fa0',.060);
     }
     // Brass expansion grilles at the bridges span both sides of the covered channel.
-    for(let z=-27;z<30;z+=6.25){
-      const y=z+.57*side;
-      const bridgeX=channel(y,side);
+    for(const {x:bridgeX,y,side:bank} of crossings){
+      if(bank!==side)continue;
       ctx.save();ctx.translate(bridgeX,y);ctx.rotate(-.08*side);
-      tile(-1.07,-.69,2.14,1.38,'#6d7881','#4d5e6b','#b3997d');
+      tile(-1.42,-.91,2.84,1.82,'#908977','#4d636b','#c1ab84');
+      for(const sign of [-1,1]){
+        line([[-1.38,sign*.76],[-.98,sign*.86],[1.06,sign*.86],[1.36,sign*.72]],'#c2a67d',.092);
+        for(const end of [-1,1]){ctx.fillStyle='#374f58';ctx.fillRect(end*1.19-.07,sign*.69-.07,.14,.14);}
+      }
+      tile(-1.07,-.64,2.14,1.28,'#797f7c','#4d5e6b','#bba887');
       ctx.fillStyle='#364e60';ctx.fillRect(-.69,-.46,1.38,.92);
       for(let k=-3;k<=3;k++)line([[k*.19-.12,-.46],[k*.19+.12,.46]],'#9f8e7d',.071);
       for(const end of [-1,1])line([[end*.86,-.52],[end*.86,.53]],'#b39a7f',.065);
@@ -336,6 +338,15 @@ export function createCorridorScenery(batchFactory, oldFloor, softwareRendering)
   for(const [x,z,scale] of [[0,-6.5,1],[12,-16,.61],[-12,15,.61]])lockHouse(b,glassBatch,x,z,scale);
   const glass=glassBatch.finish('九瓣彩窗 · 透光玻璃',glassMaterial);
   root.add(glass);
+  // A low cutwater and a copper cleat bracket the opening. Their footprint
+  // and the neutral paving between them use the same coordinates as combat.
+  for (const {x,y:z,r} of bridgePiers) {
+    b.put(new THREE.CylinderGeometry(r,r,.17,8),paint.ink,[x,.105,z]);
+    b.put(new THREE.CylinderGeometry(.31,r-.035,.30,8),paint.stone,[x,.32,z]);
+    b.put(new THREE.CylinderGeometry(.34,.34,.065,8),paint.copper,[x,.49,z]);
+    b.put(new THREE.CylinderGeometry(.20,.24,.105,8),paint.bronze,[x,.565,z]);
+    b.rod([x-.25,.65,z],[x+.25,.65,z],.083,paint.brass,6);
+  }
   lantern(b,-2.4,-.8,.79);lantern(b,2.4,1,.79);
   const x=11.5,z=-3.8;
   b.put(new THREE.CylinderGeometry(1.28,1.47,.23,10),paint.slate,[x,.13,z]);
