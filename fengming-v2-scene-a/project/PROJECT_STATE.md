@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.85
+
+**怪诞小法师 W.16 · 结界与法杖觉醒**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16) · [温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=1) · [回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=2) · [钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=3) · [绕台实录、旧版对照与觉醒截图](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w16/)
+
+运行源 `a3ed565`。三关四座结界的最近直线间距分别为 23.71、23.73 和 24.71 米。守卫分站基座侧面，根据障碍绕行追击和归位。全部 15 名守卫通过绕台测试。
+
+新存档正式击败蛾后取得觉醒资格，在结算页或冒险首页点击「觉醒法杖」才会永久获得第三格。开放钟楼与法杖觉醒分别记录。未觉醒也能带冰剑和镜像进入钟楼。W.15 及以前已有三格的玩家保留三格。独立试玩读取正式觉醒状态。
+
+101 项自动测试通过。用云端手机画幅 Chromium 实际操作通过正式三关，分别验证首胜结果页、重载后主动觉醒和旧存档兼容。实体 iPhone 与微信真机尚未测试。
+
 # 凤鸣山门｜项目状态 V1.84
 
 **怪诞小法师 W.15 · 四方破界**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15) · [单独试玩温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=1) · [单独试玩回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=2) · [单独试玩钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=3) · [三关原速录像与实测](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w15/)
