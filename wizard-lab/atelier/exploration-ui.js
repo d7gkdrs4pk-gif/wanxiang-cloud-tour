@@ -6,7 +6,7 @@ export function createExplorationUI(bounds, screenDepth) {
   const summon = byId('summon-queen'), feedback = byId('explore-feedback');
   const map = byId('expedition-map'), chart = map.querySelector('.expedition-chart'), key = map.querySelector('.expedition-key');
   const text = (node, message) => { if (node.textContent !== message) node.textContent = message; };
-  const hide = (node, value) => { if (node.hidden !== value) node.hidden = value; };
+  const hide = (node, value) => { if (node.hasAttribute('hidden') !== value) node.toggleAttribute('hidden', value); };
   const range = (point, player) => Math.hypot(point.x - player.x, point.y - player.y);
   let pinned = null, mapState = null, feedbackUntil = -1;
 
