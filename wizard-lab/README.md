@@ -1,3 +1,11 @@
+# W.10 · 怪潮与法术专修
+
+[进入正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10) · [独立试玩第二关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10&practice=gear) · [原速实录与新旧整屏对照](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w10/)
+
+温室的先头小怪会成队进场，一阶冰剑可以一击打倒其中一只。第一次升级选择旋风、火球或冰剑二阶。本局最多修两系，击败晶冠菇卫后可升至三阶。回廊的唤潮铜铃和钟楼的双面司钟守护第三个学系。升级卡显示已经学了哪些法术及各自的阶数。把同系符文再接一次或颠倒不同元素的顺序，可以直接改变下一次出手。老存档保留胜利记录、装备与已开放的书页。
+
+第二关地面的红线是预警。水闸发动时，折光镜在起点亮起，光纹朝射击方向流动。蛾后会从自身位置发射光束。锁定后可以横移躲开，两种预警分别显示来源。
+
 # W.09 · 杖头与诱饵
 
 [同场试用两种杖头和发条蛙](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w09&practice=gear) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w09) · [原速录像与实测记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w09/)

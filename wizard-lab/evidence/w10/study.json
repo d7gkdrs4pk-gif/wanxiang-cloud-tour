@@ -1,0 +1,387 @@
+{
+  "unit": "simulation seconds",
+  "scope": "Node seeded full combat, native rules, earnings from real kills, auto attacks and legal movement. No stat edits or saves. Both versions pick new schools whenever offered, then train the starter. Simulated combat is separate from browser footage.",
+  "sourceHashes": {
+    "chapter-packs.js": "31e43e9b543b8c3d84dd1966e6d7f2ba51a6a5026ff61109b78ff9cd89f37fc6",
+    "trial-battle.js": "bd61431212ebcaaa5dc833dedad63dcefabae61ab106b734472e0d1c1a3b0542",
+    "chapter-battle.js": "fb89ba5626e552cf3db8f8eb9f17d868d227bb71867c4c2f82381627d5a35e72",
+    "mirror-chapter.js": "d63f45da61268fb4573059c9fbb16f5a4cbac9d799fa1948535b6246b80eb6f1"
+  },
+  "samePolicyComparison": {
+    "movement": "avoid nearby enemies and warnings, kite final boss; equip up to two ice runes when known",
+    "routes": {
+      "gardenFresh": {
+        "W.09": {
+          "seed": 29911,
+          "finished": "won",
+          "seconds": 282.47,
+          "schools": 3,
+          "learned": [
+            {
+              "element": "wind",
+              "t": 20.88
+            },
+            {
+              "element": "fire",
+              "t": 43.42
+            }
+          ],
+          "eliteDefeatedAt": 115.55,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 107.35
+          }
+        },
+        "W.10": {
+          "seed": 29911,
+          "finished": "won",
+          "seconds": 289.45,
+          "schools": 2,
+          "learned": [
+            {
+              "element": "wind",
+              "t": 15.63
+            }
+          ],
+          "eliteDefeatedAt": 148.23,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 148.23
+          }
+        }
+      },
+      "gardenReturning": {
+        "W.09": {
+          "seed": 29911,
+          "finished": "won",
+          "seconds": 279.1,
+          "schools": 5,
+          "learned": [
+            {
+              "element": "wind",
+              "t": 20.88
+            },
+            {
+              "element": "lightning",
+              "t": 43.42
+            },
+            {
+              "element": "fire",
+              "t": 67.92
+            },
+            {
+              "element": "mirror",
+              "t": 108.52
+            }
+          ],
+          "eliteDefeatedAt": 174.02,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 197.33
+          }
+        },
+        "W.10": {
+          "seed": 29911,
+          "finished": "won",
+          "seconds": 289.45,
+          "schools": 2,
+          "learned": [
+            {
+              "element": "wind",
+              "t": 15.63
+            }
+          ],
+          "eliteDefeatedAt": 148.23,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 148.23
+          }
+        }
+      },
+      "corridorPractice": {
+        "W.09": {
+          "seed": 90412,
+          "finished": "lost",
+          "seconds": 330.18,
+          "schools": 4,
+          "learned": [
+            {
+              "element": "ice",
+              "t": 12.52
+            },
+            {
+              "element": "fire",
+              "t": 33.6
+            },
+            {
+              "element": "wind",
+              "t": 61.35
+            }
+          ],
+          "eliteDefeatedAt": null,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 178.83
+          }
+        },
+        "W.10": {
+          "seed": 90412,
+          "finished": "lost",
+          "seconds": 174.13,
+          "schools": 2,
+          "learned": [
+            {
+              "element": "ice",
+              "t": 8.33
+            }
+          ],
+          "eliteDefeatedAt": null,
+          "firstRankThree": null
+        }
+      },
+      "tower": {
+        "W.09": {
+          "seed": 29911,
+          "finished": "lost",
+          "seconds": 164.05,
+          "schools": 5,
+          "learned": [
+            {
+              "element": "wind",
+              "t": 19.65
+            },
+            {
+              "element": "lightning",
+              "t": 44.1
+            },
+            {
+              "element": "fire",
+              "t": 67.55
+            }
+          ],
+          "eliteDefeatedAt": null,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 143.6
+          }
+        },
+        "W.10": {
+          "seed": 29911,
+          "finished": "won",
+          "seconds": 523.67,
+          "schools": 3,
+          "learned": [
+            {
+              "element": "lightning",
+              "t": 282.05
+            }
+          ],
+          "eliteDefeatedAt": 256.45,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 332.22
+          }
+        }
+      }
+    }
+  },
+  "approachNamedElite": {
+    "movement": "keep around 2.55m from the first named elite while avoiding nearby mobs and warnings; equip up to two starter runes when earned. Paper pick is always voluntary; the unlimited-choice comparison room is not a chapter.",
+    "routes": {
+      "gardenFresh": [
+        {
+          "seed": 29911,
+          "finished": "won",
+          "seconds": 278.97,
+          "schools": 2,
+          "learned": [
+            {
+              "element": "wind",
+              "t": 15.63
+            }
+          ],
+          "eliteDefeatedAt": 92.18,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 92.18
+          }
+        },
+        {
+          "seed": 37071,
+          "finished": "won",
+          "seconds": 278.95,
+          "schools": 2,
+          "learned": [
+            {
+              "element": "wind",
+              "t": 15.62
+            }
+          ],
+          "eliteDefeatedAt": 88.7,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 88.7
+          }
+        },
+        {
+          "seed": 32017,
+          "finished": "won",
+          "seconds": 279.52,
+          "schools": 2,
+          "learned": [
+            {
+              "element": "wind",
+              "t": 16.48
+            }
+          ],
+          "eliteDefeatedAt": 131.25,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 131.25
+          }
+        }
+      ],
+      "corridorPractice": [
+        {
+          "seed": 90412,
+          "finished": "lost",
+          "seconds": 192.22,
+          "schools": 3,
+          "learned": [
+            {
+              "element": "ice",
+              "t": 8.33
+            },
+            {
+              "element": "fire",
+              "t": 81.35
+            }
+          ],
+          "eliteDefeatedAt": 81.35,
+          "firstRankThree": {
+            "element": "lightning",
+            "t": 100.57
+          }
+        }
+      ],
+      "corridorFirstClear": [
+        {
+          "seed": 29911,
+          "finished": "won",
+          "seconds": 432.58,
+          "schools": 3,
+          "learned": [
+            {
+              "element": "ice",
+              "t": 10.47
+            },
+            {
+              "element": "wind",
+              "t": 79.98
+            }
+          ],
+          "eliteDefeatedAt": 79.98,
+          "firstRankThree": {
+            "element": "lightning",
+            "t": 101.93
+          }
+        },
+        {
+          "seed": 37071,
+          "finished": "won",
+          "seconds": 433.65,
+          "schools": 3,
+          "learned": [
+            {
+              "element": "ice",
+              "t": 10.47
+            },
+            {
+              "element": "fire",
+              "t": 79.68
+            }
+          ],
+          "eliteDefeatedAt": 79.68,
+          "firstRankThree": {
+            "element": "lightning",
+            "t": 101.8
+          }
+        },
+        {
+          "seed": 32017,
+          "finished": "lost",
+          "seconds": 139.27,
+          "schools": 3,
+          "learned": [
+            {
+              "element": "ice",
+              "t": 12.52
+            },
+            {
+              "element": "fire",
+              "t": 81.82
+            }
+          ],
+          "eliteDefeatedAt": 81.82,
+          "firstRankThree": {
+            "element": "lightning",
+            "t": 103.85
+          }
+        }
+      ],
+      "tower": [
+        {
+          "seed": 29911,
+          "finished": "won",
+          "seconds": 522.5,
+          "schools": 3,
+          "learned": [
+            {
+              "element": "fire",
+              "t": 226.03
+            }
+          ],
+          "eliteDefeatedAt": 210.97,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 265.72
+          }
+        },
+        {
+          "seed": 37071,
+          "finished": "won",
+          "seconds": 524.65,
+          "schools": 3,
+          "learned": [
+            {
+              "element": "lightning",
+              "t": 273.87
+            }
+          ],
+          "eliteDefeatedAt": 233.1,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 329.88
+          }
+        },
+        {
+          "seed": 32017,
+          "finished": "won",
+          "seconds": 526,
+          "schools": 3,
+          "learned": [
+            {
+              "element": "lightning",
+              "t": 255.2
+            }
+          ],
+          "eliteDefeatedAt": 213.3,
+          "firstRankThree": {
+            "element": "ice",
+            "t": 308.92
+          }
+        }
+      ]
+    }
+  }
+}

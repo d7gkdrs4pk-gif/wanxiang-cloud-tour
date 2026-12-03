@@ -1,0 +1,1936 @@
+{
+  "game": "怪诞小法师",
+  "version": "W.10",
+  "runtimeCommit": "5953b64",
+  "baselineCommit": "6616218",
+  "unitTestsPassed": 59,
+  "physicalIPhoneTested": false,
+  "wechatTested": false,
+  "originalSpeedTouch": {
+    "commit": "5953b64",
+    "scope": "Linux Chromium original clock, 390×844, native browser touch + software 3D. New storage context, app snapshot observed without game-state writes.",
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10",
+    "fps": {
+      "softwareGameplaySubmissionsPerSecond": 19.21,
+      "fullClipSubmissionsPerSecond": 15.88,
+      "p95GameplayFrameMs": 100.0,
+      "phase": {
+        "play": 270,
+        "upgrade": 1
+      },
+      "measuredWallSeconds": 16.999
+    },
+    "nativeTouchEvents": 29,
+    "version": "怪诞小法师 · 万色魔法园 W.10",
+    "browser": "156.0.8078.79",
+    "upgrades": [
+      {
+        "at": 15.516033333333676,
+        "wall": 21713.600000000093,
+        "before": {
+          "owned": [
+            "ice"
+          ],
+          "ranks": {
+            "ice": 1,
+            "wind": 0,
+            "fire": 0
+          },
+          "level": 2
+        },
+        "study": {
+          "schools": 1,
+          "limit": 2,
+          "maxSchools": 2,
+          "maxRank": 2,
+          "champion": "晶冠菇卫",
+          "advanced": false
+        },
+        "choices": [
+          {
+            "id": "2:learn:wind",
+            "kind": "learn",
+            "title": "习得旋风",
+            "spell": "wind"
+          },
+          {
+            "id": "2:learn:fire",
+            "kind": "learn",
+            "title": "习得火球",
+            "spell": "fire"
+          },
+          {
+            "id": "2:train:ice",
+            "kind": "train",
+            "title": "冰剑 · 2 阶",
+            "spell": "ice"
+          }
+        ],
+        "selected": {
+          "id": "2:learn:wind",
+          "kind": "learn",
+          "title": "习得旋风",
+          "spell": "wind"
+        },
+        "after": {
+          "owned": [
+            "ice",
+            "wind"
+          ],
+          "ranks": {
+            "ice": 1,
+            "wind": 1,
+            "fire": 0
+          },
+          "level": 2,
+          "phase": "compose"
+        }
+      },
+      {
+        "at": 28.679066666666486,
+        "wall": 37772.10000000009,
+        "before": {
+          "owned": [
+            "ice",
+            "wind"
+          ],
+          "ranks": {
+            "ice": 1,
+            "wind": 1,
+            "fire": 0
+          },
+          "level": 3
+        },
+        "study": {
+          "schools": 2,
+          "limit": 2,
+          "maxSchools": 2,
+          "maxRank": 2,
+          "champion": "晶冠菇卫",
+          "advanced": false
+        },
+        "choices": [
+          {
+            "id": "3:train:ice",
+            "kind": "train",
+            "title": "冰剑 · 2 阶",
+            "spell": "ice"
+          },
+          {
+            "id": "3:utility:stride",
+            "kind": "utility",
+            "title": "弹簧鞋跟",
+            "spell": null
+          },
+          {
+            "id": "3:train:wind",
+            "kind": "train",
+            "title": "旋风 · 2 阶",
+            "spell": "wind"
+          }
+        ],
+        "selected": {
+          "id": "3:train:ice",
+          "kind": "train",
+          "title": "冰剑 · 2 阶",
+          "spell": "ice"
+        },
+        "after": {
+          "owned": [
+            "ice",
+            "wind"
+          ],
+          "ranks": {
+            "ice": 2,
+            "wind": 1,
+            "fire": 0
+          },
+          "level": 3,
+          "phase": "play"
+        }
+      }
+    ],
+    "workshop": {
+      "at": 15.516033333333676,
+      "preview": "冰剑 → 旋风",
+      "chain": [
+        "ice",
+        "wind"
+      ]
+    },
+    "crowdSummary": {
+      "total": {
+        "max": 20,
+        "median": 13,
+        "p90": 18
+      },
+      "onCamera": {
+        "max": 20,
+        "median": 13,
+        "p90": 18
+      },
+      "visibleCrowd": {
+        "max": 20,
+        "median": 13,
+        "p90": 18
+      },
+      "near": {
+        "max": 20,
+        "median": 12,
+        "p90": 18
+      }
+    },
+    "storageUnchanged": true,
+    "rayEvents": [],
+    "mismatch": [],
+    "errors": [],
+    "passed": true,
+    "actualRuntimeFilesMatched": 50,
+    "video": {
+      "durationSeconds": 17,
+      "originalSpeed": true,
+      "gameAudio": true,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 390,
+          "height": 844,
+          "avg_frame_rate": "25/1",
+          "duration": "17.000000",
+          "nb_frames": "425"
+        },
+        {
+          "codec_name": "aac",
+          "avg_frame_rate": "0/0",
+          "duration": "16.991000",
+          "nb_frames": "711"
+        }
+      ],
+      "singleContinuousInterval": true
+    },
+    "equipmentPractice": {
+      "crowdSummary": {
+        "total": {
+          "max": 23,
+          "median": 19,
+          "p90": 23
+        },
+        "onCamera": {
+          "max": 23,
+          "median": 19,
+          "p90": 23
+        },
+        "visibleCrowd": {
+          "max": 23,
+          "median": 19,
+          "p90": 23
+        },
+        "near": {
+          "max": 23,
+          "median": 17,
+          "p90": 22
+        }
+      },
+      "upgrades": [
+        {
+          "at": 12.516133333333537,
+          "wall": 31470.299999999814,
+          "before": {
+            "owned": [
+              "lightning"
+            ],
+            "ranks": {
+              "ice": 0,
+              "wind": 0,
+              "fire": 0,
+              "lightning": 1
+            },
+            "level": 2
+          },
+          "study": {
+            "schools": 1,
+            "limit": 2,
+            "maxSchools": 3,
+            "maxRank": 2,
+            "champion": "唤潮铜铃",
+            "advanced": false
+          },
+          "choices": [
+            {
+              "id": "2:learn:ice",
+              "kind": "learn",
+              "title": "习得冰剑",
+              "spell": "ice"
+            },
+            {
+              "id": "2:learn:fire",
+              "kind": "learn",
+              "title": "习得火球",
+              "spell": "fire"
+            },
+            {
+              "id": "2:train:lightning",
+              "kind": "train",
+              "title": "雷电 · 2 阶",
+              "spell": "lightning"
+            }
+          ],
+          "selected": {
+            "id": "2:train:lightning",
+            "kind": "train",
+            "title": "雷电 · 2 阶",
+            "spell": "lightning"
+          },
+          "after": {
+            "owned": [
+              "lightning"
+            ],
+            "ranks": {
+              "ice": 0,
+              "wind": 0,
+              "fire": 0,
+              "lightning": 2
+            },
+            "level": 2,
+            "phase": "play"
+          }
+        },
+        {
+          "at": 22.190033333333187,
+          "wall": 44898.200000000186,
+          "before": {
+            "owned": [
+              "lightning"
+            ],
+            "ranks": {
+              "ice": 0,
+              "wind": 0,
+              "fire": 0,
+              "lightning": 2
+            },
+            "level": 3
+          },
+          "study": {
+            "schools": 1,
+            "limit": 2,
+            "maxSchools": 3,
+            "maxRank": 2,
+            "champion": "唤潮铜铃",
+            "advanced": false
+          },
+          "choices": [
+            {
+              "id": "3:learn:ice",
+              "kind": "learn",
+              "title": "习得冰剑",
+              "spell": "ice"
+            },
+            {
+              "id": "3:utility:stride",
+              "kind": "utility",
+              "title": "弹簧鞋跟",
+              "spell": null
+            },
+            {
+              "id": "3:learn:fire",
+              "kind": "learn",
+              "title": "习得火球",
+              "spell": "fire"
+            }
+          ],
+          "selected": {
+            "id": "3:learn:ice",
+            "kind": "learn",
+            "title": "习得冰剑",
+            "spell": "ice"
+          },
+          "after": {
+            "owned": [
+              "lightning",
+              "ice"
+            ],
+            "ranks": {
+              "ice": 1,
+              "wind": 0,
+              "fire": 0,
+              "lightning": 2
+            },
+            "level": 3,
+            "phase": "compose"
+          }
+        }
+      ],
+      "rayEvents": [
+        {
+          "id": 139,
+          "t": 11.016200000000131,
+          "type": "corridorRayWarn",
+          "origin": "gate",
+          "owner": null
+        },
+        {
+          "id": 160,
+          "t": 12.573466666666684,
+          "type": "corridorRayFire",
+          "origin": null,
+          "owner": null
+        }
+      ],
+      "storageUnchanged": true,
+      "passed": true
+    }
+  },
+  "sameCameraChapter1": {
+    "scope": "Actual opening of chapter one in each checked-out build, through the unmodified formal entry. Both start with cleared storage; only the starting RNG seed and browser clock are controlled. Native touches press start, move the physical onscreen stick right at 1.0 s, release at 1.8 s and pick the ice-sword upgrade. Full frames are captured under the normal gameplay camera with no debug overlay. These controlled-clock screenshots do not measure frame rate.",
+    "viewport": [
+      390,
+      844
+    ],
+    "chapter": "第一关 · 万色温室",
+    "inputSeed": 639021,
+    "targetGameSeconds": 18.1,
+    "physicalIPhone": false,
+    "W09": {
+      "commit": "6616218",
+      "entry": "wizard-lab/chapter-trial.html",
+      "screenshot": "garden-w09.png",
+      "servedFilesMatchedCommit": 49,
+      "observedGameSeconds": 18.09966666666692,
+      "playerXZ": [
+        0.6981818181818178,
+        2.3
+      ],
+      "playerHp": 80,
+      "camera": {
+        "position": [
+          7.047878055844702,
+          10.4,
+          11.064577387373744
+        ],
+        "target": [
+          1.148747400680792,
+          0.8,
+          0.6146846839386778
+        ],
+        "viewHeight": 31.379487179487178,
+        "fixedAngle": true
+      },
+      "alive": 2,
+      "submittedLivingMeshes": 2,
+      "newPackMembersAlive": 0,
+      "totalKills": 13,
+      "level": 2,
+      "choicesPlayed": [
+        [
+          17.56666666666695,
+          "冰剑 · 2 阶"
+        ]
+      ],
+      "overflow": 0,
+      "jsErrors": []
+    },
+    "W10": {
+      "commit": "5953b64",
+      "entry": "wizard-lab/chapter-trial.html",
+      "screenshot": "garden-w10.png",
+      "servedFilesMatchedCommit": 50,
+      "observedGameSeconds": 18.09966666666692,
+      "playerXZ": [
+        0.6981818181818178,
+        2.3
+      ],
+      "playerHp": 60,
+      "camera": {
+        "position": [
+          7.047878055844702,
+          10.4,
+          11.064577387373744
+        ],
+        "target": [
+          1.148747400680792,
+          0.8,
+          0.6146846839386778
+        ],
+        "viewHeight": 31.379487179487178,
+        "fixedAngle": true
+      },
+      "alive": 18,
+      "submittedLivingMeshes": 18,
+      "newPackMembersAlive": 12,
+      "totalKills": 21,
+      "level": 2,
+      "choicesPlayed": [
+        [
+          12.916666666666888,
+          "冰剑 · 2 阶"
+        ]
+      ],
+      "overflow": 0,
+      "jsErrors": []
+    }
+  },
+  "mobileWebKit": {
+    "reference": "5953b64",
+    "base": "https://wanxiang-cloud-tour.pages.dev",
+    "version": "W.10",
+    "dateUTC": "2026-12-03",
+    "environment": "Linux mobile WebKit. Real-time browser clock, actual on-screen taps and WebKit-native touchstart/move/end to operate the joystick. The game snapshot and storage receipts are read only.",
+    "physicalIPhone": false,
+    "wechatDevice": false,
+    "viewports": [
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        640
+      ]
+    ],
+    "flows": {
+      "density": {
+        "sameSeed": 90412,
+        "policy": "默认分岔杖；5秒时对角拖动约0.5秒，升级优先雷电二阶、其次生存。屏内计数投影真实活体中心到当前正交相机，中央区域取0.17–0.83屏高。",
+        "moved": {
+          "nativeInput": {
+            "x": 0.37743204598514835,
+            "y": 0.5579430244997845,
+            "active": true
+          },
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.4081449849367807,
+            2.8979072784935447
+          ],
+          "moved": 0.7239
+        },
+        "picks": [
+          {
+            "t": 8.3,
+            "choice": "2:train:lightning",
+            "offered": [
+              "习得冰剑",
+              "习得火球",
+              "雷电 · 2 阶"
+            ],
+            "hint": "本局先选两系。击败唤潮铜铃，开放第三系与三阶精修。"
+          },
+          {
+            "t": 16.74,
+            "choice": "3:utility:stride",
+            "offered": [
+              "习得冰剑",
+              "弹簧鞋跟",
+              "习得火球"
+            ],
+            "hint": "本局先选两系。击败唤潮铜铃，开放第三系与三阶精修。"
+          }
+        ],
+        "series": [
+          {
+            "t": 0.18,
+            "level": 1,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 0,
+            "live": 6,
+            "viewport": 6,
+            "central": 6,
+            "pack": 0,
+            "near": 4,
+            "drawCalls": 29,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 1.09,
+            "level": 1,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 0,
+            "live": 6,
+            "viewport": 6,
+            "central": 6,
+            "pack": 0,
+            "near": 6,
+            "drawCalls": 30,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 2.02,
+            "level": 1,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 0,
+            "live": 7,
+            "viewport": 7,
+            "central": 7,
+            "pack": 0,
+            "near": 7,
+            "drawCalls": 32,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 3.26,
+            "level": 1,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 4,
+            "live": 9,
+            "viewport": 9,
+            "central": 9,
+            "pack": 5,
+            "near": 9,
+            "drawCalls": 31,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 4.03,
+            "level": 1,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 4,
+            "live": 10,
+            "viewport": 10,
+            "central": 10,
+            "pack": 5,
+            "near": 9,
+            "drawCalls": 33,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 5.07,
+            "level": 1,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 5,
+            "live": 14,
+            "viewport": 14,
+            "central": 14,
+            "pack": 9,
+            "near": 13,
+            "drawCalls": 32,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 6.11,
+            "level": 1,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 8,
+            "live": 12,
+            "viewport": 12,
+            "central": 12,
+            "pack": 8,
+            "near": 11,
+            "drawCalls": 32,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 7.04,
+            "level": 1,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 9,
+            "live": 19,
+            "viewport": 19,
+            "central": 19,
+            "pack": 13,
+            "near": 19,
+            "drawCalls": 31,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 8,
+            "level": 1,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 11,
+            "live": 18,
+            "viewport": 18,
+            "central": 18,
+            "pack": 11,
+            "near": 17,
+            "drawCalls": 33,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 9.08,
+            "level": 2,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 14,
+            "live": 15,
+            "viewport": 15,
+            "central": 15,
+            "pack": 9,
+            "near": 15,
+            "drawCalls": 31,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 10.05,
+            "level": 2,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 18,
+            "live": 12,
+            "viewport": 12,
+            "central": 12,
+            "pack": 6,
+            "near": 12,
+            "drawCalls": 32,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 11.01,
+            "level": 2,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 80,
+            "kills": 20,
+            "live": 11,
+            "viewport": 11,
+            "central": 11,
+            "pack": 4,
+            "near": 11,
+            "drawCalls": 32,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": [
+              [
+                58,
+                null,
+                "warning"
+              ]
+            ]
+          },
+          {
+            "t": 12.07,
+            "level": 2,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 78,
+            "kills": 22,
+            "live": 10,
+            "viewport": 10,
+            "central": 10,
+            "pack": 3,
+            "near": 9,
+            "drawCalls": 34,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": [
+              [
+                58,
+                null,
+                "warning"
+              ]
+            ]
+          },
+          {
+            "t": 13.03,
+            "level": 2,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 76,
+            "kills": 24,
+            "live": 8,
+            "viewport": 8,
+            "central": 8,
+            "pack": 1,
+            "near": 7,
+            "drawCalls": 30,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 14.07,
+            "level": 2,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 70,
+            "kills": 27,
+            "live": 8,
+            "viewport": 8,
+            "central": 8,
+            "pack": 0,
+            "near": 8,
+            "drawCalls": 30,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 15.03,
+            "level": 2,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 66,
+            "kills": 28,
+            "live": 13,
+            "viewport": 13,
+            "central": 13,
+            "pack": 5,
+            "near": 13,
+            "drawCalls": 31,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 16.09,
+            "level": 2,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 62,
+            "kills": 32,
+            "live": 15,
+            "viewport": 15,
+            "central": 15,
+            "pack": 10,
+            "near": 15,
+            "drawCalls": 33,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 17.06,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 62,
+            "kills": 34,
+            "live": 13,
+            "viewport": 13,
+            "central": 13,
+            "pack": 8,
+            "near": 13,
+            "drawCalls": 31,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 18.01,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 62,
+            "kills": 35,
+            "live": 18,
+            "viewport": 18,
+            "central": 18,
+            "pack": 12,
+            "near": 18,
+            "drawCalls": 32,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 19,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 62,
+            "kills": 39,
+            "live": 15,
+            "viewport": 15,
+            "central": 15,
+            "pack": 11,
+            "near": 15,
+            "drawCalls": 33,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 20.04,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 62,
+            "kills": 41,
+            "live": 13,
+            "viewport": 13,
+            "central": 13,
+            "pack": 11,
+            "near": 13,
+            "drawCalls": 33,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 21.04,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 60,
+            "kills": 42,
+            "live": 15,
+            "viewport": 15,
+            "central": 15,
+            "pack": 10,
+            "near": 15,
+            "drawCalls": 32,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 22.01,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 58,
+            "kills": 43,
+            "live": 15,
+            "viewport": 15,
+            "central": 15,
+            "pack": 9,
+            "near": 15,
+            "drawCalls": 30,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 23.1,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 56,
+            "kills": 47,
+            "live": 12,
+            "viewport": 12,
+            "central": 12,
+            "pack": 7,
+            "near": 12,
+            "drawCalls": 31,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 24.01,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 52,
+            "kills": 49,
+            "live": 10,
+            "viewport": 10,
+            "central": 10,
+            "pack": 5,
+            "near": 10,
+            "drawCalls": 31,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 25.02,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 44,
+            "kills": 52,
+            "live": 8,
+            "viewport": 8,
+            "central": 8,
+            "pack": 3,
+            "near": 7,
+            "drawCalls": 31,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 26.01,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 40,
+            "kills": 54,
+            "live": 12,
+            "viewport": 12,
+            "central": 12,
+            "pack": 6,
+            "near": 12,
+            "drawCalls": 32,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          },
+          {
+            "t": 27.05,
+            "level": 3,
+            "ready": true,
+            "phase": "play",
+            "owned": [
+              "lightning"
+            ],
+            "study": {
+              "schools": 1,
+              "limit": 2,
+              "maxSchools": 3,
+              "maxRank": 2,
+              "champion": "唤潮铜铃",
+              "advanced": false
+            },
+            "hp": 36,
+            "kills": 56,
+            "live": 13,
+            "viewport": 13,
+            "central": 13,
+            "pack": 5,
+            "near": 13,
+            "drawCalls": 32,
+            "poolOverflows": 0,
+            "creatureDrops": 0,
+            "rays": []
+          }
+        ],
+        "maxViewport": 19,
+        "avgViewport": 12.04,
+        "maxCentral": 19,
+        "maxOverflows": 0,
+        "rayEvents": [
+          {
+            "id": 157,
+            "t": 11.01,
+            "type": "corridorRayWarn",
+            "origin": "gate",
+            "owner": null
+          },
+          {
+            "id": 178,
+            "t": 12.57,
+            "type": "corridorRayFire",
+            "owner": null
+          }
+        ],
+        "practiceUntouched": true,
+        "touch": {
+          "start": 4,
+          "move": 2,
+          "end": 4,
+          "untrusted": 0
+        }
+      },
+      "fresh-growth": {
+        "chapter": 1,
+        "beginWith": "ice",
+        "moved": {
+          "nativeInput": {
+            "x": 0.37743204598514835,
+            "y": 0.5579430244997845,
+            "active": true
+          },
+          "from": [
+            0,
+            2.3
+          ],
+          "to": [
+            0.4737527041205584,
+            3.00033008435213
+          ],
+          "moved": 0.8455
+        },
+        "firstLevelUp": {
+          "t": 12.01,
+          "choices": [
+            {
+              "id": "2:learn:wind",
+              "kind": "learn",
+              "spell": "wind",
+              "title": "习得旋风"
+            },
+            {
+              "id": "2:learn:fire",
+              "kind": "learn",
+              "spell": "fire",
+              "title": "习得火球"
+            },
+            {
+              "id": "2:train:ice",
+              "kind": "train",
+              "spell": "ice",
+              "title": "冰剑 · 2 阶"
+            }
+          ],
+          "hint": "本局先选两系。击败晶冠菇卫，开放三阶精修。"
+        },
+        "afterBinding": {
+          "owned": [
+            "ice",
+            "wind"
+          ],
+          "study": {
+            "schools": 2,
+            "limit": 2,
+            "maxSchools": 2,
+            "maxRank": 2,
+            "champion": "晶冠菇卫",
+            "advanced": false
+          }
+        },
+        "nextLevelUp": {
+          "t": 23.15,
+          "choices": [
+            {
+              "id": "3:train:ice",
+              "kind": "train",
+              "spell": "ice",
+              "title": "冰剑 · 2 阶"
+            },
+            {
+              "id": "3:utility:vitality",
+              "kind": "utility",
+              "title": "补帽花蜜"
+            },
+            {
+              "id": "3:train:wind",
+              "kind": "train",
+              "spell": "wind",
+              "title": "旋风 · 2 阶"
+            }
+          ],
+          "hint": "本局先选两系。击败晶冠菇卫，开放三阶精修。"
+        },
+        "afterTraining": {
+          "ranks": {
+            "ice": 2,
+            "wind": 1,
+            "fire": 0
+          },
+          "study": {
+            "schools": 2,
+            "limit": 2,
+            "maxSchools": 2,
+            "maxRank": 2,
+            "champion": "晶冠菇卫",
+            "advanced": false
+          }
+        },
+        "chapterReceiptUntouched": false,
+        "touch": {
+          "start": 7,
+          "move": 2,
+          "end": 7,
+          "untrusted": 0
+        }
+      },
+      "earned-one": {
+        "chapter": 2,
+        "loadout": "fork",
+        "actualHit": {
+          "target": 6,
+          "time": 0.7846666666666676,
+          "damage": 1.9549999999999998,
+          "source": "lightning"
+        },
+        "afterDeploy": {
+          "enabled": true,
+          "charges": 0,
+          "attractedCount": 0,
+          "active": {
+            "id": 10,
+            "x": 1.1838809827128007,
+            "y": 1.2995371977074939,
+            "age": 0,
+            "remaining": 5,
+            "duration": 5,
+            "radius": 5.5,
+            "targetIds": []
+          }
+        },
+        "smallScreenBounds": {
+          "start": {
+            "x": 35,
+            "y": 568.75,
+            "width": 250,
+            "height": 48
+          },
+          "tip": {
+            "x": 163.5,
+            "y": 493.25,
+            "width": 121.5,
+            "height": 44
+          }
+        },
+        "priorReceiptsIntact": true,
+        "storedTipAfterReload": "fork",
+        "priorVictoryCount": 1,
+        "priorProfileDigest": "0f9fe12b4fa4446f6f82c9e8789ee448f7d335f2981f2adceda8b9be82f71bf3",
+        "touch": {
+          "start": 4,
+          "move": 0,
+          "end": 4,
+          "untrusted": 0
+        }
+      },
+      "earned-two": {
+        "chapter": 3,
+        "actualMirrorHit": {
+          "target": 3,
+          "time": 1.4026666666666667,
+          "damage": 0.7200000000000001,
+          "source": "sword"
+        },
+        "tip": "plain",
+        "lureCharges": 1,
+        "visibleClockhouse": true,
+        "priorVictoryCount": 2,
+        "priorProfileDigest": "1f39c94aa396135f19b9bd251e289decfd31fd72385c7d12162c9485e9d3ef4f",
+        "touch": {
+          "start": 3,
+          "move": 0,
+          "end": 3,
+          "untrusted": 0
+        }
+      },
+      "wind": {
+        "chapter": 2,
+        "practice": true,
+        "chain": [
+          "wind",
+          "fire"
+        ],
+        "actualHit": {
+          "target": 6,
+          "time": 1.3476666666666672,
+          "damage": 1.1440000000000001,
+          "source": "ember-stream"
+        },
+        "priorStorageIntact": true,
+        "priorVictoryCount": 1,
+        "priorProfileDigest": "0f9fe12b4fa4446f6f82c9e8789ee448f7d335f2981f2adceda8b9be82f71bf3",
+        "touch": {
+          "start": 1,
+          "move": 0,
+          "end": 1,
+          "untrusted": 0
+        }
+      },
+      "queen": {
+        "chapter": 2,
+        "practice": true,
+        "chain": [
+          "lightning",
+          "ice"
+        ],
+        "actualHit": {
+          "target": 7,
+          "time": 0.7740000000000008,
+          "damage": 3.864,
+          "source": "lightning"
+        },
+        "priorStorageIntact": true,
+        "priorVictoryCount": 1,
+        "priorProfileDigest": "0f9fe12b4fa4446f6f82c9e8789ee448f7d335f2981f2adceda8b9be82f71bf3",
+        "touch": {
+          "start": 1,
+          "move": 0,
+          "end": 1,
+          "untrusted": 0
+        }
+      }
+    },
+    "errors": [],
+    "shaderErrors": [],
+    "requestsFailed": [],
+    "contextsLost": [],
+    "passed": true,
+    "browser": "26.5",
+    "verifiedAssetCounts": {
+      "density": 50,
+      "fresh-growth": 50,
+      "earned-one": 50,
+      "earned-two": 50,
+      "wind": 51,
+      "queen": 51
+    }
+  },
+  "formalFirstVictoryControlledClock": {
+    "pass": true,
+    "scope": "W10 formal chapter one from empty storage. 390x844 Chromium native touches with 200 ms controlled game-clock steps. Earned XP, damage and end screens through normal inputs. No storage writes or injected game objects.",
+    "picks": [
+      {
+        "study": {
+          "schools": 1,
+          "limit": 2,
+          "maxSchools": 2,
+          "maxRank": 2,
+          "champion": "晶冠菇卫",
+          "advanced": false
+        },
+        "ranksAfter": {
+          "ice": 1,
+          "wind": 1,
+          "fire": 0
+        },
+        "ownedAfter": [
+          "ice",
+          "wind"
+        ],
+        "time": 16.54,
+        "selected": "习得旋风",
+        "hp": 80,
+        "choices": [
+          "习得旋风",
+          "习得火球",
+          "冰剑 · 2 阶"
+        ]
+      },
+      {
+        "study": {
+          "schools": 2,
+          "limit": 2,
+          "maxSchools": 2,
+          "maxRank": 3,
+          "champion": "晶冠菇卫",
+          "advanced": true
+        },
+        "ranksAfter": {
+          "ice": 2,
+          "wind": 1,
+          "fire": 0
+        },
+        "ownedAfter": [
+          "ice",
+          "wind"
+        ],
+        "time": 89.35,
+        "selected": "冰剑 · 2 阶",
+        "hp": 80,
+        "choices": [
+          "旋风 · 2 阶",
+          "节奏齿轮",
+          "冰剑 · 2 阶"
+        ]
+      },
+      {
+        "study": {
+          "schools": 2,
+          "limit": 2,
+          "maxSchools": 2,
+          "maxRank": 3,
+          "champion": "晶冠菇卫",
+          "advanced": true
+        },
+        "ranksAfter": {
+          "ice": 3,
+          "wind": 1,
+          "fire": 0
+        },
+        "ownedAfter": [
+          "ice",
+          "wind"
+        ],
+        "time": 105.67,
+        "selected": "冰剑 · 3 阶",
+        "hp": 80,
+        "choices": [
+          "冰剑 · 3 阶",
+          "弹簧鞋跟",
+          "旋风 · 2 阶"
+        ]
+      },
+      {
+        "study": {
+          "schools": 2,
+          "limit": 2,
+          "maxSchools": 2,
+          "maxRank": 3,
+          "champion": "晶冠菇卫",
+          "advanced": true
+        },
+        "ranksAfter": {
+          "ice": 3,
+          "wind": 2,
+          "fire": 0
+        },
+        "ownedAfter": [
+          "ice",
+          "wind"
+        ],
+        "time": 142.17,
+        "selected": "旋风 · 2 阶",
+        "hp": 80,
+        "choices": [
+          "旋风 · 2 阶",
+          "弹簧鞋跟",
+          "节奏齿轮"
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "phase": "won",
+        "t": 294.97966666671965,
+        "hp": 80,
+        "kills": 108,
+        "bossDamage": 100,
+        "campaign": {
+          "unlockedChapter": 2,
+          "lightningUnlocked": true,
+          "equipmentUnlocked": true,
+          "staffTip": "plain",
+          "mirrorUnlocked": false,
+          "towerSealUnlocked": false,
+          "completedChapters": [
+            1
+          ],
+          "completedExperiments": [],
+          "persistent": true
+        },
+        "experiment": {
+          "id": "wind-order",
+          "label": "把冰剑和旋风换序，两种组合各施放一次",
+          "target": 2,
+          "current": 1,
+          "done": false
+        },
+        "champions": [
+          {
+            "kind": "garden",
+            "name": "晶冠菇卫",
+            "id": 122,
+            "spawned": true,
+            "defeated": true
+          }
+        ]
+      }
+    ],
+    "equippedCombos": null,
+    "studyOpened": {
+      "t": 89.35,
+      "ranks": {
+        "ice": 1,
+        "wind": 1,
+        "fire": 0
+      },
+      "study": {
+        "schools": 2,
+        "limit": 2,
+        "maxSchools": 2,
+        "maxRank": 3,
+        "champion": "晶冠菇卫",
+        "advanced": true
+      },
+      "champions": [
+        {
+          "kind": "garden",
+          "name": "晶冠菇卫",
+          "id": 122,
+          "spawned": true,
+          "defeated": true
+        }
+      ]
+    },
+    "nextChapter": {
+      "number": 2,
+      "practice": false,
+      "tip": "fork",
+      "lureCharges": 1,
+      "realSplitCasts": 1,
+      "progress": {
+        "unlockedChapter": 2,
+        "lightningUnlocked": true,
+        "equipmentUnlocked": true,
+        "staffTip": "fork",
+        "mirrorUnlocked": false,
+        "towerSealUnlocked": false,
+        "completedChapters": [
+          1
+        ],
+        "completedExperiments": [],
+        "persistent": true
+      }
+    },
+    "reloadProgress": {
+      "unlockedChapter": 2,
+      "lightningUnlocked": true,
+      "equipmentUnlocked": true,
+      "staffTip": "fork",
+      "mirrorUnlocked": false,
+      "towerSealUnlocked": false,
+      "completedChapters": [
+        1
+      ],
+      "completedExperiments": [],
+      "persistent": true
+    },
+    "pics": {
+      "elite-mastery": {
+        "time": 89.35,
+        "hp": 80,
+        "enemies": [],
+        "phase": "upgrade"
+      },
+      "first-rank-three": {
+        "time": 105.67,
+        "hp": 80,
+        "enemies": [],
+        "phase": "upgrade"
+      },
+      "boss-fight": {
+        "time": 256.58,
+        "hp": 80,
+        "enemies": [],
+        "phase": "play"
+      },
+      "result-1": {
+        "time": 294.98,
+        "hp": 80,
+        "enemies": [],
+        "phase": "won"
+      },
+      "win-loadout": {
+        "time": 294.98,
+        "hp": 80,
+        "enemies": [],
+        "phase": "won"
+      }
+    },
+    "contextLost": [],
+    "observedInputActions": 379,
+    "pageErrors": [],
+    "consoleErrors": [],
+    "requestsFailed": [],
+    "matches": true,
+    "error": null,
+    "ref": "5953b64",
+    "assetCount": 50,
+    "physicalIPhone": false,
+    "wechatDevice": false,
+    "clockControlled": true
+  },
+  "formalSecondChapterControlledClock": {
+    "scope": "Formal chapter 2, existing earned chapter-1 profile. Mobile Chromium 390x844; screen taps and joystick with controlled browser clock, game observed read-only.",
+    "url": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10",
+    "selections": [
+      {
+        "seconds": 18.97,
+        "cards": [
+          "习得冰剑",
+          "习得旋风",
+          "雷电 · 2 阶"
+        ],
+        "choice": "习得冰剑"
+      },
+      {
+        "seconds": 43.2,
+        "cards": [
+          "冰剑 · 2 阶",
+          "补帽花蜜",
+          "雷电 · 2 阶"
+        ],
+        "choice": "雷电 · 2 阶"
+      },
+      {
+        "seconds": 69.18,
+        "cards": [
+          "冰剑 · 2 阶",
+          "节奏齿轮",
+          "补帽花蜜"
+        ],
+        "choice": "补帽花蜜"
+      },
+      {
+        "seconds": 84.22,
+        "cards": [
+          "习得火球",
+          "雷电 · 3 阶",
+          "补帽花蜜"
+        ],
+        "choice": "习得火球"
+      }
+    ],
+    "beforeBell": {
+      "seconds": 83.38,
+      "spells": [
+        "lightning",
+        "ice"
+      ],
+      "ranks": {
+        "ice": 1,
+        "wind": 0,
+        "fire": 0,
+        "lightning": 2
+      },
+      "kills": 73
+    },
+    "afterBell": {
+      "seconds": 84.22,
+      "cap": 3,
+      "rankCap": 3,
+      "elite": {
+        "kind": "summoner",
+        "name": "唤潮铜铃",
+        "id": 143,
+        "spawned": true,
+        "defeated": true
+      },
+      "choices": [
+        "习得火球",
+        "雷电 · 3 阶",
+        "补帽花蜜"
+      ]
+    },
+    "actualThreeSchoolCast": {
+      "seconds": 85.6,
+      "spellChain": [
+        "lightning",
+        "ice",
+        "fire"
+      ],
+      "hp": 29,
+      "kills": 82
+    },
+    "nativeJoystickEvents": 77,
+    "pageErrors": [],
+    "requestErrors": [],
+    "contextLost": [],
+    "files": 50,
+    "assetMismatch": [],
+    "pass": true
+  }
+}

@@ -1,3 +1,15 @@
+# 凤鸣山门｜项目状态 V1.79
+
+**怪诞小法师 W.10 · 怪潮与法术专修**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10) · [第二关装备练习](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10&practice=gear) · [原速录像与同机位对照](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w10/)
+
+运行源 `5953b64`。旧版的每局可学数量等于已解锁书页数，两关胜利的存档可以重回第一关学完五系。现在第一关整局最多修两系，冰剑开局首次升级可以选择风、火或冰剑二阶。击败晶冠菇卫后可修三阶。回廊和钟楼分别由唤潮铜铃、双面司钟守护第三个学系与三阶精修。接近指定精英会优先瞄准。永久书页、累计收割解锁的余烬杖与已有装备沿用旧档，玩家自行决定施法顺序及是否重复同系符文。[修习对照](../../wizard-lab/evidence/w10/study.json)
+
+三章增加从一侧分队进场的轻型怪。正面怪群已经贴身或进入首领阶段时，队伍会留出空当。相同五个种子、相同起手与走位策略下，首分钟击杀中位数分别由 44、57、47 提高到 84、102、110。回廊的机关预警现在能看见实际光纹起点的晶镜，蛾后瞄准另有提示。[五种子怪潮记录](../../wizard-lab/evidence/w10/crowds.json)
+
+390×844 正式第一关对照使用同一种子、同一出生点和相同摇杆输入。第 18.10 秒两版都已取得冰剑二阶，旧版场上存活 2 只、累计击杀 13 只，新版存活 18 只、累计击杀 21 只。云端 Chromium 的 17 秒原速录像从冰剑单发录到首次选旋风、组合后施放冰风剑轮。软件渲染战斗画面实测 19.21 帧/秒，含选卡停顿的全片为 15.88 帧/秒。
+
+公网正式第一关用空存档实际击败晶冠菇卫，4 分 55 秒击败花园守卫，换上分岔杖头进入第二关。公网正式第二关另沿用已有首胜存档，用浏览器受控时钟与触控摇杆实走。在 1:23 仍只有雷和冰，1:24 击败唤潮铜铃后升级可选火球或雷电三阶，1:26 已实际施放雷、冰、火三系组合。移动 WebKit 在两种手机画幅完成六条路线，装备试玩前 28 秒的逐秒屏内活怪从平均 4.21 只升到 12.04 只，峰值从 7 只升到 19 只。59 项自动测试通过。未测试实体 iPhone 或微信真机。[整屏对照与实测](../../wizard-lab/evidence/w10/)
+
 # 凤鸣山门｜项目状态 V1.78
 
 **怪诞小法师 W.09 · 杖头与诱饵**（2026-12-03）。[直接试装备](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w09&practice=gear) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w09) · [14 秒触控录像与实测记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w09/)
