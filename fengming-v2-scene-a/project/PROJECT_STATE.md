@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.87
+
+**怪诞小法师 W.18 · 守界精英与首领追击**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18) · [第三关倒影钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=wards&chapter=3) · [直接练习蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=queen) · [手机画幅实录与测试](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w18/)
+
+运行源 `158b72a`。三关 15 名守界精英和三位首领已加强。独守精英有半血追击，回廊铜铃会锁地回震，钟楼守卫会前移钟波。温室横扫可接追身棘根，蛾后残血时在第一束出手后重新锁定第二束，钟王的第三拍在新位置给出完整预警。
+
+钟楼同路线、五个固定种子、开局 25 秒的普通怪出生均值从 92.2 降至 81.0，法师五米内的普通怪均值从 18.74 降至 15.02。前两关同路线普通怪出生与近身计数保持一致。122 项自动测试通过。[钟楼怪潮对照数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w18/tower-density.json)
+
+公网 390×844 云端 Chromium 实测钟楼双守卫与蛾后低血量二次瞄准，两段连续 15 秒触控实录的渲染帧率分别为 19.64、23.81 FPS。实体 iPhone、微信真机尚未实测。
+
 # 凤鸣山门｜项目状态 V1.86
 
 **怪诞小法师 W.17 · 怪潮与反咒瓶**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a) · [独立试玩回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=wards&chapter=2) · [蛾后练习](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=queen) · [同种子三关战斗记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w17/balance.json)

@@ -1,0 +1,233 @@
+{
+  "method": "正式战役的实地战斗逻辑。三关各用五个固定种子，从正常出生点沿中心八字路线行走 25 秒，60Hz 输入。每秒记录一次存活普通怪（含普通射手），累计统计出生事件并排除守界精英和首领。自动攻击与升级均生效，未更改生命或敌人。钟楼行走 40.54 米。",
+  "beforeRef": "66fde85",
+  "chapters": [
+    {
+      "chapter": 1,
+      "seeds": [
+        16042,
+        16063,
+        17043,
+        18420,
+        18008
+      ],
+      "allCompleted25Seconds": true,
+      "pathMeters": 40.544,
+      "ordinarySpawned": {
+        "before": 45,
+        "after": 45,
+        "changePercent": 0.0,
+        "bySeed": {
+          "before": [
+            47,
+            47,
+            42,
+            44,
+            45
+          ],
+          "after": [
+            47,
+            47,
+            42,
+            44,
+            45
+          ]
+        }
+      },
+      "meanOrdinaryWithin5m": {
+        "before": 17.94,
+        "after": 17.94,
+        "changePercent": 0.0,
+        "bySeed": {
+          "before": [
+            19,
+            18.4,
+            16.72,
+            17.36,
+            18.24
+          ],
+          "after": [
+            19,
+            18.4,
+            16.72,
+            17.36,
+            18.24
+          ]
+        }
+      },
+      "meanOrdinaryOnMap": {
+        "before": 19.74,
+        "after": 19.74,
+        "changePercent": 0.0,
+        "bySeed": {
+          "before": [
+            20.68,
+            19.92,
+            18.88,
+            19.04,
+            20.2
+          ],
+          "after": [
+            20.68,
+            19.92,
+            18.88,
+            19.04,
+            20.2
+          ]
+        }
+      },
+      "perSecondCountsIdentical": true
+    },
+    {
+      "chapter": 2,
+      "seeds": [
+        16043,
+        16064,
+        17044,
+        18421,
+        18009
+      ],
+      "allCompleted25Seconds": true,
+      "pathMeters": 40.407,
+      "ordinarySpawned": {
+        "before": 62.6,
+        "after": 62.6,
+        "changePercent": 0.0,
+        "bySeed": {
+          "before": [
+            59,
+            59,
+            62,
+            68,
+            65
+          ],
+          "after": [
+            59,
+            59,
+            62,
+            68,
+            65
+          ]
+        }
+      },
+      "meanOrdinaryWithin5m": {
+        "before": 12.8,
+        "after": 12.8,
+        "changePercent": 0.0,
+        "bySeed": {
+          "before": [
+            12.4,
+            12.2,
+            14.24,
+            13.16,
+            12
+          ],
+          "after": [
+            12.4,
+            12.2,
+            14.24,
+            13.16,
+            12
+          ]
+        }
+      },
+      "meanOrdinaryOnMap": {
+        "before": 16.85,
+        "after": 16.85,
+        "changePercent": 0.0,
+        "bySeed": {
+          "before": [
+            15.68,
+            16.16,
+            18,
+            17.68,
+            16.72
+          ],
+          "after": [
+            15.68,
+            16.16,
+            18,
+            17.68,
+            16.72
+          ]
+        }
+      },
+      "perSecondCountsIdentical": true
+    },
+    {
+      "chapter": 3,
+      "seeds": [
+        16044,
+        16065,
+        17045,
+        18422,
+        18010
+      ],
+      "allCompleted25Seconds": true,
+      "pathMeters": 40.544,
+      "ordinarySpawned": {
+        "before": 92.2,
+        "after": 81,
+        "changePercent": -12.1,
+        "bySeed": {
+          "before": [
+            96,
+            95,
+            93,
+            86,
+            91
+          ],
+          "after": [
+            86,
+            86,
+            75,
+            80,
+            78
+          ]
+        }
+      },
+      "meanOrdinaryWithin5m": {
+        "before": 18.74,
+        "after": 15.02,
+        "changePercent": -19.9,
+        "bySeed": {
+          "before": [
+            18.6,
+            18.92,
+            19.52,
+            18.04,
+            18.64
+          ],
+          "after": [
+            16.52,
+            13.4,
+            14.52,
+            14.72,
+            15.92
+          ]
+        }
+      },
+      "meanOrdinaryOnMap": {
+        "before": 21.49,
+        "after": 17.43,
+        "changePercent": -18.9,
+        "bySeed": {
+          "before": [
+            20.96,
+            21.36,
+            22.72,
+            21.64,
+            20.76
+          ],
+          "after": [
+            18.36,
+            16.48,
+            17.16,
+            17,
+            18.16
+          ]
+        }
+      }
+    }
+  ]
+}

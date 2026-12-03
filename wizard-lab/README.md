@@ -1,3 +1,11 @@
+# W.18 · 守界精英与首领追击
+
+[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18) · [直达钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=wards&chapter=3) · [练习镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w18&practice=queen) · [手机画幅实录与难度对照](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w18/)
+
+单独守界的冲锋、震地精英在半血时有一次快速追击，仍会提前标出危险范围。回廊铜铃召唤后会锁定一处落点回震。钟楼精英会把钟波往玩家的行进方向送，双守卫轮流出手。
+
+花园守卫生命降到三分之二后，横扫也能接第二次破土。蛾后进入最后 40% 生命时，第一道光轨发射后才会重新瞄准下一束。钟王在 55% 生命开始使用第三拍，新的金圈、钟声和 1.1 秒预警会提示它换了钟心。钟楼普通怪减少，首领援兵每批由六只减至五只。
+
 # W.17 · 怪潮与反咒瓶
 
 [继续正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a) · [独立试玩琉璃回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=wards&chapter=2) · [直接练习镜翅蛾后](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w17a&practice=queen) · [原速实录与实测](evidence/w17/) · [同种子难度对照](evidence/w17/balance.json)
