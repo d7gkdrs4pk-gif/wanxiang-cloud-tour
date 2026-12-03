@@ -2,9 +2,9 @@
 
 玩家扮演一名边走边扭、帽子几乎要掉下来的小法师。在一座明亮的彩色花园里，靠走位把怪群引到合适的位置，再把这局学会的法术接在同一把杖上。第一发冰剑就该好看。到守卫出现时，玩家应该能说出自己改过哪两个连接，以及为什么这样打。
 
-## 章节冒险 · W.10
+## 章节冒险 · W.11
 
-两次首胜分别开放雷电和镜像，玩家能把刚获得的书页带到下一关。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10) · [单独试玩第二关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10&practice=2) · [单独试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10&practice=3)
+两次首胜分别开放雷电和镜像，玩家能把刚获得的书页带到下一关。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11) · [单独试玩第二关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11&practice=2) · [单独试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11&practice=3)
 
 | 关卡 | 局内选择 | 通关与下一步 |
 | --- | --- | --- |
@@ -15,6 +15,12 @@
 首胜把新法术永久写入可选法术池。每局重新学习和精修。选做实验按实际施放、实际扣血判定，完成后即使倒下或主动收杖，也可以在结算时保存发现。正式试玩观察首胜后是否主动续关、第二关首分钟是否重编法术、阵亡原因与通关后是否带镜像重玩。跨局金币商店排在有可选法杖或外观商品的阶段。
 
 精英守护当局的修习上限。新的书页扩充以后各局的备选元素。温室与回廊首次突破时会补足当前等级的经验，当场就能选一次升级。钟楼先选择遗物，再按累计经验升级。首关可用二阶同系符文重复、换序，或下一局改走另一个学派。正式冒险累计收割 12 只怪后，余烬杖也可用于起手。先头小怪按批进场，精英和首领留有独立的战斗空间。[实玩与数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w10/)
+
+## 第二关 · 铜桥上的两次选择
+
+同一对一阶书页提供两种不同的战斗目标。冰剑在前时，可以把冰壳留在桥头，把后一批追兵引到同一处，追求一次放电击中多只。雷电在前时，可以让链末在迎敌的一侧落成冰堤，为移动换时间。精英和首领仍有各自的行动规则。正式书页、生命与正常施法在整个遭遇中延续，独立练习提供可直接重试的两批来敌。原有发条蛙可以用于聚怪，也可以留着脱身。
+
+结算记录真实战果以及反序再试的入口。接下来的真人试玩要观察体验过两种效果的人会不会主动再开、会带哪一套去正式回廊，以及同一套法术第二次打时是否主动改变走位。当前浏览器验证覆盖了操作链路。[试玩与实测](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w11/)
 
 ## 一局怎样玩，为什么再来一局
 

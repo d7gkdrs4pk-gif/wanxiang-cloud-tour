@@ -1,3 +1,11 @@
+# W.11 · 冰雷桥头
+
+[试玩铜桥两种咒序](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11&practice=bridge) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11) · [原速实玩与测试记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w11/)
+
+冰剑接雷电会把冰壳种在命中处。把后一批怪引进来，冰壳就会向周围放电。雷电接冰剑会在雷链最后命中的位置结成一道冰堤，普通追兵会被拦住，法师能从旁边绕开。独立桥头练习从相同的两页一阶法术、同一座铜桥和同样的两批敌人开始，结算后可一键换序再试。
+
+正式第二关接入了铜桥遭遇。法术仍通过正常升级取得。在冒险结算中可保存下局想试的顺序，下一局学齐两系后可一键装配。独立练习使用临时状态。
+
 # W.10 · 怪潮与法术专修
 
 [进入正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10) · [独立试玩第二关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10&practice=gear) · [原速实录与新旧整屏对照](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w10/)

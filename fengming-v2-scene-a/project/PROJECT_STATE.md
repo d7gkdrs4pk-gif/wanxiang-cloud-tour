@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.80
+
+**怪诞小法师 W.11 · 冰雷桥头**（2026-12-03）。[两种咒序直接试玩](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11&practice=bridge) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w11) · [两段原速录像与实测记录](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w11/)
+
+运行源 `5b13d6e`。正式第二关新增铜桥遭遇和与场景共用位置的桥墩。靠近桥头会引出两批追兵，玩家也可以绕过。伏雷冰壳在冰剑命中处留壳，后一只追兵接近才会向周围放电，一次最多击中八只。本体每 3.8 秒可再埋一枚冰壳，期间冰剑仍会出手。霜锁雷链在每道直接雷链的末端形成 1.8 秒的冰堤，普通怪向里前进时受到实际阻挡。分岔杖头和镜像按各自实际命中点工作。
+
+独立练习固定同一桥头、两种一阶法术，结算可按「换序再试」。正式回廊同样从雷电起手，通过正常升级学习冰剑。玩家在正式结算可以选定下局配方，书签跨刷新有效，重新学齐两系后才可一键装配。练习不会写入正式手记。
+
+390×844 云端 Chromium 的两次公网触控都清退了 14 只追兵。冰壳单次最高击中 7 只，战斗软件渲染实测 21.96 帧/秒。霜锁单道最高拦下 5 只，实测 23.87 帧/秒。两条入口均保留游戏原声录像和实际伤害/拦截记录。公网移动 WebKit 在 320×640 和 390×844 下跑通五条路线。正式旧档用经验学冰，结算记下反序，刷新后书签保留。新局重新学冰，装配后首枚冰壳实际打中 6 只。72 项自动测试通过。实体 iPhone 与微信真机尚未测试。
+
 # 凤鸣山门｜项目状态 V1.79
 
 **怪诞小法师 W.10 · 怪潮与法术专修**（2026-12-03）。[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10) · [第二关装备练习](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w10&practice=gear) · [原速录像与同机位对照](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w10/)
