@@ -75,6 +75,7 @@ export function withGardenHunt(Base) {
 
     snapshot() {
       const snap = super.snapshot(), hunt = this.exploration;
+      if (!hunt.summoned && this.waveIndex === 3) snap.progress.waveLabel = '温室怪潮';
       const bells = hunt.bells.map(bell => ({...bell, destroyed:bell.activated}));
       const shards = hunt.shards.map(chest => ({...chest, reward:chest.reward ?? this.passiveTreasureLabel(chest.id)}));
       snap.chapterInfo.exploration = {...hunt, bells, seals:bells, destroyed:hunt.awakened, shards, altar:{...hunt.altar},

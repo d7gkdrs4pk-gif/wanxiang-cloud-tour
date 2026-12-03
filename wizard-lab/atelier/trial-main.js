@@ -998,7 +998,7 @@ async function boot() {
     let createChapterArt,createCombatRenderer,createEquipmentArt,createExplorationUI;
     if(campaign){
       const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes,expedition]=await Promise.all([
-        import('./equipment-runs.js?v=w14'),import('./chapter-journal.js?v=w13'),import('./tower-art.js?v=w14'),
+        import('./equipment-runs.js?v=w14a'),import('./chapter-journal.js?v=w13'),import('./tower-art.js?v=w14'),
         import('./wind-combat-renderer.js?v=w11'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w14'):null,
         queenPractice?import('./corridor-boss-practice.js?v=w14'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w14'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w14')]);
       createExplorationUI=expedition.createExplorationUI;

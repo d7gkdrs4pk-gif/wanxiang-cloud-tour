@@ -3,7 +3,7 @@ import { WindChapterBattle } from './wind-battle.js?v=w14';
 import { MirrorChapterBattle } from './mirror-chapter.js?v=w14';
 import { withForkedTip } from './equipment-battle.js?v=w13';
 import { withClockworkLure } from './clockwork-lure.js?v=w12';
-import { withGardenHunt } from './garden-hunt.js?v=w14';
+import { withGardenHunt } from './garden-hunt.js?v=w14a';
 import { withTideHunt } from './tide-hunt.js?v=w14';
 
 const EquippedChapter = withClockworkLure(withForkedTip(WindChapterBattle));

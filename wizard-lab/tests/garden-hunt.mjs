@@ -59,6 +59,14 @@ test('both bell paths work without a chest and require a deliberate summon at th
     assert.equal(boss.hp,100); assert.equal(boss.hp,boss.maxHp);
     assert.equal(run.summonGuardian(),false);
     assert.equal(run.events.filter(e=>e.type==='gardenSummoned').length,1);
+    if (practice) {
+      run.waveIndex = 1;
+      run.enemies = [boss];
+      const reinforcement = run._spawnMob({x:3.1,y:2.5},'mote');
+      assert.ok(reinforcement);
+      assert.notEqual(reinforcement.combatRank,'elite');
+      assert.equal(run.champions[0].spawned,false);
+    }
     run._damageEnemy(boss,boss.hp,'sword',1,run.player);
     assert.equal(run.phase,'won');
     const view = createChapterJournal(null).settle('greenhouse',run.snapshot());
@@ -89,14 +97,22 @@ test('greenhouse waits past the old 4:15 spawn and late players can still defeat
 test('a capped garden chest shows its replacement before opening and grants actual damage instead of a sixth rank', () => {
   for (const passive of ['stride','tempo']) {
     const run = createGardenPractice();
-    const contact = () => {
-      const target = run._spawnMob({x:0,y:5},'sprout');
-      target.hp = target.maxHp = 20;
-      const hit = run._damageEnemy(target,2*run.castModifiers(run.spell).trialPower,'sword',11,run.player);
-      return hit.damage;
+    const measureStrike = battle => {
+      battle.enemies = [];
+      battle._spawnClock = Infinity;
+      const target = battle._spawnMob({x:battle.player.x,y:battle.player.y + 2},'mote');
+      target.hp = target.maxHp = 64;
+      target.speed = 0;
+      const previous = battle.events.at(-1)?.id ?? 0;
+      for (let frame=0;frame<180;frame++) {
+        battle.step(1/60);
+        const hit = battle.events.find(e => e.id > previous && e.enemyId === target.id && e.type === 'enemyHurt' && e.source === 'sword');
+        if (hit) return hit.damage;
+      }
+      assert.fail('Missing automatic sword contact');
     };
     for (let i=0;i<5;i++) run.grantPassiveTreasure(passive);
-    const before = contact(), speed = run.player.speed, interval = run.castInterval(run.spellChain);
+    const before = measureStrike(createGardenPractice()), speed = run.player.speed, interval = run.castInterval(run.spellChain);
     const chest = run.snapshot().chapterInfo.exploration.shards.find(s=>s.id===passive);
     assert.match(chest.reward,/已满.*杖芯.*8%/);
     Object.assign(run.player,{x:chest.x,y:chest.y});
@@ -108,6 +124,6 @@ test('a capped garden chest shows its replacement before opening and grants actu
     assert.equal(run.player.speed,speed);
     assert.equal(run.castInterval(run.spellChain),interval);
     assert.equal(run.exploration.awakened,0);
-    assert.ok(Math.abs(contact()-before*1.08)<.001);
+    assert.ok(Math.abs(measureStrike(run)-before*1.08)<.001);
   }
 });
