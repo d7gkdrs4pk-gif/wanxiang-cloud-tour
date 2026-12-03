@@ -26,13 +26,13 @@ const chiefPlans = [
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 export class ChapterBattle extends TrialBattle {
-  constructor({ chapter = 1, starter = 'ice', lightningUnlocked = false, mirrorUnlocked = false, startWithMirror = false, corridorHazards = true, spellSlots, ...options } = {}) {
+  constructor({ chapter = 1, starter = 'ice', lightningUnlocked = false, mirrorUnlocked = false, startWithMirror = false, corridorHazards = true, comboAwakened = false, campaignStudy = false, ...options } = {}) {
     const floor = options.obstacles ?? BATTLE_OBSTACLES;
     const obstacles = chapter === 2 && floor === BATTLE_OBSTACLES ? [...floor, ...bridgePiers] : floor;
     super({ ...options, obstacles, starter });
     this.chapter = chapter === 2 ? 2 : 1;
-    this.chapterOptions = { chapter: this.chapter, starter, lightningUnlocked, mirrorUnlocked, startWithMirror, corridorHazards, spellSlots };
-    this.spellSlots = spellSlots === 2 ? 2 : 3;
+    this.chapterOptions = { chapter: this.chapter, starter, lightningUnlocked, mirrorUnlocked, startWithMirror, corridorHazards, comboAwakened, campaignStudy };
+    this.spellSlots = comboAwakened === true ? 3 : 2;
     this.availableSchools = ['ice', 'wind', 'fire'];
     if (this.chapter === 2 || lightningUnlocked || mirrorUnlocked) this.availableSchools.push('lightning');
     if (mirrorUnlocked) this.availableSchools.push('mirror');
@@ -77,8 +77,8 @@ export class ChapterBattle extends TrialBattle {
   studyProgress() {
     const firstElite = this.champions[0];
     // Comparison rooms keep their original learning curve. The campaign
-    // factory sets a slot limit and lets players build a separate library.
-    const campaign = this.chapterOptions.spellSlots != null;
+    // factory lets players build a separate library regardless of socket count.
+    const campaign = this.chapterOptions.campaignStudy;
     const openingLimit = campaign && this.chapter !== 1 ? 3 : 2;
     const maxSchools = this.chapter === 1 ? 2 : campaign && this.chapter === 3 ? 4 : 3;
     return { schools: this.ownedSpells.length, limit: firstElite.defeated ? maxSchools : openingLimit,

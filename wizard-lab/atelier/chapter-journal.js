@@ -2,6 +2,7 @@
 // book stays in its own namespace; only a chapter battle unlocks a story page.
 const runPrefix = 'wanxiang.wizard.chapters.v1.run.';
 const tipKey = 'wanxiang.wizard.chapters.v1.staffTip';
+const awakenKey = 'wanxiang.wizard.chapters.v1.awakenedFrom';
 const bookmarkKey = 'wanxiang.wizard.chapters.v1.frostBookmark';
 const validRecipe = id => id === 'ice' || id === 'lightning';
 const bestCount = value => Number.isSafeInteger(value) && value > 0 ? value : 0;
@@ -24,6 +25,10 @@ export function createChapterJournal(storage) {
   const victories = new Set();
   const experiments = new Set();
   let persistent = false;
+  // A new-victory receipt grants eligibility. A separate acknowledgment names
+  // that receipt, so replaying or settling in another tab never resets a staff.
+  let awakenedFrom = null, awakeningPending = false;
+  let corridorWin = null, legacyAwakened = false;
   let frostBookmark = null, bookmarkPending = false;
   const frostRecords = {bestShellHits: 0, bestBlocked: 0};
   let selectedTip = 'plain', tipPending = false;
@@ -60,6 +65,12 @@ export function createChapterJournal(storage) {
           else storage.setItem(runPrefix + id, JSON.stringify(receipt));
           pending.delete(id);
         }
+        if (awakeningPending) {
+          storage.setItem(awakenKey, awakenedFrom);
+          awakeningPending = false;
+        } else {
+          awakenedFrom = storage.getItem(awakenKey);
+        }
         persistent = true;
       }
     } catch {
@@ -69,7 +80,15 @@ export function createChapterJournal(storage) {
     victories.clear();
     experiments.clear();
     frostRecords.bestShellHits = frostRecords.bestBlocked = 0;
-    for (const record of records.values()) {
+    corridorWin = null;
+    legacyAwakened = false;
+    for (const [id, record] of records) {
+      if (record.chapter === 2 && record.outcome === 'won') {
+        corridorWin ??= id;
+        // W.07–W.15 receipts had no format marker; the third socket was
+        // already available in any intact save containing those two victories.
+        if (record.version === undefined) legacyAwakened = true;
+      }
       frostRecords.bestShellHits = Math.max(frostRecords.bestShellHits, bestCount(record.frost?.bestShellHits));
       frostRecords.bestBlocked = Math.max(frostRecords.bestBlocked, bestCount(record.frost?.bestBlocked));
       if (record.outcome === 'won') victories.add(record.chapter);
@@ -84,6 +103,9 @@ export function createChapterJournal(storage) {
       chapters.push(chapter);
     }
     const unlockedChapter = Math.min(chapters.length + 1, chapterExperiments.size);
+    const mirrorUnlocked = chapters.length >= 2;
+    const receipt = records.get(awakenedFrom);
+    const comboAwakened = mirrorUnlocked && (legacyAwakened || (receipt?.chapter === 2 && receipt.outcome === 'won'));
     return {
       unlockedChapter,
       lightningUnlocked: chapters.length >= 1,
@@ -91,9 +113,10 @@ export function createChapterJournal(storage) {
       staffTip: chapters.length ? selectedTip : 'plain',
       frostBookmark: chapters.length ? frostBookmark : null,
       frostRecords: {...frostRecords},
-      mirrorUnlocked: chapters.length >= 2,
-      comboAwakened: chapters.length >= 2,
-      spellSlots: chapters.length >= 2 ? 3 : 2,
+      mirrorUnlocked,
+      awakeningReady: mirrorUnlocked && !comboAwakened,
+      comboAwakened,
+      spellSlots: comboAwakened ? 3 : 2,
       towerSealUnlocked: chapters.length >= 3,
       completedChapters: chapters,
       completedExperiments: [...chapterExperiments].filter(([chapter, id]) =>
@@ -112,7 +135,7 @@ export function createChapterJournal(storage) {
     const current = view();
     if (records.has(id) || info.number > current.unlockedChapter) return current;
     const record = {
-      chapter: info.number, outcome: snapshot.phase,
+      version: 2, chapter: info.number, outcome: snapshot.phase,
       experiment: info.experiment?.id === chapterExperiments.get(info.number) && info.experiment.done === true,
     };
     const scores = snapshot.frostCircuit?.totals;
@@ -125,6 +148,15 @@ export function createChapterJournal(storage) {
     pending.set(id, record);
     sync();
     return view();
+  }
+
+  function awakenStaff() {
+    sync();
+    if (!view().awakeningReady) return false;
+    awakenedFrom = corridorWin;
+    awakeningPending = true;
+    sync();
+    return true;
   }
 
   function equipTip(tip) {
@@ -144,5 +176,5 @@ export function createChapterJournal(storage) {
   }
 
   sync();
-  return { view, settle, equipTip, bookmarkRecipe };
+  return { view, settle, awakenStaff, equipTip, bookmarkRecipe };
 }

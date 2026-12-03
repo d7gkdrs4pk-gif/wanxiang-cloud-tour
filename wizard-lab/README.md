@@ -1,3 +1,9 @@
+# W.16 · 结界间距与法杖觉醒
+
+[正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16) · [温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=1) · [回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=2) · [钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w16&practice=wards&chapter=3)
+
+三关的守界精英在结界基座外迎战和归位。首次正式击败蛾后即可进入钟楼，在结算页或章节入口点「觉醒法杖」后开放第三个魔法格。既有三格存档保留觉醒。
+
 # W.15 · 四方破界
 
 [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15) · [万色温室](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=1) · [琉璃回廊](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=2) · [倒影钟楼](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w15&practice=wards&chapter=3)

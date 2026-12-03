@@ -1,27 +1,29 @@
+import { guardianClearance, WardNavigation } from './ward-navigation.js?v=w16';
 import { WizardBattle } from './simulation.js?v=w13';
 import { createWardChests, openWardChest, withWardRelics } from './ward-relics.js?v=w15';
 
 const chapters = {
   1: { kind:'garden', altar:'花冠祭台', boss:'花园守卫', wards:[
-    ['horn','角冠结界', 6.4,7.1, [['角冠菇卫','rush',13]]],
-    ['spore','孢灯结界', -8.5,8.2, [['晶冠菇卫','pulse',16,0]]],
-    ['briar','绯棘结界', -9,-6.6, [['绯棘卫','rush',15]]],
-    ['pollen','花粉结界', 7.8,-7.2, [['金伞卫','pulse',16]]],
+    ['horn','角冠结界', 12.4,14.3, [['角冠菇卫','rush',13]]],
+    ['spore','孢灯结界', -13,9.3, [['晶冠菇卫','pulse',16,0]]],
+    ['briar','绯棘结界', -12.2,-14.4, [['绯棘卫','rush',15]]],
+    ['pollen','花粉结界', 13.8,-9.8, [['金伞卫','pulse',16]]],
   ]},
   2: { kind:'corridor', altar:'潮镜祭台', boss:'镜翅蛾后', wards:[
-    ['sluice','东闸结界', 7.1,6.8, [['唤潮铜铃','summon',19,0]]],
-    ['foundry','西炉结界', -9.5,4.9, [['棱角晶羊','rush',22,1]]],
-    ['belfry','北钟结界', 5.3,-11.4, [['巡桥槌卫','pulse',17],['铜铃侍','summon',12]]],
-    ['glass','碎镜结界', -8.5,-9, [['棱镜角卫','rush',24]]],
+    ['sluice','东闸结界', 13.2,12.8, [['唤潮铜铃','summon',19,0]]],
+    ['foundry','西炉结界', -13,10.4, [['棱角晶羊','rush',22,1]]],
+    ['belfry','北钟结界', 12,-10.9, [['巡桥槌卫','pulse',17],['铜铃侍','summon',12]]],
+    ['glass','碎镜结界', -12.8,-16.4, [['棱镜角卫','rush',24]]],
   ]},
   3: { kind:'tower', altar:'定音钟座', boss:'失拍钟王', wards:[
-    ['clapper','钟舌结界', 6.8,6.7, [['晨钟守卫','chime',24]]],
-    ['balance','天平结界', -8.6,8.3, [['双面司钟','chime',31,0],['报时矛卫','rush',17]]],
-    ['dial','时盘结界', -9,-7.6, [['铜槌重卫','pulse',29]]],
-    ['gear','分针结界', 8.6,-9.4, [['逆拍钟侍','chime',23],['长针角卫','rush',20]]],
+    ['clapper','钟舌结界', 10.9,16.9, [['晨钟守卫','chime',24]]],
+    ['balance','天平结界', -13.4,9.8, [['双面司钟','chime',31,0],['报时矛卫','rush',17]]],
+    ['dial','时盘结界', -14.1,-14.9, [['铜槌重卫','pulse',29]]],
+    ['gear','分针结界', 11.8,-10.6, [['逆拍钟侍','chime',23],['长针角卫','rush',20]]],
   ]},
 };
 const engageRadius = 5.8;
+const retreatRadius = 7.0;
 const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
 function withinArc(origin, player, angle, halfAngle) {
   const bearing = Math.atan2(player.y-origin.y,player.x-origin.x);
@@ -30,25 +32,30 @@ function withinArc(origin, player, angle, halfAngle) {
 
 function createSeals(battle, layout) {
   return layout.wards.map(([id,name,x,y,guards]) => {
-    const pos = battle._legalPoint(x,y,.5);
+    const baseRadius=battle.chapter===2?.88:.80;
+    const pos=battle._legalPoint(x,y,baseRadius);
+    battle.obstacles.push({id:'ward-'+id,...pos,r:baseRadius});
     const guardians = guards.map(([guardName,move,hp,study],index) => {
-      const start = battle._legalPoint(pos.x + (guards.length === 1 ? .25 : index ? .88 : -.88), pos.y + .62, .36);
+      // Stand beside the plinth on the camera-facing side. The lone sentry
+      // takes the inside lane, while a pair occupies two separate flanks.
+      const side=guards.length===1 ? -Math.sign(pos.x) : index===0 ? -1 : 1;
+      const start=battle._legalPoint(pos.x+side*1.90,pos.y+.95,guardianClearance);
       // Reserve all ward bodies while the map is empty. Normal spawners then see
       // their real cost against the shared actor cap, even during dense waves.
       const guard = WizardBattle.prototype._spawnMob.call(battle,start,move === 'rush' ? 'mote' : 'sprout');
-      Object.assign(guard, {wardId:id,wardMove:move,wardX:start.x,wardY:start.y,wardActive:false,wardTell:null,
+      Object.assign(guard, {wardId:id,wardMove:move,wardX:start.x,wardY:start.y,wardMode:'idle',wardActive:false,wardTell:null,
         study, combatRank:'elite', combatName:guardName, chapterRole:guardName === '双面司钟' ? 'bell-keeper' : 'ward-'+move,
         hp,maxHp:hp, r:.35, speed:move === 'rush' ? .76 : .54, damage:3 + battle.chapter,
         wardReady:0});
       return guard;
     });
-    return {id,name,...pos,guardians,engaged:false,destroyed:false,destroyedAt:null,lastHitAt:null};
+    return {id,name,...pos,baseRadius,guardians,engaged:false,destroyed:false,destroyedAt:null,lastHitAt:null};
   });
 }
 
 function sealView(seal) {
   const guardians = seal.guardians.map(g => ({id:g.id,name:g.combatName,hp:g.hp,maxHp:g.maxHp,dead:g.dead}));
-  return {id:seal.id,name:seal.name,x:seal.x,y:seal.y,destroyed:seal.destroyed,destroyedAt:seal.destroyedAt,
+  return {id:seal.id,name:seal.name,x:seal.x,y:seal.y,baseRadius:seal.baseRadius,destroyed:seal.destroyed,destroyedAt:seal.destroyedAt,
     lastHitAt:seal.lastHitAt,engaged:seal.engaged,guardians,guardNames:guardians.map(g=>g.name),
     guardsLeft:guardians.filter(g=>!g.dead).length,guardTotal:guardians.length,
     hp:guardians.reduce((total,g)=>total+g.hp,0),maxHp:guardians.reduce((total,g)=>total+g.maxHp,0)};
@@ -67,9 +74,10 @@ function startTell(battle, guard) {
   if (move === 'rush') {
     if (dist < .1) return;
     const ux=(p.x-guard.x)/dist, uy=(p.y-guard.y)/dist;
+    if(!battle.wardPaths.get(guard.wardId).canTravel(guard,p))return;
     for(let step=.12;step <= Math.min(4.6,dist+.6);step+=.12) {
       const x = guard.x + ux*step, y = guard.y + uy*step;
-      if (!battle.terrainLegal(x,y,guard.r)) break;
+      if (!battle.terrainLegal(x,y,guardianClearance)) break;
       toX=x;toY=y;
     }
     if (Math.hypot(toX-guard.x,toY-guard.y)<.45) return;
@@ -107,7 +115,7 @@ function advanceTell(battle,guard,dt) {
     const k=1-tell.remaining/tell.duration;
     const dx=tell.fromX+(tell.toX-tell.fromX)*k-guard.x, dy=tell.fromY+(tell.toY-tell.fromY)*k-guard.y;
     // This is the physically travelled dash, sampled in at most 1/60 s steps.
-    WizardBattle.prototype._move.call(battle,guard,dx,dy);
+    battle._moveGuardian(guard,dx,dy);
     if(!tell.hit && distance(guard,battle.player)<=tell.radius+battle.player.r)
       tell.hit=battle._hurtPlayer(5+battle.chapter,guard,'ward-rush',guard.id);
   }
@@ -143,6 +151,8 @@ export function withWardHunt(Base) {
         collected:0,total:shards.length,pickupRadius:.85,bossName:layout.boss,
         altar:{id:'altar',name:layout.altar,...this._legalPoint(0,-.4,this.player.r),r:1.55},
         summoned:false,summonedAt:null};
+      this.wardPaths=new Map(seals.map(seal=>[seal.id,new WardNavigation(this,seal)]));
+      this.guardAims=new WeakMap();
       this.championSpawned=true;
       this.rules.elite={...this.rules.elite,at:Infinity};
       if(this.chapter===2)this.nextRayAt=7;
@@ -156,12 +166,35 @@ export function withWardHunt(Base) {
 
     _enemyChaseTarget(enemy) {
       if(!enemy.wardId)return super._enemyChaseTarget(enemy);
-      if(enemy.wardActive && Math.hypot(this.player.x-enemy.wardX,this.player.y-enemy.wardY)<5.9)return this.player;
-      return {x:enemy.wardX,y:enemy.wardY};
+      const home={x:enemy.wardX,y:enemy.wardY};
+      if(enemy.wardMode==='idle' && distance(enemy,home)<.015)return enemy;
+      const goal=enemy.wardMode==='pursue'?this.player:home;
+      const aim=this.wardPaths.get(enemy.wardId).towards(enemy,goal);
+      this.guardAims.set(enemy,aim);
+      return aim;
+    }
+
+    _moveGuardian(guard,dx,dy) {
+      const body={x:guard.x,y:guard.y,r:guardianClearance};
+      const moved=WizardBattle.prototype._move.call(this,body,dx,dy);
+      guard.x=body.x;guard.y=body.y;
+      return moved;
     }
 
     _move(entity,dx,dy) {
       if(entity.wardTell)return 0;
+      if(entity.wardId) {
+        const aim=this.guardAims.get(entity);
+        // Stop exactly on the final step home or to a navigation corner;
+        // the generic chase integrator otherwise overshoots each tick.
+        if(aim) {
+          const ax=aim.x-entity.x, ay=aim.y-entity.y;
+          if(ax*dx+ay*dy>0 && Math.abs(ax*dy-ay*dx)<1e-9 && Math.hypot(ax,ay)<Math.hypot(dx,dy)){
+            dx=ax;dy=ay;
+          }
+        }
+        return this._moveGuardian(entity,dx,dy);
+      }
       return super._move(entity,dx,dy);
     }
 
@@ -212,19 +245,23 @@ export function withWardHunt(Base) {
       const hunt=this.exploration;
       for(const seal of hunt.seals) {
         if(seal.destroyed)continue;
-        if(!seal.engaged && distance(this.player,seal)<=engageRadius) {
+        const playerDistance=distance(this.player,seal);
+        if(!seal.engaged && playerDistance<=engageRadius) {
           seal.engaged=true;
           this._event('wardEngaged',{wardId:seal.id,name:seal.name,x:seal.x,y:seal.y},1.2);
           for(const [index,g] of seal.guardians.entries()) {
-            g.wardActive=true; g.wardReady=this.time+.55+index*1.2;
+            g.wardActive=true;g.wardMode='pursue'; g.wardReady=this.time+.55+index*1.2;
             if(g.study!==undefined)this._markChampion(g.study,g);
           }
         }
         if(!seal.engaged)continue;
         for(const g of seal.guardians) {
           if(g.dead)continue;
+          if(playerDistance<=engageRadius)g.wardMode='pursue';
+          else if(playerDistance>=retreatRadius && g.wardMode==='pursue')g.wardMode='return';
+          if(g.wardMode==='return' && Math.hypot(g.x-g.wardX,g.y-g.wardY)<.015)g.wardMode='idle';
           if(g.wardTell)advanceTell(this,g,dt);
-          else if(this.time>=g.wardReady && g.frozenT<=0 && distance(this.player,seal)<6.1)startTell(this,g);
+          else if(this.time>=g.wardReady && g.frozenT<=0 && g.wardMode==='pursue')startTell(this,g);
           if(this.phase!=='play')return;
         }
       }

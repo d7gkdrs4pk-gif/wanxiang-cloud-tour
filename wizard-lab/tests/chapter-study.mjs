@@ -34,7 +34,7 @@ test('a new gardener can choose either partner or focus on the starter at the fi
 });
 
 test('even with all permanent pages the garden has two schools per run and the real elite opens rank three', () => {
-  const run = createCampaignBattle({ seed: 72, chapter: 1, lightningUnlocked: true, mirrorUnlocked: true }, true);
+  const run = createCampaignBattle({ seed: 72, chapter: 1, lightningUnlocked: true, mirrorUnlocked: true, comboAwakened: true }, true);
   assert.equal(run.availableSchools.length, 5);
   take(run, upgrade(run), 'learn', 'wind');
   const power1 = run.castModifiers(run.spell).trialPower;
@@ -87,7 +87,7 @@ test('the default corridor learns a reserve school early but only casts an order
 });
 
 test('the original equipment rehearsal still requires the summoner to learn its third school', () => {
-  const run = new EquipmentPractice();
+  const run = new EquipmentPractice({comboAwakened:true});
   take(run, upgrade(run), 'learn', 'ice');
   const cards = upgrade(run);
   assert.ok(cards.every(c => c.kind !== 'learn'));
@@ -103,7 +103,7 @@ test('the original equipment rehearsal still requires the summoner to learn its 
 });
 
 test('the awakened tower starts with a working three-rune cast and unlocks a fourth reserve after the keeper', () => {
-  const run = createCampaignBattle({ chapter: 3, seed: 71 }, true);
+  const run = createCampaignBattle({ chapter: 3, seed: 71, comboAwakened: true }, true);
   assert.deepEqual(run.spellChain, ['ice', 'mirror', 'lightning']);
   const opening = [...run.spellChain];
   while (run.phase === 'play' && run.time < 12 && !run.events.some(e => e.type === 'spellCast')) run.step(1/60);

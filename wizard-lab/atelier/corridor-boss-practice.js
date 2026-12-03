@@ -1,8 +1,8 @@
-import { WindChapterBattle } from './wind-battle.js?v=w15';
+import { WindChapterBattle } from './wind-battle.js?v=w16';
 
 export class CorridorBossPractice extends WindChapterBattle {
-  constructor({ seed = 832, obstacles } = {}) {
-    super({ chapter: 2, seed, obstacles });
+  constructor({ seed = 832, obstacles, comboAwakened = false } = {}) {
+    super({ chapter: 2, seed, obstacles, comboAwakened });
     // Run the real guardian encounter from zero. The chamber admits only the
     // queen and the reflections she summons through her own attack routine.
     this.enemies.length = 0;
@@ -22,7 +22,7 @@ export class CorridorBossPractice extends WindChapterBattle {
   }
 
   restart({ seed = this.seed } = {}) {
-    Object.assign(this, new CorridorBossPractice({ seed, obstacles: this.obstacles }));
+    Object.assign(this, new CorridorBossPractice({ ...this.chapterOptions, seed, obstacles: this.obstacles }));
     return this.snapshot();
   }
 

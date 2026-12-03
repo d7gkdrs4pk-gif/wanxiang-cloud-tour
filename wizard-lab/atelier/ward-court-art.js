@@ -152,6 +152,10 @@ export function createWardCourt(parent,batchFactory,data,chapter) {
   const altar=place(data.altar);part(altar,'四隅召唤祭台',b=>plate(b,p));
   const sites=data.seals.map((seal,i)=>{
     const g=place(seal);
+    // The work's widest support is its bottom flange. Keep the whole sculpture
+    // inside the radius used to place and steer its wardens.
+    const sculptedRadius=chapter===2?1.14:.80;
+    g.scale.setScalar((seal.baseRadius??sculptedRadius)/sculptedRadius);
     part(g,'结界基座',b=>chapter===2?sealBase(b):base(b,p));
     const gem=part(g,'封闭的结界',b=>chapter===2?boundSeal(b):chapter===1?bud(b,p):escapement(b,p));
     const rocks=part(g,'破界遗迹',b=>chapter===2?sealRubble(b):[

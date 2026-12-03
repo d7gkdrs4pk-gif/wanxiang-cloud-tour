@@ -1,9 +1,9 @@
 import { withBridgeEncounter, startBridgePractice } from './bridge-encounter.js?v=w11';
-import { WindChapterBattle } from './wind-battle.js?v=w15';
-import { MirrorChapterBattle } from './mirror-chapter.js?v=w15';
+import { WindChapterBattle } from './wind-battle.js?v=w16';
+import { MirrorChapterBattle } from './mirror-chapter.js?v=w16';
 import { withForkedTip } from './equipment-battle.js?v=w13';
 import { withClockworkLure } from './clockwork-lure.js?v=w12';
-import { withWardHunt } from './ward-hunt.js?v=w15';
+import { withWardHunt } from './ward-hunt.js?v=w16';
 
 const EquippedChapter = withClockworkLure(withForkedTip(WindChapterBattle));
 const GardenHunt = withWardHunt(WindChapterBattle);
@@ -24,9 +24,9 @@ class SalvageChapter extends withClockworkLure(WindChapterBattle) {
 const SalvageHunt = withWardHunt(withBridgeEncounter(SalvageChapter));
 const EquippedHunt = withWardHunt(EquippedBridgeChapter);
 
-export function createWardPractice({chapter = 1, obstacles, seed = 15021} = {}) {
+export function createWardPractice({chapter = 1, obstacles, seed = 15021, comboAwakened = false} = {}) {
   return createCampaignBattle({chapter, seed, obstacles, wardPractice: true, staffTip: 'plain',
-    spellSlots: chapter === 3 ? 3 : 2, lightningUnlocked: chapter > 1, mirrorUnlocked: chapter === 3}, chapter > 1);
+    comboAwakened, lightningUnlocked: chapter > 1, mirrorUnlocked: chapter === 3}, chapter > 1);
 }
 
 export function createGardenPractice(options) {
@@ -38,12 +38,9 @@ export function createExplorePractice(options) {
 }
 
 export function createCampaignBattle(options, equipmentUnlocked) {
-  // Existing corridor victory receipts already unlock the mirror page.
-  // The tower always starts on the awakened side of that same milestone.
-  const awakened = options.chapter === 3 || options.spellSlots === 3 || options.mirrorUnlocked;
-  options = {...options, spellSlots: awakened ? 3 : 2};
+  options = {...options, campaignStudy: true};
   if (options.chapter === 3) {
-    const tower = {...options, awakenedOpening: options.exploration !== false};
+    const tower = {...options, campaignStudy: options.exploration !== false};
     if (options.exploration === false) return equipmentUnlocked ? new EquippedTower(tower) : new MirrorChapterBattle(tower);
     return equipmentUnlocked ? new EquippedTowerHunt(tower) : new TowerHunt(tower);
   }
@@ -56,8 +53,8 @@ export function createCampaignBattle(options, equipmentUnlocked) {
 }
 
 export class EquipmentPractice extends EquippedChapter {
-  constructor({ staffTip = 'fork', obstacles } = {}) {
-    super({ chapter: 2, seed: 90412, staffTip, obstacles });
+  constructor({ staffTip = 'fork', obstacles, comboAwakened = false } = {}) {
+    super({ chapter: 2, seed: 90412, staffTip, obstacles, comboAwakened });
     // Both tips face the same two flanks. These are ordinary corridor spawns;
     // damage, XP, waves, upgrades and the eventual queen use the campaign rules.
     this.enemies.length = 0;
@@ -72,7 +69,7 @@ export class EquipmentPractice extends EquippedChapter {
   }
 
   restart({ staffTip = this.staffTip } = {}) {
-    Object.assign(this, new EquipmentPractice({ staffTip, obstacles: this.obstacles }));
+    Object.assign(this, new EquipmentPractice({ ...this.chapterOptions, staffTip, obstacles: this.obstacles }));
     return this.snapshot();
   }
 
@@ -82,8 +79,8 @@ export class EquipmentPractice extends EquippedChapter {
 }
 
 class BridgePractice extends EquippedBridgeChapter {
-  constructor({obstacles, lead='ice'}={}) {
-    super({chapter:2,seed:11821,obstacles,staffTip:'plain'});
+  constructor({obstacles, lead='ice', comboAwakened=false}={}) {
+    super({chapter:2,seed:11821,obstacles,comboAwakened,staffTip:'plain'});
     this.lead=lead==='lightning'?'lightning':'ice';
     this.ownedSpells=['lightning','ice'];
     this.progress.ranks.ice=1;
@@ -94,7 +91,7 @@ class BridgePractice extends EquippedBridgeChapter {
   _checkLevel() { /* Both rehearsals use the same two rank-one pages. */ }
 
   restart({lead=this.lead}={}) {
-    Object.assign(this,new BridgePractice({lead,obstacles:this.obstacles}));
+    Object.assign(this,new BridgePractice({...this.chapterOptions,lead,obstacles:this.obstacles}));
     return this.snapshot();
   }
 

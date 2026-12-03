@@ -143,3 +143,15 @@
 #retry-recipe {background:#375e55;color:#fff6dd;border-color:#375e55}
 #bookmark-recipe:disabled,.recipe-bookmark:disabled {color:#687c72;background:#e4e7dc}
 .recipe-bookmark {margin-top:8px;width:100%;text-align:left}
+
+.staff-awakening {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin:10px 0; padding:8px 10px; border:1px solid #bba56e; border-radius:10px;
+  background:#f4eacb; color:#53442f; text-align:left;
+}
+.panel .staff-awakening p { margin:0; color:inherit; font:650 13px/1.45 var(--serif); }
+.staff-awakening button {
+  flex:none; min-height:44px; padding:4px 13px; border:1px solid #71522b; border-radius:8px;
+  background:#74542e; color:#fff7dd; font:700 14px/1.4 var(--serif);
+}
+.staff-awakening.is-awakened { background:#e5efdf; border-color:#91a98c; color:#355648; }

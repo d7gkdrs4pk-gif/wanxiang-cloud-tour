@@ -1,7 +1,9 @@
 import { test } from 'node:test';
-import { createCampaignBattle, createExplorePractice } from '../atelier/equipment-runs.js';
+import { createCampaignBattle, createWardPractice, createBridgePractice, EquipmentPractice } from '../atelier/equipment-runs.js';
 import assert from 'node:assert/strict';
 import { createChapterJournal } from '../atelier/chapter-journal.js';
+import { WindPracticeBattle } from '../atelier/wind-practice.js';
+import { CorridorBossPractice } from '../atelier/corridor-boss-practice.js';
 import { createTrialJournal } from '../atelier/trial-journal.js';
 
 class MemoryStorage {
@@ -120,6 +122,8 @@ test('tower settlement requires both earlier clears and recovers from a failed s
   storage.setItem = () => { throw new Error('quota'); };
   const inMemory = book.settle('tower', snapshot(3, 'won', true));
   assert.equal(inMemory.towerSealUnlocked, true);
+  assert.equal(inMemory.awakeningReady, true, 'even a tower clear leaves the ritual pending');
+  assert.equal(inMemory.spellSlots, 2);
   assert.equal(inMemory.persistent, false);
   delete storage.setItem;
   const saved = book.settle('tower', snapshot(3, 'retired'));
@@ -169,30 +173,94 @@ test('frost recipe bookmarks and personal bests survive reload without unlocking
   assert.equal(reloaded.staffTip, 'plain');
 });
 
-test('the third socket follows the original campaign win receipts through reloads and chapter replays', () => {
+test('a chapter-two first clear awards the mirror page and tower; only an explicit awakening opens slot three', () => {
   const storage = new MemoryStorage();
-  const key = chapter => 'wanxiang.wizard.chapters.v1.run.w12-' + chapter;
-  storage.setItem(key(1), JSON.stringify({chapter:1, outcome:'won', experiment:false}));
-  const journal = createChapterJournal(storage);
-  assert.equal(journal.view().spellSlots, 2);
-  assert.equal(journal.view().comboAwakened, false);
-  assert.equal(journal.settle('practice-queen', {...snapshot(2,'won'), practice:true}).spellSlots, 2);
-  assert.equal(journal.settle('retired-queen', snapshot(2,'retired')).spellSlots, 2);
-  const afterVictory = journal.settle('new-queen', snapshot(2,'won'));
-  assert.equal(afterVictory.comboAwakened, true);
-  assert.equal(afterVictory.spellSlots, 3);
+  const book = createChapterJournal(storage);
+  assert.equal(book.awakenStaff(), false);
+  book.settle('first', snapshot(1, 'won'));
+  book.settle('rehearsal', {...snapshot(2, 'won'), practice:true});
+  book.settle('lost', snapshot(2, 'lost'));
+  assert.equal(book.awakenStaff(), false);
+  const pending = book.settle('queen', snapshot(2, 'won'));
+  assert.equal(pending.unlockedChapter, 3);
+  assert.ok(pending.mirrorUnlocked && pending.awakeningReady);
+  assert.equal(pending.spellSlots, 2);
+  const saved = new Map(storage.data);
+  const secondTab = createChapterJournal(storage);
+  assert.deepEqual(secondTab.view(), pending);
+  assert.deepEqual(new Map(storage.data), saved);
+  const preAwakeningTower = createCampaignBattle({chapter:3, ...pending}, true);
+  assert.deepEqual(preAwakeningTower.spellChain, ['ice','mirror']);
+  assert.equal(preAwakeningTower.setSpellChain(['ice','mirror','lightning']), false);
+  assert.equal(preAwakeningTower.lastRejectReason, 'locked-slot');
+  assert.equal(preAwakeningTower.restart().spellSlots, 2);
 
-  // The same entitlement is reconstructed from an untouched pre-awakening save.
-  storage.data.delete('wanxiang.wizard.chapters.v1.run.new-queen');
-  storage.setItem(key(2), JSON.stringify({chapter:2, outcome:'won', experiment:true}));
-  const original = new Map(storage.data);
-  const view = createChapterJournal(storage).view();
-  for (const chapter of [3, 1, 2]) {
-    const run = createCampaignBattle({chapter, ...view}, view.equipmentUnlocked);
-    assert.equal(run.snapshot().spellSlots, 3);
-    assert.equal(run.snapshot().comboAwakened, true);
+  assert.equal(secondTab.awakenStaff(), true);
+  assert.equal(book.awakenStaff(), false, 'another tab activated it once');
+  const awakened = createChapterJournal(storage).view();
+  assert.ok(awakened.comboAwakened && !awakened.awakeningReady && awakened.spellSlots === 3);
+  assert.equal(storage.getItem('wanxiang.wizard.chapters.v1.awakenedFrom'), 'queen');
+  assert.deepEqual(book.settle('queen', snapshot(2,'won')), awakened);
+  for (const chapter of [1,2,3]) {
+    const run = createCampaignBattle({chapter, ...awakened}, true);
+    assert.equal(run.spellSlots, 3);
     assert.equal(run.restart().spellSlots, 3);
   }
-  assert.deepEqual(storage.data, original);
-  assert.equal(createExplorePractice().snapshot().spellSlots, 2);
+});
+
+test('old chapter-two victory receipts retain the third socket without rewriting any storage', () => {
+  const storage = new MemoryStorage();
+  const key = n => 'wanxiang.wizard.chapters.v1.run.w15-'+n;
+  for (const n of [1,2]) storage.setItem(key(n), JSON.stringify({chapter:n, outcome:'won', experiment:false}));
+  const saved = new Map(storage.data);
+  const book = createChapterJournal(storage);
+  assert.ok(book.view().comboAwakened);
+  assert.equal(book.view().awakeningReady, false);
+  assert.equal(book.awakenStaff(), false);
+  assert.deepEqual(storage.data, saved);
+});
+
+test('an activation remains usable in memory on quota failure and retries without repeating the action', () => {
+  const storage = new MemoryStorage();
+  const book = createChapterJournal(storage);
+  book.settle('first', snapshot(1, 'won'));
+  storage.setItem = () => {throw new Error('quota');};
+  book.settle('queen', snapshot(2,'won'));
+  assert.ok(book.awakenStaff());
+  assert.equal(book.view().spellSlots, 3);
+  assert.equal(book.view().persistent, false);
+  delete storage.setItem;
+  assert.equal(book.awakenStaff(), false);
+  assert.deepEqual(createChapterJournal(storage).view(), book.view());
+});
+
+test('an orphaned activation cannot grant a third slot against a different victory receipt', () => {
+  const storage = new MemoryStorage();
+  storage.setItem('wanxiang.wizard.chapters.v1.awakenedFrom', 'missing');
+  const book = createChapterJournal(storage);
+  book.settle('first', snapshot(1,'won'));
+  book.settle('queen', snapshot(2,'won'));
+  assert.ok(book.view().awakeningReady);
+  assert.equal(book.view().spellSlots, 2);
+});
+
+test('every chapter room and practice uses the explicit entitlement, including a restarted run', () => {
+  for (const comboAwakened of [false,true]) {
+    const slots = comboAwakened ? 3 : 2;
+    const options = {comboAwakened, spellSlots:3, mirrorUnlocked:true};
+    for (const chapter of [1,2,3]) {
+      for (const run of [createCampaignBattle({chapter,...options}, true),createWardPractice({chapter,...options})]) {
+        assert.equal(run.spellSlots, slots);
+        assert.ok(!run.setSpellChain(['ice','mirror','lightning']) || comboAwakened);
+        assert.equal(run.restart().spellSlots, slots);
+        if (chapter === 3) assert.deepEqual(run.spellChain,comboAwakened ? ['ice','mirror','lightning'] : ['ice','mirror']);
+      }
+    }
+    for (const run of [new EquipmentPractice(options), createBridgePractice(options),
+      new CorridorBossPractice(options), new WindPracticeBattle(options)]) {
+      assert.equal(run.snapshot().practice, true);
+      assert.equal(run.spellSlots, slots);
+      assert.equal(run.restart().spellSlots, slots);
+    }
+  }
 });

@@ -5,7 +5,7 @@ import { WindChapterBattle } from '../atelier/wind-battle.js';
 import { windFormFor, windProfile } from '../atelier/wind-forms.js';
 
 function fixture(nodes, offsets, Battle = WindChapterBattle) {
-  const battle = new Battle({ seed: 3473, chapter: 2, obstacles: [] });
+  const battle = new Battle({ seed: 3473, chapter: 2, comboAwakened:true, obstacles: [] });
   battle.enemies = [];
   battle._spawnClock = Infinity;
   const targets = offsets.map(([dx, dy]) => {

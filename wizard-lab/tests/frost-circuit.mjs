@@ -12,7 +12,7 @@ const runSteps = (sim, seconds) => {
 };
 
 function scene(nodes = shellRecipe, obstacles = []) {
-  const sim = new WindChapterBattle({ seed: 16039, chapter: 2, obstacles, mirrorUnlocked:true, corridorHazards:false });
+  const sim = new WindChapterBattle({ seed: 16039, chapter: 2, obstacles, mirrorUnlocked:true, comboAwakened:true, corridorHazards:false });
   sim.enemies = [];
   sim._spawnClock = Infinity;
   sim._autoCooldown = Infinity;
