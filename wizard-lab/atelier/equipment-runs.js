@@ -1,6 +1,6 @@
 import { withBridgeEncounter, startBridgePractice } from './bridge-encounter.js?v=w11';
-import { WindChapterBattle } from './wind-battle.js?v=w191';
-import { MirrorChapterBattle } from './mirror-chapter.js?v=w191';
+import { WindChapterBattle } from './wind-battle.js?v=w192';
+import { MirrorChapterBattle } from './mirror-chapter.js?v=w192';
 import { withForkedTip } from './equipment-battle.js?v=w13';
 import { withClockworkLure } from './clockwork-lure.js?v=w12';
 import { withWardHunt } from './ward-hunt.js?v=w18';

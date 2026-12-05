@@ -95,8 +95,8 @@ function advanceHuntPacks(battle, input) {
   const angle = bearing + (cycle % 2 ? -flank : flank);
   const sites = spawnSites(battle, count, angle, fieldRanks[chapter]);
   if (share < 1 && sites.length) {
-    // Carry the fractional rank forward so even a five-mob boss escort
-    // alternates between five and four. Blocked beats do not spend a rank.
+    // Carry fractional slots between eligible ranks so small escort groups
+    // receive the same proportional reduction over multiple pulses.
     const quota = sites.length * share + (state.rankRemainder ?? .5);
     sites.length = Math.floor(quota + 1e-8);
     state.rankRemainder = quota - sites.length;

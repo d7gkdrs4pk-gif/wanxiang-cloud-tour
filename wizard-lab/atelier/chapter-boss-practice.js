@@ -1,6 +1,6 @@
-import { CorridorBossPractice } from './corridor-boss-practice.js?v=w191';
-import { WindChapterBattle } from './wind-battle.js?v=w191';
-import { MirrorChapterBattle } from './mirror-chapter.js?v=w191';
+import { CorridorBossPractice } from './corridor-boss-practice.js?v=w192';
+import { WindChapterBattle } from './wind-battle.js?v=w192';
+import { MirrorChapterBattle } from './mirror-chapter.js?v=w192';
 import { withWardHunt } from './ward-hunt.js?v=w19';
 
 // Rehearse a cleared courtyard. Keep its actual plinths, collision and ruins;

@@ -43,7 +43,7 @@ document.body.classList.toggle('bridge-practice', bridgePractice);
 document.body.classList.toggle('wind-practice', windPractice);
 if (bossPractice || bridgePractice) document.querySelector('.trial-xp').hidden=true;
 const journal = createTrialJournal(practice ? null : undefined);
-const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.19.1' : '怪诞小法师 · 花园试炼 W.06.2';
+const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.19.2' : '怪诞小法师 · 花园试炼 W.06.2';
 const mirrorRoute = !campaign && query.get('route') === 'mirror';
 const mirrorOpeningSeed = 29911;
 const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1});
@@ -235,10 +235,10 @@ function renderChapterSelection() {
   setHidden('tower-entry',practice);
   setHidden('corridor-entry',!bossPractice);
   setHidden('queen-entry',practice && !wardPractice);
-  $('queen-entry').href='chapter-trial.html?v=w191&practice=boss&chapter='+chapter;
+  $('queen-entry').href='chapter-trial.html?v=w192&practice=boss&chapter='+chapter;
   setText('queen-entry','练习首领 · '+bossNames[chapter]);
   if(bossPractice){
-    $('corridor-entry').href='chapter-trial.html?v=w191&practice=wards&chapter='+chapter;
+    $('corridor-entry').href='chapter-trial.html?v=w192&practice=wards&chapter='+chapter;
     setText('corridor-entry','试玩'+chapterTitles[chapter]+'结界');
   }
   setText('entry-kicker',wardPractice?chapterNumber(chapter)+' · 破界试玩':bridgePractice?'琉璃回廊 · 咒序练习':equipmentPractice?'琉璃回廊 · 装备练习':bossPractice?chapterTitles[chapter]+' · 首领练习':windPractice?'琉璃回廊 · 搭配练习':practice?chapterNumber(chapter)+' · 独立试玩':'正式冒险 · '+chapterNumber(chapter));
@@ -833,7 +833,7 @@ if(campaign)onPress('next-chapter',()=>{
 });
 onPress('change-starter',()=>{
   if(!ended(run.phase))return;
-  if(practice&&!equipmentPractice&&!bridgePractice){location.assign('chapter-trial.html?v=w191');return;}
+  if(practice&&!equipmentPractice&&!bridgePractice){location.assign('chapter-trial.html?v=w192');return;}
   state.started=false;state.paused=false;state.composing=false;
   audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();equipmentArt?.reset();run=makeBattle();
   noticeUntil=calloutUntil=0;hurtStart=-99;renderedEventId=animatedEventId=0;
@@ -1059,9 +1059,9 @@ async function boot() {
     let createChapterArt,createCombatRenderer,createEquipmentArt,createExplorationUI,createCounterFlaskArt;
     if(campaign){
       const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes,expedition,relicUI,flaskArt]=await Promise.all([
-        import('./equipment-runs.js?v=w191'),import('./chapter-journal.js?v=w16'),import('./tower-art.js?v=w19'),
-        import('./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w191'):null,
-        bossPractice?import('./chapter-boss-practice.js?v=w191'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import('./counter-flask-art.js?v=w17')]);
+        import('./equipment-runs.js?v=w192'),import('./chapter-journal.js?v=w16'),import('./tower-art.js?v=w19'),
+        import('./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w192'):null,
+        bossPractice?import('./chapter-boss-practice.js?v=w192'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import('./counter-flask-art.js?v=w17')]);
       renderFieldRelicChoices=relicUI.renderFieldRelicChoices;
       createExplorationUI=expedition.createExplorationUI;
       createCounterFlaskArt=flaskArt.createCounterFlaskArt;

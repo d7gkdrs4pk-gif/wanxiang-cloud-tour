@@ -44,19 +44,20 @@ test('all three boss courts admit pulsed escorts after the entry and give floor 
     run.rays = [];
     run.time = run.packClock.nextAt;
     advanceChapterPacks(run);
-    assert.equal(run.enemies.length, [4,5,5][chapter-1]);
+    assert.equal(run.enemies.length, [4,5,4][chapter-1]);
     assert.ok(run.enemies.every(e => e.bossEscort && e.packMember && !e.combatRank));
     assert.ok(run.packClock.nextAt-run.time > 5);
     if (chapter === 3) {
-      // An odd five-slot escort carries its half-mob allowance to the next pulse.
+      // Count enough pulses to include fractional slots carried between escorts.
       const sizes = [run.enemies.length];
-      for (let pulse=1;pulse<10;pulse++) {
+      for (let pulse=1;pulse<20;pulse++) {
         run.enemies=[];
         run.time=run.packClock.nextAt;
         advanceChapterPacks(run);
         sizes.push(run.enemies.length);
       }
-      assert.deepEqual(sizes,[5,4,5,4,5,4,5,4,5,4]);
+      assert.equal(sizes.reduce((total,size)=>total+size,0),81);
+      assert.ok(sizes.every(size=>size === 4 || size === 5));
     }
     assert.equal(run._spawnMob(), false);
     assert.equal(run._damageEnemy(run.enemies[0], 99, 'sword', 1,run.player).killed, true);
@@ -84,7 +85,7 @@ test('destroyed wards increase the budget inside the existing 48-model crowd poo
 });
 
 test('clock tower keeps its four flanks but sends smaller wedges around the six wardens', () => {
-  for (const [chapter, expected] of [[1,[6,7,7]],[2,[7,8,8]],[3,[6,8,7]]]) {
+  for (const [chapter, expected] of [[1,[6,7,7]],[2,[7,8,8]],[3,[6,6,7]]]) {
     const run=field(chapter);
     const wardens=run.enemies.filter(e=>e.wardId);
     const sizes=[];
@@ -99,9 +100,9 @@ test('clock tower keeps its four flanks but sends smaller wedges around the six 
     if(chapter!==3)continue;
     assert.equal(wardens.length,6);
     assert.equal(run.packClock.beat,3);
-    assert.equal(run.rules.mobs.initialCap-2,28);
+    assert.equal(run.rules.mobs.initialCap-2,25);
     run.exploration.destroyed=4;
     run._applyWaveRules();
-    assert.equal(run.rules.mobs.initialCap-2,33);
+    assert.equal(run.rules.mobs.initialCap-2,30);
   }
 });

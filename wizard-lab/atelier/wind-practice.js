@@ -1,4 +1,4 @@
-import { WindChapterBattle } from './wind-battle.js?v=w191';
+import { WindChapterBattle } from './wind-battle.js?v=w192';
 
 // Only the isolated comparison room supplies these pages. Keep every school
 // at rank one so the order is the only change between two casts.
