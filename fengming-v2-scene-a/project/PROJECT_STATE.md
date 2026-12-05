@@ -1,3 +1,9 @@
+# 凤鸣山门｜项目状态 V1.90
+
+**怪诞小法师 W.19.2 · 倒影钟楼再减怪**（2026-12-05）。[试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192&practice=wards&chapter=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192) · [刷怪数量实测](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w192/tower-density.json)
+
+运行源 `f07286f`。相对 W.19.1，第三关普通怪与钟王援兵的生成配额再降 10%。沿用相同的 12 组种子和走位策略，每局比较 74 秒，实际普通怪出生合计 2534→2300（−9.23%）。五组种子的 25 秒路线，平均在场普通怪 15.32→13.46。相同条件下钟王连续 20 批普通援兵 90→81。前两关的逐秒对照一致。127 项自动测试通过。
+
 # 凤鸣山门｜项目状态 V1.89
 
 **怪诞小法师 W.19.1 · 倒影钟楼怪量微调**（2026-12-03）。[直接试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w191&practice=wards&chapter=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w191) · [怪量对照数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w191/tower-density.json)

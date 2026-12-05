@@ -1,3 +1,9 @@
+# W.19.2 · 倒影钟楼再减怪
+
+[试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192&practice=wards&chapter=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192) · [刷怪数量实测](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w192/tower-density.json)
+
+第三关普通小怪与钟王援兵的生成配额比 W.19.1 再少 10%。四处结界仍由六名精英守护。
+
 # W.19.1 · 倒影钟楼怪量微调
 
 [直接试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w191&practice=wards&chapter=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w191) · [怪量对照数据](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w191/tower-density.json)

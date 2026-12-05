@@ -1,0 +1,366 @@
+{
+  "baseline": "ab74aa9",
+  "release": "W.19.2",
+  "method": "Node simulation with the production createCampaignBattle factory and normal damage, auto-casts and level choices. Same input policy and seed in each pair. Counts include regular ranged casters and exclude ward guardians and the boss.",
+  "figureEight": {
+    "method": "60 Hz steps for 25 simulated seconds. Follow x=spawnX+3.65*sin(0.45*t), y=spawnY+1.85*sin(0.9*t); prefer train, then focus, then the first offered upgrade. Auto-attack enabled. Count unique ordinary enemySpawn ids including the start. Sample all live ordinary mobs and those within 5 metres every whole second.",
+    "chapters": [
+      {
+        "chapter": 1,
+        "seeds": [
+          16042,
+          16063,
+          17043,
+          18420,
+          18008
+        ],
+        "ordinaryArrivalsBySeed": {
+          "w19.1": [
+            47,
+            47,
+            42,
+            44,
+            45
+          ],
+          "w19.2": [
+            47,
+            47,
+            42,
+            44,
+            45
+          ]
+        },
+        "meanOrdinaryArrivals": {
+          "w19.1": 45,
+          "w19.2": 45,
+          "changePercent": 0.0
+        },
+        "meanOrdinaryAlive": {
+          "w19.1": 19.744,
+          "w19.2": 19.744,
+          "changePercent": 0.0
+        },
+        "meanOrdinaryWithin5m": {
+          "w19.1": 17.944,
+          "w19.2": 17.944,
+          "changePercent": 0.0
+        },
+        "meanPathMetres": {
+          "w19.1": 40.544,
+          "w19.2": 40.544,
+          "changePercent": 0.0
+        },
+        "allSampledFieldsMatch": true
+      },
+      {
+        "chapter": 2,
+        "seeds": [
+          16043,
+          16064,
+          17044,
+          18421,
+          18009
+        ],
+        "ordinaryArrivalsBySeed": {
+          "w19.1": [
+            59,
+            59,
+            62,
+            68,
+            65
+          ],
+          "w19.2": [
+            59,
+            59,
+            62,
+            68,
+            65
+          ]
+        },
+        "meanOrdinaryArrivals": {
+          "w19.1": 62.6,
+          "w19.2": 62.6,
+          "changePercent": 0.0
+        },
+        "meanOrdinaryAlive": {
+          "w19.1": 16.848,
+          "w19.2": 16.848,
+          "changePercent": 0.0
+        },
+        "meanOrdinaryWithin5m": {
+          "w19.1": 12.8,
+          "w19.2": 12.8,
+          "changePercent": 0.0
+        },
+        "meanPathMetres": {
+          "w19.1": 40.407,
+          "w19.2": 40.407,
+          "changePercent": 0.0
+        },
+        "allSampledFieldsMatch": true
+      },
+      {
+        "chapter": 3,
+        "seeds": [
+          16044,
+          16065,
+          17045,
+          18422,
+          18010
+        ],
+        "ordinaryArrivalsBySeed": {
+          "w19.1": [
+            70,
+            74,
+            72,
+            77,
+            71
+          ],
+          "w19.2": [
+            64,
+            68,
+            69,
+            70,
+            67
+          ]
+        },
+        "meanOrdinaryArrivals": {
+          "w19.1": 72.8,
+          "w19.2": 67.6,
+          "changePercent": -7.14
+        },
+        "meanOrdinaryAlive": {
+          "w19.1": 15.32,
+          "w19.2": 13.464,
+          "changePercent": -12.11
+        },
+        "meanOrdinaryWithin5m": {
+          "w19.1": 12.896,
+          "w19.2": 11.296,
+          "changePercent": -12.41
+        },
+        "meanPathMetres": {
+          "w19.1": 40.544,
+          "w19.2": 40.544,
+          "changePercent": 0.0
+        },
+        "allSampledFieldsMatch": false
+      }
+    ]
+  },
+  "chapter3Campaign74Seconds": {
+    "method": "12 paired 74-second runs using the same ward-seeking movement, aim-aware dodge and upgrade policy as W.19.1. Results may cause player paths to diverge. Count ordinary spawns from time zero through the common sample at second 74.",
+    "columns": [
+      "seed",
+      "W.19.1",
+      "W.19.2"
+    ],
+    "rows": [
+      [
+        16044,
+        209,
+        191
+      ],
+      [
+        16065,
+        197,
+        178
+      ],
+      [
+        17045,
+        204,
+        185
+      ],
+      [
+        18010,
+        210,
+        193
+      ],
+      [
+        18136,
+        216,
+        181
+      ],
+      [
+        18336,
+        235,
+        192
+      ],
+      [
+        18422,
+        212,
+        202
+      ],
+      [
+        18646,
+        204,
+        193
+      ],
+      [
+        19004,
+        201,
+        194
+      ],
+      [
+        19222,
+        217,
+        198
+      ],
+      [
+        19366,
+        218,
+        205
+      ],
+      [
+        19864,
+        211,
+        188
+      ]
+    ],
+    "totalOrdinaryArrivals": {
+      "w19.1": 2534,
+      "w19.2": 2300,
+      "changePercent": -9.23
+    }
+  },
+  "independent20Seconds": {
+    "method": "Same figure-eight route in chapter three, 25 independent seeds.",
+    "seeds": [
+      19204,
+      19217,
+      19230,
+      19243,
+      19256,
+      19269,
+      19282,
+      19295,
+      19308,
+      19321,
+      19334,
+      19347,
+      19360,
+      19373,
+      19386,
+      19399,
+      19412,
+      19425,
+      19438,
+      19451,
+      19464,
+      19477,
+      19490,
+      19503,
+      19516
+    ],
+    "meanOrdinaryArrivals": {
+      "w19.1": 64.24,
+      "w19.2": 58.76,
+      "changePercent": -8.53
+    }
+  },
+  "chapter3Wards": {
+    "method": "Isolate 40 eligible pack emissions per ward state (0–4 wards cleared), emptying the arena between emissions.",
+    "columns": [
+      "wardsCleared",
+      "oldCap",
+      "newCap",
+      "old40Beats",
+      "new40Beats"
+    ],
+    "rows": [
+      [
+        0,
+        28,
+        25,
+        279,
+        251
+      ],
+      [
+        1,
+        30,
+        27,
+        315,
+        284
+      ],
+      [
+        2,
+        31,
+        28,
+        324,
+        292
+      ],
+      [
+        3,
+        32,
+        29,
+        324,
+        292
+      ],
+      [
+        4,
+        33,
+        30,
+        324,
+        292
+      ]
+    ]
+  },
+  "bossEscorts": {
+    "method": "Clear guardians, summon the actual chapter boss at its altar. Count ordinary escorts in 20 eligible pulses; clear escorts between pulses to avoid the population cap and overlap with ground tells.",
+    "chapters": [
+      {
+        "chapter": 1,
+        "boss": "花园守卫",
+        "bossHP": 154,
+        "guardians": 4,
+        "totalOver20Pulses": {
+          "w19.1": 80,
+          "w19.2": 80,
+          "changePercent": 0.0
+        }
+      },
+      {
+        "chapter": 2,
+        "boss": "镜翅蛾后",
+        "bossHP": 172,
+        "guardians": 5,
+        "totalOver20Pulses": {
+          "w19.1": 100,
+          "w19.2": 100,
+          "changePercent": 0.0
+        }
+      },
+      {
+        "chapter": 3,
+        "boss": "失拍钟王",
+        "bossHP": 226,
+        "guardians": 6,
+        "totalOver20Pulses": {
+          "w19.1": 90,
+          "w19.2": 81,
+          "changePercent": -10.0
+        }
+      }
+    ]
+  },
+  "chapter3FullRoute": {
+    "w19.1": {
+      "seed": 16065,
+      "seconds": 164.22,
+      "phase": "won",
+      "wards": 4,
+      "bossCombat": 45.69,
+      "hp": 37,
+      "countMobs": 391
+    },
+    "w19.2": {
+      "seed": 16065,
+      "seconds": 174.17,
+      "phase": "won",
+      "wards": 4,
+      "bossCombat": 46.9,
+      "hp": 54,
+      "countMobs": 380
+    }
+  }
+}
