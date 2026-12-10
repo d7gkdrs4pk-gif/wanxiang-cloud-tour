@@ -141,13 +141,14 @@ function crystalGeometry(radius = .25, height = 1) {
   const g = new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return g;
 }
 
-export function createGarden({scene,softwareRendering=false,toWorld=(x,y,h=0)=>new THREE.Vector3(x,h,y),bounds={},obstacles=[]}={}) {
+export function createGarden({scene,softwareRendering=false,toWorld=(x,y,h=0)=>new THREE.Vector3(x,h,y),bounds={},obstacles=[],gardenArt=null}={}) {
   if (!scene?.add) throw Error('Garden requires a Three scene');
   const walk={minX:bounds.minX??-18,maxX:bounds.maxX??18,minY:bounds.minY??-24,maxY:bounds.maxY??24};
   const field={width:walk.maxX-walk.minX+8,depth:walk.maxY-walk.minY+10};
   const root=new THREE.Group();root.name='W05_connected_rainbow_gardens';scene.add(root);
   const origin=toWorld(0,0,0),right=toWorld(1,0,0).sub(origin).normalize(),down=toWorld(0,1,0).sub(origin).normalize();
   root.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,new THREE.Vector3(0,1,0),down));root.position.copy(origin);
+  const paintedFloor=field.width===44 && field.depth===58 ? gardenArt?.floorTexture : null;
   const bins=new Map(),resources=[],shadows=[],meshes=[],matrix=new THREE.Object3D();let transform=null,disposed=false,lastTime=0,focus={x:0,y:2.3};
   const counts={greenhouses:0,activeObstaclePlanters:0,decorativePlanters:0,flowers:0,leafBlades:0,mushrooms:0,crystals:0,arches:0,pavingSlabs:0,lowWalls:0};
   function add(geometry,color,position=[0,0,0],rotation=[0,0,0],scale=[1,1,1],kind='solid') {
@@ -186,6 +187,13 @@ export function createGarden({scene,softwareRendering=false,toWorld=(x,y,h=0)=>n
   function arch(x,y,width=4,color=P.rose){const pts=[[-width/2,.1,0],[-width/2,1.8,0],[-width*.27,2.7,0],[.12,2.95,0],[width*.38,2.4,0],[width/2,.1,0]].map(([a,b,c])=>[a+x,b,c+y]);add(tube(pts,.12,12,6),color);for(const side of[-1,1]){add(softBox(.46,.22,.48),P.stone,[x+side*width/2,.10,y]);leaf(x+side*width/2,y,.2,.85,.6,[P.leafDark,P.leaf,P.purple],3);}counts.arches++;}
   function house(cx,cy,scale=1,panes=[P.mint,P.rose,P.blue,P.amber]){
     const prior=transform;transform=new THREE.Matrix4().makeTranslation(cx,0,cy).multiply(new THREE.Matrix4().makeScale(scale,scale,scale));
+    if(gardenArt?.drawHouse){
+      gardenArt.drawHouse({add,rod,softBox},scale===1);
+      transform=prior;
+      shadows.push({x:cx+.2,y:cy+.3,rx:3.1*scale,ry:1.15*scale,alpha:.27});
+      counts.greenhouses++;
+      return;
+    }
     const half=2.55,depth=1.75,eave=1.6,rise=1.38,front=depth/2+.035;
     add(softBox(5.48,.24,2.12),P.warmStone,[0,.10,0]);add(softBox(5.30,.10,2.02),P.lightStone,[0,.27,0]);
     for(const z of[-depth/2,0,depth/2]){const pts=[];for(let i=0;i<=10;i++){const a=Math.PI*i/10;pts.push([-half*Math.cos(a)+.15*Math.sin(a),eave+rise*Math.sin(a),z]);}add(tube(pts,.067,10,5),P.ivory);}
@@ -205,8 +213,10 @@ export function createGarden({scene,softwareRendering=false,toWorld=(x,y,h=0)=>n
 
   // A true, continuous field. Only the world perimeter has a low retaining edge.
   const island=new THREE.ExtrudeGeometry(gardenShape(field.width,field.depth),{depth:.18,steps:1,bevelEnabled:true,bevelSegments:1,bevelSize:.12,bevelThickness:.07,curveSegments:3});island.rotateX(-Math.PI/2);add(island,P.side,[0,-.29,0]);
-  for(let i=0;i<22;i++){const y=walk.minY+1+i*(walk.maxY-walk.minY-2)/21,center=.65*Math.sin(y*.18),fork=4.5*Math.exp(-(((y+6.5)/4.25)**2));for(const sign of(fork>.9?[-1,1]:[0])){const x=center+sign*fork+(i%2?.3:-.3);const g=new THREE.ExtrudeGeometry(roundedShape(1.85,1.25,.22),{depth:.012,steps:1,bevelEnabled:true,bevelSegments:1,bevelSize:.02,bevelThickness:.006,curveSegments:1});g.rotateX(-Math.PI/2);add(g,i%3?P.lightStone:P.stone,[x,-.024,y],[0,(i%2?1:-1)*.035,0]);counts.pavingSlabs++;}}
-  for(const yy of[-11,1,12.4])for(let i=0;i<9;i++){const x=-15+i*3.75,y=yy+.55*Math.sin(x*.24);if(Math.abs(x)<2.2)continue;const g=new THREE.ExtrudeGeometry(roundedShape(1.55,1.1,.20),{depth:.009,steps:1,bevelEnabled:true,bevelSegments:1,bevelSize:.018,bevelThickness:.005,curveSegments:1});g.rotateX(-Math.PI/2);add(g,P.stone,[x,-.025,y],[0,.05*Math.sin(i),0]);counts.pavingSlabs++;}
+  if(!paintedFloor){
+    for(let i=0;i<22;i++){const y=walk.minY+1+i*(walk.maxY-walk.minY-2)/21,center=.65*Math.sin(y*.18),fork=4.5*Math.exp(-(((y+6.5)/4.25)**2));for(const sign of(fork>.9?[-1,1]:[0])){const x=center+sign*fork+(i%2?.3:-.3);const g=new THREE.ExtrudeGeometry(roundedShape(1.85,1.25,.22),{depth:.012,steps:1,bevelEnabled:true,bevelSegments:1,bevelSize:.02,bevelThickness:.006,curveSegments:1});g.rotateX(-Math.PI/2);add(g,i%3?P.lightStone:P.stone,[x,-.024,y],[0,(i%2?1:-1)*.035,0]);counts.pavingSlabs++;}}
+    for(const yy of[-11,1,12.4])for(let i=0;i<9;i++){const x=-15+i*3.75,y=yy+.55*Math.sin(x*.24);if(Math.abs(x)<2.2)continue;const g=new THREE.ExtrudeGeometry(roundedShape(1.55,1.1,.20),{depth:.009,steps:1,bevelEnabled:true,bevelSegments:1,bevelSize:.018,bevelThickness:.005,curveSegments:1});g.rotateX(-Math.PI/2);add(g,P.stone,[x,-.025,y],[0,.05*Math.sin(i),0]);counts.pavingSlabs++;}
+  }
   const supplied=obstacles.length?obstacles:WORLD_OBSTACLES;
   for(const o of supplied.filter(o=>o.id==='west-planter'||o.id==='east-planter'))pot(o.x,o.y,o.r,.63,o.x<0?P.rose:P.mint,true);
   crystals(-2.4,-.8,.65,P.purple,.58); // Purple mineral blooms share the old planter collision.
@@ -227,7 +237,7 @@ export function createGarden({scene,softwareRendering=false,toWorld=(x,y,h=0)=>n
   const borderPaths=[[[walk.minX-.6,walk.minY+.2],[walk.minX-.8,0],[walk.minX-.6,walk.maxY-.2]],[[walk.maxX+.6,walk.minY+.2],[walk.maxX+.8,0],[walk.maxX+.6,walk.maxY-.2]],[[walk.minX-.4,walk.maxY+.7],[0,walk.maxY+1.3],[walk.maxX+.4,walk.maxY+.7]],[[walk.minX-.4,walk.minY-.7],[0,walk.minY-1.3],[walk.maxX+.4,walk.minY-.7]]];
   for(const path of borderPaths){add(lowWallGeometry(path,.23,.28,16),P.side);add(tube(path.map(([x,y])=>[x,.285,y]),.023,16,4),P.ivory);counts.lowWalls++;}
 
-  const texture=groundTexture(shadows,field),floorGeometry=new THREE.ShapeGeometry(gardenShape(field.width,field.depth),6);floorGeometry.rotateX(-Math.PI/2);
+  const texture=paintedFloor || groundTexture(shadows,field),floorGeometry=new THREE.ShapeGeometry(gardenShape(field.width,field.depth),6);floorGeometry.rotateX(-Math.PI/2);
   const pos=floorGeometry.attributes.position,uv=floorGeometry.attributes.uv;for(let i=0;i<uv.count;i++){uv.setX(i,pos.getX(i)/field.width+.5);uv.setY(i,pos.getZ(i)/field.depth+.5);}
   const floorMaterial=softwareRendering?new THREE.MeshLambertMaterial({map:texture}):new THREE.MeshStandardMaterial({map:texture,roughness:.97});
   floorGeometry.computeBoundingBox();floorGeometry.computeBoundingSphere();
@@ -236,8 +246,8 @@ export function createGarden({scene,softwareRendering=false,toWorld=(x,y,h=0)=>n
   let totalTriangles=(floorGeometry.index?.count||pos.count)/3;
   for(const [key,bin]of bins){const geometry=mergeGeometries(bin.geometries,false);for(const g of bin.geometries)g.dispose();if(!geometry)throw Error('Garden merge failed '+key);geometry.computeBoundingBox();geometry.computeBoundingSphere();const mesh=new THREE.Mesh(geometry,materials[bin.kind]);mesh.name='garden_cell_'+key;mesh.castShadow=!softwareRendering;mesh.receiveShadow=!softwareRendering;mesh.frustumCulled=true;root.add(mesh);resources.push(geometry);meshes.push(mesh);totalTriangles+=(geometry.index?.count||geometry.attributes.position.count)/3;}
   resources.push(materials.solid,materials.glass);
-  const stats={version:'W.05',original:true,triangles:totalTriangles,staticDrawCalls:meshes.length,partitionedBatches:true,cellGrid:[3,3],frustumCulling:true,softwareRendering:!!softwareRendering,
-    texture:'original low-frequency 512x640 color and baked contactAO DataTexture',staticLighting:softwareRendering?'Lambert vertex colors / baked contactAO':'Standard vertex colors / shadow receiver',
+  const stats={version:gardenArt?'G.1':'W.05',original:true,triangles:totalTriangles,staticDrawCalls:meshes.length,partitionedBatches:true,cellGrid:[3,3],frustumCulling:true,softwareRendering:!!softwareRendering,
+    texture:paintedFloor?'G.1 hand-tiled botanical court with contact shadows':'original low-frequency 512x640 color and baked contactAO DataTexture',staticLighting:softwareRendering?'Lambert vertex colors / baked contactAO':'Standard vertex colors / shadow receiver',
     bounds:{...walk},floor:{width:field.width,depth:field.depth,continuousWorld:true,organicOutline:true},objects:{...counts},worldBasis:{right:right.toArray(),down:down.toArray(),origin:origin.toArray()},
     activeObstacleFootprints:supplied.map(o=>({...o})),recommendedWorldObstacles:WORLD_OBSTACLES.map(o=>({...o})),zones:GARDEN_ZONES.map(z=>({...z})),extraActiveCollisionObstacles:Math.max(0,supplied.length-2),
     greenhouses:[{x:0,y:-6.5,scale:1,enterable:false},{x:12,y:-16,scale:.6,enterable:false},{x:-12,y:15,scale:.6,enterable:false}],

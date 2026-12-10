@@ -22,5 +22,23 @@
     "frustumCulling": true
   },
   "validation": "CPU finite vertices/colors, nine ground-ray samples including all walkable corners, region lookup and disposal verified after smooth lawn blending / denser flowerbeds. Formal phone visual/FPS review remains separate.",
-  "license": "Project-original art/code. Existing Three.js and BufferGeometryUtils retain their MIT licenses. No external network asset requests."
+  "license": "Project-original art/code. Existing Three.js and BufferGeometryUtils retain their MIT licenses. No external network asset requests.",
+  "firstChapterPlaytest": {
+    "mode": "G.1 · 万色温室",
+    "building": "../garden-glass-art.js",
+    "floor": "iris-court.webp",
+    "authoring": "build_iris_court.py",
+    "dimensions": [
+      704,
+      928
+    ],
+    "imageBytes": 61226,
+    "activeTerrainSizeMetres": [
+      44,
+      58
+    ],
+    "floorDesign": "Original moss field, staggered garden walks, compass petals and four tessellated ward thresholds on the original garden footprints. One opaque ground map, alpha-free, no mip chain.",
+    "staticGeometry": "Three spatially batched conservatories with eight-sided glazed lanterns, copper ribs, fanlights and leaded windows. Doorways and footprints remain in their initial locations.",
+    "externalArtAssets": false
+  }
 }

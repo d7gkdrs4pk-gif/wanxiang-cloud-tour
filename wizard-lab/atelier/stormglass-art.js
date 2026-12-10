@@ -94,16 +94,16 @@ function shellGeometry() {
 
 // Transient pieces use a single alpha batch. Positions are in the simulation
 // ground plane, with +z towards the bottom of the screen.
-function lightBatch(group) {
+export function lightBatch(group, {capacity = 12288, name = 'Ice fractures and targeted discharge'} = {}) {
   // Four shells, six locks, and up to four simultaneous eight-target burst paths.
-  const capacity=12288, positions=new Float32Array(capacity*3), colors=new Float32Array(capacity*4);
+  const positions=new Float32Array(capacity*3), colors=new Float32Array(capacity*4);
   const geometry=new THREE.BufferGeometry();
   const pos=new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage);
   const rgba=new THREE.BufferAttribute(colors,4).setUsage(THREE.DynamicDrawUsage);
   geometry.setAttribute('position',pos); geometry.setAttribute('color',rgba);
   const material=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,
     side:THREE.DoubleSide,forceSinglePass:true,toneMapped:false});
-  const mesh=new THREE.Mesh(geometry,material); mesh.name='Ice fractures and targeted discharge';
+  const mesh=new THREE.Mesh(geometry,material); mesh.name=name;
   mesh.frustumCulled=false; mesh.renderOrder=10; mesh.visible=false; group.add(mesh);
   let used=0, skipped=0;
   function vertex(v,tint,alpha) {

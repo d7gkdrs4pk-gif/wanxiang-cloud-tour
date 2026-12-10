@@ -1,0 +1,736 @@
+{
+  "trial": "G.1 · 万色温室",
+  "formalBaseline": "W.19.2 / fff9e81",
+  "environment": "Node 24.22.3 / authoritative chapter-one combat / 60 Hz",
+  "seed": 63021,
+  "routeMethod": "沿用第一关地形、角色速度/伤害、普通升级、四守卫与祭台。固定导航策略读取真实战况，每0.4秒改变走位输入，普通升级优先当前主体法术或补血。构筑页与技法各点一次；部分路线真实交换首尾或使用第二座结界给的备用法页。没有跳时、传送、改血或直接击杀。不同路线的导航决策会随怪群变化，通关秒数仅说明路线可行。",
+  "completeRuns": [
+    {
+      "startingPair": "ice→fire",
+      "endPair": "ice→fire",
+      "rule": "trace",
+      "phase": "won",
+      "endTimeS": 84.55,
+      "remainingHP": 78,
+      "wards": [
+        "spore",
+        "horn",
+        "pollen",
+        "briar"
+      ],
+      "reserveAtS": 33.35,
+      "altarSummonedAtS": 64.43,
+      "distanceWalkedM": 202.92,
+      "casts": 74,
+      "ruleTriggers": 59,
+      "otherChoiceWindows": 4
+    },
+    {
+      "startingPair": "fire→ice",
+      "endPair": "fire→ice",
+      "rule": "trace",
+      "phase": "won",
+      "endTimeS": 100.62,
+      "remainingHP": 56,
+      "wards": [
+        "spore",
+        "briar",
+        "pollen",
+        "horn"
+      ],
+      "reserveAtS": 42.18,
+      "altarSummonedAtS": 78.4,
+      "distanceWalkedM": 241.48,
+      "casts": 82,
+      "ruleTriggers": 62,
+      "otherChoiceWindows": 4
+    },
+    {
+      "startingPair": "ice→fire",
+      "endPair": "ice→fire",
+      "rule": "split",
+      "phase": "won",
+      "endTimeS": 97.52,
+      "remainingHP": 73,
+      "wards": [
+        "spore",
+        "horn",
+        "pollen",
+        "briar"
+      ],
+      "reserveAtS": 34.55,
+      "altarSummonedAtS": 70.97,
+      "distanceWalkedM": 234.04,
+      "casts": 86,
+      "ruleTriggers": 54,
+      "otherChoiceWindows": 4
+    },
+    {
+      "startingPair": "fire→ice",
+      "endPair": "fire→ice",
+      "rule": "split",
+      "phase": "won",
+      "endTimeS": 117.85,
+      "remainingHP": 35,
+      "wards": [
+        "spore",
+        "briar",
+        "pollen",
+        "horn"
+      ],
+      "reserveAtS": 45.7,
+      "altarSummonedAtS": 82.57,
+      "distanceWalkedM": 282.84,
+      "casts": 96,
+      "ruleTriggers": 64,
+      "otherChoiceWindows": 4
+    },
+    {
+      "startingPair": "ice→fire",
+      "endPair": "ice→fire",
+      "rule": "pull",
+      "phase": "won",
+      "endTimeS": 90.52,
+      "remainingHP": 64,
+      "wards": [
+        "spore",
+        "horn",
+        "pollen",
+        "briar"
+      ],
+      "reserveAtS": 35.75,
+      "altarSummonedAtS": 69.3,
+      "distanceWalkedM": 217.24,
+      "casts": 80,
+      "ruleTriggers": 51,
+      "otherChoiceWindows": 4
+    },
+    {
+      "startingPair": "fire→ice",
+      "endPair": "fire→ice",
+      "rule": "pull",
+      "phase": "won",
+      "endTimeS": 125.53,
+      "remainingHP": 38,
+      "wards": [
+        "spore",
+        "briar",
+        "pollen",
+        "horn"
+      ],
+      "reserveAtS": 45.77,
+      "altarSummonedAtS": 92.45,
+      "distanceWalkedM": 301.28,
+      "casts": 102,
+      "ruleTriggers": 68,
+      "otherChoiceWindows": 4
+    },
+    {
+      "startingPair": "ice→wind",
+      "endPair": "ice→wind",
+      "rule": "trace",
+      "phase": "won",
+      "endTimeS": 79.92,
+      "remainingHP": 72,
+      "wards": [
+        "spore",
+        "briar",
+        "pollen",
+        "horn"
+      ],
+      "reserveAtS": 36.22,
+      "altarSummonedAtS": 63.62,
+      "distanceWalkedM": 191.8,
+      "casts": 71,
+      "ruleTriggers": 54,
+      "otherChoiceWindows": 4
+    },
+    {
+      "startingPair": "wind→ice",
+      "endPair": "wind→ice",
+      "rule": "trace",
+      "phase": "won",
+      "endTimeS": 133.95,
+      "remainingHP": 60,
+      "wards": [
+        "spore",
+        "briar",
+        "pollen",
+        "horn"
+      ],
+      "reserveAtS": 47.65,
+      "altarSummonedAtS": 88.6,
+      "distanceWalkedM": 321.48,
+      "casts": 89,
+      "ruleTriggers": 71,
+      "otherChoiceWindows": 5
+    },
+    {
+      "startingPair": "ice→wind",
+      "endPair": "ice→wind",
+      "rule": "split",
+      "phase": "won",
+      "endTimeS": 88.55,
+      "remainingHP": 72,
+      "wards": [
+        "spore",
+        "briar",
+        "pollen",
+        "horn"
+      ],
+      "reserveAtS": 37.42,
+      "altarSummonedAtS": 67.67,
+      "distanceWalkedM": 212.52,
+      "casts": 78,
+      "ruleTriggers": 51,
+      "otherChoiceWindows": 4
+    },
+    {
+      "startingPair": "wind→ice",
+      "endPair": "wind→ice",
+      "rule": "split",
+      "phase": "won",
+      "endTimeS": 176.6,
+      "remainingHP": 62,
+      "wards": [
+        "spore",
+        "briar",
+        "pollen",
+        "horn"
+      ],
+      "reserveAtS": 53.08,
+      "altarSummonedAtS": 100.23,
+      "distanceWalkedM": 423.84,
+      "casts": 117,
+      "ruleTriggers": 76,
+      "otherChoiceWindows": 6
+    },
+    {
+      "startingPair": "ice→wind",
+      "endPair": "ice→wind",
+      "rule": "pull",
+      "phase": "won",
+      "endTimeS": 88.37,
+      "remainingHP": 64,
+      "wards": [
+        "spore",
+        "briar",
+        "pollen",
+        "horn"
+      ],
+      "reserveAtS": 35.82,
+      "altarSummonedAtS": 69.27,
+      "distanceWalkedM": 212.08,
+      "casts": 78,
+      "ruleTriggers": 53,
+      "otherChoiceWindows": 4
+    },
+    {
+      "startingPair": "wind→ice",
+      "endPair": "wind→ice",
+      "rule": "pull",
+      "phase": "won",
+      "endTimeS": 172.63,
+      "remainingHP": 79,
+      "wards": [
+        "spore",
+        "briar",
+        "pollen",
+        "horn"
+      ],
+      "reserveAtS": 50.57,
+      "altarSummonedAtS": 97.75,
+      "distanceWalkedM": 414.32,
+      "casts": 114,
+      "ruleTriggers": 61,
+      "otherChoiceWindows": 6
+    },
+    {
+      "startingPair": "ice→fire",
+      "endPair": "fire→wind",
+      "rule": "trace",
+      "phase": "won",
+      "endTimeS": 79.7,
+      "remainingHP": 70,
+      "wards": [
+        "spore",
+        "horn",
+        "pollen",
+        "briar"
+      ],
+      "reserveAtS": 33.35,
+      "altarSummonedAtS": 62.23,
+      "distanceWalkedM": 191.28,
+      "casts": 67,
+      "ruleTriggers": 51,
+      "otherChoiceWindows": 4
+    },
+    {
+      "startingPair": "ice→wind",
+      "endPair": "wind→fire",
+      "rule": "split",
+      "phase": "won",
+      "endTimeS": 122.93,
+      "remainingHP": 57,
+      "wards": [
+        "spore",
+        "briar",
+        "pollen",
+        "horn"
+      ],
+      "reserveAtS": 37.42,
+      "altarSummonedAtS": 76.22,
+      "distanceWalkedM": 295.04,
+      "casts": 89,
+      "ruleTriggers": 59,
+      "otherChoiceWindows": 4
+    }
+  ],
+  "singleCastMethod": "对相同相对位置的7个100血静止普通敌人释放一次真实双咒，记录3秒。每组所持页模拟为已获火、风、冰各一阶，180步内保留实际移动、冻结、伤害、范围与地形判定。这个固定队形用于比较同一施法，完整通关另用正常成长。",
+  "relativeEnemyCoordinates": [
+    [
+      1.4,
+      0.1
+    ],
+    [
+      2,
+      0.56
+    ],
+    [
+      2.15,
+      -0.5
+    ],
+    [
+      2.9,
+      0.1
+    ],
+    [
+      3.4,
+      1.1
+    ],
+    [
+      3.7,
+      -1
+    ],
+    [
+      5.5,
+      0.4
+    ]
+  ],
+  "singleCastByRecipe": {
+    "trace/ice→fire": {
+      "projectiles": [
+        "sword",
+        "sword"
+      ],
+      "areas": [],
+      "impactEvents": [
+        "gardenTrace",
+        "gardenTracePulse",
+        "gardenTracePulse"
+      ],
+      "affectedCountPerRuleEvent": [
+        0,
+        3,
+        3
+      ],
+      "castDamageByEnemy": [
+        9.54,
+        6.3,
+        6.3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trace/fire→ice": {
+      "projectiles": [
+        "fireball"
+      ],
+      "areas": [],
+      "impactEvents": [
+        "gardenTrace",
+        "gardenTracePulse",
+        "gardenTracePulse"
+      ],
+      "affectedCountPerRuleEvent": [
+        0,
+        3,
+        3
+      ],
+      "castDamageByEnemy": [
+        7.073,
+        4.958,
+        4.958,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trace/ice→wind": {
+      "projectiles": [],
+      "areas": [
+        "orbit"
+      ],
+      "impactEvents": [
+        "gardenTrace",
+        "gardenTracePulse",
+        "gardenTracePulse"
+      ],
+      "affectedCountPerRuleEvent": [
+        0,
+        3,
+        3
+      ],
+      "castDamageByEnemy": [
+        3.2,
+        9.032,
+        5.832,
+        3.2,
+        0,
+        0,
+        0
+      ]
+    },
+    "trace/wind→ice": {
+      "projectiles": [],
+      "areas": [
+        "frost-front"
+      ],
+      "impactEvents": [
+        "gardenTrace",
+        "gardenTracePulse",
+        "gardenTracePulse"
+      ],
+      "affectedCountPerRuleEvent": [
+        0,
+        3,
+        3
+      ],
+      "castDamageByEnemy": [
+        4.82,
+        4.82,
+        4.82,
+        1.62,
+        1.62,
+        1.62,
+        1.62
+      ]
+    },
+    "trace/fire→wind": {
+      "projectiles": [],
+      "areas": [
+        "tornado"
+      ],
+      "impactEvents": [
+        "gardenTrace",
+        "gardenTracePulse",
+        "gardenTracePulse"
+      ],
+      "affectedCountPerRuleEvent": [
+        0,
+        3,
+        3
+      ],
+      "castDamageByEnemy": [
+        10.509,
+        9.321,
+        8.133,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trace/wind→fire": {
+      "projectiles": [],
+      "areas": [
+        "ember-stream"
+      ],
+      "impactEvents": [
+        "gardenTrace",
+        "gardenTracePulse",
+        "gardenTracePulse"
+      ],
+      "affectedCountPerRuleEvent": [
+        0,
+        3,
+        3
+      ],
+      "castDamageByEnemy": [
+        6.562,
+        6.562,
+        6.562,
+        2.06,
+        0,
+        0,
+        2.06
+      ]
+    },
+    "split/ice→fire": {
+      "projectiles": [
+        "sword",
+        "sword"
+      ],
+      "areas": [],
+      "impactEvents": [
+        "gardenRefract"
+      ],
+      "affectedCountPerRuleEvent": [
+        2
+      ],
+      "castDamageByEnemy": [
+        6.34,
+        4.9,
+        4.9,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "split/fire→ice": {
+      "projectiles": [
+        "fireball"
+      ],
+      "areas": [],
+      "impactEvents": [
+        "gardenRefract"
+      ],
+      "affectedCountPerRuleEvent": [
+        2
+      ],
+      "castDamageByEnemy": [
+        3.873,
+        3.558,
+        3.558,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "split/ice→wind": {
+      "projectiles": [],
+      "areas": [
+        "orbit"
+      ],
+      "impactEvents": [
+        "gardenRefract"
+      ],
+      "affectedCountPerRuleEvent": [
+        2
+      ],
+      "castDamageByEnemy": [
+        1.8,
+        5.832,
+        5.832,
+        1.8,
+        0,
+        0,
+        0
+      ]
+    },
+    "split/wind→ice": {
+      "projectiles": [],
+      "areas": [
+        "frost-front"
+      ],
+      "impactEvents": [
+        "gardenRefract"
+      ],
+      "affectedCountPerRuleEvent": [
+        2
+      ],
+      "castDamageByEnemy": [
+        1.62,
+        3.42,
+        3.42,
+        1.62,
+        1.62,
+        1.62,
+        1.62
+      ]
+    },
+    "split/fire→wind": {
+      "projectiles": [],
+      "areas": [
+        "tornado"
+      ],
+      "impactEvents": [
+        "gardenRefract"
+      ],
+      "affectedCountPerRuleEvent": [
+        2
+      ],
+      "castDamageByEnemy": [
+        7.309,
+        7.921,
+        6.733,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "split/wind→fire": {
+      "projectiles": [],
+      "areas": [
+        "ember-stream"
+      ],
+      "impactEvents": [
+        "gardenRefract"
+      ],
+      "affectedCountPerRuleEvent": [
+        2
+      ],
+      "castDamageByEnemy": [
+        3.362,
+        5.162,
+        5.162,
+        2.06,
+        0,
+        0,
+        2.06
+      ]
+    },
+    "pull/ice→fire": {
+      "projectiles": [
+        "sword",
+        "sword"
+      ],
+      "areas": [],
+      "impactEvents": [
+        "gardenGather"
+      ],
+      "affectedCountPerRuleEvent": [
+        3
+      ],
+      "castDamageByEnemy": [
+        6.852,
+        3.252,
+        3.252,
+        1.626,
+        0,
+        0,
+        0
+      ]
+    },
+    "pull/fire→ice": {
+      "projectiles": [
+        "fireball"
+      ],
+      "areas": [],
+      "impactEvents": [
+        "gardenGather"
+      ],
+      "affectedCountPerRuleEvent": [
+        3
+      ],
+      "castDamageByEnemy": [
+        4.207,
+        1.857,
+        1.857,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "pull/ice→wind": {
+      "projectiles": [],
+      "areas": [
+        "orbit"
+      ],
+      "impactEvents": [
+        "gardenGather"
+      ],
+      "affectedCountPerRuleEvent": [
+        3
+      ],
+      "castDamageByEnemy": [
+        0,
+        6.48,
+        5.4,
+        6.48,
+        0,
+        0,
+        0
+      ]
+    },
+    "pull/wind→ice": {
+      "projectiles": [],
+      "areas": [
+        "frost-front"
+      ],
+      "impactEvents": [
+        "gardenGather"
+      ],
+      "affectedCountPerRuleEvent": [
+        3
+      ],
+      "castDamageByEnemy": [
+        1.8,
+        1.8,
+        1.8,
+        1.8,
+        1.8,
+        1.8,
+        1.8
+      ]
+    },
+    "pull/fire→wind": {
+      "projectiles": [],
+      "areas": [
+        "tornado"
+      ],
+      "impactEvents": [
+        "gardenGather"
+      ],
+      "affectedCountPerRuleEvent": [
+        3
+      ],
+      "castDamageByEnemy": [
+        8.024,
+        6.704,
+        6.704,
+        5.28,
+        0,
+        0,
+        0
+      ]
+    },
+    "pull/wind→fire": {
+      "projectiles": [],
+      "areas": [
+        "ember-stream"
+      ],
+      "impactEvents": [
+        "gardenGather"
+      ],
+      "affectedCountPerRuleEvent": [
+        3
+      ],
+      "castDamageByEnemy": [
+        3.638,
+        3.638,
+        3.638,
+        2.288,
+        0,
+        0,
+        2.288
+      ]
+    }
+  },
+  "limits": {
+    "ruleCardsPerRun": 1,
+    "pagesEquipped": 2,
+    "simultaneousTraceFields": 4,
+    "pulsesPerField": 2,
+    "targetsPerPulse": 3,
+    "secondarySplitHitsPerCast": 2,
+    "ordinaryMobsPulledPerCast": 3
+  }
+}
