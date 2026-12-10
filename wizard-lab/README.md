@@ -1,3 +1,13 @@
+# 第一关独立试玩 G.2.2 · 风火组合与书页
+
+[风火试装 G.2.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book&showcase=wind) · [常规第一关 G.2.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book) · [G.2.1 对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g21&practice=book) · [原速实录与整屏对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g22/)
+
+点「试用火龙卷」即可带着火、风两页进入同一座温室。火球在前、旋风在后，橙金火带从地面卷起并追敌。打开魔法书，点「换序 · 旋风先发」和「装上法杖，继续战斗」，就能看到向前推进的燎原火线。此时再次翻书，点「只留第一格」再装上法杖，就能看见一圈贴地的象牙白风带，环心可以看见敌人。
+
+试装手册仅在当前页面保留。在常规温室中，照旧从自己的收藏起步。新玩家可从出生点左下方书匣先取风，破除第二座结界后取得火页。击败守界精英后，地上的技法页带五节点金印；玩家走近收录时，地印消失，金星聚到书页处再散开。未开的元素书匣有一颗青色小星。
+
+风火图集取材于 Pixel VFX Codex 的 2.5D 透明卷焰和本作原有风纹。掉落标记取材于 Kenney，拾取短闪来自 Indosaram 的原创 Holy Spark。[风火图源与许可](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/assets/grimoire-wind.source.md) · [书页图源与许可](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/assets/book-loot-g22.source.md)
+
 # 第一关独立试玩 G.2.1 · 冰剑
 
 [试玩冰剑 G.2.1](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g21&practice=book) · [G.2 同关对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book) · [手机画幅实录与测试记录](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g21/)
