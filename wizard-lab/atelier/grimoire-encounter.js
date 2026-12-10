@@ -40,7 +40,7 @@ function spawnRank(battle,group) {
       enemy.grimoirePerch={x:sites[i].x,y:i===0?4.15:1.65};
       enemy.speed=1.78;
     }
-    else Object.assign(enemy,{hp:3.2,maxHp:3.2,speed:.70,damage:2});
+    else Object.assign(enemy,{hp:4.25,maxHp:4.25,speed:.70,damage:2});
     progress.spawned++;
   }
 }

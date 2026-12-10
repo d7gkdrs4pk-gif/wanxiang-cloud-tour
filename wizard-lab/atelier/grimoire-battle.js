@@ -1,7 +1,7 @@
 import {GlassImpactGarden} from './glass-impact.js?v=g23';
 import {GLASS_RULE_CARDS, GLASS_SCHOOL_CARDS, GLASS_TRIAL} from './glass-rules.js?v=g1';
 
-import {createRoadEncounter, advanceRoadEncounter, recordRoadHit, shooterPerch, snapshotRoadEncounter} from './grimoire-encounter.js?v=g24';
+import {createRoadEncounter, advanceRoadEncounter, recordRoadHit, shooterPerch, snapshotRoadEncounter} from './grimoire-encounter.js?v=g24b';
 
 const schools = Object.keys(GLASS_SCHOOL_CARDS);
 const techniques = Object.keys(GLASS_RULE_CARDS);

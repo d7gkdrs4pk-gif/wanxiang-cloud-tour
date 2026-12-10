@@ -1,4 +1,4 @@
-import {createGrimoireBattle} from './grimoire-battle.js?v=g24';
+import {createGrimoireBattle} from './grimoire-battle.js?v=g24b';
 import {createGrimoireJournal} from './grimoire-journal.js?v=g2';
 import {createGrimoireUI} from './grimoire-ui.js?v=g24';
 import {createGrimoireArt} from './grimoire-art.js?v=g2';

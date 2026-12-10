@@ -1,0 +1,206 @@
+{
+  "method": "Cold regular greenhouse rules at a fixed 60Hz. BATTLE_OBSTACLES from the real chapter-trial entry; refined ice and counter flask enabled. All movement, menu choices and boss summon come from the input fixture. No snapshots, enemies, time, currency or damage were manually changed. Node simulation of the combat path, not a physical phone or a browser recording.",
+  "entry": "chapter-trial.html?v=g24&practice=book",
+  "input": {
+    "file": "wizard-lab/tests/fixtures/grimoire-garden-inputs.json",
+    "sha256": "39b8032974088499e63d0fea09cac582313d156a7be871191fa2af3a2b9b2a07",
+    "seed": 63021,
+    "framesPerHeading": 18,
+    "headings": 320,
+    "commands": 9,
+    "terrainProps": 8
+  },
+  "normal": {
+    "opening": {
+      "spellChain": [
+        "ice"
+      ],
+      "pages": [
+        "ice"
+      ],
+      "techniques": []
+    },
+    "records": {
+      "wards": [
+        {
+          "at": 11.15,
+          "ward": "spore"
+        },
+        {
+          "at": 27.367,
+          "ward": "horn"
+        },
+        {
+          "at": 40.783,
+          "ward": "pollen"
+        },
+        {
+          "at": 57.233,
+          "ward": "briar"
+        }
+      ],
+      "elementPickups": [
+        {
+          "at": 0.767,
+          "id": "fire",
+          "source": "chest"
+        },
+        {
+          "at": 27.367,
+          "id": "wind",
+          "source": "ward"
+        }
+      ],
+      "techniquePickups": [
+        {
+          "at": 11.75,
+          "id": "trace"
+        },
+        {
+          "at": 27.983,
+          "id": "split"
+        },
+        {
+          "at": 43.5,
+          "id": "pull"
+        }
+      ],
+      "bossSummonAt": 64.75,
+      "bossId": 613,
+      "firstBossDamageAt": 66.2,
+      "bossDamage": 153.988,
+      "bossDefeatAt": 95.3,
+      "deaths": [
+        [
+          "enemyDead",
+          613,
+          95.3
+        ]
+      ]
+    },
+    "outcome": {
+      "state": "won",
+      "name": "花园守卫",
+      "kills": 269,
+      "hp": 84,
+      "time": 95.3,
+      "wardCount": 4,
+      "recovered": [
+        "ice",
+        "fire",
+        "wind",
+        "trace",
+        "split",
+        "pull"
+      ]
+    },
+    "road": {
+      "showcase": false,
+      "stages": [
+        [
+          "locked",
+          0
+        ],
+        [
+          "courtyard",
+          27.433
+        ]
+      ],
+      "targetsDefeated": {
+        "shooters": 0,
+        "pursuers": 0
+      }
+    },
+    "hash": "86492691326f100cb185450d081616b49a6b190ae3df2be897cacd42c711ca7a",
+    "samples": 321
+  },
+  "control": {
+    "opening": {
+      "spellChain": [
+        "ice"
+      ],
+      "pages": [
+        "ice"
+      ],
+      "techniques": []
+    },
+    "records": {
+      "wards": [
+        {
+          "at": 11.15,
+          "ward": "spore"
+        },
+        {
+          "at": 27.367,
+          "ward": "horn"
+        },
+        {
+          "at": 40.783,
+          "ward": "pollen"
+        },
+        {
+          "at": 57.233,
+          "ward": "briar"
+        }
+      ],
+      "elementPickups": [
+        {
+          "at": 0.767,
+          "id": "fire",
+          "source": "chest"
+        },
+        {
+          "at": 27.367,
+          "id": "wind",
+          "source": "ward"
+        }
+      ],
+      "techniquePickups": [
+        {
+          "at": 11.75,
+          "id": "trace"
+        },
+        {
+          "at": 27.983,
+          "id": "split"
+        },
+        {
+          "at": 43.5,
+          "id": "pull"
+        }
+      ],
+      "bossSummonAt": 64.75,
+      "bossId": 613,
+      "firstBossDamageAt": 66.2,
+      "bossDamage": 153.988,
+      "bossDefeatAt": 95.3,
+      "deaths": [
+        [
+          "enemyDead",
+          613,
+          95.3
+        ]
+      ]
+    },
+    "outcome": {
+      "state": "won",
+      "name": "花园守卫",
+      "kills": 269,
+      "hp": 84,
+      "time": 95.3,
+      "wardCount": 4,
+      "recovered": [
+        "ice",
+        "fire",
+        "wind",
+        "trace",
+        "split",
+        "pull"
+      ]
+    },
+    "road": null,
+    "hash": "86492691326f100cb185450d081616b49a6b190ae3df2be897cacd42c711ca7a",
+    "samples": 321
+  },
+  "sameKeyframes": true
+}
