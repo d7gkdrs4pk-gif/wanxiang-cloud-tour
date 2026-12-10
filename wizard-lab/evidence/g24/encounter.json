@@ -1,0 +1,412 @@
+{
+  "simulation": "Node fixed 60 Hz using the actual chapter simulation. The player waits for the courtyards, replaces the chain in play, then walks down the existing central stone path to (0.45,7.6). Both formations use ordinary actor/shot/damage rules. These recorded route times are not player population averages.",
+  "comparisons": [
+    {
+      "showcase": true,
+      "seed": 63021,
+      "orders": [
+        [
+          "fire",
+          "wind"
+        ],
+        [
+          "wind",
+          "fire"
+        ]
+      ],
+      "phase": "won",
+      "seconds": 10.4,
+      "stages": {
+        "locked": 0,
+        "courtyard": 0.017,
+        "walk": 6.25,
+        "lane": 7.85
+      },
+      "groups": {
+        "courtyard": [
+          {
+            "id": 8,
+            "x": -2.8,
+            "y": 2.55
+          },
+          {
+            "id": 9,
+            "x": 2.9,
+            "y": 3.3
+          }
+        ],
+        "lane": [
+          {
+            "id": 17,
+            "x": 0.36,
+            "y": 10.05
+          },
+          {
+            "id": 18,
+            "x": 0.54,
+            "y": 10.74
+          },
+          {
+            "id": 19,
+            "x": 0.36,
+            "y": 11.43
+          },
+          {
+            "id": 20,
+            "x": 0.54,
+            "y": 12.12
+          },
+          {
+            "id": 21,
+            "x": 0.36,
+            "y": 12.81
+          }
+        ]
+      },
+      "events": [
+        {
+          "event": "grimoireCourtyardMastered",
+          "at": 3.383,
+          "sourceId": 13
+        },
+        {
+          "event": "grimoireColumnArrived",
+          "at": 7.85
+        },
+        {
+          "event": "grimoireLaneMastered",
+          "at": 8.85,
+          "sourceId": 22
+        },
+        {
+          "event": "grimoirePathCleared",
+          "at": 10.4
+        }
+      ],
+      "areaHits": [
+        {
+          "areaId": 22,
+          "uniqueEnemyIds": [
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "areaId": 23,
+          "uniqueEnemyIds": [
+            19,
+            21
+          ]
+        }
+      ],
+      "endHP": 68,
+      "stillInNormalChapter": false,
+      "bossKilled": false,
+      "stamps": {
+        "pursuit": true,
+        "crossfire": true
+      },
+      "cleanClear": false,
+      "enemyShots": 2
+    },
+    {
+      "showcase": true,
+      "seed": 63021,
+      "orders": [
+        [
+          "wind",
+          "fire"
+        ],
+        [
+          "fire",
+          "wind"
+        ]
+      ],
+      "phase": "won",
+      "seconds": 13.15,
+      "stages": {
+        "locked": 0,
+        "courtyard": 0.017,
+        "walk": 7.533,
+        "lane": 9.133
+      },
+      "groups": {
+        "courtyard": [
+          {
+            "id": 8,
+            "x": -2.8,
+            "y": 2.55
+          },
+          {
+            "id": 9,
+            "x": 2.9,
+            "y": 3.3
+          }
+        ],
+        "lane": [
+          {
+            "id": 18,
+            "x": 0.36,
+            "y": 10.05
+          },
+          {
+            "id": 19,
+            "x": 0.54,
+            "y": 10.74
+          },
+          {
+            "id": 20,
+            "x": 0.36,
+            "y": 11.43
+          },
+          {
+            "id": 21,
+            "x": 0.54,
+            "y": 12.12
+          },
+          {
+            "id": 22,
+            "x": 0.36,
+            "y": 12.81
+          }
+        ]
+      },
+      "events": [
+        {
+          "event": "grimoireColumnArrived",
+          "at": 9.133
+        },
+        {
+          "event": "grimoirePathCleared",
+          "at": 13.15
+        }
+      ],
+      "areaHits": [],
+      "endHP": 68,
+      "stillInNormalChapter": false,
+      "bossKilled": false,
+      "stamps": {
+        "pursuit": false,
+        "crossfire": false
+      },
+      "cleanClear": false,
+      "enemyShots": 3
+    },
+    {
+      "showcase": true,
+      "seed": 63021,
+      "orders": [
+        [
+          "ice"
+        ],
+        [
+          "ice"
+        ]
+      ],
+      "phase": "won",
+      "seconds": 9.217,
+      "stages": {
+        "locked": 0,
+        "courtyard": 0.017,
+        "walk": 3.6,
+        "lane": 5.2
+      },
+      "groups": {
+        "courtyard": [
+          {
+            "id": 8,
+            "x": -2.8,
+            "y": 2.55
+          },
+          {
+            "id": 9,
+            "x": 2.9,
+            "y": 3.3
+          }
+        ],
+        "lane": [
+          {
+            "id": 19,
+            "x": 0.36,
+            "y": 10.05
+          },
+          {
+            "id": 20,
+            "x": 0.54,
+            "y": 10.74
+          },
+          {
+            "id": 21,
+            "x": 0.36,
+            "y": 11.43
+          },
+          {
+            "id": 22,
+            "x": 0.54,
+            "y": 12.12
+          },
+          {
+            "id": 23,
+            "x": 0.36,
+            "y": 12.81
+          }
+        ]
+      },
+      "events": [
+        {
+          "event": "grimoireColumnArrived",
+          "at": 5.2
+        },
+        {
+          "event": "grimoirePathCleared",
+          "at": 9.217
+        }
+      ],
+      "areaHits": [],
+      "endHP": 80,
+      "stillInNormalChapter": false,
+      "bossKilled": false,
+      "stamps": {
+        "pursuit": false,
+        "crossfire": false
+      },
+      "cleanClear": true,
+      "enemyShots": 0
+    },
+    {
+      "showcase": false,
+      "seed": 63021,
+      "orders": [
+        [
+          "fire",
+          "wind"
+        ],
+        [
+          "wind",
+          "fire"
+        ]
+      ],
+      "phase": "play",
+      "seconds": 22.55,
+      "stages": {
+        "locked": 0,
+        "courtyard": 0.017,
+        "walk": 13.85,
+        "lane": 15.45,
+        "complete": 22.55
+      },
+      "groups": {
+        "courtyard": [
+          {
+            "id": 8,
+            "x": -2.8,
+            "y": 2.55
+          },
+          {
+            "id": 9,
+            "x": 2.9,
+            "y": 3.3
+          }
+        ],
+        "lane": [
+          {
+            "id": 75,
+            "x": 0.36,
+            "y": 10.05
+          },
+          {
+            "id": 76,
+            "x": 0.54,
+            "y": 10.74
+          },
+          {
+            "id": 77,
+            "x": 0.36,
+            "y": 11.43
+          },
+          {
+            "id": 78,
+            "x": 0.54,
+            "y": 12.12
+          },
+          {
+            "id": 79,
+            "x": 0.36,
+            "y": 12.81
+          }
+        ]
+      },
+      "events": [
+        {
+          "event": "grimoireCourtyardMastered",
+          "at": 4.65,
+          "sourceId": 14
+        },
+        {
+          "event": "grimoireColumnArrived",
+          "at": 15.45
+        },
+        {
+          "event": "grimoireLaneMastered",
+          "at": 18.15,
+          "sourceId": 82
+        },
+        {
+          "event": "grimoirePathCleared",
+          "at": 22.55
+        }
+      ],
+      "areaHits": [
+        {
+          "areaId": 82,
+          "uniqueEnemyIds": [
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        },
+        {
+          "areaId": 99,
+          "uniqueEnemyIds": [
+            77
+          ]
+        }
+      ],
+      "endHP": 46,
+      "stillInNormalChapter": true,
+      "bossKilled": false,
+      "stamps": {
+        "pursuit": true,
+        "crossfire": true
+      },
+      "cleanClear": false,
+      "enemyShots": 5
+    }
+  ],
+  "regularBoss": {
+    "fixture": "tests/fixtures/grimoire-garden-inputs.json",
+    "seed": 63021,
+    "phase": "won",
+    "seconds": 95.3,
+    "bossKilled": true,
+    "wardsDestroyed": 4,
+    "encounter": "courtyard",
+    "book": [
+      "ice",
+      "fire",
+      "wind"
+    ],
+    "techniques": [
+      "trace",
+      "split",
+      "pull"
+    ],
+    "commandsMissed": [],
+    "health": 84
+  }
+}

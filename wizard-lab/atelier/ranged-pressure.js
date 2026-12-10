@@ -38,11 +38,16 @@ function recruit(battle, rules) {
     if (score > best) { best=score; candidate=enemy; }
   }
   if (!candidate) return false;
-  Object.assign(candidate,{rangedCaster:true, combatName:rules.name, hp:rules.hp, maxHp:rules.hp,
-    rangedReady:battle.time+.42, rangedSightAt:0, rangedBlocked:false, rangedAiming:false});
-  battle.stats.casterRecruits++;
-  battle._event('casterSpawn',{enemyId:candidate.id,x:candidate.x,y:candidate.y,combatName:rules.name});
+  armRangedCaster(battle,candidate);
   return true;
+}
+
+export function armRangedCaster(battle,enemy) {
+  const rules=chapters[battle.chapter];
+  Object.assign(enemy,{rangedCaster:true, combatName:rules.name,hp:rules.hp,maxHp:rules.hp,
+    rangedReady:battle.time+.42,rangedSightAt:0,rangedBlocked:false,rangedAiming:false});
+  battle.stats.casterRecruits++;
+  battle._event('casterSpawn',{enemyId:enemy.id,x:enemy.x,y:enemy.y,combatName:rules.name});
 }
 
 function warn(battle, enemy, rules, vx, vy) {

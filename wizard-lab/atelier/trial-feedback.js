@@ -68,9 +68,10 @@ function updateGauge(gauge, enemy, prefix) {
 // Give the floating bell handle and the ram's swept horns a clear margin.
 const corridorLabelHeight = {summoner:1.77, charger:1.49, warden:2.87};
 
-export function createTrialFeedback({ hud, toWorld, eliteLimit = 1, impactClearance = 0 }) {
+export function createTrialFeedback({ hud, toWorld, eliteLimit = 1, impactClearance = 0, groupCrowdHits = false }) {
   const layer = element('div', 'trial-feedback');
   layer.id = 'trial-feedback';
+  layer.classList.toggle('crowd-readout', groupCrowdHits);
   layer.hidden = true;
   document.body.append(layer);
   const elites = Array.from({ length: eliteLimit }, (_, index) => {
@@ -81,15 +82,17 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1, impactCleara
   const boss = createGauge('boss', hud);
   const point = toWorld(0, 0, 0);
   const occupiedX = new Float32Array(NUMBER_LIMIT), occupiedY = new Float32Array(NUMBER_LIMIT);
+  const labelWidth = new Float32Array(NUMBER_LIMIT);
   const pool = Array.from({ length: NUMBER_LIMIT }, () => {
     const node = element('span', 'damage-number');
     node.hidden = true;
     node.setAttribute('aria-hidden', 'true');
     layer.append(node);
-    return { node, active: false };
+    return { node, active: false, targets: groupCrowdHits ? new Set() : null };
   });
   let visible = false;
   let lastEventId = 0;
+  let groupedAttacks = 0, groupedHits = 0, largestGroup = 0;
 
   function displayBoss() {
     const show = visible && Boolean(boss.enemy);
@@ -115,12 +118,20 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1, impactCleara
     updateGauge(boss, null);
     displayBoss();
     lastEventId = 0;
+    groupedAttacks = groupedHits = largestGroup = 0;
   }
 
   function addHit(event, ranked, role) {
     const echo = event.mirrorEchoId != null;
-    let slot = pool.find(s => s.active && s.enemyId === event.enemyId && s.echo === echo &&
-      event.time - s.born <= MERGE_WINDOW);
+    // A field or flask delivers several real damage events for one impact.
+    // IDs come from the battle, so simultaneous casts cannot borrow each other's damage.
+    const canGroup = groupCrowdHits && !ranked && event.sourceId != null;
+    let slot = pool.find(s => {
+      if (!s.active || s.echo !== echo || event.time - s.born > MERGE_WINDOW) return false;
+      if (!canGroup) return !s.canGroup && s.enemyId === event.enemyId;
+      return s.canGroup && s.source === event.source && s.sourceId === event.sourceId &&
+        s.castId === event.castId && s.mirrorEchoId === event.mirrorEchoId;
+    });
     if (!slot) {
       slot = pool.find(s => !s.active);
       if (!slot) {
@@ -132,20 +143,37 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1, impactCleara
         if (!slot) return;
       }
       Object.assign(slot, { active: true, enemyId: event.enemyId, echo, ranked,
-        firstEventId: event.id, born: event.time, hits: 0, amount: 0 });
+        firstEventId: event.id, born: event.time, hits: 0, amount: 0, canGroup,
+        source: event.source, sourceId: event.sourceId, castId: event.castId, mirrorEchoId:event.mirrorEchoId,
+        x:event.x, y:event.y });
+      slot.targets?.clear();
       slot.node.dataset.enemyId = String(event.enemyId);
       slot.node.classList.toggle('echo-damage', echo);
     }
     slot.labelHeight = corridorLabelHeight[role] ?? (ranked === 'boss' ? 2.12 : 1.02);
-    slot.x = event.x;
-    slot.y = event.y;
+    if (groupCrowdHits) {
+      const prior = slot.targets.size;
+      slot.targets.add(event.enemyId);
+      if (slot.targets.size > 1) {
+        if (prior === 1) { groupedAttacks++; groupedHits += slot.hits; }
+        groupedHits++;
+        largestGroup = Math.max(largestGroup,slot.targets.size);
+      }
+      slot.node.classList.toggle('crowd-total', slot.targets.size > 1);
+      slot.node.classList.toggle('ranked-hit', Boolean(ranked));
+    }
+    // Use the cluster's centre, not whichever victim was processed last.
+    const weight = canGroup ? 1/(slot.hits+1) : 1;
+    slot.x += (event.x-slot.x)*weight;
+    slot.y += (event.y-slot.y)*weight;
     slot.lastEventId = event.id;
     slot.amount += event.damage;
     slot.hits++;
     slot.node.textContent = formatValue(slot.amount);
     slot.node.dataset.amount = String(slot.amount);
     slot.node.dataset.hits = String(slot.hits);
-    slot.node.dataset.hitNote = slot.hits > 1 ? slot.hits + '击' : '';
+    slot.node.dataset.hitNote = slot.targets?.size > 1 ? ' / '+slot.targets.size+'只' :
+      slot.hits > 1 ? slot.hits + '击' : '';
   }
 
   function project(x, y, height, camera, width, screenHeight) {
@@ -201,23 +229,35 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1, impactCleara
     // Stagger close hits into short rows. Avoid covering the elite's overhead
     // meter and leave the enemy's feet and the ground warning unobstructed.
     let placed = 0;
-    for (const slot of pool) {
+    let heroX=0, heroY=0;
+    if (groupCrowdHits && project(s.player.x,s.player.y,0,camera,width,height)) {
+      heroX=point.x; heroY=point.y;
+    }
+    // Place the ranked damage first. An ordinary pack can then move aside.
+    const ordered = groupCrowdHits ? pool.filter(slot=>slot.active).sort((a,b)=>Number(Boolean(b.ranked))-Number(Boolean(a.ranked))) : pool;
+    for (const slot of ordered) {
       if (!slot.active) continue;
       const age = Math.max(0, s.time - slot.born) / NUMBER_LIFE;
       const onScreen = project(slot.x, slot.y, slot.labelHeight, camera, width, height);
       setHidden(slot.node, !onScreen);
       if (!onScreen) continue;
       const drift = (slot.firstEventId % 2 ? 1 : -1) * (3 + 8 * age);
-      const x = Math.round(Math.min(width - 20, Math.max(20, point.x + drift)));
+      const halfWidth = slot.targets?.size>1 ? 36+slot.node.textContent.length*4 : 15;
+      const edge = groupCrowdHits ? halfWidth+3 : 20;
+      const x = Math.round(Math.min(width-edge, Math.max(edge, point.x+drift)));
       let y = point.y - impactClearance - (slot.ranked === 'elite' ? 31 : 4) - 22 * age;
+      if (groupCrowdHits && !slot.ranked && Math.abs(x-heroX)<halfWidth+13 &&
+          y>heroY-54 && y<heroY+10) y=heroY-54;
       for (let retry = 0; retry < 2; retry++) {
         let collision = false;
         for (let i = 0; i < placed; i++) {
-          if (Math.abs(x - occupiedX[i]) < 25 && Math.abs(y - occupiedY[i]) < 13) { collision = true; break; }
+          const clearance = groupCrowdHits ? halfWidth+labelWidth[i]+2 : 25;
+          if (Math.abs(x - occupiedX[i]) < clearance && Math.abs(y - occupiedY[i]) < 13) { collision = true; break; }
         }
         if (!collision) break;
         y -= 13;
       }
+      labelWidth[placed] = halfWidth;
       occupiedX[placed] = x;
       occupiedY[placed++] = y;
       slot.node.style.transform = 'translate(' + x + 'px,' + Math.round(y) + 'px) translate(-50%,-100%)';
@@ -230,8 +270,10 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1, impactCleara
     return {
       numbers: pool.filter(slot => slot.active).map(slot => ({
         enemyId: slot.enemyId, firstEventId: slot.firstEventId, lastEventId: slot.lastEventId, amount: slot.amount,
+        ...(groupCrowdHits ? {targets:slot.targets.size, source:slot.source, sourceId:slot.sourceId, rank:slot.ranked || null} : {}),
         hits: slot.hits, text: slot.node.textContent, echo: slot.echo, visible: visible && !slot.node.hidden,
       })),
+      ...(groupCrowdHits ? {grouping:{attacks:groupedAttacks, hits:groupedHits, largest:largestGroup}} : {}),
       elite: meter(elites[0]), boss: meter(boss),
       ...(elites.length > 1 ? { elites: elites.map(meter).filter(Boolean) } : {}),
     };

@@ -2,8 +2,11 @@
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
-import random, math
-out=Path(__file__).with_name('iris-court.webp')
+import random, math, argparse
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--quiet-paths',action='store_true',help='Use the muted celadon paving of the first-chapter encounter trial.')
+quiet=parser.parse_args().quiet_paths
+out=Path(__file__).with_name('iris-court-quiet.webp' if quiet else 'iris-court.webp')
 W,H=704,928; scale=W/44; rng=random.Random(16251)
 # The paint follows the curved walks on either side of the existing glasshouse.
 y,x=np.meshgrid(np.linspace(-29,29,H),np.linspace(-22,22,W),indexing='ij')
@@ -51,8 +54,13 @@ variation=np.sin(np.floor((x+.52*(row%2))/tileW)*45.77+row*57.88)*2.9
 tile=np.stack((155+variation,166+variation,145+variation),axis=-1)
 tile+=((1-v)*2.4+np.sin(x*2+y*3)*1.7)[...,None]
 tile=fade(np.array([113,133,116]),tile,edge)
+if quiet:
+    # Keep the form of each inset stone, soften fine joints on the phone-sized floor.
+    # The path and its sun-warmed shoulder read as one material in motion.
+    tile=fade(np.array([105,123,116]),np.array([128,143,132]),edge)
+    tile+=(variation*.44+(1-v)*1.2+np.sin(y*.68+x*.23)*1.7)[...,None]
 curb=np.abs(dist-1.40);border=1-smooth((curb-.034)/.095)
-rock=fade(tile,np.array([175,165,130]),border)
+rock=fade(tile,np.array([147,145,122] if quiet else [175,165,130]),border)
 court=fade(grass,rock,1-smooth((dist-1.47)/.25))
 # The four adjacent gardens share a turf edge, faded into the lawn.
 verge=np.exp(-((dist-1.93)/.22)**2)*(0.45+.18*np.cos(x*.75+y*.7))

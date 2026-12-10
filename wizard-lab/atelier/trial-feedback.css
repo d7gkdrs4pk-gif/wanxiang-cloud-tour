@@ -91,3 +91,31 @@
   .hud.guardian-meter-visible ~ #notice { top: calc(120px + var(--safe-top)); }
   .hud.guardian-meter-visible ~ #combo-callout { top: calc(142px + var(--safe-top)); }
 }
+
+.crowd-readout .damage-number:not(.ranked-hit) {
+  font-size: 13px;
+  -webkit-text-stroke-width: 1.9px;
+}
+.crowd-readout .damage-number.crowd-total {
+  color: #f8f5d9;
+  background: #173931ed;
+  border: 1px solid #abbb95;
+  border-radius: 7px 3px 7px 3px;
+  padding: 2px 5px 3px;
+  font-size: 12px;
+  letter-spacing: 0;
+  -webkit-text-stroke-width: 0;
+  text-shadow: none;
+}
+.crowd-readout .damage-number.crowd-total::before {
+  content: '合计';
+  margin-right: 3px;
+  color: #c3d6ad;
+  font-size: 9px;
+}
+.crowd-readout .damage-number.crowd-total::after {
+  vertical-align: baseline;
+  color: #c3d6ad;
+  font-size: 10px;
+  -webkit-text-stroke-width: 0;
+}

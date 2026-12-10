@@ -1,0 +1,52 @@
+.g24-order-comparison {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px;
+  margin:0 0 9px; text-align:left;
+}
+.g24-order-comparison[hidden] {display:none}
+.g24-order-figure {min-width:0;margin:0;border:1px solid #c4b597;border-radius:5px;overflow:hidden;background:#f6efd9}
+.g24-order-figure.g24-prepared {border-color:#486d56;box-shadow:0 0 0 1px #486d56}
+.g24-order-figure figcaption {display:flex;align-items:baseline;justify-content:space-between;padding:3px 7px;color:#48594b;font:600 11px/1.35 system-ui,sans-serif}
+.g24-order-figure figcaption b {font-size:12px;color:#35453b}
+.g24-trajectory {
+  display:block;position:relative;isolation:isolate;overflow:hidden;height:35px;
+  background:radial-gradient(ellipse at 20% 114%,#67816b 0 14%,transparent 15%),radial-gradient(ellipse at 97% -45%,#446b59 0 25%,transparent 26%),linear-gradient(155deg,#304d43,#426253);
+}
+.g24-cast-route,.g24-enemy,.g24-cast {position:absolute;display:block;pointer-events:none}
+.g24-cast-route {height:12px;left:12%;right:15%;bottom:8px;border-bottom:1px dashed #f6e0b095;transform:rotate(-5deg)}
+.g24-trajectory[data-form=crossfire] .g24-cast-route {
+  height:6px;bottom:8px;border:0;background:linear-gradient(90deg,#b36649,#d6a463 68%,#f0ba78);
+  clip-path:polygon(0 60%,15% 35%,35% 52%,29% 20%,69% 28%,100% 0,82% 50%,97% 47%,67% 72%,20% 81%);
+}
+.g24-trajectory[data-form=pursuit] .g24-cast-route {height:18px;bottom:6px;border-radius:50%;transform:rotate(-14deg)}
+.g24-enemy {width:9px;height:7px;left:70%;bottom:15px;background:#bda7b7;border:1px solid #283c37;border-radius:50% 50% 30% 30%;box-shadow:0 2px 1px #1f342d}
+.g24-enemy:before {content:"";position:absolute;width:9px;height:5px;left:-1px;top:-3px;background:#da9caa;border:1px solid #553f49;border-radius:8px 8px 3px 3px}
+.g24-trajectory[data-form=pursuit] .g24-enemy:nth-child(2) {left:31%;bottom:8px}
+.g24-trajectory[data-form=crossfire] .g24-enemy:nth-child(2) {left:32%;bottom:9px}
+.g24-trajectory[data-form=crossfire] .g24-enemy:nth-child(3) {left:53%;bottom:11px}
+.g24-trajectory[data-form=crossfire] .g24-enemy:nth-child(4) {left:75%;bottom:13px}
+.g24-trajectory[data-form=pursuit] .g24-cast {
+  width:34px;height:34px;left:53%;bottom:2px;margin-left:-17px;
+  background:url('assets/grimoire-wind.webp?v=g22') 60% 25%/600% 500% no-repeat;
+  filter:drop-shadow(0 1px 1px #414829);
+}
+.g24-trajectory[data-form=crossfire] .g24-cast {
+  width:80%;height:12px;left:8%;bottom:5px;transform-origin:0 65%;transform:rotate(-5deg);
+  background:linear-gradient(170deg,#ffcf5d 15%,#e86434 47%,#8d3428 72%,#f1a34b);
+  clip-path:polygon(0 67%,17% 42%,6% 30%,40% 46%,29% 15%,61% 38%,100% 18%,81% 43%,100% 40%,69% 72%,33% 76%,14% 93%);
+}
+#workshop:not([hidden]) .g24-trajectory[data-form=pursuit] .g24-cast {animation:g24-follow 2.25s ease-in-out infinite}
+#workshop:not([hidden]) .g24-trajectory[data-form=crossfire] .g24-cast {animation:g24-front 2s ease-out infinite}
+@keyframes g24-follow {0%,100%{left:31%;bottom:-1px}48%,57%{left:71%;bottom:5px}76%{left:57%;bottom:0}}
+@keyframes g24-front {0%,8%{transform:rotate(-5deg) scaleX(.1);opacity:.35}57%,77%{transform:rotate(-5deg) scaleX(1);opacity:1}100%{transform:rotate(-5deg) scaleX(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){#workshop:not([hidden]) .g24-trajectory .g24-cast{animation:none}}
+.g24-stamp-page {margin:15px 0 2px}
+.g24-stamp-list {display:grid;gap:0;border-block:1px solid #c6b993}
+.g24-stamp {display:flex;gap:10px;align-items:center;padding:7px 2px}
+.g24-stamp + .g24-stamp {border-top:1px dotted #c8bfa5}
+.g24-seal {display:grid;place-items:center;flex:none;width:36px;height:35px;font:700 14px/1 var(--book-serif);border:1px dashed #9b9b82;border-radius:4px;color:#73755d;transform:rotate(-4deg)}
+.g24-stamp[data-earned=true] .g24-seal {color:#9b3f37;border-style:solid;border-color:#a14b3f;box-shadow:inset 0 0 0 2px #f8ead1,inset 0 0 0 3px #b56554}
+.g24-stamp-copy {min-width:0;flex:1;color:#425647;font:500 12px/1.45 system-ui,sans-serif}
+.g24-stamp-copy .g24-stamp-line {display:flex;align-items:baseline;justify-content:space-between;margin:0 0 1px}
+.g24-stamp-copy .g24-stamp-line strong {font:700 13px/1.35 var(--book-serif);color:#324d40}
+.g24-stamp-line small {font:600 11px/1.3 system-ui,sans-serif;color:#665f4a}
+.g24-stamp[data-earned=true] .g24-stamp-line small {color:#94493b}

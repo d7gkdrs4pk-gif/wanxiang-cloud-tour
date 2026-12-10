@@ -3,7 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createWizardAnimator} from '../motion.js?v=w01';
 import {createJoystick} from '../joystick.js?v=w021';
 import {TrialBattle} from './trial-battle.js?v=w17';
-import {createTrialFeedback} from './trial-feedback.js?v=g21';
+import {createTrialFeedback} from './trial-feedback.js?v=g24';
 import {describeTrialSpell} from './trial-readout.js?v=w09';
 import {createTrialJournal, createTrialId} from './trial-journal.js?v=w06';
 import {BATTLE_RULES,BATTLE_OBSTACLES} from './rules.js?v=w05';
@@ -26,9 +26,11 @@ const bookPractice = practiceRoute === 'book';
 const refinedIce = bookPractice && query.get('v') !== 'g2';
 const refinedWind = refinedIce && query.get('v') !== 'g21';
 const refinedFlask = refinedWind && query.get('v') !== 'g22';
+const revisedBook = refinedFlask && query.get('v') !== 'g23';
+const orderShowcase = revisedBook && query.get('showcase') === 'order';
 const flaskShowcase = refinedFlask && query.get('showcase') === 'flask';
 const windShowcase = refinedWind && query.get('showcase') === 'wind';
-const bookEdition = refinedFlask ? 'G.2.3' : refinedWind ? 'G.2.2' : refinedIce ? 'G.2.1' : 'G.2';
+const bookEdition = revisedBook ? 'G.2.4' : refinedFlask ? 'G.2.3' : refinedWind ? 'G.2.2' : refinedIce ? 'G.2.1' : 'G.2';
 const glassPractice = practiceRoute === 'glass' || bookPractice;
 const wardChapter = practiceRoute === 'wards' ? ([2,3].includes(Number(query.get('chapter'))) ? Number(query.get('chapter')) : 1) :
   practiceRoute === 'garden' ? 1 : ['2','explore'].includes(practiceRoute) ? 2 : practiceRoute === '3' ? 3 : 0;
@@ -54,7 +56,7 @@ const journal = createTrialJournal(practice ? null : undefined);
 const stageVersion = bookPractice ? '怪诞小法师 · 万色温室 · 魔法书 '+bookEdition : glassPractice ? '怪诞小法师 · 万色温室 G.1' : campaign ? '怪诞小法师 · 万色魔法园 W.19.2' : '怪诞小法师 · 花园试炼 W.06.2';
 const mirrorRoute = !campaign && query.get('route') === 'mirror';
 const mirrorOpeningSeed = 29911;
-const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1,impactClearance:refinedIce?12:0});
+const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1,impactClearance:refinedIce?12:0,groupCrowdHits:revisedBook});
 const HERO_VISUAL_SCALE = .8;
 const HERO_FOOT_Y = -.01116 * HERO_VISUAL_SCALE;
 const modelURL = new URL('../battle/hero-lod/odd-wizard-lod.glb?v=w05', import.meta.url).href;
@@ -477,7 +479,7 @@ function finishRun() {
   const cause=bridgePractice&&won?'两批追兵已清退':won?'首领战胜利':retired?'主动收杖':deathCauses[run.result?.cause]||'被近身的怪物击倒';
   const expedition=bossPractice?null:snap.chapterInfo?.exploration;
   setText('result-route',cause+(expedition?' · '+explorationUI.summary(expedition):'')+' · 收杖时装备'+spellName(spell()));
-  if(glass)glass.result(snap);
+  if(glass)glass.result(snap,cause);
   setText('result-level',String(run.progress.level));
   setText('result-kills',String(run.stats.kills));setText('result-time',clock(run.time));
   state.paused=false;state.composing=false;
@@ -511,8 +513,8 @@ function setPaused(value) {
   setText('pause-route',glass?glass.loadout(run.snapshot()):spell().chainLabel);
   if(campaign && value) {
     const snap=run.snapshot(), info=snap.chapterInfo, expedition=bossPractice?null:info.exploration;
-    explorationUI.pause(expedition,snap.player);
-    setText('pause-objective',expedition?explorationUI.objective(expedition):bridgePractice?'守住两批桥头追兵。结算后可换另一种顺序迎战同一批怪。':bossPractice?bossHints[chapter]:windPractice?'搭配练习 · 可随时换元素或对调顺序。':
+    explorationUI.pause(orderShowcase?null:expedition,snap.player,snap.grimoireEncounter);
+    setText('pause-objective',orderShowcase?'清退两侧孢手，随后沿罗盘走进石径。可在魔法书中换序。':expedition?explorationUI.objective(expedition):bridgePractice?'守住两批桥头追兵。结算后可换另一种顺序迎战同一批怪。':bossPractice?bossHints[chapter]:windPractice?'搭配练习 · 可随时换元素或对调顺序。':
       info.objective+'。'+run.learningHint()+'  选做实验 · '+info.experiment.label+'（'+info.experiment.current+'/'+info.experiment.target+'）。');
   }
   gateMenus();
@@ -553,7 +555,7 @@ function changeTip(tip) {
   else if(practice||!chapterJournal.equipTip(tip))return;
   if(!state.started)run=makeBattle();
 }
-function newRun() {
+function newRun(replayChain) {
   const staffs=availableStaffs(journal.view());
   if(!staffs.includes(starter))starter=staffs[0];
   if(campaign){
@@ -570,6 +572,8 @@ function newRun() {
   seenStudyBreakthrough=false;
   renderedEventId=animatedEventId=0;hurtStart=-99;noticeUntil=calloutUntil=0;
   journalId=createTrialId();run=makeBattle(seed);draft=[];
+  if(replayChain?.length)run.setSpellChain(replayChain);
+  glass?.outcome?.begin(run);
   audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();equipmentArt?.reset();feedback.reset();
   glass?.ui.reset();glassArt?.reset();iceSwordArt?.reset();
   toWorld(run.player.x,run.player.y,HERO_FOOT_Y,actor.position);state.heading=Math.atan2(DOWN.x,DOWN.z);
@@ -817,7 +821,7 @@ onPress('retire',()=>{if(state.paused&&!state.composing&&run.retire()){state.pau
 onPress('restart',()=>{
   if(!ended(run.phase))return;
   if(campaign&&!practice&&chapter===2&&run.phase==='won'&&chapterJournal.view().mirrorUnlocked)starter='mirror';
-  newRun();
+  newRun(glass?.outcome?.nextChain());
 });
 if(campaign){
   for (const place of ['entry','result']) onPress('awaken-'+place,()=>{
@@ -872,7 +876,7 @@ onPress('change-starter',()=>{
   if(glass && !bookPractice){location.assign('chapter-trial.html?v=g1&practice=glass');return;}
   if(practice&&!equipmentPractice&&!bridgePractice&&!bookPractice){location.assign('chapter-trial.html?v=w192');return;}
   state.started=false;state.paused=false;state.composing=false;
-  if(bookPractice){glass.ui.reset();glassArt.reset();iceSwordArt?.reset();explorationUI.reset();feedback.reset();}
+  if(bookPractice){glass.outcome?.reset();glass.ui.reset();glassArt.reset();iceSwordArt?.reset();explorationUI.reset();feedback.reset();}
   audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();equipmentArt?.reset();run=makeBattle();
   updateCounterFlaskArt?.reset?.();
   noticeUntil=calloutUntil=0;hurtStart=-99;renderedEventId=animatedEventId=0;
@@ -922,11 +926,11 @@ function lights() {
 function footShadows() {
   const stamp=document.createElement('canvas');stamp.width=stamp.height=64;
   const g=stamp.getContext('2d'),shadow=g.createRadialGradient(32,32,2,32,32,32);
-  shadow.addColorStop(0,'#32263d66');shadow.addColorStop(.4,'#32263d33');shadow.addColorStop(1,'#32263d00');
+  shadow.addColorStop(0,revisedBook?'#292638a8':'#32263d66');shadow.addColorStop(.4,revisedBook?'#33283d55':'#32263d33');shadow.addColorStop(1,'#32263d00');
   g.fillStyle=shadow;g.fillRect(0,0,64,64);
   const texture=new THREE.CanvasTexture(stamp);
   for(const side of ['L','R']){
-    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(.46,.34),new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false}));
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(revisedBook ? .58 : .46,revisedBook ? .42 : .34),new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false}));
     mesh.rotation.x=-Math.PI/2;mesh.scale.setScalar(HERO_VISUAL_SCALE);scene.add(mesh);
     shadows.push({side,mesh,node:model.getObjectByName('foot_'+side)});
   }
@@ -973,7 +977,7 @@ function updateHUD(s) {
   $('xp-fill').style.width=clamp(s.progress.xp/s.progress.nextXp)*100+'%';
   if(campaign){
     setHidden('counter-flask',!(s.flask?.charged && state.started && !state.paused && !state.composing && s.phase==='play'));
-    explorationUI.hud(bossPractice?null:s.chapterInfo.exploration,s.player,s.time,state.started&&!state.paused&&!state.composing&&s.phase==='play');
+    explorationUI.hud(bossPractice?null:s.chapterInfo.exploration,s.player,s.time,state.started&&!state.paused&&!state.composing&&s.phase==='play',s.grimoireEncounter);
     const tower=s.chapterInfo.tower;
     const relic=tower?.relic==='prism'?'　回声棱镜':tower?.relic==='pendulum'?(tower.shield?'　护盾已充能':'　护心钟摆'):'';
     const study=s.chapterInfo.study;
@@ -1060,9 +1064,10 @@ function draw(now) {
     if(e.type==='chapterExperiment'&&!windPractice)notice('实验完成 · '+s.chapterInfo.experiment.label,3);
   }
   if(bookPractice && events.length){
-    const text=glass.pickupNotice(events,s);
+    const text=glass.takeStampNotice?.() || glass.pickupNotice(events,s);
     if(text)notice(text,3.8);
   }
+  if(state.started)glass?.outcome?.observe(s,events);
   glassArt?.update(s,events);
   iceSwordArt?.update(s,events,tipWorld,resolveMirrorStaffTip);
   updateHUD(s);
@@ -1082,6 +1087,7 @@ function snapshot() {
   const p=actor?.getWorldPosition(new THREE.Vector3()),clip=p?.clone().project(camera);
   return {...s,...(campaign?{practice,wardPractice,gardenPractice,explorePractice,windPractice,bossPractice,queenPractice:bossChapter===2,equipmentPractice,bridgePractice,equipmentVisual:equipmentArt?.snapshot(),campaignProgress:chapterJournal?.view(),chapterVisual:chapterArt?.snapshot()}:{}),
     ...(glass?{gardenRuleArt:glassArt?.snapshot()}:{}),
+    ...(revisedBook?{orderShowcase,mastery:glass?.mastery?.view(),resultArt:glass?.outcome?.snapshot()}:{}),
     ...(iceSwordArt?{iceSwordArt:iceSwordArt.snapshot()}:{}),
     ...(refinedFlask?{flaskArt:updateCounterFlaskArt?.snapshot?.(),flaskShowcase}:{}),
     ...(glassArt?.wind?{windArt:glassArt.wind.snapshot(),bookLootFX:glassArt.loot.snapshot(),windShowcase}:{}),
@@ -1115,8 +1121,8 @@ async function boot() {
       const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes,expedition,relicUI,flaskArt,glassMode]=await Promise.all([
         import(glassPractice?'./equipment-runs.js?v=g1':'./equipment-runs.js?v=w192'),import('./chapter-journal.js?v=w16'),import(glassPractice?'./tower-art.js?v=g1-coffer':'./tower-art.js?v=w19'),
         import(refinedWind?'./wind-combat-renderer.js?v=g22':refinedIce?'./wind-combat-renderer.js?v=g21':'./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w192'):null,
-        bossPractice?import('./chapter-boss-practice.js?v=w192'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import(refinedFlask?'./counter-flask-g23.js?v=g23b':'./counter-flask-art.js?v=w17'),
-        bookPractice?import('./grimoire-mode.js?v='+bookEdition.toLowerCase().replaceAll('.','')).then(m=>m.createGrimoireMode({refinedIce,refinedWind,refinedFlask,windShowcase,flaskShowcase})):
+        bossPractice?import('./chapter-boss-practice.js?v=w192'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=g24'),import('./field-relic-ui.js?v=w15'),import(refinedFlask?'./counter-flask-g23.js?v=g23b':'./counter-flask-art.js?v=w17'),
+        bookPractice?import('./grimoire-mode.js?v='+bookEdition.toLowerCase().replaceAll('.','')).then(m=>m.createGrimoireMode({refinedIce,refinedWind,refinedFlask,windShowcase,flaskShowcase,revisedBook,orderShowcase})):
           glassPractice?import('./glass-mode.js?v=g1').then(m=>m.createGlassMode()):null]);
       glass=glassMode;
       renderFieldRelicChoices=relicUI.renderFieldRelicChoices;
@@ -1148,6 +1154,7 @@ async function boot() {
     run=makeBattle();
     garden=createGarden({scene,softwareRendering:state.softwareRendering,toWorld,bounds:BATTLE_RULES.bounds,obstacles:BATTLE_OBSTACLES,gardenArt:glass?.gardenArt});
     if(glass)glassArt=glass.createArt({scene,toWorld});
+    glass?.outcome?.attachWorld({THREE,scene,camera,renderer,toWorld});
     iceSwordArt=glass?.createIceSwordArt?.({scene,toWorld});
     if(campaign){
       explorationUI=createExplorationUI(BATTLE_RULES.bounds,camera.matrixWorld.elements[9]);

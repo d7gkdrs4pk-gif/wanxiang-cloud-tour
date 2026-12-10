@@ -52,7 +52,14 @@ export function createExplorationUI(bounds, screenDepth) {
       (!best || range(site, player) < range(best, player)) ? site : best, null);
   }
 
-  function hud(expedition, player, time, active) {
+  function routeSite(encounter){
+    if(!encounter?.target || !['courtyard','walk','lane'].includes(encounter.stage))return null;
+    const courtyard=encounter.stage==='courtyard', walking=encounter.stage==='walk';
+    const group=courtyard?encounter.shooters:encounter.pursuers;
+    return {...encounter.target,id:'order-route',name:courtyard?'花庭孢手':walking?'前往石径':'石径追兵',
+      progress:walking?'第二阵':group.kills+' / '+group.total};
+  }
+  function hud(expedition, player, time, active, encounter) {
     current = expedition;
     hide(byId('chapter-goal'), Boolean(expedition));
     hide(compass, !expedition);
@@ -60,15 +67,18 @@ export function createExplorationUI(bounds, screenDepth) {
     hide(feedback, !expedition || !active || time >= feedbackUntil);
     if (!expedition) return;
     text(byId('summon-label'), summonLabel(expedition));
-    text(progress, expedition.summoned ? '首领战' : '破界 ' + expedition.destroyed + '/' + expedition.required);
-    const target = targetOf(expedition, player);
+    const route=routeSite(encounter);
+    const follow=route && (encounter.showcase || (!expedition.summoned && !canReturn(expedition) &&
+      (pinned===route.id || (!pinned && range(player,route)<8))));
+    const target=follow?route:targetOf(expedition,player);
+    text(progress,follow?route.progress:expedition.summoned?'首领战':'破界 ' + expedition.destroyed + '/' + expedition.required);
     if (!target) {
       hide(arrow, true); hide(meter, true);
       compass.dataset.target = 'boss'; compass.dataset.kind = 'boss';
       text(title, expedition.bossName); text(distance, '');
       return;
     }
-    const kind = target.id === 'altar' ? 'altar' : 'guardsLeft' in target ? 'ward' : 'loot';
+    const kind = follow ? 'order' : target.id === 'altar' ? 'altar' : 'guardsLeft' in target ? 'ward' : 'loot';
     const dx = target.x - player.x, dy = target.y - player.y, meters = Math.ceil(Math.hypot(dx, dy));
     const facing = 'rotate(' + Math.round(Math.atan2(dx, -dy * screenDepth) * 180 / Math.PI) + 'deg)';
     if (arrow.style.transform !== facing) arrow.style.transform = facing;
@@ -133,7 +143,8 @@ export function createExplorationUI(bounds, screenDepth) {
       heading.append(mark);
     }
     heading.append(label);
-    if (site.id === 'altar') detail.textContent = summonLabel(expedition);
+    if (site.id === 'order-route') detail.textContent = '风火试阵 · '+site.progress;
+    else if (site.id === 'altar') detail.textContent = summonLabel(expedition);
     else if (tab === 'loot') detail.textContent = done ? '已领取' : site.reward;
     else if (done) detail.textContent = '已破界';
     else detail.textContent = '精英 ' + site.guardsLeft + '/' + site.guardTotal + ' · ' + names(site);
@@ -145,11 +156,12 @@ export function createExplorationUI(bounds, screenDepth) {
     return button;
   }
 
-  function pause(expedition, player) {
-    mapState = expedition ? {expedition, player} : null;
+  function pause(expedition, player, encounter) {
+    mapState = expedition ? {expedition, player, encounter} : null;
     hide(map, !expedition);
     if (map.hidden) return;
-    const target = targetOf(expedition, player), marks = [], rows = [];
+    const route=(!expedition.summoned && !canReturn(expedition))?routeSite(encounter):null;
+    const target=(route && pinned===route.id)?route:targetOf(expedition, player), marks = [], rows = [];
     map.dataset.theme = expedition.kind;
     text(byId('tide-map-heading'), themes[expedition.kind].map + '地图');
     for (const button of map.querySelectorAll('button[data-kind]')) {
@@ -168,6 +180,11 @@ export function createExplorationUI(bounds, screenDepth) {
       marks.push(pin(site, 'loot', site.name, {visited:site.collected, tracked}));
       if (tab === 'loot') rows.push(siteRow(site, null, tracked, player, expedition));
     }
+    if(route){
+      const tracked=target?.id===route.id;
+      marks.push(pin(route,'loot',route.name,{tracked}));
+      if(tab==='seal')rows.unshift(siteRow(route,null,tracked,player,expedition));
+    }
     const home = altar(expedition);
     marks.push(pin(home, 'altar', home.name, {tracked:target?.id === 'altar'}));
     if (tab === 'seal' && canReturn(expedition) && !expedition.summoned) {
@@ -182,7 +199,7 @@ export function createExplorationUI(bounds, screenDepth) {
     if (button.dataset.kind) tab = button.dataset.kind;
     else if (button.dataset.site) pinned = button.dataset.site;
     else return;
-    pause(mapState.expedition, mapState.player);
+    pause(mapState.expedition, mapState.player, mapState.encounter);
     if (button.dataset.site) key.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
   });
   function reset() {

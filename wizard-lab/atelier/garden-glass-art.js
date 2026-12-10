@@ -149,10 +149,11 @@ function drawHouse({add,rod,softBox}, main) {
 
 // This is an authored field map for the legal 36 × 48 metre first-chapter
 // arena. Retain the stock procedural floor in a level with other dimensions.
-export async function loadGlassGardenArt() {
+export async function loadGlassGardenArt({quietPaths=false}={}) {
   let floorTexture = null;
   try {
-    floorTexture=await new THREE.TextureLoader().loadAsync(new URL('./garden-assets/iris-court.webp',import.meta.url).href);
+    const file=quietPaths?'./garden-assets/iris-court-quiet.webp?v=g24':'./garden-assets/iris-court.webp';
+    floorTexture=await new THREE.TextureLoader().loadAsync(new URL(file,import.meta.url).href);
     floorTexture.flipY=false;floorTexture.colorSpace=THREE.SRGBColorSpace;
     floorTexture.generateMipmaps=false;
     floorTexture.minFilter=floorTexture.magFilter=THREE.LinearFilter;

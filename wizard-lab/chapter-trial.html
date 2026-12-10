@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23453156'/%3E%3Cellipse cx='34' cy='32' rx='9' ry='17' fill='%23ffd85a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="atelier/style.css?v=w051">
   <link rel="stylesheet" href="atelier/trial.css?v=w06">
-  <link rel="stylesheet" href="atelier/trial-feedback.css?v=w061">
+  <link rel="stylesheet" href="atelier/trial-feedback.css?v=g24">
   <link rel="stylesheet" href="atelier/chapter.css?v=w16">
   <link rel="stylesheet" href="atelier/equipment.css?v=w09">
   <link rel="stylesheet" href="atelier/exploration.css?v=g23b">
@@ -200,14 +200,15 @@
   <script type="module">
     const params = new URLSearchParams(location.search);
     const route = params.get('practice');
+    const bookEdition = ['g2','g21','g22','g23'].includes(params.get('v')) ? params.get('v') : 'g24';
     const styles = route === 'book' ? ['glass-ui.css?v=g1','grimoire-ui.css?v=g2'] : route === 'glass' ? ['glass-ui.css?v=g1'] : [];
+    if(route === 'book' && bookEdition === 'g24')styles.push('grimoire-result.css?v=g24','grimoire-mastery.css?v=g24');
     for (const file of styles) {
       const style = document.createElement('link');
       style.rel = 'stylesheet';
       style.href = 'atelier/' + file;
       document.head.append(style);
     }
-    const bookEdition = ['g2','g21','g22'].includes(params.get('v')) ? params.get('v') : 'g23';
     const version = route === 'book' ? bookEdition : route === 'glass' ? 'g1b' : 'w192';
     import('./atelier/trial-main.js?v=' + (version === 'g23' ? 'g23b' : version)).catch(error => {
       document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';

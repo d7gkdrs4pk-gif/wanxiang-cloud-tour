@@ -1,6 +1,8 @@
 import {GlassImpactGarden} from './glass-impact.js?v=g23';
 import {GLASS_RULE_CARDS, GLASS_SCHOOL_CARDS, GLASS_TRIAL} from './glass-rules.js?v=g1';
 
+import {createRoadEncounter, advanceRoadEncounter, recordRoadHit, shooterPerch, snapshotRoadEncounter} from './grimoire-encounter.js?v=g24';
+
 const schools = Object.keys(GLASS_SCHOOL_CARDS);
 const techniques = Object.keys(GLASS_RULE_CARDS);
 const wardTechnique = {spore:'trace', horn:'split', briar:'pull', pollen:'split'};
@@ -9,7 +11,7 @@ const pickupRadius = 1.18;
 const choiceGap = 2.4;
 
 class GrimoireGarden extends GlassImpactGarden {
-  constructor({knownSpells=[],knownRules=[],refinedIce=false,...options}={}) {
+  constructor({knownSpells=[],knownRules=[],refinedIce=false,routeEncounter=false,encounterShowcase=false,...options}={}) {
     super(options);
     this.refinedIce=refinedIce;
     for (const id of schools) if (knownSpells.includes(id)) this._learnPage(id);
@@ -23,6 +25,7 @@ class GrimoireGarden extends GlassImpactGarden {
     this.relicSites=this.exploration.shards;
     this.exploration.shards=[];
     this.exploration.total=0;
+    if (routeEncounter)this.grimoireEncounter=createRoadEncounter(this,encounterShowcase);
   }
 
   studyProgress() {
@@ -129,8 +132,14 @@ class GrimoireGarden extends GlassImpactGarden {
     return true;
   }
 
+  _enemyChaseTarget(enemy) {
+    const target=super._enemyChaseTarget(enemy);
+    return enemy.grimoirePerch ? shooterPerch(enemy,target) : target;
+  }
+
   _damageEnemy(enemy,...args) {
     const hit=super._damageEnemy(enemy,...args);
+    if (this.grimoireEncounter)recordRoadHit(this,enemy,hit,args[1],args[2],args[5]);
     if (!hit.killed || !enemy.wardId) return hit;
     const preferred=wardTechnique[enemy.wardId];
     const candidates=[preferred,...techniques].filter(id=>GLASS_RULE_CARDS[id]);
@@ -148,6 +157,10 @@ class GrimoireGarden extends GlassImpactGarden {
     super._tick(dt,input);
     if (this.phase!=='play') return;
     this._awardReserve();
+    if (this.grimoireEncounter) {
+      advanceRoadEncounter(this);
+      if (this.phase!=='play')return;
+    }
     for (let i=this.bookLoot.length-1;i>=0;i--) {
       const page=this.bookLoot[i];
       if (this.time<page.droppedAt+.4 || distance(this.player,page)>pickupRadius) continue;
@@ -166,13 +179,18 @@ class GrimoireGarden extends GlassImpactGarden {
     if (!this.bookChest.opened && this.time>=this.nextChoiceAt && distance(this.player,this.bookChest)<=pickupRadius) this._openFolio();
   }
 
+  _canSummon() {
+    return !this.grimoireEncounter?.showcase && super._canSummon();
+  }
+
   restart(options={}) {
-    Object.assign(this,new GrimoireGarden({...this.wardOptions,refinedIce:this.refinedIce,knownSpells:this.ownedSpells,knownRules:this.bookRules,...options}));
+    Object.assign(this,new GrimoireGarden({...this.wardOptions,refinedIce:this.refinedIce,routeEncounter:Boolean(this.grimoireEncounter),encounterShowcase:this.grimoireEncounter?.showcase,knownSpells:this.ownedSpells,knownRules:this.bookRules,...options}));
     return this.snapshot();
   }
 
   snapshot() {
     const snap=super.snapshot();
+    if (this.grimoireEncounter)snap.grimoireEncounter=snapshotRoadEncounter(this.grimoireEncounter);
     snap.grimoire={knownSpells:[...this.ownedSpells],knownRules:[...this.bookRules],equippedRule:this.glassRule,
       chest:{...this.bookChest},loot:this.bookLoot.map(page=>({...page}))};
     return snap;
