@@ -1,3 +1,11 @@
+# 第一关独立试玩 G.2.3 · 反咒瓶
+
+[反咒瓶试用 G.2.3](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g23&practice=book&showcase=flask) · [常规第一关](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g23&practice=book) · [G.2.2 对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book) · [实战录像与记录](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g23/)
+
+点「试用反咒瓶」，向出生点右下方的翡翠瓶走几步。拾取后，魔法书旁会出现同样瓶身的「掷反咒瓶」按钮。等孢弹飞近时点一下，玻璃沿地面裂开，弹体在断点闪光。被推出去的小怪脚下有短暂的方向痕迹。一次能带一瓶。
+
+常规第一关从自己的魔法书开始。击倒后排的绒灯孢手可以获得这只瓶子，瓶子落地后停留 18 秒。逃生铃和引线鞋仍从萤藤遗物匣二选一。试用入口里的拾瓶、换装和新收录只在当前页保留。
+
 # 第一关独立试玩 G.2.2 · 风火组合与书页
 
 [风火试装 G.2.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book&showcase=wind) · [常规第一关 G.2.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book) · [G.2.1 对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g21&practice=book) · [原速实录与整屏对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g22/)
