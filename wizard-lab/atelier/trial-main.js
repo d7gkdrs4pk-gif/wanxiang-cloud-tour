@@ -33,6 +33,8 @@ const equipmentPractice = campaign && query.get('practice') === 'gear';
 const requestedChapter = Number(query.get('chapter'));
 const bossChapter = practiceRoute === 'queen' ? 2 : practiceRoute === 'boss' ? ([2,3].includes(requestedChapter) ? requestedChapter : 1) : 0;
 const bossPractice = bossChapter !== 0;
+const wingVariant = practiceRoute==='boss' && requestedChapter===2 && ['wing','stock'].includes(query.get('asset')) ? query.get('asset') : null;
+let queenWingTexture = null;
 const windPractice = campaign && query.get('practice') === 'wind';
 const practiceChapter = wardChapter || bossChapter || (windPractice || equipmentPractice || bridgePractice ? 2 : 0);
 const practice = practiceChapter !== 0;
@@ -43,7 +45,9 @@ document.body.classList.toggle('bridge-practice', bridgePractice);
 document.body.classList.toggle('wind-practice', windPractice);
 if (bossPractice || bridgePractice) document.querySelector('.trial-xp').hidden=true;
 const journal = createTrialJournal(practice ? null : undefined);
-const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.19.2' : '怪诞小法师 · 花园试炼 W.06.2';
+const stageVersion = wingVariant ? '镜翅蛾后 · 双翅样品 A.1' :
+  campaign ? '怪诞小法师 · 万色魔法园 W.19.2' : '怪诞小法师 · 花园试炼 W.06.2';
+if(wingVariant) document.title=stageVersion+(wingVariant==='stock'?' · 原版对照':' · 珐琅眼纹翅');
 const mirrorRoute = !campaign && query.get('route') === 'mirror';
 const mirrorOpeningSeed = 29911;
 const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1});
@@ -246,6 +250,14 @@ function renderChapterSelection() {
   setText('entry-copy',chapterIntro());
   setHidden('entry-study',false);
   setText('entry-study',entryStudyText(journal.view()));
+  if(wingVariant){
+    setText('entry-kicker','琉璃回廊 · 双翅样品 A.1');
+    setText('entry-study',wingVariant==='stock'?'当前外观 · 原版琉璃翅':queenWingTexture?'当前外观 · 珐琅眼纹翅':'翅纹未载入，当前显示原版琉璃翅。');
+    const alternate=new URL(location.href);
+    alternate.searchParams.set('asset',wingVariant==='stock'?'wing':'stock');
+    $('corridor-entry').href=alternate.href;
+    setText('corridor-entry',wingVariant==='stock'?'试玩珐琅眼纹翅':'对照原版琉璃翅');
+  }
   setText('start',wardPractice?'进入'+chapterTitles[chapter]:bridgePractice?'带'+recipeBook.bridgeRecipes[bridgeLead].name+'上桥':equipmentPractice?'带装备进回廊':bossPractice?'挑战'+bossNames[chapter]:windPractice?'开始风系试招':practice?'开始'+chapterNumber(chapter)+'试玩':'进入'+chapterTitles[chapter]);
   setHidden('normal-entry',!practice);
   setHidden('start-notes',practice);
@@ -1041,6 +1053,7 @@ function snapshot() {
     garden:garden?.snapshot(),combat:combat?.snapshot(),feedback:feedback.snapshot(),mirrorEchoVisual:mirrorEchoes?.snapshot(),audio:audio.snapshot(),
     softwareRendering:state.softwareRendering,quality:{framebuffer:[canvas.width,canvas.height],samples:gl?.getParameter(gl.SAMPLES)},
     renderer:renderer?{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
+      ...(wingVariant?{textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries}:{}),
       unmaskedRenderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null}:null,errors:[...errors]};
 }
 window.__WIZARD_BATTLE={snapshot,frames:()=>[...frames],get audioStream(){return audio.audioStream;},get audioContext(){return audio.audioContext;}};
@@ -1057,10 +1070,15 @@ async function boot() {
   const timer=setTimeout(()=>{setText('load-copy','还在准备花园，可以稍候或重新载入。');setHidden('retry',false);},20000);
   try {
     let createChapterArt,createCombatRenderer,createEquipmentArt,createExplorationUI,createCounterFlaskArt;
+    // The optional workshop texture is fetched only for this comparison route.
+    const wingLoad = wingVariant==='wing' ? new THREE.TextureLoader()
+      .loadAsync(new URL('./ohmy-a1/queen-wing.webp?v=omga1',import.meta.url).href)
+      .then(texture=>{texture.colorSpace=THREE.SRGBColorSpace;return texture;})
+      .catch(()=>null) : null;
     if(campaign){
       const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes,expedition,relicUI,flaskArt]=await Promise.all([
         import('./equipment-runs.js?v=w192'),import('./chapter-journal.js?v=w16'),import('./tower-art.js?v=w19'),
-        import('./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w192'):null,
+        import(wingVariant?'./wind-combat-renderer.js?v=omga1':'./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w192'):null,
         bossPractice?import('./chapter-boss-practice.js?v=w192'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import('./counter-flask-art.js?v=w17')]);
       renderFieldRelicChoices=relicUI.renderFieldRelicChoices;
       createExplorationUI=expedition.createExplorationUI;
@@ -1095,7 +1113,8 @@ async function boot() {
       chapterArt.setChapter(chapter);
       updateCounterFlaskArt=createCounterFlaskArt(scene,toWorld);
     }
-    combat=createCombatRenderer({scene,toWorld,softwareRendering:state.softwareRendering});
+    queenWingTexture=await wingLoad;
+    combat=createCombatRenderer({scene,toWorld,softwareRendering:state.softwareRendering,queenWingTexture});
     actor=new THREE.Group();actor.scale.setScalar(HERO_VISUAL_SCALE);toWorld(run.player.x,run.player.y,HERO_FOOT_Y,actor.position);
     actor.rotation.y=state.heading;scene.add(actor);followBattleCamera(camera,cameraTarget,run.player,0,true);resize();
     setText('load-copy','正在准备小法师和魔法…');

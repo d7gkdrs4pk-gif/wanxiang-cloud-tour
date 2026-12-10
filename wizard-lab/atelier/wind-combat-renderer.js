@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createCombatRenderer as createGardenRenderer } from './combat-renderer.js?v=w10';
 import { createStormglassArt } from './stormglass-art.js?v=w11';
-import { createCorridorCreatures } from './corridor-creatures.js?v=w17';
+import { createCorridorCreatures } from './corridor-creatures.js?v=omga1';
 import { createHostileShotArt } from './hostile-shot-art.js?v=w17';
 
 const TAU = 2 * Math.PI;

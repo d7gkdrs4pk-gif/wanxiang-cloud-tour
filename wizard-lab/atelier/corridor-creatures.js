@@ -77,11 +77,11 @@ function wingPane(b, map, shape, hub, palette, border) {
   }
 }
 
-function moth(queen = false) {
+function moth(queen = false, paintedWings = false) {
   const b = sculpt();
   const y = queen ? .94 : .49;
   const core = (c, h, z, size) => b.gem(c, [0, h, z], size);
-  for (const side of [-1, 1]) {
+  for (const side of paintedWings ? [] : [-1, 1]) {
     const map = (x, h, emboss = 0) => [side * x, y + h, -.05 - .13 * x - .23 * h + emboss];
     b.hinge([side * .13, y, -.04], side);
     if (queen) {
@@ -140,7 +140,37 @@ function moth(queen = false) {
       b.gem(gold,[side*.185,y+.395,0],[.024,.035,.023]);
     }
   }
-  return b.finish();
+  const body = b.finish();
+  return paintedWings ? mountPaintedWings(body, y) : body;
+}
+
+// The right-wing cutout has its root at (5%, 63%) in image coordinates.
+// Mirror the geometry, including the hinge, while keeping the painted UVs.
+function mountPaintedWings(body, height) {
+  const blankUVs = new Float32Array(body.attributes.position.count * 2).fill(-1);
+  body.setAttribute('uv', new THREE.BufferAttribute(blankUVs, 2));
+  const pieces = [body];
+  for (const side of [-1, 1]) {
+    const surface = new THREE.PlaneGeometry(1, 1, 4, 5);
+    const {position, uv} = surface.attributes;
+    const colors = new Float32Array(position.count * 3).fill(1);
+    const joints = new Float32Array(position.count * 4);
+    for (let i = 0; i < position.count; i++) {
+      const u = uv.getX(i), v = uv.getY(i);
+      const x = .06 + 1.42*u, h = -.80 + 2.19*v;
+      const camber = .11 * Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
+      position.setXYZ(i, side*x, height+h, -.05-.13*x-.23*h+camber);
+      joints.set([side*.13, height, -.04, side], i*4);
+    }
+    surface.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    surface.setAttribute('corridorJoint', new THREE.BufferAttribute(joints, 4));
+    surface.computeVertexNormals();
+    pieces.push(surface.toNonIndexed());
+    surface.dispose();
+  }
+  const merged = mergeGeometries(pieces);
+  for (const piece of pieces) piece.dispose();
+  return merged;
 }
 
 function crab() {
@@ -225,9 +255,9 @@ function ram() {
   return b.finish();
 }
 
-function jointMaterial() {
+function jointMaterial(wingTexture = null) {
   const material = new THREE.MeshPhongMaterial({vertexColors:true, side:THREE.DoubleSide, shininess:27,
-    specular:'#454c61'});
+    specular:'#454c61', map:wingTexture, alphaTest:wingTexture ? .35 : 0, alphaToCoverage:!!wingTexture});
   material.onBeforeCompile = shader => {
     shader.vertexShader = `
       attribute vec4 corridorJoint;
@@ -264,13 +294,19 @@ function jointMaterial() {
     shader.vertexShader = shader.vertexShader
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal=animateCorridorJoint(objectNormal);')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed=corridorJoint.xyz+animateCorridorJoint(transformed-corridorJoint.xyz); corridorTint=corridorPose.zw;');
+    if (wingTexture) {
+      // Solid sculpted body parts have sentinel UVs. Both wings and the body
+      // stay in the existing single instanced draw, including reflections.
+      shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>',
+        'if (vMapUv.x >= 0.) {\n#include <map_fragment>\n}');
+    }
     shader.fragmentShader = 'varying vec2 corridorTint;\n' + shader.fragmentShader;
     shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.36,.74,.88),corridorTint.y*.63);
       diffuseColor.rgb = mix(diffuseColor.rgb,vec3(1.,.89,.64),corridorTint.x);
     `);
   };
-  material.customProgramCacheKey = () => 'w15-ward-limb-joints';
+  material.customProgramCacheKey = () => wingTexture ? 'a1-painted-queen-joints' : 'w15-ward-limb-joints';
   return material;
 }
 
@@ -296,7 +332,7 @@ function faction(e,chapter,wardRun) {
   return null;
 }
 
-export function createCorridorCreatures({scene,toWorld}) {
+export function createCorridorCreatures({scene,toWorld,queenWingTexture=null}) {
   const group=new THREE.Group();
   group.name='琉璃回廊生物';
   group.position.copy(toWorld(0,0,0));
@@ -305,14 +341,15 @@ export function createCorridorCreatures({scene,toWorld}) {
   group.visible=false;scene.add(group);
   const pools = new Map(), dummy = new THREE.Object3D();
   const facing = new Map(), present = new Set(), counts = {};
-  let material, snapshot, chapter, wardRun, time=0, dropped=0, drawCalls=0, triangles=0;
+  let material, paintedMaterial, snapshot, chapter, wardRun, time=0, dropped=0, drawCalls=0, triangles=0;
   function pool(kind) {
     if (pools.has(kind)) return pools.get(kind);
-    const geo=builders[kind](), capacity=capacities[kind];
+    const painted=kind==='warden' && !!queenWingTexture;
+    const geo=painted ? moth(true,true) : builders[kind](), capacity=capacities[kind];
     const pose = new THREE.InstancedBufferAttribute(new Float32Array(capacity*4),4).setUsage(THREE.DynamicDrawUsage);
     geo.setAttribute('corridorPose',pose);
-    material ??= jointMaterial();
-    const mesh = new THREE.InstancedMesh(geo,material,capacity);
+    const surface = painted ? (paintedMaterial ??= jointMaterial(queenWingTexture)) : (material ??= jointMaterial());
+    const mesh = new THREE.InstancedMesh(geo,surface,capacity);
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     mesh.name=speciesNames[kind];mesh.count=0;mesh.frustumCulled=false;group.add(mesh);
     const p = {mesh,pose,capacity,triangles:geo.attributes.position.count/3};
@@ -386,8 +423,9 @@ export function createCorridorCreatures({scene,toWorld}) {
   function reset(){group.visible=false;facing.clear();present.clear();for(const p of pools.values()) p.mesh.count=0;}
   function dispose(){
     group.removeFromParent();for(const p of pools.values()){p.mesh.geometry.dispose();p.mesh.dispose();}
-    material?.dispose();pools.clear();
+    material?.dispose();paintedMaterial?.dispose();queenWingTexture?.dispose();pools.clear();
   }
   return {begin,draw,finish,reset,dispose,shadowSize:e=>group.visible?shadowSizes[faction(e,chapter,wardRun)]:null,
-    snapshot:()=>({visible:group.visible,counts:{...counts},drawCalls,triangles,dropped})};
+    snapshot:()=>({visible:group.visible,counts:{...counts},drawCalls,triangles,dropped,
+      queenWing:queenWingTexture ? 'painted' : 'stock', queenTriangles:pools.get('warden')?.triangles||0})};
 }
