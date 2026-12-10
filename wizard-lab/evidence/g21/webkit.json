@@ -1,0 +1,164 @@
+{
+  "codeCommit": "6e345a4",
+  "engine": "Linux WebKitGTK 26.5",
+  "viewportCSS": [
+    390,
+    844
+  ],
+  "input": "Playwright WebKit Input.dispatchTouchEvent and locator.tap",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "publicG2": {
+    "url": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book",
+    "walkedMetres": 22.63,
+    "upgradeSelections": [
+      {
+        "at": 1.635666666666666,
+        "pick": "school:fire",
+        "frozen": true
+      },
+      {
+        "at": 8.349999999999996,
+        "pick": "2:train:ice",
+        "frozen": true
+      },
+      {
+        "at": 14.333666666666913,
+        "pick": "3:train:fire",
+        "frozen": true
+      }
+    ],
+    "defeatedGuardianAndCollectedRule": [
+      "trace"
+    ],
+    "collectedSpells": [
+      "ice",
+      "fire"
+    ],
+    "journalKeysWritten": [
+      "wanxiang.wizard.grimoire.v1.rules.trace",
+      "wanxiang.wizard.grimoire.v1.spells.fire"
+    ]
+  },
+  "publicG21": {
+    "url": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g21&practice=book",
+    "title": "怪诞小法师 · 万色温室 · 魔法书 G.2.1",
+    "sameOriginNewLaunch": true,
+    "libraryPagesAfterRestart": [
+      "ice",
+      "fire",
+      "trace"
+    ],
+    "runStartRanks": {
+      "ice": 1,
+      "wind": 0,
+      "fire": 1
+    },
+    "runStartCombo": [
+      "ice"
+    ],
+    "equippedTechnique": "trace",
+    "bookPauseVerified": true,
+    "storageKeysStable": true,
+    "journalMatchesG2": true,
+    "walkedMetres": 1.63,
+    "trustedTouchMoveEvents": 9,
+    "pureIce": {
+      "hit": {
+        "id": 12,
+        "carrier": "ice",
+        "chain": [
+          "ice"
+        ],
+        "iceRank": 1,
+        "projectileId": 8,
+        "enemyId": 1,
+        "hp": 2.2,
+        "damage": 1.8,
+        "t": 0.9880000000000015,
+        "x": 0.5078028257421687,
+        "y": -0.4633410487342546
+      },
+      "impact": {
+        "projectileId": 8,
+        "enemyId": 1,
+        "x": 0.5078028257421687,
+        "y": -0.4633410487342546,
+        "height": 0.99,
+        "rank": 1,
+        "fire": false,
+        "time": 0.9880000000000015
+      },
+      "flightPeakVertices": 294,
+      "impactPeakSlots": 1
+    },
+    "iceFire": {
+      "hit": {
+        "id": 46,
+        "carrier": "ice",
+        "chain": [
+          "ice",
+          "fire"
+        ],
+        "iceRank": 1,
+        "projectileId": 14,
+        "enemyId": 10,
+        "hp": 1.83,
+        "damage": 1.62,
+        "t": 2.7373333333333294,
+        "x": 0.44174022319654566,
+        "y": -0.9907558113751775
+      },
+      "impact": {
+        "projectileId": 14,
+        "enemyId": 10,
+        "x": 0.44174022319654566,
+        "y": -0.9907558113751775,
+        "height": 0.99,
+        "rank": 1,
+        "fire": true,
+        "time": 2.7373333333333294
+      },
+      "fireHits": 2,
+      "flightOverflow": 0,
+      "impactEvictions": 0
+    },
+    "runtimeErrors": [],
+    "httpErrors": [],
+    "requestFailures": []
+  },
+  "localMissingTexture": {
+    "abortedAsset": "ice-sword-impacts.webp",
+    "startAndMovement": true,
+    "walkedMetres": 1.1,
+    "registeredHits": 2,
+    "impactAtlasLoaded": false,
+    "originalIceFlowersDrawn": 2,
+    "runtimeErrors": []
+  },
+  "localPerformance": {
+    "method": "touch circle at spawn, new profile, first 1.4 s of renderer warm-up excluded",
+    "results": [
+      {
+        "title": "怪诞小法师 · 万色温室 · 魔法书 G.2",
+        "hits": 22,
+        "kills": 11,
+        "frames": 190,
+        "fps": 21,
+        "p50": 39,
+        "p95": 89
+      },
+      {
+        "title": "怪诞小法师 · 万色温室 · 魔法书 G.2.1",
+        "hits": 22,
+        "kills": 11,
+        "frames": 216,
+        "fps": 24,
+        "p50": 35,
+        "p95": 63
+      }
+    ],
+    "unit": "active rendered game frames per second / frametime in milliseconds",
+    "singleRun": true
+  }
+}

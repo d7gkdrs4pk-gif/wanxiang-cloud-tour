@@ -1,3 +1,15 @@
+# 凤鸣山门｜项目状态 V1.95
+
+[试玩冰剑 G.2.1](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g21&practice=book) · [G.2 同关对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book) · [手机画幅实录与测试记录](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g21/)
+
+第一关「万色温室」在魔法书试验分支 `experiment/grimoire-g2` 发布 G.2.1，运行源 `6e345a4`。正式三关为 W.19.2，G.2 独立对照入口可用。G.2.1 沿用 G.2 同域名的书页收藏。
+
+重绘冰剑的剑脊、剑格及飞行轨迹。一阶命中碎出一小片薄冰，二阶命中裂出一簇冰晶。纯冰二阶瞄准守界精英时，两剑集中攻击同一目标，沿途小怪仍能拦截。冰 → 火在实际剑锋命中且产生爆燃时卷出侧弯火舌。继续沿用项目的冰晶和卷焰原画，本轮新增一张 37,062 字节的命中图集，外部生成调用为 0。
+
+自动测试 154 项通过。以相同输入复测，二阶纯冰双剑曾在同一战斗步对晶冠菇卫各造成 2.322 伤害；冰火、冰风两条换序路线都击败了首领。云端 WebKitGTK 已验证 G.2 书页与技法在 G.2.1 的回读、触控移动与冰火命中。遮断新增图集后仍能正常战斗，命中会显示原有冰花。
+
+公网 390×844 触屏模拟实际走位 103.08 米，录下升到二阶、守界精英集火和开匣装火。54.03 秒战斗内有 108 次真实冰剑命中，其中 22 次带爆燃。Linux Chromium 156、SwiftShader 软件 WebGL 录屏时平均 20.71 FPS，帧间隔 P95 为 100.0 毫秒；G.2 独立对照局平均 18.27 FPS。实体 iPhone 和微信真机待测。
+
 # 凤鸣山门｜项目状态 V1.94
 
 [翻开第一关魔法书 G.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book) · [上一版温室 G.1](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g1&practice=glass) · [手机画幅实录与收藏记录](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g2/)
