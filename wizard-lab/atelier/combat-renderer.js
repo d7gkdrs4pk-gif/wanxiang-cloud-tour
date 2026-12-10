@@ -475,7 +475,7 @@ function spellTexture(){
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
 
-export function createCombatRenderer({ scene, toWorld, softwareRendering = false, enemyArt = null }) {
+export function createCombatRenderer({ scene, toWorld, softwareRendering = false, enemyArt = null, iceSwordArt = null }) {
   const group=new THREE.Group();group.name='W05-atelier-fixed-pools';scene.add(group);
   const origin=toWorld(0,0,0), right=toWorld(1,0,0).sub(origin).normalize();
   const front=toWorld(0,1,0).sub(origin).normalize(), up=new THREE.Vector3(0,1,0);
@@ -752,6 +752,12 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     return tip?{...e,staffTip:tip.toArray()}:e;
   }
   function accept(events,staffTip) {
+    // Only replace art at a confirmed sword contact. A burst on a wall,
+    // a secondary freeze, or a missing atlas still gets the usual feedback.
+    const customHits=events?.length && iceSwordArt?.impactLoaded()
+      ? events.filter(e=>e.type==='spellHit' && e.iceRank>0 && e.source==='sword' &&
+          e.projectileId!=null && Number.isFinite(e.impactX) && Number.isFinite(e.impactY))
+      : null;
     for(const e of events||[]){
       if(e.id!==undefined&&seen.has(e.id))continue;
       if(e.id!==undefined){seen.add(e.id);if(seen.size>512)seen.delete(seen.values().next().value);}
@@ -763,16 +769,18 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
       }else if(e.type==='enemySpawn'&&e.entry==='growth'){
         addFX('spawn',e,.5);
       }else if(e.type==='spellShot'&&e.projectileId!==undefined){
-        const tip=emitterTip(e),launch={born:visualNow,carrier:carrierOf(e),configVersion:e.configVersion,mirrorEchoId:e.mirrorEchoId,tip:tip?tip.toArray():null};
-        launches.set(e.projectileId,launch);
-        if(tip)sampleTrail(launch,tip.x,tip.y,tip.z,visualNow-(e.age||0));
+        if(!iceSwordArt || !e.iceRank){
+          const tip=emitterTip(e), launch={born:visualNow,carrier:carrierOf(e),configVersion:e.configVersion,mirrorEchoId:e.mirrorEchoId,tip:tip?tip.toArray():null};
+          launches.set(e.projectileId,launch);
+          if(tip)sampleTrail(launch,tip.x,tip.y,tip.z,visualNow-(e.age||0));
+        }
         if(visualNow-lastMuzzle>.045){addFX('muzzle',emitterEvent(e),.2);lastMuzzle=visualNow;}
       }else if(e.type==='spellCast'){
         if(visualNow-lastMuzzle>.045){addFX('muzzle',emitterEvent(e),.2);lastMuzzle=visualNow;}
       }else if(e.type==='spellHit'||e.type==='freeze'){
         const launch=launches.get(e.projectileId);
         if(launch){world(e.x,e.y,impactHeight(e.enemyId),aWorld);sampleTrail(launch,aWorld.x,aWorld.y,aWorld.z,visualNow-(e.age||0));}
-        addFX(e.type,e,e.type==='freeze'?.5:.4);
+        if(!customHits?.some(hit=>hit===e || (e.type==='freeze' && e.iceRank>0 && hit.enemyId===e.enemyId && hit.time===e.time)))addFX(e.type,e,e.type==='freeze'?.5:.4);
         if(e.type==='spellHit')stats.lastSpellHit={id:e.id,enemyId:e.enemyId,projectileId:e.projectileId,areaId:e.areaId,bladeIndex:e.bladeIndex,carrier:carrierOf(e),time:e.time,hp:e.hp};
       }else if(e.type==='chainHit'){
         if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
@@ -791,7 +799,8 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         stats.lastChainHit={id:e.id,enemyId:e.enemyId,index:e.index,time:e.time,fromX:e.fromX,fromY:e.fromY,x:e.x,y:e.y};
       }else if(e.type==='fireBurst'){
         if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
-        addFX('burst',e,.85);stats.lastFireBurst={id:e.id,x:e.x,y:e.y,r:e.r,time:e.time,hitIds:[...(e.hitIds||[])]};
+        if(!customHits?.some(hit=>hit.projectileId===e.sourceId))addFX('burst',e,.85);
+        stats.lastFireBurst={id:e.id,x:e.x,y:e.y,r:e.r,time:e.time,hitIds:[...(e.hitIds||[])]};
       }else if(e.type==='areaPulse'){
         if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
         if((e.hitIds||e.targetIds||[]).length)addFX('areaPulse',e,.22);
@@ -967,6 +976,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   }
   function projectiles(snapshot,staffTip) {
     for(const p of snapshot.projectiles||[]){
+      if(iceSwordArt && p.kind==='sword' && p.iceRank>0)continue;
       const target=aliveMap.get(p.targetId),tx=target?.x??p.x+(p.dirX??0),ty=target?.y??p.y+(p.dirY??1);
       const travelled=Math.hypot(p.x-(p.fromX??p.x),p.y-(p.fromY??p.y));
       const u=clamp(travelled/Math.max(.05,travelled+Math.hypot(tx-p.x,ty-p.y)));

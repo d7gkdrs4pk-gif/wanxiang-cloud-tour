@@ -137,11 +137,15 @@ export class TrialBattle extends WizardBattle {
 
   _targets(origin, range) {
     const targets = super._targets(origin, range);
-    if (targets[0]?.elite && this.spell?.carrier === 'ice' &&
-        this.spell.counts.ice === this.spell.nodes.length && this.progress?.ranks.ice >= 2) {
+    if (targets[0]?.elite && this._focusEquippedIce()) {
       return [targets[0]];
     }
     return targets;
+  }
+
+  _focusEquippedIce() {
+    return this.spell?.carrier === 'ice' && this.spell.counts.ice === this.spell.nodes.length &&
+      this.progress?.ranks.ice >= 2;
   }
 
   setSpellChain(nodes) {

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="atelier/chapter.css?v=w16">
   <link rel="stylesheet" href="atelier/equipment.css?v=w09">
   <link rel="stylesheet" href="atelier/exploration.css?v=w17">
-  <script type="importmap">{"imports":{"three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
+  <script type="importmap">{"imports":{"./atelier/simulation.js?v=w13":"./atelier/simulation.js?v=g21","./atelier/trial-battle.js?v=w17":"./atelier/trial-battle.js?v=g21","three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
 </head>
 <body data-campaign="true">
   <svg class="gear-symbols" width="0" height="0" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -198,7 +198,8 @@
   <div id="spell-drag-ghost" hidden aria-hidden="true"></div>
   <script type="module" src="atelier/spell-page-stamp.js?v=w08"></script>
   <script type="module">
-    const route = new URLSearchParams(location.search).get('practice');
+    const params = new URLSearchParams(location.search);
+    const route = params.get('practice');
     const styles = route === 'book' ? ['glass-ui.css?v=g1','grimoire-ui.css?v=g2'] : route === 'glass' ? ['glass-ui.css?v=g1'] : [];
     for (const file of styles) {
       const style = document.createElement('link');
@@ -206,7 +207,7 @@
       style.href = 'atelier/' + file;
       document.head.append(style);
     }
-    const version = route === 'book' ? 'g2' : route === 'glass' ? 'g1b' : 'w192';
+    const version = route === 'book' ? (params.get('v') === 'g2' ? 'g2' : 'g21') : route === 'glass' ? 'g1b' : 'w192';
     import('./atelier/trial-main.js?v=' + version).catch(error => {
       document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';
       const retry = document.getElementById('retry');

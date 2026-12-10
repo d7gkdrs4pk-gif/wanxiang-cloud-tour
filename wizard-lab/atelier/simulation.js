@@ -178,6 +178,10 @@ export class WizardBattle {
       .sort((a,b)=>Number(b.elite)-Number(a.elite)||distance(a,origin)-distance(b,origin)||a.id-b.id);
   }
 
+  _releaseTargets(origin, payload) {
+    return this._targets(origin);
+  }
+
   setSpellChain(nodes) {
     const compiled=compileSpellChain(nodes);
     if(!compiled||compiled.nodes.some(id=>!this.ownedSpells.includes(id))){this.lastRejectReason='invalid-chain';return false;}
@@ -371,7 +375,7 @@ export class WizardBattle {
     const mirrorCount=isEcho?0:Math.min(2,auto.payload.counts.mirror||0);
     const p=origin,payload=mirrorCount?this._mirrorBasePayload(auto.payload):auto.payload,
       carrier=payload.carrier,rule=this.rules.carriers[carrier];
-    const targets=this._targets(p);if(!targets.length){if(!isEcho)this._autoCooldown=.15;return false;}
+    const targets=this._releaseTargets(p,payload);if(!targets.length){if(!isEcho)this._autoCooldown=.15;return false;}
     const copies=1,baseCopies=carrier==='mirror'?1:carrier==='ice'?2:1,count=baseCopies;
     let emitted=0;
     if(!isEcho){this.stats.casts++;this.stats.carrierCasts[carrier]++;if(auto.manual)this.stats.comboReleases++;this.player.lastShotAt=this.time;}

@@ -1,6 +1,6 @@
-import {createGrimoireBattle} from './grimoire-battle.js?v=g2';
+import {createGrimoireBattle} from './grimoire-battle.js?v=g21';
 import {createGrimoireJournal} from './grimoire-journal.js?v=g2';
-import {createGrimoireUI} from './grimoire-ui.js?v=g2';
+import {createGrimoireUI} from './grimoire-ui.js?v=g21';
 import {createGrimoireArt} from './grimoire-art.js?v=g2';
 import {createGlassRuleArt} from './glass-rule-art.js?v=g1';
 import {loadGlassGardenArt} from './garden-glass-art.js?v=g1';
@@ -33,14 +33,16 @@ function pickupNotice(events,s) {
   return '';
 }
 
-export async function createGrimoireMode() {
+export async function createGrimoireMode({refinedIce=false}={}) {
+  const edition=refinedIce?'G.2.1':'G.2';
+  const swordArt=refinedIce?await import('./ice-sword-art.js?v=g21'):null;
   const journal = createGrimoireJournal();
   let recordedCount = 0;
-  document.title='怪诞小法师 · 万色温室 · 魔法书 G.2';
+  document.title='怪诞小法师 · 万色温室 · 魔法书 '+edition;
 
   function makeBattle(options) {
     const saved = journal.view();
-    const run = createGrimoireBattle({...options,knownSpells:saved.spells,knownRules:saved.rules});
+    const run = createGrimoireBattle({...options,refinedIce,knownSpells:saved.spells,knownRules:saved.rules});
     recordedCount = run.ownedSpells.length+run.bookRules.length;
     return run;
   }
@@ -61,6 +63,6 @@ export async function createGrimoireMode() {
   function openingHint(run) {
     return run.ownedSpells.length<3?'附近的书匣藏着元素页，沿路靠近即可翻开。':'魔法书中已收藏的法术和技法，现在就能装配。';
   }
-  return {makeBattle,createArt,recordPages,loadout,result,openingHint,pickupNotice,
-    ui:createGrimoireUI({getCollection:()=>journal.view()}),gardenArt:await loadGlassGardenArt()};
+  return {makeBattle,createArt,createIceSwordArt:swordArt?.createIceSwordArt,recordPages,loadout,result,openingHint,pickupNotice,
+    ui:createGrimoireUI({edition,getCollection:()=>journal.view()}),gardenArt:await loadGlassGardenArt()};
 }

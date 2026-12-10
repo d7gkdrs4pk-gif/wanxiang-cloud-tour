@@ -9,8 +9,9 @@ const pickupRadius = 1.18;
 const choiceGap = 2.4;
 
 class GrimoireGarden extends GlassImpactGarden {
-  constructor({knownSpells=[],knownRules=[],...options}={}) {
+  constructor({knownSpells=[],knownRules=[],refinedIce=false,...options}={}) {
     super(options);
+    this.refinedIce=refinedIce;
     for (const id of schools) if (knownSpells.includes(id)) this._learnPage(id);
     this.bookRules=techniques.filter(id=>knownRules.includes(id));
     this.bookLoot=[];
@@ -31,6 +32,31 @@ class GrimoireGarden extends GlassImpactGarden {
   learningLimit() {return this.ownedSpells.length;}
 
   learningHint() {return '升级精修已会的法术或提升自身属性。书页收藏在魔法书中。';}
+
+  _payload(spell=this.spell,castId=null) {
+    const payload=super._payload(spell,castId);
+    if (this.refinedIce && spell.carrier==='ice') payload.iceRank=this.progress.ranks.ice;
+    return payload;
+  }
+
+  _payloadFrom(shot) {
+    const payload=super._payloadFrom(shot);
+    if (shot.iceRank!==undefined) payload.iceRank=shot.iceRank;
+    return payload;
+  }
+
+  _focusEquippedIce() {
+    // The refined book can change during windup. Only its cast ticket can decide focus.
+    return !this.refinedIce && super._focusEquippedIce();
+  }
+
+  _releaseTargets(origin,payload) {
+    const targets=super._releaseTargets(origin,payload);
+    const first=targets[0];
+    if (this.refinedIce && payload.iceRank>=2 && payload.counts.ice===payload.chain.length &&
+        (first?.elite || first?.combatRank==='elite')) return [first];
+    return targets;
+  }
 
   _checkLevel() {
     if (this.time<this.nextChoiceAt) return;
@@ -141,7 +167,7 @@ class GrimoireGarden extends GlassImpactGarden {
   }
 
   restart(options={}) {
-    Object.assign(this,new GrimoireGarden({...this.wardOptions,knownSpells:this.ownedSpells,knownRules:this.bookRules,...options}));
+    Object.assign(this,new GrimoireGarden({...this.wardOptions,refinedIce:this.refinedIce,knownSpells:this.ownedSpells,knownRules:this.bookRules,...options}));
     return this.snapshot();
   }
 

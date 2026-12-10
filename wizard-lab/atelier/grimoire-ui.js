@@ -89,7 +89,7 @@ function makeArchive(id,onPick) {
   return {root,update};
 }
 
-export function createGrimoireUI({getCollection}) {
+export function createGrimoireUI({getCollection,edition='G.2'}) {
   const base=createGlassUI();
   document.body.classList.add('g2-book');
   const desk=node('dialog','g2-desk');desk.id='g2-library';desk.setAttribute('aria-labelledby','g2-library-title');
@@ -154,7 +154,7 @@ export function createGrimoireUI({getCollection}) {
 
   return {
     entry() {
-      base.entry();el('entry-kicker').textContent='第一关 · 魔法书 G.2';
+      base.entry();el('entry-kicker').textContent='第一关 · 魔法书 '+edition;
       el('entry-study').textContent='书匣藏法术，守界精英掉技法。收录的书页下次冒险还能用。';
       const known=getCollection();summary.textContent='已收录 '+(known.spells.length+known.rules.length)+' / '+bookSize+' 页';
       el('garden-entry').textContent='上一版温室 G.1';el('garden-entry').href=g1;

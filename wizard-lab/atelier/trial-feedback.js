@@ -68,7 +68,7 @@ function updateGauge(gauge, enemy, prefix) {
 // Give the floating bell handle and the ram's swept horns a clear margin.
 const corridorLabelHeight = {summoner:1.77, charger:1.49, warden:2.87};
 
-export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
+export function createTrialFeedback({ hud, toWorld, eliteLimit = 1, impactClearance = 0 }) {
   const layer = element('div', 'trial-feedback');
   layer.id = 'trial-feedback';
   layer.hidden = true;
@@ -180,7 +180,7 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
         anchor.y = anchors[0].y + (anchor.y >= anchors[0].y ? 29 : -29);
       setHidden(elite.node, false);
       const x = 'clamp(4px, calc(' + Math.round(anchor.x) + 'px - 50%), calc(100vw - 100% - 4px))';
-      const y = 'clamp(4px, calc(' + Math.round(anchor.y - 3) + 'px - 100%), calc(100vh - 100% - 4px))';
+      const y = 'clamp(4px, calc(' + Math.round(anchor.y - 3 - impactClearance) + 'px - 100%), calc(100vh - 100% - 4px))';
       elite.node.style.transform = 'translate(' + x + ',' + y + ')';
     }
     for (const slot of pool) {
@@ -209,7 +209,7 @@ export function createTrialFeedback({ hud, toWorld, eliteLimit = 1 }) {
       if (!onScreen) continue;
       const drift = (slot.firstEventId % 2 ? 1 : -1) * (3 + 8 * age);
       const x = Math.round(Math.min(width - 20, Math.max(20, point.x + drift)));
-      let y = point.y - (slot.ranked === 'elite' ? 31 : 4) - 22 * age;
+      let y = point.y - impactClearance - (slot.ranked === 'elite' ? 31 : 4) - 22 * age;
       for (let retry = 0; retry < 2; retry++) {
         let collision = false;
         for (let i = 0; i < placed; i++) {

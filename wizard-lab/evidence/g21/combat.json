@@ -1,0 +1,207 @@
+{
+  "baseline": "be7491fc0e8270cf538a038904e7a07a97e641d6",
+  "environment": "Node 24.22.3 deterministic battle at 60 Hz",
+  "comparison": "Same joystick headings, upgrades, book swaps and boss summoning. Compared full snapshots at every change of joystick input, omitting only the new renderer iceRank field. Ward-focus fixture uses an actual active sentinel plus an ordinary mob in different directions.",
+  "originalEntrance": {
+    "seed": 63021,
+    "comparedSnapshots": 321,
+    "simulatedFramesPerBuild": 5718,
+    "combatSnapshotSha256": "581dfb46073456b9d383c9cda7aa836946c3bc42f431593a4b5207fd40c328d9",
+    "phase": "won",
+    "seconds": 95.3,
+    "hp": 84,
+    "wards": 4,
+    "casts": 77,
+    "frostShots": 48,
+    "spellHits": 100,
+    "actualDamage": 988.41,
+    "kills": 269,
+    "maxProjectiles": 2,
+    "fireBursts": 98
+  },
+  "refinedRoutes": {
+    "ice-fire → fire-ice": {
+      "seed": 63021,
+      "comparedSnapshots": 321,
+      "simulatedFramesPerBuild": 5718,
+      "combatSnapshotSha256": "581dfb46073456b9d383c9cda7aa836946c3bc42f431593a4b5207fd40c328d9",
+      "phase": "won",
+      "seconds": 95.3,
+      "hp": 84,
+      "wards": 4,
+      "casts": 77,
+      "frostShots": 48,
+      "spellHits": 100,
+      "actualDamage": 988.41,
+      "kills": 269,
+      "maxProjectiles": 2,
+      "fireBursts": 98
+    },
+    "ice-wind → wind-ice": {
+      "seed": 63021,
+      "comparedSnapshots": 518,
+      "simulatedFramesPerBuild": 9243,
+      "combatSnapshotSha256": "82cd04cc2bb18298106f8d745ef4eca2fdc5b94c64b4f41f2541d9d5b22f956d",
+      "phase": "won",
+      "seconds": 154.05,
+      "hp": 84,
+      "wards": 4,
+      "casts": 107,
+      "frostShots": 2,
+      "spellHits": 591,
+      "actualDamage": 1368.23,
+      "kills": 389,
+      "maxProjectiles": 2,
+      "fireBursts": 0
+    }
+  },
+  "controlledFocus": {
+    "pureI": {
+      "g2": {
+        "targets": [
+          "角冠菇卫",
+          "普通小怪"
+        ],
+        "swordDamageToSentinel": 1.8,
+        "swordDamageToMob": 1.8,
+        "totalDamage": 3.6,
+        "kills": 0,
+        "intervalSec": 0.85
+      },
+      "g21": {
+        "targets": [
+          "角冠菇卫",
+          "普通小怪"
+        ],
+        "swordDamageToSentinel": 1.8,
+        "swordDamageToMob": 1.8,
+        "totalDamage": 3.6,
+        "kills": 0,
+        "intervalSec": 0.85
+      }
+    },
+    "pureII": {
+      "g2": {
+        "targets": [
+          "角冠菇卫",
+          "普通小怪"
+        ],
+        "swordDamageToSentinel": 2.322,
+        "swordDamageToMob": 2.322,
+        "totalDamage": 4.644,
+        "kills": 0,
+        "intervalSec": 0.85
+      },
+      "g21": {
+        "targets": [
+          "角冠菇卫",
+          "角冠菇卫"
+        ],
+        "swordDamageToSentinel": 4.644,
+        "swordDamageToMob": 0,
+        "totalDamage": 4.644,
+        "kills": 0,
+        "intervalSec": 0.85
+      }
+    },
+    "mixedII": {
+      "g2": {
+        "targets": [
+          "角冠菇卫",
+          "普通小怪"
+        ],
+        "swordDamageToSentinel": 2.322,
+        "swordDamageToMob": 2.322,
+        "totalDamage": 8.42,
+        "kills": 1,
+        "intervalSec": 1.15
+      },
+      "g21": {
+        "targets": [
+          "角冠菇卫",
+          "普通小怪"
+        ],
+        "swordDamageToSentinel": 2.322,
+        "swordDamageToMob": 2.322,
+        "totalDamage": 8.42,
+        "kills": 1,
+        "intervalSec": 1.15
+      }
+    }
+  },
+  "naturalPureIIRoute": {
+    "method": "Chapter-one joystick trace, ordinary chest then XP train ice, select pure ice in the book, continue along the same headings. Same deterministic pick priority at further XP offers until 8.8 s (528 simulated frames per build). Source seed 63021.",
+    "g2": {
+      "rankEarnedAt": 7.567,
+      "focus": {
+        "time": 8.65,
+        "name": "晶冠菇卫",
+        "id": 5,
+        "otherTargetsInRange": 8,
+        "cast": 8,
+        "shots": [
+          5,
+          26
+        ]
+      },
+      "focusHits": [
+        {
+          "time": 8.783,
+          "id": 5,
+          "damage": 2.322
+        },
+        {
+          "time": 8.783,
+          "id": 26,
+          "damage": 0.254
+        }
+      ],
+      "seconds": 8.8,
+      "frames": 528,
+      "kills": 19,
+      "damage": 58.364,
+      "wards": 0
+    },
+    "g21": {
+      "rankEarnedAt": 7.567,
+      "focus": {
+        "time": 8.65,
+        "name": "晶冠菇卫",
+        "id": 5,
+        "otherTargetsInRange": 8,
+        "cast": 8,
+        "shots": [
+          5,
+          5
+        ]
+      },
+      "focusHits": [
+        {
+          "time": 8.783,
+          "id": 5,
+          "damage": 2.322
+        },
+        {
+          "time": 8.783,
+          "id": 5,
+          "damage": 2.322
+        }
+      ],
+      "seconds": 8.8,
+      "frames": 528,
+      "kills": 18,
+      "damage": 60.432,
+      "wards": 0
+    }
+  },
+  "regression": {
+    "total": 154,
+    "files": 38,
+    "prior": 148,
+    "newTests": {
+      "grimoire-ice-art.mjs": 1,
+      "grimoire-ice.mjs": 5
+    },
+    "method": "One Node process per wizard-lab/tests/*.mjs. The Three.js mesh readout replays normal touch-equivalent joystick input at 60 Hz, renders every six frames and substitutes only texture decoding."
+  }
+}
