@@ -1,3 +1,11 @@
+# 第一关独立试玩 G.2.1 · 冰剑
+
+[试玩冰剑 G.2.1](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g21&practice=book) · [G.2 同关对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book) · [手机画幅实录与测试记录](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g21/)
+
+点「进入温室」，冰剑会自动出手。先沿罗盘走向守界精英，升级时选「冰剑 · 2 阶」。一阶双剑可以分别清小怪；二阶纯冰瞄准精英时，两道剑迹先分开，再向它合拢。若前排小怪拦住其中一剑，伤害数字和碎冰会落在小怪身上。边走边调整角度，可给双剑让出一条直达守卫的路。
+
+去出生点左下方开元素书匣，选火页。已有火页可直接打开「魔法书」，按冰剑 → 火球装配。冰剑触敌时，蓝白冰晶从碰撞处裂开，一道橙金色火舌沿着碎冰向侧面卷出。「火球 → 冰剑」延续原有冻结火球。本次只在第一关魔法书试玩开放。旧版 G.2 与新版使用同域名，在同一浏览器中可共用已收录的书页。
+
 # 第一关独立试玩 G.2 · 温室魔法书
 
 [翻开第一关魔法书 G.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book) · [上一版温室 G.1](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g1&practice=glass) · [手机画幅实录与收藏记录](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g2/)
