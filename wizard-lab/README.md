@@ -1,3 +1,17 @@
+# 第一关独立试玩 G.1 · 万色温室
+
+[试玩第一关 G.1](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g1&practice=glass) · [正式版温室 W.19.2](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192&practice=wards&chapter=1) · [原速试玩与整屏对照](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g1/)
+
+点「进入温室」，拖左下摇杆移动。第一次选择为冰剑接上火页或风页。在「魔法组合」里点「换序」再确认，可以立刻试另一种攻击。破除第二座结界后获得另一本元素页，任取两种装进原来的两格。四座结界全破后，回花冠祭台点召唤，再击败花园守卫。
+
+| 装备顺序 | 战斗中的用途 |
+| --- | --- |
+| 冰 → 火 / 火 → 冰 | 让追踪双剑在敌群中爆燃，或用冻结火球截住追兵。 |
+| 冰 → 风 / 风 → 冰 | 带着环身剑轮贴群走位，或让宽寒锋向前扫开一条路。 |
+| 火 → 风 / 风 → 火 | 让火旋风追入怪群，或向前推进一条火流。 |
+
+第二次选择赋予本局一种技法，在一轮异元素双咒的首次命中时触发。**留痕**留下能造成两跳伤害的印圈，适合把追兵引回原地。**折光**击中旁边最多两个其他目标，适合把敌人聚到一起。这两张均使直接命中伤害降低 10%。**聚心**拉近最多三名普通敌人，牵引本身无伤害，精英、首领和正在瞄准的射手能抵抗。试验只在第一关运行，收杖后清空本局构筑。
+
 # 独立素材试验 A.1 · 镜翅蛾后
 
 [挑战新版蛾后](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=omga1&practice=boss&chapter=2&asset=wing) · [原版同场对照](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=omga1&practice=boss&chapter=2&asset=stock) · [手机实录、对照与成本](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/ohmy-a1/) · [下载工作台工程](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/ohmy-a1/workshop.zip)

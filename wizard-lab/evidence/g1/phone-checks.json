@@ -1,0 +1,479 @@
+{
+  "runtime": "97030489a21186dcd328d1904fdeec75e11207fb",
+  "entry": "https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g1&practice=glass",
+  "device": "Linux Chromium 156.0.8078.79 · SwiftShader WebGL · 390×844 DPR 1 native touch",
+  "platform": {
+    "physicalIPhone": false,
+    "physicalWeChat": false
+  },
+  "camera": {
+    "playerMetres": 0.0,
+    "cameraPositionMetres": 0.0,
+    "targetMetres": 0.0,
+    "footPx": 0.0,
+    "fixed": true,
+    "viewHeightDifference": 0.0,
+    "timeSeconds": 0.067
+  },
+  "wardImageSource": "本地同一场地素材和390×844镜头，正常触控走位，尚未破界",
+  "pngSnapshots": {
+    "stock": {
+      "time": 1.0334000000000019,
+      "cam": {
+        "position": [
+          6.4398842985539355,
+          10.4,
+          11.40779953458328
+        ],
+        "target": [
+          0.540753643390025,
+          0.8,
+          0.9579068311482142
+        ],
+        "viewHeight": 31.379487179487178,
+        "fixedAngle": true
+      },
+      "foot": [
+        195.00000000000006,
+        459.15222576046017
+      ],
+      "p": [
+        0,
+        2.3
+      ],
+      "version": "怪诞小法师 · 万色魔法园 W.19.2",
+      "phase": "play",
+      "practice": true,
+      "chapter": 1,
+      "initialMonsters": 7,
+      "src": "https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial?v=w192&practice=wards&chapter=1"
+    },
+    "g1": {
+      "time": 0.9666000000000002,
+      "cam": {
+        "position": [
+          6.4398842985539355,
+          10.4,
+          11.40779953458328
+        ],
+        "target": [
+          0.540753643390025,
+          0.8,
+          0.9579068311482142
+        ],
+        "viewHeight": 31.379487179487178,
+        "fixedAngle": true
+      },
+      "foot": [
+        195.00000000000006,
+        459.15222576046017
+      ],
+      "p": [
+        0,
+        2.3
+      ],
+      "version": "怪诞小法师 · 万色温室 G.1",
+      "phase": "play",
+      "practice": true,
+      "chapter": 1,
+      "initialMonsters": 7,
+      "src": "https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial?v=g1&practice=glass"
+    }
+  },
+  "fullRun": {
+    "moving": 186.7,
+    "wardView": null,
+    "touch": {
+      "pointerdown": 27,
+      "pointerup": 27,
+      "pointermove": 173
+    },
+    "choices": [
+      {
+        "id": "school:fire",
+        "label": "火页\n冰在前，双剑击中后爆燃。火在前，火球炸开时冻结一片追兵。\n先学火，第二座结界后再取风页。",
+        "time": 8.016299999999989,
+        "offers": [
+          "school:fire",
+          "school:wind"
+        ],
+        "frozen": true,
+        "box": [
+          29,
+          374.84375,
+          332,
+          104.875
+        ]
+      },
+      {
+        "id": "rule:split",
+        "label": "折光\n双咒本轮首次命中向附近至多两个其他敌人折射。\n直接命中威力降 10%，孤立目标无法提供折射。",
+        "time": 19.377966666666886,
+        "offers": [
+          "rule:trace",
+          "rule:split",
+          "rule:pull"
+        ],
+        "frozen": true,
+        "box": [
+          29,
+          422.390625,
+          332,
+          121.671875
+        ]
+      },
+      {
+        "id": "fuse-shoes",
+        "label": "移动布陷\n引线鞋\n脚后留下短暂带电的引线。追兵踩上线会持续受伤，停步后引线逐渐熄灭。\n›",
+        "time": 31.1871333333322,
+        "offers": [
+          "escape-bell",
+          "fuse-shoes"
+        ],
+        "frozen": true,
+        "box": [
+          37,
+          476.765625,
+          316,
+          104.828125
+        ]
+      },
+      {
+        "id": "4:train:fire",
+        "label": "本局精修 · 1阶 → 2阶\n火球 · 2 阶\n升阶即增强威力。魔法组合可选火球 → 火球，爆燃波及更远。\n›",
+        "time": 38.19973333333182,
+        "offers": [
+          "4:train:fire",
+          "4:utility:vitality",
+          "4:train:ice"
+        ],
+        "frozen": true,
+        "box": [
+          37,
+          325.515625,
+          316,
+          104.828125
+        ]
+      },
+      {
+        "id": "5:train:fire",
+        "label": "本局精修 · 2阶 → 3阶\n火球 · 3 阶\n升阶即增强威力。正式第二关首胜后，点「觉醒法杖」可连续接入三枚火球。\n›",
+        "time": 48.04346666666383,
+        "offers": [
+          "5:train:fire",
+          "5:utility:stride",
+          "5:train:ice"
+        ],
+        "frozen": true,
+        "box": [
+          37,
+          350.3125,
+          316,
+          104.828125
+        ]
+      },
+      {
+        "id": "6:train:wind",
+        "label": "本局精修 · 1阶 → 2阶\n旋风 · 2 阶\n升阶即增强威力。魔法组合可选旋风 → 旋风，旋风覆盖更宽。\n›",
+        "time": 65.31893333332897,
+        "offers": [
+          "6:train:wind",
+          "6:utility:stride",
+          "6:train:ice"
+        ],
+        "frozen": true,
+        "box": [
+          37,
+          350.3125,
+          316,
+          104.828125
+        ]
+      },
+      {
+        "id": "7:utility:vitality",
+        "label": "✧\n生存心得\n补帽花蜜\n生命上限 80 → 88。立即回复至多 14 点生命。\n›",
+        "time": 86.84819999999453,
+        "offers": [
+          "7:train:wind",
+          "7:utility:vitality",
+          "7:train:ice"
+        ],
+        "frozen": true,
+        "box": [
+          37,
+          454.84375,
+          316,
+          104.828125
+        ]
+      }
+    ],
+    "wards": [
+      {
+        "time": 19.72396666666631,
+        "broken": [
+          "spore"
+        ],
+        "hp": 68,
+        "own": [
+          "ice",
+          "fire"
+        ]
+      },
+      {
+        "time": 43.36333333333115,
+        "broken": [
+          "horn",
+          "spore"
+        ],
+        "hp": 54,
+        "own": [
+          "ice",
+          "fire",
+          "wind"
+        ]
+      },
+      {
+        "time": 60.66916666666256,
+        "broken": [
+          "horn",
+          "spore",
+          "pollen"
+        ],
+        "hp": 41,
+        "own": [
+          "ice",
+          "fire",
+          "wind"
+        ]
+      },
+      {
+        "time": 76.08193333332846,
+        "broken": [
+          "horn",
+          "spore",
+          "briar",
+          "pollen"
+        ],
+        "hp": 34,
+        "own": [
+          "ice",
+          "fire",
+          "wind"
+        ]
+      }
+    ],
+    "summon": {
+      "time": 81.79843333332815,
+      "hp": [
+        154,
+        154
+      ],
+      "broken": [
+        "horn",
+        "spore",
+        "briar",
+        "pollen"
+      ]
+    },
+    "reserveSwap": {
+      "owned": [
+        "ice",
+        "fire",
+        "wind"
+      ],
+      "before": [
+        "fire",
+        "ice"
+      ],
+      "after": [
+        "fire",
+        "wind"
+      ],
+      "time": 44.260233333330724,
+      "rule": "split"
+    },
+    "restart": {
+      "clean": true,
+      "runId": 2,
+      "chain": [
+        "ice"
+      ],
+      "glass": {
+        "school": null,
+        "rule": null,
+        "ruleName": "",
+        "reserveSchool": null,
+        "phaseName": null,
+        "fields": [],
+        "counters": {
+          "procs": 0,
+          "tracePulses": 0,
+          "traceHits": 0,
+          "splitHits": 0,
+          "pulled": 0,
+          "peakFields": 0
+        }
+      },
+      "time": 0.5639999999994418
+    },
+    "returnToEntry": true,
+    "savedDataEqual": true,
+    "runtimeChecksums": {
+      "wizard-lab/chapter-trial.html": "36d3c85c4ac5ddc14dee50cd0ada18636637b3565452f94a3053bd648dc57352",
+      "wizard-lab/atelier/glass-ui.css": "ee741aec87eea5b37d890aa836b7946b9bdeb28bafb19c1d2083600a819446bb",
+      "wizard-lab/atelier/trial-main.js": "46a7005e34b9276a0651d53a2a7670e86420ed26a779f350c4347c2cd589e62a",
+      "wizard-lab/atelier/tower-art.js": "51c3fe0af8d405f7aa67066f33dea2ccb9fa6d46bd2b18d6a00a0bb326c7aec3",
+      "wizard-lab/atelier/glass-mode.js": "d7c8e56ac7c83b021b173a89a64ff8efd55548d17ede9fe1d8ec42dc7e50471b",
+      "wizard-lab/atelier/stormglass-art.js": "deb6d3378d3d33c2cd105f33a938f8afc62758d849c7d9f47efa3ad45dbb01c5",
+      "wizard-lab/atelier/ward-court-art.js": "389f79da4f6bc3510b6a05d61fedc6992bb019c184f8f1e8a9628d90df9ba764",
+      "wizard-lab/atelier/glass-rule-art.js": "9741af40f477aa2d48c9fcb6bf21369870c191706fb06357578d82dd854709ff",
+      "wizard-lab/atelier/glass-battle.js": "5a6cf692eae55ace8be5badab88b0f16d76544dbd9d74e6ac6758c93e7e5a45a",
+      "wizard-lab/atelier/glass-ui.js": "5803e062d85946479d1c9f589a4266dabb93382563358846b873f992d3402cae",
+      "wizard-lab/atelier/garden-glass-art.js": "ab8730d8de37f6aa6cb6d53a63bfc0514d405f9a239eee83b921bf9e9af21219",
+      "wizard-lab/atelier/glass-rules.js": "55dcdb8fc33d73b0de192bd3a511a086c61214101a88af0a958fc76788963db4",
+      "wizard-lab/atelier/garden-assets/iris-court.webp": "23f3c03eed855e4cfb647478e683a8903264461fc68b676b31b6e4f743176401",
+      "wizard-lab/atelier/glass-ui-art.webp": "9fe083e2bbb18b85785583e4ea58fe0b95df2ad2228463f82a98fec9b0659eca"
+    },
+    "matchedResources": 85,
+    "fps": 18.77,
+    "p95Ms": 100.1,
+    "frames": 1914,
+    "errors": []
+  },
+  "victory": {
+    "t": 99.24413333332687,
+    "hp": 36,
+    "k": 327,
+    "scheme": [
+      "fire",
+      "wind"
+    ],
+    "owned": [
+      "ice",
+      "fire",
+      "wind"
+    ],
+    "slots": 2,
+    "damage": 1157.92,
+    "casts": 82,
+    "glass": {
+      "school": "fire",
+      "rule": "split",
+      "ruleName": "折光",
+      "reserveSchool": "wind",
+      "phaseName": null,
+      "fields": [],
+      "counters": {
+        "procs": 51,
+        "tracePulses": 0,
+        "traceHits": 0,
+        "splitHits": 97,
+        "pulled": 0,
+        "peakFields": 0
+      }
+    },
+    "seed": 63021
+  },
+  "order": {
+    "before": [
+      "ice",
+      "fire"
+    ],
+    "after": [
+      "fire",
+      "ice"
+    ],
+    "rule": "split",
+    "time": 26.35,
+    "beforeProc": 4,
+    "endProcs": 51
+  },
+  "clip": {
+    "duration": 17,
+    "refracts": [
+      {
+        "carrier": "ice",
+        "sec": 2.35
+      },
+      {
+        "carrier": "fire",
+        "sec": 7.68
+      },
+      {
+        "carrier": "fire",
+        "sec": 8.29
+      },
+      {
+        "carrier": "fire",
+        "sec": 9.9
+      },
+      {
+        "carrier": "fire",
+        "sec": 11.2
+      },
+      {
+        "carrier": "fire",
+        "sec": 13.58
+      },
+      {
+        "carrier": "fire",
+        "sec": 14.72
+      },
+      {
+        "carrier": "fire",
+        "sec": 15.77
+      }
+    ],
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 390,
+        "height": 844,
+        "duration": "17.000000"
+      },
+      {
+        "codec_name": "aac",
+        "duration": "17.006000"
+      }
+    ],
+    "fpsDuringVisibleCombat": 15.42,
+    "source": "Original, continuous, real-time browser recording with actual audio",
+    "sha256": "67f8fc727a98a4cea741bc01d7f3a85017374e102a24acc36ba2df6081c212d2"
+  },
+  "exitCheck": "完整通关后重开为冰杖且四界复位；另在同一公网版本测得下列重开快照，结算页防连点解除后触控返回入口，并对资源逐文件比对。",
+  "measurement": "帧率来自实际录屏时游戏登记的绘制帧，仅取战斗计时在前进的相邻帧。选牌与组合停顿单独记录。游戏运行时间与录像墙钟时间分开。",
+  "webkit": {
+    "entry": "https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g1&practice=glass",
+    "engine": "Linux WebKitGTK 26.5",
+    "viewport": [
+      390,
+      844
+    ],
+    "checkpoints": [
+      {
+        "at": 8.007999999999987,
+        "choice": "school:wind"
+      },
+      {
+        "at": 17.42666666666693,
+        "choice": "rule:pull"
+      }
+    ],
+    "metres": 39.35,
+    "casts": 23,
+    "chain": [
+      "wind",
+      "ice"
+    ],
+    "rule": "pull",
+    "pulls": 14,
+    "touchMoves": 129,
+    "restart": [
+      "ice"
+    ],
+    "storageEqual": true,
+    "errors": [],
+    "httpErrors": [],
+    "physicalIPhone": false
+  }
+}
