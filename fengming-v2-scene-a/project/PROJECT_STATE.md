@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.92
+
+[挑战新版蛾后](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=omga1&practice=boss&chapter=2&asset=wing) · [原版同场对照](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=omga1&practice=boss&chapter=2&asset=stock) · [手机实录、对照与成本](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/ohmy-a1/) · [下载工作台工程](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/ohmy-a1/workshop.zip)
+
+《怪诞小法师》正式冒险仍为 W.19.2。镜翅样品 A.1 仅在独立分支 `experiment/ohmy-asset-a1` 发布，母版为 `d7275b9`，运行源为 `9a7f215`。
+
+在 OhMyGame 素材画布导入正式首领战截图与三份原创图层，以原生合成得到一片可编辑、可重开的彩窗蛾翅。游戏把同一张 25,098 字节的 128×192 透明纹理装在镜翅蛾后左右翼根上。首领网格由 1,002 面降至 812 面，保留同一实例绘制和原有攻击。原生合成 1 次，手机导出规格优化 1 次，外部图像模型调用 0 次。
+
+两版各通过 127 项测试。390×844 公网 Chromium 软件渲染，分别冷启动 3 局。原版与 A.1 的战斗帧率中位数为 29.58 和 27.49 FPS，首次可操作界面中位耗时为 4.45 和 4.11 秒。Linux WebKitGTK 在两版均完成触控移动、伤害、换序、暂停和重开。实体 iPhone、微信真机待测。
+
 # 凤鸣山门｜项目状态 V1.91
 
 **怪诞小法师 · 冰剑刻印 C.1**（2026-12-10），独立试玩分支 `experiment/frost-cards-c1`，运行源 `97c0154`。正式冒险继续使用 W.19.2。[试玩冰剑刻印 C.1](https://experiment-frost-cards-c1.wanxiang-cloud-tour.pages.dev/wizard-lab/card-trial.html?v=c1) · [同场原版冰剑](https://experiment-frost-cards-c1.wanxiang-cloud-tour.pages.dev/wizard-lab/card-trial.html?v=c1&control=1) · [触屏实录与实测](https://experiment-frost-cards-c1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/cards-c1/) · [W.19.2 正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192)
