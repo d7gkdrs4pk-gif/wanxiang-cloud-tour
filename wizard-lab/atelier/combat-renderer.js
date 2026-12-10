@@ -475,7 +475,8 @@ function spellTexture(){
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
 
-export function createCombatRenderer({ scene, toWorld, softwareRendering = false, enemyArt = null, iceSwordArt = null }) {
+export function createCombatRenderer({ scene, toWorld, softwareRendering = false, enemyArt = null, iceSwordArt = null, grimoireWindArt = null }) {
+  const paintedWindAreas = new Set();
   const group=new THREE.Group();group.name='W05-atelier-fixed-pools';scene.add(group);
   const origin=toWorld(0,0,0), right=toWorld(1,0,0).sub(origin).normalize();
   const front=toWorld(0,1,0).sub(origin).normalize(), up=new THREE.Vector3(0,1,0);
@@ -803,10 +804,10 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
         stats.lastFireBurst={id:e.id,x:e.x,y:e.y,r:e.r,time:e.time,hitIds:[...(e.hitIds||[])]};
       }else if(e.type==='areaPulse'){
         if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
-        if((e.hitIds||e.targetIds||[]).length)addFX('areaPulse',e,.22);
+        if(!paintedWindAreas.has(e.areaId) && (e.hitIds||e.targetIds||[]).length)addFX('areaPulse',e,.22);
       }else if(e.type==='spellArea'){
         if(e.configVersion!==undefined&&latestConfigVersion!==null&&e.configVersion!==latestConfigVersion)continue;
-        addFX('areaBorn',e,.32);
+        if(!paintedWindAreas.has(e.areaId))addFX('areaBorn',e,.32);
       }else if(e.type==='steamBulge'){
         addFX('bulge',e,.16);stats.lastSteam={phase:'bulge',x:e.x,y:e.y,time:e.time};
       }else if(e.type==='steamBurst'){
@@ -1019,6 +1020,7 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
   }
   function areas(snapshot){
     for(const a of snapshot.areas||[]){
+      if(paintedWindAreas.has(a.id))continue;
       const carrier=carrierOf(a),mods=modsOf(a),fade=smooth((a.age||0)/.12)*(1-smooth(((a.age||0)-(a.life-.22))/.22));
       const rot=a.rotation||0;
       if(a.kind==='orbit'){
@@ -1137,6 +1139,10 @@ export function createCombatRenderer({ scene, toWorld, softwareRendering = false
     latestPlayer=snapshot.player;latestSpell=snapshot.spell||latestSpell;aliveMap.clear();for(const e of snapshot.enemies||[])aliveMap.set(e.id,e);
     for(const p of pools)p.n=0;stats.visibleEnemies=stats.visibleModels=stats.frozenEnemies=0;
     for(const k of COVERAGE_KEYS)coverage[k]=0;
+    if(grimoireWindArt){
+      paintedWindAreas.clear();
+      for(const a of snapshot.areas||[])if(grimoireWindArt.handlesArea(a))paintedWindAreas.add(a.id);
+    }
     accept(events,options.staffTip);
     for(const e of snapshot.enemies||[]){
       if(e.dead||e.hp<=0)continue;monster(e);stats.visibleEnemies++;

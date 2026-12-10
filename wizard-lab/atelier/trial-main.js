@@ -24,6 +24,9 @@ const query = new URLSearchParams(location.search);
 const practiceRoute = campaign ? query.get('practice') : null;
 const bookPractice = practiceRoute === 'book';
 const refinedIce = bookPractice && query.get('v') !== 'g2';
+const refinedWind = refinedIce && query.get('v') !== 'g21';
+const windShowcase = refinedWind && query.get('showcase') === 'wind';
+const bookEdition = refinedWind ? 'G.2.2' : refinedIce ? 'G.2.1' : 'G.2';
 const glassPractice = practiceRoute === 'glass' || bookPractice;
 const wardChapter = practiceRoute === 'wards' ? ([2,3].includes(Number(query.get('chapter'))) ? Number(query.get('chapter')) : 1) :
   practiceRoute === 'garden' ? 1 : ['2','explore'].includes(practiceRoute) ? 2 : practiceRoute === '3' ? 3 : 0;
@@ -46,7 +49,7 @@ document.body.classList.toggle('bridge-practice', bridgePractice);
 document.body.classList.toggle('wind-practice', windPractice);
 if (bossPractice || bridgePractice) document.querySelector('.trial-xp').hidden=true;
 const journal = createTrialJournal(practice ? null : undefined);
-const stageVersion = bookPractice ? '怪诞小法师 · 万色温室 · 魔法书 '+(refinedIce?'G.2.1':'G.2') : glassPractice ? '怪诞小法师 · 万色温室 G.1' : campaign ? '怪诞小法师 · 万色魔法园 W.19.2' : '怪诞小法师 · 花园试炼 W.06.2';
+const stageVersion = bookPractice ? '怪诞小法师 · 万色温室 · 魔法书 '+bookEdition : glassPractice ? '怪诞小法师 · 万色温室 G.1' : campaign ? '怪诞小法师 · 万色魔法园 W.19.2' : '怪诞小法师 · 花园试炼 W.06.2';
 const mirrorRoute = !campaign && query.get('route') === 'mirror';
 const mirrorOpeningSeed = 29911;
 const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1,impactClearance:refinedIce?12:0});
@@ -1075,6 +1078,7 @@ function snapshot() {
   return {...s,...(campaign?{practice,wardPractice,gardenPractice,explorePractice,windPractice,bossPractice,queenPractice:bossChapter===2,equipmentPractice,bridgePractice,equipmentVisual:equipmentArt?.snapshot(),campaignProgress:chapterJournal?.view(),chapterVisual:chapterArt?.snapshot()}:{}),
     ...(glass?{gardenRuleArt:glassArt?.snapshot()}:{}),
     ...(iceSwordArt?{iceSwordArt:iceSwordArt.snapshot()}:{}),
+    ...(glassArt?.wind?{windArt:glassArt.wind.snapshot(),bookLootFX:glassArt.loot.snapshot(),windShowcase}:{}),
     version:stageVersion,ready:state.ready,started:state.started,starter,journal:journal.view(),
     paused:state.paused||s.phase==='upgrade',phase:state.composing?'compose':state.started?s.phase:'start',simulationPhase:s.phase,
     composition:{open:state.composing,draft:[...draft],saved:[...(s.spellChain||[])]},runId:state.runId,
@@ -1104,9 +1108,9 @@ async function boot() {
     if(campaign){
       const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes,expedition,relicUI,flaskArt,glassMode]=await Promise.all([
         import(glassPractice?'./equipment-runs.js?v=g1':'./equipment-runs.js?v=w192'),import('./chapter-journal.js?v=w16'),import(glassPractice?'./tower-art.js?v=g1-coffer':'./tower-art.js?v=w19'),
-        import(refinedIce?'./wind-combat-renderer.js?v=g21':'./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w192'):null,
+        import(refinedWind?'./wind-combat-renderer.js?v=g22':refinedIce?'./wind-combat-renderer.js?v=g21':'./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w192'):null,
         bossPractice?import('./chapter-boss-practice.js?v=w192'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import('./counter-flask-art.js?v=w17'),
-        bookPractice?import(refinedIce?'./grimoire-mode.js?v=g21':'./grimoire-mode.js?v=g2').then(m=>m.createGrimoireMode({refinedIce})):
+        bookPractice?import('./grimoire-mode.js?v='+bookEdition.toLowerCase().replaceAll('.','')).then(m=>m.createGrimoireMode({refinedIce,refinedWind,windShowcase})):
           glassPractice?import('./glass-mode.js?v=g1').then(m=>m.createGlassMode()):null]);
       glass=glassMode;
       renderFieldRelicChoices=relicUI.renderFieldRelicChoices;
@@ -1145,7 +1149,7 @@ async function boot() {
       chapterArt.setChapter(chapter);
       updateCounterFlaskArt=createCounterFlaskArt(scene,toWorld);
     }
-    combat=createCombatRenderer({scene,toWorld,softwareRendering:state.softwareRendering,iceSwordArt});
+    combat=createCombatRenderer({scene,toWorld,softwareRendering:state.softwareRendering,iceSwordArt,refinedWind,grimoireWindArt:glassArt?.wind});
     actor=new THREE.Group();actor.scale.setScalar(HERO_VISUAL_SCALE);toWorld(run.player.x,run.player.y,HERO_FOOT_Y,actor.position);
     actor.rotation.y=state.heading;scene.add(actor);followBattleCamera(camera,cameraTarget,run.player,0,true);resize();
     setText('load-copy','正在准备小法师和魔法…');

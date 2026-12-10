@@ -207,7 +207,8 @@
       style.href = 'atelier/' + file;
       document.head.append(style);
     }
-    const version = route === 'book' ? (params.get('v') === 'g2' ? 'g2' : 'g21') : route === 'glass' ? 'g1b' : 'w192';
+    const bookEdition = ['g2','g21'].includes(params.get('v')) ? params.get('v') : 'g22';
+    const version = route === 'book' ? bookEdition : route === 'glass' ? 'g1b' : 'w192';
     import('./atelier/trial-main.js?v=' + version).catch(error => {
       document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';
       const retry = document.getElementById('retry');

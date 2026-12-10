@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createCombatRenderer as createGardenRenderer } from './combat-renderer.js?v=g21';
+import { createCombatRenderer as createGardenRenderer } from './combat-renderer.js?v=g22';
 import { createStormglassArt } from './stormglass-art.js?v=w11';
 import { createCorridorCreatures } from './corridor-creatures.js?v=w17';
 import { createHostileShotArt } from './hostile-shot-art.js?v=w17';
@@ -17,7 +17,7 @@ const metrics = () => ({ frostFronts: 0, galeLances: 0, stormClouds: 0, emberStr
 
 // The atlas is drawn once in a shared batch. Coordinates come from the same travelling
 // front, swept segment or stationary cloud that the battle uses to resolve its hits.
-function createWindArt({scene, toWorld}) {
+function createWindArt({scene, toWorld, refinedWind=false}) {
   const capacity = 192;
   const positions = new Float32Array(capacity * 4 * 3);
   const uvs = new Float32Array(capacity * 4 * 2);
@@ -144,7 +144,39 @@ function createWindArt({scene, toWorld}) {
     facingCard('cloud', a.x, a.y, lift, width * (1 + flex), width * (.58 - flex), fade);
     coverage.stormClouds++;
   }
+  // Lay two bent ribbons along the physical trail. Their free ends undulate,
+  // but both leading edges terminate at the real moving contact.
+  function flameRibbon(a, length, lane, fade) {
+    const segments=4, phase=a.age*13+a.id*.77;
+    const [x0,y0,x1,y1]=frames.flame;
+    for(let i=0;i<segments;i++){
+      if(used===capacity){drops++;return;}
+      const offset=used*4;
+      for(let j=0;j<4;j++){
+        const along=(i+Number(j===1 || j===2))/segments;
+        const tail=1-along, side=j>=2?1:-1;
+        const offsetAcross=lane*a.halfWidth*tail*(.52+.32*Math.sin(phase+along*5));
+        const breadth=a.halfWidth*(lane>0?.43:.56)*(.72+.28*Math.sin(along*Math.PI));
+        toWorld(a.x,a.y,.17+.16*along+.14*tail*(1+Math.sin(phase+along*5+lane)),p);
+        p.addScaledVector(forward,-tail*length).addScaledVector(across,offsetAcross+side*breadth);
+        p.toArray(positions,(offset+j)*3);
+        uvs[(offset+j)*2]=(x0+(x1-x0)*along)/atlasSize;
+        uvs[(offset+j)*2+1]=1-(side>0?y0:y1)/atlasSize;
+        opacity[offset+j]=fade*(.6+.4*along);
+      }
+      // Sort each patch with the wind atlas's other transparent sprites.
+      depth[used]=p.dot(view);order[used]=used;used++;
+    }
+  }
   function emberStream(a, fade) {
+    if(refinedWind){
+      const length=Math.max(.18,a.trailLength);
+      strip('flame',a,length,a.halfWidth*2,.085,fade*.68,true);
+      flameRibbon(a,length,1,fade);flameRibbon(a,length*.88,-1,fade);
+      facingCard('ember',a.x,a.y,.25,.24,.34,fade*.94);
+      coverage.emberStreams++;
+      return;
+    }
     const length = Math.max(.3, a.trailLength);
     strip('flame', a, length, a.halfWidth * 2.35, .18, fade, true);
     // Draw the upper lick on a view-facing plane as the physical ground strip passes

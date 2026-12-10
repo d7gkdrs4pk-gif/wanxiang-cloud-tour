@@ -1,0 +1,217 @@
+{
+  "control": "f9764f3470e8c8b67cd818f9de414eb3a6cabd4b",
+  "engine": "v24.22.3",
+  "windInput": "Same seed 63021, previously collected fire and wind, exact listed spell order, neutral joystick for 500 steps at 60 Hz. Choose the first offered utility on level-up (otherwise the first offer). Each SHA-256 covers 50 complete battle snapshots at intervals of 10 simulation steps. All five routes matched the control.",
+  "windOpenings": [
+    {
+      "order": [
+        "wind"
+      ],
+      "shapes": [
+        "tornado"
+      ],
+      "spellHits": 56,
+      "fireBursts": 0,
+      "freezes": 0,
+      "kills": 16,
+      "damage": 42.58,
+      "hp": 69,
+      "sha256": "1cbaa9188b1509a325146c06c3e1c853d671757af76092df8b21ea533a4f54d6"
+    },
+    {
+      "order": [
+        "fire",
+        "wind"
+      ],
+      "shapes": [
+        "fire-vortex"
+      ],
+      "spellHits": 35,
+      "fireBursts": 6,
+      "freezes": 0,
+      "kills": 22,
+      "damage": 56.62,
+      "hp": 88,
+      "sha256": "588c581d4f7b1f544989bb4c1a2e9c333068076154a10173d85582cd13aee6d3"
+    },
+    {
+      "order": [
+        "wind",
+        "fire"
+      ],
+      "shapes": [
+        "ember-stream"
+      ],
+      "spellHits": 20,
+      "fireBursts": 5,
+      "freezes": 0,
+      "kills": 13,
+      "damage": 41.434,
+      "hp": 70,
+      "sha256": "a2697716efce7dad11d1b48326878840123bddb234a611d6080f9d35df03d918"
+    },
+    {
+      "order": [
+        "ice",
+        "wind"
+      ],
+      "shapes": [
+        "sword-wheel"
+      ],
+      "spellHits": 70,
+      "fireBursts": 0,
+      "freezes": 26,
+      "kills": 26,
+      "damage": 66.62,
+      "hp": 88,
+      "sha256": "df709e14cfc2232785a70ab63aba7b5b46d93ce4bfc8cf83ee6770204a3bb5fb"
+    },
+    {
+      "order": [
+        "wind",
+        "ice"
+      ],
+      "shapes": [
+        "frost-front"
+      ],
+      "spellHits": 33,
+      "fireBursts": 0,
+      "freezes": 23,
+      "kills": 10,
+      "damage": 53.58,
+      "hp": 78,
+      "sha256": "b7515feeb72a4fc73ddf6d7df1e9791b2605bb4cb8843b053157be7f3ce6a400"
+    }
+  ],
+  "storyInput": "tests/fixtures/grimoire-garden-inputs.json · identical stick headings, menu selections, book swaps and summon; full snapshots at each heading boundary match the control.",
+  "story": {
+    "headings": 320,
+    "snapshots": 321,
+    "steps": 0,
+    "time": 95.3,
+    "phase": "won",
+    "damage": 988.41,
+    "kills": 269,
+    "wards": 4,
+    "techniques": [
+      "trace",
+      "split",
+      "pull"
+    ],
+    "sha256": "8c1b0cccebbf2ea3b06ca35d16b2d7084ed7a567fd1120bd6c58e867b58e41c5",
+    "timeline": [
+      {
+        "type": "wardBroken",
+        "time": 11.15,
+        "ward": "spore",
+        "x": -13,
+        "y": 9.3
+      },
+      {
+        "type": "bookRuleDropped",
+        "time": 11.15,
+        "ward": "spore",
+        "rule": "trace",
+        "x": -8.909644162494812,
+        "y": 9.001076056436522
+      },
+      {
+        "type": "bookRuleCollected",
+        "time": 11.75,
+        "ward": "spore",
+        "rule": "trace",
+        "x": -8.909644162494812,
+        "y": 9.001076056436522
+      },
+      {
+        "type": "wardBroken",
+        "time": 27.367,
+        "ward": "horn",
+        "x": 12.4,
+        "y": 14.3
+      },
+      {
+        "type": "bookRuleDropped",
+        "time": 27.367,
+        "ward": "horn",
+        "rule": "split",
+        "x": 8.582265100644243,
+        "y": 12.568393557465942
+      },
+      {
+        "type": "bookRuleCollected",
+        "time": 27.983,
+        "ward": "horn",
+        "rule": "split",
+        "x": 8.582265100644243,
+        "y": 12.568393557465942
+      },
+      {
+        "type": "wardBroken",
+        "time": 40.783,
+        "ward": "pollen",
+        "x": 13.8,
+        "y": -9.8
+      },
+      {
+        "type": "bookRuleDropped",
+        "time": 40.783,
+        "ward": "pollen",
+        "rule": "pull",
+        "x": 10.268546620545496,
+        "y": -7.693758181846108
+      },
+      {
+        "type": "bookRuleCollected",
+        "time": 43.5,
+        "ward": "pollen",
+        "rule": "pull",
+        "x": 10.268546620545496,
+        "y": -7.693758181846108
+      },
+      {
+        "type": "wardBroken",
+        "time": 57.233,
+        "ward": "briar",
+        "x": -12.2,
+        "y": -14.4
+      },
+      {
+        "type": "eliteSpawn",
+        "time": 64.75,
+        "x": -6.508365733859807,
+        "y": 0.1695952397530318
+      },
+      {
+        "type": "wardSummoned",
+        "time": 64.75,
+        "x": 0,
+        "y": -0.4
+      }
+    ]
+  },
+  "showcase": {
+    "engine": "Node, actual GrimoireMode and scene meshes. Menu DOM and browser image decoding stubbed.",
+    "seed": 63021,
+    "loanedAtEntry": [
+      "fire",
+      "wind"
+    ],
+    "preexistingPermanentRules": [
+      "split"
+    ],
+    "firstCollectedRule": "trace",
+    "permanentRulesAfterReturning": [
+      "split"
+    ],
+    "permanentSpellsAfterReturning": [
+      "ice"
+    ],
+    "fixedInput": "Use the garden heading trace until the first elite drops a page, then steer directly to its actual position. In the same run the loaded fire-vortex mesh follows live area IDs and the ground marker gives way to one pickup flash after real collection. Reset clears both rendered effects.",
+    "permanentStorageEntriesUnchanged": true
+  },
+  "nodeSuite": {
+    "files": 39,
+    "passed": 160
+  }
+}

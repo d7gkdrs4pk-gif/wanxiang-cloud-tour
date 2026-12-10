@@ -1,6 +1,6 @@
 import {createGrimoireBattle} from './grimoire-battle.js?v=g21';
 import {createGrimoireJournal} from './grimoire-journal.js?v=g2';
-import {createGrimoireUI} from './grimoire-ui.js?v=g21';
+import {createGrimoireUI} from './grimoire-ui.js?v=g22';
 import {createGrimoireArt} from './grimoire-art.js?v=g2';
 import {createGlassRuleArt} from './glass-rule-art.js?v=g1';
 import {loadGlassGardenArt} from './garden-glass-art.js?v=g1';
@@ -8,13 +8,16 @@ import {loadout, result as showGardenResult} from './glass-mode.js?v=g2';
 import {GLASS_RULE_CARDS} from './glass-rules.js?v=g1';
 import {SPELLS} from './spells.js?v=w057a';
 
-function createArt(options) {
+function createArt(options,windModule,lootModule) {
+  const wind=windModule?.createGrimoireWindArt(options);
+  const loot=lootModule?.createBookLootFX(options);
   const hits = createGlassRuleArt(options);
   const pages = createGrimoireArt(options);
   return {
-    update(s,events) { hits.update(s,events); pages.update(s); },
-    reset() { hits.reset(); pages.reset(); },
-    dispose() { hits.dispose(); pages.dispose(); },
+    wind,loot,
+    update(s,events) { hits.update(s,events); pages.update(s); wind?.update(s,events); loot?.update(s,events); },
+    reset() { hits.reset(); pages.reset(); wind?.reset(); loot?.reset(); },
+    dispose() { hits.dispose(); pages.dispose(); wind?.dispose(); loot?.dispose(); },
     snapshot() { return {...hits.snapshot(), bookPages:pages.snapshot()}; }
   };
 }
@@ -33,16 +36,23 @@ function pickupNotice(events,s) {
   return '';
 }
 
-export async function createGrimoireMode({refinedIce=false}={}) {
-  const edition=refinedIce?'G.2.1':'G.2';
-  const swordArt=refinedIce?await import('./ice-sword-art.js?v=g21'):null;
-  const journal = createGrimoireJournal();
+export async function createGrimoireMode({refinedIce=false,refinedWind=false,windShowcase=false}={}) {
+  const edition=refinedWind?'G.2.2':refinedIce?'G.2.1':'G.2';
+  const [swordArt,windArt,lootArt]=await Promise.all([
+    refinedIce?import('./ice-sword-art.js?v=g21'):null,
+    refinedWind?import('./grimoire-wind-art.js?v=g22'):null,
+    refinedWind?import('./book-loot-fx.js?v=g22'):null,
+  ]);
+  // Borrowed and discovered pages in the short spell demo stay in its own book.
+  const journal = createGrimoireJournal(windShowcase?null:undefined);
+  if(windShowcase)journal.discover({spells:['wind','fire']});
   let recordedCount = 0;
   document.title='怪诞小法师 · 万色温室 · 魔法书 '+edition;
 
   function makeBattle(options) {
     const saved = journal.view();
     const run = createGrimoireBattle({...options,refinedIce,knownSpells:saved.spells,knownRules:saved.rules});
+    if(windShowcase)run.setSpellChain(['fire','wind']);
     recordedCount = run.ownedSpells.length+run.bookRules.length;
     return run;
   }
@@ -58,11 +68,13 @@ export async function createGrimoireMode({refinedIce=false}={}) {
     const saved = journal.view(), stats = document.getElementById('result-experiment');
     stats.hidden = false;
     stats.textContent = '魔法书收录 '+saved.spells.length+' 种法术、'+saved.rules.length+' 种技法 · 本局技法共触发 '+s.gardenTrial.counters.procs+' 次';
-    if(!saved.persistent) stats.textContent+='（当前浏览器仅在此页保留）';
+    if(windShowcase)stats.textContent+='（本页试装记录）';
+    else if(!saved.persistent) stats.textContent+='（当前浏览器仅在此页保留）';
   }
   function openingHint(run) {
+    if(windShowcase)return '火球 → 旋风会追敌。打开魔法书换序，试试贴地火流。';
     return run.ownedSpells.length<3?'附近的书匣藏着元素页，沿路靠近即可翻开。':'魔法书中已收藏的法术和技法，现在就能装配。';
   }
-  return {makeBattle,createArt,createIceSwordArt:swordArt?.createIceSwordArt,recordPages,loadout,result,openingHint,pickupNotice,
-    ui:createGrimoireUI({edition,getCollection:()=>journal.view()}),gardenArt:await loadGlassGardenArt()};
+  return {makeBattle,createArt:options=>createArt(options,windArt,lootArt),createIceSwordArt:swordArt?.createIceSwordArt,recordPages,loadout,result,openingHint,pickupNotice,
+    ui:createGrimoireUI({edition,windShowcase,getCollection:()=>journal.view()}),gardenArt:await loadGlassGardenArt()};
 }
