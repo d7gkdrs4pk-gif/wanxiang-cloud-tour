@@ -1,0 +1,198 @@
+{
+  "sourceCommit": "69897dc",
+  "engine": "Linux WebKitGTK 26.5",
+  "sizeCSS": [
+    390,
+    844
+  ],
+  "input": "Trusted WebKit touchStart/touchMove/touchEnd joystick and locator.tap",
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "public": {
+    "normal": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book",
+    "showcase": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book&showcase=wind",
+    "legacyJournal": {
+      "originScenario": "Original G.2 earned fire from the chest and trace from a guardian by touch. That same browser archive was reused for G.2.1 and G.2.2 on this hostname.",
+      "pages": [
+        "ice",
+        "fire",
+        "trace"
+      ],
+      "newRun": [
+        "ice"
+      ],
+      "ranks": {
+        "ice": 1,
+        "wind": 0,
+        "fire": 1
+      },
+      "equipped": {
+        "from": [
+          "ice"
+        ],
+        "to": [
+          "ice",
+          "fire"
+        ],
+        "bookPaused": true,
+        "appliedRule": "trace"
+      }
+    },
+    "isolatedShowcase": {
+      "runSpells": [
+        "ice",
+        "fire",
+        "wind"
+      ],
+      "startsEquipped": [
+        "fire",
+        "wind"
+      ],
+      "regularTechniqueAbsent": true,
+      "backToNormal": {
+        "lobby": [
+          "ice",
+          "fire",
+          "trace"
+        ],
+        "startChain": [
+          "ice"
+        ],
+        "collectionUnchanged": true
+      }
+    },
+    "realCombat": [
+      {
+        "chain": [
+          "fire",
+          "wind"
+        ],
+        "combatArea": {
+          "id": 8,
+          "kind": "fire-vortex",
+          "radius": 0.982
+        },
+        "contact": {
+          "area": 8,
+          "enemy": 1,
+          "source": "tornado",
+          "damage": 1.32,
+          "t": 2.091666666666666
+        },
+        "artOnDamageArea": {
+          "id": 8,
+          "x": 0.5827468436254906,
+          "y": 0.6232453478427643,
+          "r": 0.982,
+          "kind": "fire-vortex",
+          "frame": 19
+        },
+        "drawCalls": 1
+      },
+      {
+        "chain": [
+          "wind",
+          "fire"
+        ],
+        "combatArea": {
+          "id": 18,
+          "kind": "ember-stream",
+          "radius": 0.52
+        },
+        "contact": {
+          "area": 18,
+          "enemy": 17,
+          "source": "ember-stream",
+          "damage": 0.3,
+          "t": 3.819666666666661
+        },
+        "peakLegacyEmberStreams": 1
+      },
+      {
+        "chain": [
+          "wind"
+        ],
+        "combatArea": {
+          "id": 36,
+          "kind": "tornado",
+          "radius": 0.882
+        },
+        "contact": {
+          "area": 36,
+          "enemy": 25,
+          "source": "tornado",
+          "damage": 0.85,
+          "t": 6.785666666666654
+        },
+        "artOnDamageArea": {
+          "id": 36,
+          "x": 1.4733026790336035,
+          "y": 5.640323846125148,
+          "r": 0.882,
+          "kind": "ground-wind",
+          "frame": 28
+        },
+        "drawCalls": 1
+      }
+    ],
+    "bookSwitchPausedAndResumed": true,
+    "reachableAfterExit": {
+      "source": "walk to book chest and choose wind page",
+      "atTime": 1.3033333333333337,
+      "registeredPickups": 1,
+      "quadsImmediatelyAfterChoice": 3,
+      "inventory": [
+        "ice",
+        "fire",
+        "wind"
+      ],
+      "permanentMarkerWritten": true
+    },
+    "verifiedTextureResponses": {
+      "grimoire-wind.webp": {
+        "bytes": 61756,
+        "sha256": "ac099102665aa81156a11811118d15617aab6e04fa558cff00aac8f4f635e3d9"
+      },
+      "book-loot-g22.webp": {
+        "bytes": 18432,
+        "sha256": "2cbed17ca7f860e2aa0a6c7dd01ea511a08049f1aa593fb34177bddaf5c63244"
+      }
+    },
+    "distanceWalkedMetres": 6.54,
+    "touchMoves": 42,
+    "pageErrors": [],
+    "httpErrors": [],
+    "failedRequests": [],
+    "observedPlayPacing": {
+      "segments": "Five real-touch combat segments covering each tested loadout. Active play-frame intervals only; book, loading and menus excluded. QA polling active.",
+      "frames": 157,
+      "windowSeconds": 6.77,
+      "fps": 23.2
+    }
+  },
+  "publicMissingTextures": {
+    "intentionalAborts": [
+      "grimoire-wind.webp",
+      "book-loot-g22.webp"
+    ],
+    "entryAndBookSwitchesPlayable": true,
+    "fireVortexDamage": 1.32,
+    "windDamage": 0.85,
+    "oldWindDrawn": true,
+    "oldChestDrawn": true,
+    "collectedFromChest": {
+      "source": "walk to book chest and choose wind page",
+      "atTime": 1.3506666666666662,
+      "registeredPickups": 1,
+      "quadsImmediatelyAfterChoice": 0,
+      "inventory": [
+        "ice",
+        "fire",
+        "wind"
+      ],
+      "permanentMarkerWritten": true
+    },
+    "walkedMetres": 5.64,
+    "runtimeErrors": []
+  }
+}

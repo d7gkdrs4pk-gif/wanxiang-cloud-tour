@@ -1,3 +1,15 @@
+# 凤鸣山门｜项目状态 V1.96
+
+[风火试装 G.2.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book&showcase=wind) · [常规第一关 G.2.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book) · [G.2.1 对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g21&practice=book) · [原速实录与整屏对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g22/)
+
+第一关魔法书试验分支 `experiment/grimoire-g2` 已发布 G.2.2，运行源 `69897dc`，基线 G.2.1 `f9764f3`。正式三关为 W.19.2。常规入口沿用原有同域收藏，风火试装另用页内魔法书，方便新玩家立即对比组合顺序。
+
+纯风形成低矮开口的地面风环，火 → 风卷成追敌的火龙卷，风 → 火沿真实施法方向拖出两条扭转火带。技法页落地带金印，实际收录时播放金星。新增两张透明图集合计 80,188 字节。图集无法加载时，原有风场、书匣与立体书页能继续呈现。
+
+160 项 Node 测试通过。五种含风的法术组合共对照 250 对完整战斗快照；同一组第一关走位复现四次破界、三次技法收录及 95.30 秒击败首领。试装中借用的法术和发现的技法均已验证与常规收藏隔离。
+
+公网 Chromium 156 在 390×844 竖屏下以触控从新书开局，走位 117.83 米，拾取「留痕」，破除第二座结界获得火页，先后用三种风法命中敌人。62.03 秒实战录屏的平均帧率为 21.96 FPS，帧间隔 P95 为 83.4 毫秒。G.2.1 独立对照局平均 19.76 FPS。两次均使用 Linux 云端 SwiftShader 软件渲染。公网 WebKitGTK 26.5 触控复测了三种风法的真实命中、旧收藏回读及试装隔离。主动阻断两张图集后仍能移动、换装、攻击和收页。实体 iPhone 和微信真机待测。
+
 # 凤鸣山门｜项目状态 V1.95
 
 [试玩冰剑 G.2.1](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g21&practice=book) · [G.2 同关对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book) · [手机画幅实录与测试记录](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g21/)

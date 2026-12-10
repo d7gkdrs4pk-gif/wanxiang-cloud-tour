@@ -1,0 +1,330 @@
+{
+  "entry": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book",
+  "controlEntry": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g21&practice=book",
+  "showcase": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book&showcase=wind",
+  "runtimeCommit": "69897dc",
+  "controlCommit": "f9764f3",
+  "engine": "Linux Chromium 156.0.8078.79 · software WebGL SwiftShader",
+  "viewport": [
+    390,
+    844
+  ],
+  "deviceScaleFactor": 1,
+  "physicalIPhone": false,
+  "physicalWeChat": false,
+  "stats": {
+    "fps": 21.96,
+    "controlFps": 19.76,
+    "simulatedSeconds": 62.03,
+    "p95FrameMs": 83.4,
+    "activeFrames": 1393,
+    "controlActiveFrames": 1266,
+    "controlSimulatedSeconds": 62.09,
+    "controlP95FrameMs": 100.0,
+    "metersWithJoystick": 117.83,
+    "trustedTouchMoves": 131,
+    "kills": 225
+  },
+  "windClipTitle": "纯风、掉页与收页",
+  "orderClipTitle": "从烈焰龙卷切换为燎原火线",
+  "playDescription": "两段原声、连续实录都来自普通第一关。第一段是纯风战斗与精英掉页，第二段在战斗中打开魔法书，将火→风反序为风→火。",
+  "comparisonDescription": "两版都先在第一关真实学会风，再回到第一关，站在同一出生点装备纯风。镜头、人物比例和手机画幅相同，敌人按各自战局刷新。",
+  "pickupDescription": "击败守界精英后，「留痕」留在地上。玩家从旁边走近，书页被收入魔法书。",
+  "sameCamera": {
+    "comparisonPosition": [
+      0,
+      2.3
+    ],
+    "controlFootCSS": [
+      195.00000000000006,
+      459.15222576046017
+    ],
+    "newFootCSS": [
+      195.00000000000006,
+      459.15222576046017
+    ],
+    "controlViewHeight": 31.379487179487178,
+    "newViewHeight": 31.379487179487178,
+    "controlFrame": "control/spawn-2.png",
+    "newFrame": "public/spawn-2.png"
+  },
+  "captureWorkflow": "全新浏览器档案，CDP 受信触屏事件操作正式摇杆、升级和魔法书。未注入存档、敌人或特效。游戏截图和视频为完整390×844正常相机。",
+  "choices": [
+    [
+      2.016566666666665,
+      "school:wind"
+    ],
+    [
+      12.87566666666465,
+      "2:train:wind"
+    ],
+    [
+      18.27206666666319,
+      "3:utility:tempo"
+    ],
+    [
+      20.68479999999491,
+      "4:train:wind"
+    ],
+    [
+      29.24816666665968,
+      "fuse-shoes"
+    ],
+    [
+      34.79469999999198,
+      "5:utility:tempo"
+    ],
+    [
+      51.68599999998869,
+      "6:train:fire"
+    ]
+  ],
+  "equipped": [
+    {
+      "from": [
+        "ice",
+        "wind"
+      ],
+      "to": [
+        "wind"
+      ],
+      "t": 2.9761666666644264,
+      "startWall": 6949.10000000149,
+      "endWall": 8544.700000001118,
+      "pausedAt": 2.595766666665918
+    },
+    {
+      "from": [
+        "wind"
+      ],
+      "to": [
+        "fire",
+        "wind"
+      ],
+      "t": 42.13839999998965,
+      "startWall": 51364.300000000745,
+      "endWall": 52729.10000000149,
+      "pausedAt": 41.87429999999041
+    },
+    {
+      "from": [
+        "fire",
+        "wind"
+      ],
+      "to": [
+        "wind",
+        "fire"
+      ],
+      "t": 51.68599999998869,
+      "startWall": 61965.10000000149,
+      "endWall": 63074.70000000112,
+      "pausedAt": 51.67129999998906
+    }
+  ],
+  "routes": {
+    "wind": {
+      "casts": 32,
+      "enemyHits": 366,
+      "uniqueHitTargetIds": 137
+    },
+    "fire→wind": {
+      "casts": 8,
+      "enemyHits": 61,
+      "uniqueHitTargetIds": 42
+    },
+    "wind→fire": {
+      "casts": 7,
+      "enemyHits": 37,
+      "uniqueHitTargetIds": 29
+    }
+  },
+  "collections": [
+    {
+      "kind": "bookSpellCollected",
+      "t": 2.016566666666665,
+      "source": "chest",
+      "spell": "wind",
+      "x": -2.6,
+      "y": 3.8
+    },
+    {
+      "kind": "bookRuleDropped",
+      "t": 18.934866666661666,
+      "rule": "trace",
+      "ward": "spore",
+      "x": -11.582167195519753,
+      "y": 5.571420630987405
+    },
+    {
+      "kind": "bookRuleCollected",
+      "t": 21.71506666666004,
+      "rule": "trace",
+      "ward": "spore",
+      "x": -11.582167195519753,
+      "y": 5.571420630987405
+    },
+    {
+      "kind": "bookRuleDropped",
+      "t": 41.39089999999044,
+      "rule": "pull",
+      "ward": "briar",
+      "x": -9.725609758197747,
+      "y": -11.024708758802158
+    },
+    {
+      "kind": "bookSpellCollected",
+      "t": 41.39089999999044,
+      "source": "ward",
+      "spell": "fire",
+      "x": -11.443277229912388,
+      "y": -9.757049012149395
+    },
+    {
+      "kind": "bookRuleCollected",
+      "t": 43.054933333322936,
+      "rule": "pull",
+      "ward": "briar",
+      "x": -9.725609758197747,
+      "y": -11.024708758802158
+    },
+    {
+      "kind": "bookRuleDropped",
+      "t": 57.400099999987965,
+      "rule": "split",
+      "ward": "pollen",
+      "x": 8.567346250156447,
+      "y": -9.979123792469512
+    },
+    {
+      "kind": "bookRuleCollected",
+      "t": 58.28343333332125,
+      "rule": "split",
+      "ward": "pollen",
+      "x": 8.567346250156447,
+      "y": -9.979123792469512
+    }
+  ],
+  "firstRulePage": {
+    "id": "trace",
+    "name": "留痕",
+    "dropAt": 19.051566666661657,
+    "pickupAt": 22.01509999999336
+  },
+  "clips": {
+    "wind": {
+      "seconds": 13,
+      "firstGameSecond": 15.04,
+      "lastGameSecond": 26.2,
+      "recordingFps": 25,
+      "battleFps": 22.08
+    },
+    "order": {
+      "seconds": 15,
+      "firstGameSecond": 46.72,
+      "lastGameSecond": 60.3,
+      "recordingFps": 25,
+      "battleFps": 24.21
+    }
+  },
+  "awarded": [
+    "ice",
+    "wind",
+    "fire"
+  ],
+  "runtimeError": [],
+  "httpError": [],
+  "sceneArt": {
+    "loaded": true,
+    "pureWindAreas": 0,
+    "fireVortices": 0,
+    "peakAreas": 3,
+    "pureFrames": 900,
+    "fireFrames": 267,
+    "quads": 0,
+    "capacity": 8,
+    "overflow": 0,
+    "drawCalls": 0,
+    "lastArea": {
+      "id": 371,
+      "x": 10.628312722239725,
+      "y": -8.849282403209367,
+      "r": 1.1500000000000001,
+      "kind": "fire-vortex",
+      "frame": 27
+    }
+  },
+  "lootArt": {
+    "loaded": true,
+    "pages": 0,
+    "chestHint": false,
+    "activePickups": 0,
+    "rulePickups": 3,
+    "spellPickups": 2,
+    "quads": 0,
+    "peakQuads": 5,
+    "drawCalls": 0,
+    "maxQuads": 22
+  },
+  "sources": [
+    {
+      "href": "../../atelier/assets/grimoire-wind.source.md",
+      "label": "风纹与卷焰素材来源"
+    },
+    {
+      "href": "../../atelier/assets/book-loot-g22.source.md",
+      "label": "书页与拾取素材来源"
+    }
+  ],
+  "orderDescription": "火球在前时，烈焰龙卷追向敌人。风在前时，燎原火线贴地扫过，把追兵引成一列容易烧中更多目标。",
+  "environmentDescription": "390 × 844 竖屏，Linux 云端 Chromium、SwiftShader 软件 WebGL。帧率统计取自战斗计时前进的渲染帧。",
+  "media": {
+    "images": {
+      "before-wind": [
+        390,
+        844
+      ],
+      "wind": [
+        390,
+        844
+      ],
+      "wind-field": [
+        390,
+        844
+      ],
+      "fire-wind": [
+        390,
+        844
+      ],
+      "wind-fire": [
+        390,
+        844
+      ],
+      "drop": [
+        390,
+        844
+      ],
+      "pickup": [
+        390,
+        844
+      ]
+    },
+    "videos": {
+      "wind": {
+        "seconds": 13.0,
+        "width": 390,
+        "height": 844,
+        "video": "h264",
+        "audio": "aac",
+        "recordingFrameRate": "25/1"
+      },
+      "order": {
+        "seconds": 15.0,
+        "width": 390,
+        "height": 844,
+        "video": "h264",
+        "audio": "aac",
+        "recordingFrameRate": "25/1"
+      }
+    }
+  }
+}
