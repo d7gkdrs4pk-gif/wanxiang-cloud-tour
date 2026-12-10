@@ -198,12 +198,17 @@ export function createWardCourt(parent,batchFactory,data,chapter) {
     for(let n=0;n<4;n++)leaf(b,point(n*TAU/4,.08,0),point(n*TAU/4,.27,.19),point(n*TAU/4,.36,.53),.098,n*TAU/4,p.rim,p.edge);
   },enamel);
   const call=ripple(altar);
-  const caches=data.shards.map(shard=>{
+  const caches=new Map();
+  function makeCache(shard){
     const g=place(shard), choice=shard.id==='field-coffer';
     const shell=part(g,shard.name,b=>treasureChest(b,choice?'bell':shard.id),stone.clone());
     const item=part(g,'宝匣信物',b=>choice?chestIcon(b):treasureIcon(b,shard.id),enamel);
-    return {shell,item,pulse:ripple(g)};
-  });
+    const view={group:g,shell,item,pulse:ripple(g)};
+    caches.set(shard.id,view);
+    return view;
+  }
+  data.shards.forEach(makeCache);
+  let siteCount=data.shards.length;
   let sovereignArt;
   const warnings=[];let filled=0,remaining=0,engaged=0,activeWarnings=0;
   function update(s) {
@@ -220,8 +225,12 @@ export function createWardCourt(parent,batchFactory,data,chapter) {
       a.pulse.visible=since<.72;
       if(a.pulse.visible){a.pulse.scale.setScalar(.60+since*2.2);a.rocks.position.y=Math.max(0,.24*Math.sin(Math.PI*Math.min(1,since/.45)));}
     });
+    // Treasure sites may unlock between frames. Reuse their meshes across resets.
+    for(const cache of caches.values())cache.group.visible=false;
+    siteCount=d.shards.length;
     d.shards.forEach((v,i)=>{
-      const a=caches[i], age=v.collected?Math.max(0,now-(v.collectedAt??now)):Infinity;
+      const a=caches.get(v.id)??makeCache(v), age=v.collected?Math.max(0,now-(v.collectedAt??now)):Infinity;
+      a.group.visible=true;a.group.position.set(v.x,0,v.y);
       const fade=v.collected?Math.min(1,age/.4):0;
       if(!v.collected)remaining++;
       a.item.visible=fade<1;a.shell.material.color.setScalar(1-.57*fade);
@@ -251,5 +260,5 @@ export function createWardCourt(parent,batchFactory,data,chapter) {
     root.traverse(o=>{if(o.isMesh){geos.add(o.geometry);mats.add(o.material);}});
     geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());root.removeFromParent();
   }
-  return {root,update,dispose,snapshot:()=>root.visible?{anchors:sites.length,sites:caches.length,remaining,filled,engaged,beacon:beacon.visible,wardWarnings:activeWarnings,sovereignSpell:sovereignArt?.snapshot()??null}:null};
+  return {root,update,dispose,snapshot:()=>root.visible?{anchors:sites.length,sites:siteCount,remaining,filled,engaged,beacon:beacon.visible,wardWarnings:activeWarnings,sovereignSpell:sovereignArt?.snapshot()??null}:null};
 }

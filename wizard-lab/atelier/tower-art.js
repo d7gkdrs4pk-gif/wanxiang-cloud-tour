@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createClockSovereign } from './clock-sovereign-art.js?v=w19';
 import { createChapterArt as createGardenChapters, geometryBatch } from './chapter-art.js?v=w19';
-import { createWardCourt } from './ward-court-art.js?v=w19';
+import { createWardCourt } from './ward-court-art.js?v=g1-coffer';
 import { BATTLE_RULES, BATTLE_OBSTACLES } from './rules.js?v=w05';
 
 const TAU = Math.PI * 2;
