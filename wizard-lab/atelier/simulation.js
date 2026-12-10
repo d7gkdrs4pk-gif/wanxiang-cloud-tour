@@ -11,7 +11,7 @@ const IDS = SPELL_ORDER;
 // First intersection of a travelled segment and a real circle (expanded by
 // projectile radius). Unlike a target-only distance test it cannot hit through
 // an intervening pot, greenhouse footprint, or another enemy.
-function segmentCircle(from, to, center, radius) {
+export function segmentCircle(from, to, center, radius) {
   const dx=to.x-from.x,dy=to.y-from.y,ox=from.x-center.x,oy=from.y-center.y;
   const a=dx*dx+dy*dy,c=ox*ox+oy*oy-radius*radius;
   if(c<=0)return 0;if(a<=EPS)return Infinity;

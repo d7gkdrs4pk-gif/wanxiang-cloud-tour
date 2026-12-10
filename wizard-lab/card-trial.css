@@ -1,0 +1,254 @@
+/* The choice folio sits in the browser's modal top layer. Let its pages scroll
+   independently on short phones, without handing the gesture to the joystick. */
+#card-choice[hidden], #card-picked[hidden], #card-loadout[hidden], .card-build-summary[hidden] {
+  display: none;
+}
+#card-choice {
+  --card-ink: #263b43;
+  --card-gold: #d7bd84;
+  inset: 0;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+           max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  color: #fff5db;
+  background: transparent;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#card-choice[open] {
+  display: flex;
+}
+#card-choice::backdrop {
+  background: rgba(18, 25, 39, .66);
+}
+.card-folio {
+  width: min(100%, 426px);
+  flex: 0 0 auto;
+  margin: auto;
+  padding: 20px 11px 12px;
+  border: 1px solid #9b8c71;
+  border-radius: 9px 17px 15px 8px;
+  background: linear-gradient(106deg, #233b48, #202f3f 57%, #2d3947);
+  color: #fff4d9;
+  box-shadow: inset 3px 0 #4d6a70, inset 5px 0 #263944, 0 3px 0 -1px #5b5151,
+              0 5px 0 -2px #b4a68c, 0 15px 36px #101c2799;
+}
+.card-folio-head {
+  margin: 0 9px 14px;
+  text-align: left;
+}
+.card-folio-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--card-gold);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 650;
+  letter-spacing: .05em;
+}
+.card-folio-weapon {display: inline-flex; align-items: center; gap: 7px;}
+.card-folio-weapon::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 14px;
+  background: linear-gradient(110deg,#ffeec3 43%,#a78254 45%,#ead5a0 83%);
+  clip-path: polygon(50% 0,100% 64%,52% 100%,0 65%);
+}
+.card-folio-step { font-variant-numeric: tabular-nums; }
+.card-folio-title {
+  margin: 6px 0 3px;
+  font: 700 clamp(24px, 6.6vw, 31px)/1.35 var(--serif, "Songti SC", "Noto Serif CJK SC", serif);
+  letter-spacing: .035em;
+  color: #fff5dd;
+  outline: none;
+}
+.card-folio-note {
+  margin: 0;
+  color: #cbd6d4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.card-offers { display: grid; gap: 8px; }
+.card-offer {
+  --card-swatch:#72b8ba;
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(67px,20vw,90px) minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 92px;
+  padding: 8px 12px 8px 8px;
+  margin: 0;
+  text-align: left;
+  border: 1px solid #bdc2ae;
+  border-radius: 7px 11px 11px 7px;
+  color: var(--card-ink);
+  background: linear-gradient(112deg,#e9eee5,#fbf7e8 57%,#f1ecdc);
+  box-shadow: inset 0 1px #fffcf1, 0 2px 0 #13232f;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.card-offer[data-card-id="fan"] { --card-swatch:#75a689; }
+.card-offer[data-card-id="return"] { --card-swatch:#a48bb9; }
+.card-offer[data-card-id="linger"] { --card-swatch:#65a8ae; }
+.card-offer[data-card-id="split"] { --card-swatch:#ba87a2; }
+.card-offer[data-card-id="focus"] { --card-swatch:#bea06d; }
+.card-offer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 12px;
+  width: 6px;
+  height: 7px;
+  background: var(--card-swatch);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+}
+.card-offer:active { background: #fff3cc; transform: translateY(1px); }
+.card-offer:focus-visible { outline: 3px solid #eed08e; outline-offset: 1px; }
+@media (hover: hover) {
+  .card-offer:hover { border-color: #f4dba1; background: linear-gradient(110deg,#edeede,#fffbe9); }
+}
+.card-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 3px 7px 7px 3px;
+  border: 1px solid #344c5266;
+  box-shadow: 0 0 0 1px #fff9e9;
+  pointer-events: none;
+}
+.card-offer-body { display: grid; gap: 3px; min-width: 0; }
+.card-offer-name {
+  color: #263b43;
+  font: 700 21px/1.26 var(--serif, "Songti SC", "Noto Serif CJK SC", serif);
+  letter-spacing: .05em;
+}
+.card-offer-desc, .card-offer-cost { overflow-wrap: anywhere; }
+.card-offer-desc { color: #31464a; font-size: 13px; line-height: 1.5; }
+.card-offer-cost { color: #6d5d53; font-size: 12px; line-height: 1.4; }
+.card-equipped #route-label { display: none; }
+.run-row #card-loadout {
+  padding: 3px 9px;
+  border-radius: 3px 9px 9px 3px;
+  border-left: 2px solid #eed39c;
+  color: #fdf6dc;
+  background: #273b48e8;
+  font-size: 11px;
+  font-weight: 650;
+}
+#card-picked {
+  position: fixed;
+  z-index: 6;
+  bottom: calc(21% + var(--safe-bottom, 0px) + 30px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 80vw;
+  padding: 7px 16px;
+  border: 1px solid #d6bd83;
+  border-radius: 4px 12px 4px 12px;
+  background: #263b48eb;
+  color: #fff4d3;
+  font: 650 14px/1.4 var(--serif, "Songti SC", serif);
+  letter-spacing: .04em;
+  text-align: center;
+  pointer-events: none;
+}
+.panel .card-build-summary { color: #3b665e; font-weight: 650; }
+@media (max-height: 660px), (max-width: 350px) {
+  .card-folio { padding-top: 12px; }
+  .card-folio-head { margin-bottom: 9px; }
+  .card-offer { grid-template-columns: 64px minmax(0,1fr); gap: 9px; min-height: 78px; }
+  .card-offer-name { font-size: 19px; }
+}
+
+.card-trial #start-panel {
+  background: linear-gradient(0deg,#172b3b8f 0%,#1f33451f 48%,transparent 70%);
+}
+.card-trial #start-panel .trial-sheet {
+  width: min(100%,412px);
+  padding: 18px 20px 13px;
+  max-height: 86dvh;
+  border: 1px solid #b1a68d;
+  border-radius: 8px 18px 16px 8px;
+  background: linear-gradient(112deg,#fffae8,#f2eddc);
+  box-shadow: inset 4px 0 #37505b, inset 6px 0 #b7a67f, 0 5px 0 -2px #c1ac85, 0 16px 45px #15283366;
+}
+.card-trial #start-panel .sheet-head {
+  position: relative;
+  min-height: 65px;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding-right: 95px;
+}
+.card-trial #start-panel .sheet-head .kicker {
+  order: 0;
+  color: #706044;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+.card-trial #start-panel .sheet-head h1 {
+  order: 1;
+  color: #27414a;
+  font: 700 clamp(26px,7.2vw,34px)/1.4 var(--serif);
+  letter-spacing: .045em;
+}
+.card-cover-art {
+  pointer-events: none;
+  position: absolute;
+  width: 89px;
+  height: 66px;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.card-cover-leaf {
+  position: absolute;
+  display: block;
+  width: 47px;
+  height: 56px;
+  object-fit: cover;
+  border: 1.5px solid #e6cea1;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px #1d364b55;
+}
+.card-cover-leaf:nth-child(1) { top: 6px; left: 3px; transform: rotate(-17deg); }
+.card-cover-leaf:nth-child(2) { top: 4px; left: 22px; transform: rotate(-2deg); }
+.card-cover-leaf:nth-child(3) { top: 4px; left: 39px; transform: rotate(14deg); }
+.card-trial #start-panel .sheet-copy {
+  color: #344c51;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.card-trial #start-panel .entry-study {
+  color: #615b4e;
+  font-size: 12px;
+}
+.card-trial #start-panel #start {
+  min-height: 46px;
+  border: 1px solid #223e45;
+  border-radius: 6px 12px 6px 12px;
+  color: #fff7d9;
+  background: linear-gradient(100deg,#254854,#34585c);
+  box-shadow: inset 0 1px #6d8883, 0 2px 0 #182f37;
+}
+.card-trial #start-panel .text-link {
+  color: #395965;
+  font-size: 12px;
+}

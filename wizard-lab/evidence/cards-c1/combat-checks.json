@@ -1,0 +1,542 @@
+{
+  "experiment": "霜尖杖 · 卡牌构筑 C1",
+  "formalBaseline": "W.19.2 / 5452003",
+  "environment": "Node production combat simulation, fixed 1/60 s update",
+  "automaticTests": "wizard-lab/tests/card-trial.mjs",
+  "pairedWavePlay": {
+    "method": "同种子 60103、第一关现有温室地形和刷怪工厂、正常角色速度/生命/伤害。对照使用原霜尖杖，两个试验组选牌后自动攻击。使用逐帧摇杆输入，横向往返与绕圈；不加血、不传送、不强制击杀。",
+    "lateralInput": "x=cos(0.34t), y=0.37sin(0.68t)",
+    "orbitInput": "x=cos(0.46t), y=sin(0.46t)",
+    "durationSeconds": 60,
+    "runs": 20,
+    "won": 20,
+    "builds": [
+      {
+        "build": "stock",
+        "lateral": {
+          "clears": 53,
+          "remainingHP": 33,
+          "damage": 177.74,
+          "castCount": 0,
+          "travelMetres": 99.58,
+          "peakProjectiles": 2,
+          "peakFields": 0,
+          "secondPickAt": null
+        },
+        "orbit": {
+          "clears": 53,
+          "remainingHP": 71,
+          "damage": 173.65,
+          "castCount": 0,
+          "travelMetres": 144,
+          "peakProjectiles": 2,
+          "peakFields": 0,
+          "secondPickAt": null
+        }
+      },
+      {
+        "build": "pierce + linger",
+        "lateral": {
+          "clears": 158,
+          "remainingHP": 39,
+          "damage": 393.7,
+          "castCount": 59,
+          "travelMetres": 99.58,
+          "peakProjectiles": 2,
+          "peakFields": 2,
+          "secondPickAt": 22.63
+        },
+        "orbit": {
+          "clears": 144,
+          "remainingHP": 61,
+          "damage": 369.06,
+          "castCount": 59,
+          "travelMetres": 144,
+          "peakProjectiles": 2,
+          "peakFields": 2,
+          "secondPickAt": 24
+        }
+      },
+      {
+        "build": "pierce + split",
+        "lateral": {
+          "clears": 132,
+          "remainingHP": 30,
+          "damage": 331.711,
+          "castCount": 59,
+          "travelMetres": 99.58,
+          "peakProjectiles": 3,
+          "peakFields": 0,
+          "secondPickAt": 22.63
+        },
+        "orbit": {
+          "clears": 134,
+          "remainingHP": 59,
+          "damage": 346.919,
+          "castCount": 59,
+          "travelMetres": 144,
+          "peakProjectiles": 3,
+          "peakFields": 0,
+          "secondPickAt": 24
+        }
+      },
+      {
+        "build": "pierce + focus",
+        "lateral": {
+          "clears": 115,
+          "remainingHP": 23,
+          "damage": 294.485,
+          "castCount": 47,
+          "travelMetres": 99.58,
+          "peakProjectiles": 2,
+          "peakFields": 0,
+          "secondPickAt": 22.63
+        },
+        "orbit": {
+          "clears": 100,
+          "remainingHP": 68,
+          "damage": 271.5,
+          "castCount": 47,
+          "travelMetres": 144,
+          "peakProjectiles": 2,
+          "peakFields": 0,
+          "secondPickAt": 24
+        }
+      },
+      {
+        "build": "fan + linger",
+        "lateral": {
+          "clears": 130,
+          "remainingHP": 23,
+          "damage": 327.675,
+          "castCount": 59,
+          "travelMetres": 99.58,
+          "peakProjectiles": 3,
+          "peakFields": 2,
+          "secondPickAt": 24
+        },
+        "orbit": {
+          "clears": 121,
+          "remainingHP": 64,
+          "damage": 311.504,
+          "castCount": 59,
+          "travelMetres": 144,
+          "peakProjectiles": 3,
+          "peakFields": 2,
+          "secondPickAt": 24
+        }
+      },
+      {
+        "build": "fan + split",
+        "lateral": {
+          "clears": 88,
+          "remainingHP": 36,
+          "damage": 246.791,
+          "castCount": 59,
+          "travelMetres": 99.58,
+          "peakProjectiles": 4,
+          "peakFields": 0,
+          "secondPickAt": 24
+        },
+        "orbit": {
+          "clears": 76,
+          "remainingHP": 68,
+          "damage": 231.178,
+          "castCount": 59,
+          "travelMetres": 144,
+          "peakProjectiles": 4,
+          "peakFields": 0,
+          "secondPickAt": 24
+        }
+      },
+      {
+        "build": "fan + focus",
+        "lateral": {
+          "clears": 81,
+          "remainingHP": 6,
+          "damage": 223.454,
+          "castCount": 47,
+          "travelMetres": 99.58,
+          "peakProjectiles": 3,
+          "peakFields": 0,
+          "secondPickAt": 24
+        },
+        "orbit": {
+          "clears": 57,
+          "remainingHP": 71,
+          "damage": 194.308,
+          "castCount": 47,
+          "travelMetres": 144,
+          "peakProjectiles": 3,
+          "peakFields": 0,
+          "secondPickAt": 24
+        }
+      },
+      {
+        "build": "return + linger",
+        "lateral": {
+          "clears": 156,
+          "remainingHP": 44,
+          "damage": 391.118,
+          "castCount": 48,
+          "travelMetres": 99.58,
+          "peakProjectiles": 3,
+          "peakFields": 2,
+          "secondPickAt": 19.28
+        },
+        "orbit": {
+          "clears": 145,
+          "remainingHP": 61,
+          "damage": 367.119,
+          "castCount": 47,
+          "travelMetres": 144,
+          "peakProjectiles": 2,
+          "peakFields": 3,
+          "secondPickAt": 22.78
+        }
+      },
+      {
+        "build": "return + split",
+        "lateral": {
+          "clears": 149,
+          "remainingHP": 21,
+          "damage": 382.484,
+          "castCount": 48,
+          "travelMetres": 99.58,
+          "peakProjectiles": 5,
+          "peakFields": 0,
+          "secondPickAt": 19.28
+        },
+        "orbit": {
+          "clears": 127,
+          "remainingHP": 64,
+          "damage": 331.802,
+          "castCount": 47,
+          "travelMetres": 144,
+          "peakProjectiles": 4,
+          "peakFields": 0,
+          "secondPickAt": 22.78
+        }
+      },
+      {
+        "build": "return + focus",
+        "lateral": {
+          "clears": 123,
+          "remainingHP": 29,
+          "damage": 305.846,
+          "castCount": 37,
+          "travelMetres": 99.58,
+          "peakProjectiles": 3,
+          "peakFields": 0,
+          "secondPickAt": 19.28
+        },
+        "orbit": {
+          "clears": 114,
+          "remainingHP": 67,
+          "damage": 308.687,
+          "castCount": 38,
+          "travelMetres": 144,
+          "peakProjectiles": 2,
+          "peakFields": 0,
+          "secondPickAt": 22.78
+        }
+      }
+    ]
+  },
+  "fixedTargetSingleCast": {
+    "method": "空间对照使用不可移动、高生命的真实普通怪。实发一轮后等待回刃、碎晶和霜印结束，统计实际扣血。坐标以玩家为原点，初始朝正X方向。",
+    "relativePositions": {
+      "single": [
+        [
+          2.2,
+          0
+        ]
+      ],
+      "lane": [
+        [
+          2.2,
+          0
+        ],
+        [
+          3.55,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6.35,
+          0
+        ]
+      ],
+      "wings": [
+        [
+          2.2,
+          0
+        ],
+        [
+          3.4,
+          -1.17
+        ],
+        [
+          3.4,
+          1.17
+        ]
+      ],
+      "cluster": [
+        [
+          2.2,
+          0
+        ],
+        [
+          2.65,
+          0.48
+        ],
+        [
+          2.65,
+          -0.48
+        ],
+        [
+          3.04,
+          0.27
+        ],
+        [
+          3.04,
+          -0.27
+        ]
+      ]
+    },
+    "builds": [
+      {
+        "build": "stock",
+        "damageByLayout": {
+          "single": 3.6,
+          "lane": 3.6,
+          "wings": 3.6,
+          "cluster": 3.6
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 1,
+          "wings": 2,
+          "cluster": 2
+        }
+      },
+      {
+        "build": "pierce",
+        "damageByLayout": {
+          "single": 3.15,
+          "lane": 9.45,
+          "wings": 3.15,
+          "cluster": 9.45
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 3,
+          "wings": 1,
+          "cluster": 3
+        }
+      },
+      {
+        "build": "pierce + linger",
+        "damageByLayout": {
+          "single": 4.86,
+          "lane": 9.9,
+          "wings": 4.86,
+          "cluster": 14.58
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 3,
+          "wings": 1,
+          "cluster": 5
+        }
+      },
+      {
+        "build": "pierce + split",
+        "damageByLayout": {
+          "single": 2.835,
+          "lane": 9.639,
+          "wings": 5.103,
+          "cluster": 10.773
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 3,
+          "wings": 3,
+          "cluster": 5
+        }
+      },
+      {
+        "build": "pierce + focus",
+        "damageByLayout": {
+          "single": 5.355,
+          "lane": 16.065,
+          "wings": 5.355,
+          "cluster": 16.065
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 3,
+          "wings": 1,
+          "cluster": 3
+        }
+      },
+      {
+        "build": "fan",
+        "damageByLayout": {
+          "single": 1.494,
+          "lane": 1.494,
+          "wings": 4.482,
+          "cluster": 1.494
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 1,
+          "wings": 3,
+          "cluster": 1
+        }
+      },
+      {
+        "build": "fan + linger",
+        "damageByLayout": {
+          "single": 3.535,
+          "lane": 3.535,
+          "wings": 5.925,
+          "cluster": 8.215
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 1,
+          "wings": 3,
+          "cluster": 3
+        }
+      },
+      {
+        "build": "fan + split",
+        "damageByLayout": {
+          "single": 1.345,
+          "lane": 2.479,
+          "wings": 6.303,
+          "cluster": 3.613
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 2,
+          "wings": 3,
+          "cluster": 3
+        }
+      },
+      {
+        "build": "fan + focus",
+        "damageByLayout": {
+          "single": 2.54,
+          "lane": 2.54,
+          "wings": 7.62,
+          "cluster": 2.54
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 1,
+          "wings": 3,
+          "cluster": 1
+        }
+      },
+      {
+        "build": "return",
+        "damageByLayout": {
+          "single": 4.396,
+          "lane": 13.188,
+          "wings": 4.396,
+          "cluster": 13.188
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 4,
+          "wings": 1,
+          "cluster": 3
+        }
+      },
+      {
+        "build": "return + linger",
+        "damageByLayout": {
+          "single": 5.857,
+          "lane": 12.891,
+          "wings": 5.857,
+          "cluster": 17.571
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 4,
+          "wings": 1,
+          "cluster": 5
+        }
+      },
+      {
+        "build": "return + split",
+        "damageByLayout": {
+          "single": 3.956,
+          "lane": 13.002,
+          "wings": 6.224,
+          "cluster": 14.136
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 4,
+          "wings": 3,
+          "cluster": 5
+        }
+      },
+      {
+        "build": "return + focus",
+        "damageByLayout": {
+          "single": 7.472,
+          "lane": 22.416,
+          "wings": 7.472,
+          "cluster": 22.416
+        },
+        "uniqueEnemiesHit": {
+          "single": 1,
+          "lane": 4,
+          "wings": 1,
+          "cluster": 3
+        }
+      }
+    ]
+  },
+  "returnPathCheck": {
+    "initialFoes": [
+      [
+        2.2,
+        0
+      ],
+      [
+        3.6,
+        1.07
+      ]
+    ],
+    "fixedHits": [
+      2,
+      0
+    ],
+    "moveSidewaysAfter0_4sHits": [
+      1,
+      1
+    ],
+    "method": "同一回刃发射后，分别原地停留和从第24帧开始持续向+Y侧移。"
+  },
+  "caps": {
+    "maxSimultaneousProjectiles": 24,
+    "maxSimultaneousShards": 8,
+    "maxSimultaneousFields": 4,
+    "maxFragmentsCreatedPerCast": 2,
+    "fieldPulses": 2,
+    "fieldTargetsPerPulse": 3,
+    "returnHitsPerEnemyPerLeg": 1,
+    "maxFanHitsOnSameEnemyPerCast": 2,
+    "observedMaxProjectilesIn20LiveRuns": 5,
+    "observedMaxFieldsIn20LiveRuns": 3
+  },
+  "notes": "真实走位会改变追兵密度、击杀、经验与下一轮刷怪。这是一次试点的少量同种子样本，正式平衡度仍以真人试玩为准。"
+}

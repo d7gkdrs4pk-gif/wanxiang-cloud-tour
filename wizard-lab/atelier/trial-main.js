@@ -22,6 +22,8 @@ const controls = document.querySelector('.controls');
 const campaign = document.body.hasAttribute('data-campaign');
 const query = new URLSearchParams(location.search);
 const practiceRoute = campaign ? query.get('practice') : null;
+const cardTrial = practiceRoute === 'cards';
+const cardControl = cardTrial && query.get('control') === '1';
 const wardChapter = practiceRoute === 'wards' ? ([2,3].includes(Number(query.get('chapter'))) ? Number(query.get('chapter')) : 1) :
   practiceRoute === 'garden' ? 1 : ['2','explore'].includes(practiceRoute) ? 2 : practiceRoute === '3' ? 3 : 0;
 const wardPractice = Boolean(wardChapter);
@@ -34,7 +36,7 @@ const requestedChapter = Number(query.get('chapter'));
 const bossChapter = practiceRoute === 'queen' ? 2 : practiceRoute === 'boss' ? ([2,3].includes(requestedChapter) ? requestedChapter : 1) : 0;
 const bossPractice = bossChapter !== 0;
 const windPractice = campaign && query.get('practice') === 'wind';
-const practiceChapter = wardChapter || bossChapter || (windPractice || equipmentPractice || bridgePractice ? 2 : 0);
+const practiceChapter = (cardTrial ? 1 : 0) || wardChapter || bossChapter || (windPractice || equipmentPractice || bridgePractice ? 2 : 0);
 const practice = practiceChapter !== 0;
 const partners = ['ice','fire','lightning','mirror'];
 const openingPartner = partners.includes(query.get('pair')) ? query.get('pair') : 'ice';
@@ -43,7 +45,7 @@ document.body.classList.toggle('bridge-practice', bridgePractice);
 document.body.classList.toggle('wind-practice', windPractice);
 if (bossPractice || bridgePractice) document.querySelector('.trial-xp').hidden=true;
 const journal = createTrialJournal(practice ? null : undefined);
-const stageVersion = campaign ? '怪诞小法师 · 万色魔法园 W.19.2' : '怪诞小法师 · 花园试炼 W.06.2';
+const stageVersion = cardTrial ? '怪诞小法师 · 冰剑刻印 C.1' : campaign ? '怪诞小法师 · 万色魔法园 W.19.2' : '怪诞小法师 · 花园试炼 W.06.2';
 const mirrorRoute = !campaign && query.get('route') === 'mirror';
 const mirrorOpeningSeed = 29911;
 const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1});
@@ -60,6 +62,7 @@ const state = {ready:false,started:false,paused:false,composing:false,returnToPa
 let renderer,scene,camera,cameraTarget,actor,model,animator,garden,combat,book,run,lastMotion,modelInfo,sun,mirrorEchoes;
 let recipeBook, explorationUI, renderFieldRelicChoices, updateCounterFlaskArt;
 let campaignRuns, PracticeBattle, makeBossPractice, chapterJournal, chapterArt, windReadout, equipmentUI, equipmentArt;
+let cardMode, cardArt;
 let practiceTip='fork';
 let rayHintStage=0, thirdBellHintShown=false;
 let seenStudyBreakthrough=false;
@@ -281,6 +284,7 @@ if(campaign)$('chapter-list').addEventListener('click',event=>{
 });
 function hasMirrorOpening() { return mirrorRoute && state.runId===0 && starter==='ice'; }
 function renderStarter() {
+  if(cardMode){cardMode.entry();return;}
   const view=journal.view();
   const staffs=availableStaffs(view);
   if(!staffs.includes(starter))starter=staffs[0];
@@ -428,7 +432,7 @@ function finishRun() {
     const view=journal.settle(journalId,snap,run.phase);
     recordNotes($('result-research'),view,previousView);
   }
-  if(campaign)renderChapterResult(snap,prior,previousView);
+  if(campaign && !cardMode)renderChapterResult(snap,prior,previousView);
   const won=run.phase==='won',retired=run.phase==='retired';
   if(retired){
     // Retirement can be pressed while a pair is frozen under the pause menu.
@@ -451,18 +455,20 @@ function finishRun() {
     'garden-root-sweep':'被守卫的根臂扫中',
   };
   const cause=bridgePractice&&won?'两批追兵已清退':won?'首领战胜利':retired?'主动收杖':deathCauses[run.result?.cause]||'被近身的怪物击倒';
-  const expedition=bossPractice?null:snap.chapterInfo?.exploration;
+  const expedition=bossPractice||cardMode?null:snap.chapterInfo?.exploration;
   setText('result-route',cause+(expedition?' · '+explorationUI.summary(expedition):'')+' · 收杖时装备'+spellName(spell()));
+  if(cardMode)cardMode.result(snap);
   setText('result-level',String(run.progress.level));
   setText('result-kills',String(run.stats.kills));setText('result-time',clock(run.time));
   state.paused=false;state.composing=false;
   state.inputLockUntil=performance.now()+330;
 }
-function gateMenus() {
+function gateMenus(view) {
   const phase=state.started?run.phase:'start';
   if(phase!==state.lastPhase) {
     clearInput();
     if(phase==='upgrade'){renderChoices();state.inputLockUntil=performance.now()+240;}
+    if(phase==='card-choice')state.inputLockUntil=performance.now()+200;
     if(ended(phase)){feedback.reset();finishRun();}
     state.lastPhase=phase;
   }
@@ -479,20 +485,22 @@ function gateMenus() {
   $('pause').disabled=!playing||state.composing;
   updateLureButton();
   if(campaign && (!playing || state.paused))setHidden('explore-feedback',true);
+  if(cardMode)cardMode.ui.update(view || run.snapshot(),state);
 }
 function setPaused(value) {
   if(!state.started||run.phase!=='play'||state.composing)return;
   state.paused=value;clearInput();state.lastNow=performance.now();
   setText('pause-route',spell().chainLabel);
   if(campaign && value) {
-    const snap=run.snapshot(), info=snap.chapterInfo, expedition=bossPractice?null:info.exploration;
+    const snap=run.snapshot(), info=snap.chapterInfo, expedition=bossPractice||cardMode?null:info.exploration;
     explorationUI.pause(expedition,snap.player);
-    setText('pause-objective',expedition?explorationUI.objective(expedition):bridgePractice?'守住两批桥头追兵。结算后可换另一种顺序迎战同一批怪。':bossPractice?bossHints[chapter]:windPractice?'搭配练习 · 可随时换元素或对调顺序。':
+    setText('pause-objective',cardMode?cardMode.objective:expedition?explorationUI.objective(expedition):bridgePractice?'守住两批桥头追兵。结算后可换另一种顺序迎战同一批怪。':bossPractice?bossHints[chapter]:windPractice?'搭配练习 · 可随时换元素或对调顺序。':
       info.objective+'。'+run.learningHint()+'  选做实验 · '+info.experiment.label+'（'+info.experiment.current+'/'+info.experiment.target+'）。');
   }
   gateMenus();
 }
 function makeBattle(seed=(Math.random()*0x100000000)>>>0) {
+  if(cardMode)return cardMode.makeBattle(BATTLE_OBSTACLES);
   if(!campaign)return new TrialBattle({seed,starter,obstacles:BATTLE_OBSTACLES});
   const progress=chapterJournal.view(), comboAwakened=progress.comboAwakened;
   const loadout={obstacles:BATTLE_OBSTACLES,comboAwakened};
@@ -544,6 +552,7 @@ function newRun() {
   seenStudyBreakthrough=false;
   renderedEventId=animatedEventId=0;hurtStart=-99;noticeUntil=calloutUntil=0;
   journalId=createTrialId();run=makeBattle(seed);draft=[];
+  cardMode?.ui.reset();cardArt?.reset();
   audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();equipmentArt?.reset();feedback.reset();
   toWorld(run.player.x,run.player.y,HERO_FOOT_Y,actor.position);state.heading=Math.atan2(DOWN.x,DOWN.z);
   actor.rotation.y=state.heading;actor.updateMatrixWorld(true);animator.reset();
@@ -552,7 +561,7 @@ function newRun() {
   state.inputLockUntil=performance.now()+140;
   if(windPractice)syncWindControls();
   const wardHint = '跟随罗盘迎战守界精英。暂停地图可改选结界或追踪遗物。';
-  gateMenus();notice(bridgePractice?recipeBook.bridgeRecipes[bridgeLead].hint:equipmentPractice?'点发条诱饵，再拉开距离，留意追兵转向。':bossPractice?bossHints[chapter]:windPractice?'拖动走位，点「对调顺序」试另一种打法。':campaign?wardHint:'拖动摇杆走位，击败怪物积累经验。',3);
+  gateMenus();notice(cardMode?'拖动摇杆走位，霜尖杖会自动瞄准。':bridgePractice?recipeBook.bridgeRecipes[bridgeLead].hint:equipmentPractice?'点发条诱饵，再拉开距离，留意追兵转向。':bossPractice?bossHints[chapter]:windPractice?'拖动走位，点「对调顺序」试另一种打法。':campaign?wardHint:'拖动摇杆走位，击败怪物积累经验。',3);
 }
 function currentPartner() {
   const nodes=run.spellChain;
@@ -671,6 +680,7 @@ function renderWorkbench() {
   $('preview-colors').replaceChildren(...draft.map(id=>{const swatch=element('i');swatch.style.setProperty('--swatch',SPELLS[id].primaryColor);return swatch;}));
 }
 function openWorkshop(learnedId=null) {
+  if(cardMode)return;
   if(!state.started||run.phase!=='play'||state.composing)return;
   state.returnToPause=state.paused;state.paused=true;state.composing=true;clearInput();
   draft=[...run.spellChain];
@@ -833,6 +843,7 @@ if(campaign)onPress('next-chapter',()=>{
 });
 onPress('change-starter',()=>{
   if(!ended(run.phase))return;
+  if(cardMode){location.assign(cardMode.home);return;}
   if(practice&&!equipmentPractice&&!bridgePractice){location.assign('chapter-trial.html?v=w192');return;}
   state.started=false;state.paused=false;state.composing=false;
   audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();equipmentArt?.reset();run=makeBattle();
@@ -934,13 +945,13 @@ function updateHUD(s) {
   $('xp-fill').style.width=clamp(s.progress.xp/s.progress.nextXp)*100+'%';
   if(campaign){
     setHidden('counter-flask',!(s.flask?.charged && state.started && !state.paused && !state.composing && s.phase==='play'));
-    explorationUI.hud(bossPractice?null:s.chapterInfo.exploration,s.player,s.time,state.started&&!state.paused&&!state.composing&&s.phase==='play');
+    explorationUI.hud(bossPractice||cardMode?null:s.chapterInfo.exploration,s.player,s.time,state.started&&!state.paused&&!state.composing&&s.phase==='play');
     const tower=s.chapterInfo.tower;
     const relic=tower?.relic==='prism'?'　回声棱镜':tower?.relic==='pendulum'?(tower.shield?'　护盾已充能':'　护心钟摆'):'';
     const study=s.chapterInfo.study;
     const location=equipmentPractice?'回廊装备练习':practice?'试玩 · '+chapterTitles[chapter]:chapterTitles[chapter];
     const bridge=s.chapterInfo.bridge;
-    setText('chapter-goal',bridgePractice?'冰雷桥头　'+(bridge?.groups?'第 '+bridge.groups+' 批':'守桥准备')+' · 已清退 '+(bridge?.kills||0)+' 只':bossPractice?'首领练习 · '+chapterTitles[chapter]:windPractice?'风系搭配练习':
+    setText('chapter-goal',cardMode?cardMode.goal:bridgePractice?'冰雷桥头　'+(bridge?.groups?'第 '+bridge.groups+' 批':'守桥准备')+' · 已清退 '+(bridge?.kills||0)+' 只':bossPractice?'首领练习 · '+chapterTitles[chapter]:windPractice?'风系搭配练习':
       location+'　已修 '+study.schools+'/'+study.limit+' 系　'+(study.advanced?'三阶已开':'可升二阶')+relic);
   }
   setText('timer',clock(s.time));setText('wave-label',s.elite.spawned&&!s.elite.defeated?(chapter===2?'蛾后战':chapter===3?'钟王战':'守卫战'):s.progress.waveLabel);
@@ -951,7 +962,7 @@ function updateHUD(s) {
   $('notice').classList.toggle('show',playing&&performance.now()<noticeUntil);
   $('combo-callout').classList.toggle('show',playing&&performance.now()<calloutUntil);
   $('hurt-veil').style.opacity=String(Math.max(0,1-(run.elapsedVisualTime-hurtStart)/.3));
-  gateMenus();
+  gateMenus(s);
 }
 const resolveMirrorStaffTip=(id,target)=>mirrorEchoes.getStaffTip(id,target);
 let lastDrawnPhase=null;
@@ -973,7 +984,9 @@ function draw(now) {
   model.getObjectByName('staffTip').getWorldPosition(tipWorld);
   mirrorEchoes.update(s,dt,state.visualTime);
   if(state.started)feedback.update(s,events,camera);
-  combat.update(s,dt,state.visualTime,events,{staffTip:tipWorld,runId:state.runId,configVersion:run.configVersion,getMirrorStaffTip:resolveMirrorStaffTip});
+  const renderOptions={staffTip:tipWorld,runId:state.runId,configVersion:run.configVersion,getMirrorStaffTip:resolveMirrorStaffTip};
+  combat.update(cardArt?cardArt.baseView(s):s,dt,state.visualTime,cardArt?cardArt.baseEvents(events):events,renderOptions);
+  cardArt?.update(s,dt,state.visualTime,events,renderOptions);
   garden.update(state.visualTime,run.player,{cameraX:cameraTarget.dot(RIGHT),halfWidth:state.viewHeight*innerWidth/innerHeight/2});
   chapterArt?.update(s,state.visualTime);
   equipmentArt?.update(s,state.visualTime,events);
@@ -1032,7 +1045,8 @@ function snapshot() {
   const p=actor?.getWorldPosition(new THREE.Vector3()),clip=p?.clone().project(camera);
   return {...s,...(campaign?{practice,wardPractice,gardenPractice,explorePractice,windPractice,bossPractice,queenPractice:bossChapter===2,equipmentPractice,bridgePractice,equipmentVisual:equipmentArt?.snapshot(),campaignProgress:chapterJournal?.view(),chapterVisual:chapterArt?.snapshot()}:{}),
     version:stageVersion,ready:state.ready,started:state.started,starter,journal:journal.view(),
-    paused:state.paused||s.phase==='upgrade',phase:state.composing?'compose':state.started?s.phase:'start',simulationPhase:s.phase,
+    ...(cardMode?{cardVisual:cardArt?.snapshot()}:{}),
+    paused:state.paused||s.phase==='upgrade'||s.phase==='card-choice',phase:state.composing?'compose':state.started?s.phase:'start',simulationPhase:s.phase,
     composition:{open:state.composing,draft:[...draft],saved:[...(s.spellChain||[])]},runId:state.runId,
     viewport:[innerWidth,innerHeight],DPR:renderer?.getPixelRatio(),input:{...input},joystick:joystick.snapshot(),
     footCSS:clip?[(clip.x*.5+.5)*innerWidth,(-clip.y*.5+.5)*innerHeight]:null,
@@ -1058,10 +1072,19 @@ async function boot() {
   try {
     let createChapterArt,createCombatRenderer,createEquipmentArt,createExplorationUI,createCounterFlaskArt;
     if(campaign){
-      const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes,expedition,relicUI,flaskArt]=await Promise.all([
-        import('./equipment-runs.js?v=w192'),import('./chapter-journal.js?v=w16'),import('./tower-art.js?v=w19'),
+      const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes,expedition,relicUI,flaskArt,cards]=await Promise.all([
+        import(cardTrial?'./equipment-runs.js?v=c1':'./equipment-runs.js?v=w192'),import('./chapter-journal.js?v=w16'),import('./tower-art.js?v=w19'),
         import('./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w192'):null,
-        bossPractice?import('./chapter-boss-practice.js?v=w192'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import('./counter-flask-art.js?v=w17')]);
+        bossPractice?import('./chapter-boss-practice.js?v=w192'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import('./counter-flask-art.js?v=w17'),
+        cardTrial?import('./card-mode.js?v=c1'):null]);
+      if(cards){
+        cardMode=cards.createCardMode({control:cardControl,onChoose(id){
+          if(!state.started || state.paused || performance.now()<state.inputLockUntil || !run.chooseCard(id))return false;
+          clearInput();state.lastNow=performance.now();state.inputLockUntil=state.lastNow+140;
+          gateMenus();
+          return true;
+        }});
+      }
       renderFieldRelicChoices=relicUI.renderFieldRelicChoices;
       createExplorationUI=expedition.createExplorationUI;
       createCounterFlaskArt=flaskArt.createCounterFlaskArt;
@@ -1073,7 +1096,7 @@ async function boot() {
       makeBossPractice=bossPracticeModule?.createBossPractice;
       windReadout=readout;
       createCombatRenderer=visuals.createCombatRenderer;
-      chapterJournal=saves.createChapterJournal();
+      chapterJournal=saves.createChapterJournal(cardTrial?null:undefined);
       if (practice) {
         // Freeze the story entitlement on entry. A practice run has no save writer.
         const officialProgress=chapterJournal.view();
@@ -1096,6 +1119,7 @@ async function boot() {
       updateCounterFlaskArt=createCounterFlaskArt(scene,toWorld);
     }
     combat=createCombatRenderer({scene,toWorld,softwareRendering:state.softwareRendering});
+    if(cardMode && !cardControl)cardArt=cardMode.createArt({scene,toWorld});
     actor=new THREE.Group();actor.scale.setScalar(HERO_VISUAL_SCALE);toWorld(run.player.x,run.player.y,HERO_FOOT_Y,actor.position);
     actor.rotation.y=state.heading;scene.add(actor);followBattleCamera(camera,cameraTarget,run.player,0,true);resize();
     setText('load-copy','正在准备小法师和魔法…');

@@ -10,7 +10,7 @@ import { withCounterFlasks } from './counter-flask.js?v=w17';
 
 const campaignHunt = Base => withCounterFlasks(withRangedPressure(withWardHunt(Base)));
 const EquippedChapter = withClockworkLure(withForkedTip(WindChapterBattle));
-const GardenHunt = campaignHunt(WindChapterBattle);
+export const GardenHunt = campaignHunt(WindChapterBattle);
 const EquippedGardenHunt = campaignHunt(EquippedChapter);
 const EquippedTower = withClockworkLure(withForkedTip(MirrorChapterBattle));
 const TowerHunt = campaignHunt(MirrorChapterBattle);
