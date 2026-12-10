@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.93
+
+[试玩第一关 G.1](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g1&practice=glass) · [正式版温室 W.19.2](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192&practice=wards&chapter=1) · [原速试玩与整屏对照](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g1/)
+
+《怪诞小法师》第一关「万色温室」已发布独立试玩 G.1，等待玩家验收。分支 `experiment/garden-g1`，基线 `fff9e81`，运行源 `9703048`。正式三关继续使用 W.19.2。
+
+从冰剑起手，玩家在战斗中选择火页或风页，再挑一张贯穿本局的技法。破除第二座结界会获得备用元素。两格法杖可以随时换序或换页，技法跟随当前异元素双咒。沿用四处结界、花冠祭台和花园守卫，试验进度只在本局生效。温室换用铜框彩窗穹顶、拼石小径和四处各有纹样的结界石坪。
+
+139 项自动测试通过。六种异元素次序与三种技法在同一组敌人上均触发预期效果，14 条走位路线分别完成四次破界、手动召唤与击败首领。公网 390×844 Chromium 软件渲染用触控输入通关，战斗时长 99.2 秒，整局实测 18.77 FPS。移动 WebKitGTK 已实际验证选页、选技法、换序、触控走位、暂停与重开。实体 iPhone 与微信真机待测。
+
 # 凤鸣山门｜项目状态 V1.92
 
 [挑战新版蛾后](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=omga1&practice=boss&chapter=2&asset=wing) · [原版同场对照](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=omga1&practice=boss&chapter=2&asset=stock) · [手机实录、对照与成本](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/ohmy-a1/) · [下载工作台工程](https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/ohmy-a1/workshop.zip)
