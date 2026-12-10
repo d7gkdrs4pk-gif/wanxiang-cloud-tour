@@ -198,14 +198,16 @@
   <div id="spell-drag-ghost" hidden aria-hidden="true"></div>
   <script type="module" src="atelier/spell-page-stamp.js?v=w08"></script>
   <script type="module">
-    const glassTrial = new URLSearchParams(location.search).get('practice') === 'glass';
-    if (glassTrial) {
+    const route = new URLSearchParams(location.search).get('practice');
+    const styles = route === 'book' ? ['glass-ui.css?v=g1','grimoire-ui.css?v=g2'] : route === 'glass' ? ['glass-ui.css?v=g1'] : [];
+    for (const file of styles) {
       const style = document.createElement('link');
       style.rel = 'stylesheet';
-      style.href = 'atelier/glass-ui.css?v=g1';
+      style.href = 'atelier/' + file;
       document.head.append(style);
     }
-    import(glassTrial ? './atelier/trial-main.js?v=g1b' : './atelier/trial-main.js?v=w192').catch(error => {
+    const version = route === 'book' ? 'g2' : route === 'glass' ? 'g1b' : 'w192';
+    import('./atelier/trial-main.js?v=' + version).catch(error => {
       document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';
       const retry = document.getElementById('retry');
       retry.hidden = false;

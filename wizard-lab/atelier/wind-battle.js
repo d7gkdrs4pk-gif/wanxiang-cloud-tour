@@ -57,24 +57,11 @@ export class WindChapterBattle extends withFrostCircuit(ChapterBattle) {
     super._explode(origin, sourceId, payload, level, damage);
   }
 
-  _updateAreas(dt) {
-    // Re-equipping clears every area. The remaining simultaneous areas always
-    // belong to the same elemental form, including its delayed mirror casts.
-    if (!newAreas.has(this.areas[0]?.kind)) return super._updateAreas(dt);
-    for (const area of this.areas) {
-      area.age += dt;
-      if (area.configVersion !== this.configVersion || area.age >= area.life) {
-        area.dead = true;
-        continue;
-      }
-      if (area.kind === 'storm-cloud') {
-        this._stormPulse(area);
-      } else {
-        this._advanceWindFront(area, dt);
-      }
-      if (this.phase !== 'play') break;
-    }
-    this.areas = this.areas.filter(a => !a.dead);
+  _advanceArea(area, dt) {
+    // A book loadout can change while an earlier wind front is still moving.
+    if (!newAreas.has(area.kind)) return super._advanceArea(area, dt);
+    if (area.kind === 'storm-cloud') this._stormPulse(area);
+    else this._advanceWindFront(area, dt);
   }
 
   _stormPulse(a) {

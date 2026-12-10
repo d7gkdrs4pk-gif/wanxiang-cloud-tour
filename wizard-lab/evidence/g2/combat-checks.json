@@ -1,0 +1,463 @@
+{
+  "mode": "G.2 · 第一关魔法书",
+  "method": "Node.js 24.22.3，真实章节逻辑 60 Hz。固定相同刷怪种子，每 0.3 秒观察敌人、地面书页和路口，给玩家一个模拟摇杆方向。其余输入仅为选择、法杖装配和祭台召唤。未修改敌人、物资、时间、角色位置、伤害或生命。下列为游戏内时间，浏览器实测另记。",
+  "inputs": "wizard-lab/tests/fixtures/grimoire-garden-inputs.json",
+  "replay": "node wizard-lab/tests/grimoire-playthrough.mjs",
+  "routes": [
+    {
+      "selectedElement": "fire",
+      "seed": 63021,
+      "discoveryAndRelicEvents": [
+        {
+          "t": 0.77,
+          "event": "bookChestOpened",
+          "playerDistance": 1.16
+        },
+        {
+          "t": 0.77,
+          "event": "bookSpellCollected",
+          "id": "fire",
+          "playerDistance": 1.16
+        },
+        {
+          "t": 11.15,
+          "event": "bookRuleDropped",
+          "id": "trace",
+          "source": "spore",
+          "playerDistance": 2.59
+        },
+        {
+          "t": 11.75,
+          "event": "bookRuleCollected",
+          "id": "trace",
+          "source": "spore",
+          "playerDistance": 1.18
+        },
+        {
+          "t": 18.23,
+          "event": "wardTreasure",
+          "id": "field-coffer",
+          "playerDistance": 0.82
+        },
+        {
+          "t": 27.43,
+          "event": "bookRuleDropped",
+          "id": "split",
+          "source": "horn",
+          "playerDistance": 2.47
+        },
+        {
+          "t": 27.43,
+          "event": "bookSpellCollected",
+          "id": "wind",
+          "playerDistance": 0.16
+        },
+        {
+          "t": 28.03,
+          "event": "bookRuleCollected",
+          "id": "split",
+          "source": "horn",
+          "playerDistance": 1.03
+        },
+        {
+          "t": 40.93,
+          "event": "bookRuleDropped",
+          "id": "pull",
+          "source": "pollen",
+          "playerDistance": 2.78
+        },
+        {
+          "t": 43.63,
+          "event": "bookRuleCollected",
+          "id": "pull",
+          "source": "pollen",
+          "playerDistance": 0.84
+        }
+      ],
+      "wards": [
+        {
+          "t": 11.15,
+          "id": "spore"
+        },
+        {
+          "t": 27.43,
+          "id": "horn"
+        },
+        {
+          "t": 40.93,
+          "id": "pollen"
+        },
+        {
+          "t": 57.28,
+          "id": "briar"
+        }
+      ],
+      "switchWithOngoingCast": {
+        "t": 28.03,
+        "previous": "trace",
+        "equipped": "split",
+        "oldChain": [
+          "ice",
+          "fire"
+        ],
+        "newChain": [
+          "fire",
+          "ice"
+        ],
+        "inFlight": 2,
+        "activeAreas": 0,
+        "remainingCooldown": 0.79
+      },
+      "manualBossSummonSeconds": 64.75,
+      "finish": {
+        "phase": "won",
+        "seconds": 95.3,
+        "hp": 84,
+        "distance": 228.72,
+        "casts": 77,
+        "kills": 269,
+        "procs": {
+          "procs": 60,
+          "tracePulses": 28,
+          "traceHits": 15,
+          "splitHits": 83,
+          "pulled": 0,
+          "peakFields": 2
+        }
+      },
+      "atVictory": {
+        "spellRanks": {
+          "ice": 3,
+          "wind": 1,
+          "fire": 3
+        },
+        "equippedRule": "split"
+      },
+      "newRunAfterReload": {
+        "known": {
+          "spells": [
+            "ice",
+            "fire",
+            "wind"
+          ],
+          "rules": [
+            "trace",
+            "split",
+            "pull"
+          ],
+          "persistent": true
+        },
+        "level": 1,
+        "ranks": {
+          "ice": 1,
+          "wind": 1,
+          "fire": 1
+        },
+        "defaultChain": [
+          "ice"
+        ],
+        "equippedAfterPreparing": [
+          "wind",
+          "ice"
+        ],
+        "ruleAfterPreparing": "pull"
+      },
+      "normalLevelPicks": [
+        {
+          "t": 7.57,
+          "picked": "2:train:ice",
+          "offered": [
+            "2:train:fire",
+            "2:utility:vitality",
+            "2:train:ice"
+          ]
+        },
+        {
+          "t": 11.15,
+          "picked": "3:train:ice",
+          "offered": [
+            "3:train:ice",
+            "3:utility:stride",
+            "3:train:fire"
+          ]
+        },
+        {
+          "t": 23.53,
+          "picked": "4:train:fire",
+          "offered": [
+            "4:train:fire",
+            "4:utility:stride",
+            "4:utility:vitality"
+          ]
+        },
+        {
+          "t": 44.38,
+          "picked": "5:train:fire",
+          "offered": [
+            "5:train:fire",
+            "5:utility:vitality",
+            "5:train:wind"
+          ]
+        },
+        {
+          "t": 59.95,
+          "picked": "6:utility:vitality",
+          "offered": [
+            "6:train:wind",
+            "6:utility:vitality",
+            "6:utility:stride"
+          ]
+        }
+      ]
+    },
+    {
+      "selectedElement": "wind",
+      "seed": 63021,
+      "discoveryAndRelicEvents": [
+        {
+          "t": 0.77,
+          "event": "bookChestOpened",
+          "playerDistance": 1.16
+        },
+        {
+          "t": 0.77,
+          "event": "bookSpellCollected",
+          "id": "wind",
+          "playerDistance": 1.16
+        },
+        {
+          "t": 9.08,
+          "event": "bookRuleDropped",
+          "id": "trace",
+          "source": "spore",
+          "playerDistance": 2.63
+        },
+        {
+          "t": 9.98,
+          "event": "bookRuleCollected",
+          "id": "trace",
+          "source": "spore",
+          "playerDistance": 0.47
+        },
+        {
+          "t": 17.17,
+          "event": "wardTreasure",
+          "id": "field-coffer",
+          "playerDistance": 0.82
+        },
+        {
+          "t": 26.17,
+          "event": "bookRuleDropped",
+          "id": "split",
+          "source": "horn",
+          "playerDistance": 2.64
+        },
+        {
+          "t": 26.17,
+          "event": "bookSpellCollected",
+          "id": "fire",
+          "playerDistance": 0.28
+        },
+        {
+          "t": 27.07,
+          "event": "bookRuleCollected",
+          "id": "split",
+          "source": "horn",
+          "playerDistance": 0.48
+        },
+        {
+          "t": 50.95,
+          "event": "bookRuleDropped",
+          "id": "pull",
+          "source": "pollen",
+          "playerDistance": 2.66
+        },
+        {
+          "t": 51.85,
+          "event": "bookRuleCollected",
+          "id": "pull",
+          "source": "pollen",
+          "playerDistance": 0.52
+        }
+      ],
+      "wards": [
+        {
+          "t": 9.08,
+          "id": "spore"
+        },
+        {
+          "t": 26.17,
+          "id": "horn"
+        },
+        {
+          "t": 50.95,
+          "id": "pollen"
+        },
+        {
+          "t": 71,
+          "id": "briar"
+        }
+      ],
+      "switchWithOngoingCast": {
+        "t": 27.07,
+        "previous": "trace",
+        "equipped": "split",
+        "oldChain": [
+          "ice",
+          "wind"
+        ],
+        "newChain": [
+          "wind",
+          "ice"
+        ],
+        "inFlight": 0,
+        "activeAreas": 1,
+        "remainingCooldown": -0.08
+      },
+      "manualBossSummonSeconds": 79.65,
+      "finish": {
+        "phase": "won",
+        "seconds": 154.05,
+        "hp": 84,
+        "distance": 369.72,
+        "casts": 107,
+        "kills": 389,
+        "procs": {
+          "procs": 76,
+          "tracePulses": 30,
+          "traceHits": 42,
+          "splitHits": 111,
+          "pulled": 0,
+          "peakFields": 3
+        }
+      },
+      "atVictory": {
+        "spellRanks": {
+          "ice": 3,
+          "wind": 3,
+          "fire": 1
+        },
+        "equippedRule": "split"
+      },
+      "newRunAfterReload": {
+        "known": {
+          "spells": [
+            "ice",
+            "fire",
+            "wind"
+          ],
+          "rules": [
+            "trace",
+            "split",
+            "pull"
+          ],
+          "persistent": true
+        },
+        "level": 1,
+        "ranks": {
+          "ice": 1,
+          "wind": 1,
+          "fire": 1
+        },
+        "defaultChain": [
+          "ice"
+        ],
+        "equippedAfterPreparing": [
+          "wind",
+          "ice"
+        ],
+        "ruleAfterPreparing": "pull"
+      },
+      "normalLevelPicks": [
+        {
+          "t": 9.08,
+          "picked": "2:train:ice",
+          "offered": [
+            "2:train:wind",
+            "2:utility:vitality",
+            "2:train:ice"
+          ]
+        },
+        {
+          "t": 12.93,
+          "picked": "3:train:ice",
+          "offered": [
+            "3:train:ice",
+            "3:utility:stride",
+            "3:train:wind"
+          ]
+        },
+        {
+          "t": 28.02,
+          "picked": "4:train:wind",
+          "offered": [
+            "4:train:wind",
+            "4:utility:stride",
+            "4:train:fire"
+          ]
+        },
+        {
+          "t": 43.15,
+          "picked": "5:train:wind",
+          "offered": [
+            "5:train:wind",
+            "5:utility:vitality",
+            "5:train:fire"
+          ]
+        },
+        {
+          "t": 59.9,
+          "picked": "6:utility:vitality",
+          "offered": [
+            "6:train:fire",
+            "6:utility:vitality",
+            "6:utility:stride"
+          ]
+        },
+        {
+          "t": 79.35,
+          "picked": "7:utility:tempo",
+          "offered": [
+            "7:train:fire",
+            "7:utility:stride",
+            "7:utility:tempo"
+          ]
+        }
+      ]
+    }
+  ],
+  "compatibility": {
+    "comparedTo": "afe17b7 (G.1 and W.19.2 on branch experiment/garden-g1)",
+    "methods": "原版与更新后给同一组正常角色输入，每组移动后逐字段对比完整战斗快照。首领战结束或到 120 秒停止。",
+    "comparisons": [
+      {
+        "mode": "W.19.2 chapter 1",
+        "comparedInputs": 7079,
+        "fullSnapshotsCompared": 310,
+        "t": 117.98,
+        "phase": "won"
+      },
+      {
+        "mode": "W.19.2 chapter 2",
+        "comparedInputs": 7212,
+        "fullSnapshotsCompared": 312,
+        "t": 120.2,
+        "phase": "play"
+      },
+      {
+        "mode": "W.19.2 chapter 3",
+        "comparedInputs": 7211,
+        "fullSnapshotsCompared": 310,
+        "t": 120.18,
+        "phase": "play"
+      },
+      {
+        "mode": "G.1",
+        "comparedInputs": 4795,
+        "fullSnapshotsCompared": 212,
+        "t": 79.92,
+        "phase": "won"
+      }
+    ]
+  }
+}

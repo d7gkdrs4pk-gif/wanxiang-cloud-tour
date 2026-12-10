@@ -22,7 +22,8 @@ const controls = document.querySelector('.controls');
 const campaign = document.body.hasAttribute('data-campaign');
 const query = new URLSearchParams(location.search);
 const practiceRoute = campaign ? query.get('practice') : null;
-const glassPractice = practiceRoute === 'glass';
+const bookPractice = practiceRoute === 'book';
+const glassPractice = practiceRoute === 'glass' || bookPractice;
 const wardChapter = practiceRoute === 'wards' ? ([2,3].includes(Number(query.get('chapter'))) ? Number(query.get('chapter')) : 1) :
   practiceRoute === 'garden' ? 1 : ['2','explore'].includes(practiceRoute) ? 2 : practiceRoute === '3' ? 3 : 0;
 const wardPractice = Boolean(wardChapter);
@@ -44,7 +45,7 @@ document.body.classList.toggle('bridge-practice', bridgePractice);
 document.body.classList.toggle('wind-practice', windPractice);
 if (bossPractice || bridgePractice) document.querySelector('.trial-xp').hidden=true;
 const journal = createTrialJournal(practice ? null : undefined);
-const stageVersion = glassPractice ? '怪诞小法师 · 万色温室 G.1' : campaign ? '怪诞小法师 · 万色魔法园 W.19.2' : '怪诞小法师 · 花园试炼 W.06.2';
+const stageVersion = bookPractice ? '怪诞小法师 · 万色温室 · 魔法书 G.2' : glassPractice ? '怪诞小法师 · 万色温室 G.1' : campaign ? '怪诞小法师 · 万色魔法园 W.19.2' : '怪诞小法师 · 花园试炼 W.06.2';
 const mirrorRoute = !campaign && query.get('route') === 'mirror';
 const mirrorOpeningSeed = 29911;
 const feedback = createTrialFeedback({hud,toWorld,eliteLimit:campaign?2:1});
@@ -195,6 +196,7 @@ function rankCardText(choice) {
   if(choice.kind!=='train'||choice.spellId==='mirror')return windReadout?windReadout.windUpgradeText(choice,run.spell):choice.description;
   const nextRank=run.progress.ranks[choice.spellId]+1, name=SPELLS[choice.spellId].name;
   const effects={ice:'冻结更久',lightning:'雷链多跳一次',fire:'爆燃波及更远',wind:'旋风覆盖更宽'};
+  if(bookPractice && nextRank>run.spellSlots)return '本局提高'+name+'的威力，魔法书继续保留这道法术。';
   if(nextRank>run.spellSlots)return '升阶即增强威力。正式第二关首胜后，点「觉醒法杖」可连续接入三枚'+name+'。';
   const repeated=nextRank===2?name+' → '+name:'连续接入三枚'+name;
   return '升阶即增强威力。魔法组合可选'+repeated+'，'+effects[choice.spellId]+'。';
@@ -355,15 +357,22 @@ $('upgrade-list').addEventListener('click',e=>{
   if(!button || run?.phase!=='upgrade' || performance.now()<state.inputLockUntil)return;
   const choice=run.progress.choices.find(c=>c.id===button.dataset.upgrade);
   if(!choice || !run.chooseUpgrade(choice.id))return;
+  glass?.recordPages?.(run);
   state.lastNow=performance.now();
   if(run.phase==='upgrade'){renderChoices();state.inputLockUntil=performance.now()+240;return;}
   gateMenus();
-  if(glass && choice.id.startsWith('school:')){
+  if(bookPractice && choice.kind==='school-page'){
+    notice(SPELLS[choice.spellId].name+'已收入魔法书。可在书中调整两格顺序。',4);
+  }
+  else if(glass && choice.id.startsWith('school:')){
     notice(spell().chainLabel+' 已装配。点「魔法组合」可交换先后。',4);
   }
   else if(choice.kind==='learn')openWorkshop(choice.spellId);
   else if(choice.kind==='train'&&choice.spellId==='mirror'&&run.progress.ranks.mirror===2) {
     notice(run.spell.counts.mirror?'镜像二阶生效，下一次施放会召出两位分身。':'镜像二阶生效，接入一枚镜像即可召出两位分身。',3.5);
+  }
+  else if(bookPractice&&choice.kind==='train'){
+    notice(SPELLS[choice.spellId].name+' · 本局已升至'+run.progress.ranks[choice.spellId]+'阶',2.5);
   }
   else if(campaign&&choice.kind==='train'&&choice.spellId!=='mirror'){
     const rank=run.progress.ranks[choice.spellId], name=SPELLS[choice.spellId].name;
@@ -562,7 +571,7 @@ function newRun() {
   state.inputLockUntil=performance.now()+140;
   if(windPractice)syncWindControls();
   const wardHint = '跟随罗盘迎战守界精英。暂停地图可改选结界或追踪遗物。';
-  gateMenus();notice(glass?'沿罗盘寻找守界精英。霜尖杖会自动迎敌。':bridgePractice?recipeBook.bridgeRecipes[bridgeLead].hint:equipmentPractice?'点发条诱饵，再拉开距离，留意追兵转向。':bossPractice?bossHints[chapter]:windPractice?'拖动走位，点「对调顺序」试另一种打法。':campaign?wardHint:'拖动摇杆走位，击败怪物积累经验。',3);
+  gateMenus();notice(bookPractice?glass.openingHint(run):glass?'沿罗盘寻找守界精英。霜尖杖会自动迎敌。':bridgePractice?recipeBook.bridgeRecipes[bridgeLead].hint:equipmentPractice?'点发条诱饵，再拉开距离，留意追兵转向。':bossPractice?bossHints[chapter]:windPractice?'拖动走位，点「对调顺序」试另一种打法。':campaign?wardHint:'拖动摇杆走位，击败怪物积累经验。',3);
 }
 function currentPartner() {
   const nodes=run.spellChain;
@@ -685,6 +694,7 @@ function openWorkshop(learnedId=null) {
   if(!state.started||run.phase!=='play'||state.composing)return;
   state.returnToPause=state.paused;state.paused=true;state.composing=true;clearInput();
   draft=[...run.spellChain];
+  glass?.ui.beginWorkshop?.(run);
   const full=draft.length===slotCapacity();
   selectedSpell=full?learnedId:null;
   if(learnedId && !full)draft.push(learnedId);
@@ -705,10 +715,17 @@ function resetSpellEffects() {
   combat.reset();mirrorEchoes?.reset();feedback.reset();audio.reset(state.runId);
 }
 function applyChain() {
-  if(!state.composing||!supportsChain(draft)||!run.setSpellChain(draft))return;
-  resetSpellEffects();state.returnToPause=false;
+  if(!state.composing||!supportsChain(draft))return;
+  if(bookPractice){
+    if(draft.join('|')!==run.spellChain.join('|') && !run.setSpellChain(draft))return;
+    glass.ui.applyWorkshop(run);
+  } else {
+    if(!run.setSpellChain(draft))return;
+    resetSpellEffects();
+  }
+  state.returnToPause=false;
   if(windPractice)syncWindControls();
-  closeWorkshop();notice('已装配 · '+spellName(spell()),2);
+  closeWorkshop();notice('已装配 · '+(bookPractice?glass.loadout(run.snapshot()):spellName(spell())),2);
 }
 function acceptDraft(next) {
   if(supportsChain(next)){draft=next;selectedSpell=null;setText('workbench-foot',orderHint());}
@@ -844,9 +861,10 @@ if(campaign)onPress('next-chapter',()=>{
 });
 onPress('change-starter',()=>{
   if(!ended(run.phase))return;
-  if(glass){location.assign('chapter-trial.html?v=g1&practice=glass');return;}
-  if(practice&&!equipmentPractice&&!bridgePractice){location.assign('chapter-trial.html?v=w192');return;}
+  if(glass && !bookPractice){location.assign('chapter-trial.html?v=g1&practice=glass');return;}
+  if(practice&&!equipmentPractice&&!bridgePractice&&!bookPractice){location.assign('chapter-trial.html?v=w192');return;}
   state.started=false;state.paused=false;state.composing=false;
+  if(bookPractice){glass.ui.reset();glassArt.reset();explorationUI.reset();feedback.reset();}
   audio.reset(state.runId);combat.reset();mirrorEchoes?.reset();equipmentArt?.reset();run=makeBattle();
   noticeUntil=calloutUntil=0;hurtStart=-99;renderedEventId=animatedEventId=0;
   actor.rotation.y=state.heading=Math.atan2(DOWN.x,DOWN.z);
@@ -981,6 +999,7 @@ function draw(now) {
   followBattleCamera(camera,cameraTarget,run.player,dt);
   toWorld(run.player.x-3.5,run.player.y-4,8,sun.position);
   toWorld(run.player.x,run.player.y,.6,sun.target.position);sun.target.updateMatrixWorld();
+  if(bookPractice && state.started)glass.recordPages(run);
   const s=run.snapshot(),events=s.events.filter(e=>e.id>renderedEventId);
   if(events.length)renderedEventId=events.at(-1).id;
   model.getObjectByName('staffTip').getWorldPosition(tipWorld);
@@ -1028,6 +1047,10 @@ function draw(now) {
       }
     }
     if(e.type==='chapterExperiment'&&!windPractice)notice('实验完成 · '+s.chapterInfo.experiment.label,3);
+  }
+  if(bookPractice && events.length){
+    const text=glass.pickupNotice(events,s);
+    if(text)notice(text,3.8);
   }
   glassArt?.update(s,events);
   updateHUD(s);
@@ -1078,7 +1101,8 @@ async function boot() {
         import(glassPractice?'./equipment-runs.js?v=g1':'./equipment-runs.js?v=w192'),import('./chapter-journal.js?v=w16'),import(glassPractice?'./tower-art.js?v=g1-coffer':'./tower-art.js?v=w19'),
         import('./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w192'):null,
         bossPractice?import('./chapter-boss-practice.js?v=w192'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import('./counter-flask-art.js?v=w17'),
-        glassPractice?import('./glass-mode.js?v=g1').then(m=>m.createGlassMode()):null]);
+        bookPractice?import('./grimoire-mode.js?v=g2').then(m=>m.createGrimoireMode()):
+          glassPractice?import('./glass-mode.js?v=g1').then(m=>m.createGlassMode()):null]);
       glass=glassMode;
       renderFieldRelicChoices=relicUI.renderFieldRelicChoices;
       createExplorationUI=expedition.createExplorationUI;

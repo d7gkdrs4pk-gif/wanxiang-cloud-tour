@@ -181,6 +181,9 @@ export class WizardBattle {
   setSpellChain(nodes) {
     const compiled=compileSpellChain(nodes);
     if(!compiled||compiled.nodes.some(id=>!this.ownedSpells.includes(id))){this.lastRejectReason='invalid-chain';return false;}
+    return this._equipSpell(compiled);
+  }
+  _equipSpell(compiled) {
     this.spellChain=[...compiled.nodes];this.spell=compiled;this.route=compiled.carrier;this.configVersion++;
     this._pendingAuto=null;this.projectiles=[];this.areas=[];this._chains=[];this.mirrorEchoes=[];
     this.player.autoWindupT=0;this.combo.windup=this.combo.casting=0;
@@ -492,40 +495,45 @@ export class WizardBattle {
   }
 
   _updateAreas(dt){
-    for(const a of this.areas){a.age+=dt;if(a.configVersion!==this.configVersion||a.age>=a.life){a.dead=true;continue;}
-      const p=this.player;a.rotation+=dt*(a.kind==='orbit'?4.2:2.4);
-      if(a.kind==='orbit'){
-        if(a.mirrorEchoId===undefined){a.x=p.x;a.y=p.y;}a.blades=[];a.pulseIndex=Math.floor(a.age/.32);const hitIds=[];
-        for(let i=0;i<a.bladeCount;i++){
-          if(this.phase!=='play')break;
-          const angle=a.rotation+i*Math.PI*2/a.bladeCount,b={index:i,x:a.x+Math.cos(angle)*a.r,y:a.y+Math.sin(angle)*a.r,angle,r:.21};a.blades.push(b);
-          if(!this.terrainLegal(b.x,b.y,b.r))continue;
-          for(const e of this._spellBodies()){if(e.dead||(a.lastHit.get(e.id)||-99)+.30>this.time)continue;
-            if(distance(e,b)>e.r+b.r+EPS)continue;
-            a.lastHit.set(e.id,this.time);hitIds.push(e.id);
-            const sideEffects=a.sideEffectStamp!==a.pulseIndex;a.sideEffectStamp=a.pulseIndex;
-            this._resolveHit(e,'orbit',a.id,b,a,a.damage,
-              {areaId:a.id,bladeIndex:i,pulseIndex:a.pulseIndex},sideEffects,sideEffects);
-            if(this.phase!=='play')break;
-          }
-        }
-        if(hitIds.length){this.stats.areaPulses++;this._event('areaPulse',{...this._payloadFrom(a),x:a.x,y:a.y,areaId:a.id,pulseIndex:a.pulseIndex,r:a.r+.21,hitIds},.25);}
-      }else{
-        if(a.followPlayer){const angle=a.rotation+a.copyIndex*2.1;a.x=p.x+Math.cos(angle)*1.05;a.y=p.y+Math.sin(angle)*1.05;}
-        else {const target=this._spellBodies().find(e=>e.id===a.targetId&&!e.dead)||this._targets(a)[0];
-          if(target){a.targetId=target.id;const dx=target.x-a.x,dy=target.y-a.y,d=Math.hypot(dx,dy)||1;
-            a.dirX=dx/d;a.dirY=dy/d;
-            this._move({get x(){return a.x;},set x(v){a.x=v;},get y(){return a.y;},set y(v){a.y=v;},r:.12},a.dirX*a.speed*dt,a.dirY*a.speed*dt);}}
-        if(a.age+EPS>=a.nextPulse){a.nextPulse=a.age+.32;a.pulseIndex++;
-          const hits=this._spellBodies().filter(e=>!e.dead&&distance(e,a)<=a.r+e.r+EPS);const ids=[];
-          for(const e of hits){ids.push(e.id);const sideEffects=a.sideEffectStamp!==a.pulseIndex;a.sideEffectStamp=a.pulseIndex;
-            this._resolveHit(e,'tornado',a.id,a,a,a.damage,{areaId:a.id,pulseIndex:a.pulseIndex},sideEffects,sideEffects);if(this.phase!=='play')break;}
-          this.stats.areaPulses++;this._event('areaPulse',{...this._payloadFrom(a),x:a.x,y:a.y,areaId:a.id,pulseIndex:a.pulseIndex,r:a.r,hitIds:ids},.3);
-        }
-      }
+    for(const area of this.areas){
+      area.age+=dt;
+      if(area.configVersion!==this.configVersion||area.age>=area.life){area.dead=true;continue;}
+      this._advanceArea(area,dt);
       if(this.phase!=='play')break;
     }
     this.areas=this.areas.filter(a=>!a.dead);
+  }
+  _advanceArea(a,dt){
+    const p=this.player;a.rotation+=dt*(a.kind==='orbit'?4.2:2.4);
+    if(a.kind==='orbit'){
+      if(a.mirrorEchoId===undefined){a.x=p.x;a.y=p.y;}a.blades=[];a.pulseIndex=Math.floor(a.age/.32);const hitIds=[];
+      for(let i=0;i<a.bladeCount;i++){
+        if(this.phase!=='play')break;
+        const angle=a.rotation+i*Math.PI*2/a.bladeCount,b={index:i,x:a.x+Math.cos(angle)*a.r,y:a.y+Math.sin(angle)*a.r,angle,r:.21};a.blades.push(b);
+        if(!this.terrainLegal(b.x,b.y,b.r))continue;
+        for(const e of this._spellBodies()){if(e.dead||(a.lastHit.get(e.id)||-99)+.30>this.time)continue;
+          if(distance(e,b)>e.r+b.r+EPS)continue;
+          a.lastHit.set(e.id,this.time);hitIds.push(e.id);
+          const sideEffects=a.sideEffectStamp!==a.pulseIndex;a.sideEffectStamp=a.pulseIndex;
+          this._resolveHit(e,'orbit',a.id,b,a,a.damage,
+            {areaId:a.id,bladeIndex:i,pulseIndex:a.pulseIndex},sideEffects,sideEffects);
+          if(this.phase!=='play')break;
+        }
+      }
+      if(hitIds.length){this.stats.areaPulses++;this._event('areaPulse',{...this._payloadFrom(a),x:a.x,y:a.y,areaId:a.id,pulseIndex:a.pulseIndex,r:a.r+.21,hitIds},.25);}
+    }else{
+      if(a.followPlayer){const angle=a.rotation+a.copyIndex*2.1;a.x=p.x+Math.cos(angle)*1.05;a.y=p.y+Math.sin(angle)*1.05;}
+      else {const target=this._spellBodies().find(e=>e.id===a.targetId&&!e.dead)||this._targets(a)[0];
+        if(target){a.targetId=target.id;const dx=target.x-a.x,dy=target.y-a.y,d=Math.hypot(dx,dy)||1;
+          a.dirX=dx/d;a.dirY=dy/d;
+          this._move({get x(){return a.x;},set x(v){a.x=v;},get y(){return a.y;},set y(v){a.y=v;},r:.12},a.dirX*a.speed*dt,a.dirY*a.speed*dt);}}
+      if(a.age+EPS>=a.nextPulse){a.nextPulse=a.age+.32;a.pulseIndex++;
+        const hits=this._spellBodies().filter(e=>!e.dead&&distance(e,a)<=a.r+e.r+EPS);const ids=[];
+        for(const e of hits){ids.push(e.id);const sideEffects=a.sideEffectStamp!==a.pulseIndex;a.sideEffectStamp=a.pulseIndex;
+          this._resolveHit(e,'tornado',a.id,a,a,a.damage,{areaId:a.id,pulseIndex:a.pulseIndex},sideEffects,sideEffects);if(this.phase!=='play')break;}
+        this.stats.areaPulses++;this._event('areaPulse',{...this._payloadFrom(a),x:a.x,y:a.y,areaId:a.id,pulseIndex:a.pulseIndex,r:a.r,hitIds:ids},.3);
+      }
+    }
   }
   _enemyChaseTarget(enemy) {
     return this.player;

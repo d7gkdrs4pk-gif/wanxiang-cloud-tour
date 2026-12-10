@@ -6,12 +6,12 @@ import {loadGlassGardenArt} from './garden-glass-art.js?v=g1';
 
 const el = id => document.getElementById(id);
 
-function loadout(s) {
+export function loadout(s) {
   const rule = s.gardenTrial.ruleName;
   return s.spell.chainLabel + (rule ? ' · '+rule : '');
 }
 
-function result(s) {
+export function result(s) {
   const {ruleName, counters} = s.gardenTrial;
   el('result-kicker').textContent = '第一关 · 万色温室';
   el('result-route').textContent = '收杖时装备　'+loadout(s);

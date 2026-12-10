@@ -1,0 +1,47 @@
+{
+  "seed": 63021,
+  "framesPerHeading": 18,
+  "headings": "a2tqbGxsbGxsbGxsbFVHlJIXIi2wrBitIbYOKTU53kPOy0lLVtGNhfHgwOHp8eDw7+7b29zc3dzd3N3c5+YpMjExMEA3LiUlJSYlJiUmJTU1HWIBAw6YmjU3wjY7j4+gycnJ2cjIyMjIyMjIyMjI0M/Pzs7NzMTEvJvo5nR+eoaRlai0R6tHrE+lR6WtxfT6CP4zk5OSioqKiqKpqJ+OhoaGhYaFhoWGhYaFhoW1Mb26OFh27/Xv5uXYtouEfo5ydys0KzMrKysrKyszMjI5MC8mLjVDNxsbGxtWWk9XJyvX2NJsYFBSXGYJ9+XbUmPk4tg2P1FbXf/tbHV3eRN5e4WXMSaVHg0LgYudnh+VLyUjeYslIombnB6cpjAepZ85n0E3JhwZAPbl41pkdfd1bwAGXG54eowmnJ6vsTsxsLE=",
+  "commands": [
+    {
+      "at": 3,
+      "pick": "school:fire"
+    },
+    {
+      "at": 26,
+      "pick": "2:train:ice"
+    },
+    {
+      "at": 38,
+      "pick": "3:train:ice"
+    },
+    {
+      "at": 62,
+      "pick": "fuse-shoes"
+    },
+    {
+      "at": 80,
+      "pick": "4:train:fire"
+    },
+    {
+      "at": 95,
+      "rule": "split",
+      "order": [
+        "fire",
+        "ice"
+      ]
+    },
+    {
+      "at": 150,
+      "pick": "5:train:fire"
+    },
+    {
+      "at": 202,
+      "pick": "6:utility:vitality"
+    },
+    {
+      "at": 218,
+      "summon": true
+    }
+  ]
+}
