@@ -1,0 +1,215 @@
+{
+  "tool": {
+    "repository": "https://github.com/WhiteTowerAI/ohmygame",
+    "sha": "12f7e671c7db48ec2e55f2d1d1e81435d21e82ed",
+    "version": "0.0.0-beta.5.14",
+    "project": "fcf3e74b-4537-4815-a7f7-76679cf25811",
+    "kind": "asset-canvas",
+    "methods": [
+      "POST /projects",
+      "POST /projects/:id/canvas/assets",
+      "GET /projects/:id/files/raw",
+      "POST /projects/:id/canvas/media",
+      "PUT /projects/:id/canvas/boards/:board",
+      "POST /projects/:id/export",
+      "POST /projects/import",
+      "GET /projects/:id/canvas/workspace"
+    ],
+    "license": "Apache-2.0 for the tool; name and logo excluded",
+    "host": "Linux, Node 24.22.3, Bun 1.4.5; official Vite web renderer and Fastify daemon from unchanged upstream sources",
+    "installation": "bun install --frozen-lockfile --ignore-scripts. Optional preinstalled plugin marketplace bundle skipped; no native desktop package needed."
+  },
+  "inputs": [
+    {
+      "source": "reference-w192.png",
+      "id": "06b86b38-4059-40c8-8967-970fa21f71a8",
+      "path": ".ohmygame/media/imported/reference-w192.png",
+      "sha256": "f589c81bf240a220d87be93e5138875550a203c7575ca41c5bdac015b0478944",
+      "bytes": 293667,
+      "http": 201
+    },
+    {
+      "source": "01-glass.png",
+      "id": "ac561184-1092-44e8-9713-bb367ecc86e6",
+      "path": ".ohmygame/media/imported/01-glass.png",
+      "sha256": "e99566428f27df0bbfed8220d9cab8c7eb86cfa047d9cdeec51956f0ba11ca97",
+      "bytes": 55185,
+      "http": 201
+    },
+    {
+      "source": "02-cames.png",
+      "id": "57ba7533-7f99-4908-8237-bc27f261692d",
+      "path": ".ohmygame/media/imported/02-cames.png",
+      "sha256": "0ce11e12a705325922c2362526a73d9c4df38fbbb28f5f3ab4e20221da0cd410",
+      "bytes": 79452,
+      "http": 201
+    },
+    {
+      "source": "03-ocellus.png",
+      "id": "3afc1d5b-4ff3-4a01-9251-5072d8dc3a82",
+      "path": ".ohmygame/media/imported/03-ocellus.png",
+      "sha256": "c301567f58b15a43217d4599e589189cd2bee18140410d34061a3c763a46800b",
+      "bytes": 15542,
+      "http": 201
+    }
+  ],
+  "providerCheck": {
+    "http": 200,
+    "seen": 53,
+    "configured": 0,
+    "authenticated": 0,
+    "enabled": 53
+  },
+  "nativeCompose": {
+    "request": {
+      "operation": "compose-image-layers",
+      "assetIds": [
+        "ac561184-1092-44e8-9713-bb367ecc86e6",
+        "57ba7533-7f99-4908-8237-bc27f261692d",
+        "3afc1d5b-4ff3-4a01-9251-5072d8dc3a82"
+      ],
+      "options": {
+        "width": 256,
+        "height": 384,
+        "layers": [
+          {
+            "x": 0,
+            "y": 0,
+            "opacity": 1,
+            "scale": 1,
+            "visible": true
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "opacity": 1,
+            "scale": 1,
+            "visible": true
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "opacity": 1,
+            "scale": 1,
+            "visible": true
+          }
+        ]
+      }
+    },
+    "result": {
+      "name": "composed-layers.png",
+      "path": ".ohmygame/media/generated/composed-layers.png",
+      "origin": "generated",
+      "purpose": "asset",
+      "id": "ff7d0adb-a424-44f3-b129-cdbc853a20ee",
+      "contentType": "image/png",
+      "mediaType": "image",
+      "size": 103439,
+      "createdAt": "2026-12-10T10:02:42.538Z",
+      "width": 256,
+      "height": 384
+    },
+    "http": 200,
+    "milliseconds": 63.6,
+    "sha256": "1f39c22234dfd9c639f9e0cba1de09a6b795f3173fb7347cf897210a8c88c31b",
+    "bytes": 103439,
+    "actualUtc": "2026-12-10T10:02:42.550732+00:00"
+  },
+  "archive": {
+    "exportStatus": 200,
+    "importStatus": 201,
+    "importProject": "b10b0521-bc32-4245-ba75-94d198e6d38c",
+    "size": 591717,
+    "sha256": "932b3d39adc8cbcf8369cffaabdbd2c05ebb36460f1b3f18f03392e45dccd9f6",
+    "members": [
+      ".ohmygame/settings.json",
+      ".ohmygame/assets.json",
+      ".ohmygame/media/generated/composed-layers.png",
+      ".ohmygame/media/imported/01-glass.png",
+      ".ohmygame/media/imported/02-cames.png",
+      ".ohmygame/media/imported/03-ocellus.png",
+      ".ohmygame/media/imported/reference-w192.png",
+      "canvas/AGENTS.md",
+      "canvas/boards/6c34bfeb-09b4-4026-96f4-8d283aebfd86.json",
+      "canvas/index.json",
+      "canvas/README.md",
+      "canvas/schemas/board.schema.json",
+      "canvas/schemas/index.schema.json",
+      "canvas/schemas/table.schema.json",
+      "ohmygame.json",
+      "sources/01-glass.svg",
+      "sources/02-cames.svg",
+      "sources/03-ocellus.svg",
+      "sources/composition.json",
+      "sources/OhMyGame-APACHE-2.0-LICENSE.txt",
+      "sources/OhMyGame-NOTICE.md",
+      "sources/prepare_runtime.py",
+      "sources/README.md",
+      ".ohmygame/local/cover-auto.webp"
+    ],
+    "reopenedBoardAssets": 5,
+    "reopenedLibraryAssets": 5,
+    "editableSVGs": [
+      {
+        "path": "sources/01-glass.svg",
+        "sha256": "11b3a1113f7b8014ede8e9891f20e9f4ce939578880a6f13577bf3d02fd66ee1",
+        "bytes": 4342
+      },
+      {
+        "path": "sources/02-cames.svg",
+        "sha256": "29b689e45c704026da68b1b01378cf977de25cd1593c4795f19329f10efc9aae",
+        "bytes": 6312
+      },
+      {
+        "path": "sources/03-ocellus.svg",
+        "sha256": "26338b2daba013c87da8b03dd028a4ffdd9060325db615e5212f8a4ad28fec65",
+        "bytes": 3660
+      }
+    ],
+    "reopenedCandidateHash": "1f39c22234dfd9c639f9e0cba1de09a6b795f3173fb7347cf897210a8c88c31b",
+    "packagingUpdate": {
+      "completedUtc": "2026-12-10T10:09:27.483044+00:00",
+      "archivePassDurationSeconds": 0.392,
+      "newFileCount": 3,
+      "added": [
+        "sources/prepare_runtime.py",
+        "sources/OhMyGame-APACHE-2.0-LICENSE.txt",
+        "sources/OhMyGame-NOTICE.md"
+      ],
+      "finalHelperReproducedRuntimeSHA256": "0f7dc9daa04cff2a49e9c2ab99f5a8152afb16f89dfb4020821e1ac60431faca",
+      "firstProjectTimingPreserved": true
+    }
+  },
+  "effort": {
+    "measured": "Wall-clock UTC, includes setup/normal local inspection/retries; local inspection timing is not billable model usage.",
+    "sourceCheckoutUtc": "2026-12-10T09:58:53.934243+00:00",
+    "dependenciesInstalledUtc": "2026-12-10T09:59:56.491458+00:00",
+    "dependencyInstallSeconds": 7.55,
+    "freshAssetProjectReadyUtc": "2026-12-10T10:01:30.842692+00:00",
+    "checkoutToFirstProjectSeconds": 156.9,
+    "nativeComposeSeconds": 0.0636,
+    "archiveRoundTripUtcApprox": "2026-12-10T10:05:29.553275+00:00",
+    "checkoutToLatestArchiveSeconds": 395.6,
+    "imageModelRequests": 0,
+    "billedGenerationAPIUSD": 0,
+    "candidatesGeneratedInWorkbench": 1,
+    "optionalPluginBundleDownload": "Bundled marketplace preparation not used for this sample; packaging/install scripts for optional integrations were unnecessary for native image composition."
+  },
+  "canvasView": {
+    "projectType": "asset-canvas",
+    "board": "6c34bfeb-09b4-4026-96f4-8d283aebfd86",
+    "nodeTitles": [
+      "W.19.2 · 原版实战",
+      "01  彩色玻璃",
+      "02  翅缘与窗棂",
+      "03  眼斑与高光",
+      "候选 · 镜翅蛾后"
+    ],
+    "officialRenderer": "OhMyGame web renderer 0.0.0-beta.5.14, 浏览器 1550×950",
+    "screenshotResolution": [
+      1550,
+      950
+    ],
+    "screenshotSHA256": "7c17361e2087f2e5b5e9c5afe005ede321e1d6e10bf0e30afb859ff6aa1520c7"
+  }
+}

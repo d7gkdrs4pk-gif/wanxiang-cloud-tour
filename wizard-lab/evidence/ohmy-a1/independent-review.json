@@ -1,0 +1,150 @@
+{
+  "正式与试验回归": {
+    "baseline": {
+      "文件数": 31,
+      "通过数": 127,
+      "失败文件": []
+    },
+    "integrated": {
+      "文件数": 31,
+      "通过数": 127,
+      "失败文件": []
+    }
+  },
+  "战斗对照": {
+    "种子": 832,
+    "逐帧一致": true,
+    "游戏秒": 60.917,
+    "帧": 1828,
+    "射线预警": 21,
+    "射线开火": 25,
+    "分身轮次": 2,
+    "结算": "won",
+    "状态sha256": "f6758b0aed73501ab8cf2c3e7381dbe09f2edd09f36b914cc27e97d916ecaca4",
+    "事件sha256": "42b857d02f043b866e69f2ebc42a0a8f1c6dad09b23617aff106487cfae455bc"
+  },
+  "几何对照": {
+    "原版与无贴图对照一致": true,
+    "顶点/法线/颜色身体SHA一致": true,
+    "姿态/矩阵SHA一致": true,
+    "原三角/新三角": [
+      1002,
+      812
+    ],
+    "原静态顶点缓冲B/新缓冲B": [
+      156312,
+      146160
+    ],
+    "首领加分身绘制批次": [
+      1,
+      1
+    ]
+  },
+  "纹理": {
+    "asset": "wizard-lab/atelier/ohmy-a1/queen-wing.webp",
+    "codec": "WEBP",
+    "pixelFormat": "RGBA8 on decode",
+    "w": 128,
+    "h": 192,
+    "fileBytes": 25098,
+    "sha256": "0f7dc9daa04cff2a49e9c2ab99f5a8152afb16f89dfb4020821e1ac60431faca",
+    "rawRGBA8Bytes": 98304,
+    "alphaBBox": [
+      1,
+      0,
+      128,
+      192
+    ],
+    "opaqueFrac": 0.40971,
+    "transparentFrac": 0.51176,
+    "edgeFraction": 0.07853,
+    "mipChainIncludingBaseBytesIfUsed": 131068,
+    "mipmapAccounting": "Uncompressed logical levels; excludes alignment, graphics/transport overhead, CPU decode caches and driver/OS duplication. Single shared right wing texture for both sides.",
+    "workbenchExport": {
+      "sha256": "1f39c22234dfd9c639f9e0cba1de09a6b795f3173fb7347cf897210a8c88c31b",
+      "w": 256,
+      "h": 384,
+      "fileBytes": 103439,
+      "comparisonReference": "premultiplied Lanczos resize to runtime dimensions",
+      "meanAbsoluteRGBAError": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "meanVisibleRGBError": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "来源": {
+    "formalBaseline": "d7275b9b7622436e0681688b552f374c57189338",
+    "formalRuntime": "f07286f",
+    "formalVersion": "W.19.2",
+    "inputReference": {
+      "origin": "New unretouched screen capture from the project at the normal gameplay camera",
+      "cameraRecord": "reference.json",
+      "file": "workshop.zip → .ohmygame/media/imported/reference-w192.png",
+      "bytes": 293667,
+      "sha256": "f589c81bf240a220d87be93e5138875550a203c7575ca41c5bdac015b0478944",
+      "pixels": [
+        390,
+        844
+      ]
+    },
+    "existingWitness": {
+      "path": "wizard-lab/evidence/w19/queen.png",
+      "gitBlob": "e5c3d0fe8f9c1277406a2695adbd311c140b323c",
+      "lastChange": "c2a00d87f9205efa3a8721c6829bfd29a4d0ada0",
+      "sha256": "4d829efaab5253a27eca54e73dceba5b79520db66e2f25096fba9b904a2a7b85",
+      "sizeBytes": 503392,
+      "pixels": [
+        390,
+        844
+      ]
+    },
+    "existingQueenGeometry": {
+      "path": "wizard-lab/atelier/corridor-creatures.js",
+      "gitBlob": "cafbbd8c6f42b29ccdb435c38925c84b91557228",
+      "lastChange": "6a27c07b6232126fb553857206bc738410d8b1df",
+      "sha256": "e47c398d61500576a0eb4ed562635fbb123630f32b8325f66d6cabbc8b08dc03",
+      "sizeBytes": 20484,
+      "pixels": null
+    },
+    "existingWitnessRecord": {
+      "path": "wizard-lab/evidence/w19/queen.json",
+      "gitBlob": "cf79d81540f0f4d4bd1132688c0e90ea82ee3916",
+      "lastChange": "c2a00d87f9205efa3a8721c6829bfd29a4d0ada0",
+      "sha256": "9276cd93cf6fc2362d9ad0a7ded186094130ca68f3c66cdcecb3bb0f72076cc5",
+      "sizeBytes": 2170,
+      "pixels": null
+    },
+    "gameMaterialScope": "The repository contains its own capture and queen geometry. This review found no whole-project LICENSE or separate public license grant for this queen image. Project source used as first-party visual reference here. CREDITS.md is for the travel photo set. A distribution/relicensing grant to outsiders cannot be inferred.",
+    "tool": {
+      "repo": "https://github.com/WhiteTowerAI/ohmygame",
+      "sha": "12f7e671c7db48ec2e55f2d1d1e81435d21e82ed",
+      "version": "0.0.0-beta.5.14",
+      "license": "Apache-2.0",
+      "licenseSource": "https://github.com/WhiteTowerAI/ohmygame/blob/12f7e671c7db48ec2e55f2d1d1e81435d21e82ed/LICENSE",
+      "exclusionSource": "https://github.com/WhiteTowerAI/ohmygame/blob/12f7e671c7db48ec2e55f2d1d1e81435d21e82ed/README.md#license",
+      "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "exclusion": "OhMyGame name and logo are not covered. No logo or upstream code bundled into the runtime texture.",
+      "providerPolicy": "https://github.com/WhiteTowerAI/ohmygame/blob/12f7e671c7db48ec2e55f2d1d1e81435d21e82ed/integrations/skills/ohmygame-studio/SKILL.md#generate-assets"
+    }
+  },
+  "纹理丢失回退": {
+    "entry": "https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=omga1&practice=boss&chapter=2&asset=wing",
+    "method": "Abort only the experimental WebP with HTTP 404; enter fight using touch",
+    "requested": 1,
+    "entryMessage": "翅纹未载入，当前显示原版琉璃翅。",
+    "result": {
+      "mode": "stock",
+      "phase": "play",
+      "errors": [],
+      "casts": 1,
+      "ready": true
+    }
+  }
+}

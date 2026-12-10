@@ -1,0 +1,51 @@
+{
+  "asset": "镜翅蛾后 · 右侧镜彩蛾翅；双侧镜像复用",
+  "artDirection": "原游戏镜头与模型为参考，主翅孔雀青，尾翅紫红，保留金色眼斑与铅框。翅根在原材质画幅 x=14 y=242；大眼形、燕尾轮廓、明暗玻璃块可在小画面识别。",
+  "designReference": "wizard-lab/atelier/corridor-creatures.js moth(true) 与 W.19.2 实机截图。外部纹理、字体及图库素材使用量为 0。",
+  "sourceOfLayers": "本次由编码助手为项目原创，SVG 贝塞尔路径与渐变均在 make_sources.py，Inkscape 3× 渲染 PNG 后按 256×384 供工作台使用。",
+  "layersBottomToTop": [
+    "01-glass",
+    "02-cames",
+    "03-ocellus"
+  ],
+  "nativeComposeCandidateCount": 1,
+  "shapeRevisionCount": 0,
+  "runtimeExportSizeRevisionCount": 1,
+  "localArtStartUTC": "2026-12-10T10:00:24Z",
+  "editableSourceLayersReadyUTC": "2026-12-10T10:01:59Z",
+  "nativeFullSizeOutputConvertedUTC": "2026-12-10T10:03:20Z",
+  "nativeHalfSizeOutputPublishedUTC": "2026-12-10T10:04:35+00:00",
+  "paidMediaProviderCalls": 0,
+  "paidMediaProviderFees": 0,
+  "fixedSubscriptionAndCompute": "未分摊",
+  "deployment": "独立游戏分支使用 1 张纹理；工作台本身只在开发阶段运行。",
+  "conversion": {
+    "source_dimensions": [
+      256,
+      384
+    ],
+    "webp_dimensions": [
+      128,
+      192
+    ],
+    "resample": "Lanczos, premultiplied RGBA",
+    "encoder": "Pillow WebP lossless, method 6, exact transparent RGB",
+    "rgba_exact_to_resampled": true,
+    "gray_reference_36x55_rgb_rms_0_to_255": [
+      0.4403855060505442,
+      0.3892494720807615,
+      0.3807223331372812
+    ],
+    "source_sha256": "1f39c22234dfd9c639f9e0cba1de09a6b795f3173fb7347cf897210a8c88c31b",
+    "webp_sha256": "0f7dc9daa04cff2a49e9c2ab99f5a8152afb16f89dfb4020821e1ac60431faca",
+    "file_bytes": 25098,
+    "uncompressed_rgba_bytes": 98304,
+    "alpha_bbox": [
+      1,
+      0,
+      128,
+      192
+    ],
+    "alpha_zero_fraction": 0.5118
+  }
+}

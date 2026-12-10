@@ -1,0 +1,759 @@
+{
+  "sample": "A.1 镜翅蛾后彩窗翅",
+  "baseline": "W.19.2",
+  "method": {
+    "browser": "Chromium 156.0.8078.79",
+    "device": "390×844 DPR1 · Linux Chromium · SwiftShader software renderer",
+    "physicalIPhone": false,
+    "physicalWeChat": false,
+    "pairs": 3,
+    "order": "stock,wing / wing,stock / stock,wing",
+    "cache": "每次从全新浏览器和新存储环境冷启动，CDP 禁用 HTTP 缓存，共六局。同一公网部署、seed 832 和视角，按战斗时钟施加同一组触屏方向。",
+    "load": "navigation 到首次看到可操作开局面板；包含页面导航/网络和初次 WebGL 渲染。",
+    "fps": "游戏记录的实际绘制帧，在游戏第2–14秒按相邻帧浏览器时间差求平均。p95取同一窗口95分位；表格再取三局中位数。",
+    "heap": "Runtime.getHeapUsage.usedSize，入场时与每2秒采样；仅 JS 堆，峰值为采样峰值。GC/时序会造成差异。显存理论值基于 RGBA8，未测 GPU 驱动填充或系统进程总内存。",
+    "gpu": "renderer.info.memory 计数不是内存字节数。孔洞、羽面和身体沿用实际深度与扇动。",
+    "comparison": "两局首领朝向均由现有游戏逻辑驱动，截图时间误差为异步截图前后时间窗中心差。"
+  },
+  "summaries": {
+    "stock": {
+      "loadMs": 4448.8,
+      "fps": 29.58,
+      "p95Ms": 66.7,
+      "medianCalls": 31,
+      "medianTriangles": 26213,
+      "heapReadyMiB": 11.4,
+      "heapPeakSampleMiB": 15.93,
+      "geometryCount": 43,
+      "textureCount": 9,
+      "wingTriangles": 1002
+    },
+    "wing": {
+      "loadMs": 4109.1,
+      "fps": 27.49,
+      "p95Ms": 66.7,
+      "medianCalls": 31.0,
+      "medianTriangles": 26023.0,
+      "heapReadyMiB": 11.65,
+      "heapPeakSampleMiB": 15.52,
+      "geometryCount": 43,
+      "textureCount": 10,
+      "wingTriangles": 812
+    }
+  },
+  "runs": {
+    "stock": [
+      {
+        "loadMs": 4468.1,
+        "fps": 29.58,
+        "p95Ms": 66.7,
+        "framesInWindow": 355,
+        "heapReadyMiB": 12.7,
+        "heapSampleMiB": [
+          [
+            0.75,
+            11.42
+          ],
+          [
+            2.02,
+            14.08
+          ],
+          [
+            4.1,
+            12.73
+          ],
+          [
+            6.22,
+            17.34
+          ],
+          [
+            8.13,
+            12.51
+          ],
+          [
+            10.1,
+            15.53
+          ],
+          [
+            12.23,
+            17.69
+          ],
+          [
+            14.08,
+            13.47
+          ]
+        ],
+        "medianCalls": 31,
+        "medianTriangles": 26213,
+        "geometryCount": 43,
+        "textureCount": 9,
+        "wingTriangles": 1002,
+        "walkingMetres": 16.74,
+        "initialBossHP": 172,
+        "bossHP": 129.496,
+        "casts": 11,
+        "contacts": {
+          "pointerdown": 2,
+          "pointerup": 2,
+          "pointermove": 7
+        },
+        "events": {
+          "chainChanged": 1,
+          "eliteSpawn": 1,
+          "spellWindup": 11,
+          "spellCast": 11,
+          "chainHit": 11,
+          "enemyHurt": 11,
+          "freeze": 11,
+          "frostLock": 11,
+          "corridorRayWarn": 4,
+          "corridorRayFire": 4,
+          "playerHurt": 3
+        },
+        "restart": true,
+        "errors": [],
+        "wingRequests": [],
+        "heapPeakSampleMiB": 17.69
+      },
+      {
+        "loadMs": 4188,
+        "fps": 27.87,
+        "p95Ms": 66.7,
+        "framesInWindow": 335,
+        "heapReadyMiB": 10.84,
+        "heapSampleMiB": [
+          [
+            0.67,
+            10.74
+          ],
+          [
+            2.03,
+            14.98
+          ],
+          [
+            4.08,
+            12.06
+          ],
+          [
+            6.03,
+            15.93
+          ],
+          [
+            8.17,
+            12.25
+          ],
+          [
+            10.03,
+            14.36
+          ],
+          [
+            12.05,
+            15.64
+          ],
+          [
+            14.1,
+            12.0
+          ]
+        ],
+        "medianCalls": 31,
+        "medianTriangles": 26213,
+        "geometryCount": 43,
+        "textureCount": 9,
+        "wingTriangles": 1002,
+        "walkingMetres": 16.89,
+        "initialBossHP": 172,
+        "bossHP": 129.496,
+        "casts": 11,
+        "contacts": {
+          "pointerdown": 2,
+          "pointerup": 2,
+          "pointermove": 7
+        },
+        "events": {
+          "chainChanged": 1,
+          "eliteSpawn": 1,
+          "spellWindup": 11,
+          "spellCast": 11,
+          "chainHit": 11,
+          "enemyHurt": 11,
+          "freeze": 11,
+          "frostLock": 11,
+          "corridorRayWarn": 4,
+          "corridorRayFire": 4,
+          "playerHurt": 2
+        },
+        "restart": true,
+        "errors": [],
+        "wingRequests": [],
+        "heapPeakSampleMiB": 15.93
+      },
+      {
+        "loadMs": 4448.8,
+        "fps": 30.0,
+        "p95Ms": 66.6,
+        "framesInWindow": 360,
+        "heapReadyMiB": 11.4,
+        "heapSampleMiB": [
+          [
+            0.57,
+            10.59
+          ],
+          [
+            2.07,
+            14.24
+          ],
+          [
+            4.12,
+            12.88
+          ],
+          [
+            6.17,
+            11.66
+          ],
+          [
+            8.1,
+            14.19
+          ],
+          [
+            10.15,
+            11.51
+          ],
+          [
+            12.08,
+            12.76
+          ],
+          [
+            14.18,
+            15.27
+          ]
+        ],
+        "medianCalls": 31.0,
+        "medianTriangles": 26239.0,
+        "geometryCount": 43,
+        "textureCount": 9,
+        "wingTriangles": 1002,
+        "walkingMetres": 16.95,
+        "initialBossHP": 172,
+        "bossHP": 129.496,
+        "casts": 11,
+        "contacts": {
+          "pointerdown": 2,
+          "pointerup": 2,
+          "pointermove": 7
+        },
+        "events": {
+          "chainChanged": 1,
+          "eliteSpawn": 1,
+          "spellWindup": 11,
+          "spellCast": 11,
+          "chainHit": 11,
+          "enemyHurt": 11,
+          "freeze": 11,
+          "frostLock": 11,
+          "corridorRayWarn": 4,
+          "corridorRayFire": 4,
+          "playerHurt": 2
+        },
+        "restart": true,
+        "errors": [],
+        "wingRequests": [],
+        "heapPeakSampleMiB": 15.27
+      }
+    ],
+    "wing": [
+      {
+        "loadMs": 4330.6,
+        "fps": 28.37,
+        "p95Ms": 66.7,
+        "framesInWindow": 341,
+        "heapReadyMiB": 11.35,
+        "heapSampleMiB": [
+          [
+            0.55,
+            11.19
+          ],
+          [
+            2.07,
+            13.74
+          ],
+          [
+            4.2,
+            12.52
+          ],
+          [
+            6.05,
+            15.52
+          ],
+          [
+            8.13,
+            11.62
+          ],
+          [
+            10.03,
+            11.0
+          ],
+          [
+            12.25,
+            13.09
+          ],
+          [
+            14.13,
+            15.26
+          ]
+        ],
+        "medianCalls": 31,
+        "medianTriangles": 26023,
+        "geometryCount": 43,
+        "textureCount": 10,
+        "wingTriangles": 812,
+        "walkingMetres": 17.09,
+        "initialBossHP": 172,
+        "bossHP": 129.496,
+        "casts": 11,
+        "contacts": {
+          "pointerdown": 2,
+          "pointerup": 2,
+          "pointermove": 7
+        },
+        "events": {
+          "chainChanged": 1,
+          "eliteSpawn": 1,
+          "spellWindup": 11,
+          "spellCast": 11,
+          "chainHit": 11,
+          "enemyHurt": 11,
+          "freeze": 11,
+          "frostLock": 11,
+          "corridorRayWarn": 4,
+          "corridorRayFire": 4,
+          "playerHurt": 4
+        },
+        "restart": true,
+        "errors": [],
+        "wingRequests": [
+          {
+            "url": "https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/ohmy-a1/queen-wing.webp?v=omga1",
+            "status": 200,
+            "bytes": 25098,
+            "sha256": "0f7dc9daa04cff2a49e9c2ab99f5a8152afb16f89dfb4020821e1ac60431faca"
+          }
+        ],
+        "heapPeakSampleMiB": 15.52
+      },
+      {
+        "loadMs": 4109.1,
+        "fps": 26.79,
+        "p95Ms": 66.8,
+        "framesInWindow": 322,
+        "heapReadyMiB": 12.21,
+        "heapSampleMiB": [
+          [
+            0.7,
+            11.04
+          ],
+          [
+            2.12,
+            16.32
+          ],
+          [
+            4.1,
+            14.08
+          ],
+          [
+            6.18,
+            11.8
+          ],
+          [
+            8.18,
+            13.15
+          ],
+          [
+            10.07,
+            15.01
+          ],
+          [
+            12.07,
+            15.47
+          ],
+          [
+            14.18,
+            11.24
+          ]
+        ],
+        "medianCalls": 31.0,
+        "medianTriangles": 26023.0,
+        "geometryCount": 43,
+        "textureCount": 10,
+        "wingTriangles": 812,
+        "walkingMetres": 16.84,
+        "initialBossHP": 172,
+        "bossHP": 129.496,
+        "casts": 11,
+        "contacts": {
+          "pointerdown": 2,
+          "pointerup": 2,
+          "pointermove": 7
+        },
+        "events": {
+          "chainChanged": 1,
+          "eliteSpawn": 1,
+          "spellWindup": 11,
+          "spellCast": 11,
+          "chainHit": 11,
+          "enemyHurt": 11,
+          "freeze": 11,
+          "frostLock": 11,
+          "corridorRayWarn": 4,
+          "corridorRayFire": 4,
+          "playerHurt": 2
+        },
+        "restart": true,
+        "errors": [],
+        "wingRequests": [
+          {
+            "url": "https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/ohmy-a1/queen-wing.webp?v=omga1",
+            "status": 200,
+            "bytes": 25098,
+            "sha256": "0f7dc9daa04cff2a49e9c2ab99f5a8152afb16f89dfb4020821e1ac60431faca"
+          }
+        ],
+        "heapPeakSampleMiB": 16.32
+      },
+      {
+        "loadMs": 3800.6,
+        "fps": 27.49,
+        "p95Ms": 66.7,
+        "framesInWindow": 329,
+        "heapReadyMiB": 11.65,
+        "heapSampleMiB": [
+          [
+            0.42,
+            10.71
+          ],
+          [
+            2.18,
+            13.24
+          ],
+          [
+            4.07,
+            11.61
+          ],
+          [
+            6.12,
+            12.73
+          ],
+          [
+            8.17,
+            15.02
+          ],
+          [
+            10.03,
+            12.31
+          ],
+          [
+            12.23,
+            14.38
+          ],
+          [
+            14.23,
+            11.7
+          ]
+        ],
+        "medianCalls": 31,
+        "medianTriangles": 26023,
+        "geometryCount": 43,
+        "textureCount": 10,
+        "wingTriangles": 812,
+        "walkingMetres": 16.7,
+        "initialBossHP": 172,
+        "bossHP": 129.496,
+        "casts": 11,
+        "contacts": {
+          "pointerdown": 2,
+          "pointerup": 2,
+          "pointermove": 7
+        },
+        "events": {
+          "chainChanged": 1,
+          "eliteSpawn": 1,
+          "spellWindup": 11,
+          "spellCast": 11,
+          "chainHit": 11,
+          "enemyHurt": 11,
+          "freeze": 11,
+          "frostLock": 11,
+          "corridorRayWarn": 4,
+          "corridorRayFire": 4,
+          "playerHurt": 3
+        },
+        "restart": true,
+        "errors": [],
+        "wingRequests": [
+          {
+            "url": "https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/ohmy-a1/queen-wing.webp?v=omga1",
+            "status": 200,
+            "bytes": 25098,
+            "sha256": "0f7dc9daa04cff2a49e9c2ab99f5a8152afb16f89dfb4020821e1ac60431faca"
+          }
+        ],
+        "heapPeakSampleMiB": 15.02
+      }
+    ]
+  },
+  "asset": {
+    "width": 128,
+    "height": 192,
+    "bytes": 25098,
+    "sha256": "0f7dc9daa04cff2a49e9c2ab99f5a8152afb16f89dfb4020821e1ac60431faca",
+    "rgba8BaseBytes": 98304,
+    "rgba8WithFullMipsBytes": 131068
+  },
+  "film": {
+    "duration": 12,
+    "track": [
+      {
+        "codec_name": "h264",
+        "width": 390,
+        "height": 844,
+        "duration": "12.000000",
+        "nb_frames": "300"
+      },
+      {
+        "codec_name": "aac",
+        "duration": "12.000000",
+        "nb_frames": "522"
+      }
+    ],
+    "sha256": "6902ba45fa34df723e6f61231b3480555d28ec0f22cf6b1229c5cb4cadbc0f36",
+    "touches": {
+      "pointerdown": 2,
+      "pointerup": 2,
+      "pointermove": 8
+    },
+    "events": {
+      "chainChanged": 1,
+      "eliteSpawn": 1,
+      "spellWindup": 12,
+      "spellCast": 12,
+      "chainHit": 12,
+      "enemyHurt": 12,
+      "freeze": 12,
+      "frostLock": 12,
+      "corridorRayWarn": 5,
+      "corridorRayFire": 4,
+      "playerHurt": 4
+    },
+    "fpsIn12sMeasurement": 22.71,
+    "gameTimeAtClipStart": 1.749899999999999,
+    "asset": {
+      "url": "https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/atelier/ohmy-a1/queen-wing.webp?v=omga1",
+      "status": 200,
+      "bytes": 25098,
+      "sha256": "0f7dc9daa04cff2a49e9c2ab99f5a8152afb16f89dfb4020821e1ac60431faca"
+    },
+    "originalAudio": true
+  },
+  "stills": {
+    "source": "public-stills",
+    "comparison": {
+      "t": 0.15,
+      "dPlayer": 0.0,
+      "dQueen": 0.026,
+      "dCam": 0.0,
+      "rayMatch": true
+    },
+    "stock": {
+      "gameSec": [
+        1.8499999999999983,
+        2.0498999999999974
+      ],
+      "player": [
+        0.0,
+        2.3
+      ],
+      "queen": [
+        0.7778851965014162,
+        -1.856835205679329,
+        168.136
+      ],
+      "camera": {
+        "position": [
+          6.4398842985539355,
+          10.4,
+          11.40779953458328
+        ],
+        "target": [
+          0.540753643390025,
+          0.8,
+          0.9579068311482142
+        ],
+        "viewHeight": 31.379487179487178,
+        "fixedAngle": true
+      },
+      "hp": 168.136,
+      "modal": "play",
+      "framebuffer": [
+        390,
+        844
+      ]
+    },
+    "wing": {
+      "gameSec": [
+        1.6832999999999991,
+        1.9165999999999985
+      ],
+      "player": [
+        0.0,
+        2.3
+      ],
+      "queen": [
+        0.773103540207826,
+        -1.831283161094796,
+        168.136
+      ],
+      "camera": {
+        "position": [
+          6.4398842985539355,
+          10.4,
+          11.40779953458328
+        ],
+        "target": [
+          0.540753643390025,
+          0.8,
+          0.9579068311482142
+        ],
+        "viewHeight": 31.379487179487178,
+        "fixedAngle": true
+      },
+      "hp": 168.136,
+      "modal": "play",
+      "framebuffer": [
+        390,
+        844
+      ]
+    },
+    "method": "Native start, no joystick in opening; full mobile viewport via Chrome screenshot. Times bracket the asynchronous screenshot, deltas use interval centres. Same seed 832 and normal camera."
+  },
+  "webkit": {
+    "engine": "Linux WebKitGTK 26.5",
+    "viewport": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 1,
+    "physicalIPhone": false,
+    "physicalWeChat": false,
+    "notes": "独立手机尺寸触控操作核验。首次载入包含公网与软件渲染启动，基准性能另按配对 Chromium 记录。",
+    "runs": [
+      {
+        "entry": "https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=omga1&practice=boss&chapter=2&asset=wing",
+        "landed": "https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial?v=omga1&practice=boss&chapter=2&asset=wing",
+        "entryDescription": "当前外观 · 珐琅眼纹翅",
+        "readyMs": 3626,
+        "assetMode": "painted",
+        "queenTriangles": 812,
+        "walkingMetres": 8.96,
+        "gameSeconds": 7.09,
+        "trustedTouch": {
+          "downs": 10,
+          "moves": 39,
+          "ups": 10
+        },
+        "autoCasts": 5,
+        "autoHits": 5,
+        "queenHP": [
+          172,
+          152.68
+        ],
+        "rayPhases": [
+          "warning",
+          "flash"
+        ],
+        "flaskAvailable": false,
+        "spellChainBefore": [
+          "lightning",
+          "ice"
+        ],
+        "spellChainAfter": [
+          "ice",
+          "lightning"
+        ],
+        "attackResumedAfterEquip": true,
+        "pausedClockFrozen": true,
+        "restarted": true,
+        "restartMode": "painted",
+        "renderer": {
+          "calls": 29,
+          "triangles": 25833,
+          "textures": 11,
+          "geometries": 49,
+          "unmaskedRenderer": "Apple GPU"
+        },
+        "matchingLoadedResources": 76,
+        "resources": {
+          "wizard-lab/chapter-trial.html": "378175137d671d403eaac6a4b54e3b4ea22e67aec1eed18a336c37a6d5c6b4b9",
+          "wizard-lab/atelier/trial-main.js": "c528a850bde1f17ad341c98ddccd54dfc8b6efbe5715b8f2bc328c29361e9057",
+          "wizard-lab/atelier/ohmy-a1/queen-wing.webp": "0f7dc9daa04cff2a49e9c2ab99f5a8152afb16f89dfb4020821e1ac60431faca",
+          "wizard-lab/atelier/wind-combat-renderer.js": "39139316a7f30d9d49fafce32ff4d6663e34bbcef4e7083e6ae9ad3b33e406ba",
+          "wizard-lab/atelier/corridor-creatures.js": "88184b67962662887f66d6bb36f4cdce986b030235331f3f9bb96fe747ec5807"
+        },
+        "errors": [],
+        "badHttp": []
+      },
+      {
+        "entry": "https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=omga1&practice=boss&chapter=2&asset=stock",
+        "landed": "https://experiment-ohmy-asset-a1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial?v=omga1&practice=boss&chapter=2&asset=stock",
+        "entryDescription": "当前外观 · 原版琉璃翅",
+        "readyMs": 3768,
+        "assetMode": "stock",
+        "queenTriangles": 1002,
+        "walkingMetres": 9.1,
+        "gameSeconds": 7.21,
+        "trustedTouch": {
+          "downs": 10,
+          "moves": 41,
+          "ups": 10
+        },
+        "autoCasts": 5,
+        "autoHits": 5,
+        "queenHP": [
+          172,
+          152.68
+        ],
+        "rayPhases": [
+          "warning",
+          "flash"
+        ],
+        "flaskAvailable": false,
+        "spellChainBefore": [
+          "lightning",
+          "ice"
+        ],
+        "spellChainAfter": [
+          "ice",
+          "lightning"
+        ],
+        "attackResumedAfterEquip": true,
+        "pausedClockFrozen": true,
+        "restarted": true,
+        "restartMode": "stock",
+        "renderer": {
+          "calls": 29,
+          "triangles": 26023,
+          "textures": 10,
+          "geometries": 49,
+          "unmaskedRenderer": "Apple GPU"
+        },
+        "matchingLoadedResources": 75,
+        "resources": {
+          "wizard-lab/chapter-trial.html": "378175137d671d403eaac6a4b54e3b4ea22e67aec1eed18a336c37a6d5c6b4b9",
+          "wizard-lab/atelier/trial-main.js": "c528a850bde1f17ad341c98ddccd54dfc8b6efbe5715b8f2bc328c29361e9057",
+          "wizard-lab/atelier/wind-combat-renderer.js": "39139316a7f30d9d49fafce32ff4d6663e34bbcef4e7083e6ae9ad3b33e406ba",
+          "wizard-lab/atelier/corridor-creatures.js": "88184b67962662887f66d6bb36f4cdce986b030235331f3f9bb96fe747ec5807"
+        },
+        "errors": [],
+        "badHttp": []
+      }
+    ]
+  }
+}
