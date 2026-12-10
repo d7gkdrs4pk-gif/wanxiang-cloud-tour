@@ -1,3 +1,15 @@
+# 第一关独立试玩 G.2 · 温室魔法书
+
+[翻开第一关魔法书 G.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book) · [上一版温室 G.1](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g1&practice=glass) · [手机画幅实录与收藏记录](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g2/)
+
+新书自带冰剑。进入温室后，向出生点左下方的书匣走几步，选择火页或风页。击败守界精英后，走到带印记的悬浮书页旁拾取。第一张技法自动装上，之后捡到的留在书里。四处结界全破，再回祭台召唤花园守卫。
+
+战斗中点「魔法书」暂停。「魔法组合」页用来选元素与顺序，「藏页与技法」页用来换技法。确认装配后继续自动施法，点 × 取消本次改动。局外点「翻开魔法书」可查阅已学效果和待发现书页的来源。
+
+收录的书页保存在当前浏览器的本地存储中。同一试玩域名下重新开始或关闭再打开页面，已学书页都能再次装配。本局等级、法术阶数、被动和结界进度在重开时重置。浏览器限制存储时，书中会提示只能在当前页面保留。正式冒险存档独立。
+
+后续章节可以给这本书增加新元素、技法和掉落来源，并沿用现有书页标识和试玩域名，使已有收藏继续可读。
+
 # 第一关独立试玩 G.1 · 万色温室
 
 [试玩第一关 G.1](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g1&practice=glass) · [正式版温室 W.19.2](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192&practice=wards&chapter=1) · [原速试玩与整屏对照](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g1/)

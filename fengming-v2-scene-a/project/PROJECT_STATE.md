@@ -1,3 +1,13 @@
+# 凤鸣山门｜项目状态 V1.94
+
+[翻开第一关魔法书 G.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book) · [上一版温室 G.1](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g1&practice=glass) · [手机画幅实录与收藏记录](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g2/)
+
+《怪诞小法师》第一关「万色温室」魔法书 G.2 已在 `experiment/grimoire-g2` 发布，基线 G.1 `afe17b7`，运行源 `f848e07`。正式冒险为 W.19.2。第二、三关的魔法书内容留待第一关试玩反馈。
+
+元素书匣提供火页或风页，破除第二座结界可补齐另一页。温室的守界精英实地掉落「留痕」「折光」「聚心」技法页，走近才能收录。一本书可收藏三种元素和三种技法，法杖可装两格元素与一项技法。升级用于精修本局已学法术或提升角色属性。换装延续现有冷却，已发出法术按原先形态和技法结算。
+
+148 项自动测试通过。公网 390×844 Chromium 触控走完书匣选页、精英掉页拾取和魔法书换装，破除四界后回祭台召唤并击败首领，战斗用时 116.1 秒。录制环境为软件 WebGL，战斗平均 21.48 FPS。移动 WebKitGTK 已验证触控翻书、收录、换序和重新载入后再次装配。实体 iPhone 与微信真机待测。
+
 # 凤鸣山门｜项目状态 V1.93
 
 [试玩第一关 G.1](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g1&practice=glass) · [正式版温室 W.19.2](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192&practice=wards&chapter=1) · [原速试玩与整屏对照](https://experiment-garden-g1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g1/)
