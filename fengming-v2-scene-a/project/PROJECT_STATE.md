@@ -1,3 +1,15 @@
+# 凤鸣山门｜项目状态 V1.97
+
+[反咒瓶试用 G.2.3](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g23&practice=book&showcase=flask) · [常规第一关](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g23&practice=book) · [G.2.2 对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book) · [实战录像与记录](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g23/)
+
+第一关「万色温室」魔法书试验分支发布 G.2.3，运行源 `b6b7866`，上一版 G.2.2 为 `b7e632d`。正式三关仍为 W.19.2。新增的试用入口使用独立的临时魔法书，开场在玩家右下方放一只可拾取的瓶子。常规第一关由绒灯孢手掉瓶，沿用同域魔法书收藏。
+
+反咒瓶采用本作绘制的翡翠瓶身、刻纹地印和碎晶图集，运行时大小 59,704 字节。掷瓶在原有 2.8 米范围生效，飞弹断裂位置和小怪外推痕迹来自战斗判定，确认音由实际清弹事件触发。瓶子与地印同批绘制，每帧最多一次绘制。图集缺失时沿用旧立体瓶与震波。
+
+163 项自动测试通过。常规第一关用同一输入核对 142 组战斗快照，角色、敌人与投射物的一致性通过校验。模拟中同一次掷瓶截碎一枚飞弹、实际推开四只普通怪。
+
+公网 390×844 云端 Chromium 触控实测，试用场一次清弹一枚、震退七只小怪，22.43 秒战斗平均 20.62 FPS。常规第一关从绒灯孢手处获得瓶子，随后清除一枚飞弹，28.80 秒战斗平均 19.00 FPS。两次均为软件 WebGL。云端 WebKitGTK 验证了拾瓶、暂停、掷瓶、重开、旧藏页与试用收藏隔离，图集加载失败时仍能正常使用道具。实体 iPhone 和微信真机待测。
+
 # 凤鸣山门｜项目状态 V1.96
 
 [风火试装 G.2.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book&showcase=wind) · [常规第一关 G.2.2](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book) · [G.2.1 对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g21&practice=book) · [原速实录与整屏对照](https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/g22/)

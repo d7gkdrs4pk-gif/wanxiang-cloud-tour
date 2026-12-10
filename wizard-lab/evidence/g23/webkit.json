@@ -1,0 +1,166 @@
+{
+  "sourceCommit": "b6b7866",
+  "engine": "Linux WebKitGTK 26.5",
+  "viewportCSS": [
+    390,
+    844
+  ],
+  "realIPhone": false,
+  "realWeChat": false,
+  "touch": "Native WebKit touchStart, touchMove, touchEnd and tap; live gameplay, no injected objects or writes to browser storage.",
+  "control": {
+    "url": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g22&practice=book",
+    "realLegacyGrimoire": [
+      "ice",
+      "fire",
+      "trace"
+    ],
+    "flaskStart": {
+      "held": false,
+      "ground": 0
+    },
+    "baselineArt": true,
+    "realIceHits": 1
+  },
+  "normal": {
+    "url": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g23&practice=book",
+    "loadedLegacyBook": [
+      "ice",
+      "fire",
+      "trace"
+    ],
+    "genuineArchive": "G.2 personal profile earned fire from a real chest and trace from an elite, later read in G.2.1/G.2.2.",
+    "defaultHand": false,
+    "defaultGroundBottles": 0,
+    "realIceHits": 1,
+    "afterTrial": [
+      "ice",
+      "fire",
+      "trace"
+    ],
+    "realWindChestSaved": true
+  },
+  "tryBottle": {
+    "url": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g23&practice=book&showcase=flask",
+    "isolatedBook": [
+      "ice"
+    ],
+    "initialGroundBottle": true,
+    "startHand": false,
+    "atGround": {
+      "id": -1,
+      "x": 1.9,
+      "y": 3.1999999999999997,
+      "expires": 18
+    },
+    "receipt": {
+      "t": 1.0790000000000013,
+      "picked": 1,
+      "animatedPickups": 1,
+      "buttonCSS": [
+        101.015625,
+        46
+      ]
+    },
+    "pauseHidButtonAndFrozeClock": true,
+    "resumesWithCharge": true,
+    "use": {
+      "t": 5.303999999999987,
+      "realBurst": {
+        "x": 1.068381291899604,
+        "y": 2.803002285918601,
+        "at": 5.146999999999988,
+        "radius": 2.8,
+        "clearedShots": [],
+        "repelled": [
+          {
+            "x": 2.0754053307512224,
+            "y": 0.35619933155107963,
+            "toX": 2.509282148114321,
+            "toY": -0.698006961047701
+          },
+          {
+            "x": 0.7978990157108572,
+            "y": 0.12063122560745829,
+            "toX": 0.6835248383382375,
+            "toY": -1.0136167841110229
+          },
+          {
+            "x": 0.4272826973138163,
+            "y": 0.3931360122865162,
+            "toX": 0.13420136739175048,
+            "toY": -0.7085460353348076
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": 98,
+          "type": "flaskBurst",
+          "time": 5.146999999999988,
+          "age": 0.15700000000000003,
+          "duration": 0.45,
+          "ttl": 0.45,
+          "x": 1.068381291899604,
+          "y": 2.803002285918601,
+          "radius": 2.8,
+          "clearedCount": 0
+        }
+      ],
+      "render": {
+        "loaded": true,
+        "fallback": false,
+        "drops": 0,
+        "pickups": 1,
+        "bursts": 1,
+        "cleared": 0,
+        "repelled": 3,
+        "lastBurst": {
+          "at": 5.146999999999988,
+          "x": 1.068381291899604,
+          "y": 2.803002285918601,
+          "radius": 2.8,
+          "used": 1,
+          "cleared": 0,
+          "repelled": 3
+        },
+        "burstAge": 0.15699999999999914,
+        "pickupAge": null,
+        "quads": 15,
+        "peakQuads": 15,
+        "maxQuads": 51,
+        "drawCalls": 1
+      }
+    },
+    "singleUse": true,
+    "trialEarnedWindInRealChest": true,
+    "restart": {
+      "emptyHand": true,
+      "onGround": 1,
+      "used": 0,
+      "oldBurst": null
+    }
+  },
+  "missingTexture": {
+    "injectedFault": "Only the flask WebP was replaced with invalid image bytes",
+    "fallbackArt": true,
+    "realPickup": 1,
+    "realUse": 1,
+    "actualRadius": 2.8,
+    "unaffectedBook": true
+  },
+  "moduleResponses": {
+    "/wizard-lab/atelier/counter-flask-g23.js": {
+      "bytes": 8893,
+      "sha256": "8ec97033ef72a4993a70951c11cd0b42abac142a9bed972118d4bd53ab40d04e"
+    },
+    "/wizard-lab/atelier/assets/counter-flask-g23.webp": {
+      "bytes": 59704,
+      "sha256": "5b752af5dd33dd177d2597de1add1416f666038f01f771c9a8c84a290bb623da"
+    }
+  },
+  "distanceWalked": 6.95,
+  "trustedTouchMoves": 25,
+  "runtimeErrors": [],
+  "failedRequests": []
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>反咒瓶实战 · 怪诞小法师 G.2.3</title>
+<style>
+:root { color-scheme: light; --paper: #f5f2e8; --ink: #1c342e; --moss: #265c4e;
+  --muted: #505f58; --line: #bac4b4; --fire: #86412c; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper);
+  font: 16px/1.65 system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+main { width: min(100%, 900px); margin: auto; padding: 30px clamp(16px, 5vw, 52px) 52px; }
+header { padding-bottom: 23px; border-bottom: 2px solid var(--moss); }
+h1, h2 { margin: 0; font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-weight: 650; line-height: 1.28; }
+h1 { font-size: clamp(31px, 6vw, 50px); margin: 3px 0 16px; }
+h2 { font-size: clamp(22px, 3vw, 29px); margin-bottom: 10px; }
+p { max-width: 68ch; margin: 9px 0 14px; }
+small, .note { color: var(--muted); }
+a { color: var(--moss); text-underline-offset: .17em; }
+a:focus-visible, video:focus-visible { outline: 3px solid var(--fire); outline-offset: 3px; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.primary { background: var(--moss); color: white; padding: 6px 16px; border-radius: 5px;
+  text-decoration: none; font-weight: 650; }
+section { margin-top: 32px; }
+figure { margin: 0; min-width: 0; }
+figcaption { margin-bottom: 5px; font-weight: 650; }
+figure a { display: block; }
+img, video { display: block; width: 100%; height: auto; border-radius: 5px; }
+video { background: #182721; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 580px) {
+  .pair { gap: 8px; } .films { grid-template-columns: minmax(0,1fr); gap: 20px; }
+}
+@media(min-width:581px){.films video{max-height:650px;object-fit:contain;background:#18343a}}</style></head>
+<body><main><header>
+<small>怪诞小法师 · 万色温室 G.2.3</small>
+<h1>反咒瓶</h1>
+<nav aria-label="试玩入口">
+<a class="primary" href="../../chapter-trial.html?v=g23&amp;practice=book&amp;showcase=flask">试用反咒瓶</a>
+<a href="../../chapter-trial.html?v=g23&amp;practice=book">常规第一关</a>
+<a href="../../chapter-trial.html?v=g22&amp;practice=book">G.2.2 对照</a></nav>
+<p>试用场的翡翠瓶在出生点右下方。走近收起，等怪群围上来或孢弹飞近时点「掷反咒瓶」。在常规温室，击败后排的绒灯孢手可以获得同一件道具。</p></header>
+<section><h2>实战录像</h2><div class="pair films">
+<figure><figcaption>常规温室 · 截碎飞弹 · 16 秒</figcaption>
+<video width="390" height="844" playsinline controls preload="metadata" poster="cleared-bolt.webp" src="live-clear.mp4" aria-label="常规温室反咒瓶实战"></video></figure>
+<figure><figcaption>试用场 · 解围 · 20 秒</figcaption>
+<video width="390" height="844" playsinline controls preload="metadata" poster="burst.webp" src="flask.mp4" aria-label="试用场反咒瓶实战"></video></figure>
+</div></section>
+<section><h2>瓶子与碎裂范围</h2>
+<p>地上的翡翠瓶和手边的道具按钮采用同一幅瓶身原画。掷出后，碎棱标出以小法师为中心的 2.8 米范围，环心留空。飞弹在断裂的位置闪出棱光，实际被推开的小怪身后留下短痕。</p>
+<div class="pair">
+<figure><figcaption>地上的瓶子</figcaption><a href="ground.webp"><img src="ground.webp" width="390" height="844" alt="试用入口的翡翠瓶与玩家整屏" loading="lazy"></a></figure>
+<figure><figcaption>掷瓶反制</figcaption><a href="cleared-bolt.webp"><img src="cleared-bolt.webp" width="390" height="844" alt="新版反咒瓶在常规战斗中生效" loading="lazy"></a></figure>
+</div><nav aria-label="更多整屏"><a href="carried.webp">查看持瓶时的触屏按钮</a><a href="before-burst.webp">查看 G.2.2 旧版掷瓶整屏</a></nav></section>
+<footer><h2>验证记录</h2><p>Linux 云端 Chromium 使用 SwiftShader 软件渲染，390 × 844 触屏录制，保留游戏原声。常规关 28.80 秒战斗平均 19.00 FPS，试用场 22.43 秒平均 20.62 FPS。实体 iPhone 与微信真机待测。</p>
+<nav aria-label="测试记录"><a href="phone.json">触控与帧率</a><a href="webkit.json">WebKit 复测</a><a href="mechanics.json">清弹和击退判定</a><a href="../../atelier/assets/counter-flask-g23.svg">本作瓶身与碎晶原稿</a></nav>
+</footer></main></body></html>
