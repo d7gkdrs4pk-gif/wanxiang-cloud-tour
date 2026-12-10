@@ -72,27 +72,57 @@ function sample(ids,points,options={}) {
   return {...shot,damage,total:+damage.reduce((a,b)=>a+b,0).toFixed(3)};
 }
 
-test('experiment and reference begin with the real first-chapter garden, caster and ordinary ice sword',()=>{
+test('W.19.2 chapter-one combat and the stock control match through the first earned upgrade',()=>{
   const options={seed:60103,chapter:1,starter:'ice'};
-  const official=createCampaignBattle(options,false), a=createCardBattle(options), b=createCardBattle({...options,control:true});
-  const layout=r=>r.enemies.map(e=>[e.type,e.x,e.y,e.combatName,e.hp,e.wardId]);
-  for(const run of [a,b]){
-    assert.deepEqual(layout(run),layout(official));
+  const official=createCampaignBattle(options,false), experiment=createCardBattle(options);
+  const control=createCardBattle({...options,control:true});
+  for(const run of [control,experiment]){
+    assert.deepEqual(run.bounds,official.bounds);
+    assert.deepEqual(run.obstacles,official.obstacles);
+    assert.deepEqual(run.enemies,official.enemies);
     assert.deepEqual(run.spellChain,['ice']);
-    assert.equal(run.player.speed,official.player.speed);
     assert.equal(run.castInterval(['ice']),official.castInterval(['ice']));
     assert.equal(run.snapshot().chapterInfo.number,1);
   }
-  for(let f=0;f<210;f++){
-    const move={x:Math.cos(f*dt),y:Math.sin(f*dt)};
-    a.step(dt,move); b.step(dt,move); official.step(dt,move);
+  // Use actual drops and the first paid campaign upgrade as the cutoff.
+  // All three fixtures use ordinary chapter-one input and spawn rules.
+  let sawTwoSwords=false, lastComparedExperimentFrame=0;
+  for(let f=0;f<60*60 && official.phase==='play';f++){
+    const t=f*dt, move={x:Math.cos(.34*t),y:.37*Math.sin(.68*t)};
+    official.step(dt,move);control.step(dt,move);experiment.step(dt,move);
+    for(const run of [control,experiment]){
+      if(run.phase!=='play')continue;
+      if(run===experiment)lastComparedExperimentFrame=f+1;
+      // In the menu-opening tick W.19.2 stops input and publishes its menu.
+      // Enemy, projectile, damage, and contact state still match on that tick.
+      for(const field of ['enemies','projectiles','stats','rangedShots','areas']){
+        assert.deepEqual(run[field],official[field],field+' @ '+f);
+      }
+      if(official.phase==='play'){
+        assert.deepEqual(run.player,official.player);
+        assert.deepEqual(run.events,official.events);
+        assert.deepEqual(run.progress,official.progress);
+      }
+    }
+    if(!sawTwoSwords && official.projectiles.length===2){
+      const [left,right]=official.projectiles;
+      for(const p of [left,right]){
+        assert.equal(p.kind,'sword');assert.equal(p.carrier,'ice');
+        assert.equal(p.damage,1.8);assert.equal(p.speed,12);
+      }
+      assert.notEqual(left.id,right.id);assert.notEqual(left.targetId,right.targetId);
+      assert.equal(left.castId,right.castId);
+      sawTwoSwords=true;
+    }
   }
-  assert.deepEqual(layout(a),layout(b));
-  assert.deepEqual(layout(a),layout(official));
-  assert.equal(a.stats.casts,official.stats.casts);
-  assert.ok(a.stats.casts>0);
-  assert.equal(a.player.x,official.player.x);
-  assert.equal(a.player.y,b.player.y);
+  assert.ok(sawTwoSwords);
+  assert.ok(lastComparedExperimentFrame>=500);
+  assert.equal(experiment.phase,'card-choice');
+  assert.equal(official.phase,'upgrade');
+  assert.equal(official.progress.level,2);
+  assert.equal(control.progress.level,2);
+  assert.equal(control.phase,'play');
+  assert.ok(official.stats.frostHits>=30 && official.stats.kills>=10);
 });
 
 test('both three-way offers freeze the whole fight, reject wrong and repeated taps, and reset on restart',()=>{
@@ -347,4 +377,36 @@ test('burst stress reaches the object ceilings, drains, and permits the next ord
   run._autoCooldown=Infinity;
   stepFrames(run,70);
   assert.equal(run.snapshot().cards.counters.peakShards,8);
+});
+
+test('shots already in flight and live enemies freeze at a paid level-up and resume across both menus',()=>{
+  const run=quietField();
+  const foe=target(run,4.6,0,1000);
+  run._autoCooldown=0;
+  const picks=['return','focus'];
+  for(const [index,id] of picks.entries()){
+    for(let i=0;i<1500;i++){
+      run.step(dt);
+      const shot=run.snapshot().projectiles[0];
+      if(shot && (!index || (shot.cardForm==='return' && run.time-run.lastPickAt>=7)))break;
+    }
+    const beforeXp=run.progress.nextXp;
+    run.progress.xp=beforeXp;
+    run.step(dt);
+    assert.equal(run.phase,'card-choice');
+    const before=run.snapshot();
+    assert.ok(before.projectiles.length>0 && before.enemies.some(e=>e.id===foe.id && !e.dead));
+    stepFrames(run,120,{x:-1,y:.4});
+    assert.deepEqual(run.snapshot().projectiles,before.projectiles);
+    assert.deepEqual(run.snapshot().enemies,before.enemies);
+    assert.equal(run.time,before.time);
+    assert.equal(run.player.hp,before.player.hp);
+    assert.equal(run.stats.actualDamage,before.stats.actualDamage);
+    assert.ok(run.chooseCard(id));
+    const x=run.player.x;
+    stepFrames(run,25,{x:-1,y:0});
+    assert.ok(run.player.x<x);
+    const continued=run.snapshot().projectiles.some(p=>before.projectiles.some(old=>old.id===p.id && p.age>old.age));
+    assert.ok(run.stats.actualDamage>before.stats.actualDamage || continued);
+  }
 });

@@ -1,3 +1,20 @@
+# 独立试验 C.1 · 冰剑刻印
+
+[试玩冰剑刻印 C.1](https://experiment-frost-cards-c1.wanxiang-cloud-tour.pages.dev/wizard-lab/card-trial.html?v=c1) · [同场原版冰剑](https://experiment-frost-cards-c1.wanxiang-cloud-tour.pages.dev/wizard-lab/card-trial.html?v=c1&control=1) · [触屏实录与实测](https://experiment-frost-cards-c1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/cards-c1/) · [W.19.2 正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192)
+
+一局 60 秒，在万色温室用霜尖杖迎敌。到 2 级选形态，到 3 级选修饰。若升级较慢，战斗时钟在第 9、24 秒提供选牌机会，两次至少间隔 7 秒。选牌冻结战斗，点牌后继续自动施法。每局两张牌均为临时规则，九种配对都可使用。对照局沿用相同出生点、地形和刷怪种子，全程使用原版追踪双冰剑。
+
+| 何时选 | 刻印 | 用法与代价 |
+| --- | --- | --- |
+| 第一次 | 穿霜 | 引怪列队，一支长锥最多贯穿三个目标。 |
+| 第一次 | 霜扇 | 横移扫过前方扇面。三枚薄刃对同一敌人每轮最多命中两枚。 |
+| 第一次 | 回刃 | 让弯刃折向角色新位置，可切另一批追兵。往返每段最多中三个目标，出手频率降 20%。 |
+| 第二次 | 留霜 | 每轮首中留一道霜印，跳伤两次。主剑伤害降 20%。 |
+| 第二次 | 裂晶 | 每轮首中飞出两枚碎晶，每枚只中一次。主剑伤害降 10%。 |
+| 第二次 | 重铸 | 剑身加厚，主剑单次伤害增 70%，出手间隔延长 40%。 |
+
+所有形态、修饰、触发时间和数量上限均在 `atelier/card-rules.js`。战斗在 `atelier/card-battle.js` 沿用第一关命中、冻结和经验结算。特效按弹体实际轨迹和命中事件绘制。练习不写章节、研究或法杖存档。基础武器、同一队形的单次攻击和完整 60 秒路线结果见[战斗对照数据](https://experiment-frost-cards-c1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/cards-c1/combat-checks.json)。
+
 # W.19.2 · 倒影钟楼再减怪
 
 [试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192&practice=wards&chapter=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192) · [刷怪数量实测](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w192/tower-density.json)

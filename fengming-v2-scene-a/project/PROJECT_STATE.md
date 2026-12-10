@@ -1,3 +1,11 @@
+# 凤鸣山门｜项目状态 V1.91
+
+**怪诞小法师 · 冰剑刻印 C.1**（2026-12-10），独立试玩分支 `experiment/frost-cards-c1`，运行源 `97c0154`。正式冒险继续使用 W.19.2。[试玩冰剑刻印 C.1](https://experiment-frost-cards-c1.wanxiang-cloud-tour.pages.dev/wizard-lab/card-trial.html?v=c1) · [同场原版冰剑](https://experiment-frost-cards-c1.wanxiang-cloud-tour.pages.dev/wizard-lab/card-trial.html?v=c1&control=1) · [触屏实录与实测](https://experiment-frost-cards-c1.wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/cards-c1/) · [W.19.2 正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192)
+
+温室试验每局 60 秒，沿用第一关的角色、霜尖杖、怪物、障碍和移动。第一次三选一决定冰剑形态，第二次三选一决定附加规则，可组成九种打法。选择期间冻结战斗，收杖或重开后清空刻印。试验和对照使用相同开局种子，均跳过普通升级选项和章节结算。正式冒险保留原有的升级、觉醒和进度。
+
+139 项自动测试通过。相同输入下，原杖对照与 W.19.2 第一关至首次自然升级的 1,036 帧内，敌人、弹体和伤害一致。两种走位分别跑遍原杖和九种刻印组合，共 20 局完成 60 秒。公网 390×844 云端 Chromium 软件渲染，三段连续 15 秒触控录像中，原杖、霜扇＋裂晶、回刃＋留霜分别为 22.86、20.83、21.20 FPS。移动 WebKitGTK 已走完穿霜＋重铸的选牌、移动与重开。实体 iPhone 和微信真机待测。
+
 # 凤鸣山门｜项目状态 V1.90
 
 **怪诞小法师 W.19.2 · 倒影钟楼再减怪**（2026-12-05）。[试玩第三关](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192&practice=wards&chapter=3) · [正式冒险](https://wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=w192) · [刷怪数量实测](https://wanxiang-cloud-tour.pages.dev/wizard-lab/evidence/w192/tower-density.json)
