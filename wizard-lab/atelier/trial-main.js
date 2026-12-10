@@ -1115,7 +1115,7 @@ async function boot() {
       const [battle,saves,art,visuals,readout,practiceModule,bossPracticeModule,loadout,gearArt,recipes,expedition,relicUI,flaskArt,glassMode]=await Promise.all([
         import(glassPractice?'./equipment-runs.js?v=g1':'./equipment-runs.js?v=w192'),import('./chapter-journal.js?v=w16'),import(glassPractice?'./tower-art.js?v=g1-coffer':'./tower-art.js?v=w19'),
         import(refinedWind?'./wind-combat-renderer.js?v=g22':refinedIce?'./wind-combat-renderer.js?v=g21':'./wind-combat-renderer.js?v=w17'),import('./wind-readout.js?v=w13'),windPractice?import('./wind-practice.js?v=w192'):null,
-        bossPractice?import('./chapter-boss-practice.js?v=w192'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import(refinedFlask?'./counter-flask-g23.js?v=g23':'./counter-flask-art.js?v=w17'),
+        bossPractice?import('./chapter-boss-practice.js?v=w192'):null,import('./equipment-ui.js?v=w12'),import('./equipment-art.js?v=w15a'),import('./bridge-recipes.js?v=w13'),import('./exploration-ui.js?v=w15'),import('./field-relic-ui.js?v=w15'),import(refinedFlask?'./counter-flask-g23.js?v=g23b':'./counter-flask-art.js?v=w17'),
         bookPractice?import('./grimoire-mode.js?v='+bookEdition.toLowerCase().replaceAll('.','')).then(m=>m.createGrimoireMode({refinedIce,refinedWind,refinedFlask,windShowcase,flaskShowcase})):
           glassPractice?import('./glass-mode.js?v=g1').then(m=>m.createGlassMode()):null]);
       glass=glassMode;

@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import {RIGHT, DOWN} from './world.js?v=w05';
 import {createCounterFlaskArt as createLegacyArt} from './counter-flask-art.js?v=w17';
 
-const atlasURL = new URL('./assets/counter-flask-g23.webp?v=g23', import.meta.url).href;
+const atlasURL = new URL('./assets/counter-flask-g23.webp?v=g23b', import.meta.url).href;
 const BOTTLE=0, SEAL=1, FRACTURE=2, SHARD=3, CANCEL=4, RECOIL=5;
-const BURST_LIFE=.68, CATCH_LIFE=.45, MAX_SHOTS=8, MAX_RECOIL=12;
+const BURST_LIFE=.72, CATCH_LIFE=.45, MAX_SHOTS=8, MAX_RECOIL=12;
 // 2 ground drops, one travelling pickup, the struck flask and real contacts.
 const MAX_QUADS=2*3+4+2+11+MAX_SHOTS*2+MAX_RECOIL;
 const TAU=Math.PI*2;
@@ -94,24 +94,26 @@ export function createCounterFlaskArt(scene,toWorld) {
   }
 
   function fracture(pulse,age) {
-    const t=saturate(age/BURST_LIFE),impact=saturate(age/.16);
+    const impact=saturate(age/.14);
     const expansion=1-(1-impact)**2;
     // Combat resolves on tap. The rim reaches the measured cleanse boundary in
-    // 160 ms, with a hollow centre so the player's feet remain visible.
+    // 140 ms, with a hollow centre so the player's feet remain visible.
     const diameter=2*pulse.radius/.94,span=diameter*(.43+.57*expansion);
-    stamp(FRACTURE,pulse.x,pulse.y,.095,span,span,0,1-saturate((age-.15)/.48)**.8,true);
+    stamp(FRACTURE,pulse.x,pulse.y,.095,span,span,0,1-saturate((age-.25)/.46)**.92,true);
     if(age<.15){
       const inner=diameter*(.17+.47*impact);
       stamp(FRACTURE,pulse.x,pulse.y,.12,inner,inner,.20,.36*(1-impact),true,paleMint);
     }
     for(let i=0;i<11;i++){
-      const fraction=((i*7)%11)/10, progress=saturate(age/(.38+fraction*.26));
+      const fraction=((i*7)%11)/10, large=i%3===0;
+      const progress=saturate(age/(.44+fraction*.23));
       const angle=i*2.399963+.42;
-      const length=pulse.radius*(.48+.41*fraction)*(1-(1-progress)**2);
+      const length=pulse.radius*(.63+.25*fraction)*(1-(1-progress)**2);
       const x=pulse.x+Math.cos(angle)*length,y=pulse.y+Math.sin(angle)*length;
-      const h=.16+(.39+.60*(1-fraction))*Math.sin(Math.PI*progress);
-      const size=(.28+.25*fraction)*(1-.53*progress);
-      stamp(SHARD,x,y,h,size,size*1.57,angle+progress*(i%2?2.1:-1.7),1-progress**1.8,
+      const h=.18+(large?1.02:.45+.37*fraction)*Math.sin(Math.PI*progress);
+      const size=(large?1.13:.52+.18*fraction)*(1-.43*progress);
+      const tilt=-.44-.80*Math.cos(angle)+progress*(i%2?.65:-.74);
+      stamp(SHARD,x,y,h,size,size*(large?1.42:1.2),tilt,1-progress**1.8,
         false,i%4===0?lavender:clear);
     }
     const shots=pulse.clearedShots||[];

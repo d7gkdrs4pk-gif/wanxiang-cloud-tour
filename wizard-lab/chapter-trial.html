@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="atelier/trial-feedback.css?v=w061">
   <link rel="stylesheet" href="atelier/chapter.css?v=w16">
   <link rel="stylesheet" href="atelier/equipment.css?v=w09">
-  <link rel="stylesheet" href="atelier/exploration.css?v=g23">
+  <link rel="stylesheet" href="atelier/exploration.css?v=g23b">
   <script type="importmap">{"imports":{"./atelier/simulation.js?v=w13":"./atelier/simulation.js?v=g21","./atelier/trial-battle.js?v=w17":"./atelier/trial-battle.js?v=g21","three":"../fengming-v2-scene-a/vendor/three/three.module.js","three/addons/":"../fengming-v2-scene-a/vendor/three/addons/"}}</script>
 </head>
 <body data-campaign="true">
@@ -209,7 +209,7 @@
     }
     const bookEdition = ['g2','g21','g22'].includes(params.get('v')) ? params.get('v') : 'g23';
     const version = route === 'book' ? bookEdition : route === 'glass' ? 'g1b' : 'w192';
-    import('./atelier/trial-main.js?v=' + version).catch(error => {
+    import('./atelier/trial-main.js?v=' + (version === 'g23' ? 'g23b' : version)).catch(error => {
       document.getElementById('load-copy').textContent = '花园尚未载入，请重试。';
       const retry = document.getElementById('retry');
       retry.hidden = false;
