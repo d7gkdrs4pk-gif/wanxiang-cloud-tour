@@ -1,0 +1,654 @@
+{
+  "entry": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book",
+  "engine": "Chromium 156.0.8078.79 · Linux SwiftShader WebGL",
+  "viewport": [
+    390,
+    844
+  ],
+  "meters": 214.07,
+  "frames": 2584,
+  "fps": 21.48,
+  "p95Ms": 83.4,
+  "physicalDevice": false,
+  "physicalWeChat": false,
+  "wards": [
+    {
+      "t": 14.040199999999523,
+      "ids": [
+        "spore"
+      ]
+    },
+    {
+      "t": 37.17729999999816,
+      "ids": [
+        "spore",
+        "briar"
+      ]
+    },
+    {
+      "t": 51.78539999999651,
+      "ids": [
+        "spore",
+        "briar",
+        "pollen"
+      ]
+    },
+    {
+      "t": 70.60126666666211,
+      "ids": [
+        "horn",
+        "spore",
+        "briar",
+        "pollen"
+      ]
+    }
+  ],
+  "collect": [
+    {
+      "at": 15.43719999999996,
+      "wall": 24912.400000000373,
+      "owned": [
+        "trace"
+      ],
+      "equipped": "trace",
+      "p": [
+        -11.931032582862546,
+        7.990898877237626
+      ]
+    },
+    {
+      "at": 37.9605999999981,
+      "wall": 50616.90000000037,
+      "owned": [
+        "trace",
+        "pull"
+      ],
+      "equipped": "trace",
+      "p": [
+        -8.139198914430656,
+        -12.575577055877762
+      ]
+    },
+    {
+      "at": 53.051899999996444,
+      "wall": 70473.20000000112,
+      "owned": [
+        "trace",
+        "pull",
+        "split"
+      ],
+      "equipped": "pull",
+      "p": [
+        11.57168144792187,
+        -7.441903950479113
+      ]
+    }
+  ],
+  "chest": {
+    "at": 2.2999666666666627,
+    "p": [
+      -1.5937812522836838,
+      3.219489706233331
+    ],
+    "chest": {
+      "id": "element-folio",
+      "name": "元素书匣",
+      "x": -2.6,
+      "y": 3.8,
+      "opened": true,
+      "skipped": false
+    }
+  },
+  "order": {
+    "before": [
+      "ice",
+      "fire"
+    ],
+    "after": [
+      "fire",
+      "ice"
+    ],
+    "at": 16.284600000000346
+  },
+  "swap": {
+    "original": "trace",
+    "manual": "pull",
+    "held": [
+      "trace",
+      "pull"
+    ],
+    "at": 39.47309999999801,
+    "beforeWall": 51069.59999999963,
+    "selectWall": 54472.09999999963,
+    "afterWall": 55683.20000000112,
+    "cancelPreserved": true,
+    "froze": true,
+    "scheme": [
+      "fire",
+      "ice"
+    ]
+  },
+  "summoned": {
+    "at": 82.04746666666105,
+    "hp": [
+      154,
+      154
+    ]
+  },
+  "choices": [
+    {
+      "at": 2.2999666666666627,
+      "id": "school:fire",
+      "offered": [
+        {
+          "id": "school:fire",
+          "kind": "school-page",
+          "key": null,
+          "spellId": "fire",
+          "title": "火页"
+        },
+        {
+          "id": "school:wind",
+          "kind": "school-page",
+          "key": null,
+          "spellId": "wind",
+          "title": "风页"
+        }
+      ],
+      "frozen": true
+    },
+    {
+      "at": 9.277733333332256,
+      "id": "2:train:ice",
+      "offered": [
+        {
+          "id": "2:train:fire",
+          "kind": "train",
+          "key": null,
+          "spellId": "fire",
+          "title": "火球 · 2 阶"
+        },
+        {
+          "id": "2:utility:vitality",
+          "kind": "utility",
+          "key": "vitality",
+          "spellId": null,
+          "title": "补帽花蜜"
+        },
+        {
+          "id": "2:train:ice",
+          "kind": "train",
+          "key": null,
+          "spellId": "ice",
+          "title": "冰剑 · 2 阶"
+        }
+      ],
+      "frozen": true
+    },
+    {
+      "at": 14.040199999999523,
+      "id": "3:train:ice",
+      "offered": [
+        {
+          "id": "3:train:ice",
+          "kind": "train",
+          "key": null,
+          "spellId": "ice",
+          "title": "冰剑 · 3 阶"
+        },
+        {
+          "id": "3:utility:stride",
+          "kind": "utility",
+          "key": "stride",
+          "spellId": null,
+          "title": "弹簧鞋跟 · 1/5"
+        },
+        {
+          "id": "3:train:fire",
+          "kind": "train",
+          "key": null,
+          "spellId": "fire",
+          "title": "火球 · 2 阶"
+        }
+      ],
+      "frozen": true
+    },
+    {
+      "at": 23.867599999999975,
+      "id": "fuse-shoes",
+      "offered": [
+        {
+          "id": "escape-bell",
+          "kind": "fieldRelic",
+          "key": "escape-bell",
+          "spellId": null,
+          "title": "逃生铃"
+        },
+        {
+          "id": "fuse-shoes",
+          "kind": "fieldRelic",
+          "key": "fuse-shoes",
+          "spellId": null,
+          "title": "引线鞋"
+        }
+      ],
+      "frozen": true
+    },
+    {
+      "at": 33.97999999999834,
+      "id": "4:train:fire",
+      "offered": [
+        {
+          "id": "4:train:fire",
+          "kind": "train",
+          "key": null,
+          "spellId": "fire",
+          "title": "火球 · 2 阶"
+        },
+        {
+          "id": "4:utility:stride",
+          "kind": "utility",
+          "key": "stride",
+          "spellId": null,
+          "title": "弹簧鞋跟 · 1/5"
+        },
+        {
+          "id": "4:utility:vitality",
+          "kind": "utility",
+          "key": "vitality",
+          "spellId": null,
+          "title": "补帽花蜜"
+        }
+      ],
+      "frozen": true
+    },
+    {
+      "at": 46.589499999997564,
+      "id": "5:train:fire",
+      "offered": [
+        {
+          "id": "5:train:fire",
+          "kind": "train",
+          "key": null,
+          "spellId": "fire",
+          "title": "火球 · 3 阶"
+        },
+        {
+          "id": "5:utility:vitality",
+          "kind": "utility",
+          "key": "vitality",
+          "spellId": null,
+          "title": "补帽花蜜"
+        },
+        {
+          "id": "5:train:wind",
+          "kind": "train",
+          "key": null,
+          "spellId": "wind",
+          "title": "旋风 · 2 阶"
+        }
+      ],
+      "frozen": true
+    },
+    {
+      "at": 70.60126666666211,
+      "id": "6:utility:vitality",
+      "offered": [
+        {
+          "id": "6:train:wind",
+          "kind": "train",
+          "key": null,
+          "spellId": "wind",
+          "title": "旋风 · 2 阶"
+        },
+        {
+          "id": "6:utility:vitality",
+          "kind": "utility",
+          "key": "vitality",
+          "spellId": null,
+          "title": "补帽花蜜"
+        },
+        {
+          "id": "6:utility:stride",
+          "kind": "utility",
+          "key": "stride",
+          "spellId": null,
+          "title": "弹簧鞋跟 · 1/5"
+        }
+      ],
+      "frozen": true
+    },
+    {
+      "at": 107.46306666665961,
+      "id": "7:utility:tempo",
+      "offered": [
+        {
+          "id": "7:train:wind",
+          "kind": "train",
+          "key": null,
+          "spellId": "wind",
+          "title": "旋风 · 2 阶"
+        },
+        {
+          "id": "7:utility:stride",
+          "kind": "utility",
+          "key": "stride",
+          "spellId": null,
+          "title": "弹簧鞋跟 · 1/5"
+        },
+        {
+          "id": "7:utility:tempo",
+          "kind": "utility",
+          "key": "tempo",
+          "spellId": null,
+          "title": "节奏齿轮 · 1/5"
+        }
+      ],
+      "frozen": true
+    }
+  ],
+  "restart": {
+    "book": {
+      "knownSpells": [
+        "ice",
+        "fire",
+        "wind"
+      ],
+      "knownRules": [
+        "trace",
+        "split",
+        "pull"
+      ],
+      "equippedRule": null,
+      "chest": {
+        "id": "element-folio",
+        "name": "元素书匣",
+        "x": -2.6,
+        "y": 3.8,
+        "opened": true,
+        "skipped": true
+      },
+      "loot": []
+    },
+    "scheme": [
+      "ice"
+    ],
+    "level": 1,
+    "rank": {
+      "ice": 1,
+      "wind": 1,
+      "fire": 1
+    }
+  },
+  "persisted": {
+    "spells": [
+      "ice",
+      "fire",
+      "wind"
+    ],
+    "rules": [
+      "trace",
+      "split",
+      "pull"
+    ],
+    "rank": {
+      "ice": 1,
+      "wind": 1,
+      "fire": 1
+    },
+    "level": 1,
+    "changedStorageKeys": [
+      "wanxiang.wizard.grimoire.v1.spells.wind",
+      "wanxiang.wizard.grimoire.v1.rules.trace",
+      "wanxiang.wizard.grimoire.v1.rules.split",
+      "wanxiang.wizard.grimoire.v1.spells.fire",
+      "wanxiang.wizard.grimoire.v1.rules.pull"
+    ],
+    "archiveCopy": "歪帽法师手记 · 温室卷\n魔法书\n\n收录 6 / 6 页\n\n×\n元素法术\n3 / 3 页\n冰剑\n已收录\n火球\n已收录\n旋风\n已收录\n双咒技法\n3 / 3 页\n留痕\n已收录\n折光\n已收录\n聚心\n已收录\n已收录 · 元素法术\n冰剑\n\n冰剑追击目标。接火页后，双剑命中时爆燃；接风页后，剑轮随身旋转。\n\n初始收录"
+  },
+  "preparedFromArchive": {
+    "level": 1,
+    "scheme": [
+      "ice",
+      "fire"
+    ],
+    "rule": "pull",
+    "broken": [],
+    "time": 1.1802999999988832
+  },
+  "formal": {
+    "title": "怪诞小法师 · 万色魔法园 W.19.2",
+    "phase": "play",
+    "book": false,
+    "owned": [
+      "ice"
+    ]
+  },
+  "matchedResources": 93,
+  "runtimeHashes": {
+    "wizard-lab/atelier/grimoire-ui.css": "cdc276ab6b8105a1815282555f90c2ae0d9de35af318b24c7e0ab41f881d3144",
+    "wizard-lab/atelier/trial-main.js": "414c08777e46058b2722d0b13c039fee62e331efbebc0fe5f3007d32da4123ed",
+    "wizard-lab/atelier/grimoire-mode.js": "ab2b35bdb8f47dbb1ebd93a8cf718759b0c885b5d892d758b0886470a5156d99",
+    "wizard-lab/atelier/grimoire-battle.js": "1930a4c0febc6ba6b27d8da7b24898b99d96c2bbc83700c2143b7ea205f57123",
+    "wizard-lab/atelier/grimoire-art.js": "bea0940db0d635657f33da71c0eb5b6511d8edf90a3ba5f54ace9c2bb45e177d",
+    "wizard-lab/atelier/grimoire-ui.js": "1519ddb871f86275a9cd45d32797a2234542c46379009da8ed7047f498565956",
+    "wizard-lab/atelier/grimoire-journal.js": "0473e448cee245f0b963b91e836f1d91f40e6c75de7be1cbd0a5dac9e9d20886",
+    "wizard-lab/atelier/garden-assets/grimoire-cover.webp": "07218d9fc2debb430c53e11fd46a62a0500e887a1bf2dd3e1078fa32feb25488"
+  },
+  "touch": {
+    "pointerdown": 35,
+    "pointerup": 35,
+    "pointermove": 217
+  },
+  "errors": [],
+  "victory": {
+    "t": 116.14263333332504,
+    "level": 7,
+    "hp": 24,
+    "k": 319,
+    "scheme": [
+      "fire",
+      "ice"
+    ],
+    "owned": [
+      "ice",
+      "fire",
+      "wind"
+    ],
+    "rank": {
+      "ice": 3,
+      "wind": 1,
+      "fire": 3
+    },
+    "counters": {
+      "procs": 68,
+      "tracePulses": 38,
+      "traceHits": 48,
+      "splitHits": 0,
+      "pulled": 123,
+      "peakFields": 2
+    },
+    "book": {
+      "knownSpells": [
+        "ice",
+        "fire",
+        "wind"
+      ],
+      "knownRules": [
+        "trace",
+        "pull",
+        "split"
+      ],
+      "equippedRule": "pull",
+      "chest": {
+        "id": "element-folio",
+        "name": "元素书匣",
+        "x": -2.6,
+        "y": 3.8,
+        "opened": true,
+        "skipped": false
+      },
+      "loot": []
+    }
+  },
+  "clip": {
+    "length": 18,
+    "width": 390,
+    "height": 844,
+    "fpsInActiveCombat": 20.34,
+    "videoClock": "continuous original 390×844 browser capture; no speed changes",
+    "tracks": [
+      {
+        "codec_name": "h264",
+        "width": 390,
+        "height": 844,
+        "duration": "18.000000"
+      },
+      {
+        "codec_name": "aac",
+        "duration": "17.987000"
+      }
+    ],
+    "sha256": "b5b4b5f892f9f9e9a974eea3ab42042c3fcecda59a665eef3ea9bb1750c9c77c",
+    "appliedAt": 7.11
+  },
+  "ruleProof": {
+    "before": 18,
+    "after": 49,
+    "from": "trace",
+    "to": "pull"
+  },
+  "pickupEvents": [
+    {
+      "id": 28,
+      "type": "bookSpellCollected",
+      "rule": null,
+      "spell": "fire",
+      "carrier": null,
+      "x": -2.6,
+      "y": 3.8,
+      "sourceWard": null,
+      "time": 2.2999666666666627,
+      "seenNow": 9254.5,
+      "readTime": 2.544666666665544
+    },
+    {
+      "id": 304,
+      "type": "bookRuleDropped",
+      "rule": "trace",
+      "spell": null,
+      "carrier": null,
+      "x": -11.276952271611627,
+      "y": 8.012325921666442,
+      "sourceWard": "spore",
+      "time": 14.040199999999523,
+      "seenNow": 22474.200000001118,
+      "readTime": 14.040199999999523
+    },
+    {
+      "id": 330,
+      "type": "bookRuleCollected",
+      "rule": "trace",
+      "spell": null,
+      "carrier": null,
+      "x": -11.276952271611627,
+      "y": 8.012325921666442,
+      "sourceWard": "spore",
+      "time": 15.220566666666617,
+      "seenNow": 24912.400000000373,
+      "readTime": 15.43719999999996
+    },
+    {
+      "id": 881,
+      "type": "bookRuleDropped",
+      "rule": "pull",
+      "spell": null,
+      "carrier": null,
+      "x": -8.834375115315076,
+      "y": -13.04605692266817,
+      "sourceWard": "briar",
+      "time": 36.843966666664855,
+      "seenNow": 49803.09999999963,
+      "readTime": 37.17729999999816
+    },
+    {
+      "id": 889,
+      "type": "bookSpellCollected",
+      "rule": null,
+      "spell": "wind",
+      "carrier": null,
+      "x": -5.824262198310505,
+      "y": -11.410767553213923,
+      "sourceWard": null,
+      "time": 36.843966666664855,
+      "seenNow": 49803.09999999963,
+      "readTime": 37.17729999999816
+    },
+    {
+      "id": 906,
+      "type": "bookRuleCollected",
+      "rule": "pull",
+      "spell": null,
+      "carrier": null,
+      "x": -8.834375115315076,
+      "y": -13.04605692266817,
+      "sourceWard": "briar",
+      "time": 37.82733333333144,
+      "seenNow": 50616.90000000037,
+      "readTime": 37.9605999999981
+    },
+    {
+      "id": 1209,
+      "type": "bookRuleDropped",
+      "rule": "split",
+      "spell": null,
+      "carrier": null,
+      "x": 11.162448630852671,
+      "y": -7.748828157049072,
+      "sourceWard": "pollen",
+      "time": 51.73539999999651,
+      "seenNow": 69191.90000000037,
+      "readTime": 51.78539999999651
+    },
+    {
+      "id": 1242,
+      "type": "bookRuleCollected",
+      "rule": "split",
+      "spell": null,
+      "carrier": null,
+      "x": 11.162448630852671,
+      "y": -7.748828157049072,
+      "sourceWard": "pollen",
+      "time": 52.76866666666313,
+      "seenNow": 70473.20000000112,
+      "readTime": 53.051899999996444
+    }
+  ],
+  "seed": 63021,
+  "runtime": "f848e07188d70a80f38758c4813786b0e3b05418",
+  "assetScope": "同一公网版本，独立 390×844 Chromium 从零缓存开局操作后读取每份响应。",
+  "measurement": "触控发出走位、选牌、翻页、换装和召唤。系统读取场景快照决定下一步摇杆方向。帧率对整局战斗计时前进的相邻绘制帧计算，书页和升级菜单的暂停时间单列。",
+  "webkit": {
+    "entry": "https://experiment-grimoire-g2.wanxiang-cloud-tour.pages.dev/wizard-lab/chapter-trial.html?v=g2&practice=book",
+    "engine": "Linux WebKitGTK 26.5",
+    "size": "390×844",
+    "touchDistanceM": 1.85,
+    "chestAt": 1.6,
+    "firstBuild": [
+      "wind",
+      "ice"
+    ],
+    "reloadedSpells": [
+      "ice",
+      "wind"
+    ],
+    "afterReloadRank": 1,
+    "afterReloadBuild": [
+      "ice",
+      "wind"
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "physicalIPhone": false
+  }
+}
