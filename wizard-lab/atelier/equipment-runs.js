@@ -6,7 +6,7 @@ import { withClockworkLure } from './clockwork-lure.js?v=w12';
 import { withWardHunt } from './ward-hunt.js?v=w18';
 
 import { withRangedPressure } from './ranged-pressure.js?v=w17';
-import { withCounterFlasks } from './counter-flask.js?v=w17';
+import { withCounterFlasks } from './counter-flask.js?v=g23';
 
 const campaignHunt = Base => withCounterFlasks(withRangedPressure(withWardHunt(Base)));
 const EquippedChapter = withClockworkLure(withForkedTip(WindChapterBattle));

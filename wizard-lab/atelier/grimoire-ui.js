@@ -45,7 +45,7 @@ function buildHero(close) {
 }
 
 // A single archive layout serves the lobby reading desk and the paused field book.
-function makeArchive(id,onPick,windShowcase) {
+function makeArchive(id,onPick,sessionText) {
   const root=node('div','g2-archive');root.id=id;
   const cards=new Map(), meters=[];
   for(const [group,label,items] of [['spells','元素法术',spells],['rules','双咒技法',techniques]]) {
@@ -66,7 +66,7 @@ function makeArchive(id,onPick,windShowcase) {
   const art=icon('ice'),body=node('div','g2-inscription-copy');
   const name=node('h4'),meta=node('span','g2-detail-meta'),text=node('p'),how=node('small','g2-detail-source');
   body.append(meta,name,text,how);detail.append(art,body);root.append(detail);
-  const session=node('p','g2-session',windShowcase?'这是试装手册，本页可试用风与火。':'当前浏览器仅能在本次打开期间保存藏页。');root.append(session);
+  const session=node('p','g2-session',sessionText);root.append(session);
   function update(known,selected,rule,chain,field) {
     for(const {count,group,items} of meters)count.textContent=known[group].length+' / '+items.length+' 页';
     for(const [id,{b,state}] of cards) {
@@ -89,14 +89,15 @@ function makeArchive(id,onPick,windShowcase) {
   return {root,update};
 }
 
-export function createGrimoireUI({getCollection,edition='G.2',windShowcase=false}) {
+export function createGrimoireUI({getCollection,edition='G.2',windShowcase=false,flaskShowcase=false}) {
   const base=createGlassUI();
+  const sessionText=flaskShowcase?'这是反咒瓶试用手册，收录仅在本页保留。':windShowcase?'这是试装手册，本页可试用风与火。':'当前浏览器仅能在本次打开期间保存藏页。';
   document.body.classList.add('g2-book');
   const desk=node('dialog','g2-desk');desk.id='g2-library';desk.setAttribute('aria-labelledby','g2-library-title');
   const leave=button('g2-library-close','g2-close','×');leave.setAttribute('aria-label','合上魔法书');
   const {band,count}=buildHero(leave);
   let viewed='ice',pendingRule=null,run=null,chain=[],pageTab=false;
-  const lobby=makeArchive('g2-lobby-pages',id=>{viewed=id;refreshLobby();},windShowcase);
+  const lobby=makeArchive('g2-lobby-pages',id=>{viewed=id;refreshLobby();},sessionText);
   desk.append(band,lobby.root);document.body.append(desk);
   const read=button('g2-library-entry','g2-entry-book');
   const bookArt=node('span','g2-book-art');bookArt.setAttribute('aria-hidden','true');
@@ -128,7 +129,7 @@ export function createGrimoireUI({getCollection,edition='G.2',windShowcase=false
     viewed=id;
     if(techniques.includes(id)&&run?.bookRules.includes(id))pendingRule=pendingRule===id?null:id;
     renderField();
-  },windShowcase);
+  },sessionText);
   const equipped=node('p','g2-binding');equipped.setAttribute('aria-live','polite');
   const shelf=node('div','g2-field-shelf');shelf.append(equipped,field.root);gear.after(shelf);
   function renderField() {
@@ -158,14 +159,26 @@ export function createGrimoireUI({getCollection,edition='G.2',windShowcase=false
       el('entry-study').textContent='书匣藏法术，守界精英掉技法。收录的书页下次冒险还能用。';
       const known=getCollection();summary.textContent='已收录 '+(known.spells.length+known.rules.length)+' / '+bookSize+' 页';
       const previous=el('garden-entry');
-      if(edition==='G.2.2'){
+      if(edition==='G.2.3'){
+        previous.textContent='G.2.2 对照';previous.href='chapter-trial.html?v=g22&practice=book';
+        const alternate=el('wind-entry');
+        alternate.hidden=false;
+        alternate.href='chapter-trial.html?v=g23&practice=book'+(flaskShowcase||windShowcase?'':'&showcase=flask');
+        alternate.textContent=flaskShowcase||windShowcase?'进入常规温室':'试用反咒瓶';
+      }else if(edition==='G.2.2'){
         previous.textContent='G.2.1 对照';previous.href='chapter-trial.html?v=g21&practice=book';
         const alternate=el('wind-entry');
         alternate.hidden=false;
         alternate.href='chapter-trial.html?v=g22&practice=book'+(windShowcase?'':'&showcase=wind');
         alternate.textContent=windShowcase?'进入常规温室':'试用风火组合';
       }else{previous.textContent='上一版温室 G.1';previous.href=g1;}
-      if(windShowcase){
+      if(flaskShowcase){
+        el('entry-kicker').textContent='第一关 · 反咒瓶试用 '+edition;
+        el('entry-copy').textContent='出生点右下方有一只翡翠瓶。走近拾取，等孢弹逼近或小怪围上来时掷瓶。';
+        el('entry-study').textContent='一次能携带一瓶。常规温室的瓶子由后排射手掉落。';
+        el('start').textContent='试用反咒瓶';
+        summary.textContent='试用手册 · 仅本页保存';
+      }else if(windShowcase){
         el('entry-kicker').textContent='第一关 · 风火试装 '+edition;
         el('entry-copy').textContent='火球接旋风会卷起追敌的火龙卷。进场后打开魔法书，换序可试贴地火流。';
         el('entry-study').textContent='本页借用风、火两页，试装记录仅在本页保留。';

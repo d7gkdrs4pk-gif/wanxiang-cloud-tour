@@ -1,0 +1,218 @@
+{
+  "comparison": {
+    "baseCommit": "b7e632d",
+    "normalPlay": "Fixed 60 Hz input. Walk to (2,2.3), follow the first ranged caster and collect its bottle. While charged, circle around (2,2.3) with radius 3 and angular speed 0.41. Choose the first utility at level-up. Press use when an actual flying shot is within 2.7 m.",
+    "sampling": "Every 15 steps, including the button frame. Removed only the new contact marks and event count before comparing full snapshots.",
+    "matchingSnapshots": 142,
+    "baselineSha256": "88028a351af3155fa6a0cefb99d4531213bc5baab80c0b180d6dfbec94b5ce1d",
+    "revisedSha256": "88028a351af3155fa6a0cefb99d4531213bc5baab80c0b180d6dfbec94b5ce1d"
+  },
+  "regularRun": {
+    "seed": 63021,
+    "hz": 60,
+    "openingSchool": "ice",
+    "steps": [
+      {
+        "name": "casterSpawn",
+        "at": 16.967,
+        "x": 4.2993,
+        "y": 5.7556
+      },
+      {
+        "name": "casterShot",
+        "at": 18.517,
+        "x": 4.2993,
+        "y": 5.7556
+      },
+      {
+        "name": "flaskDrop",
+        "at": 19.85,
+        "x": 4.6459,
+        "y": 6.2507
+      },
+      {
+        "name": "flaskCaught",
+        "at": 19.85,
+        "x": 4.6459,
+        "y": 6.2507
+      },
+      {
+        "name": "casterSpawn",
+        "at": 32.917,
+        "x": 3.7025,
+        "y": 1.3679
+      },
+      {
+        "name": "casterShot",
+        "at": 34.383,
+        "x": 3.7025,
+        "y": 1.3679
+      },
+      {
+        "name": "flaskBurst",
+        "at": 34.717,
+        "x": 1.8473,
+        "y": 5.294
+      }
+    ],
+    "source": "normal grimoire battle, earned pickup from a recruited ranged enemy",
+    "end": 35.233,
+    "used": 1,
+    "picked": 1,
+    "cleared": 1,
+    "kills": 43,
+    "hp": 57
+  },
+  "regularImpact": {
+    "x": 1.8473,
+    "y": 5.294,
+    "at": 34.7167,
+    "radius": 2.8,
+    "clearedShots": [
+      {
+        "x": 3.5536,
+        "y": 3.2955
+      }
+    ],
+    "repelled": [
+      {
+        "x": 2.8468,
+        "y": 3.5684,
+        "toX": 3.4182,
+        "toY": 2.582
+      },
+      {
+        "x": 2.0374,
+        "y": 2.4644,
+        "toX": 1.969,
+        "toY": 1.5529
+      },
+      {
+        "x": 3.1241,
+        "y": 3.1871,
+        "toX": 3.7149,
+        "toY": 2.2121
+      },
+      {
+        "x": 3.033,
+        "y": 2.7257,
+        "toX": 3.5109,
+        "toY": 1.6906
+      }
+    ]
+  },
+  "practiceRun": {
+    "seed": 63021,
+    "flask": {
+      "id": -1,
+      "x": 1.9,
+      "y": 3.2,
+      "expires": 18
+    },
+    "initial": {
+      "x": 0,
+      "y": 2.3
+    },
+    "location": {
+      "x": 2,
+      "y": 2.3
+    },
+    "bursts": [
+      {
+        "at": 18.7833,
+        "state": {
+          "x": 1.9118,
+          "y": 2.3428,
+          "at": 18.7833,
+          "radius": 2.8,
+          "clearedShots": [
+            {
+              "x": 3.4441,
+              "y": 4.5314
+            }
+          ],
+          "repelled": [
+            {
+              "x": 1.6614,
+              "y": 1.9382,
+              "toX": 1.0614,
+              "toY": 0.9688
+            },
+            {
+              "x": 2.1474,
+              "y": 1.8821,
+              "toX": 2.6973,
+              "toY": 1.6568
+            },
+            {
+              "x": 2.3811,
+              "y": 2.2731,
+              "toX": 3.5088,
+              "toY": 2.1057
+            },
+            {
+              "x": 1.6913,
+              "y": 2.821,
+              "toX": 1.2139,
+              "toY": 3.8562
+            },
+            {
+              "x": 1.5697,
+              "y": 2.3965,
+              "toX": 0.4435,
+              "toY": 2.5733
+            },
+            {
+              "x": 1.2087,
+              "y": 2.0939,
+              "toX": 0.134,
+              "toY": 1.7134
+            },
+            {
+              "x": 1.8623,
+              "y": 1.5194,
+              "toX": 1.6649,
+              "toY": 0.4427
+            },
+            {
+              "x": 2.0727,
+              "y": 3.0422,
+              "toX": 2.3282,
+              "toY": 4.1532
+            }
+          ]
+        },
+        "health": 38
+      }
+    ],
+    "collected": [
+      {
+        "time": 0.4667,
+        "x": 1.9,
+        "y": 3.2
+      }
+    ],
+    "shooters": [
+      {
+        "t": 16.9667,
+        "k": "casterSpawn"
+      },
+      {
+        "t": 17.5167,
+        "k": "casterAim"
+      },
+      {
+        "t": 18.5167,
+        "k": "casterShot"
+      }
+    ],
+    "until": 18.7833,
+    "kills": 26
+  },
+  "capCases": {
+    "actualProjectilesCleared": 20,
+    "visualClearedPoints": 8,
+    "actualOrdinaryFoesKnockedBack": 20,
+    "visualKnockbackPoints": 12
+  }
+}

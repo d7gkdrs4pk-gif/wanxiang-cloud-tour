@@ -1,4 +1,4 @@
-import {GardenHunt} from './equipment-runs.js?v=g1';
+import {GardenHunt} from './equipment-runs.js?v=g23';
 import {clearSpellPath} from './corridor-optics.js?v=w18';
 import {GLASS_RULE_CARDS, GLASS_TRIAL} from './glass-rules.js?v=g1';
 

@@ -104,5 +104,15 @@
   pointer-events:auto; touch-action:manipulation;
 }
 .counter-flask svg { width:28px; height:28px; }
+.counter-flask.engraved-flask {
+  color:#e5f9dd; border-color:#90dcce; padding-inline:4px 10px;
+  background:linear-gradient(155deg,#315b61,#163d46);
+  box-shadow:inset 0 0 0 1px #548682,0 2px 2px #263e45;
+}
+.counter-flask.engraved-flask svg { display:none; }
+.counter-flask.engraved-flask::before {
+  content:""; width:35px;height:35px; flex:none;
+  background:url('assets/counter-flask-g23.webp?v=g23') left top / 300% 200% no-repeat;
+}
 .counter-flask:active { transform:translateY(2px); }
 .counter-flask[hidden] { display:none; }

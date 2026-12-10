@@ -1,4 +1,4 @@
-import {GlassImpactGarden} from './glass-impact.js?v=g2';
+import {GlassImpactGarden} from './glass-impact.js?v=g23';
 import {GLASS_RULE_CARDS, GLASS_SCHOOL_CARDS, GLASS_TRIAL} from './glass-rules.js?v=g1';
 
 const schools = Object.keys(GLASS_SCHOOL_CARDS);

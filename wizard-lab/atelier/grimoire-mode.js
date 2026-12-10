@@ -1,6 +1,6 @@
-import {createGrimoireBattle} from './grimoire-battle.js?v=g21';
+import {createGrimoireBattle} from './grimoire-battle.js?v=g23';
 import {createGrimoireJournal} from './grimoire-journal.js?v=g2';
-import {createGrimoireUI} from './grimoire-ui.js?v=g22';
+import {createGrimoireUI} from './grimoire-ui.js?v=g23';
 import {createGrimoireArt} from './grimoire-art.js?v=g2';
 import {createGlassRuleArt} from './glass-rule-art.js?v=g1';
 import {loadGlassGardenArt} from './garden-glass-art.js?v=g1';
@@ -36,15 +36,16 @@ function pickupNotice(events,s) {
   return '';
 }
 
-export async function createGrimoireMode({refinedIce=false,refinedWind=false,windShowcase=false}={}) {
-  const edition=refinedWind?'G.2.2':refinedIce?'G.2.1':'G.2';
+export async function createGrimoireMode({refinedIce=false,refinedWind=false,refinedFlask=false,windShowcase=false,flaskShowcase=false}={}) {
+  const edition=refinedFlask?'G.2.3':refinedWind?'G.2.2':refinedIce?'G.2.1':'G.2';
   const [swordArt,windArt,lootArt]=await Promise.all([
     refinedIce?import('./ice-sword-art.js?v=g21'):null,
     refinedWind?import('./grimoire-wind-art.js?v=g22'):null,
     refinedWind?import('./book-loot-fx.js?v=g22'):null,
   ]);
-  // Borrowed and discovered pages in the short spell demo stay in its own book.
-  const journal = createGrimoireJournal(windShowcase?null:undefined);
+  // Quick trials have a temporary shelf, including any pages earned along the way.
+  const temporaryBook = windShowcase || flaskShowcase;
+  const journal = createGrimoireJournal(temporaryBook?null:undefined);
   if(windShowcase)journal.discover({spells:['wind','fire']});
   let recordedCount = 0;
   document.title='怪诞小法师 · 万色温室 · 魔法书 '+edition;
@@ -52,6 +53,7 @@ export async function createGrimoireMode({refinedIce=false,refinedWind=false,win
   function makeBattle(options) {
     const saved = journal.view();
     const run = createGrimoireBattle({...options,refinedIce,knownSpells:saved.spells,knownRules:saved.rules});
+    if(refinedFlask)run.enableFlaskFeedback({practice:flaskShowcase});
     if(windShowcase)run.setSpellChain(['fire','wind']);
     recordedCount = run.ownedSpells.length+run.bookRules.length;
     return run;
@@ -68,13 +70,14 @@ export async function createGrimoireMode({refinedIce=false,refinedWind=false,win
     const saved = journal.view(), stats = document.getElementById('result-experiment');
     stats.hidden = false;
     stats.textContent = '魔法书收录 '+saved.spells.length+' 种法术、'+saved.rules.length+' 种技法 · 本局技法共触发 '+s.gardenTrial.counters.procs+' 次';
-    if(windShowcase)stats.textContent+='（本页试装记录）';
+    if(temporaryBook)stats.textContent+='（本页试装记录）';
     else if(!saved.persistent) stats.textContent+='（当前浏览器仅在此页保留）';
   }
   function openingHint(run) {
+    if(flaskShowcase)return '向右下走近翡翠瓶。等飞弹或小怪贴近，再点「掷反咒瓶」。';
     if(windShowcase)return '火球 → 旋风会追敌。打开魔法书换序，试试贴地火流。';
     return run.ownedSpells.length<3?'附近的书匣藏着元素页，沿路靠近即可翻开。':'魔法书中已收藏的法术和技法，现在就能装配。';
   }
   return {makeBattle,createArt:options=>createArt(options,windArt,lootArt),createIceSwordArt:swordArt?.createIceSwordArt,recordPages,loadout,result,openingHint,pickupNotice,
-    ui:createGrimoireUI({edition,windShowcase,getCollection:()=>journal.view()}),gardenArt:await loadGlassGardenArt()};
+    ui:createGrimoireUI({edition,windShowcase,flaskShowcase,getCollection:()=>journal.view()}),gardenArt:await loadGlassGardenArt()};
 }

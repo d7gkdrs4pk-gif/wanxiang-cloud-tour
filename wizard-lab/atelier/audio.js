@@ -16,25 +16,26 @@ function carrierOf(event) {
   if (event.type === 'fireBurst' || event.type === 'steamBurst') return 'fire';
   return 'ice';
 }
-const priorities = { frostLock:4, frostShellPlant:3, frostShellBurst:4, frostShot: 1, frostHit: 2, freeze: 3, comboWindup: 3, comboRelease: 4,
+const priorities = { flaskCaught:4, flaskBurst:5, frostLock:4, frostShellPlant:3, frostShellBurst:4, frostShot: 1, frostHit: 2, freeze: 3, comboWindup: 3, comboRelease: 4,
   chainHit: 2, steamBurst: 4, enemyHurt: 0, enemyDead: 1, playerHurt: 4,
   eliteWindup: 3, eliteImpact: 4, choice: 5, choiceMade: 5, won: 6, lost: 6,
   spellWindup: 2, spellCast: 2, spellShot: 1, spellArea: 2, areaPulse: 0, spellHit: 2,
   fireBurst: 3, chainChanged: 5, lurePlaced: 4, lureExpired: 2, corridorRayWarn: 4, corridorRayFire: 5, bellWarning: 4, bellStrike: 5, bellGuard: 2, bellBlock: 5, relicChosen: 5, tideShard: 5, tideSealHit: 2, tideSealBreak: 5, tideSummoned: 5, gardenTreasure: 5, gardenBloom: 5, gardenSummoned: 5 };
-const durations = { frostLock:.24, frostShellPlant:.28, frostShellBurst:.31, frostShot: .145, frostHit: .115, freeze: .29, comboWindup: .48,
+const durations = { flaskCaught:.20, flaskBurst:.36, frostLock:.24, frostShellPlant:.28, frostShellBurst:.31, frostShot: .145, frostHit: .115, freeze: .29, comboWindup: .48,
   comboRelease: .25, chainHit: .18, steamBurst: .31, enemyHurt: .09, enemyDead: .16,
   playerHurt: .21, eliteWindup: .29, eliteImpact: .28, choice: .24, choiceMade: .25,
   won: .68, lost: .5, spellWindup: .18, spellCast: .16, spellShot: .16,
   spellArea: .19, areaPulse: .09, spellHit: .16, fireBurst: .24, chainChanged: .21,
   lurePlaced: .39, lureExpired: .24, corridorRayWarn: .34, corridorRayFire: .25, bellWarning: .38, bellStrike: .72, bellGuard: .20, bellBlock: .35, relicChosen: .46, tideShard: .39, tideSealHit: .13, tideSealBreak: .52, tideSummoned: .82, gardenTreasure: .39, gardenBloom: .66, gardenSummoned: .82 };
-const levels = { frostLock:.031, frostShellPlant:.028, frostShellBurst:.042, frostShot: .023, frostHit: .026, freeze: .03, comboWindup: .028,
+const levels = { flaskCaught:.026, flaskBurst:.045, frostLock:.031, frostShellPlant:.028, frostShellBurst:.042, frostShot: .023, frostHit: .026, freeze: .03, comboWindup: .028,
   comboRelease: .039, chainHit: .025, steamBurst: .045, enemyHurt: .012, enemyDead: .021,
   playerHurt: .026, eliteWindup: .026, eliteImpact: .044, choice: .024, choiceMade: .024,
   won: .033, lost: .026, spellWindup: .012, spellCast: .024, spellShot: .024,
   spellArea: .024, areaPulse: .009, spellHit: .025, fireBurst: .032, chainChanged: .022,
   lurePlaced: .036, lureExpired: .018, corridorRayWarn: .040, corridorRayFire: .042, bellWarning: .035, bellStrike: .048, bellGuard: .018, bellBlock: .034, relicChosen: .030, tideShard: .038, tideSealHit: .018, tideSealBreak: .036, tideSummoned: .045, gardenTreasure: .036, gardenBloom: .041, gardenSummoned: .044 };
 
-export function createBattleAudio() {
+export function createBattleAudio({refinedFlask=false}={}) {
+  const eventAliases = refinedFlask ? {...aliases, flaskCaught:'flaskCaught', flaskBurst:'flaskBurst'} : aliases;
   let context = null, input = null, master = null, capture = null, compressor = null;
   let enabled = true, volume = 1, unlockPromise = null, runId = 'local-0', runSerial = 0;
   let noiseBuffer = null;
@@ -312,6 +313,17 @@ export function createBattleAudio() {
       } else if (type === 'bellGuard') {
         tone(784, 1046, .36, .18);
         tone(1568, 2093, .16, .15, .035);
+      } else if (type === 'flaskCaught') {
+        // Soft cork pop with a short resonance from the glass neck.
+        tone(1060, 475, .60, .042, 0, 'triangle');
+        tone(1472, 1482, .29, .13, .018);
+      } else if (type === 'flaskBurst') {
+        // One split-glass transient, followed by the lower resonating wave.
+        hiss(4780, 1620, .71, .051);
+        tone(2265, 2110, .45, .083, .006);
+        tone(3020, 2745, .26, .092, .019);
+        tone(535, 264, .67, .22, .013, 'triangle');
+        if (event.clearedCount > 0) tone(740, 1109, .42, .18, .063);
       } else if (type === 'bellBlock') {
         hiss(2600, 540, .38, .13);
         tone(932, 698, .52, .28, 0, 'triangle');
@@ -393,7 +405,7 @@ export function createBattleAudio() {
       const emissions = fresh.filter(e => ['spellShot', 'spellArea'].includes(e.type));
       let played = 0;
       for (const event of fresh) {
-        const type = aliases[event.type] || event.type;
+        const type = eventAliases[event.type] || event.type;
         if (!(type in priorities)) {
           if (!['frostBlock', 'steamBulge', 'enemySpawn', 'eliteSpawn', 'autoWindup', 'comboFizzle', 'mirrorWindup', 'mirrorRelease', 'mirrorSkipped'].includes(type)) stats.unknownEvents++;
           continue;
